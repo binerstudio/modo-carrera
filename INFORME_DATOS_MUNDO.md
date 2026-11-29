@@ -3,6 +3,8 @@
 Rama: `datos-mundo` (creada desde `datos-ligas`, porque la etapa anterior todavía no está en `main`). No se pasó nada a `main`.
 Vista previa: **https://datos-mundo.carreramod0.pages.dev** (la publica sola GitHub Actions → Cloudflare Pages en cada push a la rama).
 
+**Resumen de la etapa (las 4 partes terminadas):** 78 ligas nuevas y 1.122 clubes reales con planteles generados: 15 primeras divisiones que no estaban (Estonia, Macedonia del Norte, Moldavia, Bonaire, San Martín, Sint Maarten, Corea del Sur, Jordania, Siria, Líbano, Afganistán, Sri Lanka, Yemen, Senegal y Túnez) y 63 divisiones de segundas de países que no tenían (contando por separado los grupos de una misma liga). Además: logos de 130 primeras que ya estaban y escudos reales de 1.429 clubes de primera que no tenían. Pruebas finales (con todo cargado): 137 divisiones, 2 temporadas sin intervención, carga en el celular, peso de la partida y actualización desde la 12.2.2, todo en verde (detalle en la Parte 4).
+
 ## Parte 1 · UEFA (Europa) — explicación corta
 
 Sumé **3 primeras divisiones que no estaban** (Estonia, Macedonia del Norte y Moldavia) y **36 segundas divisiones** de países que tenían primera pero no segunda: **39 ligas y 553 clubes reales**, todos con ascensos y descensos conectados con la primera del juego, planteles **generados** (25 por club, marcados "generado") y escudo real (471) o genérico con colores e iniciales (82). Se puede empezar una carrera con cualquiera de esos clubes.
@@ -788,7 +790,14 @@ Sumé **2 primeras divisiones que no estaban** (Senegal y Túnez) y **4 segundas
 
 ### Pruebas de la Parte 4 (corridas a mano)
 
-PRUEBAS_CAF
+| Prueba | Resultado |
+|---|---|
+| Divisiones · A) los 1.958 clubes de todas las etapas y una carrera en cada una de las **137 divisiones** | **OK** · 48.927 jugadores generados, 1.631 escudos reales + 327 genéricos, 137/137 carreras |
+| B) **2 temporadas sin intervención** (Inglaterra y Argentina) | **OK** · cada cierre: 374 a 384 ascensos y descensos en las 137 divisiones, sin clubes repetidos ni perdidos; cierre de temporada 1,5 a 2,1 s |
+| C) escenarios | **OK** · nuevo: un club del Grupo A de la Ligue Professionnelle 2 de Túnez gana todo y sube a la Ligue 1. Siguen en verde los 15 anteriores (J2, Corea, Estonia, Polonia, Perú, Inglaterra, España, Alemania, Argentina, Brasil) |
+| Carga en el celular | sin carrera: casi igual que main (rama 2,7-3,0 s · main 2,5 s); +206 KB al abrir. Con una carrera abierta: main 7,4-7,6 s · rama 8,8-9,1 s (Arsenal) |
+| Peso de la partida (River, 2 temporadas) | 520 / 766 KB (main 478 / 709 KB) |
+| Actualización desde la 12.2.2 y desde la 12.6.0 | **OK** (0 campos distintos, copia "Antes de actualizar a la versión 12.11.0") |
 
 ### Fuentes
 - Lista de clubes: la página de la temporada (o la sección de clubes del artículo de la liga) en la Wikipedia en inglés, anotada abajo por liga. Estadio, ciudad, capacidad, colores y escudo: la ficha de cada club (fuente por club en `data/mundo/caf.js` y `primeras.js`).
