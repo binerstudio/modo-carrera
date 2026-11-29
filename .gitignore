@@ -12,4 +12,5 @@ tests/out/rotacion.json
 node_modules
 tests/out/mercado*
 tests/out/divisiones.json
+tests/out/etapa6*
 tests/out/carga-movil.json

@@ -142,7 +142,47 @@ function countryRank(list){const w=W();const s=career.season;const pts=c=>{let t
 window.mcCountryRank=conf=>countryRank(conf==='UEFA'?UEFA_RANK:conf==='AFC'?AFC_RANK:conf==='CAF'?CAF_RANK:[]);
 /* toma n clubes de un país a partir de cierta posición, salteando los ya clasificados */
 function take(country,season,n,used,from){const t=standings(country,season-1).map(r=>r.name);const out=[];for(let i=(from||0);i<t.length&&out.length<n;i++){if(!used.has(t[i])&&CLUBS[country].includes(t[i])){out.push(t[i]);used.add(t[i])}}return out}
+/* Etapa 6: los cupos de clasificación a las copas internacionales están como datos en js/competiciones/formatos.js
+   (MCFormatos.CLASIFICACION). CLASIF_LEGACY y contDefsLegacy son la versión anterior, solo para la prueba de equivalencia. */
+const CLASIF_LEGACY={UEFA:{ucl:[5,5,4,4,3,2,2,1,1,1,1,1,1,1]},CONMEBOL:{lib:{Brasil:7,Argentina:6,Uruguay:3,Paraguay:3,Colombia:3,Ecuador:3,Chile:2,'Perú':2,Bolivia:2,Venezuela:1},sud:{Brasil:6,Argentina:6,Colombia:3,Ecuador:3,Uruguay:3,Paraguay:3,Chile:2,'Perú':2,Bolivia:2,Venezuela:2}},
+ AFC:{acle:[3,3,3,3,2,2,2,1,1,1,1,1,1]},CONCACAF:{ccc:[['México',5],['Estados Unidos',5],['Canadá',1],['Costa Rica',1],['Honduras',1],['Guatemala',1],['Panamá',1],['El Salvador',1],['Jamaica',1]],cccRelleno:[['Estados Unidos',1],['México',1]],
+ cacc:[['Costa Rica',3],['Honduras',3],['Guatemala',3],['Panamá',3],['El Salvador',2],['Nicaragua',1],['Belice',1]],cacb:[['Jamaica',2],['Haití',2],['República Dominicana',2],['Surinam',1],['Trinidad y Tobago',1],['Puerto Rico',1],['Curazao',1]]},
+ OFC:{ofccl:[['Nueva Zelanda',2],['Tahití',1],['Fiyi',1],['Nueva Caledonia',1],['Islas Salomón',1],['Vanuatu',1],['Papúa Nueva Guinea',1]]}};
 function contDefs(season){const used=new Set(),defs=[];const S=season;
+ /* --- UEFA (adaptado: sin rondas previas; los cupos salen del ranking de países) --- */
+ const ur=countryRank(UEFA_RANK).filter(c=>c!=='Rusia');
+ const ucl=[],uel=[],uecl=[];const CQ=window.MCFormatos?MCFormatos.CLASIFICACION:CLASIF_LEGACY;const ucS=CQ.UEFA.ucl;
+ ur.forEach((c,i)=>{ucl.push(...take(c,S,ucS[i]||0,used))});ur.slice(14).forEach(c=>{if(ucl.length<36)ucl.push(...take(c,S,1,used))});
+ ur.forEach((c,i)=>{const n=i<5?2:i<15?1:0;uel.push(...take(c,S,n,used))});ur.forEach(c=>{if(uel.length<36)uel.push(...take(c,S,1,used))});
+ ur.forEach(c=>{if(uecl.length<36)uecl.push(...take(c,S,1,used))});ur.forEach(c=>{if(uecl.length<36)uecl.push(...take(c,S,1,used))});
+ defs.push({id:'ucl',name:'UEFA Champions League',short:'CHAMPIONS',conf:'UEFA',teams:ucl.slice(0,36),fmt:'swiss',lvl:3},
+  {id:'uel',name:'UEFA Europa League',short:'EUROPA LEAGUE',conf:'UEFA',teams:uel.slice(0,36),fmt:'swiss',lvl:2},
+  {id:'uecl',name:'UEFA Conference League',short:'CONFERENCE',conf:'UEFA',teams:uecl.slice(0,36),fmt:'swiss',lvl:1});
+ /* --- CONMEBOL (cupos por país; Argentina sin tocar su liga) --- */
+ const LIB=CQ.CONMEBOL.lib,SUD=CQ.CONMEBOL.sud;
+ const lib=[],sud=[];Object.keys(LIB).forEach(c=>{if(CLUBS[c])lib.push(...take(c,S,LIB[c],used))});Object.keys(SUD).forEach(c=>{if(CLUBS[c])sud.push(...take(c,S,SUD[c],used))});
+ defs.push({id:'lib',name:'Copa Libertadores',short:'LIBERTADORES',conf:'CONMEBOL',teams:lib.slice(0,32),fmt:'g32',lvl:3},{id:'sud',name:'Copa Sudamericana',short:'SUDAMERICANA',conf:'CONMEBOL',teams:sud.slice(0,32),fmt:'g32',lvl:2});
+ /* --- AFC --- */
+ const ar=countryRank(AFC_RANK);const ae=[],a2=[],ac=[];const aeS=CQ.AFC.acle;
+ ar.forEach((c,i)=>ae.push(...take(c,S,aeS[i]||0,used)));ar.forEach(c=>{if(ae.length<24)ae.push(...take(c,S,1,used))});
+ ar.slice(0,16).forEach(c=>{a2.push(...take(c,S,1,used))});ar.forEach(c=>{if(a2.length<32)a2.push(...take(c,S,1,used))});
+ ar.slice(16).forEach(c=>{if(ac.length<16)ac.push(...take(c,S,1,used))});
+ defs.push({id:'acle',name:'AFC Champions League Elite',short:'ACL ELITE',conf:'AFC',teams:ae.slice(0,24),fmt:'swiss8',lvl:3},{id:'acl2',name:'AFC Champions League Two',short:'ACL TWO',conf:'AFC',teams:a2.slice(0,32),fmt:'g32',lvl:2},{id:'aclc',name:'AFC Challenge League',short:'AFC CHALLENGE',conf:'AFC',teams:ac.slice(0,16),fmt:'g16',lvl:1});
+ /* --- CAF --- */
+ const cr=countryRank(CAF_RANK);const ccl=[],ccc=[];cr.forEach(c=>{if(ccl.length<16)ccl.push(...take(c,S,1,used))});cr.slice(0,12).forEach(c=>{if(ccl.length<16)ccl.push(...take(c,S,1,used))});
+ cr.forEach(c=>{if(ccc.length<16)ccc.push(...take(c,S,1,used))});
+ defs.push({id:'cafcl',name:'CAF Champions League',short:'CAF CHAMPIONS',conf:'CAF',teams:ccl.slice(0,16),fmt:'g16',lvl:3},{id:'cafcc',name:'CAF Confederation Cup',short:'CAF CONFED.',conf:'CAF',teams:ccc.slice(0,16),fmt:'g16',lvl:2});
+ /* --- CONCACAF --- */
+ const ccu=[];CQ.CONCACAF.ccc.forEach(([c,n])=>{if(CLUBS[c])ccu.push(...take(c,S,n,used))});
+ CQ.CONCACAF.cccRelleno.forEach(([c,n])=>{if(ccu.length<16)ccu.push(...take(c,S,n,used))});
+ const cac=[];CQ.CONCACAF.cacc.forEach(([c,n])=>{if(CLUBS[c])cac.push(...take(c,S,n,used))});
+ const car=[];CQ.CONCACAF.cacb.forEach(([c,n])=>{if(CLUBS[c])car.push(...take(c,S,n,used))});
+ defs.push({id:'ccc',name:'CONCACAF Champions Cup',short:'CONCACAF CHAMPIONS',conf:'CONCACAF',teams:ccu.slice(0,16),fmt:'ko2',lvl:3},{id:'cacc',name:'Concacaf Central American Cup',short:'COPA CENTROAMERICANA',conf:'CONCACAF',teams:cac.slice(0,16),fmt:'ko2',lvl:2},{id:'cacb',name:'Concacaf Caribbean Cup',short:'COPA DEL CARIBE',conf:'CONCACAF',teams:car,fmt:'ko2',lvl:2});
+ /* --- OFC --- */
+ const ofc=[];CQ.OFC.ofccl.forEach(([c,n])=>{if(CLUBS[c])ofc.push(...take(c,S,n,used))});
+ defs.push({id:'ofccl',name:'OFC Champions League',short:'OFC CHAMPIONS',conf:'OFC',teams:ofc.slice(0,8),fmt:'g8',lvl:3});
+ return defs.filter(d=>d.teams.length>=4)}
+function contDefsLegacy(season){const used=new Set(),defs=[];const S=season;
  /* --- UEFA (adaptado: sin rondas previas; los cupos salen del ranking de países) --- */
  const ur=countryRank(UEFA_RANK).filter(c=>c!=='Rusia');
  const ucl=[],uel=[],uecl=[];const ucS=[5,5,4,4,3,2,2,1,1,1,1,1,1,1];
@@ -176,13 +216,18 @@ function contDefs(season){const used=new Set(),defs=[];const S=season;
  const ofc=[];[['Nueva Zelanda',2],['Tahití',1],['Fiyi',1],['Nueva Caledonia',1],['Islas Salomón',1],['Vanuatu',1],['Papúa Nueva Guinea',1]].forEach(([c,n])=>{if(CLUBS[c])ofc.push(...take(c,S,n,used))});
  defs.push({id:'ofccl',name:'OFC Champions League',short:'OFC CHAMPIONS',conf:'OFC',teams:ofc.slice(0,8),fmt:'g8',lvl:3});
  return defs.filter(d=>d.teams.length>=4)}
+window.mcContDefs=s=>contDefs(s);window.mcContDefsLegacy=s=>contDefsLegacy(s);
 /* construye la primera fase de un torneo continental */
 function firstStage(d,R,dates){const t=d.teams;
  if(d.fmt==='swiss'||d.fmt==='swiss8'){const n=t.length,mds=d.fmt==='swiss'?8:Math.min(8,n-1);return swissStage('Fase liga',t,mds,dates.slice(0,mds),R)}
  if(d.fmt==='g32'||d.fmt==='g16'||d.fmt==='g8'){const ng=Math.max(2,Math.floor(t.length/4));const sh=t.slice(0,ng*4);const pots=[0,1,2,3].map(p=>shuffle(sh.slice(p*ng,(p+1)*ng),R));
   const groups=[...Array(ng)].map((_,g)=>pots.map(p=>p[g]));return grpStage('Fase de grupos',groups,2,dates.slice(0,6),2)}
  return koStage(null,t,2,dates.slice(0,2),{seedPairs:true})}
-function compSchedule(d){/* fechas planificadas totales para todo el torneo */
+/* Etapa 6: el formato de cada copa está descrito en js/competiciones/formatos.js (MCFormatos.COPAS); las fechas salen de ahí.
+   compScheduleLegacy queda solo para la prueba de equivalencia. */
+function compSchedule(d){if(window.MCFormatos)return MCFormatos.fechasCopa(d.fmt,d.teams.length);return compScheduleLegacy(d)}
+window.mcCompSchedule=compSchedule;window.mcCompScheduleLegacy=d=>compScheduleLegacy(d);
+function compScheduleLegacy(d){/* fechas planificadas totales para todo el torneo */
  const n=d.fmt==='swiss'?8+2+2+2+2+1:d.fmt==='swiss8'?8+2+2+2+1:d.fmt.startsWith('g')?6+2+2+2+1:2*Math.ceil(Math.log2(Math.max(2,d.teams.length)))+1;return n}
 function makeComp(d,kind,season){const R=rng(hash(d.id+season+(career?career.id:'')));const span=leagueSpan(),start=Math.max(career.round||0,Math.round(span*.08)),end=Math.max(start+2,Math.round(span*.94));
  const plan=planDates(compSchedule(d),start,end);

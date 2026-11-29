@@ -1,3 +1,23 @@
+MODO CARRERA 12.13.0 · INTEGRACIÓN: DATOS MUNDO + ETAPA 6 (todo lo anterior se conserva)
+=========================================================================================
+Detalle: INFORME_INTEGRACION.md
+- Junta en una sola versión las ligas, clubes y escudos de las etapas de datos (12.10 y 12.11) con los formatos,
+  clásicos y torneos personalizados de la etapa 6 (12.12).
+- Las divisiones de ascenso usan los formatos de la etapa 6 y se pueden elegir en los torneos personalizados.
+- La IA ya no pone lesionados de titulares cuando tiene jugadores sanos en el plantel.
+- Al abrir la 12.13.0 se hace la copia automática "Antes de actualizar a la versión 12.13.0".
+
+MODO CARRERA 12.12.0 · ETAPA 6: CONTENIDO (todo lo anterior se conserva)
+=======================================================================
+Detalle: INFORME_ETAPA_6.md
+- Formatos de competición reutilizables (liga, liga con playoffs, grupos + eliminación, eliminación directa con alargue y
+  penales, ascensos/descensos y clasificación a copas). Todas las ligas y copas existentes salen de ahí y se juegan igual.
+- 282 clásicos reales entre clubes del juego: más intensidad, tarjetas, público y presión; marcados en el calendario.
+- Torneos personalizados (Inicio → Torneos personalizados): clubes de cualquier liga, formato, cantidad, ida/vuelta y
+  premios. Se juegan aparte de la carrera.
+- Ligas nuevas con un archivo de datos por liga (data/ligas, ver el informe).
+- Al abrir la 12.12.0 se hace la copia automática "Antes de actualizar a la versión 12.12.0".
+
 MODO CARRERA 12.11.0 · ETAPA DE DATOS MUNDO: UEFA, AMÉRICA, ASIA Y ÁFRICA (todo lo anterior se conserva)
 ==========================================================================================
 Detalle y fuentes: INFORME_DATOS_MUNDO.md
