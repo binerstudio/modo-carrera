@@ -49,10 +49,13 @@ window.mcRoundRobin=rr;
 /* ---------- formato de la liga ---------- */
 const HALF={'Austria':[0,1],'Rumanía':[0,1],'Bélgica':[0]};
 const SINGLE_PO=['Estados Unidos','Australia','Nueva Zelanda','India','Albania','San Marino','Canadá','Jamaica','República Dominicana','Haití'];
-function fmtOf(country){const lg=LEAGUES[country]||{},m=lg.mc10;
+/* Etapa 6: el formato de cada liga sale del catálogo de formatos (js/competiciones/formatos.js). La función de antes queda
+   como mcLeagueFmtLegacy solo para la prueba que verifica que todas las ligas dan exactamente lo mismo. */
+function fmtOf(country){if(window.MCFormatos){try{return MCFormatos.aFmtLiga(MCFormatos.deLiga(country),country)}catch(e){console.error('formato de liga',country,e)}}return fmtLegacy(country)}
+function fmtLegacy(country){const lg=LEAGUES[country]||{},m=lg.mc10;
  if(m)return{legs:m.legs||2,grp:m.grp||null,po:m.po||0,apcl:!!m.apcl,rel:m.rel||0,half:HALF[country]||[],poLegs:SINGLE_PO.includes(country)?1:2,cups:m.cups||[lg.copa||'Copa nacional']};
  const n=(CLUBS[country]||[]).length,one=n%2?n:n-1;return{legs:Math.max(1,Math.round((lg.fecha||one*2)/one)),grp:null,po:0,apcl:false,rel:lg.desc||0,half:[],poLegs:2,cups:[lg.copa||'Copa nacional']}}
-window.mcLeagueFmt=fmtOf;
+window.mcLeagueFmt=fmtOf;window.mcLeagueFmtLegacy=fmtLegacy;
 /* ---------- liga de la temporada ---------- */
 /* si tu club ya no figura en la liga (partidas viejas), se lo suma a tu liga para no romper la carrera */
 function teamsFor(country,club){const t=(CLUBS[country]||[]).slice();if(club&&!t.includes(club))t.push(club);return t}
