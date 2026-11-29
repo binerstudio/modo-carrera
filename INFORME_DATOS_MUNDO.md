@@ -34,7 +34,7 @@ Con tantas ligas no armé cada playoff a mano como en la etapa anterior: **la ca
 
 ### Fuentes
 - Lista de clubes, ciudad y estadio: página de la temporada en Wikipedia en inglés (o el artículo de la liga cuando no hay página de temporada), anotada abajo en cada liga; consultadas el 29/11/2026.
-- Escudo y colores: ficha de cada club en Wikipedia (la imagen se baja de Wikimedia y se achica a 64 px). Logos: ficha de cada liga (27 de 41).
+- Escudo y colores: ficha de cada club en Wikipedia (la imagen se baja de Wikimedia y se achica a 64 px). Logos: ficha de cada liga (27 de 41). **Logos de las primeras divisiones que ya estaban en el juego**: 130 de 189, bajados de la ficha de cada liga en Wikipedia (data/logos-ligas.js); las demás no tienen logo en su ficha.
 - Cupos de descenso de las primeras: los que ya tenía el juego (data/mundo.js).
 
 ### Ligas y clubes de la Parte 1
@@ -396,9 +396,148 @@ FC Oleksandriya (Oleksandriya) · Viktoriya Sumy (Heronymivka, Cherkasy oblast) 
 Fichas de los clubes (escudo, estadio, colores): FC_Ahrobiznes_Volochysk, FC_Chernihiv, FC_Inhulets_Petrove, FC_Kolos-2_Kovalivka, FC_Kulykiv-Bilka, FC_Lokomotyv_Kyiv, FC_Metalist_Kharkiv, FC_Nyva_Ternopil, FC_Oleksandriya, FC_Polissya-2_Zhytomyr, FC_Probiy_Horodenka, FC_Prykarpattia_Ivano-Frankivsk_(1998), FC_UCSA_Tarasivka, FC_Viktoriya_Sumy, FSC_Mariupol, SC_Poltava (en.wikipedia.org/wiki/…)
 
 
-## Parte 2 · CONMEBOL y CONCACAF
+## Parte 2 · CONMEBOL y CONCACAF — explicación corta
 
-Pendiente.
+Sumé **9 segundas divisiones** (Ecuador, Paraguay, Perú, Venezuela, Estados Unidos, El Salvador, Guatemala, Nicaragua y Panamá) y **3 primeras divisiones que no estaban** (Bonaire, San Martín y Sint Maarten): **12 ligas y 192 clubes reales**, con planteles **generados** (25 por club, marcados "generado") y escudo real o genérico. Las segundas se bajan por demanda (`data/mundo/america.js`, 19 KB) igual que las de UEFA; las primeras nuevas, al abrir.
+
+**Ascensos y descensos** (los cupos salen de cada fuente, anotados en cada liga):
+- Ecuador y Paraguay: suben 2 y bajan 2. Perú: sube el 1º y el ganador de un repechaje (2º-5º); bajan 2 de la Liga 1. Venezuela: sube 1 y baja 1. Guatemala: dos series de ascenso (1º-4º y 2º-3º); bajan 2. Nicaragua: sube el 1º, el 2º juega el repechaje con el penúltimo de la Liga Primera y baja el último.
+- **Sin ascensos ni descensos**: Estados Unidos (la USL Championship no tiene ascenso con la MLS, es un sistema cerrado), El Salvador (en mayo de 2026 la FESFUT fusionó la segunda y la tercera y la fuente no precisa los cupos) y Panamá (la fuente no precisa los cupos con la Liga Panameña). Están cargadas y se puede jugar una carrera ahí.
+- Los formatos reales de torneos cortos, grupos y finales se simplificaron a una tabla (anotado en cada liga).
+
+### Qué quedó afuera
+- **Primeras**: Martinica (la fuente no tiene la lista de clubes vigente), Guadalupe y Guayana Francesa (sin lista de clubes en la fuente) y Montserrat (su liga está inactiva).
+- **Segundas sin lista vigente en la fuente**: Bolivia (Copa Simón Bolívar), Costa Rica, Honduras (la última lista publicada es de 2024/25) y Haití (la última es de 2019).
+- **Segundas no profesionales o inexistentes**: Canadá (no hay segunda nacional profesional; League1 Canada es regional), Jamaica, Trinidad y Tobago, Cuba, República Dominicana, Puerto Rico y el resto del Caribe.
+- **2 clubes de Panamá que ya están en la primera del juego** no se repitieron en la segunda (San Francisco FC y Veraguas United).
+- **Escudos**: las segundas de Centroamérica y Venezuela tienen pocos escudos reales porque muchos clubes no tienen artículo o imagen en Wikipedia (El Salvador 2 de 24, Panamá 2 de 22, Guatemala 3 de 20, Venezuela 3 de 17): el resto va con escudo genérico.
+
+### Pruebas de la Parte 2 (corridas a mano)
+
+| Prueba | Resultado |
+|---|---|
+| Divisiones · A) los 1.581 clubes de todas las etapas y una carrera en cada una de las **110 divisiones** | **OK** · 39.502 generados, 1.375 escudos reales + 206 genéricos, 110/110 carreras |
+| B) **2 temporadas sin intervención** (Inglaterra y Argentina) | **OK** · cada cierre: 312 a 318 ascensos y descensos en las 110 divisiones, sin clubes repetidos ni perdidos; cierre de temporada 1,3 a 1,9 s |
+| C) escenarios | **OK** · nuevo: un club de la Liga 2 de Perú gana todo y sube a la Liga 1; siguen en verde los anteriores (Estonia, Polonia, Inglaterra, España, Alemania, Argentina, Brasil) |
+| Carga en el celular | sin carrera: igual que main (2,9-3,3 s); +170 KB al abrir. Con una carrera abierta: main 8,8-10,2 s · rama 9,3-9,8 s (Arsenal) |
+| Peso de la partida (River, 2 temporadas) | 515 / 760 KB (main 478 / 709 KB) |
+| Actualización desde la 12.2.2 y desde la 12.6.0 | **OK** (0 campos distintos, copia "Antes de actualizar a la versión 12.11.0") |
+
+### Ligas y clubes de la Parte 2
+
+| Liga | País | Nivel | Clubes | Escudos reales | Fuente de la lista |
+|---|---|---|---|---|---|
+| Bonaire League | Bonaire | 1ª | 11 | 4 | https://en.wikipedia.org/wiki/Bonaire_League |
+| Serie B | Ecuador | 2ª | 12 | 8 | https://es.wikipedia.org/wiki/Serie_B_de_Ecuador_2026 |
+| Segunda División | El Salvador | 2ª | 24 | 2 | https://es.wikipedia.org/wiki/Segunda_División_de_El_Salvador |
+| USL Championship | Estados Unidos | 2ª | 25 | 25 | https://en.wikipedia.org/wiki/2026_USL_Championship_season |
+| Primera División | Guatemala | 2ª | 20 | 3 | https://es.wikipedia.org/wiki/Primera_División_de_Guatemala |
+| Liga de Ascenso | Nicaragua | 2ª | 14 | 8 | https://es.wikipedia.org/wiki/Liga_de_Ascenso_de_Nicaragua |
+| Liga Prom | Panamá | 2ª | 22 | 2 | https://es.wikipedia.org/wiki/Liga_Prom |
+| División Intermedia | Paraguay | 2ª | 16 | 13 | https://en.wikipedia.org/wiki/2026_APF_División_Intermedia |
+| Liga 2 | Perú | 2ª | 18 | 17 | https://en.wikipedia.org/wiki/2026_Liga_2_(Peru) |
+| Senior League | San Martín | 1ª | 8 | 6 | https://en.wikipedia.org/wiki/Saint-Martin_Senior_League |
+| Premier League | Sint Maarten | 1ª | 5 | 1 | https://en.wikipedia.org/wiki/Sint_Maarten_Premier_League |
+| Segunda División | Venezuela | 2ª | 17 | 3 | https://es.wikipedia.org/wiki/Segunda_División_de_Venezuela_2026 |
+
+**Total: 12 ligas, 192 clubes.**
+
+#### Bonaire · Bonaire League (11 clubes)
+
+Bonaire League: 11 equipos, 3 ruedas.
+
+Arriba Perú · Atlétiko Flamingo · Atlétiko Tera Corá · Independiente Bonaire · SV Real Rincon · SV Estrellas · SV Juventus · SV Uruguay · SV Vespo · SV Vitesse · SV Young Boys
+
+Fichas de los clubes (escudo, estadio, colores): Arriba_Perú, Atlétiko_Tera_Corá, Independiente_Bonaire, SV_Atlétiko_Flamingo, SV_Estrellas, SV_Juventus, SV_Real_Rincon, SV_Uruguay, SV_Vitesse, SV_Young_Boys, Vespo (en.wikipedia.org/wiki/…)
+
+#### Ecuador · Serie B (12 clubes)
+
+Serie B: 12 equipos, 3 ruedas. En el juego suben 2 directo y bajan 2 de la primera división (cupos de la primera del juego o de la fuente). Formato real: ver la fuente. Sin descensos a la tercera (no está cargada). Suben 2 y bajan 2 de la LigaPro Serie A.
+
+22 de Julio F. C. (Esmeraldas) · 9 de Octubre (La Troncal) · Atlético F. C. · Cuenca Juniors (Cuenca) · Cumbayá Fútbol Club (Cayambe) · El Nacional · Gualaceo S. C. (Gualaceo) · Independiente Juniors (Sangolquí) · Liga de Portoviejo (Portoviejo) · San Antonio F.C (Ibarra) · Sociedad Deportivo Santo Domingo (Santo Domingo) · Vinotinto del Ecuador
+
+Fichas de los clubes (escudo, estadio, colores): es.wikipedia.org/wiki/22_de_Julio_Fútbol_Club, es.wikipedia.org/wiki/9_de_Octubre_Fútbol_Club, es.wikipedia.org/wiki/Atlético_Fútbol_Club_(Guayaquil), es.wikipedia.org/wiki/Club_Deportivo_Cuenca_Juniors, es.wikipedia.org/wiki/Club_Deportivo_El_Nacional, es.wikipedia.org/wiki/Club_Deportivo_Independiente_Juniors, es.wikipedia.org/wiki/Cumbayá_Fútbol_Club, es.wikipedia.org/wiki/Gualaceo_Sporting_Club, es.wikipedia.org/wiki/Liga_Deportiva_Universitaria_de_Portoviejo, es.wikipedia.org/wiki/San_Antonio_Fútbol_Club, es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo, es.wikipedia.org/wiki/Vinotinto_del_Ecuador_Fútbol_Club (en.wikipedia.org/wiki/…)
+
+#### El Salvador · Segunda División (24 clubes)
+
+Segunda División: 24 equipos, 1 ruedas. En el juego suben 0 directo y bajan 0 de la primera división (cupos de la primera del juego o de la fuente). Formato real: ver la fuente. Sin descensos a la tercera (no está cargada). Sin ascensos en el juego: en mayo de 2026 la FESFUT fusionó la segunda y la tercera y la fuente no precisa los cupos.
+
+Once Lobos (Santa Ana) · 11 Municipal (Ahuachapán) · Izalco (Sonsonate) · Nacional (Sonsonate) (Sonsonate) · Vendaval (San Salvador) · ADET (Sonsonate) · FORFUT (Cabañas) · El Roble (Cabañas) · Academia BP (La Libertad) · Pumas (San Salvador) · Fuerte Aguilares (San Salvador) · Marte Soyapango (San Salvador) · El Vencedor (Usulután) · Orión (Usulután) · Sal Y Mar (La Unión) · Independiente F.C. (San Vicente) · Olímpico Litoral (La Unión) · Audaz (San Vicente) · San Rafael Obrajuelo (San Salvador) · CD Neo Pipil (La Paz) · San Marcos (Usulután) (Usulután) · Dragón (San Miguel) · SESA (San Vicente) · Tenancingo (Cuscatlán)
+
+Fichas de los clubes (escudo, estadio, colores): es.wikipedia.org/wiki/A.D._San_Rafael_Obrajuelo, es.wikipedia.org/wiki/ADET_-_Aruba_FC, es.wikipedia.org/wiki/Academia_BP, es.wikipedia.org/wiki/Asociacion_Deportiva_Tenancingo, es.wikipedia.org/wiki/Asociación_Deportiva_FORFUT, es.wikipedia.org/wiki/Asociación_Deportiva_Izalco, es.wikipedia.org/wiki/Asociación_Deportiva_SESA, es.wikipedia.org/wiki/C.D._Olímpico_Litoral, es.wikipedia.org/wiki/C.D._San_Marcos_de_Jiquilisco, es.wikipedia.org/wiki/CD_Neo_Pipil, es.wikipedia.org/wiki/Club_Deportivo_11_Municipal, es.wikipedia.org/wiki/Club_Deportivo_Audaz, es.wikipedia.org/wiki/Club_Deportivo_Dragón, es.wikipedia.org/wiki/Club_Deportivo_El_Roble, es.wikipedia.org/wiki/Club_Deportivo_El_Vencedor, es.wikipedia.org/wiki/Club_Deportivo_Fuerte_Aguilares, es.wikipedia.org/wiki/Club_Deportivo_Marte_Soyapango, es.wikipedia.org/wiki/Club_Deportivo_Once_Lobos, es.wikipedia.org/wiki/Club_Deportivo_Universidad_de_El_Salvador, es.wikipedia.org/wiki/Club_Social_Independiente, es.wikipedia.org/wiki/Club_Social_y_Deportivo_Vendaval, es.wikipedia.org/wiki/Nacional_FC_(El_Salvador), es.wikipedia.org/wiki/Orión_Fútbol_Club_(El_Salvador), es.wikipedia.org/wiki/Sal_Y_Mar_C.D. (en.wikipedia.org/wiki/…)
+
+#### Estados Unidos · USL Championship (25 clubes)
+
+USL Championship: 25 equipos, 1 ruedas. En el juego suben 0 directo y bajan 0 de la primera división (cupos de la primera del juego o de la fuente). Formato real: ver la fuente. Sin descensos a la tercera (no está cargada). Liga cerrada: no hay ascensos ni descensos con la MLS.
+
+Birmingham Legion FC (47,000) · Brooklyn FC (7,000) · Charleston Battery (5,000) · Colorado Springs Switchbacks FC (8,000) · Detroit City FC (7,933) · El Paso Locomotive FC (9,500) · FC Tulsa (7,833) · Hartford Athletic (5,500) · Indy Eleven (10,524) · Las Vegas Lights FC (9,334) · Lexington SC (7,500) · Loudoun United FC (5,000) · Louisville City FC (15,304) · Miami FC (25,000) · Monterey Bay FC (6,000) · New Mexico United (13,500) · Oakland Roots SC (53,200 (15,000)) · Orange County SC (5,000) · Phoenix Rising FC (10,000) · Pittsburgh Riverhounds SC (5,000) · Rhode Island FC (10,500) · Sacramento Republic FC (11,569) · San Antonio FC (8,296) · Sporting Club Jacksonville (12,000) · Tampa Bay Rowdies (7,227)
+
+Fichas de los clubes (escudo, estadio, colores): Birmingham_Legion_FC, Brooklyn_FC_(2026), Charleston_Battery, Colorado_Springs_Switchbacks_FC, Detroit_City_FC, El_Paso_Locomotive_FC, FC_Tulsa, Hartford_Athletic, Indy_Eleven, Las_Vegas_Lights_FC, Lexington_SC, Loudoun_United_FC, Louisville_City_FC, Miami_FC, Monterey_Bay_FC, New_Mexico_United, Oakland_Roots_SC, Orange_County_SC, Phoenix_Rising_FC, Pittsburgh_Riverhounds_SC, Rhode_Island_FC, Sacramento_Republic_FC, San_Antonio_FC, Sporting_Club_Jacksonville, Tampa_Bay_Rowdies (en.wikipedia.org/wiki/…)
+
+#### Guatemala · Primera División (20 clubes)
+
+Primera División: 20 equipos, 1 ruedas. En el juego suben 0 directo y 1 por playoff y bajan 0 de la primera división (cupos de la primera del juego o de la fuente). Formato real: ver la fuente. Sin descensos a la tercera (no está cargada). Real: Apertura y Clausura con dos series de ascenso; en el juego, una tabla a una rueda y dos series (1º-4º y 2º-3º).
+
+CSD Amatitlán (Amatitlán, Guatemala) · Coatepeque (Coatepeque, Quetzaltenango) · Marquense (San Marcos, San Marcos) · Nueva Concepción (Nueva Concepción, Escuintla) · Puerto San José (Puerto San José, Escuintla) · Quiché (Santa Cruz del Quiché, Quiché) · C. D. Iztapa (Puerto de Iztapa) · San Pedro (San Pedro Sacatepéquez, San Marcos) · Sololá (Sololá, Sololá) · Suchitepéquez (Mazatenango, Suchitepéquez) · Guatemala AFF (Ciudad de Guatemala) · Barberena (Barberena, Santa Rosa) · Chimaltenango (Chimaltenango, Chimaltenango) · Juventud Pinulteca (San José Pinula, Guatemala) · Deportivo Carchá (Carchá, Alta Verapaz) · Sacachispas (Chiquimula, Chiquimula) (Chiquimula, Chiquimula) · Sanarate (Sanarate, El Progreso) · San Benito (San Benito, Petén) · Universidad SC (Ciudad de Guatemala) · Zacapa (Zacapa, Zacapa)
+
+Fichas de los clubes (escudo, estadio, colores): es.wikipedia.org/wiki/Aurora_FC, es.wikipedia.org/wiki/Barberena_Fútbol_Club, es.wikipedia.org/wiki/C.S.D._Sacachispas, es.wikipedia.org/wiki/CSD_Amatitlán, es.wikipedia.org/wiki/CSD_Suchitepequez, es.wikipedia.org/wiki/Club_Deportivo_Marquense, es.wikipedia.org/wiki/Club_Deportivo_Nueva_Concepción, es.wikipedia.org/wiki/Club_Social_y_Deportivo_Carchá, es.wikipedia.org/wiki/Club_Social_y_Deportivo_Puerto_San_José, es.wikipedia.org/wiki/Club_Social_y_Deportivo_Zacapa, es.wikipedia.org/wiki/Coatepeque_Fútbol_Club, es.wikipedia.org/wiki/Deportivo_Iztapa, es.wikipedia.org/wiki/Deportivo_San_Pedro, es.wikipedia.org/wiki/Fútbol_Club_Chimaltenango, es.wikipedia.org/wiki/Juventud_Pinulteca_Fútbol_Club, es.wikipedia.org/wiki/Quiché, es.wikipedia.org/wiki/San_Benito_Fútbol_Club, es.wikipedia.org/wiki/Sanarate_Fútbol_Club, es.wikipedia.org/wiki/Sololá_Fútbol_Club, es.wikipedia.org/wiki/Universidad_de_San_Carlos_Club_de_Fútbol (en.wikipedia.org/wiki/…)
+
+#### Nicaragua · Liga de Ascenso (14 clubes)
+
+Liga de Ascenso: 14 equipos, dos ruedas. En el juego suben 1 directo y 1 por playoff y bajan 0 de la primera división (cupos de la primera del juego o de la fuente). Formato real: ver la fuente. Sin descensos a la tercera (no está cargada). Lista de clubes 2025/26. Baja el último de la Liga Primera; sube el 1º y el 2º juega el repechaje con el penúltimo.
+
+San Marcos (Nicaragua) · Juventus FC · Blancos FC · Chinandega · CD Ocotal · Matiguás · FC Estelí · CD Junior · Pumas Darío · Managua · El Rama · Deportivo Masaya · Río Blanco · Masaya
+
+Fichas de los clubes (escudo, estadio, colores): es.wikipedia.org/wiki/Chinandega, es.wikipedia.org/wiki/Ciudad_Darío, es.wikipedia.org/wiki/Deportivo_Masaya, es.wikipedia.org/wiki/Deportivo_Ocotal, es.wikipedia.org/wiki/El_Rama, es.wikipedia.org/wiki/FC_Estelí, es.wikipedia.org/wiki/Junior_de_Managua, es.wikipedia.org/wiki/Juventus_de_Managua, es.wikipedia.org/wiki/Managua, es.wikipedia.org/wiki/Masaya, es.wikipedia.org/wiki/Matiguás, es.wikipedia.org/wiki/Río_Blanco_(Nicaragua), es.wikipedia.org/wiki/San_Marcos_(Nicaragua), es.wikipedia.org/wiki/Villa_El_Carmen (en.wikipedia.org/wiki/…)
+
+#### Panamá · Liga Prom (22 clubes)
+
+Liga Prom: 22 equipos, 1 ruedas. En el juego suben 0 directo y bajan 0 de la primera división (cupos de la primera del juego o de la fuente). Formato real: ver la fuente. Sin descensos a la tercera (no está cargada). Sin ascensos en el juego: la fuente no precisa los cupos con la Liga Panameña.
+
+Academy Champions (Colón, Colón) · Águilas de la U (Ciudad de Panamá, Panamá) · Alianza U-20 (Juan Díaz, Panamá) · Árabe Unido U-20 (Colón, Colón) · Atlético Chiriquí (David, Chiriquí) · Atlético Nacional (Juan Díaz, Panamá) (Juan Díaz, Panamá) · Bocas FC (Changuinola, Bocas del Toro) · Colón C-3 FC (Colón, Colón) · Panama City FC (Ciudad de Panamá, Panamá) · Potros del Este U-20 (Pacora, Panamá) · Herrera "B" (Chitré, Herrera) · Independiente U-20 (La Chorrera, Panamá Oeste) · Mario Méndez (David, Chiriquí) · Plaza Amador U-20 (El Chorrillo, Panamá) · Panamá Oeste (Capira, Panamá Oeste) · San Martín (San Martín, Panamá) · San Miguelito (San Miguelito, Panamá) · Tauro (Pedregal, Panamá) · UDELAS FC (San Miguelito, Panamá) · UMECIT (Villa Zaita, Panamá) · Unión Coclé (Penonomé, Coclé) · Universidad Latina (Penonomé, Coclé)
+
+Fichas de los clubes (escudo, estadio, colores): es.wikipedia.org/wiki/Alianza_Fútbol_Club_II_(Panamá), es.wikipedia.org/wiki/Atlético_Chiriquí, es.wikipedia.org/wiki/Champions_FC_Academy, es.wikipedia.org/wiki/Club_Atlético_Independiente_de_La_Chorrera, es.wikipedia.org/wiki/Club_Deportivo_Bocas_Fútbol_Club, es.wikipedia.org/wiki/Club_Deportivo_Plaza_Amador, es.wikipedia.org/wiki/Club_Deportivo_Universitario_(Panamá), es.wikipedia.org/wiki/Colón_C-3_Fútbol_Club, es.wikipedia.org/wiki/Costa_del_Este_FC, es.wikipedia.org/wiki/Herrera_FC, es.wikipedia.org/wiki/Mario_Méndez_FC, es.wikipedia.org/wiki/Panama_City_Fútbol_Club, es.wikipedia.org/wiki/SD_Atlético_Nacional, es.wikipedia.org/wiki/SD_Panamá_Oeste, es.wikipedia.org/wiki/San_Antonio_Fútbol_Club_(Panamá), es.wikipedia.org/wiki/San_Martín_FC, es.wikipedia.org/wiki/Sporting_San_Miguelito, es.wikipedia.org/wiki/Tauro_FC, es.wikipedia.org/wiki/UDELAS_Fútbol_Club, es.wikipedia.org/wiki/Umecit_Fútbol_Club, es.wikipedia.org/wiki/Águilas_de_la_U, es.wikipedia.org/wiki/Árabe_Unido (en.wikipedia.org/wiki/…)
+
+#### Paraguay · División Intermedia (16 clubes)
+
+División Intermedia: 16 equipos, dos ruedas. En el juego suben 2 directo y bajan 2 de la primera división (cupos de la primera del juego o de la fuente). Formato real: ver la fuente. Sin descensos a la tercera (no está cargada). Suben el campeón y el subcampeón; bajan 2 de la Primera.
+
+Deportivo Santaní (San Estanislao) · General Caballero (JLM) (Juan León Mallorquín) · 12 de Junio (Villa Hayes) · Paraguarí (Carapeguá) · Sol de América (Villa Elisa) (Villa Elisa) · Independiente (CG) (Asunción) · Sportivo Carapeguá (Carapeguá) · Resistencia (Asunción) · Benjamín Aceval (Villa Hayes) · Deportivo Capiatá (Capiatá) · Tembetary (Villa Elisa) · Fernando de la Mora (Asunción) · 3 de Noviembre (Asunción) · Guaireña (Villarrica) · Tacuary (Asunción) · Encarnación (Encarnación)
+
+Fichas de los clubes (escudo, estadio, colores): Club_12_de_Junio, Club_3_de_Noviembre, Club_Atlético_Tembetary, Club_Dr._Benjamín_Aceval, Club_Fernando_de_la_Mora, Club_General_Caballero_(Juan_León_Mallorquín), Club_Sol_de_América, Club_Sportivo_Carapeguá, Deportivo_Capiatá, Deportivo_Santaní, Encarnación_F.C., Guaireña_F.C., Independiente_F.B.C., Paraguarí_Atlético_Club, Resistencia_S.C., Tacuary (en.wikipedia.org/wiki/…)
+
+#### Perú · Liga 2 (18 clubes)
+
+Liga 2: 18 equipos, dos ruedas. En el juego suben 1 directo y 1 por playoff y bajan 3 de la primera división (cupos de la primera del juego o de la fuente). Formato real: ver la fuente. Sin descensos a la tercera (no está cargada). Real: dos grupos y fases; en el juego, una tabla. Sube el 1º y el ganador de un repechaje del 2º al 5º; bajan 2 de la Liga 1.
+
+Academia Cantolao (Callao) · ADA (Jaén) · Alianza Universidad (Huánuco) · Ayacucho (Ayacucho) · Bentín Tacna Heroica (Tacna) · Binacional (Juliaca) · Carlos A. Mannucci (Trujillo) · Comerciantes (Iquitos) · Deportivo Llacuabamba (Huamachuco) · Estudiantil CNI (Iquitos) · Pirata (Chongoyape) · San Marcos (Huaraz) · Santos (Nazca) (Nazca) · Sport Huancayo (Huancayo) · Unión Comercio (Tarapoto) · Unión Minas (Cerro de Pasco) · Universidad César Vallejo (Trujillo) · Universidad San Martín (Lima)
+
+Fichas de los clubes (escudo, estadio, colores): AD_Comerciantes_FC, Academia_Deportiva_Cantolao, Alianza_Universidad, Asociación_Deportiva_Agropecuaria, Ayacucho_FC, Bentín_Tacna_Heroica, Carlos_A._Mannucci, Club_Deportivo_Universidad_César_Vallejo, Club_Deportivo_Universidad_de_San_Martín_de_Porres, Deportivo_Binacional_FC, Deportivo_Llacuabamba, Estudiantil_CNI, FC_San_Marcos_de_Huari, Molinos_El_Pirata, Santos_de_Nasca, Sport_Huancayo, Unión_Comercio, Unión_Minas (en.wikipedia.org/wiki/…)
+
+#### San Martín · Senior League (8 clubes)
+
+Senior League: 8 equipos, 4 ruedas.
+
+Orléans Attackers (Quartier-d'Orleans) · Saint-Louis Stars (Sandy Ground) · Concordia (Marigot) · Flamingo (Quartier-d'Orleans) · FC Marigot (Sandy Ground) · Junior Stars (Marigot) · United Stars (Grand Case) · Juventus de Saint-Martin (Sandy Ground)
+
+Fichas de los clubes (escudo, estadio, colores): ASC_St._Louis_Stars, FC_Concordia_(Saint_Martin), FC_Flamingo, FC_Marigot, Junior_Stars_FC, Juventus_de_Saint-Martin, Orléans_Attackers, United_Stars_FC (en.wikipedia.org/wiki/…)
+
+#### Sint Maarten · Premier League (5 clubes)
+
+Premier League: 5 equipos, 4 ruedas.
+
+Reggae Lions · Soualiga · Flames United · 758 Boyz · SCSA Eagles
+
+Fichas de los clubes (escudo, estadio, colores): 758_Boyz_SC, FC_Soualiga, Flames_United_SC, Reggae_Lions, SCSA_Eagles (en.wikipedia.org/wiki/…)
+
+#### Venezuela · Segunda División (17 clubes)
+
+Segunda División: 17 equipos, dos ruedas. En el juego suben 1 directo y bajan 0 de la primera división (cupos de la primera del juego o de la fuente). Formato real: ver la fuente. Sin descensos a la tercera (no está cargada). Real: torneos cortos por grupos y una final absoluta; en el juego, una tabla: sube el 1º y baja 1 de la Liga FUTVE.
+
+Atlético Ávila (Caracas) · Aragua (Maracay) · Bolívar (Ciudad Bolívar) (Ciudad Bolívar) · Deportivo Miranda (Caracas) · Dynamo Puerto (Puerto La Cruz) · Marítimo (La Guaira) (La Guaira) · Mineros de Guayana (Ciudad Guayana) · Monagas "B" (Maturín) · Puerto Cabello (Puerto Cabello) · Atlético Barinas (Barinas) · El Vigía (El Vigía) · Barquisimeto (Barquisimeto) · Deportivo Lara (Cabudare) · Real Frontera (San Cristóbal) · Ureña (Ureña) · Yaracuyanos (San Felipe) · Zamora "B" (Barinas)
+
+Fichas de los clubes (escudo, estadio, colores): es.wikipedia.org/wiki/Academia_Puerto_Cabello_Club_de_Fútbol, es.wikipedia.org/wiki/Aragua_Fútbol_Club, es.wikipedia.org/wiki/Asociación_Civil_Club_Deportivo_Mineros_de_Guayana, es.wikipedia.org/wiki/Asociación_Civil_Deportivo_Lara, es.wikipedia.org/wiki/Atlético_Ávila_Fútbol_Club, es.wikipedia.org/wiki/Barquisimeto_Sport_Club, es.wikipedia.org/wiki/Bolívar_Sports_Club, es.wikipedia.org/wiki/Club_Atlético_Barinas, es.wikipedia.org/wiki/Club_Sport_Marítimo_de_La_Guaira, es.wikipedia.org/wiki/Deportivo_Miranda_Fútbol_Club, es.wikipedia.org/wiki/Dynamo_Puerto_Fútbol_Club, es.wikipedia.org/wiki/Fundación_Atlético_El_Vigía_Fútbol_Club, es.wikipedia.org/wiki/Monagas_Sport_Club_"B", es.wikipedia.org/wiki/Real_Frontera_Sport_Club, es.wikipedia.org/wiki/Ureña_Sport_Club, es.wikipedia.org/wiki/Yaracuyanos_Fútbol_Club, es.wikipedia.org/wiki/Zamora_Fútbol_Club_"B" (en.wikipedia.org/wiki/…)
+
 
 ## Parte 3 · AFC
 
