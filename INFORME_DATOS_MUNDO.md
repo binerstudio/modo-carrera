@@ -34,7 +34,7 @@ Con tantas ligas no armé cada playoff a mano como en la etapa anterior: **la ca
 
 ### Fuentes
 - Lista de clubes, ciudad y estadio: página de la temporada en Wikipedia en inglés (o el artículo de la liga cuando no hay página de temporada), anotada abajo en cada liga; consultadas el 29/11/2026.
-- Escudo y colores: ficha de cada club en Wikipedia (la imagen se baja de Wikimedia y se achica a 64 px). Logos: ficha de cada liga (27 de 41). **Logos de las primeras divisiones que ya estaban en el juego**: 130 de 189, bajados de la ficha de cada liga en Wikipedia (data/logos-ligas.js); las demás no tienen logo en su ficha.
+- Escudo y colores: ficha de cada club en Wikipedia (la imagen se baja de Wikimedia y se achica a 64 px). Logos: ficha de cada liga (27 de 41). **Logos de las primeras divisiones que ya estaban en el juego**: 130 de 189, bajados de la ficha de cada liga en Wikipedia (data/logos-ligas.js); las demás no tienen logo en su ficha. **Escudos de los clubes de primera que ya estaban en el juego**: 1.429 escudos reales nuevos (assets/escudos/top, WebP 64 px, unos 6 MB en total pero cada uno se baja solo cuando aparece en pantalla; lista en data/escudos-top.js). Se sacaron de la ficha de cada club en la Wikipedia en inglés: el artículo se buscó en las listas «List of top-division football clubs in … countries». Los 30 clubes argentinos que ya tenían escudo propio no se tocaron. Los que no se pudieron emparejar con un artículo, o no tienen imagen en su ficha, siguen como antes (escudo en línea o iniciales).
 - Cupos de descenso de las primeras: los que ya tenía el juego (data/mundo.js).
 
 ### Ligas y clubes de la Parte 1
