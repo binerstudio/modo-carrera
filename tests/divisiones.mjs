@@ -78,7 +78,8 @@ window.__despues=function(A){const R=MC_DIVR,D=MC_DIVS,s=A.s,mal=[];const M=R.me
   if(!rg.liguilla)rg.inf.forEach(c=>{A.T[c].filter(n=>R.puede(n,lvSup,lvOf)).slice(0,R.subenDe(rg,c)).forEach(n=>{stats.subieron++;if(!enSup(n)&&!(R.club.get(n)||{}).b)mal.push(n+' debía subir desde '+c+' (puesto '+(A.T[c].indexOf(n)+1)+')')})});
   /* lo que entra y sale de cada nivel tiene que compensarse */
   const supAntes=new Set(rg.sup.flatMap(c=>A.M[c]));const supAhora=rg.sup.flatMap(c=>M[c]);const entraron=supAhora.filter(n=>!supAntes.has(n)).length,salieron=[...supAntes].filter(n=>!supAhora.includes(n)).length;
-  if(entraron!==salieron)mal.push(rg.sup.join('+')+': entraron '+entraron+' y salieron '+salieron)});
+  /* (en las categorías por afiliación el tamaño de cada una puede variar: ahí se controla el total del nivel, más arriba) */
+  if(entraron!==salieron&&!rg.sup.some(c=>R.divs[c]&&R.divs[c].af))mal.push(rg.sup.join('+')+': entraron '+entraron+' y salieron '+salieron)});
  const ll=(career.world.dvLog||[])[0];
  return{mal:mal.slice(0,20),nMal:mal.length,stats,pesoKB:Math.round(JSON.stringify(career).length/1024),dvKB:Math.round(JSON.stringify(career.world.dv||{}).length/1024*10)/10,
   movimientos:ll?ll.n:0,miClub:ll&&ll.mine,country:career.country,ligaOk:career.league?career.league.teams.length===(CLUBS[career.country]||[]).length&&career.league.teams.includes(career.club):'sin liga'}};`;
