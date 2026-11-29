@@ -82,6 +82,8 @@ function liguilla(teams,R0){const t=new Map(teams.map(n=>[n,{name:n,pts:0,dg:0,g
   A.gf+=s[0];B.gf+=s[1];A.dg+=s[0]-s[1];B.dg+=s[1]-s[0];if(s[0]>s[1])A.pts+=3;else if(s[0]<s[1])B.pts+=3;else{A.pts++;B.pts++}}
  return[...t.values()].sort((a,b)=>b.pts-a.pts||b.dg-a.dg||b.gf-a.gf||(window.mcTeamGRL(b.name)-window.mcTeamGRL(a.name)))}
 /* resuelve un país entero. Devuelve {mem: pertenencia nueva, mov:[[club,de,a,motivo]], llaves:[...]} */
+/* ascensos directos de un grupo (algunas ligas tienen cupos distintos por grupo, p. ej. Primera B Metro y Federal A) */
+function subenDe(rg,c){return rg.subenG&&rg.subenG[c]!=null?rg.subenG[c]:(rg.suben||0)}
 function resolverPais(pais,car,season,L,opts){opts=opts||{};const P=R.paises[pais];const reglas=(D.reglas||[]).filter(r=>r.pais===pais);
  const mem0=membership(car,season),mem={};for(const c in mem0)mem[c]=mem0[c].slice();
  const lvl={};P.niveles.forEach((cs,i)=>cs.forEach(c=>(mem0[c]||[]).forEach(n=>{lvl[n]=i+1})));
@@ -97,7 +99,7 @@ function resolverPais(pais,car,season,L,opts){opts=opts||{};const P=R.paises[pai
   if(rg.liguilla){const teams=[];inf.forEach(c=>ctx.elig(c).slice(0,rg.liguilla).forEach(r=>teams.push(r.name)));ctx.lig=liguilla(teams,R0).map(r=>r.name);
    llaves.push({tipo:'liguilla',nombre:rg.nombreLig||'Fase de ascenso',orden:ctx.lig});
    ctx.lig.filter(n=>puede(n,lvSup,lvOf)).slice(0,rg.suben||0).forEach(n=>up.push([n,inf.find(c=>mem0[c].includes(n)),'Ascenso (fase de ascenso)']))}
-  else inf.forEach(c=>ctx.elig(c).slice(0,rg.suben||0).forEach(r=>up.push([r.name,c,'Ascenso directo'])));
+  else inf.forEach(c=>ctx.elig(c).slice(0,subenDe(rg,c)).forEach(r=>up.push([r.name,c,'Ascenso directo'])));
   /* playoffs: cada llave da un ganador que juega arriba; los de arriba que pierden bajan */
   (rg.po||[]).forEach((po,pi)=>{const sl=po.s.map(x=>seed(x,ctx));const parts=sl.filter(Boolean);if(parts.length<2)return;
    const id='asc-'+sup[0]+'-'+inf[0]+'-'+pi;let w=null,jugada=false;
@@ -111,7 +113,7 @@ function resolverPais(pais,car,season,L,opts){opts=opts||{};const P=R.paises[pai
   down.forEach(([n,c,why])=>mueve(n,c,null,why));up.forEach(([n,c,why])=>mueve(n,c,null,why));
   const fill=(list,dests,why0)=>{list.forEach(([n,from,why])=>{const vac=dests.map(c=>({c,v:(R.base[c]||[]).length-mem[c].length}));
    /* preferencia: su grupo de origen en los datos, si está entre los destinos y tiene lugar */
-   const bc=baseCode(n);let tgt=vac.find(x=>x.c===bc&&x.v>0)||vac.filter(x=>x.v>0).sort((a,b)=>b.v-a.v)[0]||vac[0];
+   const bc=baseCode(n),af=(R.club.get(n)||{}).af;let tgt=vac.find(x=>x.c===bc&&x.v>0)||(af&&vac.filter(x=>x.v>0&&R.divs[x.c]&&R.divs[x.c].af===af).sort((a,b)=>b.v-a.v)[0])||vac.filter(x=>x.v>0).sort((a,b)=>b.v-a.v)[0]||vac[0];
    mem[tgt.c].push(n);const m=mov.find(x=>x[0]===n&&x[2]==null);if(m)m[2]=tgt.c})};
   fill(up,sup);fill(down,inf)});
  /* filiales: si el primer equipo quedó en la misma división (o abajo), la filial baja un escalón y sube el mejor de abajo */
@@ -123,7 +125,7 @@ function resolverPais(pais,car,season,L,opts){opts=opts||{};const P=R.paises[pai
   mov.push([n,from,cand.c,'Filial: su primer equipo juega en la misma división']);mov.push([cand.n,cand.c,from,'Ascenso por la baja de una filial']);lvNew[n]=lv+1;lvNew[cand.n]=lv}
  const own={};P.niveles.flat().forEach(c=>{own[c]=mem[c].sort((a,b)=>GI(a)-GI(b))});
  return{mem:own,mov,llaves}}
-R.resolverPais=resolverPais;
+R.resolverPais=resolverPais;R.subenDe=(rg,c)=>subenDe(rg,c);
 R.tabla=(code,season)=>{const c=CAR();return tablaDe(c,code,season==null?c.season:season,c&&c.league)};R.puede=puede;
 /* fin de temporada: todas las divisiones de todos los países */
 function resolverTodo(car,season,L,opts){const out={mem:{},mov:[],llaves:{}};for(const p in R.paises){const r=resolverPais(p,car,season,L,opts);Object.assign(out.mem,r.mem);out.mov.push(...r.mov);out.llaves[p]=r.llaves}return out}
@@ -171,14 +173,14 @@ window.MC_COMPS.push({pending(){return null},record(){},tick(c){try{crearPlayoff
 /* ---- zonas de la tabla (ascenso / playoff / descenso) ---- */
 window.mcDivZone=function(L,i,n){const code=R.key2code[L.country];if(!code)return null;const pais=R.paisDe(L.country);const reglas=(D.reglas||[]).filter(r=>r.pais===pais);if(!reglas.length)return null;
  if(L.fmt&&L.fmt.apcl)return null;let z='';const ref=(s,c)=>{if(!s)return-1;const [cc,p]=s.split(':');return(cc===c||(cc.endsWith('*')&&c.startsWith(cc.slice(0,-1))))?(+p)-1:-1};
- reglas.forEach(rg=>{if(rg.inf.includes(code)){if(i<(rg.liguilla||rg.suben||0))z='po';else if((rg.po||[]).some(po=>po.s.some(s=>ref(s,code)===i)))z='po'}
+ reglas.forEach(rg=>{if(rg.inf.includes(code)){if(i<(rg.liguilla||subenDe(rg,code)))z='po';else if((rg.po||[]).some(po=>po.s.some(s=>ref(s,code)===i)))z='po'}
   if(rg.sup.includes(code)){if(i>=n-(rg.bajan||0))z='rel';else if((rg.po||[]).some(po=>po.s.some(s=>ref(s,code)===i)))z='rel'}});
  return z};
 
 /* texto de ascensos y descensos para la tabla */
 window.mcDivNota=function(key){const code=R.key2code[key];if(!code)return null;const pais=R.paisDe(key);const rs=(D.reglas||[]).filter(r=>r.pais===pais);if(!rs.length)return null;
  const t=[];const nm=c=>R.divs[c]?R.divs[c].n:(LEAGUES[R.code2key[c]]||{}).nombre;
- rs.forEach(rg=>{if(rg.inf.includes(code))t.push(`Ascenso a ${nm(rg.sup[0])}: ${rg.liguilla?'fase de ascenso entre los '+rg.liguilla+' primeros de cada serie, suben '+rg.suben:(rg.suben||0)+' directo'+(rg.inf.length>1?' por grupo':'')}${(rg.po||[]).length?' + '+rg.po.map(p=>p.n).join(' / '):''}.`);
+ rs.forEach(rg=>{if(rg.inf.includes(code))t.push(`Ascenso a ${nm(rg.sup[0])}: ${rg.liguilla?'fase de ascenso entre los '+rg.liguilla+' primeros de cada serie, suben '+rg.suben:subenDe(rg,code)+' directo'+(rg.inf.length>1&&!rg.subenG?' por grupo':'')}${(rg.po||[]).length?' + '+rg.po.map(p=>p.n).join(' / '):''}.`);
   if(rg.sup.includes(code))t.push(`Descenso a ${nm(rg.inf[0])}: ${rg.bajan} directo${rg.sup.length>1?' por grupo':''}${(rg.po||[]).some(p=>p.s.some(s=>s&&s.split(':')[0]===code))?' + playoff':''}.`)});
  if(!rs.some(rg=>rg.sup.includes(code)))t.push('Sin descensos: la división de abajo no está cargada en el juego.');
  const d=R.divs[code];return t.join(' ')+(d&&d.formato?' Formato real: '+d.formato:'')+' Zona verde: ascenso o playoff de ascenso; roja: descenso o playoff de permanencia.'};

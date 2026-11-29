@@ -16,7 +16,7 @@ let gi=0;
 /* primero las primeras divisiones (orden global estable para los clubes) */
 for(const c in R.tops){(CLUBS[R.tops[c]]||[]).forEach(n=>{if(!R.club.has(n))R.club.set(n,{code:c,i:gi++,top:1})})}
 D.divs.forEach(d=>{R.divs[d.c]=d;R.byKey[d.k]=d;R.code2key[d.c]=d.k;R.key2code[d.k]=d.c;
- d.t.forEach(t=>{const x=t[6]||{};R.club.set(t[0],{code:d.c,i:gi++,ciudad:t[1]||'',estadio:t[2]||'',cap:+t[3]||0,col:t[4]||'',esc:t[5]||0,b:x.b||null,max:x.max||0,u23:!!x.u23,f:d.f})})});
+ d.t.forEach(t=>{const x=t[6]||{};R.club.set(t[0],{code:d.c,i:gi++,ciudad:t[1]||'',estadio:t[2]||'',cap:+t[3]||0,col:t[4]||'',esc:t[5]||0,b:x.b||null,max:x.max||0,u23:!!x.u23,af:x.af||d.af||'',f:d.f})})});
 /* niveles por país: [[códigos nivel 1],[nivel 2]...] */
 for(const c in R.tops){const p=R.tops[c];R.paises[p]={top:c,niveles:[[c]]}}
 D.divs.forEach(d=>{const P=R.paises[d.p];if(!P)return;(P.niveles[d.lv-1]=P.niveles[d.lv-1]||[]).push(d.c)});
