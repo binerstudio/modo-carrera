@@ -1,4 +1,4 @@
-MODO CARRERA 12.11.0 · ETAPA DE DATOS MUNDO, PARTE 1: UEFA (todo lo anterior se conserva)
+MODO CARRERA 12.11.0 · ETAPA DE DATOS MUNDO: UEFA, AMÉRICA, ASIA Y ÁFRICA (todo lo anterior se conserva)
 ==========================================================================================
 Detalle y fuentes: INFORME_DATOS_MUNDO.md
 - 3 primeras divisiones nuevas (Estonia, Macedonia del Norte y Moldavia) y 36 segundas divisiones de Europa:
@@ -9,6 +9,8 @@ Detalle y fuentes: INFORME_DATOS_MUNDO.md
 - Parte 3 (AFC): 7 primeras nuevas (Corea del Sur, Jordania, Siria, Líbano, Afganistán, Sri Lanka, Yemen) y 13 segundas
   profesionales (Japón, Corea, China, Arabia Saudita, Irán, Uzbekistán, Tailandia, Vietnam, Indonesia, India, Kuwait,
   Camboya, Bangladesh): 268 clubes. Escudos reales de 1.429 clubes de primera que no tenían.
+- Parte 4 (CAF y OFC): 2 primeras nuevas (Senegal, Túnez) y 4 segundas profesionales (Egipto, Marruecos, Sudáfrica,
+  Túnez en dos grupos): 109 clubes. Oceanía no suma ligas (todas sus primeras ya estaban; no hay segundas profesionales).
 - Al abrir la 12.11.0 se hace la copia automática "Antes de actualizar a la versión 12.11.0".
 
 MODO CARRERA 12.10.0 · ETAPA DE DATOS: LIGAS DE ASCENSO DE EUROPA Y AMÉRICA (todo lo anterior se conserva)

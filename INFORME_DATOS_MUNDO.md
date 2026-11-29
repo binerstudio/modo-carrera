@@ -766,6 +766,100 @@ Al-Shaab Hadramaut (Mukalla) · Al-Tadamun Hadramaut (Mukalla) · Al Sadd (Marib
 
 Fichas de los clubes (escudo, estadio, colores): Ahli_Sanaa_Club, Al-Oruba_(Zabid), Al-Shaab_Hadramaut, Al-Tadamun_Hadramaut, Al-Wehda_SCC_(Sanaa), Al-Yarmuk, Al_Hilal_Al_Sahili, Al_Ittihad_SCC_(Ibb), Al_Mukalla, Al_Sadd, Fahman_SCC, Ittihad_Hadramout, Salam_Al-Gharfa, Shabab_Al_Bayda (en.wikipedia.org/wiki/…)
 
-## Parte 4 · CAF y OFC
+## Parte 4 · CAF (África) y OFC (Oceanía) — explicación corta
 
-Pendiente.
+Sumé **2 primeras divisiones que no estaban** (Senegal y Túnez) y **4 segundas divisiones profesionales** (Egipto, Marruecos, Sudáfrica y Túnez, esta última en dos grupos): **7 ligas y 109 clubes reales**, con planteles **generados** (25 por club, marcados "generado", nivel acorde a la liga) y escudo real (44) o genérico (65). Las segundas se bajan por demanda (`data/mundo/caf.js`, 9 KB); las primeras nuevas, al abrir. Senegal y Túnez entran solos en las copas de la CAF del juego, según el ranking de países que ya tenía. Los jugadores que ya estaban no se tocaron.
+
+**Ascensos y descensos**:
+- Túnez: sube el ganador de cada grupo y los dos segundos juegan un playoff ida y vuelta por el tercer ascenso; bajan 3 de la Ligue 1.
+- Egipto y Marruecos: suben 2 y bajan 2. Sudáfrica: sube el campeón y el 2º y el 3º juegan un playoff por el segundo ascenso; bajan 2.
+- Los playoffs reales con equipos de la primera o con más clubes se simplificaron (anotado en cada liga).
+
+**Oceanía (OFC)**: no sumé nada. Todas las primeras de la OFC ya estaban en el juego y ningún país tiene una segunda división profesional (la de Nueva Zelanda es la National League, que ya es la primera; la Senior League de Fiyi es amateur; Papúa Nueva Guinea solo tiene su primera).
+
+### Temporada
+2026/27, salvo **Senegal y Egipto**: lista 2025/26 (la más nueva publicada en la fuente).
+
+### Qué quedó afuera
+- **Primeras sin lista de clubes vigente en la fuente**: Libia (la última es de 2023/24), Congo, Liberia, Níger (2021/22) y Yibuti (2022/23).
+- **Segundas que la fuente no describe como profesionales o sin lista vigente**: Argelia (la organiza la liga nacional amateur), Nigeria, Ghana, Kenia, Tanzania, Senegal, Costa de Marfil, Camerún, RD Congo, Zambia, Zimbabue, Uganda (profesional, pero sin lista de clubes vigente), Angola, Sudán, Etiopía, Ruanda, Malí, Burkina Faso, Guinea, Benín, Mozambique, Namibia, Botsuana (dividida en Norte y Sur, sin lista vigente), Malaui, Libia y el resto.
+- **Asyut Petroleum** (Egipto) ya está en la primera del juego: no se repitió en la segunda.
+- **Escudos**: muchos clubes de estas ligas no tienen artículo o imagen en la Wikipedia en inglés (Túnez 2ª: 4 de 28, Senegal 5 de 16, Egipto 7 de 17, Marruecos 7 de 16): el resto va con escudo genérico. En la segunda de Túnez, 16 clubes solo tienen artículo en francés o árabe: no se bajó su ficha y quedan con escudo genérico y sin estadio (17 de 28 sin estadio cargado). **Logos de liga**: 3 de 6 (Senegal, Egipto y Marruecos no tienen logo en su ficha).
+
+### Pruebas de la Parte 4 (corridas a mano)
+
+PRUEBAS_CAF
+
+### Fuentes
+- Lista de clubes: la página de la temporada (o la sección de clubes del artículo de la liga) en la Wikipedia en inglés, anotada abajo por liga. Estadio, ciudad, capacidad, colores y escudo: la ficha de cada club (fuente por club en `data/mundo/caf.js` y `primeras.js`).
+- Qué segundas son profesionales: el primer párrafo del artículo de cada liga en Wikipedia, o que la organice la liga profesional del país (LNFP en Marruecos, Ligue Nationale de Football Professionnel en Túnez, PSL en Sudáfrica; en Egipto se la llama "Liga de Profesionales").
+
+### Ligas y clubes de la Parte 4
+
+| Liga | País | Nivel | Clubes | Escudos reales | Fuente de la lista |
+|---|---|---|---|---|---|
+| Segunda División A de Egipto | Egipto | 2ª | 17 | 7 | https://en.wikipedia.org/wiki/Egyptian_Second_Division_A |
+| Botola Pro 2 | Marruecos | 2ª | 16 | 7 | https://en.wikipedia.org/wiki/2026–27_Botola_Pro_2 |
+| Ligue 1 de Senegal | Senegal | 1ª | 16 | 5 | https://en.wikipedia.org/wiki/2025–26_Ligue_1_(Senegal) |
+| Motsepe Foundation Championship | Sudáfrica | 2ª | 16 | 8 | https://en.wikipedia.org/wiki/2026–27_National_First_Division |
+| Ligue Professionnelle 1 | Túnez | 1ª | 16 | 13 | https://en.wikipedia.org/wiki/2026–27_Tunisian_Ligue_Professionnelle_1 |
+| Ligue Professionnelle 2 (grupo) | Túnez | 2ª | 14 | 2 | https://en.wikipedia.org/wiki/2026–27_Tunisian_Ligue_Professionnelle_2 |
+| Ligue Professionnelle 2 (grupo) | Túnez | 2ª | 14 | 2 | https://en.wikipedia.org/wiki/2026–27_Tunisian_Ligue_Professionnelle_2 |
+
+**Total: 7 ligas, 109 clubes.**
+
+#### Egipto · Segunda División A de Egipto (17 clubes)
+
+Segunda División A de Egipto: 17 equipos, dos ruedas. En el juego suben 2 directo y bajan 2 de la primera división (cupos de la primera del juego o de la fuente). Formato real: ver la fuente. Sin descensos a la tercera (no está cargada). Lista de clubes 2025/26 (la más nueva publicada). Suben 2 y bajan 2 de la primera del juego (real: suben 3 de una primera más grande).
+
+Abou Qir Fertilizers SC · Aswan FC · Baladiyyat Al Mehalla · Dayrout SC · El Mansoura · El Dakhleya SC · El Sekka · El Entag El Harby · FC Masar · La Viena FC · Maleyat Kafr El Zayat · Olympic El Qanah · Proxy · Raya Ghazl · Tanta SC · Telephonat Beni Suef SC · Tersana
+
+Fichas de los clubes (escudo, estadio, colores): Abou_Qir_Fertilizers_SC, Aswan_FC, Baladiyat_El_Mahalla_SC, Dayrout_SC, El_Dakhleya_SC, El_Entag_El_Harby_SC, El_Mansoura_SC, El_Qanah_FC, El_Sekka_El_Hadid_SC, FC_Masar, La_Viena_FC, Maleyat_Kafr_El_Zayat_SC, Proxy_FC, Raya_Ghazl_Kafr_El_Dawar_SC, Tanta_SC, Telephonat_Beni_Suef_SC, Tersana (en.wikipedia.org/wiki/…)
+
+#### Marruecos · Botola Pro 2 (16 clubes)
+
+Botola Pro 2: 16 equipos, dos ruedas. En el juego suben 2 directo y bajan 2 de la primera división (cupos de la primera del juego o de la fuente). Formato real: ver la fuente. Sin descensos a la tercera (no está cargada). Suben 2 y bajan 2 de la Botola Pro (real: además hay un playoff del 3º y 4º).
+
+Olympic Dcheira (Dcheira) · IZ Khemisset (Khemisset) · Wydad Fez (Fez) · US Yacoub Mansour (Rabat) · Stade Marocain (Rabat) · USM Oujda (Oujda) · OC Khouribga (Khouribga) · Kenitra AC (Kenitra) · OC Safi (Safi) · Mouloudia Oujda · JS Massira (Laayoune) · CJ Ben Guerir (Ben Guerir) · JS Soualem (Soualem) · US Boujaâd (Bejaad) · CA Khenifra (Khenifra) · SCC Mohammedia (Mohammedia)
+
+Fichas de los clubes (escudo, estadio, colores): Chabab_Atlas_Khénifra, Chabab_Mohammédia, Club_Jeunesse_Ben_Guerir, Ittihad_Khemisset, JS_Massira, JS_Soualem, Kenitra_AC, Mouloudia_Oujda, Olympic_Dcheira, Olympic_Safi, Olympique_Khouribga, Stade_Marocain, USM_Oujda, US_Boujaâd, US_Yacoub_El_Mansour, Wydad_Fès (en.wikipedia.org/wiki/…)
+
+#### Senegal · Ligue 1 de Senegal (16 clubes)
+
+Ligue 1 de Senegal: 16 equipos, 2 ruedas. Lista de clubes 2025/26 (la más nueva publicada). Ida y vuelta.
+
+AJEL de Rufisque · ASC Camberene · ASC Linguere · ASC HLM · ASC Jaraaf · ASC SONACOS · AS Dakar Sacré-Cœur · AS Pikine · Casa Sports · Génération Foot · Guediawaye FC · Stade de Mbour · Teungueth FC · US Goree · US Ouakam · Wally Daan FC
+
+Fichas de los clubes (escudo, estadio, colores): AJEL_de_Rufisque, ASC_Camberene, ASC_HLM, ASC_Jaraaf, ASC_Linguere, ASC_SONACOS, AS_Dakar_Sacré-Cœur, AS_Pikine, Casa_Sports, Guediawaye_FC, Génération_Foot, Stade_de_Mbour, Teungueth_FC, US_Goree, US_Ouakam, Wally_Daan_FC (en.wikipedia.org/wiki/…)
+
+#### Sudáfrica · Motsepe Foundation Championship (16 clubes)
+
+Motsepe Foundation Championship: 16 equipos, dos ruedas. En el juego suben 1 directo y 1 por playoff y bajan 2 de la primera división (cupos de la primera del juego o de la fuente). Formato real: ver la fuente. Sin descensos a la tercera (no está cargada). Sube el campeón y el 2º y el 3º juegan un playoff por el segundo ascenso (real: el playoff incluye al 15º de la primera); bajan 2 de la primera.
+
+Lerumo Lions F.C. · Real Native F.C. · Magesi F.C. · Cape Town City F.C. · Hope F.C. · Upington City F.C. · Highbury F.C. · Hungry Lions F.C. · NWU Soccer Institute F.C. · Gomora United F.C. · Leicesterford City F.C. · Venda F.C. · Midlands Wanderers F.C. · University of Pretoria F.C. · The Bees F.C. · Orbit College F.C.
+
+Fichas de los clubes (escudo, estadio, colores): Cape_Town_City_F.C._(2016), Gomora_United_F.C., Highbury_F.C., Hope_F.C., Hungry_Lions_F.C., Leicesterford_City_F.C., Lerumo_Lions_F.C., Magesi_F.C., Midlands_Wanderers_F.C., NWU_Soccer_Institute_F.C., Orbit_College_F.C., Real_Native_F.C., The_Bees_F.C., University_of_Pretoria_F.C., Upington_City_F.C., Venda_F.C. (en.wikipedia.org/wiki/…)
+
+#### Túnez · Ligue Professionnelle 1 (16 clubes)
+
+Ligue Professionnelle 1: 16 equipos, 2 ruedas. Dieciséis clubes, ida y vuelta.
+
+US Ben Guerdane (Ben Guerdane) · Stade Tunisien (Tunis (Le Bardo)) · Espérance de Tunis (Tunis (Bab Souika)) · US Monastir (Monastir) · Club Africain (Tunis (Bab Jedid)) · CA Bizertin (Bizerte) · CS Sfaxien (Sfax) · PS Sakiet Eddaïer (Sfax (Sakiet Eddaïer)) · JS El Omrane (Tunis (El Omrane)) · ES Zarzis (Zarzis) · ES Métlaoui (Métlaoui) · Étoile du Sahel (Sousse) · AS Marsa (Tunis (La Marsa)) · CS Hammam-Lif (Tunis (Hammam-Lif)) · Olympique Béja (Béja) · ES Hammam Sousse (Sousse (Hammam Sousse))
+
+Fichas de los clubes (escudo, estadio, colores): AS_Marsa, CA_Bizertin, CS_Hammam-Lif, CS_Sfaxien, Club_Africain, ES_Hammam_Sousse, ES_Métlaoui, ES_Zarzis, Espérance_Sportive_de_Tunis, JS_El_Omrane, Olympique_Béja, PS_Sakiet_Eddaïer, Stade_Tunisien, US_Ben_Guerdane, US_Monastir_(football), Étoile_Sportive_du_Sahel (en.wikipedia.org/wiki/…)
+
+#### Túnez · Ligue Professionnelle 2 (14 clubes)
+
+Ligue Professionnelle 2: 14 equipos, dos ruedas. En el juego suben 1 directo y 1 por playoff y bajan 3 de la primera división (cupos de la primera del juego o de la fuente). Formato real: ver la fuente. Sin descensos a la tercera (no está cargada). Dos grupos de 14 (A y B). Sube el ganador de cada grupo y los dos segundos juegan un playoff ida y vuelta por el tercer ascenso (real: playoff con más equipos); bajan 3 de la Ligue 1.
+
+EM Mahdia · Association Mégrine Sport · CS Chebbien · AS Soliman · CS M'saken · Stade soussien · Sfax RS · Baath sportif de Bou Hajla · US Tataouine · SC Ben Arous · OC Kerkennah · Astre sportif d'Agareb · ES Beni-Khalled · AS Gabès
+
+Fichas de los clubes (escudo, estadio, colores): AS_Gabès, AS_Soliman, Association_Mégrine_Sport, Astre_sportif_d'Agareb, Baath_sportif_de_Bou_Hajla, CS_Chebbien, CS_M'saken, ES_Beni-Khalled, El_Makarem_de_Mahdia, OC_Kerkennah, SC_Ben_Arous, Sfax_RS, Stade_soussien, US_Tataouine (en.wikipedia.org/wiki/…)
+
+#### Túnez · Ligue Professionnelle 2 (14 clubes)
+
+Ligue Professionnelle 2: 14 equipos, dos ruedas. En el juego suben 1 directo y 1 por playoff y bajan 3 de la primera división (cupos de la primera del juego o de la fuente). Formato real: ver la fuente. Sin descensos a la tercera (no está cargada). Dos grupos de 14 (A y B). Sube el ganador de cada grupo y los dos segundos juegan un playoff ida y vuelta por el tercer ascenso (real: playoff con más equipos); bajan 3 de la Ligue 1.
+
+AS Kasserine · US Ksour Essef · EGS Gafsa · CS Korba · AS Ariana · Kalâa Sport · Jendouba Sport · ES Bouchemma · Olympique du Kef · JS Kairouanaise · CS Redeyef · Stade Gabésien · SC Moknine · CO Médenine
+
+Fichas de los clubes (escudo, estadio, colores): AS_Ariana, AS_Kasserine, CO_Médenine, CS_Korba, CS_Redeyef, EGS_Gafsa, ES_Bouchemma, JS_Kairouanaise, Jendouba_Sport, Kalâa_Sport, Olympique_du_Kef, SC_Moknine, Stade_Gabésien, US_Ksour_Essef (en.wikipedia.org/wiki/…)
