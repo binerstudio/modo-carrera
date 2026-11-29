@@ -113,7 +113,7 @@ function resolverPais(pais,car,season,L,opts){opts=opts||{};const P=R.paises[pai
   down.forEach(([n,c,why])=>mueve(n,c,null,why));up.forEach(([n,c,why])=>mueve(n,c,null,why));
   const fill=(list,dests,why0)=>{list.forEach(([n,from,why])=>{const vac=dests.map(c=>({c,v:(R.base[c]||[]).length-mem[c].length}));
    /* preferencia: su grupo de origen en los datos, si está entre los destinos y tiene lugar */
-   const bc=baseCode(n),af=(R.club.get(n)||{}).af;let tgt=vac.find(x=>x.c===bc&&x.v>0)||(af&&vac.filter(x=>x.v>0&&R.divs[x.c]&&R.divs[x.c].af===af).sort((a,b)=>b.v-a.v)[0])||vac.filter(x=>x.v>0).sort((a,b)=>b.v-a.v)[0]||vac[0];
+   const bc=baseCode(n),af=(R.club.get(n)||{}).af;let tgt=vac.find(x=>x.c===bc&&x.v>0)||(af&&vac.filter(x=>x.v>-3&&R.divs[x.c]&&R.divs[x.c].af===af).sort((a,b)=>b.v-a.v)[0])||vac.filter(x=>x.v>0).sort((a,b)=>b.v-a.v)[0]||vac[0];
    mem[tgt.c].push(n);const m=mov.find(x=>x[0]===n&&x[2]==null);if(m)m[2]=tgt.c})};
   fill(up,sup);fill(down,inf)});
  /* filiales: si el primer equipo quedó en la misma división (o abajo), la filial baja un escalón y sube el mejor de abajo */

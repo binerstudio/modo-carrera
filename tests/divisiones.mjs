@@ -67,7 +67,8 @@ const CREAR = `window.__crear=function(K,club){go('newcareer');const c=document.
 const ANTES = `window.__antes=function(){const R=MC_DIVR,D=MC_DIVS,s=career.season;const T={},M=R.membership(s);for(const c in M)T[c]=R.tabla(c,s).map(r=>r.name);
  return{s,T,M,peso:JSON.stringify(career).length,dv:JSON.stringify((career.world||{}).dv||{}).length,club:career.club,country:career.country}};
 window.__despues=function(A){const R=MC_DIVR,D=MC_DIVS,s=A.s,mal=[];const M=R.membership(career.season),where=new Map();
- for(const c in M){if(M[c].length!==R.base[c].length)mal.push(c+': '+M[c].length+' clubes (eran '+R.base[c].length+')');M[c].forEach(n=>{if(where.has(n))mal.push(n+' en dos divisiones');where.set(n,c)})}
+ const afTot={};for(const c in M){const af=R.divs[c]&&R.divs[c].af;if(af){/* categorías por afiliación (Argentina): el tamaño de cada una puede variar hasta 3; se controla el total del nivel */afTot[R.nivel(c)]=(afTot[R.nivel(c)]||0)+M[c].length-R.base[c].length;if(Math.abs(M[c].length-R.base[c].length)>3)mal.push(c+': '+M[c].length+' clubes (eran '+R.base[c].length+')')}else if(M[c].length!==R.base[c].length)mal.push(c+': '+M[c].length+' clubes (eran '+R.base[c].length+')');M[c].forEach(n=>{if(where.has(n))mal.push(n+' en dos divisiones');where.set(n,c)})}
+ for(const l in afTot)if(afTot[l])mal.push('nivel '+l+' (por afiliación): el total cambió en '+afTot[l]);
  for(const c in R.base)R.base[c].forEach(n=>{if(!where.has(n))mal.push(n+' desapareció')});
  const lv={};for(const c in A.M)A.M[c].forEach(n=>{lv[n]=R.nivel(c)});const lvOf=n=>lv[n]!=null?lv[n]:null;
  const stats={bajaron:0,subieron:0,playoffs:0,filiales:0};
@@ -130,6 +131,8 @@ await escenario('argentinaBaja', 'Argentina', 'Sarmiento', 'pierde', r => /^Arge
 await escenario('finalPrimeraNacional', 'Argentina · Primera Nacional · Zona A', 'Colón', 'gana', r => (r.despues === 'Argentina' && r.comps.some(c => c.champ === 'Colón')) || `terminó ${r.pos}º, playoffs ${JSON.stringify(r.comps)} y quedó en ${r.despues}`);
 await escenario('serieD', 'Brasil · Série D · Grupo A3', 'Brasiliense', 'gana', r => (r.despues === 'Brasil · Série C' && r.comps.length > 0) || `terminó ${r.pos}º, playoffs ${JSON.stringify(r.comps)} y quedó en ${r.despues}`);
 await escenario('metroBaja', 'Argentina · Primera B Metropolitana', 'Comunicaciones (Buenos Aires)', 'pierde', r => /^Argentina · Primera C/.test(r.despues) || `terminó ${r.pos}º y quedó en ${r.despues}`);
+await escenario('pnBajaAMBA', 'Argentina · Primera Nacional · Zona B', 'Quilmes', 'pierde', r => r.despues === 'Argentina · Primera B Metropolitana' || `Quilmes (AMBA) terminó ${r.pos}º y quedó en ${r.despues}`);
+await escenario('pnBajaInterior', 'Argentina · Primera Nacional · Zona A', 'Colón', 'pierde', r => /^Argentina · Torneo Federal A/.test(r.despues) || `Colón (interior) terminó ${r.pos}º y quedó en ${r.despues}`);
 await escenario('playoff', 'Inglaterra · EFL Championship', 'Watford', 'tercero', r => {
   if (!r.comps.length) return `terminó ${r.pos}º y no jugó ningún playoff`;
   const gano = r.comps[0].champ === 'Watford'; const arriba = r.despues === 'Inglaterra';
@@ -146,6 +149,6 @@ console.log(`DIVISIONES · ${out.ok ? 'OK' : 'FALLÓ'}`);
 console.log(`A) ${d.divisiones} divisiones, ${d.clubes} clubes, ${d.jugadores} jugadores generados; escudos reales ${d.escudosReales}, genéricos ${d.escudosGenericos}; carreras creadas ${d.carreras.filter(x => x[5] === 'ok').length}/${d.carreras.length}`);
 console.log('   nivel (14 mejores): ' + d.nivel.map(x => x.join(' ')).join(' · '));
 [['Europa', out.sinIntervencion], ['América', out.sinIntervencionAmerica]].forEach(([tag, b]) => b.temporadas.forEach((t, i) => console.log(`B) ${tag} T${i + 1} (${t.temporada}): ${t.partidos} partidos, ${t.pos}º · ${t.movimientos} ascensos/descensos (bajaron por tabla ${t.stats.bajaron}, subieron ${t.stats.subieron}) · playoffs propios: ${t.comps.join(', ') || '—'} · liga nueva ${t.country} · partida ${t.pesoKB} KB (divisiones ${t.dvKB} KB) · cierre de temporada ${t.msCierre} ms · ${Math.round(t.ms / 1000)} s`)));
-['pierdeTodo', 'ganaTodo', 'primeraBaja', 'argentinaBaja', 'finalPrimeraNacional', 'serieD', 'metroBaja', 'playoff'].forEach(k => { const r = out[k]; if (r) console.log(`C) ${k}: ${r.pos}º · ${r.antes} → ${r.despues} (previsto ${r.previsto}) · playoffs ${JSON.stringify(r.comps)} · jugable ${r.jugable}`) });
+['pierdeTodo', 'ganaTodo', 'primeraBaja', 'argentinaBaja', 'finalPrimeraNacional', 'serieD', 'metroBaja', 'pnBajaAMBA', 'pnBajaInterior', 'playoff'].forEach(k => { const r = out[k]; if (r) console.log(`C) ${k}: ${r.pos}º · ${r.antes} → ${r.despues} (previsto ${r.previsto}) · playoffs ${JSON.stringify(r.comps)} · jugable ${r.jugable}`) });
 fallas.forEach(f => console.log('FALLA:', f));
 process.exit(out.ok ? 0 : 1);
