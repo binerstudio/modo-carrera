@@ -1,3 +1,12 @@
+MODO CARRERA 12.11.0 · ETAPA DE DATOS MUNDO, PARTE 1: UEFA (todo lo anterior se conserva)
+==========================================================================================
+Detalle y fuentes: INFORME_DATOS_MUNDO.md
+- 3 primeras divisiones nuevas (Estonia, Macedonia del Norte y Moldavia) y 36 segundas divisiones de Europa:
+  39 ligas y 553 clubes reales, con ascensos y descensos conectados con la primera del juego.
+- Planteles GENERADOS (25 por club, marcados "generado"); escudos reales chicos o genéricos con colores e iniciales.
+- Las segundas divisiones del resto del mundo se bajan por demanda (no demoran la apertura de la página).
+- Al abrir la 12.11.0 se hace la copia automática "Antes de actualizar a la versión 12.11.0".
+
 MODO CARRERA 12.10.0 · ETAPA DE DATOS: LIGAS DE ASCENSO DE EUROPA Y AMÉRICA (todo lo anterior se conserva)
 =========================================================================================================
 Detalle y fuentes: INFORME_DATOS_LIGAS.md
