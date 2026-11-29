@@ -15,6 +15,7 @@ const CORE=[
   'data/divisiones.js',
   'data/mundo/indice.js',
   'data/logos-ligas.js',
+  'data/escudos-top.js',
   'data/mundo/primeras.js',
   'js/divisiones/registro.js',
   'js/divisiones/nombres.js',
