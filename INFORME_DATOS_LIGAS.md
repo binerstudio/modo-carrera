@@ -1,4 +1,4 @@
-# MODO CARRERA 12.10.0 · Etapa de datos: ligas de ascenso
+# MODO CARRERA 12.10.0 · Etapa de datos: ligas de ascenso de Europa y América
 
 Rama: `datos-ligas` (creada desde `main`; no se pasó nada a `main`).
 Vista previa: **https://datos-ligas.carreramod0.pages.dev** (la publica sola GitHub Actions → Cloudflare Pages en cada push a la rama).
@@ -844,6 +844,619 @@ Fuente de la lista, estadios y ciudades: https://en.wikipedia.org/wiki/2026–27
 | Vanspor | Van | Van Atatürk Stadium | real | en.wikipedia.org/wiki/Vanspor_F.K. |
 
 
-## Parte 2 · América
+## Parte 2 · América — explicación corta
 
-Pendiente.
+Sumé **31 divisiones más con 321 clubes reales** de América (temporada **2026**, que es la que se juega por año calendario y la que ya tenían cargada las primeras del juego). Igual que en Europa: ascensos y descensos de verdad conectados con la primera de cada país, playoffs que jugás vos si te tocan, planteles **generados** (25 por club, marcados "generado"), escudos reales chiquitos que se bajan solo cuando se ven (o genéricos si no conseguí el real) y carrera con cualquier club.
+
+- **Argentina:** Primera Nacional (2 zonas de 18), Primera B Metropolitana (22), Torneo Federal A (4 zonas: 10, 9, 9 y 9) y Primera C (2 zonas de 14). La **Liga Profesional ahora baja 2** a la Primera Nacional. De la Primera Nacional bajan 2 por zona: los clubes de AMBA (afiliación directa) van a la Primera B Metro y los del interior al Federal A; si en esa categoría no queda lugar, van a la otra (en la realidad el tamaño de las categorías cambia de un año al otro, el juego lo mantiene fijo). Suben 4 a la Primera Nacional: el campeón y el ganador del reducido de la B Metro, y el campeón y el ganador de la Reválida del Federal A.
+- **Brasil:** Série B (20), Série C (20) y Série D (96 en 16 grupos de 6). Bajan 4 de cada una y suben 4 a cada una.
+- **Uruguay:** Segunda División (14). La Primera ahora baja 3 (en la realidad se define por promedios; el juego usa la tabla anual) y suben 2 directos más el ganador del playoff 3º-6º.
+- **Chile:** Liga de Ascenso (16). Sube el campeón y el ganador de la liguilla 2º-8º; la Liga de Primera baja 2.
+- **Colombia:** Primera B / Torneo DIMAYOR (16). La Primera A ahora baja 2 (en la realidad, por promedios; el juego usa la tabla anual) y suben 2.
+- **México:** Liga de Expansión MX (16). **No hay ascensos ni descensos**: la Federación Mexicana los suspendió por tiempo indefinido para 2026/27 (fuente: página de la temporada en Wikipedia). La liga está cargada y se puede jugar una carrera ahí, pero no conecta con la Liga MX.
+
+**Niveles de los planteles generados en América** (promedio de los 14 mejores; para comparar, los últimos de la Liga Profesional del juego andan en 68, Brasil 70, Uruguay 65, Chile 65, Colombia 62, México 68): Primera Nacional 65,6-65,9 · Primera B Metro 60,1 · Federal A 59 · Primera C 55-55,5 · Série B 69 · Série C 63,8 · Série D 58-60 · Segunda de Uruguay 61,5 · Liga de Ascenso de Chile 60,9 · Primera B de Colombia 62,3 · Liga de Expansión 64.
+
+### Qué quedó afuera o simplificado
+- **No quedó afuera ninguna liga de la Parte 2.**
+- **Formatos simplificados** (los cupos son los reales salvo lo que se aclara):
+  - Primera Nacional: final entre ganadores de zona (partido único, neutral) y reducido entre 2º y 5º de cada zona (el real incluye hasta el 8º y al perdedor de la final).
+  - Federal A: el formato real tiene muchas fases y la Reválida; en el juego el campeón sale de una llave entre los 4 ganadores de zona y la Reválida de una llave entre los 4 segundos.
+  - Primera C: final entre ganadores de zona y reducido entre 2º y 3º de cada zona. La desafiliación de los últimos no se simula.
+  - Série C: en la realidad juega a una rueda y los 8 primeros pasan a dos grupos de 4; en el juego son 4 llaves (1º-8º, 2º-7º, 3º-6º, 4º-5º). En 2026 real la Série D asciende 6 y la Série C baja 2 porque la Série C pasa a 24 equipos en 2027: el juego mantiene 20 y usa 4 y 4.
+  - Série D: los 1º y 2º de cada grupo forman 4 llaves de 8 (ida y vuelta) y suben los 4 ganadores.
+  - Uruguay: el Torneo Competencia previo se simplifica (una sola tabla a dos ruedas).
+  - Colombia: el real son dos torneos (I y II) con finales y tabla acumulada; en el juego es una tabla a ida y vuelta, sube el 1º y el 2º y 3º juegan el cruce por el segundo ascenso.
+  - Descensos de la última división cargada (Primera C, Federal A, Série D, Segunda de Uruguay, Liga de Ascenso de Chile, Primera B de Colombia): no se simulan porque la de abajo no está en el juego.
+- **Nombres repetidos con clubes que ya existían**: se distinguen con la ciudad, por ejemplo "River Plate (Montevideo)", "Arsenal (Sarandí)", "San Martín de San Juan", "San Martín de Tucumán", "Gimnasia y Esgrima de Jujuy", "Racing de Córdoba", "Estudiantes de Caseros", "Rangers (Talca)", "Fluminense de Feira", "Nacional (Manaus)".
+- **Fortaleza** (Série B) ya tenía jugadores en la base anterior del juego (restos de la base 11.x); no los toqué y se completa con generados hasta 25, igual que Burnley y los otros 7 de Europa.
+
+### Pruebas de la Parte 2 (corridas a mano en esta máquina; el CI pesado no se tocó)
+
+| Prueba | Resultado |
+|---|---|
+| **Divisiones** (`tests/divisiones.mjs`) · A) los 836 clubes (Europa + América): 25 generados, posiciones, edades, marca "generado", escudo, base del mercado de cada país y una carrera nueva por división | **OK** · 20.877 jugadores generados, 805 escudos reales + 31 genéricos, **59/59 carreras** |
+| B) 3 temporadas SIN INTERVENCIÓN, ahora con dos carreras: Birmingham City (Championship) y **Quilmes (Primera Nacional)** | **OK** · cada cierre: unos 174 ascensos/descensos en las 59 divisiones, ningún club repetido ni perdido, tamaños correctos (en Argentina, el total de cada nivel), bajan los últimos y suben los primeros habilitados. Birmingham jugó el playoff del Championship sin intervención, después bajó a League One y jugó el playoff de League One. El cierre de temporada (resolver todo) tarda 1,4-1,8 s en la máquina de prueba |
+| C) escenarios nuevos de América | **OK** · Sarmiento último en la Liga Profesional → Primera Nacional · Colón 1º de su zona → **jugó la final de la Primera Nacional** como partido, la ganó y subió · Brasiliense 1º de su grupo de la Série D → **jugó la llave** y subió a la Série C · Comunicaciones último en la B Metro → Primera C · Quilmes (AMBA) baja de la Primera Nacional → Primera B Metro · Colón (interior) baja → Federal A. Siguen en verde los escenarios de Europa |
+| Peso de la partida (3 temporadas con River, `tests/temporadas.mjs`) | main: 478 / 709 / 920 KB · esta rama: 497 / 741 / 957 KB (+4 %). Lo que guardan las divisiones: 3,7 a 6,8 KB |
+| Carga en el celular (iPhone, CPU 4× más lenta) | sin carrera: igual que main (2,9-3,3 s), +147 KB al abrir; 0 escudos al abrir. Con una carrera abierta de Inglaterra: main 8,2-8,8 s · rama 9,0-9,3 s (alrededor de medio segundo más: se arman los planteles generados del país de tu carrera) |
+| Actualización desde la **12.2.2** y desde la 12.6.0 | **OK** (0 campos distintos, copia automática "Antes de actualizar a la versión 12.10.0") |
+| Tres temporadas sin intervención con River | **OK** (ahora la Liga Profesional baja 2: River no se vio afectado) |
+
+### Fuentes de la Parte 2
+- Lista de clubes, ciudad y estadio: página de la temporada 2026 de cada liga en Wikipedia (en español para las ligas argentinas, en inglés para el resto), anotada en cada liga abajo; consultadas el 29/11/2026.
+- Formatos y cupos: las mismas páginas (secciones de formato y zonas de la tabla) y las páginas 2026 de cada primera división (Liga Profesional, Brasileirão Série A, Liga AUF Uruguaya, Liga de Primera, Liga DIMAYOR, Liga MX 2026/27).
+- Escudos y colores: ficha de cada club (Wikipedia en español o inglés); 298 de 321 reales. Genéricos (sin imagen en la ficha o bloqueada la descarga por Wikipedia en español): Real Pilar, UAI Urquiza, Atlético Escobar, El Linqueño, Gimnasia y Esgrima (Chivilcoy), Independiente (Chivilcoy), Bartolomé Mitre, Defensores de Vilelas, San Martín (Formosa), Tucumán Central, Argentino (Monte Maíz), Costa Brava, Deportivo Rincón, FADEP, Huracán Las Heras, Círculo Deportivo, Germinal, Justo José de Urquiza, Deportivo Paraguayo, Luján, Leones, Huracán (Montevideo) y Real Cartagena.
+- Logos de liga: 8 de 11 (las fichas de Primera B Metro, Federal A y Primera C no tienen logo; ahí se ve el trofeo).
+
+### Clubes por liga (América)
+
+#### Argentina · Primera Nacional · Zona A (18 clubes)
+
+Fuente de la lista, estadios y ciudades: https://es.wikipedia.org/wiki/Campeonato_de_Primera_Nacional_2026  
+36 equipos en dos zonas de 18, ida y vuelta. Los ganadores de cada zona juegan la final (partido único, cancha neutral): el ganador sube. Segundo ascenso: torneo reducido (en el juego, del 2º al 5º de cada zona). Bajan los 2 últimos de cada zona: los de AMBA a la Primera B Metropolitana y los del interior al Federal A.
+
+| Club | Ciudad | Estadio | Escudo | Ficha del club (fuente) |
+|---|---|---|---|---|
+| Godoy Cruz | Godoy Cruz | Feliciano Gambarte | real | es.wikipedia.org/wiki/Club_Deportivo_Godoy_Cruz_Antonio_Tomba |
+| Ferro Carril Oeste | Buenos Aires | Arquitecto Ricardo Etcheverri | real | es.wikipedia.org/wiki/Club_Ferro_Carril_Oeste |
+| Deportivo Morón | Morón | Nuevo Francisco Urbano | real | es.wikipedia.org/wiki/Club_Deportivo_Morón |
+| Deportivo Madryn | Puerto Madryn | Abel Sastre | real | es.wikipedia.org/wiki/Club_Social_y_Deportivo_Madryn |
+| Colón | Santa Fe | Brigadier General Estanislao López | real | es.wikipedia.org/wiki/Club_Atlético_Colón |
+| Almirante Brown | San Justo | Fragata Presidente Sarmiento | real | es.wikipedia.org/wiki/Club_Almirante_Brown |
+| Ciudad de Bolívar | San Carlos de Bolívar | Municipal Eva Perón | real | es.wikipedia.org/wiki/Club_Ciudad_de_Bolívar |
+| Estudiantes de Caseros | Caseros | Ciudad de Caseros | real | es.wikipedia.org/wiki/Club_Atlético_Estudiantes |
+| Chaco For Ever | Resistencia | Juan Alberto García | real | es.wikipedia.org/wiki/Club_Atlético_Chaco_For_Ever |
+| Los Andes | Lomas de Zamora | Eduardo Gallardón | real | es.wikipedia.org/wiki/Club_Atlético_Los_Andes |
+| All Boys | Buenos Aires | Islas Malvinas | real | es.wikipedia.org/wiki/Club_Atlético_All_Boys |
+| San Telmo | Isla Maciel | Doctor Osvaldo Baletto | real | es.wikipedia.org/wiki/Club_Atlético_San_Telmo |
+| Mitre (Santiago del Estero) | Santiago del Estero | Doctores José y Antonio Castiglione | real | es.wikipedia.org/wiki/Club_Atlético_Mitre_(Santiago_del_Estero) |
+| Racing de Córdoba | Córdoba | Miguel Sancho | real | es.wikipedia.org/wiki/Club_Atlético_Racing |
+| Defensores de Belgrano | Buenos Aires | Juan Pasquale | real | es.wikipedia.org/wiki/Club_Atlético_Defensores_de_Belgrano |
+| Central Norte | Salta | Padre Ernesto Martearena | real | es.wikipedia.org/wiki/Club_Atlético_Central_Norte_(Salta) |
+| Acassuso | Boulogne | La Quema | real | es.wikipedia.org/wiki/Club_Atlético_Acassuso |
+| San Miguel | Los Polvorines | Malvinas Argentinas | real | es.wikipedia.org/wiki/Club_Atlético_San_Miguel |
+
+#### Argentina · Primera Nacional · Zona B (18 clubes)
+
+Fuente de la lista, estadios y ciudades: https://es.wikipedia.org/wiki/Campeonato_de_Primera_Nacional_2026  
+36 equipos en dos zonas de 18, ida y vuelta. Los ganadores de cada zona juegan la final (partido único, cancha neutral): el ganador sube. Segundo ascenso: torneo reducido (en el juego, del 2º al 5º de cada zona). Bajan los 2 últimos de cada zona: los de AMBA a la Primera B Metropolitana y los del interior al Federal A.
+
+| Club | Ciudad | Estadio | Escudo | Ficha del club (fuente) |
+|---|---|---|---|---|
+| Tristán Suárez | Tristán Suárez | 20 de Octubre | real | es.wikipedia.org/wiki/Club_Tristán_Suárez |
+| Atlanta | Buenos Aires | Don León Kolbowsky | real | es.wikipedia.org/wiki/Club_Atlético_Atlanta |
+| Temperley | Turdera | Alfredo Beranger | real | es.wikipedia.org/wiki/Club_Atlético_Temperley |
+| Gimnasia y Esgrima de Jujuy | Jujuy | 23 de Agosto | real | es.wikipedia.org/wiki/Club_Atlético_Gimnasia_y_Esgrima_(Jujuy) |
+| Ferrocarril Midland | Libertad | Ciudad de Libertad | real | es.wikipedia.org/wiki/Club_Atlético_Ferrocarril_Midland |
+| Deportivo Maipú | Maipú | Omar Higinio Sperdutti | real | es.wikipedia.org/wiki/Club_Deportivo_Maipú |
+| Colegiales | Munro | Libertarios Unidos | real | es.wikipedia.org/wiki/Club_Atlético_Colegiales_(Munro) |
+| Gimnasia y Tiro | Salta | Gigante del Norte | real | es.wikipedia.org/wiki/Club_de_Gimnasia_y_Tiro |
+| San Martín de San Juan | San Juan | Ingeniero Hilario Sánchez | real | es.wikipedia.org/wiki/Club_Atlético_San_Martín_(San_Juan) |
+| San Martín de Tucumán | San Miguel de Tucumán | La Ciudadela | real | es.wikipedia.org/wiki/Club_Atlético_San_Martín_(Tucumán) |
+| Atlético de Rafaela | Rafaela | Nuevo Monumental | real | es.wikipedia.org/wiki/Asociación_Mutual_Social_y_Deportiva_Atlético_de_Rafaela |
+| Agropecuario | Carlos Casares | Ofelia Rosenzuaig | real | es.wikipedia.org/wiki/Club_Agropecuario_Argentino |
+| Quilmes | Quilmes | Centenario Ciudad de Quilmes | real | es.wikipedia.org/wiki/Quilmes_Atlético_Club |
+| Chacarita Juniors | Villa Maipú | Chacarita Juniors | real | es.wikipedia.org/wiki/Club_Atlético_Chacarita_Juniors |
+| Almagro | José Ingenieros | Tres de Febrero | real | es.wikipedia.org/wiki/Club_Almagro |
+| Patronato | Paraná | Presbítero Bartolomé Grella | real | es.wikipedia.org/wiki/Club_Atlético_Patronato_de_la_Juventud_Católica |
+| Nueva Chicago | Buenos Aires | Nueva Chicago | real | es.wikipedia.org/wiki/Club_Atlético_Nueva_Chicago |
+| Güemes | Santiago del Estero | Arturo Miranda | real | es.wikipedia.org/wiki/Club_Atlético_Güemes |
+
+#### Argentina · Primera B Metropolitana (22 clubes)
+
+Fuente de la lista, estadios y ciudades: https://es.wikipedia.org/wiki/Campeonato_de_Primera_B_2026_(Argentina)  
+22 equipos, ida y vuelta. Sube el campeón; segundo ascenso por reducido (en el juego, del 2º al 5º). Bajan los 2 últimos a la Primera C.
+
+| Club | Ciudad | Estadio | Escudo | Ficha del club (fuente) |
+|---|---|---|---|---|
+| Argentino de Merlo | Merlo | Juan Carlos Brieva | real | es.wikipedia.org/wiki/Club_Atlético_Argentino_(Merlo) |
+| Argentino de Quilmes | Quilmes | Argentino de Quilmes | real | es.wikipedia.org/wiki/Club_Atlético_Argentino_de_Quilmes |
+| Arsenal (Sarandí) | Sarandí | Julio Humberto Grondona | real | es.wikipedia.org/wiki/Arsenal_Fútbol_Club |
+| Brown | Adrogué | Lorenzo Arandilla | real | es.wikipedia.org/wiki/Club_Atlético_Brown |
+| Comunicaciones (Buenos Aires) | Buenos Aires | Alfredo Ramos | real | es.wikipedia.org/wiki/Club_Comunicaciones_de_Buenos_Aires |
+| Defensores Unidos | Zárate | Mario Losinno | real | es.wikipedia.org/wiki/Club_Atlético_Defensores_Unidos |
+| Deportivo Armenio | Ingeniero Maschwitz | Armenia | real | es.wikipedia.org/wiki/Club_Deportivo_Armenio |
+| Deportivo Camioneros | 9 de Abril | Hugo Moyano | real | es.wikipedia.org/wiki/Club_Atlético_Social_y_Deportivo_Camioneros |
+| Deportivo Laferrere | Laferrere | Ciudad de Laferrere | real | es.wikipedia.org/wiki/Club_Social_y_Cultural_Deportivo_Laferrere |
+| Deportivo Merlo | Parque San Martín | José Manuel Moreno | real | es.wikipedia.org/wiki/Club_Social_y_Deportivo_Merlo |
+| Dock Sud | Dock Sud | De los Inmigrantes | real | es.wikipedia.org/wiki/Club_Sportivo_Dock_Sud |
+| Excursionistas | Buenos Aires | Excursionistas | real | es.wikipedia.org/wiki/Club_Atlético_Excursionistas |
+| Flandria | Jáuregui | Carlos V | real | es.wikipedia.org/wiki/Club_Social_y_Deportivo_Flandria |
+| Ituzaingó | Ituzaingó | Carlos Sacaan | real | es.wikipedia.org/wiki/Club_Atlético_Ituzaingó |
+| Liniers | San Justo | Juan Antonio Arias | real | es.wikipedia.org/wiki/Club_Social_y_Deportivo_Liniers |
+| Real Pilar | Pilar | Carlos Barraza | genérico | es.wikipedia.org/wiki/Real_Pilar_Fútbol_Club |
+| San Martín (Burzaco) | Burzaco | Francisco Boga | real | es.wikipedia.org/wiki/Club_Social_y_Deportivo_San_Martín |
+| Sportivo Italiano | Ciudad Evita | República de Italia | real | es.wikipedia.org/wiki/Club_Sportivo_Italiano |
+| Talleres (Remedios de Escalada) | Remedios de Escalada | Pablo Comelli | real | es.wikipedia.org/wiki/Club_Atlético_Talleres_(Remedios_de_Escalada) |
+| UAI Urquiza | Villa Lynch | Monumental de Villa Lynch | genérico | es.wikipedia.org/wiki/Club_Deportivo_UAI_Urquiza |
+| Villa Dálmine | Campana | El Coliseo de Mitre y Puccini | real | es.wikipedia.org/wiki/Club_Villa_Dálmine |
+| Villa San Carlos | Berisso | Genacio Sálice | real | es.wikipedia.org/wiki/Club_Atlético_Villa_San_Carlos |
+
+#### Argentina · Torneo Federal A · Zona 1 (10 clubes)
+
+Fuente de la lista, estadios y ciudades: https://en.wikipedia.org/wiki/2026_Torneo_Federal_A  
+37 equipos en 4 zonas regionales, ida y vuelta (primera fase). En el juego, el campeón sale de una llave entre los 4 ganadores de zona y la Reválida, de una llave entre los 4 segundos: los dos ganadores suben a la Primera Nacional (el formato real tiene varias fases más). Los descensos al Regional Amateur no se simulan.
+
+| Club | Ciudad | Estadio | Escudo | Ficha del club (fuente) |
+|---|---|---|---|---|
+| 9 de Julio | Rafaela | Germán Solterman | real | en.wikipedia.org/wiki/9_de_Julio_de_Rafaela |
+| Atlético Escobar | Ingeniero Maschwitz | Armenia | genérico | en.wikipedia.org/wiki/Atlético_Escobar_Fútbol_Club |
+| Defensores de Belgrano (Villa Ramallo) | Villa Ramallo | Salomón Boeseldín | real | en.wikipedia.org/wiki/Defensores_de_Belgrano_de_Villa_Ramallo |
+| Douglas Haig | Pergamino | Miguel Morales | real | en.wikipedia.org/wiki/Club_Atlético_Douglas_Haig |
+| El Linqueño | Lincoln | Leonardo Costa | genérico | en.wikipedia.org/wiki/Club_Atlético_El_Linqueño |
+| Gimnasia y Esgrima (Chivilcoy) | Chivilcoy | José María Paz | genérico | en.wikipedia.org/wiki/Club_Social,_Cultural_y_Deportivo_Gimnasia_y_Esgrima |
+| Gimnasia y Esgrima (Concepción del Uruguay) | Concepción del Uruguay | Manuel y Ramón Núñez | real | en.wikipedia.org/wiki/Gimnasia_y_Esgrima_de_Concepción_del_Uruguay |
+| Independiente (Chivilcoy) | Chivilcoy | Raúl Orlando Lungarzo | genérico | en.wikipedia.org/wiki/Club_Atlético_Independiente_(Chivilcoy) |
+| Sportivo Belgrano | San Francisco | Oscar Boero | real | en.wikipedia.org/wiki/Sportivo_Belgrano |
+| Sportivo Las Parejas | Las Parejas | Fortaleza del Lobo | real | en.wikipedia.org/wiki/Sportivo_Las_Parejas |
+
+#### Argentina · Torneo Federal A · Zona 2 (9 clubes)
+
+Fuente de la lista, estadios y ciudades: https://en.wikipedia.org/wiki/2026_Torneo_Federal_A  
+37 equipos en 4 zonas regionales, ida y vuelta (primera fase). En el juego, el campeón sale de una llave entre los 4 ganadores de zona y la Reválida, de una llave entre los 4 segundos: los dos ganadores suben a la Primera Nacional (el formato real tiene varias fases más). Los descensos al Regional Amateur no se simulan.
+
+| Club | Ciudad | Estadio | Escudo | Ficha del club (fuente) |
+|---|---|---|---|---|
+| Bartolomé Mitre | Posadas | Ernesto Tito Cucchiaroni | genérico | en.wikipedia.org/wiki/Club_Atlético_Bartolomé_Mitre_(Posadas) |
+| Boca Unidos | Corrientes | José Antonio Romero Feris | real | en.wikipedia.org/wiki/Boca_Unidos |
+| Defensores de Vilelas | Puerto Vilelas | Estadio Vilelas | genérico | en.wikipedia.org/wiki/Club_Atlético_Defensores_de_Vilelas |
+| Juventud Antoniana | Salta | Fray Honorato Pistoia | real | en.wikipedia.org/wiki/Juventud_Antoniana |
+| San Martín (Formosa) | Formosa | 17 De Octubre | genérico | en.wikipedia.org/wiki/Club_Sportivo_General_San_Martín |
+| Sarmiento (La Banda) | La Banda | Ciudad de La Banda | real | en.wikipedia.org/wiki/Club_Atlético_Sarmiento_(La_Banda) |
+| Sarmiento (Resistencia) | Resistencia | Centenario | real | en.wikipedia.org/wiki/Sarmiento_de_Resistencia |
+| Sol de América | Formosa | Sol de América | real | en.wikipedia.org/wiki/Sol_de_América_de_Formosa |
+| Tucumán Central | San Miguel de Tucumán | Estadio Tucumán Central | genérico | en.wikipedia.org/wiki/Club_Atlético_Tucumán_Central |
+
+#### Argentina · Torneo Federal A · Zona 3 (9 clubes)
+
+Fuente de la lista, estadios y ciudades: https://en.wikipedia.org/wiki/2026_Torneo_Federal_A  
+37 equipos en 4 zonas regionales, ida y vuelta (primera fase). En el juego, el campeón sale de una llave entre los 4 ganadores de zona y la Reválida, de una llave entre los 4 segundos: los dos ganadores suben a la Primera Nacional (el formato real tiene varias fases más). Los descensos al Regional Amateur no se simulan.
+
+| Club | Ciudad | Estadio | Escudo | Ficha del club (fuente) |
+|---|---|---|---|---|
+| Argentino | Monte Maíz | Modesto Marrone | genérico | en.wikipedia.org/wiki/Club_Deportivo_Argentino_(Monte_Maíz) |
+| Atenas | Río Cuarto | 9 de Julio | real | en.wikipedia.org/wiki/Sportivo_y_Biblioteca_Atenas_de_Río_Cuarto |
+| Cipolletti | Cipolletti | La Visera de Cemento | real | en.wikipedia.org/wiki/Club_Cipolletti |
+| Costa Brava | General Pico | Nuevo Pacaembú | genérico | en.wikipedia.org/wiki/Club_Atlético_Costa_Brava |
+| Deportivo Rincón | Rincón de Los Sauces | Elías Moisés Gómez | genérico | en.wikipedia.org/wiki/Club_Deportivo_Rincón |
+| FADEP | Russell | Predio Social y Deportivo FADEP | genérico | en.wikipedia.org/wiki/FADEP |
+| Huracán Las Heras | Las Heras | General San Martín | genérico | en.wikipedia.org/wiki/Huracán_Las_Heras |
+| Juventud Unida Universitario | San Luis | Mario Diez | real | en.wikipedia.org/wiki/Juventud_Unida_Universitario |
+| San Martín de Mendoza | San Martín | Libertador General San Martín | real | en.wikipedia.org/wiki/San_Martín_de_Mendoza |
+
+#### Argentina · Torneo Federal A · Zona 4 (9 clubes)
+
+Fuente de la lista, estadios y ciudades: https://en.wikipedia.org/wiki/2026_Torneo_Federal_A  
+37 equipos en 4 zonas regionales, ida y vuelta (primera fase). En el juego, el campeón sale de una llave entre los 4 ganadores de zona y la Reválida, de una llave entre los 4 segundos: los dos ganadores suben a la Primera Nacional (el formato real tiene varias fases más). Los descensos al Regional Amateur no se simulan.
+
+| Club | Ciudad | Estadio | Escudo | Ficha del club (fuente) |
+|---|---|---|---|---|
+| Alvarado | Mar del Plata | Estadio José María Minella | real | en.wikipedia.org/wiki/Club_Atlético_Alvarado |
+| Círculo Deportivo | Cdte. Nicanor Otamendi | Guillermo Trama | genérico | en.wikipedia.org/wiki/Círculo_Deportivo_de_Comandante_Nicanor_Otamendi |
+| Germinal | Rawson | El Fortín | genérico | en.wikipedia.org/wiki/Club_Atlético_Germinal |
+| Guillermo Brown | Puerto Madryn | Raul Conti | real | en.wikipedia.org/wiki/Guillermo_Brown_de_Puerto_Madryn |
+| Kimberley | Mar del Plata | José Alberto Valle | real | en.wikipedia.org/wiki/Kimberley_de_Mar_del_Plata |
+| Olimpo | Bahía Blanca | Roberto Natalio Carminatti | real | en.wikipedia.org/wiki/Club_Olimpo |
+| Santamarina | Tandil | Municipal General San Martín | real | en.wikipedia.org/wiki/Club_y_Biblioteca_Ramón_Santamarina |
+| Sol de Mayo | Viedma | Sol de Mayo | real | en.wikipedia.org/wiki/Club_Sol_de_Mayo |
+| Villa Mitre | Bahía Blanca | El Fortín | real | en.wikipedia.org/wiki/Club_Villa_Mitre |
+
+#### Argentina · Primera C · Zona A (14 clubes)
+
+Fuente de la lista, estadios y ciudades: https://es.wikipedia.org/wiki/Campeonato_de_Primera_C_2026_(Argentina)  
+28 equipos en dos zonas de 14, ida y vuelta. Los ganadores de zona juegan la final (ida y vuelta) por el primer ascenso; el segundo sale del reducido (en el juego, 2º y 3º de cada zona). La desafiliación de los últimos no se simula.
+
+| Club | Ciudad | Estadio | Escudo | Ficha del club (fuente) |
+|---|---|---|---|---|
+| Berazategui | Berazategui | Norman Lee | real | es.wikipedia.org/wiki/Asociación_Deportiva_Berazategui |
+| Sacachispas | Villa Soldati | Beto Larrosa | real | es.wikipedia.org/wiki/Sacachispas_Fútbol_Club |
+| Estrella del Sur | Alejandro Korn | Ciudad de San Vicente | real | es.wikipedia.org/wiki/Club_Estrella_del_Sur |
+| Centro Español | Villa Sarmiento | Carlos Sacaan | real | es.wikipedia.org/wiki/Centro_Social_y_Recreativo_Español |
+| Mercedes | Mercedes | Liga Mercedina | real | es.wikipedia.org/wiki/Club_Mercedes |
+| Victoriano Arenas | Valentín Alsina | Saturnino Moure | real | es.wikipedia.org/wiki/Club_Atlético_Victoriano_Arenas |
+| Lugano | Tapiales | José María Moraños | real | es.wikipedia.org/wiki/Club_Atlético_Lugano |
+| Juventud Unida | San Miguel | Ciudad de San Miguel | real | es.wikipedia.org/wiki/Club_Deportivo_y_Social_Juventud_Unida |
+| Puerto Nuevo | Campana | Rubén Carlos Vallejos | real | es.wikipedia.org/wiki/Club_Atlético_Puerto_Nuevo |
+| Defensores de Cambaceres | Ensenada | 12 de Octubre | real | es.wikipedia.org/wiki/Club_Defensores_de_Cambaceres |
+| Justo José de Urquiza | Loma Hermosa | Ramón Roque Martín | genérico | es.wikipedia.org/wiki/Asociación_Social_y_Deportiva_Justo_José_de_Urquiza |
+| Deportivo Paraguayo | Gonzalez Catán | Deportivo Paraguayo | genérico | es.wikipedia.org/wiki/Club_Atlético_Deportivo_Paraguayo |
+| Leandro N. Alem | General Rodríguez | Leandro N. Alem | real | es.wikipedia.org/wiki/Club_Deportivo_y_Mutual_Leandro_N._Alem |
+| Argentino de Rosario | Rosario | José Martín Olaeta | real | es.wikipedia.org/wiki/Club_Atlético_Argentino_(Rosario) |
+
+#### Argentina · Primera C · Zona B (14 clubes)
+
+Fuente de la lista, estadios y ciudades: https://es.wikipedia.org/wiki/Campeonato_de_Primera_C_2026_(Argentina)  
+28 equipos en dos zonas de 14, ida y vuelta. Los ganadores de zona juegan la final (ida y vuelta) por el primer ascenso; el segundo sale del reducido (en el juego, 2º y 3º de cada zona). La desafiliación de los últimos no se simula.
+
+| Club | Ciudad | Estadio | Escudo | Ficha del club (fuente) |
+|---|---|---|---|---|
+| Luján | Luján | 1.º de Abril | genérico | es.wikipedia.org/wiki/Club_Luján |
+| Cañuelas | Cañuelas | Jorge Arin | real | es.wikipedia.org/wiki/Cañuelas_Fútbol_Club |
+| Deportivo Español | Buenos Aires | Nueva España | real | es.wikipedia.org/wiki/Club_Deportivo_Español_de_Buenos_Aires |
+| Leones | Rosario | No posee | genérico | es.wikipedia.org/wiki/Asociación_Civil_Leones_de_Rosario_Fútbol_Club |
+| Central Córdoba de Rosario | Rosario | Gabino Sosa | real | es.wikipedia.org/wiki/Club_Atlético_Central_Córdoba_(Rosario) |
+| General Lamadrid | Villa Devoto | Enrique Sexto | real | es.wikipedia.org/wiki/Club_Atlético_General_Lamadrid |
+| Sportivo Barracas | Barracas | Tres de Febrero | real | es.wikipedia.org/wiki/Club_Sportivo_Barracas |
+| El Porvenir | Gerli | Gildo Francisco Ghersinich | real | es.wikipedia.org/wiki/Club_El_Porvenir |
+| Central Ballester | José León Suárez | Predio Cacique | real | es.wikipedia.org/wiki/Club_Social_y_Deportivo_Central_Ballester |
+| Atlas (General Rodríguez) | General Rodríguez | Ricardo Puga | real | es.wikipedia.org/wiki/Club_Atlético_Atlas |
+| Claypole | Claypole | Rodolfo Capocasa | real | es.wikipedia.org/wiki/Club_Atlético_Claypole |
+| Yupanqui | Ciudad Evita | Ciudad Evita | real | es.wikipedia.org/wiki/Club_Social_y_Deportivo_Yupanqui |
+| Fénix | Buenos Aires | No posee | real | es.wikipedia.org/wiki/Club_Atlético_Fénix |
+| Muñiz | Muñiz | Ciudad de San Miguel | real | es.wikipedia.org/wiki/Club_Social_y_Deportivo_Muñiz |
+
+#### Brasil · Série B (20 clubes)
+
+Fuente de la lista, estadios y ciudades: https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_Série_B  
+20 equipos, ida y vuelta. Suben 1º y 2º; del 3º al 6º juegan dos llaves de playoff (3º-6º y 4º-5º, ida y vuelta) y los dos ganadores suben. Bajan los 4 últimos.
+
+| Club | Ciudad | Estadio | Escudo | Ficha del club (fuente) |
+|---|---|---|---|---|
+| América Mineiro | Belo Horizonte | Arena Independência | real | en.wikipedia.org/wiki/América_Futebol_Clube_(MG) |
+| Athletic Club (MG) | — | Estádio Joaquim Portugal | real | en.wikipedia.org/wiki/Athletic_Club_(MG) |
+| Atlético Goianiense | Goiânia | Antônio Accioly | real | en.wikipedia.org/wiki/Atlético_Clube_Goianiense |
+| Avaí | Florianópolis | Ressacada | real | en.wikipedia.org/wiki/Avaí_FC |
+| Botafogo-SP | Ribeirão Preto | Santa Cruz | real | en.wikipedia.org/wiki/Botafogo_Futebol_Clube_(SP) |
+| Ceará | Fortaleza | Castelão | real | en.wikipedia.org/wiki/Ceará_Sporting_Club |
+| CRB | Maceió | Rei Pelé | real | en.wikipedia.org/wiki/Clube_de_Regatas_Brasil |
+| Criciúma | Criciúma | Heriberto Hülse | real | en.wikipedia.org/wiki/Criciúma_Esporte_Clube |
+| Cuiabá | Cuiabá | Arena Pantanal | real | en.wikipedia.org/wiki/Cuiabá_Esporte_Clube |
+| Fortaleza | Fortaleza | Castelão | real | en.wikipedia.org/wiki/Fortaleza_Esporte_Clube |
+| Goiás | Goiânia | Estádio da Serrinha | real | en.wikipedia.org/wiki/Goiás_Esporte_Clube |
+| Juventude | Caxias do Sul | Alfredo Jaconi | real | en.wikipedia.org/wiki/Esporte_Clube_Juventude |
+| Londrina | Londrina | Estádio do Café | real | en.wikipedia.org/wiki/Londrina_Esporte_Clube |
+| Náutico | Recife | Aflitos | real | en.wikipedia.org/wiki/Clube_Náutico_Capibaribe |
+| Novorizontino | Novo Horizonte | Doutor Jorge Ismael de Biasi | real | en.wikipedia.org/wiki/Grêmio_Novorizontino |
+| Operário Ferroviário | Ponta Grossa | Germano Krüger | real | en.wikipedia.org/wiki/Operário_Ferroviário_Esporte_Clube |
+| Ponte Preta | Campinas | Moisés Lucarelli | real | en.wikipedia.org/wiki/Associação_Atlética_Ponte_Preta |
+| São Bernardo | — | 1º de Maio | real | en.wikipedia.org/wiki/São_Bernardo_Futebol_Clube |
+| Sport | Recife | Ilha do Retiro | real | en.wikipedia.org/wiki/Sport_Club_do_Recife |
+| Vila Nova | Goiânia | Onésio Brasileiro Alvarenga | real | en.wikipedia.org/wiki/Vila_Nova_Futebol_Clube |
+
+#### Brasil · Série C (20 clubes)
+
+Fuente de la lista, estadios y ciudades: https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_Série_C  
+20 equipos a una rueda (19 fechas); los 8 primeros pasan a la segunda fase y suben 4. En el juego la segunda fase son 4 llaves (1º-8º, 2º-7º, 3º-6º y 4º-5º, ida y vuelta). Bajan los 4 últimos (en 2026 real bajan 2 y suben 6 de la Série D porque la Série C pasa a 24 equipos en 2027; el juego mantiene 20).
+
+| Club | Ciudad | Estadio | Escudo | Ficha del club (fuente) |
+|---|---|---|---|---|
+| Amazonas | Manaus | Municipal Carlos Zamith | real | en.wikipedia.org/wiki/Amazonas_Futebol_Clube |
+| Anápolis | Anápolis | Jonas Duarte | real | en.wikipedia.org/wiki/Anápolis_Futebol_Clube |
+| Barra | Itajaí | Arena Barra FC | real | en.wikipedia.org/wiki/Barra_Futebol_Clube_(SC) |
+| Botafogo-PB | João Pessoa | Almeidão | real | en.wikipedia.org/wiki/Botafogo_Futebol_Clube_(PB) |
+| Brusque | Brusque | Augusto Bauer | real | en.wikipedia.org/wiki/Brusque_Futebol_Clube |
+| Caxias | Caxias do Sul | Centenário | real | en.wikipedia.org/wiki/Sociedade_Esportiva_e_Recreativa_Caxias_do_Sul |
+| Confiança | Aracaju | Batistão | real | en.wikipedia.org/wiki/Associação_Desportiva_Confiança |
+| Ferroviária | Araraquara | Fonte Luminosa | real | en.wikipedia.org/wiki/Associação_Ferroviária_de_Esportes |
+| Figueirense | Florianópolis | Orlando Scarpelli | real | en.wikipedia.org/wiki/Figueirense_FC |
+| Floresta | Fortaleza | Presidente Vargas | real | en.wikipedia.org/wiki/Floresta_Esporte_Clube |
+| Guarani | Campinas | Brinco de Ouro | real | en.wikipedia.org/wiki/Guarani_FC |
+| Internacional (Limeira) | — | Estádio Major José Levy Sobrinho | real | en.wikipedia.org/wiki/Associação_Atlética_Internacional_(Limeira) |
+| Itabaiana | Itabaiana | Etelvino Mendonça | real | en.wikipedia.org/wiki/Associação_Olímpica_de_Itabaiana |
+| Ituano | Itu | Novelli Júnior | real | en.wikipedia.org/wiki/Ituano_FC |
+| Maranhão | São Luís | Castelão | real | en.wikipedia.org/wiki/Maranhão_Atlético_Clube |
+| Maringá | Maringá | Willie Davids | real | en.wikipedia.org/wiki/Maringá_Futebol_Clube |
+| Paysandu | Belém | Curuzu | real | en.wikipedia.org/wiki/Paysandu_Sport_Club |
+| Santa Cruz | Recife | Arruda | real | en.wikipedia.org/wiki/Santa_Cruz_Futebol_Clube |
+| Volta Redonda | Volta Redonda | Raulino de Oliveira | real | en.wikipedia.org/wiki/Volta_Redonda_FC |
+| Ypiranga | Erechim | Colosso da Lagoa | real | en.wikipedia.org/wiki/Ypiranga_Futebol_Clube |
+
+#### Brasil · Série D · Grupo A1 (6 clubes)
+
+Fuente de la lista, estadios y ciudades: https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_Série_D  
+96 equipos en 16 grupos de 6, ida y vuelta. En el juego, los 1º y 2º de cada grupo forman 4 llaves de 8 (ida y vuelta) y los 4 ganadores suben a la Série C (en 2026 real suben 6). Los descensos a los estaduales no se simulan.
+
+| Club | Ciudad | Estadio | Escudo | Ficha del club (fuente) |
+|---|---|---|---|---|
+| GAS | Boa Vista | Estádio Canarinho | real | en.wikipedia.org/wiki/Grêmio_Atlético_Sampaio |
+| Manauara | — | Estádio Municipal Carlos Zamith Arena da Amazônia | real | en.wikipedia.org/wiki/Manauara_Esporte_Clube |
+| Manaus | — | Arena da Amazônia | real | en.wikipedia.org/wiki/Manaus_Futebol_Clube |
+| Monte Roraima | — | Estádio Canarinho | real | en.wikipedia.org/wiki/Monte_Roraima_Futebol_Clube |
+| Nacional (Manaus) | Manaus | Arena da Amazônia | real | en.wikipedia.org/wiki/Nacional_Futebol_Clube |
+| São Raimundo (RR) | — | Estádio Canarinho | real | en.wikipedia.org/wiki/São_Raimundo_Esporte_Clube_(RR) |
+
+#### Brasil · Série D · Grupo A2 (6 clubes)
+
+Fuente de la lista, estadios y ciudades: https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_Série_D  
+96 equipos en 16 grupos de 6, ida y vuelta. En el juego, los 1º y 2º de cada grupo forman 4 llaves de 8 (ida y vuelta) y los 4 ganadores suben a la Série C (en 2026 real suben 6). Los descensos a los estaduales no se simulan.
+
+| Club | Ciudad | Estadio | Escudo | Ficha del club (fuente) |
+|---|---|---|---|---|
+| Araguaína | Araguaína | Municipal de Araguaína | real | en.wikipedia.org/wiki/Araguaína_Futebol_e_Regatas |
+| Galvez | — | Arena da Floresta | real | en.wikipedia.org/wiki/Galvez_Esporte_Clube |
+| Guaporé | — | Cassolão | real | en.wikipedia.org/wiki/Guaporé_Futebol_Clube |
+| Humaitá | — | Arena da Floresta | real | en.wikipedia.org/wiki/Sport_Clube_Humaitá |
+| Independência | Rio Branco | Florestão | real | en.wikipedia.org/wiki/Independência_Futebol_Clube |
+| Porto Velho | Porto Velho | Aluízio Ferreira | real | en.wikipedia.org/wiki/Porto_Velho_Esporte_Clube |
+
+#### Brasil · Série D · Grupo A3 (6 clubes)
+
+Fuente de la lista, estadios y ciudades: https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_Série_D  
+96 equipos en 16 grupos de 6, ida y vuelta. En el juego, los 1º y 2º de cada grupo forman 4 llaves de 8 (ida y vuelta) y los 4 ganadores suben a la Série C (en 2026 real suben 6). Los descensos a los estaduales no se simulan.
+
+| Club | Ciudad | Estadio | Escudo | Ficha del club (fuente) |
+|---|---|---|---|---|
+| Aparecidense | — | Annibal de Toledo | real | en.wikipedia.org/wiki/Associação_Atlética_Aparecidense |
+| Brasiliense | — | Serejão | real | en.wikipedia.org/wiki/Brasiliense_FC |
+| Gama | Gama | Bezerrão | real | en.wikipedia.org/wiki/Sociedade_Esportiva_do_Gama |
+| Inhumas | Brazil | Estádio Zico Brandão | real | en.wikipedia.org/wiki/Inhumas_Esporte_Clube |
+| Luverdense | — | Estádio Passo das Emas | real | en.wikipedia.org/wiki/Luverdense_Esporte_Clube |
+| Primavera | Primavera do Leste | Primavera do Leste | real | en.wikipedia.org/wiki/Primavera_Atlético_Clube |
+
+#### Brasil · Série D · Grupo A4 (6 clubes)
+
+Fuente de la lista, estadios y ciudades: https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_Série_D  
+96 equipos en 16 grupos de 6, ida y vuelta. En el juego, los 1º y 2º de cada grupo forman 4 llaves de 8 (ida y vuelta) y los 4 ganadores suben a la Série C (en 2026 real suben 6). Los descensos a los estaduales no se simulan.
+
+| Club | Ciudad | Estadio | Escudo | Ficha del club (fuente) |
+|---|---|---|---|---|
+| Capital CF | Brazil | Estádio JK | real | en.wikipedia.org/wiki/Capital_CF |
+| Ceilândia | — | Abadião | real | en.wikipedia.org/wiki/Ceilândia_Esporte_Clube |
+| Goiatuba | — | Divinão | real | en.wikipedia.org/wiki/Goiatuba_Esporte_Clube |
+| Mixto | Brazil | Arena Pantanal Cuiabá | real | en.wikipedia.org/wiki/Mixto_Esporte_Clube |
+| Operário Várzea-Grandense | — | Estádio Dito Souza | real | en.wikipedia.org/wiki/CE_Operário_Várzea-Grandense |
+| União | — | Estádio Engenheiro Luthero Lopes | real | en.wikipedia.org/wiki/União_Esporte_Clube |
+
+#### Brasil · Série D · Grupo A5 (6 clubes)
+
+Fuente de la lista, estadios y ciudades: https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_Série_D  
+96 equipos en 16 grupos de 6, ida y vuelta. En el juego, los 1º y 2º de cada grupo forman 4 llaves de 8 (ida y vuelta) y los 4 ganadores suben a la Série C (en 2026 real suben 6). Los descensos a los estaduales no se simulan.
+
+| Club | Ciudad | Estadio | Escudo | Ficha del club (fuente) |
+|---|---|---|---|---|
+| Águia de Marabá | — | Estádio Municipal Zinho de Oliveira | real | en.wikipedia.org/wiki/Águia_de_Marabá_Futebol_Clube |
+| Imperatriz | Imperatriz | Estádio Municipal Frei Epifânio d’Abadia | real | en.wikipedia.org/wiki/Sociedade_Imperatriz_de_Desportos |
+| Oratório Recreativo Clube | — | Zerão | real | en.wikipedia.org/wiki/Oratório_Recreativo_Clube |
+| Tocantinópolis | — | Ribeirão | real | en.wikipedia.org/wiki/Tocantinópolis_Esporte_Clube |
+| Trem | Macapá | Zerão | real | en.wikipedia.org/wiki/Trem_Desportivo_Clube |
+| Tuna Luso | Belém | Estádio Francisco Vasques Mangueirão | real | en.wikipedia.org/wiki/Tuna_Luso_Brasileira |
+
+#### Brasil · Série D · Grupo A6 (6 clubes)
+
+Fuente de la lista, estadios y ciudades: https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_Série_D  
+96 equipos en 16 grupos de 6, ida y vuelta. En el juego, los 1º y 2º de cada grupo forman 4 llaves de 8 (ida y vuelta) y los 4 ganadores suben a la Série C (en 2026 real suben 6). Los descensos a los estaduales no se simulan.
+
+| Club | Ciudad | Estadio | Escudo | Ficha del club (fuente) |
+|---|---|---|---|---|
+| IAPE | Brazil | Estádio Nhozinho Santos | real | en.wikipedia.org/wiki/Instituto_de_Administração_de_Projetos_Educacionais_Futebol_Clube |
+| Iguatu | — | Morenão | real | en.wikipedia.org/wiki/Associação_Desportiva_Iguatu |
+| Maracanã | Maracanaú | Estádio Municipal Ribeirão | real | en.wikipedia.org/wiki/Maracanã_Esporte_Clube |
+| Moto Club de São Luís | — | Castelão | real | en.wikipedia.org/wiki/Moto_Club_de_São_Luís |
+| Parnahyba | Brazil | Piscinão | real | en.wikipedia.org/wiki/Parnahyba_Sport_Club |
+| Sampaio Corrêa | — | Castelão | real | en.wikipedia.org/wiki/Sampaio_Corrêa_Futebol_Clube |
+
+#### Brasil · Série D · Grupo A7 (6 clubes)
+
+Fuente de la lista, estadios y ciudades: https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_Série_D  
+96 equipos en 16 grupos de 6, ida y vuelta. En el juego, los 1º y 2º de cada grupo forman 4 llaves de 8 (ida y vuelta) y los 4 ganadores suben a la Série C (en 2026 real suben 6). Los descensos a los estaduales no se simulan.
+
+| Club | Ciudad | Estadio | Escudo | Ficha del club (fuente) |
+|---|---|---|---|---|
+| Altos | — | Lindolfo Monteiro | real | en.wikipedia.org/wiki/Associação_Atlética_de_Altos |
+| Atlético Cearense | — | Domingão | real | en.wikipedia.org/wiki/FC_Atlético_Cearense |
+| Ferroviário (CE) | — | Estádio Elzir Cabral | real | en.wikipedia.org/wiki/Ferroviário_Atlético_Clube_(CE) |
+| Fluminense de Feira | — | Estádio Lindolfo Monteiro | real | en.wikipedia.org/wiki/Fluminense_Esporte_Clube |
+| Piauí | Teresina | Lindolfinho | real | en.wikipedia.org/wiki/Piauí_Esporte_Clube |
+| Tirol | — | Presidente Vargas | real | en.wikipedia.org/wiki/Centro_de_Formação_de_Atletas_Tirol |
+
+#### Brasil · Série D · Grupo A8 (6 clubes)
+
+Fuente de la lista, estadios y ciudades: https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_Série_D  
+96 equipos en 16 grupos de 6, ida y vuelta. En el juego, los 1º y 2º de cada grupo forman 4 llaves de 8 (ida y vuelta) y los 4 ganadores suben a la Série C (en 2026 real suben 6). Los descensos a los estaduales no se simulan.
+
+| Club | Ciudad | Estadio | Escudo | Ficha del club (fuente) |
+|---|---|---|---|---|
+| ABC | Natal | Frasqueirão | real | en.wikipedia.org/wiki/ABC_Futebol_Clube |
+| América (RN) | — | Arena das Dunas | real | en.wikipedia.org/wiki/América_Futebol_Clube_(RN) |
+| Central | — | Lacerdão | real | en.wikipedia.org/wiki/Central_Sport_Club |
+| Laguna | — | — | real | en.wikipedia.org/wiki/Clube_Laguna |
+| Maguary | — | Arthur Tavares de Melo | real | en.wikipedia.org/wiki/Associação_Atlética_Maguary |
+| Sousa | Sousa | Marizão | real | en.wikipedia.org/wiki/Sousa_Esporte_Clube |
+
+#### Brasil · Série D · Grupo A9 (6 clubes)
+
+Fuente de la lista, estadios y ciudades: https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_Série_D  
+96 equipos en 16 grupos de 6, ida y vuelta. En el juego, los 1º y 2º de cada grupo forman 4 llaves de 8 (ida y vuelta) y los 4 ganadores suben a la Série C (en 2026 real suben 6). Los descensos a los estaduales no se simulan.
+
+| Club | Ciudad | Estadio | Escudo | Ficha del club (fuente) |
+|---|---|---|---|---|
+| Decisão Goiana | — | José Dionísio do Carmo | real | en.wikipedia.org/wiki/Decisão_Goiana_Futebol_Clube |
+| Lagarto | Lagarto | Barretão | real | en.wikipedia.org/wiki/Lagarto_Futebol_Clube |
+| Retrô | Camaragibe | Arena Pernambuco | real | en.wikipedia.org/wiki/Retrô_Futebol_Clube_Brasil |
+| Sergipe | — | João Hora de Oliveira | real | en.wikipedia.org/wiki/Club_Sportivo_Sergipe |
+| Serra Branca | Brazil | Amigão | real | en.wikipedia.org/wiki/Serra_Branca_Esporte_Clube |
+| Treze | — | Estádio Presidente Vargas Amigão | real | en.wikipedia.org/wiki/Treze_Futebol_Clube |
+
+#### Brasil · Série D · Grupo A10 (6 clubes)
+
+Fuente de la lista, estadios y ciudades: https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_Série_D  
+96 equipos en 16 grupos de 6, ida y vuelta. En el juego, los 1º y 2º de cada grupo forman 4 llaves de 8 (ida y vuelta) y los 4 ganadores suben a la Série C (en 2026 real suben 6). Los descensos a los estaduales no se simulan.
+
+| Club | Ciudad | Estadio | Escudo | Ficha del club (fuente) |
+|---|---|---|---|---|
+| Arapiraquense | — | Estádio Coaracy da Mata Fonseca | real | en.wikipedia.org/wiki/Agremiação_Sportiva_Arapiraquense |
+| Alagoinhas | — | Carneirão | real | en.wikipedia.org/wiki/Alagoinhas_Atlético_Clube |
+| CSA | Maceió | Rei Pelé | real | en.wikipedia.org/wiki/Centro_Sportivo_Alagoano |
+| Sociedade Esportiva | — | Estádio Juca Sampaio | real | en.wikipedia.org/wiki/Clube_Sociedade_Esportiva |
+| Jacuipense | Riachão do Jacuípe | Valfredão | real | en.wikipedia.org/wiki/Esporte_Clube_Jacuipense |
+| Juazeirense | — | Estádio Adauto Moraes | real | en.wikipedia.org/wiki/Sociedade_Desportiva_Juazeirense |
+
+#### Brasil · Série D · Grupo A11 (6 clubes)
+
+Fuente de la lista, estadios y ciudades: https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_Série_D  
+96 equipos en 16 grupos de 6, ida y vuelta. En el juego, los 1º y 2º de cada grupo forman 4 llaves de 8 (ida y vuelta) y los 4 ganadores suben a la Série C (en 2026 real suben 6). Los descensos a los estaduales no se simulan.
+
+| Club | Ciudad | Estadio | Escudo | Ficha del club (fuente) |
+|---|---|---|---|---|
+| Catalana-Ouvidorense | Brazil | Estádio Luiz Benedito | real | en.wikipedia.org/wiki/Associação_Beneficente_e_Esportiva_Catalana_e_Ouvidorense |
+| Betim | — | Estádio Jurandir Elias | real | en.wikipedia.org/wiki/Betim_Futebol |
+| CRAC | Catalão | Genervino da Fonseca | real | en.wikipedia.org/wiki/Clube_Recreativo_e_Atlético_Catalano |
+| Ivinhema | — | Saraivão | real | en.wikipedia.org/wiki/Ivinhema_Futebol_Clube |
+| Operário (MS) | Campo Grande | Moreninhas | real | en.wikipedia.org/wiki/Operário_Futebol_Clube_(MS) |
+| Uberlândia | — | Estádio Parque do Sabiá | real | en.wikipedia.org/wiki/Uberlândia_Esporte_Clube |
+
+#### Brasil · Série D · Grupo A12 (6 clubes)
+
+Fuente de la lista, estadios y ciudades: https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_Série_D  
+96 equipos en 16 grupos de 6, ida y vuelta. En el juego, los 1º y 2º de cada grupo forman 4 llaves de 8 (ida y vuelta) y los 4 ganadores suben a la Série C (en 2026 real suben 6). Los descensos a los estaduales no se simulan.
+
+| Club | Ciudad | Estadio | Escudo | Ficha del club (fuente) |
+|---|---|---|---|---|
+| Democrata | — | Estádio José Mammoud Abbas | real | en.wikipedia.org/wiki/Esporte_Clube_Democrata |
+| Porto (PE) | — | Agnaldo Bento | real | en.wikipedia.org/wiki/Porto_Sport_Club |
+| Real Noroeste Capixaba | — | Estádio José Olímpio da Rocha | real | en.wikipedia.org/wiki/Real_Noroeste_Capixaba_Futebol_Clube |
+| Rio Branco | Cariacica | Estádio Kleber Andrade | real | en.wikipedia.org/wiki/Rio_Branco_Atlético_Clube |
+| Tombense | Tombos | Almeidão | real | en.wikipedia.org/wiki/Tombense_Futebol_Clube |
+| Vitória (ES) | — | — | real | en.wikipedia.org/wiki/Vitória_Futebol_Clube_(ES) |
+
+#### Brasil · Série D · Grupo A13 (6 clubes)
+
+Fuente de la lista, estadios y ciudades: https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_Série_D  
+96 equipos en 16 grupos de 6, ida y vuelta. En el juego, los 1º y 2º de cada grupo forman 4 llaves de 8 (ida y vuelta) y los 4 ganadores suben a la Série C (en 2026 real suben 6). Los descensos a los estaduales no se simulan.
+
+| Club | Ciudad | Estadio | Escudo | Ficha del club (fuente) |
+|---|---|---|---|---|
+| Água Santa | — | Distrital do Inamar | real | en.wikipedia.org/wiki/Esporte_Clube_Água_Santa |
+| America (Rio de Janeiro) | — | Estádio Giulite Coutinho | real | en.wikipedia.org/wiki/America_Football_Club_(Rio_de_Janeiro) |
+| Madureira | — | Estádio Conselheiro Galvão | real | en.wikipedia.org/wiki/Madureira_Esporte_Clube |
+| Portuguesa (RJ) | — | Estádio Luso Brasileiro | real | en.wikipedia.org/wiki/Associação_Atlética_Portuguesa_(RJ) |
+| Portuguesa de Desportos | — | Canindé | real | en.wikipedia.org/wiki/Associação_Portuguesa_de_Desportos |
+| Pouso Alegre | — | Manduzão | real | en.wikipedia.org/wiki/Pouso_Alegre_Futebol_Clube |
+
+#### Brasil · Série D · Grupo A14 (6 clubes)
+
+Fuente de la lista, estadios y ciudades: https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_Série_D  
+96 equipos en 16 grupos de 6, ida y vuelta. En el juego, los 1º y 2º de cada grupo forman 4 llaves de 8 (ida y vuelta) y los 4 ganadores suben a la Série C (en 2026 real suben 6). Los descensos a los estaduales no se simulan.
+
+| Club | Ciudad | Estadio | Escudo | Ficha del club (fuente) |
+|---|---|---|---|---|
+| Maricá | — | | capacity = | real | en.wikipedia.org/wiki/Maricá_Futebol_Clube |
+| Nova Iguaçu | — | Estádio Jânio Moraes | real | en.wikipedia.org/wiki/Nova_Iguaçu_FC |
+| Noroeste | — | Estádio Alfredo de Castilho | real | en.wikipedia.org/wiki/Esporte_Clube_Noroeste |
+| Sampaio Corrêa-RJ | Saquarema | Estádio Lourival Gomes | real | en.wikipedia.org/wiki/Sampaio_Corrêa_Futebol_e_Esporte |
+| Velo Clube | Rio Claro | Benitão | real | en.wikipedia.org/wiki/Associação_Esportiva_Velo_Clube_Rioclarense |
+| XV de Novembro (Piracicaba) | — | Barão da Serra Negra | real | en.wikipedia.org/wiki/Esporte_Clube_XV_de_Novembro_(Piracicaba) |
+
+#### Brasil · Série D · Grupo A15 (6 clubes)
+
+Fuente de la lista, estadios y ciudades: https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_Série_D  
+96 equipos en 16 grupos de 6, ida y vuelta. En el juego, los 1º y 2º de cada grupo forman 4 llaves de 8 (ida y vuelta) y los 4 ganadores suben a la Série C (en 2026 real suben 6). Los descensos a los estaduales no se simulan.
+
+| Club | Ciudad | Estadio | Escudo | Ficha del club (fuente) |
+|---|---|---|---|---|
+| Cianorte | Cianorte | Estádio Olimpico Albino Turbay | real | en.wikipedia.org/wiki/Cianorte_Futebol_Clube |
+| Cascavel | — | Estádio Olímpico Regional Arnaldo Busatto | real | en.wikipedia.org/wiki/FC_Cascavel |
+| Guarany | — | Estrela D'Alva | real | en.wikipedia.org/wiki/Guarany_Futebol_Clube |
+| Joinville | — | Arena Joinville | real | en.wikipedia.org/wiki/Joinville_Esporte_Clube |
+| Santa Catarina | Rio do Sul | Alfredão | real | en.wikipedia.org/wiki/Santa_Catarina_Clube |
+| São Luiz | Ijuí | Estádio 19 de Outubro | real | en.wikipedia.org/wiki/Esporte_Clube_São_Luiz |
+
+#### Brasil · Série D · Grupo A16 (6 clubes)
+
+Fuente de la lista, estadios y ciudades: https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_Série_D  
+96 equipos en 16 grupos de 6, ida y vuelta. En el juego, los 1º y 2º de cada grupo forman 4 llaves de 8 (ida y vuelta) y los 4 ganadores suben a la Série C (en 2026 real suben 6). Los descensos a los estaduales no se simulan.
+
+| Club | Ciudad | Estadio | Escudo | Ficha del club (fuente) |
+|---|---|---|---|---|
+| Azuriz | — | Estádio Os Pioneiros | real | en.wikipedia.org/wiki/Azuriz_Futebol_Clube |
+| Blumenau | Blumenau (SC) | Estádio Monumental do Sesi | real | en.wikipedia.org/wiki/Blumenau_Esporte_Clube |
+| Brasil | — | Bento Freitas | real | en.wikipedia.org/wiki/Grêmio_Esportivo_Brasil |
+| Náutico Marcílio Dias | — | Hercílio Luz | real | en.wikipedia.org/wiki/Clube_Náutico_Marcílio_Dias |
+| São José | — | Passo D'Areia | real | en.wikipedia.org/wiki/Esporte_Clube_São_José |
+| Independente Futebol São Joseense | — | Estádio do Pinhão | real | en.wikipedia.org/wiki/Independente_Futebol_São_Joseense |
+
+#### Uruguay · Segunda División (14 clubes)
+
+Fuente de la lista, estadios y ciudades: https://en.wikipedia.org/wiki/2026_Uruguayan_Segunda_División_season  
+14 equipos, ida y vuelta (el Torneo Competencia previo se simplifica). Suben 1º y 2º; del 3º al 6º juegan el playoff por el tercer ascenso. Los descensos a la Primera C (por promedios) no se simulan.
+
+| Club | Ciudad | Estadio | Escudo | Ficha del club (fuente) |
+|---|---|---|---|---|
+| Atenas (San Carlos) | San Carlos | Ateniense | real | en.wikipedia.org/wiki/Atenas_de_San_Carlos |
+| Cerrito | Montevideo | Parque Maracaná | real | en.wikipedia.org/wiki/Club_Sportivo_Cerrito |
+| Colón (Montevideo) | Montevideo | Parque Palermo | real | en.wikipedia.org/wiki/Colón_F.C. |
+| Fénix (Montevideo) | Montevideo | Parque Capurro | real | en.wikipedia.org/wiki/Centro_Atlético_Fénix |
+| Huracán (Montevideo) | Montevideo | Parque Palermo | genérico | en.wikipedia.org/wiki/Huracán_F.C. |
+| La Luz | Montevideo | Parque Palermo | real | en.wikipedia.org/wiki/La_Luz_F.C. |
+| Miramar Misiones | Montevideo | Charrúa | real | en.wikipedia.org/wiki/Miramar_Misiones |
+| Oriental | La Paz | Parque Palermo | real | en.wikipedia.org/wiki/Club_Oriental_de_Football |
+| Paysandú | Paysandú | Parque Artigas | real | en.wikipedia.org/wiki/Paysandú_F.C. |
+| Plaza Colonia | Colonia | Juan Gaspar Prandi | real | en.wikipedia.org/wiki/Club_Plaza_Colonia_de_Deportes |
+| Rentistas | Montevideo | Complejo Rentistas | real | en.wikipedia.org/wiki/C.A._Rentistas |
+| River Plate (Montevideo) | Montevideo | Parque Federico Omar Saroldi | real | en.wikipedia.org/wiki/Club_Atlético_River_Plate_(Montevideo) |
+| Tacuarembó | Tacuarembó | Raúl Goyenola | real | en.wikipedia.org/wiki/Tacuarembó_F.C. |
+| Uruguay Montevideo | Montevideo | Parque ANCAP | real | en.wikipedia.org/wiki/Uruguay_Montevideo |
+
+#### Chile · Liga de Ascenso (Primera B) (16 clubes)
+
+Fuente de la lista, estadios y ciudades: https://en.wikipedia.org/wiki/2026_Liga_de_Ascenso  
+16 equipos, ida y vuelta (30 fechas). Sube el campeón; del 2º al 8º juegan la liguilla (el 2º pasa directo a semis, final a partido único): el ganador sube. El descenso a la Segunda División no se simula.
+
+| Club | Ciudad | Estadio | Escudo | Ficha del club (fuente) |
+|---|---|---|---|---|
+| Cobreloa | Calama | Zorros del Desierto | real | en.wikipedia.org/wiki/C.D._Cobreloa |
+| Curicó Unido | Curicó | La Granja | real | en.wikipedia.org/wiki/Curicó_Unido |
+| Deportes Antofagasta | Antofagasta | Calvo y Bascuñán | real | en.wikipedia.org/wiki/C.D._Antofagasta |
+| Deportes Copiapó | Copiapó | Luis Valenzuela Hermosilla | real | en.wikipedia.org/wiki/Deportes_Copiapó |
+| Deportes Iquique | Iquique | Tierra de Campeones | real | en.wikipedia.org/wiki/Deportes_Iquique |
+| Deportes Puerto Montt | Puerto Montt | Regional de Chinquihue | real | en.wikipedia.org/wiki/Deportes_Puerto_Montt |
+| Deportes Recoleta | Santiago (Recoleta) | Municipal Leonel Sánchez Lineros | real | en.wikipedia.org/wiki/Deportes_Recoleta |
+| Deportes Santa Cruz | Santa Cruz | Joaquín Muñoz García | real | en.wikipedia.org/wiki/Deportes_Santa_Cruz |
+| Deportes Temuco | Temuco | Municipal Germán Becker | real | en.wikipedia.org/wiki/Deportes_Temuco |
+| Magallanes | Santiago (San Bernardo) | Municipal Luis Navarro Avilés | real | en.wikipedia.org/wiki/Deportes_Magallanes |
+| Rangers (Talca) | Talca | Fiscal de Talca | real | en.wikipedia.org/wiki/Rangers_de_Talca |
+| San Luis (Quillota) | Quillota | Municipal Lucio Fariña Fernández | real | en.wikipedia.org/wiki/San_Luis_de_Quillota |
+| San Marcos de Arica | Arica | Carlos Dittborn | real | en.wikipedia.org/wiki/San_Marcos_de_Arica |
+| Santiago Wanderers | Valparaíso | Elías Figueroa Brander | real | en.wikipedia.org/wiki/Santiago_Wanderers |
+| Unión Española | Santiago (Independencia) | Santa Laura-Universidad SEK | real | en.wikipedia.org/wiki/Unión_Española |
+| Unión San Felipe | San Felipe | Municipal de San Felipe | real | en.wikipedia.org/wiki/Unión_San_Felipe |
+
+#### Colombia · Primera B (Torneo DIMAYOR) (16 clubes)
+
+Fuente de la lista, estadios y ciudades: https://en.wikipedia.org/wiki/2026_Torneo_DIMAYOR  
+16 equipos. En el juego: una tabla a ida y vuelta (el real son dos torneos con finales y tabla acumulada); sube el 1º y el 2º y 3º juegan el cruce por el segundo ascenso (ida y vuelta). No hay descensos.
+
+| Club | Ciudad | Estadio | Escudo | Ficha del club (fuente) |
+|---|---|---|---|---|
+| Internacional F.C. de Palmira | — | — | real | en.wikipedia.org/wiki/Internacional_F.C._de_Palmira |
+| Unión Magdalena | Santa Marta | Sierra Nevada | real | en.wikipedia.org/wiki/Unión_Magdalena |
+| Deportes Quindío | Armenia | Centenario | real | en.wikipedia.org/wiki/Deportes_Quindío |
+| Envigado | Envigado | Polideportivo Sur | real | en.wikipedia.org/wiki/Envigado_F.C. |
+| Real Cartagena | Cartagena | Jaime Morón León | genérico | en.wikipedia.org/wiki/Real_Cartagena |
+| Bogotá | Bogotá | Metropolitano de Techo | real | en.wikipedia.org/wiki/Bogotá_F.C. |
+| Barranquilla | Barranquilla | Romelio Martínez | real | en.wikipedia.org/wiki/Barranquilla_F.C. |
+| Tigres FC | Bogotá | Metropolitano de Techo | real | en.wikipedia.org/wiki/Tigres_F.C. |
+| Independiente Yumbo | — | — | real | en.wikipedia.org/wiki/Independiente_Yumbo |
+| Orsomarso | Barrancabermeja | Daniel Villa Zapata | real | en.wikipedia.org/wiki/Orsomarso_S.C. |
+| Patriotas | Tunja | La Independencia | real | en.wikipedia.org/wiki/Patriotas_Boyacá |
+| Boca Juniors de Cali | Cali | Pascual Guerrero | real | en.wikipedia.org/wiki/Boca_Juniors_de_Cali |
+| Real Cundinamarca | Mosquera | Municipal de Mosquera | real | en.wikipedia.org/wiki/Real_Cundinamarca |
+| Itagüí Leones | Itagüí | Metropolitano Ciudad de Itagüí | real | en.wikipedia.org/wiki/Itagüí_Leones_F.C. |
+| Atlético Cali | Cali | Pascual Guerrero | real | en.wikipedia.org/wiki/Atlético_Cali |
+| Real Santander | Piedecuesta | Villa Concha | real | en.wikipedia.org/wiki/Real_Santander |
+
+#### México · Liga de Expansión MX (16 clubes)
+
+Fuente de la lista, estadios y ciudades: https://en.wikipedia.org/wiki/2026–27_Liga_de_Expansión_MX_season  
+16 equipos, ida y vuelta. Desde 2026/27 la Federación Mexicana suspendió por tiempo indefinido el ascenso y el descenso con la Liga MX: en el juego tampoco hay.
+
+| Club | Ciudad | Estadio | Escudo | Ficha del club (fuente) |
+|---|---|---|---|---|
+| Alacranes de Durango | Durango | Estadio Francisco Zarco | real | en.wikipedia.org/wiki/Alacranes_de_Durango |
+| Alebrijes de Oaxaca | Oaxaca | Tecnológico de Oaxaca | real | en.wikipedia.org/wiki/Alebrijes_de_Oaxaca |
+| Atlético La Paz | La Paz | Guaycura | real | en.wikipedia.org/wiki/Atlético_La_Paz |
+| Atlético Morelia | Morelia | Morelos | real | en.wikipedia.org/wiki/Atlético_Morelia |
+| Cancún | Cancún | Andrés Quintana Roo | real | en.wikipedia.org/wiki/Cancún_F.C. |
+| Correcaminos UAT | Ciudad Victoria | Marte R. Gómez | real | en.wikipedia.org/wiki/Correcaminos_UAT |
+| Cruz Azul Hidalgo | Jasso | Refundación | real | en.wikipedia.org/wiki/Cruz_Azul_Hidalgo |
+| Dorados de Sinaloa | Mazatlán | El Encanto | real | en.wikipedia.org/wiki/Dorados_de_Sinaloa |
+| Jaiba Brava | Tampico & Ciudad Madero | Tamaulipas | real | en.wikipedia.org/wiki/Club_Jaiba_Brava |
+| Leones Negros UdeG | Guadalajara | Jalisco | real | en.wikipedia.org/wiki/Leones_Negros_UdeG |
+| Mineros de Zacatecas | Zacatecas | Carlos Vega Villalba | real | en.wikipedia.org/wiki/Mineros_de_Zacatecas |
+| Piratas | Veracruz | Luis "Pirata" Fuente | real | en.wikipedia.org/wiki/Piratas_F.C. |
+| Tapatío | Zapopan | Akron | real | en.wikipedia.org/wiki/C.D._Tapatío |
+| Tepatitlán | Tepatitlán | Gregorio "Tepa" Gómez | real | en.wikipedia.org/wiki/Tepatitlán_F.C. |
+| Tlaxcala | Tlaxcala | Tlahuicole | real | en.wikipedia.org/wiki/Tlaxcala_F.C. |
+| Venados | Mérida | Carlos Iturralde | real | en.wikipedia.org/wiki/Venados_F.C. |
+
