@@ -155,7 +155,13 @@ function terminarFase(S){const F=S.fases[S.fi],d=S.desc;
  let sembrados;
  if(d.tipo==='liga-playoff')sembrados=tabla(F.grupos[0],F.fx,d.desempate,S.semilla).slice(0,d.playoff.equipos).map(r=>r.name);
  else sembrados=clasificadosGrupos(S,F);
- S.fases.push(faseKO(sembrados,d.playoff,'Playoffs'));S.fi++}
+ const K=faseKO(sembrados,d.playoff,'Playoffs');
+ if(d.tipo==='grupos-ko'&&!F.suizo)separarGrupos(K,n=>F.grupos.findIndex(g=>g.includes(n)));
+ S.fases.push(K);S.fi++}
+/* en la primera ronda no se cruzan dos equipos del mismo grupo: se intercambia el rival con otra llave */
+function separarGrupos(K,gr){const s=K.slots;for(let i=0;i<s.length;i+=2){const a=s[i],b=s[i+1];if(a==null||b==null||gr(a)!==gr(b))continue;
+  for(let j=0;j<s.length;j+=2){if(j===i)continue;const c=s[j],e=s[j+1];if(c==null||e==null)continue;
+   if(gr(a)!==gr(e)&&gr(c)!==gr(b)){s[i+1]=e;s[j+1]=b;break}}}}
 function simularTodo(S,opts){let g=0;while(!S.campeon&&g++<5000)avanzar(S,opts);return S}
 function tablas(S){return S.fases.filter(f=>f.tipo==='liga').map(f=>({nombre:f.nombre,grupos:f.grupos.map((g,gi)=>tabla(g,f.fx.filter(x=>(x.g||0)===gi),S.desc.desempate,S.semilla))}))}
 function proximaFecha(S){if(S.campeon)return null;const F=S.fases[S.fi];
@@ -189,8 +195,8 @@ function ascensos(tablasFin,reglas,opts){opts=opts||{};const sim=opts.sim||simDe
 /* cupos: [{comp, desde, hasta}] sobre la tabla final de una liga. Si un club ya clasificó a una copa de más nivel
    (aparece antes en la lista), el cupo pasa al siguiente de la tabla. */
 function clasificacion(tablaFin,cupos){const usados=new Set(),out={};
- cupos.forEach(c=>{const n=c.hasta-c.desde+1;const lst=out[c.comp]=out[c.comp]||[];let i=c.desde-1;
-  while(lst.length<n&&i<tablaFin.length){const t=tablaFin[i++];if(!usados.has(t)){usados.add(t);lst.push(t)}}});
+ cupos.forEach(c=>{const n=c.hasta-c.desde+1;const lst=out[c.comp]=out[c.comp]||[];let i=c.desde-1,k=0;
+  while(k<n&&i<tablaFin.length){const t=tablaFin[i++];if(!usados.has(t)){usados.add(t);lst.push(t);k++}}});
  return out}
 
 /* ---------- catálogo: las ligas y copas que ya existen, expresadas como formatos ---------- */
