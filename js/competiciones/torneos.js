@@ -87,7 +87,9 @@ function form(){const f=V.f;const t=f.tipo;const opt=(v,arr)=>arr.map(([k,l])=>`
  <h2>Premios</h2><div class="card">${['Campeón','Subcampeón','Tercero'].map((l,i)=>`<label>${l}</label><input value="${esc(f.premios[i]||'')}" placeholder="Ej.: trofeo, $10 M, medallas..." oninput="MCTorneos._premio(${i},this.value)">`).join('')}</div>
  ${V.err?`<div class="err">${esc(V.err)}</div>`:''}
  <button class="btn" style="width:100%;margin-top:10px" onclick="MCTorneos._crear()">CREAR Y EMPEZAR</button>`}
-function buscar(q){const k=fold(q),out=[];ORD().forEach(p=>{if(fold(lgName(p)).includes(k)||fold(p).includes(k))out.push({liga:p});CL()[p].forEach(c=>{if(fold(c).includes(k))out.push({club:c,pais:p})})});return out}
+function buscar(q){const k=fold(q),out=[];ORD().forEach(p=>{if(fold(lgName(p)).includes(k)||fold(p).includes(k))out.push({liga:p});CL()[p].forEach(c=>{if(fold(c).includes(k))out.push({club:c,pais:p})})});
+ /* primero las ligas y después los clubes (con las divisiones de ascenso hay muchos clubes con nombres parecidos) */
+ return out.filter(x=>x.liga).concat(out.filter(x=>x.club))}
 function tablaHTML(rows,me,clasif){return `<table><tr><th>#</th><th style="text-align:left">Club</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>DG</th><th>PTS</th></tr>${rows.map((r,i)=>`<tr class="${r.name===me?'me':''}"><td>${i+1}${clasif&&i<clasif?' ✓':''}</td><td class="c">${badge(r.name,18)}${esc(r.name)}</td><td>${r.pj}</td><td>${r.g}</td><td>${r.e}</td><td>${r.p}</td><td>${r.dg>0?'+':''}${r.dg}</td><td><b>${r.pts}</b></td></tr>`).join('')}</table>`}
 const res=p=>`${p.gh}-${p.ga}${p.alargue?` <small>(alarg. ${p.gh+p.eh}-${p.ga+p.ea})</small>`:''}${p.pen?` <small>(pen. ${p.pen[0]}-${p.pen[1]})</small>`:''}`;
 function ver(){const T=obtener(V.id);if(!T){V.vista='lista';return lista()}const S=T.estado,me=T.club;const nx=F().proximaFecha(S);
