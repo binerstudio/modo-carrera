@@ -100,7 +100,8 @@ const POOL_DE={Inglaterra:'en',Escocia:'en',Gales:'en',Irlanda:'en','Irlanda del
  Alemania:'de',Austria:'de',Suiza:'de',Polonia:'pl',Francia:'fr','Bélgica':'nl','Países Bajos':'nl',Surinam:'nl',Curazao:'nl','Turquía':'tr',
  Dinamarca:'sc',Suecia:'sc',Noruega:'sc',Islandia:'sc',Finlandia:'fi',
  Rusia:'ru',Bielorrusia:'ru',Kazajistán:'ru',Ucrania:'ua',Rumanía:'ro',Moldavia:'ro',Hungría:'hu',Grecia:'gr',Chipre:'gr',Chequia:'cz',Eslovaquia:'cz',
- Bulgaria:'bg',Estonia:'ee',Letonia:'lv',Lituania:'lt',Armenia:'hy',Azerbaiyán:'az',Israel:'il',Eslovenia:'ba',Kosovo:'sq'};
+ 'El Salvador':'es',Guatemala:'es',Nicaragua:'es','Panamá':'es',Honduras:'es','Costa Rica':'es',Bolivia:'es',Cuba:'es','República Dominicana':'es','Puerto Rico':'es',
+ Bonaire:'nl',Aruba:'nl','San Martín':'fr','Haití':'fr','Sint Maarten':'en','Canadá':'en', Bulgaria:'bg',Estonia:'ee',Letonia:'lv',Lituania:'lt',Armenia:'hy',Azerbaiyán:'az',Israel:'il',Eslovenia:'ba',Kosovo:'sq'};
  /* Albania y Georgia quedan con 'ba' porque ya se usaban en la 12.10 (no cambiar nombres ya generados) */
 const pool=nat=>N[POOL_DE[nat]]||N.en||{f:['Alex'],l:['Smith']};
 const GENP={},GENBY=new Map();let RES=null,HAVE=null;
