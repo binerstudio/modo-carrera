@@ -15,6 +15,11 @@ import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';
 const URL = process.argv[2] || 'http://localhost:8080/index.html', N = +(process.argv[3] || 3);
 const errors = [], fallas = [], out = {};
+/* clubes de las ligas nuevas de la etapa mundo (se leen de los datos para no depender de un nombre) */
+import { readFileSync } from 'node:fs';
+const PRIM = (() => { try { const t = readFileSync(new globalThis.URL('../data/mundo/primeras.js', import.meta.url), 'utf8'); return JSON.parse(t.slice(t.indexOf(',', t.indexOf('MC_DIVS_ADD(')) + 1, t.lastIndexOf(');'))) } catch (e) { return { divs: [] } } })();
+const UEFA = (() => { try { const t = readFileSync(new globalThis.URL('../data/mundo/uefa.js', import.meta.url), 'utf8'); return JSON.parse(t.slice(t.indexOf(',', t.indexOf('MC_DIVS_ADD(')) + 1, t.lastIndexOf(');'))) } catch (e) { return { divs: [] } } })();
+const CLUB_EST = ((PRIM.divs.find(d => d.c === 'EST1') || { t: [['?']] }).t[3] || ['?'])[0], CLUB_POL = ((UEFA.divs.find(d => d.c === 'POL2') || { t: [['?']] }).t[5] || ['?'])[0];
 const browser = await chromium.launch();
 const nuevo = async () => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }); const page = await ctx.newPage();
@@ -23,7 +28,9 @@ const nuevo = async () => {
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));
   page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push('console: ' + m.text()); });
   page.on('dialog', d => d.accept());
-  await page.goto(URL, { waitUntil: 'load' }); await page.waitForTimeout(1200); return { ctx, page };
+  await page.goto(URL, { waitUntil: 'load' }); await page.waitForTimeout(1200);
+  /* ligas que se cargan por demanda (data/mundo/*.js): se esperan antes de probar */
+  await page.evaluate(() => window.MC_DIVR && MC_DIVR.listo && MC_DIVR.listo()); return { ctx, page };
 };
 const CREAR = `window.__crear=function(K,club){go('newcareer');const c=document.getElementById('country');if(![...c.options].some(o=>o.value===K))c.add(new Option(K,K));c.value=K;fillClubs();
  document.getElementById('clubChoice').value=club;document.getElementById('manager').value='Prueba divisiones';window.MC_IA_NUEVAS='v2';createCareer();return career};`;
@@ -134,6 +141,8 @@ await escenario('serieD', 'Brasil · Série D · Grupo A3', 'Brasiliense', 'gana
 await escenario('metroBaja', 'Argentina · Primera B Metropolitana', 'Comunicaciones (Buenos Aires)', 'pierde', r => /^Argentina · Primera C/.test(r.despues) || `terminó ${r.pos}º y quedó en ${r.despues}`);
 await escenario('pnBajaAMBA', 'Argentina · Primera Nacional · Zona B', 'Quilmes', 'pierde', r => r.despues === 'Argentina · Primera B Metropolitana' || `Quilmes (AMBA) terminó ${r.pos}º y quedó en ${r.despues}`);
 await escenario('pnBajaInterior', 'Argentina · Primera Nacional · Zona A', 'Colón', 'pierde', r => /^Argentina · Torneo Federal A/.test(r.despues) || `Colón (interior) terminó ${r.pos}º y quedó en ${r.despues}`);
+await escenario('primeraNuevaBaja', 'Estonia', CLUB_EST, 'pierde', r => r.despues === 'Estonia · Esiliiga' || `terminó ${r.pos}º y quedó en ${r.despues}`);
+await escenario('segundaUEFASube', 'Polonia · I liga', CLUB_POL, 'gana', r => r.despues === 'Polonia' || `terminó ${r.pos}º y quedó en ${r.despues}`);
 await escenario('playoff', 'Inglaterra · EFL Championship', 'Watford', 'tercero', r => {
   if (!r.comps.length) return `terminó ${r.pos}º y no jugó ningún playoff`;
   const gano = r.comps[0].champ === 'Watford'; const arriba = r.despues === 'Inglaterra';
@@ -150,6 +159,6 @@ console.log(`DIVISIONES · ${out.ok ? 'OK' : 'FALLÓ'}`);
 console.log(`A) ${d.divisiones} divisiones, ${d.clubes} clubes, ${d.jugadores} jugadores generados; escudos reales ${d.escudosReales}, genéricos ${d.escudosGenericos}; carreras creadas ${d.carreras.filter(x => x[5] === 'ok').length}/${d.carreras.length}`);
 console.log('   nivel (14 mejores): ' + d.nivel.map(x => x.join(' ')).join(' · '));
 [['Europa', out.sinIntervencion], ['América', out.sinIntervencionAmerica]].forEach(([tag, b]) => b.temporadas.forEach((t, i) => console.log(`B) ${tag} T${i + 1} (${t.temporada}): ${t.partidos} partidos, ${t.pos}º · ${t.movimientos} ascensos/descensos (bajaron por tabla ${t.stats.bajaron}, subieron ${t.stats.subieron}) · playoffs propios: ${t.comps.join(', ') || '—'} · liga nueva ${t.country} · partida ${t.pesoKB} KB (divisiones ${t.dvKB} KB) · cierre de temporada ${t.msCierre} ms · ${Math.round(t.ms / 1000)} s`)));
-['pierdeTodo', 'ganaTodo', 'primeraBaja', 'argentinaBaja', 'finalPrimeraNacional', 'serieD', 'metroBaja', 'pnBajaAMBA', 'pnBajaInterior', 'playoff'].forEach(k => { const r = out[k]; if (r) console.log(`C) ${k}: ${r.pos}º · ${r.antes} → ${r.despues} (previsto ${r.previsto}) · playoffs ${JSON.stringify(r.comps)} · jugable ${r.jugable}`) });
+['primeraNuevaBaja', 'segundaUEFASube', 'pierdeTodo', 'ganaTodo', 'primeraBaja', 'argentinaBaja', 'finalPrimeraNacional', 'serieD', 'metroBaja', 'pnBajaAMBA', 'pnBajaInterior', 'playoff'].forEach(k => { const r = out[k]; if (r) console.log(`C) ${k}: ${r.pos}º · ${r.antes} → ${r.despues} (previsto ${r.previsto}) · playoffs ${JSON.stringify(r.comps)} · jugable ${r.jugable}`) });
 fallas.forEach(f => console.log('FALLA:', f));
 process.exit(out.ok ? 0 : 1);

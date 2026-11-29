@@ -32,8 +32,12 @@ window.rosterFor=function(club){const r=oRoster?oRoster(club):[];const x=R.club.
 /* =========================================================
    2) PERTENENCIA A CADA DIVISIÓN (por carrera, solo la diferencia)
    ========================================================= */
-const BASE={};for(const c in R.code2key){BASE[c]=(c in R.tops)?(CLUBS[R.tops[c]]||[]).slice():R.divs[c].t.map(t=>t[0])}
+const BASE={};const baseDe=c=>(c in R.tops&&!R.divs[c])?(CLUBS[R.tops[c]]||[]).slice():R.divs[c].t.map(t=>t[0]);
+for(const c in R.code2key)BASE[c]=baseDe(c);
 R.base=BASE;
+/* datos que llegan después (carga por demanda): se suman a la base y se vuelve a aplicar la pertenencia de tu carrera */
+R.alAgregar.push(X=>{for(const c in R.code2key)if(!BASE[c])BASE[c]=baseDe(c);MEMO.clear();const c=CAR();if(c){apply(c);
+ if(!c.league||!CLUBS[c.country]||c.league.teams.length<2){c.league=null;try{window.mcEnsureLeague&&mcEnsureLeague();save();renderAll()}catch(e){}}}else apply(null)});
 const GI=n=>{const x=R.club.get(n);return x?x.i:1e9};
 const baseCode=n=>{const x=R.club.get(n);return x?x.code:null};
 function dvOf(car){return car&&car.world&&car.world.dv||null}
@@ -189,11 +193,19 @@ window.mcDivNota=function(key){const code=R.key2code[key];if(!code)return null;c
    4) CICLO DE LA CARRERA: abrir, crear, cambiar de club
    ========================================================= */
 function sync(c){apply(c);setActivo(c?R.paisDe(c.country):'')}
+/* cierre de temporada: antes de resolver ascensos y descensos tienen que estar todas las ligas (se esperan si faltan) */
+const oNew=window.mcNewSeason;
+if(oNew)window.mcNewSeason=function(){const self=this,args=arguments;if(!R.pendientes().length)return oNew.apply(self,args);
+ try{window.xToast&&xToast('Cargando las ligas del mundo…')}catch(e){}R.cargarTodo().then(()=>oNew.apply(self,args))};
+/* precarga en segundo plano, después de que la página ya se ve (no demora la apertura) */
+window.addEventListener('load',()=>setTimeout(()=>{try{R.cargarTodo()}catch(e){}},4000));
 const oAct=window.mcActivate;
 function syncFix(c){sync(c);
  /* si al abrir se armó una liga con la lista base y esta carrera ya tenía ascensos/descensos, se rearma (solo en la fecha 0) */
  const L=c.league,want=CLUBS[c.country]||[];if(L&&L.season===c.season&&c.round===0&&L.teams.length&&(L.teams.length!==want.length||L.teams.some(t=>!want.includes(t)))){c.league=null;window.mcEnsureLeague&&mcEnsureLeague();try{save()}catch(e){}}}
-if(oAct)window.mcActivate=function(id){const r=oAct.apply(this,arguments);try{const c=CAR();if(c)syncFix(c)}catch(e){console.error(e)}return r};
+if(oAct)window.mcActivate=function(id){const r=oAct.apply(this,arguments);try{const c=CAR();if(c){syncFix(c);
+ /* carrera de un país cuyas ligas todavía no se bajaron: se bajan y se rearma la liga */
+ const a=!CLUBS[c.country]&&R.archivoDe(R.paisDe(c.country)||String(c.country).split(' · ')[0]);if(a)R.cargar(a).then(()=>{try{syncFix(c);save();renderAll()}catch(e){}})}}catch(e){console.error(e)}return r};
 const oCreate=window.createCareer;
 if(oCreate)window.createCareer=function(){try{apply(null);const k=document.getElementById('country');setActivo(R.paisDe(k?k.value:''))}catch(e){}
  const r=oCreate.apply(this,arguments);try{if(CAR())sync(CAR())}catch(e){}return r};
