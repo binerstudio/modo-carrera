@@ -5,6 +5,10 @@ Detalle y fuentes: INFORME_DATOS_MUNDO.md
   39 ligas y 553 clubes reales, con ascensos y descensos conectados con la primera del juego.
 - Planteles GENERADOS (25 por club, marcados "generado"); escudos reales chicos o genéricos con colores e iniciales.
 - Las segundas divisiones del resto del mundo se bajan por demanda (no demoran la apertura de la página).
+- Parte 2 (CONMEBOL y CONCACAF): 9 segundas y 3 primeras nuevas (Bonaire, San Martín, Sint Maarten), 192 clubes.
+- Parte 3 (AFC): 7 primeras nuevas (Corea del Sur, Jordania, Siria, Líbano, Afganistán, Sri Lanka, Yemen) y 13 segundas
+  profesionales (Japón, Corea, China, Arabia Saudita, Irán, Uzbekistán, Tailandia, Vietnam, Indonesia, India, Kuwait,
+  Camboya, Bangladesh): 268 clubes. Escudos reales de 1.429 clubes de primera que no tenían.
 - Al abrir la 12.11.0 se hace la copia automática "Antes de actualizar a la versión 12.11.0".
 
 MODO CARRERA 12.10.0 · ETAPA DE DATOS: LIGAS DE ASCENSO DE EUROPA Y AMÉRICA (todo lo anterior se conserva)

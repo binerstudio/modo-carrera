@@ -539,9 +539,224 @@ Atlético Ávila (Caracas) · Aragua (Maracay) · Bolívar (Ciudad Bolívar) (Ci
 Fichas de los clubes (escudo, estadio, colores): es.wikipedia.org/wiki/Academia_Puerto_Cabello_Club_de_Fútbol, es.wikipedia.org/wiki/Aragua_Fútbol_Club, es.wikipedia.org/wiki/Asociación_Civil_Club_Deportivo_Mineros_de_Guayana, es.wikipedia.org/wiki/Asociación_Civil_Deportivo_Lara, es.wikipedia.org/wiki/Atlético_Ávila_Fútbol_Club, es.wikipedia.org/wiki/Barquisimeto_Sport_Club, es.wikipedia.org/wiki/Bolívar_Sports_Club, es.wikipedia.org/wiki/Club_Atlético_Barinas, es.wikipedia.org/wiki/Club_Sport_Marítimo_de_La_Guaira, es.wikipedia.org/wiki/Deportivo_Miranda_Fútbol_Club, es.wikipedia.org/wiki/Dynamo_Puerto_Fútbol_Club, es.wikipedia.org/wiki/Fundación_Atlético_El_Vigía_Fútbol_Club, es.wikipedia.org/wiki/Monagas_Sport_Club_"B", es.wikipedia.org/wiki/Real_Frontera_Sport_Club, es.wikipedia.org/wiki/Ureña_Sport_Club, es.wikipedia.org/wiki/Yaracuyanos_Fútbol_Club, es.wikipedia.org/wiki/Zamora_Fútbol_Club_"B" (en.wikipedia.org/wiki/…)
 
 
-## Parte 3 · AFC
+## Parte 3 · AFC (Asia y Australia) — explicación corta
 
-Pendiente.
+Sumé **7 primeras divisiones que no estaban** (Corea del Sur, Jordania, Siria, Líbano, Afganistán, Sri Lanka y Yemen) y **13 segundas divisiones profesionales** (Japón, Corea del Sur, China, Arabia Saudita, Irán, Uzbekistán, Tailandia, Vietnam, Indonesia, India, Kuwait, Camboya y Bangladesh): **20 ligas y 268 clubes reales**, con planteles **generados** (25 por club, marcados "generado", nivel acorde a la liga) y escudo real (212) o genérico (56). Las segundas se bajan por demanda (`data/mundo/afc.js`, 20 KB); las primeras nuevas, al abrir (`data/mundo/primeras.js`). Los jugadores que ya estaban en el juego no se tocaron.
+
+**Copas continentales**: las primeras nuevas entran solas en las copas de la AFC del juego, que reparten los cupos con el ranking de países que ya tenía (Corea del Sur es 3ª: va a la AFC Champions League Elite desde la próxima temporada; las demás, según su puesto).
+
+**Nombres de los planteles generados**: sumé listas de nombres coreanos, japoneses, chinos, árabes, persas, tailandeses, vietnamitas, indonesios, indios, camboyanos, bengalíes, uzbekos, afganos y de Sri Lanka. No cambia ningún jugador generado que ya existiera (ningún país de esos tenía planteles generados).
+
+**Ascensos y descensos** (los cupos de bajada son los de la primera del juego; detalle en cada liga):
+- Japón: suben el 1º y el 2º y del 3º al 6º juegan un playoff a partido único; bajan 3 de la J1.
+- Corea del Sur: sube el campeón de la K League 2; el 2º y el 3º juegan la promoción con el 11º y el 10º de la K League 1; baja el último.
+- Arabia Saudita: suben 2 y del 3º al 6º hay playoff a partido único; bajan 3. China, Irán, Vietnam, Indonesia, Kuwait y Bangladesh: suben 2 y bajan 2. Tailandia: suben 2 (la primera del juego baja 2). Uzbekistán y Camboya: sube 1 y baja 1.
+- **Sin ascensos**: India (la Indian Super League del juego no tiene descensos).
+- Los formatos con grupos o fases finales se simplificaron a una tabla (anotado en cada liga).
+
+### Temporada
+La actual de cada liga: 2026/27 donde se juega de agosto a mayo y 2026 donde se juega por año calendario (Corea, China, Uzbekistán, Sri Lanka, Afganistán). Excepciones, anotadas: **China** usa la segunda de 2026 (la misma temporada que la Superliga china del juego; la de 2027 repetía clubes). **Arabia Saudita**: la lista 2026/27 no está publicada en la fuente; la armé con la de 2025/26 menos los 3 que subieron y los 3 que bajaron, más los 3 que bajaron de la Saudi Pro League 2025/26 y los 3 que subieron de la Segunda División 2025/26 (cada dato en la ficha de su temporada en Wikipedia). **Yemen y Bangladesh**: lista 2025/26 (la más nueva publicada).
+
+### Qué quedó afuera
+- **Primeras**: Palestina (la última lista de clubes publicada es de 2022/23 y la liga está parada), Pakistán (la Pakistan Premier League no se juega desde 2021 y no hay lista vigente), Guam (la última lista es de 2024) e Islas Marianas del Norte (3 clubes y 2 equipos de desarrollo de la federación).
+- **Segundas que la fuente no describe como profesionales**: Emiratos Árabes Unidos, Qatar, Irak, Baréin, Omán, Jordania, Líbano, Siria, Malasia (semiprofesional), Hong Kong, Kirguistán, Tayikistán, Turkmenistán, Myanmar, Nepal, Laos, Maldivas, Mongolia, Brunéi, Bután y Timor Oriental.
+- **Sin segunda nacional**: Australia (la segunda categoría son las ligas estaduales NPL; el Australian Championship es un torneo corto sin ascensos), Singapur, Filipinas, Taiwán, Corea del Norte y Macao.
+- **Escudos**: Camboya (0 de 5), Uzbekistán (2 de 14), Sri Lanka (3 de 10), Afganistán (4 de 10), Yemen (5 de 14) e Irán (7 de 16) tienen pocos escudos reales porque muchos clubes no tienen artículo o imagen en Wikipedia: van con escudo genérico. **Logos de liga**: 14 de 20 (Tailandia 2, Indonesia 2, Kuwait 2, Bangladesh 2, Líbano y Afganistán no tienen logo en su ficha).
+
+### Pruebas de la Parte 3 (corridas a mano)
+
+PRUEBAS_AQUI
+
+### Fuentes
+- Lista de clubes: la página de la temporada (o la sección de clubes del artículo de la liga) en la Wikipedia en inglés, anotada abajo por liga. Estadio, ciudad, capacidad, colores y escudo: la ficha de cada club (fuente por club en `data/mundo/afc.js` y `primeras.js`).
+- Qué segundas son profesionales: el primer párrafo del artículo de cada liga en Wikipedia ("professional league"), o que la organice la liga profesional del país (J.League, VPF en Vietnam, I.League en Indonesia).
+
+### Ligas y clubes de la Parte 3
+
+| Liga | País | Nivel | Clubes | Escudos reales | Fuente de la lista |
+|---|---|---|---|---|---|
+| Afghanistan Champions League | Afganistán | 1ª | 10 | 4 | https://en.wikipedia.org/wiki/Afghanistan_Champions_League |
+| Primera División Saudí | Arabia Saudita | 2ª | 18 | 15 | https://en.wikipedia.org/wiki/2025–26_Saudi_First_Division_League |
+| Bangladesh Championship League | Bangladesh | 2ª | 10 | 10 | https://en.wikipedia.org/wiki/Bangladesh_Championship_League |
+| Cambodian League 2 | Camboya | 2ª | 5 | 0 | https://en.wikipedia.org/wiki/2026–27_Cambodian_League_2 |
+| China League One | China | 2ª | 16 | 16 | https://en.wikipedia.org/wiki/2026_China_League_One |
+| K League 1 | Corea del Sur | 1ª | 12 | 12 | https://en.wikipedia.org/wiki/2026_K_League_1 |
+| K League 2 | Corea del Sur | 2ª | 17 | 16 | https://en.wikipedia.org/wiki/2026_K_League_2 |
+| Indian Football League | India | 2ª | 11 | 11 | https://en.wikipedia.org/wiki/2026–27_Indian_Football_League |
+| Championship | Indonesia | 2ª | 20 | 20 | https://en.wikipedia.org/wiki/2026–27_Championship_(Indonesia) |
+| Azadegan League | Irán | 2ª | 16 | 7 | https://en.wikipedia.org/wiki/2026–27_Azadegan_League |
+| J2 League | Japón | 2ª | 20 | 20 | https://en.wikipedia.org/wiki/2026–27_J2_League |
+| Liga Profesional de Jordania | Jordania | 1ª | 10 | 10 | https://en.wikipedia.org/wiki/2026–27_Jordanian_Pro_League |
+| Primera División de Kuwait | Kuwait | 2ª | 7 | 7 | https://en.wikipedia.org/wiki/2026–27_Kuwaiti_Division_One |
+| Primera División del Líbano | Líbano | 1ª | 12 | 10 | https://en.wikipedia.org/wiki/2026–27_Lebanese_Premier_League |
+| Liga Premier de Siria | Siria | 1ª | 14 | 13 | https://en.wikipedia.org/wiki/2026–27_Syrian_Premier_League |
+| Sri Lanka Super League | Sri Lanka | 1ª | 10 | 3 | https://en.wikipedia.org/wiki/2026_Sri_Lanka_Super_League |
+| Thai League 2 | Tailandia | 2ª | 18 | 17 | https://en.wikipedia.org/wiki/2026–27_Thai_League_2 |
+| Pro League de Uzbekistán | Uzbekistán | 2ª | 14 | 2 | https://en.wikipedia.org/wiki/2026_Uzbekistan_Pro_League |
+| V.League 2 | Vietnam | 2ª | 14 | 14 | https://en.wikipedia.org/wiki/2026–27_V.League_2 |
+| Liga de Yemen | Yemen | 1ª | 14 | 5 | https://en.wikipedia.org/wiki/2025–26_Yemeni_League |
+
+**Total: 20 ligas, 268 clubes.**
+
+#### Afganistán · Afghanistan Champions League (10 clubes)
+
+Afghanistan Champions League: 10 equipos, 2 ruedas. Lista de clubes de la temporada 2026 (el artículo dice 12, la tabla de la fuente trae 10).
+
+Abu Muslim (Farah) · Aino Mina (Kandahar) · Ariana Kabul (Kabul) · Arman (Kabul) · Istiqlal Kabul (Kabul) · Khurasan (Faryab) · Omar Zawak (Kabul) · Sarsabz Yashlar (Faryab) · Sorkh Poshan (Herat) · Toofan Herat (Herat)
+
+Fichas de los clubes (escudo, estadio, colores): Abu_Muslim_FC, Aino_Mina_FC, Ariana_Kabul_FC, Arman, FC_Sorkh_Poshan, Istiqlal_FC, Khurasan_FC, Omar_Zawak, Sarsabz_Yashlar, Toofan_Harirod_FC (en.wikipedia.org/wiki/…)
+
+#### Arabia Saudita · Primera División Saudí (18 clubes)
+
+Primera División Saudí: 18 equipos, dos ruedas. En el juego suben 3 directo y 1 por playoff y bajan 3 de la primera división (cupos de la primera del juego o de la fuente). Formato real: ver la fuente. Sin descensos a la tercera (no está cargada). Lista 2026/27 armada con la fuente: los clubes de 2025/26, menos los 3 que subieron y los 3 que bajaron, más los 3 que bajaron de la Saudi Pro League 2025/26 y los 3 que subieron de la Segunda División 2025/26 (cada uno en la ficha de su temporada). Suben el 1º y el 2º; del 3º al 6º, playoff a partido único; bajan 3 de la Saudi Pro League.
+
+Al-Ula (al-Ula) · Al-Orobah (Sakakah) · Al-Jabalain FC · Al Raed FC · Al-Zulfi (Al-Zulfi) · Al-Tai (Hail) · Al-Wehda (Mecca) · Al-Bukiryah (Al-Bukiryah) · Al-Anwar (Hotat Bani Tamim) · Jeddah (Jeddah) · Al-Adalah FC · Al-Jandal (Dumat al-Jandal) · Damac (Khamis Mushait) · Al-Najma (Unaizah) · Al-Okhdood (Najran) · Al-Saqer (Buraidah (Al-Basr)) · Al-Jeel (Al-Hasa (Hofuf)) · Hajer (Al-Hasa (Hofuf))
+
+Fichas de los clubes (escudo, estadio, colores): Al-Adalah_FC, Al-Anwar_Club, Al-Bukiryah_FC, Al-Jabalain_FC, Al-Jandal_SC, Al-Jeel_Club, Al-Najma_SC_(Saudi_Arabia), Al-Okhdood_Club, Al-Orobah_FC, Al-Saqer_FC, Al-Tai_FC, Al-Ula_FC, Al-Zulfi_FC, Al_Raed_FC, Al_Wehda_FC, Damac_Club, Hajer_FC, Jeddah_Club (en.wikipedia.org/wiki/…)
+
+#### Bangladesh · Bangladesh Championship League (10 clubes)
+
+Bangladesh Championship League: 10 equipos, 4 ruedas. En el juego suben 2 directo y bajan 2 de la primera división (cupos de la primera del juego o de la fuente). Formato real: ver la fuente. Sin descensos a la tercera (no está cargada). Lista de clubes 2025/26. Suben 2 y bajan 2 de la Premier League de Bangladesh.
+
+BRTC SC (Dhaka) · City Club ((Mirpur), Dhaka) · Chattogram City (Chattogram) · Chattogram Abahani (Chattogram) · Dhaka Rangers (Uttara, Dhaka) · Dhaka Wanderers ((Motijheel), Dhaka) · Khelaghar SKS (Dhaka) · Little Friends ((Gopibagh), Dhaka) · Suktara JS (Narayanganj) · Wari Club ((Motijheel), Dhaka)
+
+Fichas de los clubes (escudo, estadio, colores): BRTC_Sports_Club, Chattogram_City_FC, Chittagong_Abahani_Limited, City_Club_(football), Dhaka_Rangers_FC, Dhaka_Wanderers_Club, Khelaghar_Samaj_Kallyan_Samity, Little_Friends_Club, Suktara_Jubo_Sangsad, Wari_Club (en.wikipedia.org/wiki/…)
+
+#### Camboya · Cambodian League 2 (5 clubes)
+
+Cambodian League 2: 5 equipos, 4 ruedas. En el juego suben 1 directo y bajan 1 de la primera división (cupos de la primera del juego o de la fuente). Formato real: ver la fuente. Sin descensos a la tercera (no está cargada). Solo 5 clubes en 2026/27. Sube el campeón y baja 1 de la primera de Camboya (cupos del juego).
+
+Chheu Tom Pursat (Pursat Province) · Kandal United (Kandal Province) · Lion King (Siem Reap Province) · Phnom Penh City (Phnom Penh) · Siem Reap United (Siem Reap Province)
+
+Fichas de los clubes (escudo, estadio, colores): Chheu_Tom_Pursat_FC, Kandal_United, Lion_King_FC, Phnom_Penh_City_FC, Siem_Reap_United (en.wikipedia.org/wiki/…)
+
+#### China · China League One (16 clubes)
+
+China League One: 16 equipos, dos ruedas. En el juego suben 2 directo y bajan 2 de la primera división (cupos de la primera del juego o de la fuente). Formato real: ver la fuente. Sin descensos a la tercera (no está cargada). Temporada 2026 (la misma de la Superliga china del juego). Suben 2 y bajan 2 de la Superliga (cupos del juego).
+
+Guangdong GZ-Power (Guangzhou) · Nantong Zhiyun (Rugao) · Shaanxi Union (Xi'an) · Guangxi Hengchen (Nanning) · Shenzhen Juniors (Shenzhen) · Yanbian Longding (Yanji) · Wuxi Wugo (Wuxi) · Shijiazhuang Gongfu (Shijiazhuang) · Changchun Yatai (Changchun) · Ningbo (Ningbo) · Dalian K'un City (Dalian) · Nanjing City (Nanjing) · Suzhou Dongwu (Suzhou) · Jiangxi Dingnan United (Dingnan) · Meizhou Hakka (Wuhua) · Foshan Nanshi (Foshan)
+
+Fichas de los clubes (escudo, estadio, colores): Changchun_Yatai_F.C., Dalian_K'un_City_F.C., Foshan_Nanshi_F.C., Guangdong_GZ-Power_F.C., Guangxi_Hengchen_F.C., Jiangxi_Dingnan_United_F.C., Meizhou_Hakka_F.C., Nanjing_City_F.C., Nantong_Zhiyun_F.C., Ningbo_Professional_F.C., Shaanxi_Union_F.C., Shenzhen_Juniors_F.C., Shijiazhuang_Gongfu_F.C., Suzhou_Dongwu_F.C., Wuxi_Wugo_F.C., Yanbian_Longding_F.C. (en.wikipedia.org/wiki/…)
+
+#### Corea del Sur · K League 1 (12 clubes)
+
+K League 1: 12 equipos, 3 ruedas. Real: 33 fechas y después una fase final dividida en dos grupos; en el juego, tres ruedas (33 fechas) sin la fase final.
+
+FC Anyang (Anyang) · Bucheon FC 1995 (Bucheon) · Daejeon Hana Citizen (Daejeon) · Gangwon FC (Gangwon) · Gimcheon Sangmu (Gimcheon) · Gwangju FC (Gwangju) · Incheon United (Incheon) · Jeju SK (Jeju) · Jeonbuk Hyundai Motors (Jeonbuk) · Pohang Steelers (Pohang) · FC Seoul (Seoul) · Ulsan HD (Ulsan)
+
+Fichas de los clubes (escudo, estadio, colores): Bucheon_FC_1995, Daejeon_Hana_Citizen, FC_Anyang, FC_Seoul, Gangwon_FC, Gimcheon_Sangmu_FC, Gwangju_FC, Incheon_United_FC, Jeju_SK_FC, Jeonbuk_Hyundai_Motors, Pohang_Steelers, Ulsan_HD_FC (en.wikipedia.org/wiki/…)
+
+#### Corea del Sur · K League 2 (17 clubes)
+
+K League 2: 17 equipos, dos ruedas. En el juego suben 1 directo y 1 por playoff y bajan 1 de la primera división (cupos de la primera del juego o de la fuente). Formato real: ver la fuente. Sin descensos a la tercera (no está cargada). Sube el campeón; el 2º y el 3º juegan la promoción ida y vuelta contra el 11º y el 10º de la K League 1 (real: el 3º pasa antes por un playoff con el 4º y el 5º); baja el último de la K League 1.
+
+Ansan Greeners (Ansan) · Busan IPark (Busan) · Cheonan City (Cheonan) · Chungbuk Cheongju (Cheongju) · Chungnam Asan (Asan) · Daegu FC (Daegu) · Gimpo FC (Gimpo) · Gimhae FC 2008 (Gimhae) · Gyeongnam FC (Gyeongnam) · Hwaseong FC (Hwaseong) · Jeonnam Dragons (Jeonnam) · Paju Frontier (Paju) · Seongnam FC (Seongnam) · Seoul E-Land (Seoul) · Suwon Samsung Bluewings (Suwon) · Suwon FC (Suwon) · Yongin FC (Yongin)
+
+Fichas de los clubes (escudo, estadio, colores): Ansan_Greeners_FC, Busan_IPark, Cheonan_City_FC, Chungbuk_Cheongju_FC, Chungnam_Asan_FC, Daegu_FC, Gimhae_FC_2008, Gimpo_FC, Gyeongnam_FC, Hwaseong_FC, Jeonnam_Dragons_FC, Paju_Frontier_FC, Seongnam_FC, Seoul_E-Land_FC, Suwon_FC, Suwon_Samsung_Bluewings, Yongin_FC (en.wikipedia.org/wiki/…)
+
+#### India · Indian Football League (11 clubes)
+
+Indian Football League: 11 equipos, 3 ruedas. En el juego suben 0 directo y bajan 0 de la primera división (cupos de la primera del juego o de la fuente). Formato real: ver la fuente. Sin descensos a la tercera (no está cargada). La Indian Super League del juego no tiene descensos, así que en el juego no hay ascensos.
+
+Nagaland United (Chümoukedima, Nagaland) · Chanmari (Aizawl, Mizoram) · Mohammedan (Kolkata, West Bengal) · Dempo (Margao, Goa) · Gokulam Kerala (Kozhikode, Kerala) · Bengaluru United (Bengaluru, Karnataka) · Rajasthan United (Jaipur, Rajasthan) · Real Kashmir (Srinagar, Jammu & Kashmir) · Samaleswari (Rourkela, Odisha) · Shillong Lajong (Shillong, Meghalaya) · Sreenidi Deccan (Hyderabad, Telangana)
+
+Fichas de los clubes (escudo, estadio, colores): Chanmari_FC, Dempo_SC, FC_Bengaluru_United, Gokulam_Kerala_FC, Mohammedan_SC_(Kolkata), Nagaland_United_SC, Rajasthan_United_FC, Real_Kashmir_FC, Samaleswari_SC, Shillong_Lajong_FC, Sreenidi_Deccan_FC (en.wikipedia.org/wiki/…)
+
+#### Indonesia · Championship (20 clubes)
+
+Championship: 20 equipos, dos ruedas. En el juego suben 2 directo y bajan 2 de la primera división (cupos de la primera del juego o de la fuente). Formato real: ver la fuente. Sin descensos a la tercera (no está cargada). Real: dos grupos de 10 (Oeste y Este) y fase final; en el juego, una tabla de 20. Suben 2 y bajan 2 de la Super League (cupos del juego).
+
+PSPS (Pekanbaru) · PSMS (Medan) · PSIS (Semarang) · Persikad (Depok) · Semen Padang (Padang) · Sumsel United (Palembang) · Persiraja (Banda Aceh) · Adhyaksa Bekasi (Bekasi) · PSGC (Ciamis) · Persiku (Kudus) · Kendal Tornado (Kendal) · Barito Putera (Banjarmasin) · Persela (Lamongan) · RANS Nusantara (Batu) · Persipura (Jayapura) · Deltras (Sidoarjo) · de Red (Surabaya) · Persis (Surakarta) · Persiba (Balikpapan) · PSBS (Biak Numfor)
+
+Fichas de los clubes (escudo, estadio, colores): Adhyaksa_F.C._Bekasi, De_Red_F.C., Deltras_F.C., Kendal_Tornado_F.C., PSBS_Biak, PSGC_Ciamis, PSIS_Semarang, PSMS_Medan, PSPS_Pekanbaru, PS_Barito_Putera, Persela_Lamongan, Persiba_Balikpapan, Persikad_Depok_(2025), Persiku_Kudus, Persipura_Jayapura, Persiraja_Banda_Aceh, Persis_Solo, RANS_Nusantara_F.C., Semen_Padang_F.C., Sumsel_United_F.C. (en.wikipedia.org/wiki/…)
+
+#### Irán · Azadegan League (16 clubes)
+
+Azadegan League: 16 equipos, dos ruedas. En el juego suben 2 directo y bajan 2 de la primera división (cupos de la primera del juego o de la fuente). Formato real: ver la fuente. Sin descensos a la tercera (no está cargada). Suben 2 y bajan 2 de la Persian Gulf Pro League (cupos del juego).
+
+Pars Jonoubi (Jam) · Qeshm Island (Qeshm) · Fard (Karaj) · Mes Rafsanjan (Rafsanjan) · Kara Gostar (Shabestar) · Shahin (Bandar Ameri) · Ario (Eslamshahr) · Naft Gachsaran (Gachsaran) · Foolad B (Ahvaz) · Saipa (Tehran) · Naft M.I.S (Masjed Soleyman) · Be'sat (Kermanshah) · Mes Kerman (Kerman) · Palayesh Naft (Bandar Abbas) · Niroye Zamini (Tehran) · Havadar (Tehran)
+
+Fichas de los clubes (escudo, estadio, colores): Ario_Eslamshahr_F.C., Be'sat_Kermanshah_F.C., F.C._Pars_Jonoubi_Jam, Fard_Alborz_F.C., Foolad_Khuzestan_B_F.C., Havadar_S.C., Kara_Gostar_Shabestar_F.C., Mes_Kerman_F.C., Mes_Rafsanjan_F.C., Naft_Gachsaran_F.C., Naft_Masjed_Soleyman_F.C., Niroye_Zamini_F.C., Palayesh_Naft_F.C., Qeshm_Island_CSC, Saipa_F.C., Shahin_Bandar_Ameri_F.C. (en.wikipedia.org/wiki/…)
+
+#### Japón · J2 League (20 clubes)
+
+J2 League: 20 equipos, dos ruedas. En el juego suben 2 directo y 1 por playoff y bajan 3 de la primera división (cupos de la primera del juego o de la fuente). Formato real: ver la fuente. Sin descensos a la tercera (no está cargada). Suben el 1º y el 2º; del 3º al 6º juegan un playoff a partido único por el tercer ascenso; bajan 3 de la J1.
+
+Albirex Niigata (Niigata) · Kataller Toyama (Toyama) · Vegalta Sendai (Sendai) · RB Omiya Ardija (Saitama) · Yokohama FC (Yokohama) · Tegevajaro Miyazaki (Shintomi) · Júbilo Iwata (Iwata) · Shonan Bellmare (Hiratsuka) · Hokkaido Consadole Sapporo (Sapporo) · Sagan Tosu (Tosu) · Iwaki FC (Iwaki) · Tokushima Vortis (Naruto) · Blaublitz Akita (Akita) · Oita Trinita (Ōita) · Montedio Yamagata (Tendō) · Vanraure Hachinohe (Hachinohe) · Fujieda MYFC (Fujieda) · FC Imabari (Imabari) · Tochigi City (Tochigi) · Ventforet Kofu (Kōfu)
+
+Fichas de los clubes (escudo, estadio, colores): Albirex_Niigata, Blaublitz_Akita, FC_Imabari, Fujieda_MYFC, Hokkaido_Consadole_Sapporo, Iwaki_FC, Júbilo_Iwata, Kataller_Toyama, Montedio_Yamagata, Oita_Trinita, RB_Omiya_Ardija, Sagan_Tosu, Shonan_Bellmare, Tegevajaro_Miyazaki, Tochigi_City_FC, Tokushima_Vortis, Vanraure_Hachinohe, Vegalta_Sendai, Ventforet_Kofu, Yokohama_FC (en.wikipedia.org/wiki/…)
+
+#### Jordania · Liga Profesional de Jordania (10 clubes)
+
+Liga Profesional de Jordania: 10 equipos, 2 ruedas. Diez clubes en 2026/27, ida y vuelta.
+
+Al-Wehdat (Amman) · Al-Hussein (Irbid) · Al-Faisaly (Amman) (Amman) · Al-Ramtha (Ar-Ramtha) · Al-Jazeera (Amman) · Al-Baqa'a (Ain Al-Basha, Balqa Governorate) · Al-Arabi (Irbid) · Al-Salt (As-Salt) · Shabab Al-Ordon (Amman) · Doqara (Irbid)
+
+Fichas de los clubes (escudo, estadio, colores): Al-Arabi_SC_(Irbid), Al-Baqa'a_SC, Al-Faisaly_SC, Al-Hussein_SC_(Irbid), Al-Jazeera_SC_(Amman), Al-Ramtha_SC, Al-Salt_SC, Al-Wehdat_SC, Doqara_SC, Shabab_Al-Ordon_SC (en.wikipedia.org/wiki/…)
+
+#### Kuwait · Primera División de Kuwait (7 clubes)
+
+Primera División de Kuwait: 7 equipos, 4 ruedas. En el juego suben 2 directo y bajan 2 de la primera división (cupos de la primera del juego o de la fuente). Formato real: ver la fuente. Sin descensos a la tercera (no está cargada). Suben 2 y bajan 2 de la primera de Kuwait.
+
+Burgan SC · Ittihad Al-Shorta SC · Al-Jazeera FC · Khaitan SC · Al-Shamiya FC · Sporty FC · Al-Yarmouk SC (Kuwait)
+
+Fichas de los clubes (escudo, estadio, colores): Al-Jazeera_FC, Al-Shamiya_FC, Al-Yarmouk_SC_(Kuwait), Burgan_SC, Ittihad_Al-Shorta_SC, Khaitan_SC, Sporty_FC (en.wikipedia.org/wiki/…)
+
+#### Líbano · Primera División del Líbano (12 clubes)
+
+Primera División del Líbano: 12 equipos, 2 ruedas. Real: dos ruedas y después una fase final dividida; en el juego, dos ruedas.
+
+Jwaya (Jwaya) · Tadamon Sour (Tyre) · Safa (Beirut (Wata el-Msaytbeh)) · Ahed (Beirut (Ouzai)) · Tripoli (Tripoli) · Nejmeh (Beirut (Ras Beirut)) · Ansar (Beirut (Tariq el-Jdideh)) · Mabarra (Beirut (Tariq el-Matar)) · Sagesse (Beirut (Achrafieh)) · Riyadi Abbasiyah (Abbassiyeh) · Shabab Sahel (Beirut (Haret Hreik)) · Akhaa Ahli Aley (Aley)
+
+Fichas de los clubes (escudo, estadio, colores): AC_Tripoli, Akhaa_Ahli_Aley_FC, Al_Ahed_FC, Al_Ansar_FC, Al_Mabarra_Club, Al_Riyadi_Al_Abbasiyah_Club, Jwaya_SC, Nejmeh_SC, Safa_SC, Sagesse_SC_(football), Shabab_Al_Sahel_FC, Tadamon_SC_Sour (en.wikipedia.org/wiki/…)
+
+#### Siria · Liga Premier de Siria (14 clubes)
+
+Liga Premier de Siria: 14 equipos, 2 ruedas. Catorce clubes, ida y vuelta.
+
+Al-Karamah (Homs) · Homs Al-Fidaa (Homs) · Hutteen (Latakia) · Al-Hurriya (Aleppo) · Al-Taliya (Hama) · Al-Ittihad Ahli (Aleppo) · Al-Jaish (Damascus) · Al-Nawair (Hama) · Qamishli (Qamishli) · Al-Shorta (Damascus) (Damascus) · Damascus Al-Ahli (Damascus) · Tishreen (Latakia) · Al-Wahda (Damascus) · Al-Fotuwa (Deir ez-Zor)
+
+Fichas de los clubes (escudo, estadio, colores): Al-Fotuwa_SC, Al-Hurriya_SC, Al-Jaish_SC_(Damascus), Al-Karamah_SC, Al-Shorta_SC_(Syria), Al-Wahda_SC_Damascus, Al_Ittihad_Ahli_of_Aleppo_SC, Damascus_Al-Ahli_Club, Homs_Al_Fidaa_SC, Hutteen_SC, Nawair_SC, Qamishli_Sport, Taliya_SC, Tishreen_SC (en.wikipedia.org/wiki/…)
+
+#### Sri Lanka · Sri Lanka Super League (10 clubes)
+
+Sri Lanka Super League: 10 equipos, 2 ruedas. Diez clubes, ida y vuelta.
+
+Up Country Lions SC · Colombo FC · Navy Sea Hawks FC · Air Force SC · Red Stars SC · Renown SC · Defenders Football Club · Blue Star SC · New Young's SC · Ratnam SC
+
+Fichas de los clubes (escudo, estadio, colores): Air_Force_SC, Blue_Star_SC, Colombo_FC, Defenders_Football_Club, Navy_Sea_Hawks_FC, New_Young's_SC, Ratnam_SC, Red_Stars_SC, Renown_SC, Up_Country_Lions_SC (en.wikipedia.org/wiki/…)
+
+#### Tailandia · Thai League 2 (18 clubes)
+
+Thai League 2: 18 equipos, dos ruedas. En el juego suben 2 directo y bajan 2 de la primera división (cupos de la primera del juego o de la fuente). Formato real: ver la fuente. Sin descensos a la tercera (no está cargada). Real: bajan 3 de la Thai League 1 y hay un playoff del 3º al 6º; en el juego la primera baja 2, así que suben el 1º y el 2º.
+
+Khonkaen United (Khon Kaen) · Kanchanaburi Power (Kanchanaburi) · Nongbua Pitchaya (Nong Bua Lamphu) · Phrae United (Phrae) · Nakhon Pathom United (Nakhon Pathom) · Muangthong United (Pak Kret) · Nakhon Ratchasima (Nakhon Ratchasima) · Uttaradit (Uttaradit) · PT Satun (Satun) · Chainat Hornbill (Chai Nat) · Pattaya United (Pattaya) · Chanthaburi (Chanthaburi) · Muang Loei United (Loei) · Police Tero (Lak Si) · Chiangmai United (Chiang Mai) · Mahasarakham SBT F.C. · Songkhla (Mueang Songkhla) · Kasetsart (Chatuchak)
+
+Fichas de los clubes (escudo, estadio, colores): Chainat_Hornbill_F.C., Chanthaburi_F.C., Chiangmai_United_F.C., Kanchanaburi_Power_F.C., Kasetsart_F.C., Khon_Kaen_United_F.C., Mahasarakham_SBT_F.C., Muang_Loei_United_F.C., Muangthong_United_F.C., Nakhon_Pathom_United_F.C., Nakhon_Ratchasima_F.C., Nongbua_Pitchaya_F.C., PT_Satun_F.C., Pattaya_United_F.C._(2023), Phrae_United_F.C., Police_Tero_F.C., Songkhla_F.C., Uttaradit_F.C. (en.wikipedia.org/wiki/…)
+
+#### Uzbekistán · Pro League de Uzbekistán (14 clubes)
+
+Pro League de Uzbekistán: 14 equipos, dos ruedas. En el juego suben 1 directo y bajan 1 de la primera división (cupos de la primera del juego o de la fuente). Formato real: ver la fuente. Sin descensos a la tercera (no está cargada). La primera del juego tiene 10 clubes y baja 1: sube solo el campeón (real: hay más cupos y un playoff).
+
+FC Aral Nukus · FC Shurtan Guzar · PFK Metallurg Bekabad · FC FarDU · Kattakurgan · FC Olympic MobiUz · FC Gazalkent · FC Lochin · FC Respublika · FC Jaykhun · FC Yaypan · FC Buxoro University · Pakhtakor-2 · FC TerDU
+
+Fichas de los clubes (escudo, estadio, colores): FC_Aral_Nukus, FC_Buxoro_University, FC_FarDU, FC_Gazalkent, FC_Jaykhun, FC_Lochin, FC_Olympic_MobiUz, FC_Respublika, FC_Shurtan_Guzar, FC_TerDU, FC_Yaypan, Kattakurgan, PFK_Metallurg_Bekabad, Pakhtakor-2 (en.wikipedia.org/wiki/…)
+
+#### Vietnam · V.League 2 (14 clubes)
+
+V.League 2: 14 equipos, dos ruedas. En el juego suben 2 directo y bajan 2 de la primera división (cupos de la primera del juego o de la fuente). Formato real: ver la fuente. Sin descensos a la tercera (no está cargada). Real: sube el campeón y el 2º juega un repechaje; en el juego, suben 2 y bajan 2 de la V.League 1 (cupos del juego).
+
+Aurora Saigon United (Ho Chi Minh City) · Van Hien University · Becamex Ho Chi Minh City (Bình Dương) · Ho Chi Minh City FC (Bà Rịa) · Hue (Hue) · Cong An Nhan Dan (Hung Yen) · Hung Yen · Khatoco Khanh Hoa (Khanh Hoa) · Lam Dong (Lam Dong) · Long An (Tay Ninh) · Quy Nhon United (Gia Lai) · Thai Nguyen (Thai Nguyen) · Thep Can Tho (Can Tho) · Xuan Thien Phu Tho (Phu Tho)
+
+Fichas de los clubes (escudo, estadio, colores): Aurora_Saigon_United_FC, Becamex_Ho_Chi_Minh_City_FC, Cong_An_Nhan_Dan_FC_(2026), Ho_Chi_Minh_City_FC_(2017), Hue_FC, Hung_Yen_FC, Khatoco_Khanh_Hoa_FC, Lam_Dong_FC, Long_An_FC, Quy_Nhon_United_FC, Thai_Nguyen_FC, Thep_Can_Tho_FC, Van_Hien_University_FC, Xuan_Thien_Phu_Tho_FC (en.wikipedia.org/wiki/…)
+
+#### Yemen · Liga de Yemen (14 clubes)
+
+Liga de Yemen: 14 equipos, 2 ruedas. Lista de clubes 2025/26.
+
+Al-Shaab Hadramaut (Mukalla) · Al-Tadamun Hadramaut (Mukalla) · Al Sadd (Marib) (Marib) · Ahli Sanaa (Sanaa) · Al-Wehda Sanaa (Sanaa) · Fahman (Mudiyah) · Al-Yarmuk (Sanaa) · Al Mukalla (Mukalla) · Al-Oruba (Sanaa) · Salam Al-Gharfa · Al Ittihad SCC (Ibb) · Ittihad Hadramout (Seiyun) · Hilal Hodeidah (Hodeidah) · Shabab Al Bayda (Sanaa)
+
+Fichas de los clubes (escudo, estadio, colores): Ahli_Sanaa_Club, Al-Oruba_(Zabid), Al-Shaab_Hadramaut, Al-Tadamun_Hadramaut, Al-Wehda_SCC_(Sanaa), Al-Yarmuk, Al_Hilal_Al_Sahili, Al_Ittihad_SCC_(Ibb), Al_Mukalla, Al_Sadd, Fahman_SCC, Ittihad_Hadramout, Salam_Al-Gharfa, Shabab_Al_Bayda (en.wikipedia.org/wiki/…)
 
 ## Parte 4 · CAF y OFC
 
