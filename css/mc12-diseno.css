@@ -836,6 +836,8 @@ body[data-page=home]{background:#050a17}
 #m12H .lc.g{background:linear-gradient(180deg,#167a37,#0a3a1b);border-color:rgba(120,240,140,.6)}
 #m12H .fl{width:calc(52 * var(--p));height:calc(36 * var(--p));margin-bottom:calc(16 * var(--p));border-radius:calc(4 * var(--p));overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.5),0 calc(4 * var(--p)) calc(8 * var(--p)) rgba(0,0,0,.5)}
 #m12H .fl svg{width:100%;height:100%;display:block}
+#m12H .fl.lgo{width:calc(58 * var(--p));height:calc(58 * var(--p));margin-bottom:calc(10 * var(--p));padding:calc(6 * var(--p));background:#f4f6fb;border-radius:calc(10 * var(--p));box-sizing:border-box}
+#m12H .fl.lgo img{width:100%;height:100%;object-fit:contain;display:block}
 #m12H .lc b{font:800 max(8px,calc(13.5 * var(--p))) var(--f);letter-spacing:calc(.2 * var(--p));white-space:nowrap}
 #m12H .lc small{margin-top:calc(4 * var(--p));font:500 max(7px,calc(11 * var(--p)))/1.15 var(--f);color:#eef2fa;text-align:center;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 /* carrusel */
