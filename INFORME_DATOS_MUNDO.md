@@ -565,7 +565,15 @@ La actual de cada liga: 2026/27 donde se juega de agosto a mayo y 2026 donde se 
 
 ### Pruebas de la Parte 3 (corridas a mano)
 
-PRUEBAS_AQUI
+| Prueba | Resultado |
+|---|---|
+| Divisiones · A) los 1.849 clubes de todas las etapas y una carrera en cada una de las **130 divisiones** | **OK** · 46.202 jugadores generados, 1.587 escudos reales + 262 genéricos, 130/130 carreras |
+| B) **2 temporadas sin intervención** (Inglaterra y Argentina) | **OK** · cada cierre: 362 a 368 ascensos y descensos en las 130 divisiones, sin clubes repetidos ni perdidos; cierre de temporada 1,4 a 1,7 s |
+| C) escenarios | **OK** · nuevos: un club de la J2 gana todo y sube a la J1; un club de la K League 1 pierde todo y baja a la K League 2. Siguen en verde los anteriores (Estonia, Polonia, Perú, Inglaterra, España, Alemania, Argentina, Brasil) |
+| Primera corrida | **falló y se corrigió**: en Arabia Saudita subían 4 y bajaban 3 (al rearmar la lista quedó el cupo directo en 3 más el playoff). Ahora suben 2 directo + 1 por playoff; revisé que en todas las ligas de todas las partes suban tantos como bajan |
+| Carga en el celular | sin carrera: igual que main (2,6-2,7 s); +203 KB al abrir. Con una carrera abierta: main 7,6-8,1 s · rama 8,4-8,9 s (Arsenal) |
+| Peso de la partida (River, 2 temporadas) | 507 / 760 KB (main 478 / 709 KB) |
+| Actualización desde la 12.2.2 y desde la 12.6.0 | **OK** (0 campos distintos, copia "Antes de actualizar a la versión 12.11.0") |
 
 ### Fuentes
 - Lista de clubes: la página de la temporada (o la sección de clubes del artículo de la liga) en la Wikipedia en inglés, anotada abajo por liga. Estadio, ciudad, capacidad, colores y escudo: la ficha de cada club (fuente por club en `data/mundo/afc.js` y `primeras.js`).
