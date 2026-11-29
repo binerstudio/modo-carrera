@@ -136,4 +136,29 @@ Cómo funciona por dentro:
 
 ## Pruebas (corridas a mano)
 
-PRUEBAS_E6
+Prueba nueva: `node tests/etapa6.mjs <url>`.
+
+| Prueba | Resultado |
+|---|---|
+| A) Las 189 ligas y las copas (376 casos de fechas y las 14 copas de una carrera) dan el mismo formato que antes | **OK** · 0 diferencias |
+| B) Una competencia completa de cada formato con el motor de formatos: liga ida y vuelta (20 equipos), liga a una rueda con cantidad impar (9), liga + playoff de 4 ida y vuelta, liga + playoff de 6 con byes a un partido, 4 grupos de 4 + cuartos, 3 grupos + llave de 6 con byes, fase liga suiza + 8, eliminación a un partido con alargue y penales (16), eliminación ida y vuelta con byes (12) | **OK** · nadie juega dos veces en una fecha, todos juegan los partidos que corresponden, puntos y goles cierran, tablas bien ordenadas, cada cruce lo gana quien corresponde (global, alargue o penales), en la primera ronda no se cruzan equipos del mismo grupo, el playoff lo juegan los primeros de la tabla |
+| B) Desempates | **OK** · empate en puntos, diferencia y goles: define el enfrentamiento directo |
+| C) Ascensos y descensos | **OK** · directos, por grupos (2 grupos abajo), playoff entre los segundos de cada grupo y promoción contra el 5º de arriba: sin clubes repetidos ni perdidos y con los tamaños de las divisiones intactos. Una regla despareja (suben 1 y bajan 2) se detecta y no se aplica |
+| C) Clasificación a copas | **OK** · si un club ya clasificó a una copa mayor, el cupo pasa al siguiente |
+| D) Temporada completa en el juego, una por cada formato de liga que existe | **OK** · Inglaterra (liga, 380/380 partidos), Estados Unidos (liga + playoff a un partido), México (Apertura/Clausura + playoffs), Islandia (segunda fase dividida) y Paraguay (Apertura/Clausura) |
+| E) Clásicos | **OK** · 282, todos con fuente y con los dos clubes en el juego. Mismo partido con los mismos planteles: 4,2 amarillas como clásico contra 3,2 como partido normal. Carrera con Boca: el partido contra River se marca "CLÁSICO" (importancia 1,35, previa y aviso de la directiva) y el calendario muestra las marcas |
+| F) Torneos personalizados, uno de cada formato de principio a fin (liga ida y vuelta, liga a una rueda, liga con playoffs, grupos + eliminación, eliminación directa sorteada con byes) | **OK** · la carrera guardada no cambia ni un byte y un torneo imposible se rechaza. Por pantalla: se crea, se juega una fecha, se simula hasta el final y muestra al campeón |
+| G) Liga nueva desde un archivo de datos (liga de prueba con playoff) | **OK** · aparece en el juego con sus 8 clubes y sus planteles, se crea una carrera y se juega la temporada completa con fase regular y playoff |
+
+Pruebas que ya existían (las del CI liviano, corridas a mano):
+
+| Prueba | Resultado |
+|---|---|
+| Motor v3 (300 + determinismo) | **OK** · 450 partidos sin errores |
+| v3 en el juego, marcador, localía y reloj | **OK** |
+| **Temporadas sin intervención** (River, 3 temporadas) | **OK** · partida 482 / 713 / 926 KB |
+| Ficha del jugador, rotación, mercado del usuario, auditoría de eventos | **OK** |
+| **Actualización desde la 12.2.2** y desde la 12.6.0 | **OK** · 0 campos distintos, copia "Antes de actualizar a la versión 12.12.0" |
+| Carga en el celular (main / rama, dos veces) | sin carrera: main 3,4 y 3,0 s · rama 3,0 y 2,8 s (+81 KB al abrir). Con carrera: main 8,3 y 9,3 s · rama 8,5 y 8,1 s. Sin errores |
+
+La prueba de carga en el celular (`tests/carga-movil.mjs`) es la misma que se escribió en la etapa de datos. Se copió a esta rama sin cambios para poder medir.
