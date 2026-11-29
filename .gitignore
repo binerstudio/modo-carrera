@@ -13,4 +13,5 @@ node_modules
 tests/out/mercado*
 tests/out/divisiones.json
 tests/out/etapa6*
+tests/out/integracion.json
 tests/out/carga-movil.json

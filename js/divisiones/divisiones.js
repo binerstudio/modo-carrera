@@ -88,7 +88,48 @@ function liguilla(teams,R0){const t=new Map(teams.map(n=>[n,{name:n,pts:0,dg:0,g
 /* resuelve un país entero. Devuelve {mem: pertenencia nueva, mov:[[club,de,a,motivo]], llaves:[...]} */
 /* ascensos directos de un grupo (algunas ligas tienen cupos distintos por grupo, p. ej. Primera B Metro y Federal A) */
 function subenDe(rg,c){return rg.subenG&&rg.subenG[c]!=null?rg.subenG[c]:(rg.suben||0)}
-function resolverPais(pais,car,season,L,opts){opts=opts||{};const P=R.paises[pais];const reglas=(D.reglas||[]).filter(r=>r.pais===pais);
+/* reglas de ascenso de un país en el formato de la etapa 6 (se convierten una vez de los datos) */
+const R6=new Map();
+function reglasDe(pais){const F=window.MCFormatos;const raw=(D.reglas||[]).filter(r=>r.pais===pais);const k=pais+'|'+raw.length;if(!R6.has(k))R6.set(k,raw.map(r=>F.normRegla(r)));return R6.get(k)}
+R.reglas6=reglasDe;
+function resolverPais(pais,car,season,L,opts){opts=opts||{};const F=window.MCFormatos;if(!F||!F.aplicarRegla)return resolverPaisLegacy(pais,car,season,L,opts);
+ const P=R.paises[pais];const reglas=reglasDe(pais);
+ const mem0=membership(car,season),mem={};for(const c in mem0)mem[c]=mem0[c].slice();
+ const lvl={};P.niveles.forEach((cs,i)=>cs.forEach(c=>(mem0[c]||[]).forEach(n=>{lvl[n]=i+1})));
+ const lvOf=n=>lvl[n]!=null?lvl[n]:null;const T={};P.niveles.flat().forEach(c=>{T[c]=tablaDe(car,c,season,L)});
+ const R0=rng(hash('asc|'+pais+'|'+season+'|'+(car?car.id:'')));const mov=[],llaves=[];const userClub=car&&car.club;
+ const mueve=(club,de,a,why)=>{mem[de]=mem[de].filter(n=>n!==club);mov.push([club,de,a,why])};
+ /* ETAPA 6 (12.13): cada regla se resuelve con el motor común de formatos (js/competiciones/formatos.js); acá quedan
+    solo los datos propios de las divisiones: tablas, filiales que no pueden subir, siembra, llaves que jugó tu club y vacantes */
+ reglas.forEach(rg=>{const sup=rg.sup,inf=rg.inf,lvSup=R.nivel(sup[0]);
+  const ctx={T,sup,elig:c=>T[c].filter(r=>puede(r.name,lvSup,lvOf))};
+  F.aplicarRegla(rg,{tabla:c=>T[c].map(r=>r.name),elig:c=>ctx.elig(c).map(r=>r.name),esDe:(n,c)=>mem0[c].includes(n),puedeSubir:n=>puede(n,lvSup,lvOf),
+   llave:x=>llaves.push(x),
+   sembrar:(x,lig)=>{ctx.lig=lig;return seed(x,ctx)},
+   liguilla:teams=>liguilla(teams,R0).map(r=>r.name),
+   jugarLlave:(po,sl,parts,pi)=>{const id='asc-'+sup[0]+'-'+inf[0]+'-'+pi;let w=null,jugada=false;
+    const comp=car&&car.world&&car.world.comps&&car.world.comps.season===season&&car.world.comps.list.find(x=>x.id===id);
+    if(comp&&comp.champ){w=comp.champ;jugada=true}else if(!opts.preview||!parts.includes(userClub))w=simLlave(sl,po.partidosPorRonda,R0,po.final===2);
+    llaves.push({id,nombre:po.nombre,parts,ganador:w,jugada});return w},
+   aplicar:(up,down)=>{
+    /* aplicar: los que bajan ocupan los lugares de los que suben (grupos: por vacantes) */
+    down.forEach(([n,c,why])=>mueve(n,c,null,why));up.forEach(([n,c,why])=>mueve(n,c,null,why));
+    const fill=(list,dests)=>{list.forEach(([n])=>{const vac=dests.map(c=>({c,v:(R.base[c]||[]).length-mem[c].length}));
+     /* preferencia: su grupo de origen en los datos, si está entre los destinos y tiene lugar */
+     const bc=baseCode(n),af=(R.club.get(n)||{}).af;let tgt=vac.find(x=>x.c===bc&&x.v>0)||(af&&vac.filter(x=>x.v>-3&&R.divs[x.c]&&R.divs[x.c].af===af).sort((a,b)=>b.v-a.v)[0])||vac.filter(x=>x.v>0).sort((a,b)=>b.v-a.v)[0]||vac[0];
+     mem[tgt.c].push(n);const m=mov.find(x=>x[0]===n&&x[2]==null);if(m)m[2]=tgt.c})};
+    fill(up,sup);fill(down,inf)}})});
+ /* filiales: si el primer equipo quedó en la misma división (o abajo), la filial baja un escalón y sube el mejor de abajo */
+ const lvNew={};P.niveles.forEach((cs,i)=>cs.forEach(c=>mem[c].forEach(n=>{lvNew[n]=i+1})));
+ for(const n in lvNew){const x=R.club.get(n);if(!x||!x.b||lvNew[x.b]==null)continue;const lv=lvNew[n];if(lv>lvNew[x.b])continue;
+  const below=P.niveles[lv];if(!below)continue;const here=P.niveles[lv-1];const from=here.find(c=>mem[c].includes(n));
+  const cand=below.flatMap(c=>T[c]?T[c].map((r,i)=>({n:r.name,c,i,pts:r.pts})):[]).filter(o=>mem[o.c].includes(o.n)&&puede(o.n,lv,k=>lvNew[k])&&!mov.some(m=>m[0]===o.n)).sort((a,b)=>a.i-b.i||b.pts-a.pts)[0];
+  if(!cand)continue;mem[from]=mem[from].filter(k=>k!==n);mem[cand.c]=mem[cand.c].filter(k=>k!==cand.n);mem[cand.c].push(n);mem[from].push(cand.n);
+  mov.push([n,from,cand.c,'Filial: su primer equipo juega en la misma división']);mov.push([cand.n,cand.c,from,'Ascenso por la baja de una filial']);lvNew[n]=lv+1;lvNew[cand.n]=lv}
+ const own={};P.niveles.flat().forEach(c=>{own[c]=mem[c].sort((a,b)=>GI(a)-GI(b))});
+ return{mem:own,mov,llaves}}
+/* versión anterior (12.11), se conserva para comprobar en las pruebas que la nueva da exactamente lo mismo */
+function resolverPaisLegacy(pais,car,season,L,opts){opts=opts||{};const P=R.paises[pais];const reglas=(D.reglas||[]).filter(r=>r.pais===pais);
  const mem0=membership(car,season),mem={};for(const c in mem0)mem[c]=mem0[c].slice();
  const lvl={};P.niveles.forEach((cs,i)=>cs.forEach(c=>(mem0[c]||[]).forEach(n=>{lvl[n]=i+1})));
  const lvOf=n=>lvl[n]!=null?lvl[n]:null;const T={};P.niveles.flat().forEach(c=>{T[c]=tablaDe(car,c,season,L)});
@@ -129,7 +170,7 @@ function resolverPais(pais,car,season,L,opts){opts=opts||{};const P=R.paises[pai
   mov.push([n,from,cand.c,'Filial: su primer equipo juega en la misma división']);mov.push([cand.n,cand.c,from,'Ascenso por la baja de una filial']);lvNew[n]=lv+1;lvNew[cand.n]=lv}
  const own={};P.niveles.flat().forEach(c=>{own[c]=mem[c].sort((a,b)=>GI(a)-GI(b))});
  return{mem:own,mov,llaves}}
-R.resolverPais=resolverPais;R.subenDe=(rg,c)=>subenDe(rg,c);
+R.resolverPais=resolverPais;R.resolverPaisLegacy=resolverPaisLegacy;R.subenDe=(rg,c)=>subenDe(rg,c);
 R.tabla=(code,season)=>{const c=CAR();return tablaDe(c,code,season==null?c.season:season,c&&c.league)};R.puede=puede;
 /* fin de temporada: todas las divisiones de todos los países */
 function resolverTodo(car,season,L,opts){const out={mem:{},mov:[],llaves:{}};for(const p in R.paises){const r=resolverPais(p,car,season,L,opts);Object.assign(out.mem,r.mem);out.mov.push(...r.mov);out.llaves[p]=r.llaves}return out}
@@ -159,18 +200,18 @@ window.mcSeasonSummaryHTML=function(c){let h=oSum?oSum(c):'';try{const code=R.ke
 /* ---- playoffs que juega tu club (se crean al terminar la fase regular y se juegan como partidos de copa) ---- */
 function crearPlayoffs(c){const L=c.league;if(!L||L.stage!=='done'||c.round<L.rounds.length)return;const w=c.world;if(!w||!w.comps||w.comps.season!==c.season)return;
  if(w.ascHecho===c.season)return;w.ascHecho=c.season;const pais=R.paisDe(c.country);if(!R.paises[pais])return;
- const reglas=(D.reglas||[]).filter(r=>r.pais===pais);if(!reglas.length)return;
+ const reglas=reglasDe(pais);if(!reglas.length)return;
  const mem0=membership(c,c.season);const P=R.paises[pais];const lvl={};P.niveles.forEach((cs,i)=>cs.forEach(k=>(mem0[k]||[]).forEach(n=>{lvl[n]=i+1})));
  const T={};P.niveles.flat().forEach(k=>{T[k]=tablaDe(c,k,c.season,L)});
- reglas.forEach(rg=>{if(rg.liguilla)return;const lvSup=R.nivel(rg.sup[0]);const ctx={T,sup:rg.sup,elig:k=>T[k].filter(r=>puede(r.name,lvSup,n=>lvl[n]!=null?lvl[n]:null))};
-  (rg.po||[]).forEach((po,pi)=>{const sl=po.s.map(x=>seed(x,ctx));if(!sl.includes(c.club))return;
+ reglas.forEach(rg=>{if(rg.faseAscenso)return;const lvSup=R.nivel(rg.sup[0]);const ctx={T,sup:rg.sup,elig:k=>T[k].filter(r=>puede(r.name,lvSup,n=>lvl[n]!=null?lvl[n]:null))};
+  rg.playoffs.forEach((po,pi)=>{const sl=po.cruces.map(x=>seed(x,ctx));if(!sl.includes(c.club))return;
    const id='asc-'+rg.sup[0]+'-'+rg.inf[0]+'-'+pi;if(w.comps.list.some(x=>x.id===id))return;
    const at=L.rounds.length;const ties=[];for(let i=0;i<sl.length;i+=2){let a=sl[i],b=sl[i+1];if(a==null&&b!=null){a=b;b=null}ties.push({a,b,legs:[],w:null})}
-   const legs0=(po.legs&&po.legs[0])||(sl.length===2?(po.final2?2:1):2);const nR=Math.log2(sl.length);
+   const legs0=(po.partidosPorRonda&&po.partidosPorRonda[0])||(sl.length===2?po.final:2);const nR=Math.log2(sl.length);
    const st={type:'ko',name:sl.length===2?'Final':sl.length===4?'Semifinales':sl.length===8?'Cuartos de final':'Ronda preliminar',legs:legs0,at:Array(legs0).fill(at),ties,neutral:sl.length===2&&legs0===1&&!!po.neutral};
-   const legsR=(po.legs||[]).slice();if(!legsR.length)for(let i=0;i<nR;i++)legsR.push(i===nR-1?(po.final2?2:1):2);
-   w.comps.list.push({id,kind:'asc',name:po.n,short:'PLAYOFF',conf:null,country:null,season:c.season,teams:sl.filter(Boolean),fmt:'asc',plan:Array(12).fill(at),pi:0,stages:[st],si:0,champ:null,runner:null,lvl:1,legsR,neutralF:!!po.neutral});
-   c.inbox.unshift(`🔥 ${c.club} juega el ${po.n}. ¡Se define la temporada!`)})})}
+   const legsR=(po.partidosPorRonda||[]).slice();if(!legsR.length)for(let i=0;i<nR;i++)legsR.push(i===nR-1?po.final:2);
+   w.comps.list.push({id,kind:'asc',name:po.nombre,short:'PLAYOFF',conf:null,country:null,season:c.season,teams:sl.filter(Boolean),fmt:'asc',plan:Array(12).fill(at),pi:0,stages:[st],si:0,champ:null,runner:null,lvl:1,legsR,neutralF:!!po.neutral});
+   c.inbox.unshift(`🔥 ${c.club} juega el ${po.nombre}. ¡Se define la temporada!`)})})}
 window.MC_COMPS=window.MC_COMPS||[];
 window.MC_COMPS.push({pending(){return null},record(){},tick(c){try{crearPlayoffs(c)}catch(e){console.error('divisiones: playoffs',e)}}});
 

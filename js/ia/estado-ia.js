@@ -10,6 +10,7 @@
    - Al armar el equipo, el club de la IA ROTA: deja afuera a los lesionados y le resta valor al cansado, así que un
      suplente fresco puede ganarle el lugar a un titular agotado. Nunca queda sin arquero ni con menos de 11 si tiene
      jugadores sanos; si no le alcanza, completa con el menos lesionado (no juega con 10 por falta de datos).
+     12.13: si los arqueros están todos lesionados, ataja un jugador de campo sano (arquero de emergencia).
    - Al empezar cada temporada todos arrancan descansados (pretemporada).
    Alcance: los clubes de tu liga (sus partidos se juegan con el v2) y tus rivales de copa. Las demás ligas y los cruces
    de copa entre clubes de la IA siguen con el modelo rápido de resultados, que no usa jugadores. */
@@ -42,7 +43,12 @@ window.mcIAPlantel=function(club,rows){
   rows.forEach(r=>{const x=st[fold(r[0])],o=r.slice();o.fit=x?Math.min(FRESCO,x.f):FRESCO;o.les=x?x.l:0;(o.les>0?baja:sano).push(o)});
   baja.sort((a,b)=>a.les-b.les||b[2]-a[2]);
   /* nunca sin arquero ni con menos de 11: si faltan sanos, se completa con el de baja más corta */
-  if(!sano.some(o=>o[1]==='POR')){const i=baja.findIndex(o=>o[1]==='POR');if(i>=0)sano.push(baja.splice(i,1)[0])}
+  /* 12.13: si todos sus arqueros están lesionados y tiene 11 sanos, ataja un jugador de campo sano (arquero de
+     emergencia, solo para este partido: la copia de la fila cambia de puesto y rinde menos; el jugador no se modifica).
+     Solo si no le alcanzan los sanos juega el arquero de baja más corta. */
+  if(!sano.some(o=>o[1]==='POR')){
+   if(sano.length>=11){const cand=sano.slice().sort((a,b)=>a[2]-b[2])[0];const o=cand.slice();o.fit=cand.fit;o.les=0;o[1]='POR';o[2]=Math.max(30,Math.round((+cand[2]||60)*0.7));o.emergencia=true;sano[sano.indexOf(cand)]=o}
+   else{const i=baja.findIndex(o=>o[1]==='POR');if(i>=0)sano.push(baja.splice(i,1)[0])}}
   while(sano.length<11&&baja.length)sano.push(baja.shift());
   /* rotación de la IA: el cansado vale menos para elegir el once (no cambia su GRL) */
   const val=o=>o[2]-Math.max(0,80-o.fit)*.5;

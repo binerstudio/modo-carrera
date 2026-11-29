@@ -35,7 +35,7 @@ function actualizar(T){const d=leer();const i=d.lista.findIndex(t=>t.id===T.id);
 function borrar(id){const d=leer();d.lista=d.lista.filter(t=>t.id!==id);guardar(d)}
 function jugarFecha(id){const T=obtener(id);if(!T||T.estado.campeon)return T;F().avanzar(T.estado,{});actualizar(T);return T}
 function simularTodo(id){const T=obtener(id);if(!T)return null;F().simularTodo(T.estado,{});actualizar(T);return T}
-window.MCTorneos={KEY,leer,crear,obtener,jugarFecha,simularTodo,borrar,descDe,abrir,cerrar};
+window.MCTorneos={KEY,listo,leer,crear,obtener,jugarFecha,simularTodo,borrar,descDe,abrir,cerrar};
 
 /* ---- pantalla ---- */
 const CSS=`#mcTor{position:fixed;inset:0;z-index:9000;background:#070b16;color:#e9eefb;overflow-y:auto;font:14px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
@@ -55,7 +55,11 @@ const CSS=`#mcTor{position:fixed;inset:0;z-index:9000;background:#070b16;color:#
 let V={vista:'lista',id:null,f:null,q:'',err:''};
 function nuevoForm(){return{nombre:'Mi torneo',tipo:'liga',n:8,ruedas:2,playoff:4,grupos:2,clasifican:2,koPartidos:1,finalPartidos:1,alargue:true,neutral:true,sorteo:false,equipos:[],club:'',premios:['Trofeo de campeón','Medallas de subcampeón','']}}
 function abrir(){if(!document.getElementById('mcTorCss')){const s=document.createElement('style');s.id='mcTorCss';s.textContent=CSS;document.head.appendChild(s)}
- let el=document.getElementById('mcTor');if(!el){el=document.createElement('div');el.id='mcTor';document.body.appendChild(el)}V={vista:'lista',id:null,f:null,q:'',err:''};render()}
+ let el=document.getElementById('mcTor');if(!el){el=document.createElement('div');el.id='mcTor';document.body.appendChild(el)}V={vista:'lista',id:null,f:null,q:'',err:''};
+ /* 12.13: las divisiones de ascenso de todo el mundo se bajan por demanda; se cargan para poder elegir sus clubes */
+ const DR=window.MC_DIVR;if(DR&&DR.pendientes&&DR.pendientes().length){V.cargando=true;listo().then(()=>{V.cargando=false;render()})}
+ render()}
+function listo(){const DR=window.MC_DIVR;return DR&&DR.cargarTodo?DR.cargarTodo().catch(e=>console.warn('torneos: ligas',e)):Promise.resolve()}
 function cerrar(){const el=document.getElementById('mcTor');if(el)el.remove()}
 function render(){const el=document.getElementById('mcTor');if(!el)return;el.innerHTML=`<div class="w">${V.vista==='lista'?lista():V.vista==='nuevo'?form():ver()}</div>`}
 function lista(){const L=leer().lista;
@@ -75,7 +79,7 @@ function form(){const f=V.f;const t=f.tipo;const opt=(v,arr)=>arr.map(([k,l])=>`
  ${t!=='liga'?`<div class="row"><div><label>Cruces</label><select onchange="MCTorneos._set('koPartidos',+this.value)">${opt(f.koPartidos,[[1,'A un partido'],[2,'Ida y vuelta']])}</select></div><div><label>Final</label><select onchange="MCTorneos._set('finalPartidos',+this.value)">${opt(f.finalPartidos,[[1,'A un partido (cancha neutral)'],[2,'Ida y vuelta']])}</select></div></div>
  <div class="row"><div><label>Empate en el global</label><select onchange="MCTorneos._set('alargue',this.value==='1')">${opt(f.alargue?1:0,[[1,'Alargue y penales'],[0,'Penales directo']])}</select></div>${t==='ko'?`<div><label>Llave</label><select onchange="MCTorneos._set('sorteo',this.value==='1')">${opt(f.sorteo?1:0,[[0,'Por orden de la lista (1º vs último)'],[1,'Sorteada']])}</select></div>`:'<div></div>'}</div>`:''}</div>
  <h2>Equipos (${f.equipos.length} de ${f.n})</h2>
- <div class="card"><input placeholder="Buscar club o liga (2 letras o más)" value="${esc(V.q)}" oninput="MCTorneos._q(this.value)" autocomplete="off">
+ ${V.cargando?'<div class="card" style="opacity:.8">Cargando las ligas de ascenso del mundo…</div>':''}<div class="card"><input placeholder="Buscar club o liga (2 letras o más)" value="${esc(V.q)}" oninput="MCTorneos._q(this.value)" autocomplete="off">
  ${res.length?`<div class="res">${res.map(r=>r.liga?`<div onclick="MCTorneos._addLiga('${esc(r.liga)}')">🏆 <b>${esc(lgName(r.liga))}</b><small>agregar la liga entera (${CL()[r.liga].length})</small></div>`:`<div onclick="MCTorneos._add('${esc(r.club)}')">${badge(r.club,20)}<span>${esc(r.club)}</span><small>${esc(lgName(r.pais))}</small></div>`).join('')}</div>`:''}
  <div style="display:flex;gap:6px;margin:8px 0"><button class="btn2" onclick="MCTorneos._azar()">Completar al azar</button><button class="btn2" onclick="MCTorneos._set('equipos',[])">Vaciar</button></div>
  <div class="chips">${f.equipos.map(c=>`<span class="chip">${badge(c,18)}${esc(c)}<button onclick="MCTorneos._del('${esc(c)}')">×</button></span>`).join('')}</div>
