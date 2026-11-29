@@ -231,6 +231,7 @@ const oBadge=window.clubBadge;
 window.clubBadge=function(name,size){const src=R.escudo(String(name||''));if(!src)return oBadge.apply(this,arguments);size=size||34;const g=generico(String(name));
  return `<span class="badge-wrap" style="width:${size}px;height:${size}px"><img class="club-badge" src="${src}" alt="Escudo ${String(name).replace(/"/g,'&quot;')}" loading="lazy" decoding="async" width="${size}" height="${size}" onerror="this.onerror=null;this.src='${g}'"></span>`};
 const oFile=window.mcBadgeFile;window.mcBadgeFile=n=>R.escudo(n)||(oFile?oFile(n):'');
-R.logoLiga=key=>{const d=R.byKey[key];return d&&d.logo?'assets/ligas/'+d.logo+'.webp':null};
+/* logos: divisiones nuevas (data de cada liga) y primeras divisiones que ya estaban (data/logos-ligas.js) */
+R.logoLiga=key=>{const d=R.byKey[key];if(d&&d.logo)return'assets/ligas/'+d.logo+'.webp';const T=window.MC_LOGOS_TOP||{};return T[key]?'assets/ligas/'+T[key]+'.webp':null};
 window.mcLeagueLogoHTML=(key,size)=>{const u=R.logoLiga(key);size=size||24;return u?`<img src="${u}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async" style="width:${size}px;height:${size}px;object-fit:contain;vertical-align:middle" onerror="this.remove()">`:''};
 })();

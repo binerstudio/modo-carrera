@@ -78,7 +78,7 @@ window.mc10Create=function(){if(!F.club){F.club=$('clubChoice')&&$('clubChoice')
 /* inicio: solo las ligas destacadas + acceso al buscador (no una lista interminable) */
 window.buildLeagueUI=function(){const sel=$('country');if(sel)sel.innerHTML=LEAGUE_ORDER.map(c=>`<option value="${esc(c)}">${esc(LEAGUES[c].nombre)} (${esc(c)})</option>`).join('');
  const box=document.querySelector('.x-leagues');if(!box)return;const feat=['Argentina','Inglaterra','España','Italia','Alemania','Francia','Brasil','Estados Unidos'];
- box.innerHTML=feat.filter(c=>LEAGUES[c]).map((c,i)=>`<button class="x-lg${i===0?' sel':''}" data-c="${esc(c)}" onclick="selectHomeLeague(${q(c)})"><i style="background:${LEAGUES[c].color}">${esc(LEAGUES[c].abrev)}</i>${esc(LEAGUES[c].nombre.toUpperCase()).replace(/ /,'<br>')}</button>`).join('')+
+ box.innerHTML=feat.filter(c=>LEAGUES[c]).map((c,i)=>`<button class="x-lg${i===0?' sel':''}" data-c="${esc(c)}" onclick="selectHomeLeague(${q(c)})">${(window.mcLeagueLogoHTML&&mcLeagueLogoHTML(c,30))||`<i style="background:${LEAGUES[c].color}">${esc(LEAGUES[c].abrev)}</i>`}${esc(LEAGUES[c].nombre.toUpperCase()).replace(/ /,'<br>')}</button>`).join('')+
  `<button class="x-lg mc10-world-btn" style="grid-column:1/-1;flex-direction:row;min-height:48px;border-color:var(--gold)" onclick="mc10OpenFinder()">🌍 BUSCAR ENTRE ${leagueCountries().length} LIGAS DEL MUNDO</button>`};
 window.selectHomeLeague=function(country){F.country=country;F.club='';F.reg='';go('newcareer');const s=$('country');if(s){s.value=country;try{fillClubs()}catch(e){}}renderFinder()};
 window.mc10OpenFinder=function(){F.country='';F.club='';go('newcareer');renderFinder();setTimeout(()=>{const i=$('mc10Q');if(i)i.focus()},120)};
