@@ -84,6 +84,8 @@ Se juega fecha por fecha o hasta el final, con tablas, resultados y llave. **No 
 
 ## Sobre las ligas de las etapas de datos
 
+> **Actualización (12.13.0, rama `integracion`):** las ramas ya se juntaron y las divisiones de las etapas de datos usan estos formatos. Ver `INFORME_INTEGRACION.md`.
+
 La rama sale de `main`, como pediste, y las etapas de datos (`datos-ligas` y `datos-mundo`, con las segundas divisiones y las primeras nuevas) todavía no están en `main`. Por eso **en esta rama no están esas ligas**.
 
 Lo que sí quedó preparado:
