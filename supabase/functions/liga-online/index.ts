@@ -11,7 +11,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 // El núcleo y los motores del juego (los mismos archivos de este repo) se importan de jsDelivr FIJADOS A UN COMMIT:
 // ese contenido no se puede cambiar, y Supabase lo empaqueta al publicar la función. Para actualizarlo: subir los
 // cambios, poner acá el commit nuevo y volver a publicar. Con la CLI de Supabase se puede usar: import * as N from './servidor.js';
-import * as N from 'https://cdn.jsdelivr.net/gh/binerstudio/modo-carrera@d8667c8/supabase/functions/liga-online/servidor.js';
+import * as N from 'https://cdn.jsdelivr.net/gh/binerstudio/modo-carrera@8bb0053/supabase/functions/liga-online/servidor.js';
 
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
 const resp = (x: unknown, status = 200) => new Response(JSON.stringify(x), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
