@@ -22,14 +22,16 @@ page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/
 page.on('dialog', d => d.accept());
 await page.route(u => !u.href.startsWith(new globalThis.URL(URL).origin), r => r.abort());
 await page.goto(URL, { waitUntil: 'load' }); await page.waitForTimeout(1200);
-const res = await page.evaluate(([N, N3]) => {
+const res = await page.evaluate(async ([N, N3]) => {
   go('newcareer'); const c = document.getElementById('country'); c.value = 'Argentina'; fillClubs(); document.getElementById('clubChoice').value = 'River Plate';
   createCareer();
   const P = {}, add = (k, d) => { (P[k] = P[k] || []).push(d) }; let jug = 0, jugV3 = 0, acciones = 0, remates = 0;
   const RES = { 'GOL': ['gol'], 'ATAJADA': ['atajada'], 'OCASI': ['afuera', 'palo'], 'ANULADO': ['anulado'] };
   const enVivo = MCMotorV3.enVivo, sinV3 = () => { throw new Error('prueba: auditoría del motor v2 (reserva)'); };
   for (let n = 0; n < N + N3; n++) {
-    if (mcSeasonOver()) mcNewSeason();   // si la temporada se termina, se sigue en la próxima
+    /* si la temporada se termina, se sigue en la próxima. 12.13: si las ligas del mundo (se bajan por demanda) todavía no
+       llegaron, el cierre las espera y devuelve una promesa: se espera a que termine antes de abrir el próximo partido */
+    if (mcSeasonOver()) { const fin = mcNewSeason(); if (fin && typeof fin.then === 'function') await fin; }
     const conV3 = n < N3; MCMotorV3.enVivo = conV3 ? enVivo : sinV3;
     openMatch(); MCMotorV3.enVivo = enVivo; if (!match) break; const m = match;
     const ownNames = new Set(career.players.map(p => p.name)), rivNames = new Set((m.riv || []).concat(m.rivBench || []).map(e => e.name));
