@@ -19,13 +19,14 @@ let V = { tab: 'cuenta', modo: 'entrar', msg: '', err: '', comp: null, sub: 'par
 function abrir(tab, o) {
   o = o || {}; if (!document.getElementById('mcOnCss')) { const s = document.createElement('style'); s.id = 'mcOnCss'; s.textContent = CSS; document.head.appendChild(s) }
   let el = document.getElementById('mcOn'); if (!el) { el = document.createElement('div'); el.id = 'mcOn'; document.body.appendChild(el) }
-  V = Object.assign({ tab: tab || (N() && N().sesion() ? 'online' : 'cuenta'), modo: 'entrar', msg: '', err: '', comp: null, sub: 'partido' }, o.comp ? { comp: o.comp, tab: 'online' } : {}, o.recuperar ? { modo: 'nueva' } : {});
+  V = Object.assign({ tab: tab || (N() && N().sesion() ? 'online' : 'cuenta'), modo: 'entrar', msg: '', err: '', comp: null, sub: 'partido' }, o.comp ? { comp: o.comp, tab: 'online' } : {}, o.recuperar ? { modo: 'nueva' } : {}, { soloCuenta: !!o.cuenta && !o.comp });
   D = {}; render(); cargar(); clearInterval(timer); timer = setInterval(() => { if (V.comp && document.getElementById('mcOn')) cargar(true) }, 30000);
 }
 function cerrar() { clearInterval(timer); const el = document.getElementById('mcOn'); if (el) el.remove() }
 function render() { const el = document.getElementById('mcOn'); if (!el) return;
-  const ses = N() && N().sesion(), tabs = [['cuenta', 'Cuenta'], ['nube', 'Nube'], ['amigos', 'Amigos'], ['online', 'Ligas y torneos']];
-  el.innerHTML = `<div class="w"><div class="top"><h1>☁️ Online</h1><button class="x" onclick="MCOnline.cerrar()" title="Cerrar">✕</button></div>
+  /* 12.15: desde el ícono de persona del inicio se abre como panel de CUENTA (sesión, nube y amigos); desde el modo Online, con las ligas */
+  const ses = N() && N().sesion(), tabs = [['cuenta', 'Cuenta'], ['nube', 'Nube'], ['amigos', 'Amigos']].concat(V.soloCuenta && V.tab !== 'online' ? [] : [['online', 'Ligas y torneos']]);
+  el.innerHTML = `<div class="w"><div class="top"><h1>${V.soloCuenta && V.tab !== 'online' ? 'CUENTA' : 'MODO CARRERA <span class="oro">ONLINE</span>'}</h1><button class="x" onclick="MCOnline.cerrar()" title="Cerrar">✕</button></div>
   ${!N() || !N().configurado() ? '<div class="card">El online no está configurado en esta versión. El juego funciona igual.</div>' :
     `${!N().enLinea() ? '<div class="aviso">Sin conexión. El juego sigue funcionando igual; lo online vuelve cuando haya internet.</div>' : ''}
   <div class="tabs">${tabs.map(([k, l]) => `<button class="${V.tab === k ? 'on' : ''}" onclick="MCOnline._tab('${k}')">${l}</button>`).join('')}</div>
@@ -70,7 +71,8 @@ function nube() {
   const locales = (window.mcSlots ? mcSlots() : []).filter(Boolean), enN = D.nube || [], meta = N().metas(), ids = new Set(locales.map(x => x.id));
   const fila = (x, n) => { const loc = N().local(x.id), k = N().clasificar(loc, n, meta[x.id]);
     const est = { subir: 'Falta subir', bajar: 'Hay una versión más nueva en la nube', conflicto: 'Cambió acá y en la nube', igual: 'Al día', nada: '' }[k];
-    return `<div class="card li"><div><b>${esc(x.name || x.club)}</b><div class="muted">${esc(x.club)} · temporada ${x.season} · fecha ${x.round}${n ? ` · en la nube: ${Math.round((n.bytes || 0) / 1024)} KB → ${meta[x.id] && meta[x.id].kb ? meta[x.id].kb + ' KB comprimido' : 'comprimido'}` : ''}</div><div class="est ${k}">${est}</div></div>
+    const ult = n ? n.actualizado : (meta[x.id] && meta[x.id].sub ? new Date(meta[x.id].sub).toISOString() : null);
+    return `<div class="card li"><div><b>${esc(x.name || x.club)}</b><div class="muted">${esc(x.club)} · temporada ${x.season} · fecha ${x.round}${ult ? ` · último guardado en la nube: ${fecha(ult)}` : ' · todavía no se subió'}${n ? ` · en la nube: ${Math.round((n.bytes || 0) / 1024)} KB → ${meta[x.id] && meta[x.id].kb ? meta[x.id].kb + ' KB comprimido' : 'comprimido'}` : ''}</div><div class="est ${k}">${est}</div></div>
     <div class="bt">${k === 'subir' || k === 'igual' ? `<button class="btn2" onclick="MCOnline._subir('${esc(x.id)}')">Subir</button>` : ''}${k === 'bajar' ? `<button class="btn2" onclick="MCOnline._bajar('${esc(x.id)}')">Bajar</button>` : ''}${k === 'conflicto' ? `<button class="btn2" onclick="MCOnline._resolver('${esc(x.id)}')">Elegir</button>` : ''}</div></div>` };
   return `<p class="muted">Con la cuenta, cada vez que guardás la carrera se sube sola (comprimida) un rato después, si hay conexión. Para seguirla en otro dispositivo, entrá con la misma cuenta y bajala.</p>
   <h2>En este dispositivo</h2>${locales.length ? locales.map(x => fila(x, enN.find(n => n.carrera === x.id))).join('') : '<div class="card muted">No tenés carreras en este dispositivo.</div>'}
@@ -293,14 +295,7 @@ const MO = window.MCOnline = {
 };
 if (N()) N().alCambiar(() => { if (document.getElementById('mcOn')) render() });
 
-/* ---------- botón ☁️ en el inicio (su estilo se carga al abrir la página; el de la pantalla, al abrirla) ---------- */
-const stB = document.createElement('style'); stB.id = 'mcOnBtnCss'; stB.textContent = `#m12H .top .mc-on-b{position:absolute;right:12px;top:calc(100% + 8px);z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:44px;height:44px;box-sizing:border-box;background:rgba(5,10,24,.72);border:1px solid #2b4a78;border-radius:12px;color:#fff;padding:2px;cursor:pointer;line-height:1}#m12H .mc-on-b span{font-size:17px}#m12H .mc-on-b small{font:800 7px/1.3 system-ui,sans-serif;letter-spacing:.04em}`; document.head.appendChild(stB);
-function boton() { const top = document.querySelector('#m12H .top'); if (!top || top.querySelector('.mc-on-b')) return; const gr = top.querySelector('.gr');
-  const b = document.createElement('button'); b.className = 'mc-on-b'; b.title = 'Online: cuenta, nube y amigos'; b.setAttribute('aria-label', 'Online'); b.onclick = () => abrir();
-  const s = N() && N().sesion(); b.innerHTML = `<span>☁️</span><small>${s ? 'ONLINE' : 'CUENTA'}</small>`; top.appendChild(b) }
-const ob = new MutationObserver(() => boton()); const go2 = () => { try { ob.observe(document.body, { childList: true, subtree: true }); boton() } catch (e) { } };
-if (document.body) go2(); else document.addEventListener('DOMContentLoaded', go2);
-
+/* (12.15: el botón ☁️ del inicio se reemplazó por el ícono de persona del inicio nuevo: js/inicio/inicio.js) */
 const CSS = `#mcOn{position:fixed;inset:0;z-index:2147483000;background:#08111e;color:#eaf1ff;overflow:auto;font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 #mcOn .w{max-width:720px;margin:0 auto;padding:14px 16px 60px}#mcOn .top{display:flex;align-items:center;justify-content:space-between}#mcOn h1{font-size:20px;margin:6px 0}#mcOn h2{font-size:15px;margin:16px 0 6px;opacity:.9}
 #mcOn .x{background:#1b2a44;border:0;color:#fff;border-radius:10px;width:36px;height:36px;font-size:16px}#mcOn .card{background:#0f1b2e;border:1px solid #20365a;border-radius:12px;padding:12px;margin:8px 0}

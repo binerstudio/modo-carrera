@@ -1,0 +1,134 @@
+/* ===== MODO CARRERA · REDISEÑO DEL INICIO (referencias 1 a 4) · celular y computadora ===== */
+body.m12-on #home>#miH,#home>#miH{display:block!important}
+body.m12-on #home{max-width:none}
+#miH{--oro1:#fff0b0;--oro2:#f3c84b;--oro3:#c98e17;--oro:linear-gradient(180deg,#ffe58f 0%,#f3c84b 45%,#d99d1e 100%);--azul:#07101f;--card:#0d1a2f;--borde:#243b62;
+ --ff:'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif;font-family:var(--ff);color:#fff;background:radial-gradient(120% 60% at 70% 0,#132a52 0,#0a1527 45%,#07101f 100%);margin:0 -0px;padding-bottom:12px}
+#miH *{box-sizing:border-box}
+#miH .w{max-width:1180px;margin:0 auto}
+#miH button{font-family:var(--ff);cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* --- portada --- */
+#miH .hero{position:relative;height:470px;overflow:hidden;isolation:isolate;border-bottom:1px solid rgba(243,200,75,.12)}
+#miH .hero .fondo{position:absolute;inset:0;z-index:-2;background:
+ radial-gradient(circle at 92% 30%,rgba(140,180,255,.35) 0,transparent 18%),radial-gradient(circle at 60% 62%,rgba(120,160,255,.25) 0,transparent 22%),
+ radial-gradient(ellipse at 80% 70%,rgba(30,70,150,.55) 0,transparent 55%),url(../assets/estadio/tribuna.jpg) 70% 60%/cover no-repeat,#07101f;filter:saturate(.9)}
+#miH .hero .fondo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,10,22,.92) 0,rgba(5,10,22,.6) 42%,rgba(5,10,22,.15) 70%),linear-gradient(180deg,rgba(5,10,22,.55) 0,transparent 30%,transparent 72%,rgba(7,16,31,.95) 100%)}
+#miH .hero .arte{position:absolute;right:0;bottom:0;height:88%;max-width:68%;object-fit:contain;object-position:right bottom;z-index:-1;pointer-events:none}
+#miH .hero.carrera .arte{height:92%}
+#miH .hero.torneos .fondo:before,#miH .hero.online .fondo:before,#miH .hero.federacion .fondo:before{content:"";position:absolute;left:-10%;right:-10%;top:58%;height:3px;transform:rotate(-8deg);background:linear-gradient(90deg,transparent,#f3c84b 40%,#fff3c0 55%,transparent);opacity:.65;filter:blur(1px)}
+#miH .top{position:absolute;top:0;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;padding:14px 16px 0;z-index:3}
+#miH .usr{width:50px;height:50px;border-radius:50%;border:2.5px solid var(--oro2);background:rgba(6,12,26,.65);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px rgba(243,200,75,.15),0 0 14px rgba(243,200,75,.35);padding:0}
+#miH .usr svg{width:28px;height:28px}
+#miH .usr.on:after{content:"";position:absolute;width:11px;height:11px;border-radius:50%;background:#3ddc84;border:2px solid #07101f;transform:translate(16px,16px)}
+#miH .cfg{width:44px;height:44px;border:0;background:none;color:#fff;display:grid;place-items:center;padding:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.7))}
+#miH .cfg svg{width:30px;height:30px}
+#miH .logo{position:absolute;left:50%;top:6px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;text-decoration:none;cursor:pointer;line-height:.82;filter:drop-shadow(0 3px 6px rgba(0,0,0,.85))}
+#miH .logo .cr{width:34px;height:22px;margin-bottom:2px}#miH .logo .cr svg{width:100%;height:100%}
+#miH .logo b{font:italic 900 34px/.86 var(--ff);letter-spacing:-.5px;background:linear-gradient(180deg,#fff 0,#e9eef8 55%,#a9b6cc 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.4px rgba(0,0,0,.2)}
+#miH .logo b+b{font-size:37px}
+#miH .logo small{margin-top:7px;font:700 8.5px var(--ff);letter-spacing:.38em;color:#e8edf7;display:flex;align-items:center;gap:7px}
+#miH .logo small:before,#miH .logo small:after{content:"";width:20px;height:1px;background:#e8edf7;opacity:.8}
+#miH .logo .arco{position:absolute;left:-26px;right:-22px;top:26px;height:46px;border-radius:50%;border:2px solid transparent;border-top-color:#f3c84b;transform:rotate(-12deg);opacity:.9;filter:drop-shadow(0 0 3px rgba(243,200,75,.6))}
+#miH .txt{position:absolute;left:18px;right:18px;top:150px;display:flex;gap:10px;align-items:flex-start;max-width:520px}
+#miH .txt .esc{flex:0 0 74px;height:86px;margin-top:-6px}#miH .txt .esc svg{width:100%;height:100%}
+#miH h1{margin:0;display:flex;flex-direction:column;font:italic 900 46px/.9 var(--ff);letter-spacing:-.5px;text-shadow:0 3px 10px rgba(0,0,0,.6)}
+#miH h1 .oro{background:var(--oro);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6));display:flex;align-items:center;gap:6px}
+#miH h1 .wf{display:inline-block;width:38px;height:38px;color:var(--oro2);-webkit-text-fill-color:initial}#miH h1 .wf svg{width:100%;height:100%}
+#miH .hero.online h1,#miH .hero.federacion h1,#miH .hero.torneos h1{font-size:44px}
+#miH .txt p{margin:10px 0 0;font:500 15px/1.3 var(--ff);color:#e9eef8;max-width:330px;text-shadow:0 2px 6px rgba(0,0,0,.8)}
+#miH .hero.federacion .txt p{font-size:14px;max-width:310px}
+#miH .raya{display:block;width:56px;height:4px;border-radius:2px;background:var(--oro);margin-top:12px}
+#miH .pronto{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:6px;font:800 12px var(--ff);letter-spacing:.12em;color:#1a1204;background:var(--oro)}
+#miH .cont{display:inline-block;margin-top:8px;font:700 14px var(--ff);color:var(--oro2);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#miH .bts{position:absolute;left:18px;bottom:22px;display:flex;gap:12px;z-index:2}
+#miH .bts button{height:58px;border-radius:9px;display:flex;align-items:center;gap:10px;padding:0 18px;font:800 17px/1 var(--ff);letter-spacing:.02em}
+#miH .bts .b1{background:rgba(6,11,22,.82);color:#fff;border:2px solid var(--oro2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);text-align:left}
+#miH .bts .b1 svg{width:30px;height:30px;color:#fff}
+#miH .bts .b2{background:var(--oro);color:#160f02;border:1px solid #fff0b0;box-shadow:0 4px 14px rgba(243,200,75,.35),inset 0 1px 0 rgba(255,255,255,.6);font-style:italic;font-weight:900;font-size:21px;padding:0 22px}
+#miH .bts .b2 svg{width:20px;height:20px}
+#miH .hero.vibra .bts{animation:miVib .35s}@keyframes miVib{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* --- modos --- */
+#miH .modos{display:grid;grid-template-columns:1.06fr 1fr 1fr 1fr;gap:9px;padding:14px 12px 4px}
+#miH .md{position:relative;min-height:118px;border-radius:11px;background:linear-gradient(180deg,#14223a,#0b1527);border:1px solid #2a3f63;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px 4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+#miH .md svg{width:46px;height:46px;color:var(--oro2)}
+#miH .md span{font:600 14px/1.08 var(--ff);text-align:center;letter-spacing:.01em}
+#miH .md.carrera span{font:italic 900 17px/1 var(--ff)}
+#miH .md.sel{background:var(--oro);border-color:#fff2b8;color:#120c02;box-shadow:0 0 18px rgba(243,200,75,.45),inset 0 1px 0 rgba(255,255,255,.7)}
+#miH .md.sel svg{color:#120c02}#miH .md.sel span{font-weight:800;font-style:italic}
+#miH .md small{position:absolute;top:5px;right:6px;font:800 8px var(--ff);letter-spacing:.08em;color:#120c02;background:var(--oro2);border-radius:4px;padding:1px 4px}
+#miH .md.sel small{background:#120c02;color:var(--oro2)}
+/* --- ligas --- */
+#miH .ligas{margin:12px 8px 0;border-radius:14px;background:linear-gradient(180deg,#0e1b31,#0a1425);border:1px solid #1e3254;padding:14px 0 14px 10px}
+#miH .lh{display:flex;align-items:center;gap:10px;padding:0 14px 12px 6px}#miH .lh svg{width:26px;height:26px;color:#fff}
+#miH .lh b{font:italic 900 22px var(--ff);letter-spacing:.01em}#miH .lh a{margin-left:auto;font:600 15px var(--ff);color:#eef2fa;cursor:pointer;white-space:nowrap}#miH .lh a span{font-size:18px}
+#miH .lr{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x mandatory;padding-right:10px;scrollbar-width:none}#miH .lr::-webkit-scrollbar{display:none}
+#miH .lc{position:relative;flex:0 0 150px;height:190px;border-radius:9px;border:1.5px solid rgba(255,255,255,.25);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 4px 16px;color:#fff;scroll-snap-align:start;overflow:hidden}
+#miH .lc:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 45%);pointer-events:none}
+#miH .lc.a{background:linear-gradient(180deg,#123b78,#0b1c3c);border-color:rgba(110,170,255,.6)}#miH .lc.b{background:linear-gradient(180deg,#c3262e,#5b0f17);border-color:rgba(255,120,120,.7)}
+#miH .lc.c{background:linear-gradient(180deg,#5e1d70,#2a0d35);border-color:rgba(220,140,255,.6)}#miH .lc.d{background:linear-gradient(180deg,#14427e,#0a1f42);border-color:rgba(100,170,255,.6)}
+#miH .lc.e{background:linear-gradient(180deg,#2e3647,#141924);border-color:rgba(200,210,225,.45)}#miH .lc.f{background:linear-gradient(180deg,#1b2f5e,#0c1630);border-color:rgba(140,170,240,.5)}
+#miH .lc.g{background:linear-gradient(180deg,#167a37,#0a3a1b);border-color:rgba(120,240,140,.6)}
+#miH .lc .lo{position:absolute;top:32px;left:50%;transform:translateX(-50%);width:64px;height:64px;display:grid;place-items:center;background:#f3f5fa;border-radius:12px;padding:6px;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+#miH .lc .lo img{width:100%;height:100%;object-fit:contain}#miH .lc .sinlogo{font:900 20px var(--ff);color:#13203a}
+#miH .lc b{font:800 19px var(--ff);letter-spacing:.01em;white-space:nowrap}#miH .lc small{margin-top:4px;font:500 15px/1.1 var(--ff);color:#eef2fa;text-align:center;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+/* --- competiciones internacionales --- */
+#miH .intl{position:relative;display:flex;align-items:center;justify-content:space-between;width:calc(100% - 16px);margin:14px 8px 0;height:150px;border-radius:14px;border:1.5px solid #2c4a7c;background:radial-gradient(circle at 75% 30%,rgba(90,140,255,.35),transparent 50%),linear-gradient(180deg,#10224a,#0a1630);color:#fff;text-align:left;padding:0 0 0 24px;overflow:hidden}
+#miH .intl .tx{position:relative;z-index:1;display:flex;flex-direction:column;gap:6px}#miH .intl b{font:italic 900 26px/.98 var(--ff)}#miH .intl small{font:500 14px var(--ff);color:#c9d6ef}
+#miH .intl img{position:absolute;right:0;bottom:0;height:100%;max-width:62%;object-fit:cover;object-position:right bottom}
+/* --- computadora / tablet --- */
+@media (min-width:760px){
+ #miH .hero{height:540px;border-radius:0 0 18px 18px}
+ #miH .hero .arte{height:96%;max-width:58%}
+ #miH .top{padding:20px 28px 0}#miH .logo{top:10px}#miH .logo b{font-size:42px}#miH .logo b+b{font-size:46px}#miH .logo .cr{width:42px;height:27px}
+ #miH .txt{left:48px;top:190px;max-width:640px}#miH h1,#miH .hero.online h1,#miH .hero.federacion h1,#miH .hero.torneos h1{font-size:68px}
+ #miH .txt p{font-size:19px;max-width:470px}#miH .hero.federacion .txt p{font-size:18px;max-width:470px}#miH .txt .esc{flex-basis:110px;height:126px}
+ #miH .bts{left:48px;bottom:38px;gap:16px}#miH .bts button{height:66px;font-size:20px}#miH .bts .b2{font-size:25px;padding:0 30px}
+ #miH .modos{gap:16px;padding:20px 20px 6px}#miH .md{min-height:140px}#miH .md svg{width:56px;height:56px}#miH .md span{font-size:17px}#miH .md.carrera span{font-size:21px}
+ #miH .ligas,#miH .intl{margin-left:20px;margin-right:20px}#miH .intl{width:calc(100% - 40px);height:190px}#miH .intl b{font-size:36px}
+ #miH .lc{flex-basis:180px;height:210px}
+}
+@media (max-width:370px){#miH h1{font-size:40px}#miH .hero.online h1,#miH .hero.federacion h1,#miH .hero.torneos h1{font-size:38px}#miH .bts .b2{font-size:18px;padding:0 14px}#miH .bts .b1{padding:0 12px;font-size:15px}#miH .md span{font-size:12.5px}}
+/* --- panel de competiciones internacionales --- */
+#miPanel{position:fixed;inset:0;z-index:2147482000;background:rgba(3,8,18,.82);display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow:auto;font-family:'Barlow Semi Condensed',system-ui,sans-serif;color:#eaf1ff}
+#miPanel .b{width:100%;max-width:640px;background:linear-gradient(180deg,#0f1d36,#0a1426);border:1px solid #2c4a7c;border-radius:14px;padding:16px}
+#miPanel .hd{display:flex;align-items:center;justify-content:space-between}#miPanel h2{margin:0;font:italic 900 24px/1 inherit;font-family:inherit}
+#miPanel .hd button{width:38px;height:38px;border-radius:10px;border:0;background:#1b2b48;color:#fff;font-size:16px}
+#miPanel .muted{opacity:.75;font-size:14px}#miPanel .cp{border:1px solid #23395e;border-radius:10px;margin:8px 0;background:#0d1a30}
+#miPanel summary{padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px;list-style:none}#miPanel summary b{font-size:17px}#miPanel summary small{opacity:.75}
+#miPanel .eq{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}#miPanel .eq span{display:inline-flex;align-items:center;gap:5px;background:#14243f;border-radius:7px;padding:4px 7px;font-size:13px}
+#miPanel .btg{width:100%;margin-top:10px;height:48px;border-radius:10px;border:0;font:italic 900 18px inherit;font-family:inherit;color:#140e02;background:linear-gradient(180deg,#ffe58f,#f3c84b 45%,#d99d1e)}
+/* ajustes de ancho en celular: nada se sale de la pantalla */
+#miH{overflow-x:hidden;max-width:100vw}
+#miH .modos{grid-template-columns:minmax(0,1.08fr) repeat(3,minmax(0,1fr))}
+#miH .md span{overflow-wrap:anywhere;hyphens:auto}
+#miH .logo small{white-space:nowrap}
+#miH .bts{right:18px}
+#miH .bts .b1{flex:0 0 auto}
+#miH .bts .b2{flex:1 1 auto;justify-content:center;white-space:nowrap;max-width:330px}
+#miH .bts .b2 svg{width:22px;height:22px}
+@media (max-width:420px){#miH .md span{font-size:12.5px}#miH .md.carrera span{font-size:15px}#miH .md svg{width:40px;height:40px}#miH .bts .b2{font-size:19px}#miH .bts .b1{font-size:15px;padding:0 12px}#miH .bts .b1 svg{width:26px;height:26px}}
+@media (min-width:760px){#miH .bts{right:auto}}
+
+/* botones de la portada: entran siempre en el ancho */
+#miH .bts{display:grid;grid-template-columns:auto minmax(0,1fr);max-width:560px}
+#miH .bts .b2{max-width:none;min-width:0}
+#miH .bts .b2 span{overflow:hidden;text-overflow:ellipsis}
+#miH .md span{hyphens:manual;overflow-wrap:normal;word-break:normal}
+#miH .md.sel span{font-weight:800}
+#miH .md.torneos span{letter-spacing:-.02em}
+@media (max-width:420px){#miH .md.torneos span{font-size:11.5px}}
+#miH .hero .arte{max-width:64%}
+#miH .txt p,#miH h1{text-shadow:0 2px 8px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.8)}
+@media (min-width:760px){#miH .txt{top:165px}#miH h1,#miH .hero.online h1,#miH .hero.federacion h1,#miH .hero.torneos h1{font-size:58px}#miH .txt p{font-size:18px}}
+/* --- panel de Cuenta / Online con el estilo dorado del rediseño --- */
+body #mcOn{background:radial-gradient(120% 50% at 70% 0,#132a52 0,#0a1527 45%,#07101f 100%);font-family:'Barlow Semi Condensed',system-ui,sans-serif;font-size:15px}
+body #mcOn h1{font:italic 900 28px/1 'Barlow Semi Condensed',sans-serif;letter-spacing:-.3px}
+body #mcOn h1 .oro,body #mcOn .oro{background:linear-gradient(180deg,#ffe58f,#f3c84b 45%,#d99d1e);-webkit-background-clip:text;background-clip:text;color:transparent}
+body #mcOn h2{font:italic 800 18px 'Barlow Semi Condensed',sans-serif;letter-spacing:.02em}
+body #mcOn .card{background:linear-gradient(180deg,#0f1d35,#0b1629);border:1px solid #23395f;border-radius:12px}
+body #mcOn .btn{background:linear-gradient(180deg,#ffe58f,#f3c84b 45%,#d99d1e);color:#160f02;font:italic 900 16px 'Barlow Semi Condensed',sans-serif;letter-spacing:.02em;box-shadow:0 3px 12px rgba(243,200,75,.3)}
+body #mcOn .btn2{background:rgba(6,11,22,.8);color:#fff;border:1.5px solid #f3c84b;font:700 15px 'Barlow Semi Condensed',sans-serif}
+body #mcOn .tabs button{background:#0f1c33;border-color:#2a4068;color:#dfe7f7;font:700 15px 'Barlow Semi Condensed',sans-serif}
+body #mcOn .tabs button.on{background:linear-gradient(180deg,#ffe58f,#f3c84b 45%,#d99d1e);border-color:#fff0b0;color:#160f02}
+body #mcOn .x{background:#14223a;border:1px solid #2a4068}
+body #mcOn input,body #mcOn select{background:#0c182c;border-color:#2b4573;font-family:'Barlow Semi Condensed',sans-serif;font-size:16px}
+body #mcOn .cod{color:#f3c84b}
