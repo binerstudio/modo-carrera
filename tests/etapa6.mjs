@@ -190,10 +190,17 @@ chk(carreraAntes === await page.evaluate(() => localStorage.getItem('modo_carrer
 /* pantalla: crear y jugar un torneo con clics */
 await page.evaluate(() => { go('home') }); await page.waitForTimeout(400);
 out.F.pantalla = await (async () => { try {
-  await page.evaluate(() => MCTorneos.abrir()); await page.click('#mcTor >> text=+ CREAR TORNEO');
-  await page.selectOption('#mcTor select >> nth=0', 'liga-playoff'); await page.fill('#mcTor input[type=number] >> nth=0', '8'); await page.press('#mcTor input[type=number] >> nth=0', 'Tab'); await page.waitForTimeout(150);
-  await page.fill('#mcTor input[placeholder^="Buscar"]', 'Portugal'); await page.waitForTimeout(200); await page.click('#mcTor .res div >> nth=0'); await page.waitForTimeout(150);
-  await page.click('#mcTor >> text=CREAR Y EMPEZAR'); await page.click('#mcTor >> text=JUGAR FECHA'); await page.click('#mcTor >> text=Simular hasta el final'); await page.waitForTimeout(200);
+  /* 12.15: la pantalla de torneos se rediseñó como asistente de 4 pasos; se recorre igual con clics:
+     liga con playoffs de 8 equipos, con los clubes de la liga de Portugal */
+  await page.evaluate(() => MCTorneos.abrir()); await page.click('#mcTor button.crear');
+  await page.fill('#mcTor #tNom', 'Torneo por pantalla');
+  for (let i = 0; i < 12; i++) await page.click('#mcTor button[aria-label="Menos equipos"]');   // de 20 a 8
+  await page.click('#mcTor .nav2 .sig');                                                      // → Equipos
+  await page.click('#mcTor .tabs4 button:has-text("Buscar")'); await page.fill('#mcTor input.bus', 'Portugal'); await page.waitForTimeout(200);
+  await page.click('#mcTor button:has-text("Seleccionar todos")'); await page.waitForTimeout(150);
+  await page.click('#mcTor .nav2 .sig');                                                      // → Formato
+  await page.click('#mcTor .tp:has-text("Playoffs")'); await page.click('#mcTor .nav2 .sig');  // → Reglas
+  await page.click('#mcTor .sig.fin'); await page.click('#mcTor >> text=JUGAR FECHA'); await page.click('#mcTor >> text=Simular hasta el final'); await page.waitForTimeout(200);
   mkdirSync('tests/out', { recursive: true }); await page.screenshot({ path: 'tests/out/etapa6-torneo.png' });
   return await page.evaluate(() => ({ campeon: (document.querySelector('#mcTor .camp b') || {}).textContent || null, torneos: MCTorneos.leer().lista.length }));
 } catch (e) { return { error: e.message } } })();

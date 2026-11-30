@@ -33,14 +33,15 @@ const crearCarrera = p => p.evaluate(() => { go('newcareer'); const c = document
 
 /* ---------- A) sin cuenta ---------- */
 const A = await nuevo('A');
-const botonInicio = await A.page.evaluate(() => !!document.querySelector('#m12H .mc-on-b'));
+/* 12.15: la cuenta se abre con el ícono de persona del inicio (antes, un botón ☁️) */
+const botonInicio = await A.page.evaluate(() => !!document.querySelector('#miH .usr'));
 const a = await crearCarrera(A.page);
 const tor = await A.page.evaluate(() => { const T = MCTorneos.crear({ nombre: 'Sin cuenta', tipo: 'ko', n: 8, equipos: ['River Plate', 'Boca Juniors', 'Racing Club', 'Independiente', 'San Lorenzo', 'Huracán', 'Vélez Sarsfield', 'Estudiantes de La Plata'].filter(c => (CLUBS.Argentina || []).includes(c)).concat((CLUBS.Argentina || []).slice(0, 8)).filter((c, i, x) => x.indexOf(c) === i).slice(0, 8), koPartidos: 1, finalPartidos: 1 }); MCTorneos.simularTodo(T.id); return MCTorneos.obtener(T.id).estado.campeon });
 await A.page.evaluate(() => MCOnline.abrir()); await A.page.waitForSelector('#mcOn'); const txtA = await A.page.textContent('#mcOn');
 out.A = { botonInicio, carrera: a, torneo: tor, pantalla: /opcional/.test(txtA), sesion: await A.page.evaluate(() => !!MCNube.sesion()), pedidosSupabase: supa(A.afuera).length };
 ok(a.guardado && a.played >= 2, 'sin cuenta no se jugó o no se guardó la carrera: ' + JSON.stringify(a));
 ok(!!tor, 'sin cuenta no terminó el torneo personalizado');
-ok(botonInicio, 'no está el botón ☁️ Online en el inicio');
+ok(botonInicio, 'no está el ícono de persona (Cuenta) en el inicio');
 ok(out.A.pantalla, 'la pantalla Online no explica que la cuenta es opcional');
 ok(out.A.pedidosSupabase === 0, 'sin cuenta se hicieron pedidos a Supabase: ' + supa(A.afuera).slice(0, 3).join(', '));
 
@@ -101,7 +102,7 @@ if (relevantes.length) fallas.push(relevantes.length + ' errores de JavaScript: 
 out.errores = errores.slice(0, 10); out.fallas = fallas; out.ok = !fallas.length;
 mkdirSync('tests/out', { recursive: true }); writeFileSync('tests/out/online-sin-cuenta.json', JSON.stringify(out, null, 1));
 console.log(`SIN CUENTA Y SIN INTERNET · ${out.ok ? 'OK' : 'FALLÓ'}`);
-console.log(`A) sin cuenta: botón ☁️ en el inicio ${out.A.botonInicio} · carrera ${out.A.carrera.played} partidos guardada ${out.A.carrera.guardado} · torneo campeón ${out.A.torneo} · pedidos a Supabase ${out.A.pedidosSupabase}`);
+console.log(`A) sin cuenta: ícono de Cuenta en el inicio ${out.A.botonInicio} · carrera ${out.A.carrera.played} partidos guardada ${out.A.carrera.guardado} · torneo campeón ${out.A.torneo} · pedidos a Supabase ${out.A.pedidosSupabase}`);
 console.log(`B) sin internet: aviso ${out.B.avisoSinRed} · al entrar: "${out.B.errEntrar.slice(0, 90)}" · partidos ${out.B.antes} → ${out.B.despues.played} (guardados ${out.B.despues.guardada})`);
 console.log(`C) con sesión y sin internet: carrera ${out.C.carrera.played} partidos guardada ${out.C.carrera.guardado} · sincronizar: ${out.C.sync}`);
 console.log(`D) seguridad: ${out.D.archivos} archivos revisados · claves secretas ${out.D.malos.length} · clave pública en config.js ${out.D.clavePublica}`);

@@ -16,3 +16,5 @@ tests/out/etapa6*
 tests/out/integracion.json
 tests/out/carga-movil.json
 tests/out/online-*
+tests/out/rediseno*
+tests/out/comparar-*

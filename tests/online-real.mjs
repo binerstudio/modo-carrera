@@ -31,7 +31,7 @@ async function nuevo(nombre) {
 }
 const espera = (p, fn, ms) => p.waitForFunction(fn, null, { timeout: ms || 30000 });
 async function entrar(p, email) {
-  await p.click('.mc-on-b'); await p.waitForSelector('#mcOn #onEm');
+  await p.click('#miH .usr'); await p.waitForSelector('#mcOn #onEm');   // 12.15: ícono de persona del inicio
   await p.fill('#mcOn #onEm', email); await p.fill('#mcOn #onPw', PASS); await p.click('#mcOn .btn:has-text("Entrar")');
   /* espera a que también aparezca el nombre de usuario (el perfil se crea justo después de entrar) */
   await espera(p, () => window.MCNube.sesion() && /usuario @/.test(document.querySelector('#mcOn').textContent));

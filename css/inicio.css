@@ -132,3 +132,15 @@ body #mcOn .tabs button.on{background:linear-gradient(180deg,#ffe58f,#f3c84b 45%
 body #mcOn .x{background:#14223a;border:1px solid #2a4068}
 body #mcOn input,body #mcOn select{background:#0c182c;border-color:#2b4573;font-family:'Barlow Semi Condensed',sans-serif;font-size:16px}
 body #mcOn .cod{color:#f3c84b}
+/* celular: proporciones más compactas, como la referencia (portada, modos y ligas entran en la primera pantalla) */
+@media (max-width:759px){
+ #miH .hero{height:405px}
+ #miH .txt{top:128px}
+ #miH h1,#miH .hero.online h1,#miH .hero.federacion h1,#miH .hero.torneos h1{font-size:40px}
+ #miH .txt p{font-size:14px;margin-top:8px}
+ #miH .bts{bottom:18px}#miH .bts button{height:52px}#miH .bts .b2{font-size:19px}
+ #miH .modos{padding-top:10px}#miH .md{min-height:100px;gap:6px}#miH .md svg{width:38px;height:38px}
+ #miH .ligas{padding-top:12px}#miH .lh{padding-bottom:10px}#miH .lh b{font-size:20px}
+ #miH .lc{flex-basis:128px;height:160px;padding-bottom:12px}#miH .lc .lo{top:24px;width:56px;height:56px}#miH .lc b{font-size:16px}#miH .lc small{font-size:13px}
+ #miH .intl{height:120px}#miH .intl b{font-size:23px}
+}
