@@ -132,30 +132,61 @@ body #mcOn .tabs button.on{background:linear-gradient(180deg,#ffe58f,#f3c84b 45%
 body #mcOn .x{background:#14223a;border:1px solid #2a4068}
 body #mcOn input,body #mcOn select{background:#0c182c;border-color:#2b4573;font-family:'Barlow Semi Condensed',sans-serif;font-size:16px}
 body #mcOn .cod{color:#f3c84b}
-/* 12.16 · celular: más grande y aireado (portada más alta, botones, modos y ligas más grandes, más espacio entre
-   secciones). Las medidas crecen con el ancho (clamp), así se ve bien en celulares chicos (360) y grandes (430+). */
+/* 12.16.1 · CELULAR A LA ESCALA DE LA REFERENCIA. Medidas tomadas para 390 px de ancho; --u = 1 px a 390 y escala
+   en proporción con el ancho (en 430 px todo es un 10 % más grande). */
 @media (max-width:759px){
- #miH{padding-bottom:118px}
- #miH .hero{height:clamp(500px,128vw,600px)}
- #miH .top{padding:16px 16px 0}#miH .usr{width:54px;height:54px}#miH .cfg svg{width:32px;height:32px}
- #miH .logo .cr{width:clamp(34px,10vw,42px);height:clamp(22px,6.4vw,27px)}#miH .logo b{font-size:clamp(34px,10.2vw,42px)}#miH .logo b+b{font-size:clamp(37px,11vw,46px)}#miH .logo small{font-size:clamp(8.5px,2.5vw,10px)}
- #miH .txt{top:clamp(150px,42vw,185px)}
- #miH h1,#miH .hero.online h1,#miH .hero.federacion h1,#miH .hero.torneos h1{font-size:clamp(44px,13.4vw,58px)}
- #miH .txt p{font-size:clamp(16px,4.4vw,19px);margin-top:12px;max-width:min(360px,72vw)}#miH .hero.federacion .txt p{font-size:clamp(15px,4.2vw,18px)}
- #miH .raya{margin-top:16px;width:64px}
- #miH .bts{bottom:26px;gap:12px}#miH .bts button{height:clamp(60px,16.5vw,68px);border-radius:12px}
- #miH .bts .b1{font-size:clamp(14px,4vw,18px);padding:0 clamp(10px,3vw,18px)}#miH .bts .b1 svg{width:28px;height:28px}#miH .bts .b2{font-size:clamp(18px,5.2vw,25px);padding:0 clamp(10px,3.4vw,22px);gap:8px}#miH .bts .b2 svg{width:24px;height:24px}
- #miH .modos{gap:clamp(8px,2.6vw,12px);padding:22px 14px 6px}
- #miH .md{min-height:clamp(124px,35vw,150px);border-radius:14px;gap:10px}#miH .md svg{width:clamp(44px,13vw,54px);height:clamp(44px,13vw,54px)}
- #miH .md span,#miH .md.torneos span{font-size:clamp(13px,3.7vw,16px)}#miH .md.carrera span{font-size:clamp(17px,4.9vw,21px)}#miH .md small{font-size:9.5px;padding:2px 5px}
- #miH .ligas{margin:26px 12px 0;padding:18px 0 18px 12px;border-radius:16px}
- #miH .lh{padding:0 14px 16px 6px}#miH .lh svg{width:30px;height:30px}#miH .lh b{font-size:clamp(22px,6.4vw,26px)}#miH .lh a{font-size:17px}
- #miH .lr{gap:12px}
- #miH .lc{flex-basis:clamp(150px,43vw,180px);height:clamp(196px,56vw,232px);border-radius:12px;padding-bottom:18px}
- #miH .lc .lo{top:30px;width:clamp(68px,19vw,82px);height:clamp(68px,19vw,82px);border-radius:14px}#miH .lc b{font-size:clamp(18px,5.2vw,21px)}#miH .lc small{font-size:clamp(14px,4vw,16px)}
- #miH .intl{width:calc(100% - 24px);margin:26px 12px 0;height:clamp(150px,42vw,180px);border-radius:16px}#miH .intl b{font-size:clamp(27px,8vw,33px)}#miH .intl small{font-size:clamp(15px,4.2vw,17px)}
+ #miH{--u:calc(min(100vw,759px) / 390);padding-bottom:calc(36 * var(--u) + env(safe-area-inset-bottom))}
+ /* portada: casi media pantalla, a todo el ancho, con la imagen cubriendo todo */
+ #miH .hero{height:calc(430 * var(--u));margin:0;border-radius:0}
+ #miH .hero .arte{height:96%;max-width:66%}
+ #miH .top{padding:calc(14 * var(--u)) calc(16 * var(--u)) 0}
+ #miH .usr{width:calc(44 * var(--u));height:calc(44 * var(--u));border-width:2px}#miH .usr svg{width:calc(24 * var(--u));height:calc(24 * var(--u))}
+ #miH .cfg{width:calc(44 * var(--u));height:calc(44 * var(--u))}#miH .cfg svg{width:calc(28 * var(--u));height:calc(28 * var(--u))}
+ #miH .logo{top:calc(8 * var(--u));width:calc(150 * var(--u))}
+ #miH .logo .cr{width:calc(32 * var(--u));height:calc(21 * var(--u))}
+ #miH .logo b{font-size:calc(34 * var(--u))}#miH .logo b+b{font-size:calc(37 * var(--u))}
+ #miH .logo small{font-size:calc(8 * var(--u));margin-top:calc(6 * var(--u))}#miH .logo .arco{top:calc(26 * var(--u));height:calc(44 * var(--u))}
+ #miH .txt{left:calc(16 * var(--u));right:calc(16 * var(--u));top:calc(128 * var(--u));max-width:none}
+ #miH .txt .esc{flex:0 0 calc(64 * var(--u));height:calc(76 * var(--u))}
+ #miH h1,#miH .hero.online h1,#miH .hero.federacion h1,#miH .hero.torneos h1{font-size:calc(42 * var(--u));line-height:.95}
+ #miH h1 .wf{width:calc(34 * var(--u));height:calc(34 * var(--u))}
+ #miH .txt p,#miH .hero.federacion .txt p{font-size:calc(17 * var(--u));line-height:1.25;margin-top:calc(10 * var(--u));max-width:calc(250 * var(--u))}
+ #miH .raya{width:calc(56 * var(--u));margin-top:calc(12 * var(--u))}
+ #miH .pronto,#miH .cont{font-size:calc(14 * var(--u))}
+ #miH .bts{left:calc(16 * var(--u));right:calc(16 * var(--u));bottom:calc(20 * var(--u));gap:calc(10 * var(--u));grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);max-width:none}
+ #miH .bts button{height:calc(56 * var(--u));border-radius:calc(10 * var(--u));padding:0 calc(12 * var(--u));gap:calc(10 * var(--u))}
+ #miH .bts .b1{font-size:calc(16 * var(--u));justify-content:center}#miH .bts .b1 svg{width:calc(28 * var(--u));height:calc(28 * var(--u))}
+ #miH .bts .b2{font-size:calc(19 * var(--u));padding:0 calc(8 * var(--u));gap:calc(8 * var(--u))}#miH .bts .b2 svg{width:calc(18 * var(--u));height:calc(18 * var(--u))}#miH .bts .b2 span{overflow:visible}
+ /* modos: 110 px, ícono 40, texto 15; el elegido en dorado y más ancho */
+ #miH .modos{grid-template-columns:minmax(0,1.16fr) repeat(3,minmax(0,1fr));gap:calc(7 * var(--u));padding:calc(18 * var(--u)) calc(10 * var(--u)) 0}
+ #miH .md{min-height:calc(110 * var(--u));border-radius:calc(12 * var(--u));gap:calc(7 * var(--u));padding:calc(8 * var(--u)) calc(2 * var(--u))}
+ #miH .md svg{width:calc(40 * var(--u));height:calc(40 * var(--u))}
+ #miH .md span,#miH .md.carrera span{font-size:calc(15 * var(--u));line-height:1.05;letter-spacing:0}
+ #miH .md.sel span{font-size:calc(17 * var(--u))}
+ #miH .md.torneos span{font-size:calc(15 * var(--u));letter-spacing:-.04em;transform:scaleX(.86);transform-origin:center}   /* "PERSONALIZADOS" entra en el ancho sin achicar la letra */
+ #miH .md small{font-size:calc(9 * var(--u));top:calc(5 * var(--u));right:calc(5 * var(--u))}
+ /* ligas: título 22, tarjetas 140 × 165 con logo de 60 */
+ #miH .ligas{margin:calc(18 * var(--u)) calc(10 * var(--u)) 0;padding:calc(14 * var(--u)) 0 calc(14 * var(--u)) calc(10 * var(--u));border-radius:calc(14 * var(--u))}
+ #miH .lh{gap:calc(10 * var(--u));padding:0 calc(12 * var(--u)) calc(12 * var(--u)) calc(4 * var(--u))}#miH .lh svg{width:calc(24 * var(--u));height:calc(24 * var(--u))}
+ #miH .lh b{font-size:calc(22 * var(--u))}#miH .lh a{font-size:calc(16 * var(--u))}
+ #miH .lr{gap:calc(9 * var(--u))}
+ #miH .lc{flex:0 0 calc(140 * var(--u));height:calc(165 * var(--u));border-radius:calc(10 * var(--u));padding:0 calc(4 * var(--u)) calc(13 * var(--u))}
+ #miH .lc .lo{top:calc(22 * var(--u));width:calc(66 * var(--u));height:calc(66 * var(--u));padding:calc(5 * var(--u));border-radius:calc(12 * var(--u))}
+ #miH .lc .lo img{width:calc(60 * var(--u));height:calc(60 * var(--u))}
+ #miH .lc b{font-size:calc(17 * var(--u))}#miH .lc small{font-size:calc(14 * var(--u));margin-top:calc(3 * var(--u))}
+ /* competiciones internacionales: a todo el ancho, 130 de alto */
+ #miH .intl{width:calc(100% - 20 * var(--u));margin:calc(18 * var(--u)) calc(10 * var(--u)) 0;height:calc(130 * var(--u));border-radius:calc(14 * var(--u));padding:0 calc(18 * var(--u))}
+ #miH .intl b{font-size:calc(25 * var(--u))}#miH .intl small{font-size:calc(15 * var(--u))}
+ /* barra de abajo: 72 px, íconos de 26 y textos de 13 (en la pantalla de inicio) */
+ body:has(#home.active) .nav{height:calc(72px + env(safe-area-inset-bottom));padding:4px 4px env(safe-area-inset-bottom);align-items:center}
+ body:has(#home.active) .nav button{font-size:13px;letter-spacing:-.1px;gap:3px;min-width:0;height:64px;justify-content:center;white-space:nowrap}
+ body:has(#home.active) .nav button i{font-size:26px}
+ body:has(#home.active) .nav button:last-child{letter-spacing:-.5px}
+ /* el modo elegido es la columna más ancha */
+ #miH .modos:has(.md:nth-child(2).sel){grid-template-columns:minmax(0,1fr) minmax(0,1.16fr) minmax(0,1fr) minmax(0,1fr)}
+ #miH .modos:has(.md:nth-child(3).sel){grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.16fr) minmax(0,1fr)}
+ #miH .modos:has(.md:nth-child(4).sel){grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.16fr)}
 }
-@media (max-width:370px){#miH .md span,#miH .md.torneos span{font-size:12.5px}#miH .bts .b1{padding:0 10px}#miH .bts .b2{padding:0 12px}}
 /* 12.16 · computadora: más aire entre secciones y tarjetas de ligas más grandes */
 @media (min-width:760px){#miH .modos{padding-top:26px}#miH .md{min-height:156px}#miH .ligas{margin-top:26px;padding:20px 0 20px 14px}#miH .lh b{font-size:26px}
  #miH .lc{flex-basis:200px;height:236px}#miH .lc .lo{top:34px;width:84px;height:84px}#miH .lc b{font-size:21px}#miH .lc small{font-size:16px}#miH .intl{margin-top:26px;height:210px}#miH{padding-bottom:40px}}

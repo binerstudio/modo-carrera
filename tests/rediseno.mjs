@@ -215,6 +215,29 @@ await Q.ctx.close();
 const W = await nueva({ width: 1366, height: 900 });
 for (const k of ['carrera', 'torneos', 'online', 'federacion']) { await W.page.evaluate(k => MCInicio.modo(k), k); await W.page.waitForTimeout(250); await W.page.screenshot({ path: `tests/out/rediseno-pc-inicio-${k}.png` }) }
 await W.page.evaluate(() => MCTorneos.abrir({ nuevo: true })); await W.page.screenshot({ path: 'tests/out/rediseno-pc-asistente.png' });
+/* 12.16.1: inicio a la escala de la referencia, con las medidas pedidas para 390 px (proporcionales en 430) y
+   comparación lado a lado referencia | 390 | 430 */
+out.escala = {};
+for (const w of [390, 430]) { const E = await nueva({ width: w, height: Math.round(w * 2.164) }); const k = w / 390;
+  await E.page.screenshot({ path: `tests/out/rediseno-inicio-${w}.png` });
+  const m = await E.page.evaluate(() => { const r = s => { const e = document.querySelector(s); if (!e) return null; const b = e.getBoundingClientRect(); return { x: b.left, w: b.width, h: b.height } }; const fs = s => parseFloat(getComputedStyle(document.querySelector(s)).fontSize);
+    return { hero: r('#miH .hero'), usr: r('#miH .usr'), cfg: r('#miH .cfg'), logo: r('#miH .logo'), h1: fs('#miH h1'), p: fs('#miH .txt p'), b1: r('#miH .bts .b1'), b2: r('#miH .bts .b2'), md: r('#miH .md:not(.sel)'), sel: r('#miH .md.sel'), mdi: r('#miH .md svg'), mdt: fs('#miH .md:not(.sel) span'), lh: fs('#miH .lh b'), lc: r('#miH .lc'), lo: r('#miH .lc .lo img'), intl: r('#miH .intl'), nav: r('nav.nav'), navi: r('nav.nav button i'), navt: fs('nav.nav button') } });
+  const cerca = (v, x, tol) => Math.abs(v - x) <= (tol || 3) * k, mal = [];
+  [['portada alto', m.hero.h, 430 * k], ['portada ancho', m.hero.w, w], ['persona', m.usr.w, 44 * k], ['engranaje', m.cfg.w, 44 * k], ['logo', m.logo.w, 150 * k], ['título', m.h1, 42 * k], ['subtítulo', m.p, 17 * k],
+   ['CARGAR alto', m.b1.h, 56 * k], ['NUEVA alto', m.b2.h, 56 * k], ['modo alto', m.md.h, 110 * k, 4], ['ícono modo', m.mdi.w, 40 * k], ['texto modo', m.mdt, 15 * k], ['título ligas', m.lh, 22 * k], ['liga ancho', m.lc.w, 140 * k], ['liga alto', m.lc.h, 165 * k], ['logo liga', m.lo.w, 60 * k],
+   ['internacionales alto', m.intl.h, 130 * k], ['barra alto', m.nav.h, 72, 1], ['ícono barra', m.navi.w, 26, 1], ['texto barra', m.navt, 13, .5]].forEach(([n, v, x, t]) => { if (!cerca(v, x, t)) mal.push(`${n} ${Math.round(v)} (pedido ${Math.round(x)})`) });
+  if (!(m.sel.w > m.md.w)) mal.push('el modo elegido no es más ancho');
+  if (Math.abs(m.b1.h - m.b2.h) > 1) mal.push('los botones no son iguales de alto');
+  /* el contenido no queda tapado por la barra: al final del scroll, la tarjeta de internacionales termina arriba de la barra */
+  await E.page.mouse.wheel(0, 5000); await E.page.waitForTimeout(300);
+  const tapa = await E.page.evaluate(() => Math.round(document.querySelector('nav.nav').getBoundingClientRect().top - document.querySelector('#miH .intl').getBoundingClientRect().bottom));
+  if (tapa < 8) mal.push('la barra de abajo tapa el contenido: ' + tapa);
+  out.escala[w] = { mal, tapa }; ok(!mal.length, `D: inicio en ${w} px fuera de medida: ${mal.join(' · ')}`);
+  await E.ctx.close() }
+{ const a = readFileSync('tests/referencias/01-inicio-carrera.jpg').toString('base64'), b = readFileSync('tests/out/rediseno-inicio-390.png').toString('base64'), c = readFileSync('tests/out/rediseno-inicio-430.png').toString('base64');
+  const cp = await (await browser.newContext({ viewport: { width: 1300, height: 960 } })).newPage();
+  await cp.setContent(`<body style="margin:0;background:#111;display:flex;gap:10px;padding:10px;font:14px sans-serif;color:#fff;align-items:flex-start"><div><div>Referencia</div><img src="data:image/jpeg;base64,${a}" style="width:393px"></div><div><div>Juego · 390 px</div><img src="data:image/png;base64,${b}" style="width:390px"></div><div><div>Juego · 430 px</div><img src="data:image/png;base64,${c}" style="width:430px"></div></body>`);
+  await cp.waitForTimeout(150); await cp.screenshot({ path: 'tests/out/comparar-inicio-390-430.png', fullPage: true }) }
 /* ancho: en el celular nada se sale de la pantalla */
 out.desborde = await page.evaluate(() => { go('home'); const w = document.documentElement.clientWidth; return [...document.querySelectorAll('#miH *')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.right > w + 1 && !e.closest('.lr') }).length });
 ok(!out.desborde, `D: hay ${out.desborde} elementos del inicio que se salen del ancho del celular`);

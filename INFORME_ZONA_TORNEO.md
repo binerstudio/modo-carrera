@@ -118,3 +118,20 @@ Detalle de la prueba nueva:
   - `zona-cel-*` (celular), `zona-cel360-*` (celular chico) y `zona-pc-*` (computadora);
   - `comparar-zona-01..10` (referencia | juego), que el CI sube a la rama `capturas-ci`;
   - nada se sale del ancho en un celular de 360 px.
+
+## 12.16.1 · Inicio a la escala de la referencia
+
+- **Base de las medidas:** en el celular se toman las de un ancho de 390 px y se escalan en proporción (en 430 px,
+  todo un 10 % más grande).
+  - portada de 430 px, a todo el ancho;
+  - logo de 150 px, persona y engranaje de 44;
+  - título de 42 px, subtítulo de 17 y botones de 56;
+  - modos de 110 px con ícono de 40 y texto de 15; el elegido es la columna más ancha;
+  - "Ligas disponibles" con título de 22 y tarjetas de 140 × 165 con logo de 60;
+  - internacionales de 130 px;
+  - barra de abajo de 72 px con íconos de 26 y textos de 13;
+  - 18 px entre secciones.
+- **"PERSONALIZADOS":** para que entre en su tarjeta a 15 px, esa palabra se angosta un poco en vez de achicar la letra.
+- **Control en la prueba:** `tests/rediseno.mjs` mide todo eso en 390 y 430 px (tolerancia de 3 px). También controla
+  que la barra no tape el contenido.
+- **Comparación:** `comparar-inicio-390-430.png` (referencia | 390 | 430) queda en `capturas-ci`.

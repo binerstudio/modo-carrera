@@ -1,3 +1,10 @@
+MODO CARRERA 12.16.1 · INICIO A LA ESCALA DE LA REFERENCIA
+=========================================================
+- En el celular el inicio toma las medidas pedidas para 390 px y escala en proporción: portada de 430 px a todo el
+  ancho, título de 42, subtítulo de 17, botones de 56, modos de 110 con ícono de 40 y texto de 15 (el elegido más
+  ancho), ligas de 140 × 165 con logo de 60, internacionales de 130 y barra de abajo de 72 con íconos de 26 y textos
+  de 13. La computadora no cambia.
+
 MODO CARRERA 12.16.0 · ZONA DEL TORNEO PERSONALIZADO + INICIO MÁS AIREADO (todo lo anterior se conserva)
 =========================================================================================================
 Detalle: INFORME_ZONA_TORNEO.md
