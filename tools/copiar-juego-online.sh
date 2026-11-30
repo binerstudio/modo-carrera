@@ -4,5 +4,5 @@
 set -e
 cd "$(dirname "$0")/.."
 D=supabase/functions/liga-online/juego
-cp js/motor/atributos.js js/motor/motor-v2.js js/competiciones/formatos.js "$D/"
+cp js/motor/atributos.js js/motor/motor-v2.js js/motor/motor-v3.js js/competiciones/formatos.js "$D/"
 echo "copiados a $D"

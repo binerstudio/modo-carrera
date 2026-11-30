@@ -3,5 +3,6 @@
 import './juego/ventana.js';
 import './juego/atributos.js';
 import './juego/motor-v2.js';
+import './juego/motor-v3.js';
 import './juego/formatos.js';
 export * from './nucleo.js';

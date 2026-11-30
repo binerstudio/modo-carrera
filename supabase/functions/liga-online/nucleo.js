@@ -11,7 +11,7 @@
 const F = () => globalThis.MCFormatos;
 /* simularBase: el motor sin los agregados del juego (p. ej. el de clásicos), que son propios de la carrera */
 const M = () => ({ simular: (globalThis.MCMotor.simularBase || globalThis.MCMotor.simular) });
-export const VERSION = 1;
+export const VERSION = 2;
 const ROLES = ['POR', 'LI', 'DFC', 'DFC', 'LD', 'MCD', 'MC', 'MC', 'EI', 'DC', 'ED'];
 const POS = ['POR', 'DEF', 'MED', 'DEL'];
 export const ESTILOS = {
@@ -69,6 +69,47 @@ export function jugarEquipos(H, A, semilla, neutral) {
   return { gl: r.h, gv: r.a, eventos: eventos.slice(0, 120), stats: { remates: r.shots, alArco: r.on, corners: r.corners, amarillas: r.yellows, rojas: r.reds, posesion: r.pos, xg: r.xg }, equipos: { local: H, visitante: A }, neutral: !!neutral };
 }
 
+/* 12.18 · el partido de cada usuario se juega con el motor v3 (la cancha), con la semilla de ese partido. El servidor lo
+   resuelve sin cinta; el juego lo vuelve a simular CON cinta para mostrarlo (partido completo o mejores jugadas) y da
+   exactamente el mismo resultado (el v3 es determinista). */
+export function equipoV3(club, jugadores, alin) {
+  const js = jugadores.filter(j => j.club === club); const a = validarAlineacion(alin, js); const byId = new Map(js.map(j => [j.id, j]));
+  const lista = a.once.map(i => byId.get(i)).concat(a.banco.map(i => byId.get(i))).filter(Boolean);
+  return { name: club, tac: Object.assign({ style: a.tactica.estilo, formation: a.tactica.formacion }, ESTILOS[a.tactica.estilo]),
+    players: lista.map(j => ({ name: j.nombre, pos: j.pos, grl: +j.grl || 60, age: +j.edad || 26 })) };
+}
+export function jugarEquiposV3(H, A, semilla, neutral, cinta) {
+  const V3 = globalThis.MCMotorV3; if (!V3) throw new Error('falta el motor v3');
+  return V3.simular(H, A, { semilla, neutral: !!neutral, cinta: !!cinta, cintaCada: 2 });
+}
+export function resumenV3(r) {
+  const ev = []; (r.eventos || []).forEach(e => {
+    const m = e.anadido ? e.min + '+' + e.anadido : String(e.min), s = e.equipo === 0 ? 'o' : 'r';
+    if (e.tipo === 'gol') ev.push({ t: 'gol', m: e.min, mt: m, s, j: e.enContra ? (e.jugador || '') + ' (e.c.)' : e.jugador, as: e.asistencia || null });
+    else if (e.tipo === 'amarilla' || e.tipo === 'roja') ev.push({ t: e.tipo, m: e.min, mt: m, s, j: e.jugador });
+    else if (e.tipo === 'cambio') ev.push({ t: 'cambio', m: e.min, mt: m, s, j: e.entra, sale: e.sale });
+    else if (e.tipo === 'lesion') ev.push({ t: 'lesion', m: e.min, mt: m, s, j: e.jugador });
+  });
+  const st = r.stats; return { gl: r.h, gv: r.a, eventos: ev.slice(0, 120),
+    stats: { motor: 'v3', posesion: st.posesion[0], remates: st.remates, alArco: st.alArco, corners: st.corners, faltas: st.faltas, amarillas: st.amarillas, rojas: st.rojas, xg: st.xg } };
+}
+export function simularPartidoV3({ semilla, local, visitante, neutral, jugadores, alineaciones }) {
+  const H = equipoV3(local, jugadores, (alineaciones || {})[local]), A = equipoV3(visitante, jugadores, (alineaciones || {})[visitante]);
+  if (H.players.length < 11 || A.players.length < 11) throw new Error('un club no tiene 11 jugadores');
+  return Object.assign(resumenV3(jugarEquiposV3(H, A, semilla, neutral, false)), { equipos: { local: H, visitante: A, motor: 'v3' }, neutral: !!neutral });
+}
+/* cantidad total de jornadas (para la ventana de fichajes "según calendario") */
+export function totalFechas(S) { const c = JSON.parse(JSON.stringify(S)); let k = 0; while (!c.campeon && k < 400) { F().avanzar(c, { sim: () => [1, 0] }); k++ } return k + (S.jugadas || 0) }
+/* ventana de fichajes: siempre, cerrada o según calendario (las 3 primeras jornadas y 3 en la mitad de la temporada) */
+export function mercadoAbierto(reglas, fecha, total) { const v = (reglas || {}).ventana || 'calendario'; if (v === 'siempre') return true; if (v === 'cerrada') return false;
+  const mid = Math.floor(total / 2); return fecha < 3 || Math.abs(fecha - mid) <= 1 }
+/* plazo de la jornada según el horario: fijo (a la hora UTC elegida, cada N horas), anfitrión o votación (sin plazo) */
+export function plazoSiguiente(reglas, desde) { const r = reglas || {}, h = r.horario || 'fijo'; if (h !== 'fijo') return null;
+  const f = [12, 24, 48, 72].includes(+r.frecuencia) ? +r.frecuencia : 24, hora = Math.min(23, Math.max(0, +r.hora || 0));
+  const d = new Date(desde); const base = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), hora);
+  let t = base - 864e5 * 3; const minimo = desde + Math.min(f, 12) * 3600e3;   // al menos 12 h (o la frecuencia) para jugar
+  while (t < minimo) t += f * 3600e3; return t }
+
 /* ---------- la competencia (estado del motor de formatos) ---------- */
 export function iniciar({ formato, equipos, semilla }) { return F().crear(formato, equipos, semilla) }
 export function partidosDeFecha(S) { return F().partidosProximos(S) }
@@ -95,7 +136,8 @@ export function avanzar(S, { jugadores, alineaciones, jugados, semillaDe }) {
 }
 /* huella de los motores cargados (texto de las funciones principales): el servidor y el juego tienen que dar la misma */
 export function huellaMotores() { const Mo = globalThis.MCMotor, Fo = F();
-  return hash([Mo.simularBase || Mo.simular, Mo.minutoBase || Mo.minuto, Mo.preparar, Fo.crear, Fo.avanzar, Fo.tabla, Fo.partidosProximos].map(String).join('\n')).toString(16) }
+  const V3 = globalThis.MCMotorV3 || {};
+  return hash([Mo.simularBase || Mo.simular, Mo.minutoBase || Mo.minuto, Mo.preparar, Fo.crear, Fo.avanzar, Fo.tabla, Fo.partidosProximos].map(String).join('\n') + '|v3:' + (V3.VERSION || '-') + String(V3.simular || '')).toString(16) }
 export function tablas(S) { return F().tablas(S) }
 export function describir(d) { return F().describir(d) }
 export function validarFormato(d, n) { return F().validar(d, n) }
