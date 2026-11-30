@@ -1,3 +1,13 @@
+MODO CARRERA 12.15.0 · REDISEÑO DEL INICIO Y DE TORNEOS PERSONALIZADOS (todo lo anterior se conserva)
+=====================================================================================================
+Detalle: INFORME_REDISENO.md
+- Inicio nuevo: portada que cambia con el modo (Carrera, Torneos personalizados, Online, Federación próximamente),
+  ligas en carrusel, competiciones internacionales y el ícono de persona abre la Cuenta (sesión, nube y amigos).
+- Torneos personalizados: lista con tarjetas y asistente de 4 pasos (general, equipos, formato, reglas) con puntos
+  3-1-0 / 2-1-0 / 3-2-1, desempates ordenables, sede neutral, premios, fichajes, plantillas actuales y árbitros.
+- La tipografía queda guardada en el juego (se ve igual sin internet).
+- Al abrir la 12.15.0 se hace la copia automática "Antes de actualizar a la versión 12.15.0".
+
 MODO CARRERA 12.14.0 · ETAPA 7: CUENTAS Y ONLINE CON SUPABASE (todo lo anterior se conserva; el online es opcional)
 =====================================================================================================================
 Detalle: INFORME_ETAPA_7.md
