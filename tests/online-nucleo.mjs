@@ -23,7 +23,9 @@ function planteles(equipos) { let id = 1; const J = []; equipos.forEach((c, k) =
 /* el flujo del servidor (index.ts) sin base de datos */
 function competencia(nombre, formato, n, humanos, semilla) {
   const equipos = Array.from({ length: n }, (_, i) => `Club ${String.fromCharCode(65 + i)}`); const J = planteles(equipos);
-  const S = N.iniciar({ formato, equipos, semilla }); const guardados = []; let fecha = 0, partidosUsuario = 0, esperas = 0;
+  const S = N.iniciar({ formato, equipos, semilla }); const guardados = [];
+  /* semilla de cada partido: sale de un secreto del servidor (acá uno fijo de prueba) */
+  const sd = (f, h, a, x) => `secreto-${semilla}|${f}|${h}|${a}${x || ''}`; let fecha = 0, partidosUsuario = 0, esperas = 0;
   while (!S.campeon && fecha < 300) {
     const ps = N.partidosDeFecha(S); const jugados = {}, alineaciones = {};
     humanos.forEach((club, u) => { const mio = J.filter(j => j.club === club);
@@ -33,11 +35,10 @@ function competencia(nombre, formato, n, humanos, semilla) {
     ps.filter(p => humanos.includes(p.h) || humanos.includes(p.a)).forEach(p => {
       /* rival humano sin alineación: espera (el servidor devuelve "esperando"); el otro la manda y recién ahí se simula */
       if (humanos.includes(p.h) && humanos.includes(p.a)) esperas++;
-      const r = N.simularPartido({ semilla: S.semilla, fecha, local: p.h, visitante: p.a, neutral: N.neutral(S), jugadores: J, alineaciones });
-      jugados[N.clave(p.h, p.a)] = { gl: r.gl, gv: r.gv }; guardados.push({ fecha, local: p.h, visitante: p.a, ...r, neutral: N.neutral(S), alineaciones: structuredClone(alineaciones) }); partidosUsuario++ });
-    const neutral = N.neutral(S);
-    const { hechos, nuevos } = N.avanzar(S, { fecha, jugadores: J, alineaciones, jugados });
-    nuevos.forEach(p => guardados.push({ fecha, ...p, neutral, alineaciones: structuredClone(alineaciones) }));
+      const r = N.simularPartido({ semilla: sd(fecha, p.h, p.a), local: p.h, visitante: p.a, neutral: N.neutral(S), jugadores: J, alineaciones });
+      jugados[N.clave(p.h, p.a)] = { gl: r.gl, gv: r.gv }; guardados.push({ fecha, local: p.h, visitante: p.a, semilla: sd(fecha, p.h, p.a), ...r, alineaciones: structuredClone(alineaciones) }); partidosUsuario++ });
+    const { hechos, nuevos } = N.avanzar(S, { jugadores: J, alineaciones, jugados, semillaDe: (h, a, x) => sd(fecha, h, a, x) });
+    nuevos.forEach(p => guardados.push({ fecha, ...p, alineaciones: structuredClone(alineaciones) }));
     /* cada partido de la fecha anunciado se jugó, y con el resultado guardado */
     const anunciados = new Set(ps.map(p => N.clave(p.h, p.a)));
     hechos.forEach(h => { if (!anunciados.has(N.clave(h.h, h.a))) fallas.push(`${nombre}: se jugó ${h.h}-${h.a} sin estar anunciado en la fecha ${fecha}`);
@@ -46,9 +47,11 @@ function competencia(nombre, formato, n, humanos, semilla) {
     fecha++;
   }
   /* C: volver a simular cada partido guardado con la semilla del servidor da exactamente lo mismo */
-  let distintos = 0; guardados.forEach(g => { const r = N.simularPartido({ semilla: S.semilla, fecha: g.fecha, local: g.local, visitante: g.visitante, neutral: g.neutral, jugadores: J, alineaciones: g.alineaciones });
-    if (r.gl !== g.gl || r.gv !== g.gv || JSON.stringify(r.eventos) !== JSON.stringify(g.eventos)) distintos++ });
-  let otraSemilla = 0; guardados.slice(0, 40).forEach(g => { const r = N.simularPartido({ semilla: S.semilla + 'x', fecha: g.fecha, local: g.local, visitante: g.visitante, jugadores: J, alineaciones: g.alineaciones }); if (r.gl !== g.gl || r.gv !== g.gv) otraSemilla++ });
+  /* dos verificaciones: con los datos de la competencia, y con lo que se publica del partido (equipos + semilla) */
+  let distintos = 0; guardados.forEach(g => { const r = N.simularPartido({ semilla: g.semilla, local: g.local, visitante: g.visitante, neutral: g.neutral, jugadores: J, alineaciones: g.alineaciones });
+    const v = N.jugarEquipos(JSON.parse(JSON.stringify(g.equipos.local)), JSON.parse(JSON.stringify(g.equipos.visitante)), g.semilla, g.neutral);
+    if (r.gl !== g.gl || r.gv !== g.gv || JSON.stringify(r.eventos) !== JSON.stringify(g.eventos) || v.gl !== g.gl || v.gv !== g.gv || JSON.stringify(v.eventos) !== JSON.stringify(g.eventos)) distintos++ });
+  let otraSemilla = 0; guardados.slice(0, 40).forEach(g => { const r = N.simularPartido({ semilla: g.semilla + 'x', local: g.local, visitante: g.visitante, neutral: g.neutral, jugadores: J, alineaciones: g.alineaciones }); if (r.gl !== g.gl || r.gv !== g.gv) otraSemilla++ });
   const goles = guardados.reduce((a, g) => a + g.gl + g.gv, 0), relatoOk = guardados.every(g => g.eventos.filter(e => e.t === 'gol').length === g.gl + g.gv);
   const tablas = N.tablas(S); const pj = tablas.length ? tablas[0].grupos.flat().reduce((a, r) => a + r.pj, 0) : 0;
   return { nombre, equipos: n, fechas: fecha, partidos: guardados.length, partidosUsuario, esperas, campeon: S.campeon, campeonValido: equipos.includes(S.campeon), distintos, otraSemilla, golesPorPartido: +(goles / Math.max(1, guardados.length)).toFixed(2), relatoOk, pjTabla: pj };

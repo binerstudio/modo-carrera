@@ -17,6 +17,18 @@ const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers
 const resp = (x: unknown, status = 200) => new Response(JSON.stringify(x), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
 const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
 
+// semilla de un partido: SHA-256 del secreto de la competencia (no lo ve nadie) con la fecha y los dos clubes
+async function semillaPartido(secreto: string, fecha: number, h: string, a: string, extra = '') {
+  const d = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${secreto}|${fecha}|${h}|${a}${extra}`)));
+  return [...d].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+async function secretoDe(id: string) {
+  const r = ok(await db.from('comp_secretos').select('secreto').eq('competencia', id).maybeSingle()) as { secreto: string } | null;
+  if (!r) throw new Falla('a la competencia le falta su secreto', 500); return r.secreto;
+}
+const filaPartido = (id: string, fecha: number, p: Record<string, any>) => ({ competencia: id, fecha, local: p.local, visitante: p.visitante, gl: p.gl, gv: p.gv,
+  eventos: p.eventos, stats: p.stats, semilla: p.semilla, equipos: p.equipos, neutral: !!p.neutral });
+
 class Falla extends Error { constructor(m: string, public status = 400) { super(m) } }
 const ok = <T>(r: { data: T; error: unknown }) => { if (r.error) throw new Falla((r.error as { message: string }).message, 500); return r.data };
 
@@ -44,8 +56,10 @@ async function iniciar(yo: string, id: string) {
   const equipos = comp.equipos as string[];
   const err = N.validarFormato(comp.formato, equipos.length); if (err.length) throw new Falla('formato inválido: ' + err.join(' '));
   for (const c of equipos) if (jugadores.filter(j => j.club === c).length < 11) throw new Falla(c + ' no tiene 11 jugadores');
-  const semilla = crypto.randomUUID();
+  // semilla pública (sorteos y desempates del formato) y secreto (semillas de los partidos: no sale del servidor)
+  const semilla = crypto.randomUUID(), secreto = crypto.randomUUID() + crypto.randomUUID();
   const S = N.iniciar({ formato: comp.formato, equipos, semilla });
+  ok(await db.from('comp_secretos').upsert({ competencia: id, secreto }));
   const lim = new Date(Date.now() + comp.plazo_horas * 3600e3).toISOString();
   const r = ok(await db.from('competencias').update({ estado: 'en_juego', semilla, estado_juego: S, fecha: 0, fecha_limite: lim, actualizado: new Date().toISOString() })
     .eq('id', id).eq('estado', 'abierta').select('id'));
@@ -62,8 +76,11 @@ async function avanzarFecha(id: string, forzado: boolean) {
   const pendientes = N.partidosDeFecha(S).filter((p: { h: string; a: string }) => (humanos.has(p.h) || humanos.has(p.a)) && !jugados[N.clave(p.h, p.a)]);
   const vencido = comp.fecha_limite && Date.now() >= Date.parse(comp.fecha_limite);
   if (pendientes.length && !vencido) return { avanzo: false, motivo: 'faltan partidos de usuarios', faltan: pendientes };
-  const { nuevos } = N.avanzar(S, { fecha, jugadores, alineaciones, jugados });
-  if (nuevos.length) ok(await db.from('comp_partidos').upsert(nuevos.map((p: Record<string, unknown>) => ({ competencia: id, fecha, local: p.local, visitante: p.visitante, gl: p.gl, gv: p.gv, eventos: p.eventos, stats: p.stats })),
+  const secreto = await secretoDe(id), sem = new Map<string, string>();
+  for (const p of N.partidosDeFecha(S)) for (const x of ['', '|alargue']) sem.set(N.clave(p.h, p.a) + x, await semillaPartido(secreto, fecha, p.h, p.a, x));
+  const semillaDe = (h: string, a: string, x: string) => { const s = sem.get(N.clave(h, a) + x); if (!s) throw new Falla('partido sin semilla ' + h + '-' + a, 500); return s };
+  const { nuevos } = N.avanzar(S, { jugadores, alineaciones, jugados, semillaDe });
+  if (nuevos.length) ok(await db.from('comp_partidos').upsert(nuevos.map((p: Record<string, any>) => filaPartido(id, fecha, p)),
     { onConflict: 'competencia,fecha,local,visitante', ignoreDuplicates: true }));
   const fin = !!S.campeon;
   const lim = fin ? null : new Date(Date.now() + comp.plazo_horas * 3600e3).toISOString();
@@ -89,8 +106,9 @@ async function jugar(yo: string, id: string, alineacion: unknown) {
   const rival = p.h === yoM.club ? p.a : p.h, rivalM = miembros.find(m => m.club === rival);
   const { alineaciones } = await deLaFecha(id, fecha, miembros);
   if (rivalM && !alineaciones[rival]) return { estado: 'esperando', rival, motivo: 'tu rival todavía no mandó su alineación' };
-  const r = N.simularPartido({ semilla: comp.semilla, fecha, local: p.h, visitante: p.a, neutral: N.neutral(S), jugadores, alineaciones });
-  const fila = { competencia: id, fecha, local: p.h, visitante: p.a, gl: r.gl, gv: r.gv, eventos: r.eventos, stats: r.stats };
+  const semilla = await semillaPartido(await secretoDe(id), fecha, p.h, p.a);
+  const r = N.simularPartido({ semilla, local: p.h, visitante: p.a, neutral: N.neutral(S), jugadores, alineaciones });
+  const fila = filaPartido(id, fecha, { local: p.h, visitante: p.a, semilla, ...r });
   ok(await db.from('comp_partidos').upsert(fila, { onConflict: 'competencia,fecha,local,visitante', ignoreDuplicates: true }));
   const guardado = ok(await db.from('comp_partidos').select('*').eq('competencia', id).eq('fecha', fecha).eq('local', p.h).eq('visitante', p.a).single());
   const av = await avanzarFecha(id, false);

@@ -55,12 +55,18 @@ export function equipo(club, jugadores, alin) {
 export function fuerza(club, jugadores) { const js = jugadores.filter(j => j.club === club); const a = alineacionAuto(js); const m = new Map(js.map(j => [j.id, j]));
   const g = a.once.map(i => +m.get(i).grl || 60); return g.length ? g.reduce((x, y) => x + y, 0) / g.length : 60 }
 
-/* un partido: mismo motor v2 del juego con la semilla del servidor. Devuelve resultado, relato y estadísticas. */
-export function simularPartido({ semilla, fecha, local, visitante, neutral, jugadores, alineaciones, extra }) {
+/* un partido: mismo motor v2 del juego. semilla = la semilla DE ESE PARTIDO (el servidor la saca de un secreto que nadie
+   ve; se publica recién después de jugado, junto con los dos equipos, para que cualquiera pueda verificarlo).
+   Devuelve resultado, relato, estadísticas y los equipos exactos que jugaron. */
+export function simularPartido({ semilla, local, visitante, neutral, jugadores, alineaciones }) {
   const H = equipo(local, jugadores, (alineaciones || {})[local]), A = equipo(visitante, jugadores, (alineaciones || {})[visitante]);
   if (H.players.length < 11 || A.players.length < 11) throw new Error('un club no tiene 11 jugadores');
-  const eventos = []; const r = M().simular(H, A, { rng: rngDe(`${semilla}|${fecha}|${local}|${visitante}${extra || ''}`), neutral: !!neutral, eventos });
-  return { gl: r.h, gv: r.a, eventos: eventos.slice(0, 120), stats: { remates: r.shots, alArco: r.on, corners: r.corners, amarillas: r.yellows, rojas: r.reds, posesion: r.pos, xg: r.xg } };
+  return jugarEquipos(H, A, semilla, neutral);
+}
+/* volver a jugar un partido con los equipos guardados y su semilla (verificación): tiene que dar exactamente lo mismo */
+export function jugarEquipos(H, A, semilla, neutral) {
+  const eventos = []; const r = M().simular(H, A, { rng: rngDe(semilla), neutral: !!neutral, eventos });
+  return { gl: r.h, gv: r.a, eventos: eventos.slice(0, 120), stats: { remates: r.shots, alArco: r.on, corners: r.corners, amarillas: r.yellows, rojas: r.reds, posesion: r.pos, xg: r.xg }, equipos: { local: H, visitante: A }, neutral: !!neutral };
 }
 
 /* ---------- la competencia (estado del motor de formatos) ---------- */
@@ -73,22 +79,20 @@ export function neutral(S) { if (S.campeon) return false; const Fz = S.fases[S.f
   return !!(fin && Fz.reglas.neutralFinal && tot === 1) }
 export function faseActual(S) { const p = F().proximaFecha(S); return p ? { fase: p.fase, fecha: p.fecha, de: p.de } : null }
 /* juega la fecha. jugados: {clave(h,a): {gl,gv}} = los que ya simuló el servidor cuando cada usuario jugó su partido.
+   semillaDe(h, a, extra) da la semilla de cada partido (extra = '|alargue' para el alargue de un cruce).
    Devuelve los partidos nuevos (los de la IA y los que nadie jugó) para guardarlos con su relato. */
-export function avanzar(S, { fecha, jugadores, alineaciones, jugados }) {
-  const nuevos = [], vistos = new Set(), sem = S.semilla, fz = n => fuerza(n, jugadores);
+export function avanzar(S, { jugadores, alineaciones, jugados, semillaDe }) {
+  const nuevos = [], vistos = new Set(), fz = n => fuerza(n, jugadores);
   const sim = (h, a, R, neutral) => {
     const k = clave(h, a);
     if (!vistos.has(k)) { vistos.add(k); const j = jugados && jugados[k]; if (j) return [j.gl, j.gv];
-      const p = simularPartido({ semilla: sem, fecha, local: h, visitante: a, neutral, jugadores, alineaciones }); nuevos.push({ local: h, visitante: a, ...p }); return [p.gl, p.gv] }
+      const p = simularPartido({ semilla: semillaDe(h, a, ''), local: h, visitante: a, neutral, jugadores, alineaciones }); nuevos.push({ local: h, visitante: a, semilla: semillaDe(h, a, ''), ...p }); return [p.gl, p.gv] }
     /* segunda llamada en la misma fecha = alargue de un cruce: otra simulación con su propia semilla */
-    const p = simularPartido({ semilla: sem, fecha, local: h, visitante: a, neutral, jugadores, alineaciones, extra: '|alargue' }); return [p.gl, p.gv];
+    const p = simularPartido({ semilla: semillaDe(h, a, '|alargue'), local: h, visitante: a, neutral, jugadores, alineaciones }); return [p.gl, p.gv];
   };
   const hechos = F().avanzar(S, { sim, fuerza: fz });
   return { S, hechos, nuevos };
 }
-/* huella de los motores cargados (texto de las funciones principales): el servidor y el juego tienen que dar la misma */
-export function huellaMotores() { const Mo = globalThis.MCMotor, Fo = F();
-  return hash([Mo.simularBase || Mo.simular, Mo.minuto, Mo.preparar, Fo.crear, Fo.avanzar, Fo.tabla, Fo.partidosProximos].map(String).join('\n')).toString(16) }
 export function tablas(S) { return F().tablas(S) }
 export function describir(d) { return F().describir(d) }
 export function validarFormato(d, n) { return F().validar(d, n) }
