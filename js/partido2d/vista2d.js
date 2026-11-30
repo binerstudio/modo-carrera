@@ -489,7 +489,10 @@ const REP_ANTES=65,REP_DESPUES=12,REP_VEL=.6;   // la repetición: desde 6,5 s a
 function armarRepeticion(P){const c=Q.tv.cuadros,t0=P.tg-REP_ANTES,t1=P.tg+REP_DESPUES;
  const clip=c.filter(q=>q.t>=t0&&q.t<=t1);if(clip.length<20){Q.repFallas.push({tg:P.tg,cuadros:clip.length,primero:c.length?c[0].t:null});return false}
  let snap=Q.hist[0];for(const h of Q.hist)if(h.t<=t0)snap=h;
- const evs=Q.tv.eventos.filter(e=>e.t>=t0&&e.t<=t1&&e.tipo!=='gol'&&e.tipo!=='cambio');
+ /* los cambios de jugadores entran en la repetición: sin ellos, si hubo un cambio en esos segundos el puesto seguía con el
+    que sale y se "deslizaba" de golpe hasta donde entra el otro (salto de decenas de metros). En la repetición el
+    cambio solo actualiza quién ocupa cada puesto (sin carteles), igual que en "Mejores jugadas". */
+ const evs=Q.tv.eventos.filter(e=>e.t>=t0&&e.t<=t1&&e.tipo!=='gol');
  const R=nuevoRep({cuadros:clip,fmt:Q.tv.formato,eventos:evs,slot:snap.slot,sal:snap.sal,t0:clip[0].t});
  /* control: cuántos jugadores hay en el área del arco del gol durante la repetición */
  let maxA=0;const nJ=Q.tv.formato.jugadores;for(const q of clip){let n=0;for(let j=0;j<nJ;j++){const x=q.d[5+j*2]/10,y=q.d[6+j*2]/10;if(AREA(x,y,P.der))n++}if(n>maxA)maxA=n}
