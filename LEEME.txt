@@ -1,3 +1,14 @@
+MODO CARRERA 12.14.0 · ETAPA 7: CUENTAS Y ONLINE CON SUPABASE (todo lo anterior se conserva; el online es opcional)
+=====================================================================================================================
+Detalle: INFORME_ETAPA_7.md
+- Sin cuenta y sin internet el juego funciona exactamente igual: no se hace ningún pedido a internet si no entraste.
+- Botón ☁️ del inicio: cuenta (email y contraseña; Google preparado), guardado en la nube comprimido con aviso de
+  conflicto entre dispositivos, amigos por nombre de usuario, y ligas y torneos online con código de invitación.
+- Los partidos online los simula el servidor con el motor del juego y una semilla secreta; cada usuario manda solo
+  su alineación y cualquiera puede verificar cada resultado en su juego.
+- Seguridad: solo la clave pública en el juego; todas las tablas con Row Level Security (supabase/migrations).
+- Al abrir la 12.14.0 se hace la copia automática "Antes de actualizar a la versión 12.14.0".
+
 MODO CARRERA 12.13.0 · INTEGRACIÓN: DATOS MUNDO + ETAPA 6 (todo lo anterior se conserva)
 =========================================================================================
 Detalle: INFORME_INTEGRACION.md
