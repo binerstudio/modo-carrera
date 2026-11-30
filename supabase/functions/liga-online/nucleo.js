@@ -1,16 +1,16 @@
 /* ===== MODO CARRERA · ETAPA 7 · NÚCLEO DE LAS COMPETENCIAS ONLINE =====
-   Lo usa la función del servidor (supabase/functions/liga-online/index.ts) y las pruebas (tests/online-nucleo.mjs).
+   Lo usa la función del servidor (supabase/functions/liga-online/index.ts, vía servidor.js), las pruebas
+   (tests/online-nucleo.mjs) y el juego para verificar resultados (js/online/online.js).
    El servidor es la única autoridad: los resultados salen de acá, con el MISMO motor de partidos del juego
    (js/motor/motor-v2.js, copiado en ./juego) y el MISMO motor de formatos (js/competiciones/formatos.js).
    Todo es determinista: la semilla la pone el servidor al empezar la competencia y cada partido usa
    semilla|fecha|local|visitante, así que un partido se puede volver a simular y da exactamente lo mismo.
    Lo que manda cada usuario son solo sus decisiones (once, suplentes y táctica); nunca un resultado. */
-import './juego/ventana.js';
-import './juego/atributos.js';
-import './juego/motor-v2.js';
-import './juego/formatos.js';
-
-const M = () => globalThis.MCMotor, F = () => globalThis.MCFormatos;
+/* No importa nada: usa los motores que ya estén cargados (globalThis.MCMotor y MCFormatos). En el servidor los carga
+   ./servidor.js; en el juego ya están en la página (así el juego puede volver a simular un partido y verificarlo). */
+const F = () => globalThis.MCFormatos;
+/* simularBase: el motor sin los agregados del juego (p. ej. el de clásicos), que son propios de la carrera */
+const M = () => ({ simular: (globalThis.MCMotor.simularBase || globalThis.MCMotor.simular) });
 export const VERSION = 1;
 const ROLES = ['POR', 'LI', 'DFC', 'DFC', 'LD', 'MCD', 'MC', 'MC', 'EI', 'DC', 'ED'];
 const POS = ['POR', 'DEF', 'MED', 'DEL'];
@@ -67,6 +67,11 @@ export function simularPartido({ semilla, fecha, local, visitante, neutral, juga
 export function iniciar({ formato, equipos, semilla }) { return F().crear(formato, equipos, semilla) }
 export function partidosDeFecha(S) { return F().partidosProximos(S) }
 export const clave = (h, a) => h + '\u0001' + a;
+/* ¿la fecha que viene se juega en cancha neutral? (final a un partido con "final en cancha neutral") — misma regla que avanzar() */
+export function neutral(S) { if (S.campeon) return false; const Fz = S.fases[S.fi]; if (Fz.tipo !== 'ko') return false;
+  const fin = Fz.ri < 0 ? Fz.slots.length === 2 : Fz.rondas[Fz.ri].final; const tot = fin ? Fz.reglas.final : Fz.reglas.partidos;
+  return !!(fin && Fz.reglas.neutralFinal && tot === 1) }
+export function faseActual(S) { const p = F().proximaFecha(S); return p ? { fase: p.fase, fecha: p.fecha, de: p.de } : null }
 /* juega la fecha. jugados: {clave(h,a): {gl,gv}} = los que ya simuló el servidor cuando cada usuario jugó su partido.
    Devuelve los partidos nuevos (los de la IA y los que nadie jugó) para guardarlos con su relato. */
 export function avanzar(S, { fecha, jugadores, alineaciones, jugados }) {
@@ -81,6 +86,9 @@ export function avanzar(S, { fecha, jugadores, alineaciones, jugados }) {
   const hechos = F().avanzar(S, { sim, fuerza: fz });
   return { S, hechos, nuevos };
 }
+/* huella de los motores cargados (texto de las funciones principales): el servidor y el juego tienen que dar la misma */
+export function huellaMotores() { const Mo = globalThis.MCMotor, Fo = F();
+  return hash([Mo.simularBase || Mo.simular, Mo.minuto, Mo.preparar, Fo.crear, Fo.avanzar, Fo.tabla, Fo.partidosProximos].map(String).join('\n')).toString(16) }
 export function tablas(S) { return F().tablas(S) }
 export function describir(d) { return F().describir(d) }
 export function validarFormato(d, n) { return F().validar(d, n) }

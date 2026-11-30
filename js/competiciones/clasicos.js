@@ -43,6 +43,8 @@ if(typeof oFinish==='function')window.finishMatch=function(){const m=(typeof mat
 
 /* ---- partidos de la IA (motor v2): los clásicos se simulan con más importancia ---- */
 if(window.MCMotor&&typeof MCMotor.simular==='function'){const oSim=MCMotor.simular;
+ /* etapa 7: el motor sin este agregado queda a mano (las competencias online usan el motor puro, igual que el servidor) */
+ if(!MCMotor.simularBase)MCMotor.simularBase=oSim;
  MCMotor.simular=function(loc,vis,opt){try{if(loc&&vis&&MC.es(loc.name,vis.name)){opt=Object.assign({},opt||{});opt.importancia=Math.max(opt.importancia||1,IMP)}}catch(e){}
   return oSim.call(this,loc,vis,opt)}}
 
