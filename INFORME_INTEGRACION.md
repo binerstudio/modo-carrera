@@ -47,5 +47,14 @@ Vista previa: https://integracion.carreramod0.pages.dev
 | Actualización desde 12.2.2 y desde 12.6.0 | OK (0 campos distintos) |
 | Ficha · rotación · mercado · eventos · carga en el celular | OK |
 
-Nota: la auditoría de eventos falló una vez, cuando la corrí en paralelo con otra prueba y la máquina estaba cargada.
-Corrida sola dio OK, igual que en `etapa-6`.
+**Auditoría de eventos en el CI** ("10 con el v3 y 29 con el v2, se pedían 10 y 30"):
+- No faltaba ningún partido. La liga argentina tiene 30 equipos (par) y River juega todas sus fechas.
+- La temporada termina en el partido 39 a 41, según el sorteo. En ese momento las ligas del mundo todavía no se habían
+  bajado: la precarga arranca a los 4 segundos y la prueba no la deja correr.
+- Entonces el cierre de temporada queda esperando esas ligas y el partido siguiente todavía no existe, así que la prueba
+  cortaba antes de llegar a 40. La misma falla aparecía, a veces sí y a veces no, en `datos-mundo`.
+- Ahora la prueba espera a que termine el cierre, igual que la de mercado. El control de eventos no se tocó: siguen
+  siendo 10 partidos con el v3 y 30 con el v2, cada uno con la auditoría completa.
+
+**CI:** se sumaron las pruebas de la etapa 6 y de integración. El CI de `6ce4bb3` corrió entero en verde, incluidos
+mercado del usuario, auditoría de eventos y actualización desde la 12.2.2 y desde la 12.6.0.
