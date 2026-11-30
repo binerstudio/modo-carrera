@@ -55,14 +55,15 @@ function validar(d,n){const e=[];try{d=normalizar(d)}catch(x){return[x.message]}
 
 /* ---------- tabla de posiciones con desempates ---------- */
 /* partidos: [{h,a,gh,ga}] (los que tienen gh==null no cuentan). criterios: 'pts','dg','gf','dir' (enfrentamiento directo
-   entre los empatados: puntos, diferencia y goles entre ellos), 'g' (victorias), 'nombre', 'sorteo' (con semilla) */
-function tabla(equipos,partidos,criterios,semilla){criterios=criterios||['pts','dg','gf','nombre'];
+   entre los empatados: puntos, diferencia y goles entre ellos), 'g' (victorias), 'pp' (menos derrotas), 'nombre', 'sorteo' (con semilla).
+   puntos (opcional): [ganado, empatado, perdido]; por defecto [3,1,0] (los torneos personalizados pueden usar 2-1-0 o 3-2-1) */
+function tabla(equipos,partidos,criterios,semilla,puntos){criterios=criterios||['pts','dg','gf','nombre'];const P=Array.isArray(puntos)&&puntos.length===3?puntos.map(Number):[3,1,0];
  const T=new Map(equipos.map(n=>[n,{name:n,pj:0,g:0,e:0,p:0,gf:0,gc:0,dg:0,pts:0}]));
  const sumar=(T,f)=>{const H=T.get(f.h),A=T.get(f.a);if(!H||!A||f.gh==null)return;H.pj++;A.pj++;H.gf+=f.gh;H.gc+=f.ga;A.gf+=f.ga;A.gc+=f.gh;
-  if(f.gh>f.ga){H.g++;A.p++;H.pts+=3}else if(f.gh<f.ga){A.g++;H.p++;A.pts+=3}else{H.e++;A.e++;H.pts++;A.pts++}};
+  if(f.gh>f.ga){H.g++;A.p++;H.pts+=P[0];A.pts+=P[2]}else if(f.gh<f.ga){A.g++;H.p++;A.pts+=P[0];H.pts+=P[2]}else{H.e++;A.e++;H.pts+=P[1];A.pts+=P[1]}};
  partidos.forEach(f=>sumar(T,f));T.forEach(r=>r.dg=r.gf-r.gc);
  const sr=semilla!=null?rng(hash('sorteo|'+semilla)):null,sorteo=new Map(equipos.map(n=>[n,sr?sr():0]));
- const cmpBase=(c,a,b)=>c==='pts'?b.pts-a.pts:c==='dg'?b.dg-a.dg:c==='gf'?b.gf-a.gf:c==='g'?b.g-a.g:c==='nombre'?a.name.localeCompare(b.name):c==='sorteo'?sorteo.get(a.name)-sorteo.get(b.name):0;
+ const cmpBase=(c,a,b)=>c==='pts'?b.pts-a.pts:c==='dg'?b.dg-a.dg:c==='gf'?b.gf-a.gf:c==='g'?b.g-a.g:c==='pp'?a.p-b.p:c==='nombre'?a.name.localeCompare(b.name):c==='sorteo'?sorteo.get(a.name)-sorteo.get(b.name):0;
  let rows=[...T.values()];
  const ord=(lista,crit)=>{lista.sort((a,b)=>{for(const c of crit){if(c==='dir')continue;const v=cmpBase(c,a,b);if(v)return v}return 0});
   if(!crit.includes('dir'))return lista;
@@ -70,7 +71,7 @@ function tabla(equipos,partidos,criterios,semilla){criterios=criterios||['pts','
   const ix=crit.indexOf('dir'),antes=crit.slice(0,ix),despues=crit.slice(ix+1);const out=[];let i=0;
   while(i<lista.length){let j=i+1;while(j<lista.length&&antes.every(c=>cmpBase(c,lista[i],lista[j])===0))j++;
    const bloque=lista.slice(i,j);
-   if(bloque.length>1){const ns=new Set(bloque.map(r=>r.name));const sub=tabla(bloque.map(r=>r.name),partidos.filter(f=>ns.has(f.h)&&ns.has(f.a)),['pts','dg','gf']);
+   if(bloque.length>1){const ns=new Set(bloque.map(r=>r.name));const sub=tabla(bloque.map(r=>r.name),partidos.filter(f=>ns.has(f.h)&&ns.has(f.a)),['pts','dg','gf'],null,P);
     const pos=new Map(sub.map((r,k)=>[r.name,r]));
     bloque.sort((a,b)=>{const A=pos.get(a.name),B=pos.get(b.name);const v=B.pts-A.pts||B.dg-A.dg||B.gf-A.gf;if(v)return v;for(const c of despues){const w=cmpBase(c,a,b);if(w)return w}return 0})}
    out.push(...bloque);i=j}
@@ -94,9 +95,9 @@ function resolverCruce(cr,reglas){let ga=0,gb=0;cr.partidos.forEach(p=>{if(p.h==
  return null}
 function jugarPartidoKO(cr,idx,total,reglas,sim,R,neutral,fz){
  const h=total===1||idx===1?cr.a:cr.b,a=h===cr.a?cr.b:cr.a;
- const s=sim(h,a,R,neutral&&total===1);const p={h,a,gh:s[0],ga:s[1]};cr.partidos.push(p);
+ const s=sim(h,a,R,neutral==='todos'||neutral&&total===1);const p={h,a,gh:s[0],ga:s[1]};cr.partidos.push(p);
  if(idx===total-1){let ga=0,gb=0;cr.partidos.forEach(x=>{if(x.h===cr.a){ga+=x.gh;gb+=x.ga}else{gb+=x.gh;ga+=x.ga}});
-  if(ga===gb){if(reglas.alargue){const e=alargue(sim,h,a,R,neutral&&total===1);p.eh=e[0];p.ea=e[1];p.alargue=true;
+  if(ga===gb){if(reglas.alargue){const e=alargue(sim,h,a,R,neutral==='todos'||neutral&&total===1);p.eh=e[0];p.ea=e[1];p.alargue=true;
     if(h===cr.a){ga+=e[0];gb+=e[1]}else{gb+=e[0];ga+=e[1]}}
    if(ga===gb){if(reglas.penales!==false)p.pen=penales(h,a,R,fz);else p.pen=R()<.5?[1,0]:[0,1]}}
   resolverCruce(cr,reglas)}
@@ -134,26 +135,28 @@ function rondaKO(F){const prev=F.ri<0?F.slots:F.rondas[F.ri].cruces.map(c=>c.w);
  const fin=prev.length===2;F.rondas.push({nombre:KO_NOMBRE(prev.length),final:fin,partidos:fin?F.reglas.final:F.reglas.partidos,cruces});F.ri++;F.pi=0}
 function koTerminada(F){return F.ri>=0&&F.rondas[F.ri].final&&F.rondas[F.ri].cruces[0].w!=null}
 function clasificadosGrupos(S,F){const d=S.desc;const k=d.grupos.clasifican;
- if(F.suizo){return tabla(F.grupos[0],F.fx,d.desempate,S.semilla).slice(0,d.grupos.clasifican||8).map(r=>r.name)}
- const tabs=F.grupos.map(g=>tabla(g,F.fx.filter(x=>F.grupos.indexOf(g)===x.g),d.desempate,S.semilla).map(r=>r.name));
+ if(F.suizo){return tabla(F.grupos[0],F.fx,d.desempate,S.semilla,d.puntos).slice(0,d.grupos.clasifican||8).map(r=>r.name)}
+ const tabs=F.grupos.map(g=>tabla(g,F.fx.filter(x=>F.grupos.indexOf(g)===x.g),d.desempate,S.semilla,d.puntos).map(r=>r.name));
  /* siembra: todos los primeros (por puntos), después los segundos... y la llave cruza 1º contra el peor clasificado */
  const out=[];for(let p=0;p<k;p++){const fila=tabs.map((t,gi)=>({n:t[p],gi})).filter(x=>x.n);
-  const pts=new Map(tabla(fila.map(x=>x.n),F.fx,['pts','dg','gf','nombre']).map((r,i)=>[r.name,i]));
+  const pts=new Map(tabla(fila.map(x=>x.n),F.fx,['pts','dg','gf','nombre'],null,d.puntos).map((r,i)=>[r.name,i]));
   fila.sort((x,y)=>pts.get(x.n)-pts.get(y.n));out.push(...fila.map(x=>x.n))}
  return out}
 /* juega la próxima fecha (todas las series pendientes de esa fecha). Devuelve los partidos jugados. */
 function avanzar(S,opts){opts=opts||{};if(S.campeon)return[];const sim=opts.sim||simDefault(opts),fz=opts.fuerza;
  const R=rng(hash(S.semilla+'|'+S.jugadas));S.jugadas++;const F=S.fases[S.fi];const hechos=[];
- if(F.tipo==='liga'){F.fx.filter(x=>x.f===F.ff&&x.gh==null).forEach(x=>{const s=sim(x.h,x.a,R,false);x.gh=s[0];x.ga=s[1];hechos.push(x)});F.ff++;
+ /* sede 'neutral' (torneos personalizados): todos los partidos en cancha neutral; si no se elige, como siempre */
+ const todoNeutral=S.desc.sede==='neutral';
+ if(F.tipo==='liga'){F.fx.filter(x=>x.f===F.ff&&x.gh==null).forEach(x=>{const s=sim(x.h,x.a,R,todoNeutral);x.gh=s[0];x.ga=s[1];hechos.push(x)});F.ff++;
   if(F.ff>=F.fechas)terminarFase(S)}
  else{if(F.ri<0)rondaKO(F);const rd=F.rondas[F.ri],tot=rd.partidos;
-  rd.cruces.forEach(c=>{if(c.w!=null||c.bye)return;hechos.push(jugarPartidoKO(c,F.pi,tot,F.reglas,sim,R,rd.final&&F.reglas.neutralFinal,fz))});
+  rd.cruces.forEach(c=>{if(c.w!=null||c.bye)return;hechos.push(jugarPartidoKO(c,F.pi,tot,F.reglas,sim,R,todoNeutral?'todos':rd.final&&F.reglas.neutralFinal,fz))});
   F.pi++;if(F.pi>=tot){if(rd.final){const c=rd.cruces[0];S.campeon=c.w;S.subcampeon=c.w===c.a?c.b:c.a}else rondaKO(F)}}
  return hechos}
 function terminarFase(S){const F=S.fases[S.fi],d=S.desc;
- if(d.tipo==='liga'){const t=tabla(F.grupos[0],F.fx,d.desempate,S.semilla);S.campeon=t[0].name;S.subcampeon=t[1]?t[1].name:null;return}
+ if(d.tipo==='liga'){const t=tabla(F.grupos[0],F.fx,d.desempate,S.semilla,d.puntos);S.campeon=t[0].name;S.subcampeon=t[1]?t[1].name:null;return}
  let sembrados;
- if(d.tipo==='liga-playoff')sembrados=tabla(F.grupos[0],F.fx,d.desempate,S.semilla).slice(0,d.playoff.equipos).map(r=>r.name);
+ if(d.tipo==='liga-playoff')sembrados=tabla(F.grupos[0],F.fx,d.desempate,S.semilla,d.puntos).slice(0,d.playoff.equipos).map(r=>r.name);
  else sembrados=clasificadosGrupos(S,F);
  const K=faseKO(sembrados,d.playoff,'Playoffs');
  if(d.tipo==='grupos-ko'&&!F.suizo)separarGrupos(K,n=>F.grupos.findIndex(g=>g.includes(n)));
@@ -163,7 +166,7 @@ function separarGrupos(K,gr){const s=K.slots;for(let i=0;i<s.length;i+=2){const 
   for(let j=0;j<s.length;j+=2){if(j===i)continue;const c=s[j],e=s[j+1];if(c==null||e==null)continue;
    if(gr(a)!==gr(e)&&gr(c)!==gr(b)){s[i+1]=e;s[j+1]=b;break}}}}
 function simularTodo(S,opts){let g=0;while(!S.campeon&&g++<5000)avanzar(S,opts);return S}
-function tablas(S){return S.fases.filter(f=>f.tipo==='liga').map(f=>({nombre:f.nombre,grupos:f.grupos.map((g,gi)=>tabla(g,f.fx.filter(x=>(x.g||0)===gi),S.desc.desempate,S.semilla))}))}
+function tablas(S){return S.fases.filter(f=>f.tipo==='liga').map(f=>({nombre:f.nombre,grupos:f.grupos.map((g,gi)=>tabla(g,f.fx.filter(x=>(x.g||0)===gi),S.desc.desempate,S.semilla,S.desc.puntos))}))}
 /* partidos de la próxima fecha (liga, grupos o la ida/vuelta que toca de una llave), sin modificar el estado.
    En una llave, el local sigue la misma regla que avanzar(): a un partido o en la vuelta define el mejor sembrado. */
 function partidosProximos(S){if(S.campeon)return[];const F=S.fases[S.fi];

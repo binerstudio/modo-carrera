@@ -31,6 +31,8 @@ const CORE=[
   'js/online/online.js',
   'js/inicio/inicio.js',
   'css/inicio.css',
+  'css/torneos.css',
+  'css/fuentes.css',
   'assets/inicio/carrera.webp',
   'assets/inicio/torneos.webp',
   'assets/inicio/online.webp',
