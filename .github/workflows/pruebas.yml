@@ -62,6 +62,8 @@ jobs:
         run: node tests/rediseno.mjs http://localhost:8080/index.html
       - name: Zona del torneo · 32 equipos hasta el campeón (▶ con el v3), editar equipo, ningún botón muerto en las 10 pantallas, capturas comparadas
         run: node tests/zona-torneo.mjs http://localhost:8080/index.html
+      - name: Actualización automática (el service worker sirve la versión nueva apenas se publica, sin borrar nada)
+        run: node tests/actualizacion-sw.mjs
       - name: Carrera guardada con la 12.2.2 se abre con esta versión y pasa al v3
         run: node tests/actualizacion.mjs http://localhost:8081/app/index.html /tmp/srvroot/app "$PWD/_base" "$PWD" 12.2.2
       - name: Carreras guardadas con la 12.6.0 (v1, v2 y v3) se abren con esta versión y pasan al v3

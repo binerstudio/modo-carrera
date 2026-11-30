@@ -1,3 +1,13 @@
+MODO CARRERA 12.16.2 · INICIO SIN FOTOS, A LA ESCALA DE LA REFERENCIA, Y ACTUALIZACIÓN AUTOMÁTICA
+================================================================================================
+- Se sacaron todas las imágenes recortadas de las capturas (portadas del inicio, Torneos, asistente, tarjetas y
+  competiciones). Ahora: fondo de estadio hecho con CSS (degradé, reflectores y curva dorada) e íconos grandes en SVG
+  dorado (escudo, copa, globo con personas, escudo con globo). Nítido en cualquier pantalla y liviano.
+- Inicio a la escala de la referencia: en un iPhone se ven sin scroll la portada, los 4 modos, las ligas (4 y media) y
+  el comienzo de Competiciones internacionales. El texto y los botones van uno debajo del otro: nada se pisa.
+- Actualización: apenas se publica una versión, el juego la toma solo. En el inicio se recarga sola; en otra pantalla
+  aparece "Hay una versión nueva" con el botón ACTUALIZAR. No hace falta borrar nada.
+
 MODO CARRERA 12.16.1 · INICIO A LA ESCALA DE LA REFERENCIA
 =========================================================
 - En el celular el inicio toma las medidas pedidas para 390 px y escala en proporción: portada de 430 px a todo el

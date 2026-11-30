@@ -135,3 +135,35 @@ Detalle de la prueba nueva:
 - **Control en la prueba:** `tests/rediseno.mjs` mide todo eso en 390 y 430 px (tolerancia de 3 px). También controla
   que la barra no tape el contenido.
 - **Comparación:** `comparar-inicio-390-430.png` (referencia | 390 | 430) queda en `capturas-ci`.
+
+## 12.16.2 · Inicio sin fotos, a la escala de la referencia, y actualización automática
+
+- **Sin recortes de las capturas:** se borraron las 8 imágenes (`assets/inicio/*.webp`). En su lugar:
+  - en el inicio, un fondo de estadio con CSS (degradé azul, dos reflectores y una curva dorada) y un ícono grande en
+    SVG dorado por modo, con brillo detrás;
+  - en Torneos (lista y asistente), la copa dorada en SVG con brillo; las tarjetas de torneo tienen luces de estadio
+    con CSS;
+  - Competiciones internacionales lleva un ícono de estrellas en SVG.
+- **Escala (guía para 390 px):**
+  - portada de 300 px y logo de 110;
+  - título de 34 px, texto de 14 (13 en Online y Federación, que tienen el texto largo) y botones de 44 justo debajo;
+  - modos de 80 a 87 px con ícono de 30 y texto de 12;
+  - ligas de 76 × 105 con logo de 40 (se ven 4,7);
+  - internacionales de 90 px;
+  - barra de abajo de 60 px con íconos de 22 y texto de 11.
+- **Nada se pisa:** el texto y los botones están en el flujo de la página, así que "PRÓXIMAMENTE" ya no se pisa con
+  los botones.
+- **Actualización (`js/core/15-mc-ajustes.js` y `sw.js`):**
+  - el navegador busca `sw.js` sin caché al abrir y al volver al juego;
+  - la página siempre se pide sin caché;
+  - la versión nueva se activa sola; en el inicio la página se recarga sola, y en otra pantalla aparece "Hay una
+    versión nueva" con ACTUALIZAR, para no cortar un partido.
+- **Repetición:** esta rama ya tiene el arreglo del salto de 34 m (commit 445487f): "Marcador, localía y reloj" pasa
+  en verde.
+- **Pruebas nuevas o ampliadas:**
+  - `tests/actualizacion-sw.mjs`: publica dos versiones sobre un servidor que deja guardar en caché. En el inicio se
+    recarga sola; en otra pantalla avisa y ACTUALIZAR la carga; los datos guardados quedan iguales;
+  - `tests/rediseno.mjs` mide la guía en los 4 modos a 390 y 430 px, en 664 px de alto visible. Controla que sin scroll
+    se vean 4,3 ligas o más y el comienzo de internacionales, que no haya hueco entre el texto y los botones, que nada
+    se pise, que no haya fotos y que no se pida ningún recorte;
+  - capturas `comparar-inicio-<modo>-390-430.png` (referencia | 390 | 430).

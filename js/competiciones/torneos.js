@@ -161,11 +161,11 @@ function render(){const el=document.getElementById('mcTor');if(!el)return;const 
 function faseTxt(S){if(S.campeon)return['Terminado','🏆 '+S.campeon];const p=F().proximaFecha(S);if(!p)return['',''];
  const ko=S.fases[S.fi].tipo==='ko';return[p.fase,ko?(p.de>1?(p.fecha===1?'Ida':'Vuelta'):'Partido único'):`Jornada ${p.fecha} de ${p.de}`]}
 function lista(){const todos=leer().lista,L=todos.filter(t=>!t.archivado),Ar=todos.filter(t=>t.archivado);
- return `<div class="portada"><img src="assets/inicio/torlista.webp" alt=""><div class="ic">${IC.copa}</div><h1><span>TORNEOS</span><span class="oro">PERSONALIZADOS</span></h1><i class="raya"></i>
+ return `<div class="portada"><div class="arte" aria-hidden="true"><i class="brillo"></i>${IC.copaOro}</div><div class="ic">${IC.copa}</div><h1><span>TORNEOS</span><span class="oro">PERSONALIZADOS</span></h1><i class="raya"></i>
  <p>Armá tu torneo con clubes de cualquier liga y jugalo aparte. No afecta tu carrera principal.</p></div>
  <button class="crear" onclick="MCTorneos._nuevo()"><b>+</b> CREAR TORNEO</button>
  <div class="sep"><span>MIS TORNEOS</span></div>
- ${L.length?L.map(t=>{const S=t.estado,[fa,jo]=faseTxt(S);return `<div class="tcard" data-id="${t.id}"><img class="bgc" src="assets/inicio/tarjeta.webp" alt="">
+ ${L.length?L.map(t=>{const S=t.estado,[fa,jo]=faseTxt(S);return `<div class="tcard" data-id="${t.id}"><span class="bgc" aria-hidden="true"></span>
   <button class="mn" onclick="MCTorneos._menu('${t.id}')" aria-label="Opciones">${IC.puntos}</button>
   <div class="tc1"><span class="cp">${t.logo?`<img src="${esc(t.logo)}" alt="">`:IC.copaOro}</span><div><h3>${esc(t.nombre)}</h3><div class="dt">${IC.cal}Temporada ${t.temporada?`${t.temporada}/${+t.temporada+1}`:'2026/2027'}</div><div class="dt">${IC.gente}${S.equipos.length} equipos</div></div></div>
   <div class="acc"><button class="cont" onclick="MCTorneos._ver('${t.id}','partidos')">${IC.play}<span>${S.campeon?'Ver':'Continuar'}</span></button><button onclick="MCTorneos._ver('${t.id}','tabla')">${IC.barras}<span>Tabla</span></button><button onclick="MCTorneos._ver('${t.id}','calendario')">${IC.cal}<span>Calendario</span></button><button onclick="MCTorneos._ver('${t.id}','equipos')">${IC.gente}<span>Equipos</span></button><button onclick="MCTorneos._ver('${t.id}','ajustes')">${IC.ajustes}<span>Ajustes</span></button></div>
@@ -175,7 +175,7 @@ function lista(){const todos=leer().lista,L=todos.filter(t=>!t.archivado),Ar=tod
 function menuHTML(){const id=V.menu;if(V.vista==='ver'&&window.MCTorneos._zona)return window.MCTorneos._zona.menu(id);return `<div class="tmenu" onclick="if(event.target===this)MCTorneos._menu(null)"><div class="b"><button onclick="MCTorneos._renombrar('${id}')">✏️ Renombrar</button><button onclick="MCTorneos._duplicar('${id}')">⧉ Duplicar</button><button class="rojo" onclick="MCTorneos._borrar('${id}')">🗑 Borrar</button><button class="s" onclick="MCTorneos._menu(null)">Cancelar</button></div></div>`}
 
 /* ---------- asistente ---------- */
-function encabezado(){return `<div class="portada as"><img src="assets/inicio/asistente.webp" alt=""><div class="ic">${IC.copa}</div><h1><span>CREAR TORNEO</span><span class="oro">${V.online?'ONLINE':'PERSONALIZADO'}</span></h1><i class="raya"></i>
+function encabezado(){return `<div class="portada as"><div class="arte" aria-hidden="true"><i class="brillo"></i>${IC.copaOro}</div><div class="ic">${IC.copa}</div><h1><span>CREAR TORNEO</span><span class="oro">${V.online?'ONLINE':'PERSONALIZADO'}</span></h1><i class="raya"></i>
  <p>${V.online?'Armá tu liga o torneo, invitá a tus amigos con un código y jueguen por fechas.':'Configura tu torneo a tu medida. Elige el formato, los equipos, las reglas y más.'}</p></div>
  <div class="pasos">${['General','Equipos','Formato','Reglas'].map((n,i)=>{const k=i+1,est=k<V.paso?'ok':k===V.paso?'act':'';return `${i?`<i class="ln${k<=V.paso?' on':''}"></i>`:''}<button class="pz ${est}" onclick="MCTorneos._paso(${k})" aria-label="${n}"><span>${k<V.paso?IC.tilde:k}</span><small>${n}</small></button>`}).join('')}</div>`}
 function asistente(){const f=V.f;return encabezado()+(V.paso===1?paso1(f):V.paso===2?paso2(f):V.paso===3?paso3(f):paso4(f))+(V.err?`<div class="err">${esc(V.err)}</div>`:'')+
