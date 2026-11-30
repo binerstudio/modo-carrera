@@ -200,9 +200,9 @@ out.F.pantalla = await (async () => { try {
   await page.click('#mcTor button:has-text("Seleccionar todos")'); await page.waitForTimeout(150);
   await page.click('#mcTor .nav2 .sig');                                                      // → Formato
   await page.click('#mcTor .tp:has-text("Playoffs")'); await page.click('#mcTor .nav2 .sig');  // → Reglas
-  await page.click('#mcTor .sig.fin'); await page.click('#mcTor >> text=JUGAR FECHA'); await page.click('#mcTor >> text=Simular hasta el final'); await page.waitForTimeout(200);
+  await page.click('#mcTor .sig.fin'); await page.click('#mcTor .zsim:has-text("Simular fecha")'); await page.click('#mcTor >> text=Simular hasta el final'); await page.waitForTimeout(200);
   mkdirSync('tests/out', { recursive: true }); await page.screenshot({ path: 'tests/out/etapa6-torneo.png' });
-  return await page.evaluate(() => ({ campeon: (document.querySelector('#mcTor .camp b') || {}).textContent || null, torneos: MCTorneos.leer().lista.length }));
+  return await page.evaluate(() => ({ campeon: (document.querySelector('#mcTor .zcamp b') || {}).textContent || null, torneos: MCTorneos.leer().lista.length }));
 } catch (e) { return { error: e.message } } })();
 chk(out.F.pantalla && out.F.pantalla.campeon, 'F: el torneo por pantalla no terminó: ' + JSON.stringify(out.F.pantalla));
 await ctx.close();

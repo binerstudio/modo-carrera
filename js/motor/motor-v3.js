@@ -1213,6 +1213,8 @@ P.chequearOffside=function(j){
 };
 
 /* ---------- pelota parada: armado de cada reanudación ---------- */
+/* torneos personalizados: el usuario puede marcar quién patea penales (raw.pen), tiros libres (raw.tl) y córners (raw.ck); sin marcas, como siempre */
+const rolP=(j,k)=>j.raw&&j.raw[k]?1:0;
 const pateador=j=>j.a.tiro*.45+j.a.potencia*.15+j.a.centros*.2+j.a.vision*.2;
 const penalero=j=>j.a.definicion*.5+j.a.tiro*.3+j.a.potencia*.2;
 const cabeceador=j=>j.a.cabeceo*.6+j.a.salto*.3+j.a.fuerza*.1;
@@ -1239,7 +1241,7 @@ P.armar=function(tipo,e,x,y,extra){
   ej=masCerca(cands.length?cands:campo);datos.radio=2;
  }else if(tipo==='corner'){
   const cs=ay<34?-1:1;   // lado del córner
-  ej=campo.slice().sort((a,b)=>(b.a.centros+b.a.paseLargo*.3)-(a.a.centros+a.a.paseLargo*.3)||a.id-b.id)[0];
+  ej=campo.slice().sort((a,b)=>rolP(b,'ck')-rolP(a,'ck')||(b.a.centros+b.a.paseLargo*.3)-(a.a.centros+a.a.paseLargo*.3)||a.id-b.id)[0];
   const resto=campo.filter(j=>j!==ej),cab=resto.slice().sort((a,b)=>cabeceador(b)-cabeceador(a)||a.id-b.id);
   const puntos=[['primer palo',99.6,34+cs*2.8],['segundo palo',99.2,34-cs*3.2],['punto penal',94,34+cs*.5],['centro del área',96.5,34-cs*.5]];
   const zona=[];
@@ -1264,7 +1266,7 @@ P.armar=function(tipo,e,x,y,extra){
   const libres=def.filter(d=>!usados.has(d));libres.forEach((d,i)=>ponD(d,i===0?17:i===1?40:30,34+(i%2?10:-10)));
   datos.radio=9.15;
  }else if(tipo==='penal'){
-  ej=campo.slice().sort((a,b)=>penalero(b)-penalero(a)||a.id-b.id)[0];
+  ej=campo.slice().sort((a,b)=>rolP(b,'pen')-rolP(a,'pen')||penalero(b)-penalero(a)||a.id-b.id)[0];
   datos.radio=9.15;datos.fueraArea=true;
   /* todos afuera del área, en la medialuna no */
   const otros=this.A.filter(j=>j!==ej&&!(j.gk&&j.eq===1-e));let k=0;
@@ -1278,7 +1280,7 @@ P.armar=function(tipo,e,x,y,extra){
   ej=campo.slice().sort((a,b)=>hyp(a.x-x,a.y-y)-hyp(b.x-x,b.y-y)||a.id-b.id)[0];
   datos.radio=9.15;datos.barrera=0;datos.modo='pase';
   if(!datos.indirecto&&ax>68&&dg<36){
-   const pt=campo.slice().sort((a,b)=>pateador(b)-pateador(a)||a.id-b.id)[0];ej=pt;
+   const pt=campo.slice().sort((a,b)=>rolP(b,'tl')-rolP(a,'tl')||pateador(b)-pateador(a)||a.id-b.id)[0];ej=pt;
    const ang=MATH.abs(ay-34);
    let n=dg<18?5:dg<22?4:dg<26?3:dg<31?2:1;if(ang>16)n=MATH.max(1,n-2);else if(ang>10)n=MATH.max(1,n-1);
    const directo=dg<31&&ang<17&&R()<clamp((ej.a.tiro-50)/40,.25,.9)*(dg<26?1:.7);

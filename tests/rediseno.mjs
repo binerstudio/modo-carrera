@@ -145,7 +145,7 @@ await page.screenshot({ path: 'tests/out/rediseno-cel-asistente-4-reglas.png' })
 await page.click('#mcTor .pz:has-text("General")'); ok(/Nombre del torneo/.test(await V()), 'B: la barra de pasos no vuelve a General');
 await page.click('#mcTor .pz:has-text("Reglas")'); ok(/Reglas del torneo/.test(await V()), 'B: la barra de pasos no va a Reglas');
 await page.click('#mcTor .sig.fin'); await page.waitForTimeout(300); B.creado = /Próxima/.test(await V()); ok(B.creado, 'B: CREAR TORNEO no creó el torneo');
-await page.click('#mcTor .atr'); ok(/MIS TORNEOS/.test(await V()), 'B: el botón atrás no vuelve a la lista');
+await page.click('#mcTor .zatr'); ok(/MIS TORNEOS/.test(await V()), 'B: el botón atrás no vuelve a la lista');
 await page.click('#mcTor .atr'); ok(!(await page.$('#mcTor')), 'B: el botón atrás no cierra torneos');
 
 /* ---------- C) un torneo de cada formato, con el asistente, y una fecha ---------- */
@@ -158,10 +158,10 @@ async function crearConAsistente(nombre, n, formato, ops) {
   await page.click('#mcTor .nav2 .sig'); if (ops.neutral) { await page.click('#mcTor .op2:has-text("Sede")'); await page.click('#mcTor .tmenu button:has-text("Cancha neutral")') }
   if (ops.arbitros === false) await page.click('#mcTor button[aria-label="Árbitros realistas"]');
   await page.click('#mcTor .sig.fin'); await page.waitForTimeout(250);
-  await page.click('#mcTor .nav2 .sig:has-text("JUGAR")'); await page.waitForTimeout(250);
+  await page.click('#mcTor .zsim:has-text("Simular fecha")'); await page.waitForTimeout(250);
   return page.evaluate(nombre => { const T = MCTorneos.leer().lista.find(t => t.nombre === nombre); const S = T.estado; const tb = MCFormatos.tablas(S);
     return { id: T.id, tipo: S.desc.tipo, equipos: S.equipos.length, jugadas: S.jugadas, puntos: S.desc.puntos || [3, 1, 0], sede: S.desc.sede || 'local', reglas: T.reglas, planteles: Object.keys(T.planteles || {}).length,
-      resultados: document.querySelectorAll('#mcTor .fx b').length, ultimos: /Resultados|ida|Partido|Octavos|Cuartos|Semifinal|Final|Ronda/.test(document.getElementById('mcTor').textContent),
+      resultados: document.querySelectorAll('#mcTor .zfx').length, ultimos: /Resultados|ida|Partido|Octavos|Cuartos|Semifinal|Final|Ronda/.test(document.getElementById('mcTor').textContent),
       tabla: tb.length ? tb[0].grupos[0].map(r => ({ n: r.name, pts: r.pts, g: r.g, e: r.e, p: r.p })) : [] } }, nombre);
 }
 C.liga = await crearConAsistente('Prueba liga 3-2-1', 10, 'Liga', { seg: ['3 - 2 - 1'], neutral: true });
@@ -180,23 +180,25 @@ ok(C.rojas[0] > 0 && C.rojas[1] === 0 && C.rojas[2] && C.rojas[3], 'C: los árbi
 await page.evaluate(() => MCTorneos.abrir()); await page.waitForSelector('#mcTor .tcard');
 await page.screenshot({ path: 'tests/out/rediseno-cel-torneos-lista.png' });
 const card = `#mcTor .tcard[data-id="${C.ko.id}"]`;
-for (const [b, txt] of [['Continuar', /Próxima|Campeón/], ['Tabla', /Eliminación|Octavos|Cuartos|Ronda|Se arma/], ['Calendario', /Una fecha por semana|ida|Partido/], ['Equipos', /Equipos \(12\)/], ['Ajustes', /Ajustes del torneo/]]) {
+for (const [b, txt] of [['Continuar', /Próxima|Campeón/], ['Tabla', /Eliminatorias[\s\S]*(Octavos|Cuartos|Ronda)/], ['Calendario', /Calendario del torneo/], ['Equipos', /12 equipos/], ['Ajustes', /Ajustes del torneo/]]) {
   await page.click(`${card} .acc button:has-text("${b}")`); await page.waitForTimeout(150); const t = await V(); C['boton' + b] = txt.test(t); ok(C['boton' + b], `C: el botón ${b} de la tarjeta no abrió lo suyo`);
-  await page.click('#mcTor .atr') }
-await page.click(`${card} .pie`); ok(/Próxima|Campeón/.test(await V()), 'C: la barra de fase de la tarjeta no abre el torneo'); await page.click('#mcTor .atr');
+  await page.click('#mcTor .zatr') }
+await page.click(`${card} .pie`); ok(/Próxima|Campeón/.test(await V()), 'C: la barra de fase de la tarjeta no abre el torneo'); await page.click('#mcTor .zatr');
 const n0 = await page.evaluate(() => MCTorneos.leer().lista.length);
 await page.click(`${card} .mn`); await page.click('#mcTor .tmenu button:has-text("Renombrar")'); await page.fill('#tRen', 'Renombrado'); await page.click('#mcTor .tmenu button:has-text("Guardar")');
 C.renombrar = await page.evaluate(id => MCTorneos.obtener(id).nombre, C.ko.id); ok(C.renombrar === 'Renombrado', 'C: renombrar no funcionó');
 await page.click(`${card} .mn`); await page.click('#mcTor .tmenu button:has-text("Duplicar")'); C.duplicar = await page.evaluate(() => MCTorneos.leer().lista.length); ok(C.duplicar === n0 + 1, 'C: duplicar no funcionó');
 await page.click(`${card} .mn`); await page.click('#mcTor .tmenu button:has-text("Borrar")'); C.borrar = await page.evaluate(() => MCTorneos.leer().lista.length); ok(C.borrar === n0, 'C: borrar no funcionó');
 /* fichajes en la pestaña Equipos */
-await page.click(`#mcTor .tcard[data-id="${C.grupos.id}"] .acc button:has-text("Equipos")`); await page.click('#mcTor .eqs .eq >> nth=0'); await page.waitForTimeout(150);
+/* 12.16: Equipos → Editar (del más fuerte) → Plantilla → "Pasar a…" el más débil */
+await page.click(`#mcTor .tcard[data-id="${C.grupos.id}"] .acc button:has-text("Equipos")`); await page.waitForTimeout(150);
 const fz = await page.evaluate(id => { const T = MCTorneos.obtener(id); const S = T.estado; const c = S.equipos.map(e => [e, MCTorneos.fuerzaDe(T, e)]).sort((a, b) => b[1] - a[1]); return { top: c[0][0], ultimo: c[c.length - 1][0], antes: [c[0][1], c[c.length - 1][1]] } }, C.grupos.id);
-await page.selectOption('#mcTor .jg >> nth=0 >> select', fz.ultimo); await page.waitForTimeout(150);
+await page.fill('#mcTor .zbus input', fz.top); await page.waitForTimeout(150); await page.click('#mcTor .zeq button:has-text("Editar") >> nth=0'); await page.click('#mcTor .zop:has-text("Plantilla")');
+await page.selectOption('#mcTor .zjg >> nth=0 >> select', fz.ultimo); await page.waitForTimeout(150);
 const fz2 = await page.evaluate(([id, a, b]) => { const T = MCTorneos.obtener(id); return [MCTorneos.fuerzaDe(T, a), MCTorneos.fuerzaDe(T, b), (T.fichajes || []).length] }, [C.grupos.id, fz.top, fz.ultimo]);
 C.fichajes = { antes: fz.antes, despues: fz2 }; ok(fz2[2] === 1 && fz2[0] < fz.antes[0] && fz2[1] > fz.antes[1], 'C: el fichaje no cambió la fuerza de los dos clubes: ' + JSON.stringify(C.fichajes));
 await page.screenshot({ path: 'tests/out/rediseno-cel-torneo-equipos.png' });
-await page.click('#mcTor .atr'); await page.click('#mcTor .atr');
+for (let i = 0; i < 6 && await page.$('#mcTor'); i++) await page.click('#mcTor .zatr, #mcTor .atr');
 
 /* ---------- D) capturas y comparación con las referencias ---------- */
 const capturar = async (pg, nombre) => { await pg.evaluate(() => { const el = document.getElementById('mcTor') || document.getElementById('mcOn'); if (el) { el.style.position = 'absolute'; el.style.height = 'auto'; el.style.minHeight = '100vh' } }); await pg.screenshot({ path: `tests/out/${nombre}.png`, fullPage: true }) };
@@ -207,7 +209,7 @@ await q.evaluate(() => MCTorneos._nuevo()); await q.fill('#tNom', 'Copa Internac
 await q.click('#mcTor .nav2 .sig'); await q.click('#mcTor button:has-text("Seleccionar todos")'); await q.evaluate(() => document.getElementById('mcTor').scrollTo(0, 230)); await q.screenshot({ path: 'tests/out/rediseno-cel-asistente-2.png' }); caps['07'] = 'rediseno-cel-asistente-2.png';
 await q.click('#mcTor .nav2 .sig'); await q.evaluate(() => document.getElementById('mcTor').scrollTo(0, 230)); await q.screenshot({ path: 'tests/out/rediseno-cel-asistente-3.png' }); caps['08'] = 'rediseno-cel-asistente-3.png';
 await q.click('#mcTor .nav2 .sig'); await q.evaluate(() => document.getElementById('mcTor').scrollTo(0, 230)); await q.screenshot({ path: 'tests/out/rediseno-cel-asistente-4.png' }); caps['09'] = 'rediseno-cel-asistente-4.png';
-await q.click('#mcTor .sig.fin'); await q.click('#mcTor .atr'); await q.screenshot({ path: 'tests/out/rediseno-cel-torneos-tarjeta.png' }); caps['10'] = 'rediseno-cel-torneos-tarjeta.png';
+await q.click('#mcTor .sig.fin'); await q.click('#mcTor .zatr'); await q.screenshot({ path: 'tests/out/rediseno-cel-torneos-tarjeta.png' }); caps['10'] = 'rediseno-cel-torneos-tarjeta.png';
 await capturar(q, 'rediseno-cel-torneos-tarjeta-completa');
 await Q.ctx.close();
 const W = await nueva({ width: 1366, height: 900 });

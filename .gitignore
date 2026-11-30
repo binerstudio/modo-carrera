@@ -18,3 +18,5 @@ tests/out/carga-movil.json
 tests/out/online-*
 tests/out/rediseno*
 tests/out/comparar-*
+tests/out/zona-*
+tests/tmp/

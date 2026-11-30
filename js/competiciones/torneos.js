@@ -27,7 +27,10 @@ const grlClub=c=>{try{const v=window.mcClubStrength?mcClubStrength(c):window.mcT
 function hash(s){let h=2166136261;s=String(s);for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function rngDe(s){let a=hash(s);return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function leer(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&Array.isArray(d.lista))return d}catch(e){}return{v:1,lista:[]}}
-function guardar(d){try{localStorage.setItem(KEY,JSON.stringify(d));return true}catch(e){console.warn('torneos: no se pudo guardar',e);return false}}
+function guardar(d){try{localStorage.setItem(KEY,JSON.stringify(d));return true}catch(e){
+ /* sin lugar: se descarta el detalle de los partidos (goles, estadísticas) de los torneos archivados y terminados, y se reintenta */
+ try{d.lista.forEach((t,i)=>{if(i&&(t.archivado||t.estado.campeon)&&t.det){t.det={};t.detRecortado=true}});localStorage.setItem(KEY,JSON.stringify(d));return true}catch(e2){}
+ console.warn('torneos: no se pudo guardar',e);return false}}
 const PUNTOS={'3-1-0':[3,1,0],'2-1-0':[2,1,0],'3-2-1':[3,2,1]};
 const CRIT=[['dg','Diferencia de goles'],['gf','Goles a favor'],['dir','Enfrentamiento directo'],['pp','Menor cantidad de derrotas'],['g','Partidos ganados'],['sorteo','Sorteo']];
 const CRITN=Object.fromEntries(CRIT);
@@ -53,6 +56,8 @@ function fuerzaDe(T,club){const P=T.planteles&&T.planteles[club];if(!P||P.length
  const need={POR:1,DEF:4,MED:3,DEL:3},xi=[],used=new Set();['POR','DEF','MED','DEL'].forEach(k=>P.filter(r=>r[1]===k).slice(0,need[k]).forEach(r=>{xi.push(r[2]);used.add(r)}));
  P.filter(r=>!used.has(r)).forEach(r=>{if(xi.length<11)xi.push(r[2])});return xi.reduce((a,b)=>a+b,0)/xi.length}
 function opcionesSim(T){if(!T.planteles)return{};/* v1: como antes (simulador de resultados del juego) */
+ /* 12.16: torneos nuevos con motor (cada partido con el motor v2 del juego y su detalle; los que jugás con ▶, con el v3) */
+ if(T.motor&&window.MCTorneos._zona)return window.MCTorneos._zona.opciones(T);
  const base=n=>fuerzaDe(T,n);const R=T.reglas||{};
  if(!R.arbitros)return{fuerza:base};
  /* árbitros realistas: en algunos partidos hay una roja; ese equipo juega ese partido con menos fuerza */
@@ -72,22 +77,24 @@ function crear(o){const desc=descDe(o);let eq=(o.equipos||[]).slice();const err=
  const T={id,v:2,nombre:String(o.nombre||'Mi torneo').slice(0,60),creado:Date.now(),club:o.club&&eq.includes(o.club)?o.club:null,
   premios:(o.premios||[]).map((p,i)=>pOn[i]===false?'':String(p||'').slice(0,60)),premiosOn:pOn,tipoTorneo:o.tipoTorneo||null,temporada:o.temporada||null,region:o.region||'',
   reglas:{calendario:o.calendario||'lista',sede:o.sede||'local',fichajes:!!o.fichajes,plantillas:!!o.plantillas,mostrarGRL:o.mostrarGRL!==false,arbitros:!!o.arbitros},
-  inicio:o.inicio||null,cfg:JSON.parse(JSON.stringify(Object.assign({},o,{equipos:(o.equipos||[]).slice()}))),estado:S};
+  inicio:o.inicio||null,motor:window.MCMotor&&window.MCMotor.simular?'v2':undefined,eq:{},det:{},pre:{},reglasSim:{dificultad:'normal',realismo:'realista',balance:'real'},cfg:JSON.parse(JSON.stringify(Object.assign({},o,{equipos:(o.equipos||[]).slice()}))),estado:S};
  T.planteles=plantelesDe(eq,!!o.plantillas);
  const d=leer();d.lista.unshift(T);guardar(d);return T}
 function obtener(id){return leer().lista.find(t=>t.id===id)||null}
 function actualizar(T){const d=leer();const i=d.lista.findIndex(t=>t.id===T.id);if(i>=0)d.lista[i]=T;else d.lista.unshift(T);guardar(d)}
 function borrar(id){const d=leer();d.lista=d.lista.filter(t=>t.id!==id);guardar(d)}
-function jugarFecha(id){const T=obtener(id);if(!T||T.estado.campeon)return T;F().avanzar(T.estado,opcionesSim(T));actualizar(T);return T}
-function simularTodo(id){const T=obtener(id);if(!T)return null;let g=0;while(!T.estado.campeon&&g++<5000)F().avanzar(T.estado,opcionesSim(T));actualizar(T);return T}
+function jugarFecha(id){const T=obtener(id);if(!T||T.estado.campeon)return T;F().avanzar(T.estado,opcionesSim(T));T.pre={};actualizar(T);return T}
+function simularTodo(id){const T=obtener(id);if(!T)return null;let g=0;while(!T.estado.campeon&&g++<5000){F().avanzar(T.estado,opcionesSim(T));T.pre={}}actualizar(T);return T}
 function renombrar(id,n){const T=obtener(id);if(!T)return null;T.nombre=String(n||T.nombre).slice(0,60);actualizar(T);return T}
 function duplicar(id){const T=obtener(id);if(!T)return null;const o=T.cfg||{nombre:T.nombre,tipo:T.estado.desc.tipo,equipos:T.estado.equipos};
- return crear(Object.assign({},o,{nombre:(T.nombre+' (copia)').slice(0,60),semilla:undefined}))}
+ const N=crear(Object.assign({},o,{nombre:(T.nombre+' (copia)').slice(0,60),semilla:undefined}));
+ /* la copia conserva la imagen, los equipos editados y las reglas de simulación */
+ if(T.logo||T.eq||T.reglasSim){if(T.logo)N.logo=T.logo;if(T.eq&&N.motor)N.eq=JSON.parse(JSON.stringify(T.eq));if(T.reglasSim&&N.motor)N.reglasSim=Object.assign({},T.reglasSim);actualizar(N)}return N}
 function fichar(id,jugador,de,a){const T=obtener(id);if(!T||!T.planteles||!(T.reglas||{}).fichajes)throw new Error('Este torneo no permite fichajes.');
  const P=T.planteles;const i=(P[de]||[]).findIndex(r=>r[0]===jugador);if(i<0)throw new Error('Ese jugador no está en '+de);
  if(P[de].length<=12)throw new Error(de+' se quedaría sin plantel.');if((P[a]||[]).length>=26)throw new Error(a+' ya tiene 26 jugadores.');
  const r=P[de].splice(i,1)[0];(P[a]=P[a]||[]).push(r);P[a].sort((x,y)=>y[2]-x[2]);(T.fichajes=T.fichajes||[]).push({j:T.estado.jugadas,jugador,de,a});actualizar(T);return T}
-window.MCTorneos={KEY,listo,leer,crear,obtener,jugarFecha,simularTodo,borrar,renombrar,duplicar,fichar,descDe,jornadasDe,fuerzaDe,abrir,cerrar};
+window.MCTorneos={KEY,_plantelesDe:plantelesDe,listo,leer,crear,obtener,actualizar,jugarFecha,simularTodo,borrar,renombrar,duplicar,fichar,descDe,jornadasDe,fuerzaDe,abrir,cerrar};
 
 /* ---------- pantalla ---------- */
 const IC={
@@ -141,26 +148,31 @@ function abrir(o){o=o||{};
 function listo(){const DR=window.MC_DIVR;return DR&&DR.cargarTodo?DR.cargarTodo().catch(e=>console.warn('torneos: ligas',e)):Promise.resolve()}
 function cerrar(){const el=document.getElementById('mcTor');if(el)el.remove()}
 function render(){const el=document.getElementById('mcTor');if(!el)return;const y=el.scrollTop;
- el.innerHTML=`<div class="tbg"></div><div class="w"><div class="hdr"><button class="atr" onclick="MCTorneos._atras()" aria-label="Atrás">${IC.atras}</button><a class="lg" onclick="MCTorneos.cerrar();go('home')"><span class="cr">${IC.corona}</span><b>MODO</b><b>CARRERA</b></a></div>
+ const Zn=V.vista==='ver'&&window.MCTorneos._zona;
+ el.classList.toggle('zona',!!Zn);
+ el.innerHTML=Zn?`<div class="tbg"></div>${Zn.barra()}<div class="w zw">${ver()}</div>${V.menu?menuHTML():''}${V.modal||''}`
+ :`<div class="tbg"></div><div class="w"><div class="hdr"><button class="atr" onclick="MCTorneos._atras()" aria-label="Atrás">${IC.atras}</button><a class="lg" onclick="MCTorneos.cerrar();go('home')"><span class="cr">${IC.corona}</span><b>MODO</b><b>CARRERA</b></a></div>
  ${V.vista==='lista'?lista():V.vista==='nuevo'?asistente():ver()}</div>${V.menu?menuHTML():''}${V.modal||''}`;
+ if(Zn&&Zn.despues)Zn.despues();
  if(V.mantenerScroll)el.scrollTop=y;V.mantenerScroll=false;
  if(V.vista==='nuevo'&&V.paso===3)activarArrastre()}
 
 /* ---------- lista: portada, CREAR TORNEO y MIS TORNEOS ---------- */
 function faseTxt(S){if(S.campeon)return['Terminado','🏆 '+S.campeon];const p=F().proximaFecha(S);if(!p)return['',''];
  const ko=S.fases[S.fi].tipo==='ko';return[p.fase,ko?(p.de>1?(p.fecha===1?'Ida':'Vuelta'):'Partido único'):`Jornada ${p.fecha} de ${p.de}`]}
-function lista(){const L=leer().lista;
+function lista(){const todos=leer().lista,L=todos.filter(t=>!t.archivado),Ar=todos.filter(t=>t.archivado);
  return `<div class="portada"><img src="assets/inicio/torlista.webp" alt=""><div class="ic">${IC.copa}</div><h1><span>TORNEOS</span><span class="oro">PERSONALIZADOS</span></h1><i class="raya"></i>
  <p>Armá tu torneo con clubes de cualquier liga y jugalo aparte. No afecta tu carrera principal.</p></div>
  <button class="crear" onclick="MCTorneos._nuevo()"><b>+</b> CREAR TORNEO</button>
  <div class="sep"><span>MIS TORNEOS</span></div>
  ${L.length?L.map(t=>{const S=t.estado,[fa,jo]=faseTxt(S);return `<div class="tcard" data-id="${t.id}"><img class="bgc" src="assets/inicio/tarjeta.webp" alt="">
   <button class="mn" onclick="MCTorneos._menu('${t.id}')" aria-label="Opciones">${IC.puntos}</button>
-  <div class="tc1"><span class="cp">${IC.copaOro}</span><div><h3>${esc(t.nombre)}</h3><div class="dt">${IC.cal}Temporada ${t.temporada?`${t.temporada}/${+t.temporada+1}`:'2026/2027'}</div><div class="dt">${IC.gente}${S.equipos.length} equipos</div></div></div>
+  <div class="tc1"><span class="cp">${t.logo?`<img src="${esc(t.logo)}" alt="">`:IC.copaOro}</span><div><h3>${esc(t.nombre)}</h3><div class="dt">${IC.cal}Temporada ${t.temporada?`${t.temporada}/${+t.temporada+1}`:'2026/2027'}</div><div class="dt">${IC.gente}${S.equipos.length} equipos</div></div></div>
   <div class="acc"><button class="cont" onclick="MCTorneos._ver('${t.id}','partidos')">${IC.play}<span>${S.campeon?'Ver':'Continuar'}</span></button><button onclick="MCTorneos._ver('${t.id}','tabla')">${IC.barras}<span>Tabla</span></button><button onclick="MCTorneos._ver('${t.id}','calendario')">${IC.cal}<span>Calendario</span></button><button onclick="MCTorneos._ver('${t.id}','equipos')">${IC.gente}<span>Equipos</span></button><button onclick="MCTorneos._ver('${t.id}','ajustes')">${IC.ajustes}<span>Ajustes</span></button></div>
   <button class="pie" onclick="MCTorneos._ver('${t.id}','partidos')"><b>${esc(fa)}</b><span>${esc(jo)} ›</span></button></div>`}).join('')
- :`<div class="vacio"><div class="cv">${IC.copaL}</div><h3>Todavía no creaste<br>ningún torneo</h3><p>Creá tu primer torneo y comenzá<br>a personalizar la competencia.</p></div>`}`}
-function menuHTML(){const id=V.menu;return `<div class="tmenu" onclick="if(event.target===this)MCTorneos._menu(null)"><div class="b"><button onclick="MCTorneos._renombrar('${id}')">✏️ Renombrar</button><button onclick="MCTorneos._duplicar('${id}')">⧉ Duplicar</button><button class="rojo" onclick="MCTorneos._borrar('${id}')">🗑 Borrar</button><button class="s" onclick="MCTorneos._menu(null)">Cancelar</button></div></div>`}
+ :`<div class="vacio"><div class="cv">${IC.copaL}</div><h3>Todavía no creaste<br>ningún torneo</h3><p>Creá tu primer torneo y comenzá<br>a personalizar la competencia.</p></div>`}
+ ${Ar.length?`<div class="sep"><span>ARCHIVADOS</span></div>${Ar.map(t=>`<div class="tarch"><span class="cp">${t.logo?`<img src="${esc(t.logo)}" alt="">`:IC.copaOro}</span><b>${esc(t.nombre)}</b><button onclick="MCTorneos._ver('${t.id}','partidos')">Ver</button><button onclick="MCTorneos._desarchivar('${t.id}')">Desarchivar</button></div>`).join('')}`:''}`}
+function menuHTML(){const id=V.menu;if(V.vista==='ver'&&window.MCTorneos._zona)return window.MCTorneos._zona.menu(id);return `<div class="tmenu" onclick="if(event.target===this)MCTorneos._menu(null)"><div class="b"><button onclick="MCTorneos._renombrar('${id}')">✏️ Renombrar</button><button onclick="MCTorneos._duplicar('${id}')">⧉ Duplicar</button><button class="rojo" onclick="MCTorneos._borrar('${id}')">🗑 Borrar</button><button class="s" onclick="MCTorneos._menu(null)">Cancelar</button></div></div>`}
 
 /* ---------- asistente ---------- */
 function encabezado(){return `<div class="portada as"><img src="assets/inicio/asistente.webp" alt=""><div class="ic">${IC.copa}</div><h1><span>CREAR TORNEO</span><span class="oro">${V.online?'ONLINE':'PERSONALIZADO'}</span></h1><i class="raya"></i>
@@ -236,7 +248,8 @@ const resTxt=p=>`${p.gh}-${p.ga}${p.alargue?` <small>(alarg. ${p.gh+p.eh}-${p.ga
 function tablaHTML(T,rows,me,clasif){const g=(T.reglas||{}).mostrarGRL!==false;return `<table><tr><th>#</th><th style="text-align:left">Club</th>${g?'<th>GRL</th>':''}<th>PJ</th><th>G</th><th>E</th><th>P</th><th>DG</th><th>PTS</th></tr>${rows.map((r,i)=>`<tr class="${r.name===me?'me':''}${clasif&&i<clasif?' cl':''}"><td>${i+1}</td><td class="c">${badge(r.name,18)}${esc(r.name)}</td>${g?`<td>${Math.round(fuerzaDe(T,r.name))}</td>`:''}<td>${r.pj}</td><td>${r.g}</td><td>${r.e}</td><td>${r.p}</td><td>${r.dg>0?'+':''}${r.dg}</td><td><b>${r.pts}</b></td></tr>`).join('')}</table>`}
 function rojasDe(T,j,h,a){return(T.tarjetas||[]).filter(x=>x.j===j&&x.h===h&&x.a===a).map(x=>x.roja)}
 function fechaDe(T,j){const d=new Date(Date.parse((T.inicio||'2026-08-01')+'T12:00:00')+j*7*864e5);return d.toLocaleDateString('es-AR',{day:'numeric',month:'short'}).replace('.','')}
-function ver(){const T=obtener(V.id);if(!T){V.vista='lista';return lista()}const S=T.estado,me=T.club,[fa,jo]=faseTxt(S);
+function ver(){const T=obtener(V.id);if(!T){V.vista='lista';return lista()}
+ if(window.MCTorneos._zona)return window.MCTorneos._zona.ver(T);const S=T.estado,me=T.club,[fa,jo]=faseTxt(S);
  const tabs=[['partidos','Partidos'],['tabla',S.fases.some(f=>f.tipo==='ko')&&!F().tablas(S).length?'Cuadro':'Tabla'],['calendario','Calendario'],['equipos','Equipos'],['ajustes','Ajustes']];
  let h=`<div class="vt"><h1>${esc(T.nombre)}</h1><p class="muted">${esc(F().describir(S.desc))} · ${S.equipos.length} equipos · Temporada ${T.temporada?`${T.temporada}/${+T.temporada+1}`:'2026/2027'} · se juega aparte de tu carrera</p>
  <div class="faseb"><b>${esc(fa)}</b><span>${esc(jo)}</span></div></div><div class="tabs4 v">${tabs.map(([k,l])=>`<button class="${V.sub===k?'on':''}" onclick="MCTorneos._sub('${k}')">${l}</button>`).join('')}</div>`;
@@ -298,10 +311,11 @@ const validarPaso=k=>{const f=V.f;
  return''};
 Object.assign(window.MCTorneos,{
  _render(){render()},
- _atras(){if(V.modal){V.modal='';render();return}if(V.vista==='nuevo'&&V.paso>1){V.paso--;V.err='';render();return}if(V.vista!=='lista'){V.vista='lista';V.err='';render();return}cerrar()},
+ _atras(){if(V.modal){V.modal='';render();return}if(V.vista==='ver'&&window.MCTorneos._zona&&window.MCTorneos._zona.atras()){render();return}if(V.vista==='nuevo'&&V.paso>1){V.paso--;V.err='';render();return}if(V.vista!=='lista'){V.vista='lista';V.err='';render();return}cerrar()},
  _lista(){V.vista='lista';render()},_nuevo(){V.vista='nuevo';V.f=nuevoForm();V.q='';V.err='';V.paso=1;render()},
- _ver(id,sub){V.vista='ver';V.id=id;V.sub=sub||'partidos';V.eqSel=null;V.menu=null;render();const el=document.getElementById('mcTor');if(el)el.scrollTop=0},
- _sub(s){V.sub=s;render()},_eqSel(c){V.eqSel=V.eqSel===c?null:c;V.mantenerScroll=true;render()},
+ _ver(id,sub){V.vista='ver';V.id=id;V.sub=sub||'partidos';V.eqSel=null;V.menu=null;V.z={};render();const el=document.getElementById('mcTor');if(el)el.scrollTop=0},
+ _sub(s){V.sub=s;V.z=V.z||{};V.z.res=null;V.z.ed=null;V.z.cuadro=null;V.z.previa=null;V.z.gestion=null;render();const el=document.getElementById('mcTor');if(el)el.scrollTop=0},
+ _desarchivar(id){const T=obtener(id);if(T){delete T.archivado;actualizar(T)}render()},_eqSel(c){V.eqSel=V.eqSel===c?null:c;V.mantenerScroll=true;render()},
  _menu(id){V.menu=id;render()},
  _borrar(id){if(confirm('¿Borrar este torneo?')){borrar(id);V.menu=null;V.vista='lista';render()}},
  _renombrar(id){const T=obtener(id);V.menu=null;V.modal=`<div class="tmenu"><div class="b"><h3>Renombrar torneo</h3><input id="tRen" maxlength="60" value="${esc(T?T.nombre:'')}"><button class="on" onclick="MCTorneos.renombrar('${id}',document.getElementById('tRen').value);MCTorneos._cerrarHoja()"><b>Guardar</b></button><button class="s" onclick="MCTorneos._cerrarHoja()">Cancelar</button></div></div>`;render();setTimeout(()=>{const i=document.getElementById('tRen');if(i)i.focus()},50)},
@@ -340,4 +354,7 @@ Object.assign(window.MCTorneos,{
   if(!f.club){V.err='Elegí «Tu equipo» (en Opciones adicionales): es el club que vas a manejar.';render();return}
   if(!window.MCOnline){V.err='El online no está disponible en esta versión.';render();return}
   V.err='Creando…';render();try{const r=await MCOnline.crear(Object.assign({},f,{nombre:f.nombre||'Liga online'}),descDe(f));cerrar();MCOnline.abrir('online',{comp:r.id})}catch(e){V.err=e.message;render()}}});
+/* piezas internas para la zona del torneo (js/competiciones/torneo-zona.js) */
+window.MCTorneos._int={IC,esc,fold,badge,F,grlClub,fuerzaDe,obtener,actualizar,leer,guardar,crear,borrar,faseTxt,tercero,fechaDe,rngDe,hash,lgName,
+ V:()=>V,render,CRITN};
 })();

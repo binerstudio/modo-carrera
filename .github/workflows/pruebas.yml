@@ -60,6 +60,8 @@ jobs:
         run: node tests/online-sin-cuenta.mjs http://localhost:8080/index.html
       - name: Rediseño · inicio y torneos (ningún botón muerto, un torneo de cada formato con una fecha, cuenta sin sesión, capturas comparadas con las referencias)
         run: node tests/rediseno.mjs http://localhost:8080/index.html
+      - name: Zona del torneo · 32 equipos hasta el campeón (▶ con el v3), editar equipo, ningún botón muerto en las 10 pantallas, capturas comparadas
+        run: node tests/zona-torneo.mjs http://localhost:8080/index.html
       - name: Carrera guardada con la 12.2.2 se abre con esta versión y pasa al v3
         run: node tests/actualizacion.mjs http://localhost:8081/app/index.html /tmp/srvroot/app "$PWD/_base" "$PWD" 12.2.2
       - name: Carreras guardadas con la 12.6.0 (v1, v2 y v3) se abren con esta versión y pasan al v3

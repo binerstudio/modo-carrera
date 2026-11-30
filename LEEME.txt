@@ -1,3 +1,15 @@
+MODO CARRERA 12.16.0 · ZONA DEL TORNEO PERSONALIZADO + INICIO MÁS AIREADO (todo lo anterior se conserva)
+=========================================================================================================
+Detalle: INFORME_ZONA_TORNEO.md
+- Pantalla de un torneo nueva: Partidos, Tabla, Calendario, Equipos y Ajustes, más Eliminatorias, Cuadro, Resumen
+  de cada partido y el menú ⋮ (compartir, exportar resultados, duplicar, archivar y eliminar).
+- Cada partido se puede jugar con ▶: previa con las formaciones y el menú de siempre (Partido completo, Mejores
+  jugadas o Simular), con el motor v3. El resto de la fecha se simula con el motor v2 y guarda goles, tarjetas,
+  estadísticas, formaciones y jugadores destacados.
+- Editar equipo dentro del torneo: alineación, plantilla, tácticas, capitán y pateadores (solo vale en ese torneo).
+- Inicio más grande y con más espacio en el celular.
+- Al abrir la 12.16.0 se hace la copia automática "Antes de actualizar a la versión 12.16.0".
+
 MODO CARRERA 12.15.0 · REDISEÑO DEL INICIO Y DE TORNEOS PERSONALIZADOS (todo lo anterior se conserva)
 =====================================================================================================
 Detalle: INFORME_REDISENO.md
