@@ -93,6 +93,9 @@ export function avanzar(S, { jugadores, alineaciones, jugados, semillaDe }) {
   const hechos = F().avanzar(S, { sim, fuerza: fz });
   return { S, hechos, nuevos };
 }
+/* huella de los motores cargados (texto de las funciones principales): el servidor y el juego tienen que dar la misma */
+export function huellaMotores() { const Mo = globalThis.MCMotor, Fo = F();
+  return hash([Mo.simularBase || Mo.simular, Mo.minuto, Mo.preparar, Fo.crear, Fo.avanzar, Fo.tabla, Fo.partidosProximos].map(String).join('\n')).toString(16) }
 export function tablas(S) { return F().tablas(S) }
 export function describir(d) { return F().describir(d) }
 export function validarFormato(d, n) { return F().validar(d, n) }
