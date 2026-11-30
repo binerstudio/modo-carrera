@@ -8,10 +8,10 @@
 //              Nadie manda un resultado: así nadie puede hacer trampa con el suyo.
 //   avanzar  → pasa de fecha cuando todos los partidos de usuarios están jugados o se venció el plazo del creador.
 import { createClient } from 'npm:@supabase/supabase-js@2';
-// El núcleo y los motores del juego se importan de la versión publicada de esta rama (los mismos archivos del repo).
-// Supabase los empaqueta al publicar la función, así que quedan fijos hasta la próxima publicación. Con la CLI de
-// Supabase se puede usar en su lugar: import * as N from './servidor.js';
-import * as N from 'https://etapa-7.carreramod0.pages.dev/supabase/functions/liga-online/servidor.js';
+// El núcleo y los motores del juego (los mismos archivos de este repo) se importan de jsDelivr FIJADOS A UN COMMIT:
+// ese contenido no se puede cambiar, y Supabase lo empaqueta al publicar la función. Para actualizarlo: subir los
+// cambios, poner acá el commit nuevo y volver a publicar. Con la CLI de Supabase se puede usar: import * as N from './servidor.js';
+import * as N from 'https://cdn.jsdelivr.net/gh/binerstudio/modo-carrera@d8667c8/supabase/functions/liga-online/servidor.js';
 
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
 const resp = (x: unknown, status = 200) => new Response(JSON.stringify(x), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });

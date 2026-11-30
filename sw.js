@@ -4,7 +4,7 @@
    - Imágenes: primero la copia guardada (rápido); si no está, la red.
    NO toca las partidas: viven en localStorage/IndexedDB, no en esta caché.
    Al publicar una versión nueva, cambiar VERSION para renovar la caché. */
-const VERSION='mc-12.13.0';
+const VERSION='mc-12.14.0';
 const CORE=[
   './',
   'index.html',
@@ -26,6 +26,10 @@ const CORE=[
   'js/competiciones/ligas-archivo.js',
   'js/competiciones/clasicos.js',
   'js/competiciones/torneos.js',
+  'js/online/config.js',
+  'js/online/nube.js',
+  'js/online/online.js',
+  'supabase/functions/liga-online/nucleo.js',
   'assets/jugadores/fotos.js',
   'assets/inicio/portada.jpg',
   'assets/inicio/estadio_banda.jpg',

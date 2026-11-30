@@ -52,10 +52,11 @@ const CSS=`#mcTor{position:fixed;inset:0;z-index:9000;background:#070b16;color:#
 #mcTor .fx .h{display:flex;justify-content:flex-end;align-items:center;gap:6px;text-align:right}#mcTor .fx .a{display:flex;align-items:center;gap:6px}#mcTor .fx b{min-width:54px;text-align:center}
 #mcTor .muted{color:#8a9bc4;font-size:12px}#mcTor .camp{text-align:center;padding:16px}#mcTor .camp b{display:block;font:900 22px system-ui;color:#f3c64a;margin-top:6px}
 #mcTor .li{display:flex;align-items:center;justify-content:space-between;gap:8px}#mcTor .err{color:#ff8a8a;font-size:13px;margin-top:6px}`;
-let V={vista:'lista',id:null,f:null,q:'',err:''};
+let V={vista:'lista',id:null,f:null,q:'',err:'',online:false};
 function nuevoForm(){return{nombre:'Mi torneo',tipo:'liga',n:8,ruedas:2,playoff:4,grupos:2,clasifican:2,koPartidos:1,finalPartidos:1,alargue:true,neutral:true,sorteo:false,equipos:[],club:'',premios:['Trofeo de campeón','Medallas de subcampeón','']}}
-function abrir(){if(!document.getElementById('mcTorCss')){const s=document.createElement('style');s.id='mcTorCss';s.textContent=CSS;document.head.appendChild(s)}
- let el=document.getElementById('mcTor');if(!el){el=document.createElement('div');el.id='mcTor';document.body.appendChild(el)}V={vista:'lista',id:null,f:null,q:'',err:''};
+function abrir(o){if(!document.getElementById('mcTorCss')){const s=document.createElement('style');s.id='mcTorCss';s.textContent=CSS;document.head.appendChild(s)}
+ let el=document.getElementById('mcTor');if(!el){el=document.createElement('div');el.id='mcTor';document.body.appendChild(el)}V={vista:'lista',id:null,f:null,q:'',err:'',online:false};
+ if(o&&o.online){V.vista='nuevo';V.f=nuevoForm();V.online=true;if(o.tipo)V.f.onlineTipo=o.tipo}
  /* 12.13: las divisiones de ascenso de todo el mundo se bajan por demanda; se cargan para poder elegir sus clubes */
  const DR=window.MC_DIVR;if(DR&&DR.pendientes&&DR.pendientes().length){V.cargando=true;listo().then(()=>{V.cargando=false;render()})}
  render()}
@@ -85,8 +86,13 @@ function form(){const f=V.f;const t=f.tipo;const opt=(v,arr)=>arr.map(([k,l])=>`
  <div class="chips">${f.equipos.map(c=>`<span class="chip">${badge(c,18)}${esc(c)}<button onclick="MCTorneos._del('${esc(c)}')">×</button></span>`).join('')}</div>
  <label>Tu equipo en el torneo (opcional, se resalta)</label><select onchange="MCTorneos._set('club',this.value)"><option value="">— ninguno —</option>${f.equipos.map(c=>`<option${f.club===c?' selected':''}>${esc(c)}</option>`).join('')}</select></div>
  <h2>Premios</h2><div class="card">${['Campeón','Subcampeón','Tercero'].map((l,i)=>`<label>${l}</label><input value="${esc(f.premios[i]||'')}" placeholder="Ej.: trofeo, $10 M, medallas..." oninput="MCTorneos._premio(${i},this.value)">`).join('')}</div>
+ ${V.online?`<h2>Online con amigos</h2><div class="card"><p class="muted">Se juega por fechas: cada uno juega o simula su partido y la fecha pasa cuando jugaron todos o se vence el plazo. Tus amigos entran con el código que te da el juego y eligen su club. Hace falta cuenta (Inicio → ☁️ Online).</p>
+ <div class="row"><div><label>Tipo</label><select onchange="MCTorneos._set('onlineTipo',this.value,1)">${opt(f.onlineTipo||'liga',[['liga','Liga online'],['torneo','Torneo online']])}</select></div><div><label>Plazo de cada fecha</label><select onchange="MCTorneos._set('plazo',+this.value,1)">${opt(f.plazo||24,[[6,'6 horas'],[12,'12 horas'],[24,'1 día'],[48,'2 días'],[72,'3 días'],[168,'1 semana']])}</select></div></div>
+ <label>Presupuesto de cada uno para el mercado (M)</label><input type="number" min="0" max="1000" value="${f.presupuesto==null?50:f.presupuesto}" onchange="MCTorneos._set('presupuesto',Math.max(0,Math.min(1000,+this.value||0)),1)">
+ <p class="muted">Elegí arriba «Tu equipo»: es el club que vas a manejar vos.</p></div>`:''}
  ${V.err?`<div class="err">${esc(V.err)}</div>`:''}
- <button class="btn" style="width:100%;margin-top:10px" onclick="MCTorneos._crear()">CREAR Y EMPEZAR</button>`}
+ ${V.online?`<button class="btn" style="width:100%;margin-top:10px" onclick="MCTorneos._crearOnline()">CREAR ONLINE E INVITAR AMIGOS</button><button class="btn2" style="width:100%;margin-top:8px" onclick="MCTorneos._online(false)">Volver a torneo para jugar solo</button>`
+ :`<button class="btn" style="width:100%;margin-top:10px" onclick="MCTorneos._crear()">CREAR Y EMPEZAR</button><button class="btn2" style="width:100%;margin-top:8px" onclick="MCTorneos._online(true)">☁️ Jugarlo online con amigos</button>`}`}
 function buscar(q){const k=fold(q),out=[];ORD().forEach(p=>{if(fold(lgName(p)).includes(k)||fold(p).includes(k))out.push({liga:p});CL()[p].forEach(c=>{if(fold(c).includes(k))out.push({club:c,pais:p})})});
  /* primero las ligas y después los clubes (con las divisiones de ascenso hay muchos clubes con nombres parecidos) */
  return out.filter(x=>x.liga).concat(out.filter(x=>x.club))}
@@ -123,7 +129,13 @@ Object.assign(window.MCTorneos,{
   while(f.equipos.length<f.n&&pool.length)f.equipos.push(pool.splice(Math.floor(Math.random()*Math.min(40,pool.length)),1)[0]);render()},
  _crear(){const f=V.f;if(f.equipos.length!==f.n){V.err=`Elegiste ${f.equipos.length} equipos y el torneo es de ${f.n}.`;render();return}
   try{const T=crear(f);V.vista='ver';V.id=T.id;render()}catch(e){V.err=e.message;render()}},
- _fecha(){jugarFecha(V.id);render()},_todo(){simularTodo(V.id);render()}});
+ _fecha(){jugarFecha(V.id);render()},_todo(){simularTodo(V.id);render()},
+ /* etapa 7: el mismo formulario sirve para crear una liga o un torneo online (js/online/online.js) */
+ _online(si){V.online=!!si;V.err='';render()},
+ async _crearOnline(){const f=V.f;if(f.equipos.length!==f.n){V.err=`Elegiste ${f.equipos.length} equipos y son ${f.n}.`;render();return}
+  if(!f.club){V.err='Elegí «Tu equipo»: es el club que vas a manejar.';render();return}
+  if(!window.MCOnline){V.err='El online no está disponible en esta versión.';render();return}
+  V.err='Creando…';render();try{const r=await MCOnline.crear(f,descDe(f));cerrar();MCOnline.abrir('online',{comp:r.id})}catch(e){V.err=e.message;render()}}});
 /* ---- botón del inicio: "Torneos personalizados" abre esta pantalla (antes pedía una carrera y mostraba las copas) ---- */
 function engancharInicio(){document.querySelectorAll('#m12H .tl > *').forEach(b=>{const t=b.textContent||'';if(/TORNEOS/i.test(t)&&/PERSONALIZADOS/i.test(t)&&!b.dataset.tor){b.dataset.tor='1';b.setAttribute('onclick','MCTorneos.abrir()')}})}
 const ob=new MutationObserver(()=>engancharInicio());const go2=()=>{try{ob.observe(document.body,{childList:true,subtree:true});engancharInicio()}catch(e){}};
