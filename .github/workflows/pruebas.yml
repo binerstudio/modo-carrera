@@ -54,11 +54,22 @@ jobs:
         run: node tests/etapa6.mjs http://localhost:8080/index.html
       - name: Integración · divisiones con el motor de formatos (igual que antes), torneos con clubes de ascenso y arquero de emergencia de la IA
         run: node tests/integracion.mjs http://localhost:8080/index.html
+      - name: Etapa 7 · núcleo de las ligas y torneos online (sin internet; mismo código del servidor, re-simulación exacta, anti trampa)
+        run: node tests/online-nucleo.mjs
+      - name: Etapa 7 · el juego sin cuenta y sin internet, seguridad del frontend (sin claves secretas), compresión y conflictos de la nube
+        run: node tests/online-sin-cuenta.mjs http://localhost:8080/index.html
       - name: Carrera guardada con la 12.2.2 se abre con esta versión y pasa al v3
         run: node tests/actualizacion.mjs http://localhost:8081/app/index.html /tmp/srvroot/app "$PWD/_base" "$PWD" 12.2.2
       - name: Carreras guardadas con la 12.6.0 (v1, v2 y v3) se abren con esta versión y pasan al v3
         run: node tests/actualizacion.mjs http://localhost:8081/app/index.html /tmp/srvroot/app "$PWD/_actual" "$PWD" actual
       # ---------- pesadas (solo a mano) ----------
+      - name: Etapa 7 · online de punta a punta contra el Supabase real (solo a mano; usa los secretos MC_E2E_A, MC_E2E_B y MC_E2E_PASS, si no están se saltea)
+        if: env.A_MANO == 'true'
+        env:
+          MC_E2E_A: ${{ secrets.MC_E2E_A }}
+          MC_E2E_B: ${{ secrets.MC_E2E_B }}
+          MC_E2E_PASS: ${{ secrets.MC_E2E_PASS }}
+        run: node tests/online-real.mjs http://localhost:8080/index.html
       - name: Motor v2 · validación masiva (1000 partidos; solo a mano)
         if: env.A_MANO == 'true'
         run: node tests/motor.mjs 1000
