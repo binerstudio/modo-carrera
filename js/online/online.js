@@ -118,13 +118,21 @@ function unirse(x) {
   <div class="muted">Ya eligieron: ${[...tom].map(([c, u]) => esc(c) + ' (@' + esc(u) + ')').join(', ') || 'nadie'}</div></div>`;
 }
 
+/* planteles BASE del juego (los de la base de datos, sin los fichajes de tu carrera): se arman un instante sin la
+   carrera abierta y después se la deja exactamente como estaba (no se guarda nada) */
+function plantelesBase(equipos) {
+  const out = {}; let c = null; const hay = typeof career !== 'undefined';
+  try { if (hay) { c = career; career = null } window.__mcNoCareer = true; equipos.forEach(e => { out[e] = (window.rosterFor ? rosterFor(e) : []).map(r => r.slice()) }) }
+  finally { window.__mcNoCareer = false; if (hay) career = c }
+  return out;
+}
 /* crear: arma los planteles del juego de cada club (los controla el servidor) y la registra */
 async function crear(f, formato) {
   if (!N() || !N().sesion()) throw new Error('Entrá a tu cuenta (Inicio → ☁️ Online) para jugar con amigos.');
   if (!(await N().miPerfil())) throw new Error('Primero elegí tu nombre de usuario (☁️ Online → Cuenta).');
-  const planteles = [];
+  const planteles = [], base = plantelesBase(f.equipos);
   for (const club of f.equipos) {
-    const rows = (window.rosterFor ? rosterFor(club) : []).filter(r => ['POR', 'DEF', 'MED', 'DEL'].includes(r[1])).slice(0, 30);
+    const rows = (base[club] || []).filter(r => ['POR', 'DEF', 'MED', 'DEL'].includes(r[1])).slice(0, 30);
     if (rows.length < 14) throw new Error(`${club} tiene pocos jugadores en el juego (${rows.length}); elegí otro club.`);
     rows.forEach(r => planteles.push({ club, nombre: String(r[0]).slice(0, 60), pos: r[1], grl: Math.max(30, Math.min(99, Math.round(+r[2] || 60))), edad: Math.max(14, Math.min(50, Math.round(+r[3] || 26))), valor: Math.max(0, Math.min(250, +(+r[5] || 0.5).toFixed(2))) }));
   }
@@ -213,11 +221,12 @@ function relato(l, v, f, vivo) {
   el.innerHTML = `<div class="b"><div class="vs">${badge(p.local, 30)}<b>${esc(p.local)}</b><span id="rlMar">0 - 0</span><b>${esc(p.visitante)}</b>${badge(p.visitante, 30)}</div><div class="rl" id="rlMin">0'</div><div class="ev" id="rlEv"></div>
   <div class="bt"><button class="btn2" id="rlX">x2</button><button class="btn2" id="rlFin">Ver el final</button><button class="btn" id="rlCerrar">Cerrar</button></div><div id="rlSt" class="muted"></div></div>`;
   document.body.appendChild(el); let min = 0, i = 0, g = [0, 0], vel = 1, t = null;
-  const pintar = () => { document.getElementById('rlMin').textContent = (min > 90 ? '90+' : min) + "'"; document.getElementById('rlMar').textContent = g[0] + ' - ' + g[1] };
-  const fin = () => { clearInterval(t); while (i < ev.length) paso(ev[i++]); min = 90; g = [p.gl, p.gv]; pintar(); const s = p.stats || {};
+  const vivoEl = () => document.body.contains(el);
+  const pintar = () => { if (!vivoEl()) { clearInterval(t); return } document.getElementById('rlMin').textContent = (min > 90 ? '90+' : min) + "'"; document.getElementById('rlMar').textContent = g[0] + ' - ' + g[1] };
+  const fin = () => { clearInterval(t); if (!vivoEl()) return; while (i < ev.length) paso(ev[i++]); min = 90; g = [p.gl, p.gv]; pintar(); const s = p.stats || {};
     document.getElementById('rlSt').innerHTML = `Final · remates ${(s.remates || []).join('-')} · al arco ${(s.alArco || []).join('-')} · posesión ${s.posesion}% - ${100 - (s.posesion || 50)}%`; document.getElementById('rlFin').remove() };
-  const paso = e => { if (e.t === 'gol') g[e.s === 'o' ? 0 : 1]++; const d = document.createElement('div'); d.className = 'e ' + e.t; d.textContent = `${e.m}' ${TXT(e, p)}`; const box = document.getElementById('rlEv'); box.insertBefore(d, box.firstChild) };
-  const tick = () => { min++; while (i < ev.length && ev[i].m <= min) paso(ev[i++]); pintar(); if (min >= 93) fin() };
+  const paso = e => { if (!vivoEl()) return; if (e.t === 'gol') g[e.s === 'o' ? 0 : 1]++; const d = document.createElement('div'); d.className = 'e ' + e.t; d.textContent = `${e.m}' ${TXT(e, p)}`; const box = document.getElementById('rlEv'); box.insertBefore(d, box.firstChild) };
+  const tick = () => { if (!vivoEl()) { clearInterval(t); return } min++; while (i < ev.length && ev[i].m <= min) paso(ev[i++]); pintar(); if (min >= 93) fin() };
   if (vivo === false) fin(); else t = setInterval(tick, 260);
   el.querySelector('#rlX').onclick = () => { vel = vel === 1 ? 3 : 1; clearInterval(t); t = setInterval(tick, 260 / vel); el.querySelector('#rlX').textContent = vel === 1 ? 'x2' : 'x1' };
   el.querySelector('#rlFin').onclick = fin; el.querySelector('#rlCerrar').onclick = () => { clearInterval(t); el.remove() };
@@ -227,7 +236,9 @@ async function verificar(l, v, f) {
   const p = partido(l, v, f); if (!p) return null; const nu = await nucleo();
   if (!p.semilla || !p.equipos) return { ok: false, motivo: 'el partido no publicó su semilla' };
   const r = nu.jugarEquipos(JSON.parse(JSON.stringify(p.equipos.local)), JSON.parse(JSON.stringify(p.equipos.visitante)), p.semilla, p.neutral);
-  return { ok: r.gl === p.gl && r.gv === p.gv && JSON.stringify(r.eventos) === JSON.stringify(p.eventos), local: [r.gl, r.gv], servidor: [p.gl, p.gv] };
+  /* la base guarda el JSON con las claves en otro orden: se compara jugada por jugada, campo por campo */
+  const canon = L => (L || []).map(e => [e.m, e.t, e.s, e.j, e.as || '', e.sale || ''].join('|')).join('\n');
+  return { ok: r.gl === p.gl && r.gv === p.gv && canon(r.eventos) === canon(p.eventos), local: [r.gl, r.gv], servidor: [p.gl, p.gv] };
 }
 
 /* ---------- acciones ---------- */

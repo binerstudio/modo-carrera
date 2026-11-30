@@ -51,6 +51,8 @@ if(typeof oMatch==='function')window.createMatch=function(){
 window.MCMsPorMinuto=m=>m&&m.v3&&ESTADO.get(m)?40:0;
 /* ---------- cada minuto: el v2 le pasa la posta al v3 si el partido es v3 ---------- */
 const oMinuto=window.MCMotor.minuto;
+/* etapa 7: el minuto original del motor v2 queda a mano (la huella de las competencias online lo compara con el servidor) */
+if(!window.MCMotor.minutoBase)window.MCMotor.minutoBase=window.MCMotor.minuto;
 window.MCMotor.minuto=function(m,API){
  const S=m&&m.v3?ESTADO.get(m):null;
  if(!S)return oMinuto.apply(this,arguments);
