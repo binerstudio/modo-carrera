@@ -249,7 +249,7 @@ ok(H.musica === false && H.efectos === false, 'H: sonido no guarda');
 ok(H.idioma === 'en' && H.idioma2 === 'es', 'H: el idioma no cambió: ' + [H.idioma, H.idioma2]);
 ok(H.region === 'Chile', 'H: región no guarda');
 ok(H.enCuenta.dificultad === 'Difícil' && H.enCuenta.estilo === 'mejores' && H.enCuenta.region === 'Chile', 'H: los ajustes no se guardaron en la cuenta: ' + JSON.stringify(H.enCuenta));
-H.recarga = await pg.evaluate(async () => { location.reload(); }).catch(() => null); await pg.waitForTimeout(2000);
+await pg.reload({ waitUntil: 'load' }); await pg.waitForFunction(() => !!(window.MCCuenta && window.MCNube), null, { timeout: 30000 }); await pg.waitForTimeout(800);   // espera la carga completa (en el CI tarda más)
 H.persisten = await pg.evaluate(() => ({ tema: document.documentElement.dataset.tema, region: MCCuenta.ajustes().region, sesion: !!MCNube.sesion() }));
 ok(H.persisten.region === 'Chile' && H.persisten.sesion, 'H: los ajustes o la sesión no quedaron guardados al recargar: ' + JSON.stringify(H.persisten));
 
