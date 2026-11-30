@@ -50,6 +50,10 @@ jobs:
         run: node tests/carga-movil.mjs http://localhost:8080/index.html 9000 5200
       - name: Auditoría de eventos (10 partidos con el v3 y 30 con el v2 de reserva)
         run: node tests/eventos.mjs http://localhost:8080/index.html 30 10
+      - name: Etapa 6 · formatos de competición (catálogo igual a antes, temporada de cada formato), clásicos, torneos personalizados y liga por archivo
+        run: node tests/etapa6.mjs http://localhost:8080/index.html
+      - name: Integración · divisiones con el motor de formatos (igual que antes), torneos con clubes de ascenso y arquero de emergencia de la IA
+        run: node tests/integracion.mjs http://localhost:8080/index.html
       - name: Carrera guardada con la 12.2.2 se abre con esta versión y pasa al v3
         run: node tests/actualizacion.mjs http://localhost:8081/app/index.html /tmp/srvroot/app "$PWD/_base" "$PWD" 12.2.2
       - name: Carreras guardadas con la 12.6.0 (v1, v2 y v3) se abren con esta versión y pasan al v3
