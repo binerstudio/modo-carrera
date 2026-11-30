@@ -164,6 +164,14 @@ function separarGrupos(K,gr){const s=K.slots;for(let i=0;i<s.length;i+=2){const 
    if(gr(a)!==gr(e)&&gr(c)!==gr(b)){s[i+1]=e;s[j+1]=b;break}}}}
 function simularTodo(S,opts){let g=0;while(!S.campeon&&g++<5000)avanzar(S,opts);return S}
 function tablas(S){return S.fases.filter(f=>f.tipo==='liga').map(f=>({nombre:f.nombre,grupos:f.grupos.map((g,gi)=>tabla(g,f.fx.filter(x=>(x.g||0)===gi),S.desc.desempate,S.semilla))}))}
+/* partidos de la próxima fecha (liga, grupos o la ida/vuelta que toca de una llave), sin modificar el estado.
+   En una llave, el local sigue la misma regla que avanzar(): a un partido o en la vuelta define el mejor sembrado. */
+function partidosProximos(S){if(S.campeon)return[];const F=S.fases[S.fi];
+ if(F.tipo==='liga')return F.fx.filter(x=>x.f===F.ff&&x.gh==null).map(x=>({h:x.h,a:x.a,g:x.g||0}));
+ let cruces,tot,pi;if(F.ri<0){const prev=F.slots;cruces=[];for(let i=0;i<prev.length;i+=2){const a=prev[i],b=prev[i+1];if(a!=null&&b!=null)cruces.push({a,b,w:null})}
+  tot=prev.length===2?F.reglas.final:F.reglas.partidos;pi=0}
+ else{const rd=F.rondas[F.ri];cruces=rd.cruces.filter(c=>c.w==null&&!c.bye);tot=rd.partidos;pi=F.pi}
+ return cruces.map(c=>{const h=tot===1||pi===1?c.a:c.b;return{h,a:h===c.a?c.b:c.a}})}
 function proximaFecha(S){if(S.campeon)return null;const F=S.fases[S.fi];
  if(F.tipo==='liga')return{fase:F.nombre,fecha:F.ff+1,de:F.fechas,partidos:F.fx.filter(x=>x.f===F.ff).map(x=>({h:x.h,a:x.a}))};
  let rd=F.ri<0?null:F.rondas[F.ri];if(!rd){const prev=F.slots;rd={nombre:KO_NOMBRE(prev.length),partidos:prev.length===2?F.reglas.final:F.reglas.partidos}}
@@ -287,6 +295,6 @@ function describir(d){d=normalizar(d);const R=d.ruedas===1?'una rueda':d.ruedas=
  if(d.tipo==='grupos-ko')return d.grupos.suizo?`Fase liga (${d.grupos.fechas} fechas) + eliminación ${ko(d.playoff)}.`:`${d.grupos.cantidad} grupos (${R}), clasifican ${d.grupos.clasifican} por grupo + eliminación ${ko(d.playoff)}.`;
  return `Eliminación directa ${ko(d.ko)}.`}
 
-window.MCFormatos={version:1,normalizar,validar,tabla,roundRobin,bracketOrder,crear,avanzar,simularTodo,tablas,proximaFecha,resolverCruce,
+window.MCFormatos={version:1,normalizar,validar,tabla,roundRobin,bracketOrder,crear,avanzar,simularTodo,tablas,proximaFecha,partidosProximos,resolverCruce,
  ascensos,aplicarRegla,normRegla,deDivision,clasificacion,CLASIFICACION,deLiga,aFmtLiga,copa,fechasCopa,catalogo,describir,COPAS,LIGA_MITAD,LIGA_PO_UNICO,_rng:rng,_hash:hash,_penales:penales,_alargue:alargue,koNombre:KO_NOMBRE};
 })();

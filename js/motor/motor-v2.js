@@ -16,6 +16,8 @@
 const VERSION='2.0.0';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 let R=Math.random;
+/* 12.14: registro opcional de jugadas para el relato de los partidos online (no usa azar: no cambia ningún resultado) */
+let LOG=null;
 const pick=a=>a[Math.floor(R()*a.length)];
 function wpick(L,wf){const w=L.map(wf);let t=0;for(const x of w)t+=x;if(t<=0)return L[0];let r=R()*t;for(let i=0;i<L.length;i++){r-=w[i];if(r<=0)return L[i]}return L[L.length-1]}
 const A=()=>root.MCAtributos;
@@ -277,17 +279,17 @@ function mkEntry(p,i,side,g){return{name:p.name,pos:p.pos,r:p.grl,age:p.age,g:g|
 const HL={
  ev(){},club:(m,s)=>s==='o'?m.home:m.away,tacO:m=>m.tacO||TAC_BASE,injMult:()=>1,label:null,relato:null,
  ps(m,e,side){const k=e.key;return m.pst[k]||(m.pst[k]={gl:0,a:0,sv:0,y:0,r:0,on:0,side,name:nm(e)})},
- goal(m,side,sc,as){if(side==='o')m.h++;else m.a++;HL.ps(m,sc,side).gl++;if(as)HL.ps(m,as,side).a++},
+ goal(m,side,sc,as){if(side==='o')m.h++;else m.a++;if(LOG)LOG.push({m:m.minute||0,t:'gol',s:side,j:nm(sc),as:as?nm(as):null});HL.ps(m,sc,side).gl++;if(as)HL.ps(m,as,side).a++},
  miss(){},
  foul(){},
- yellow(m,v,side){const st=HL.ps(m,v,side);st.y++;if(side==='o')m.yH++;else m.yA++;if(st.y>=2)HL.red(m,v,side,'doble amarilla')},
- red(m,v,side){const L=side==='o'?m.own:m.riv,i=L.indexOf(v);HL.ps(m,v,side).r=1;if(side==='o')m.rH++;else m.rA++;if(i>=0)L.splice(i,1)},
- injure(m,side,e){m.v2.lesiones=(m.v2.lesiones||0)+1;(m._les=m._les||[]).push([side,nm(e)]);HL.sub(m,side,e,true)},
+ yellow(m,v,side){const st=HL.ps(m,v,side);if(LOG)LOG.push({m:m.minute||0,t:'amarilla',s:side,j:nm(v)});st.y++;if(side==='o')m.yH++;else m.yA++;if(st.y>=2)HL.red(m,v,side,'doble amarilla')},
+ red(m,v,side){const L=side==='o'?m.own:m.riv,i=L.indexOf(v);if(LOG)LOG.push({m:m.minute||0,t:'roja',s:side,j:nm(v)});HL.ps(m,v,side).r=1;if(side==='o')m.rH++;else m.rA++;if(i>=0)L.splice(i,1)},
+ injure(m,side,e){m.v2.lesiones=(m.v2.lesiones||0)+1;if(LOG)LOG.push({m:m.minute||0,t:'lesion',s:side,j:nm(e)});(m._les=m._les||[]).push([side,nm(e)]);HL.sub(m,side,e,true)},
  sub(m,side,outE,forced){const L=side==='o'?m.own:m.riv,B=side==='o'?m.ownBench:m.rivBench,n=side==='o'?'subsO':'subsR';
   const out=outE||L.filter(e=>e.g!=='POR').sort((a,b)=>energia(a)-energia(b))[0];if(!out)return;
   const i=L.indexOf(out);if(i<0)return;
   if((m[n]||0)>=5||!B.length){if(forced)L.splice(i,1);return}
-  let j=B.findIndex(b=>b.pos===out.g);if(j<0)j=0;const inE=B.splice(j,1)[0];inE.g=out.g;inE.role=out.role;inE.key=inE.key+'*';L[i]=inE;m[n]=(m[n]||0)+1;(m._subs=m._subs||[]).push([side,nm(out),nm(inE),m.minute||0])},
+  let j=B.findIndex(b=>b.pos===out.g);if(j<0)j=0;const inE=B.splice(j,1)[0];inE.g=out.g;inE.role=out.role;inE.key=inE.key+'*';L[i]=inE;m[n]=(m[n]||0)+1;(m._subs=m._subs||[]).push([side,nm(out),nm(inE),m.minute||0]);if(LOG)LOG.push({m:m.minute||0,t:'cambio',s:side,j:nm(inE),sale:nm(out)})},
  subR(m){HL.sub(m,'r')},subO(m){HL.sub(m,'o')}
 };
 /* 12.8: minutos jugados por cada jugador [lado, nombre, minutos] (titulares 90 salvo que salgan; los que entran, desde su minuto) */
@@ -297,7 +299,7 @@ function minutos(m,loc,vis){const out=new Map(),fin=Math.max(90,m.minute||90);
  return[...out.values()]}
 /* equipo = {name, players:[{name,pos,grl,age,role?}...] (11 titulares + suplentes), tac?, dt?, quimica?} */
 function simular(loc,vis,opt){
- opt=opt||{};const prevR=R;if(opt.rng)R=opt.rng;
+ opt=opt||{};const prevR=R,prevL=LOG;if(opt.rng)R=opt.rng;LOG=Array.isArray(opt.eventos)?opt.eventos:null;
  try{
   const m={home:loc.name,away:vis.name,venue:opt.neutral?'n':'h',clock:{half:1,limit:45,base:0,x:0},extra:{1:Math.floor(R()*4),2:2+Math.floor(R()*5)},
    minute:0,h:0,a:0,shotsH:0,shotsA:0,onH:0,onA:0,pos:50,cornersH:0,cornersA:0,foulsH:0,foulsA:0,yH:0,yA:0,rH:0,rA:0,offH:0,offA:0,xgH:0,xgA:0,savesH:0,savesA:0,
@@ -312,7 +314,7 @@ function simular(loc,vis,opt){
    v2:{clima:m.v2.clima,cesped:m.v2.cesped,var:m.v2.var,errores:m.v2.errores,arbitrales:m.v2.arbitrales,rebotes:m.v2.rebotes,lesiones:m.v2.lesiones||0,penales:m.v2.penalesTotal||0},
    /* 12.8: quién jugó y cuántos minutos, y quién se lesionó (para el estado físico de los clubes de la IA). No usa azar. */
    jug:minutos(m,loc,vis),les:(m._les||[]).slice()};
- }finally{R=prevR}
+ }finally{R=prevR;LOG=prevL}
 }
 
 root.MCMotor={VERSION,preparar,minuto,fuerzas,simular,tacFx,energia,
