@@ -1,3 +1,15 @@
+MODO CARRERA 12.17.0 · PANTALLAS DE CUENTA (todo lo anterior se conserva; la cuenta sigue siendo opcional)
+=====================================================================================================
+Detalle: INFORME_CUENTA.md
+- Ícono de persona: sin sesión abre Iniciar sesión / Crear cuenta; con sesión, Mi cuenta (perfil con foto y país,
+  guardado en la nube, estadísticas, logros, ajustes y Acerca de). El engranaje abre Ajustes.
+- Estadísticas y logros salen de tus partidas reales; 30 logros que se desbloquean jugando, con cartelito, y se
+  guardan en la cuenta.
+- Ajustes que funcionan: dificultad, velocidad y estilo de simulación, tema, modo claro, tamaño de texto, sonido
+  (preferencia), idioma y región; con cuenta se guardan también en la nube.
+- Supabase: tablas nuevas con RLS (logros, ajustes), fotos en Storage con carpeta propia, borrar la cuenta.
+- Al abrir la 12.17.0 se hace la copia automática "Antes de actualizar a la versión 12.17.0".
+
 MODO CARRERA 12.16.2 · INICIO SIN FOTOS, A LA ESCALA DE LA REFERENCIA, Y ACTUALIZACIÓN AUTOMÁTICA
 ================================================================================================
 - Se sacaron todas las imágenes recortadas de las capturas (portadas del inicio, Torneos, asistente, tarjetas y

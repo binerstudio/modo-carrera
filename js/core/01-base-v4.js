@@ -267,7 +267,7 @@ function translateAddedNode(root){
  if(root.nodeType===1){
   ['placeholder','title','aria-label'].forEach(a=>{
    if(root.hasAttribute(a)){
-    const key='orig_'+a;
+    const key='orig_'+a.replace('-','_');
     if(!root.dataset[key])root.dataset[key]=root.getAttribute(a);
     root.setAttribute(a,translatePhrase(root.dataset[key],dict));
    }
@@ -275,7 +275,7 @@ function translateAddedNode(root){
   root.querySelectorAll('input,button,[title],[aria-label]').forEach(el=>{
    ['placeholder','title','aria-label'].forEach(a=>{
     if(el.hasAttribute(a)){
-     const key='orig_'+a;
+     const key='orig_'+a.replace('-','_');
      if(!el.dataset[key])el.dataset[key]=el.getAttribute(a);
      el.setAttribute(a,translatePhrase(el.dataset[key],dict));
     }

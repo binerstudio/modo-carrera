@@ -31,7 +31,7 @@ async function nueva(vp) {
 const P = await nueva(); const page = P.page;
 const activa = () => page.evaluate(() => (document.querySelector('.page.active') || {}).id || '');
 const toast = () => page.evaluate(() => [...document.querySelectorAll('.x-toast')].map(t => t.textContent).join(' | '));
-const casa = async () => { await page.evaluate(() => { try { MCOnline.cerrar() } catch (e) { } try { MCTorneos.cerrar() } catch (e) { } document.querySelectorAll('#miPanel,.x-toast').forEach(x => x.remove()); go('home') }); await page.waitForTimeout(250) };
+const casa = async () => { await page.evaluate(() => { try { MCOnline.cerrar() } catch (e) { } try { MCTorneos.cerrar() } catch (e) { } try { MCCuenta.cerrar() } catch (e) { } document.querySelectorAll('#miPanel,.x-toast').forEach(x => x.remove()); go('home') }); await page.waitForTimeout(250) };
 const probados = new Set(); const marca = s => probados.add(s);
 
 /* ---------- A) inicio ---------- */
@@ -54,17 +54,17 @@ for (const k of ['carrera', 'torneos', 'online', 'federacion']) {
 }
 await casa();
 /* persona: panel de Cuenta sin sesión */
+/* 12.17: la persona abre las pantallas de cuenta (sin sesión: Iniciar sesión / Crear cuenta) */
 await page.click('#miH .usr'); marca('.usr'); await page.waitForTimeout(300);
-const cu = await page.evaluate(() => ({ h1: document.querySelector('#mcOn h1').textContent, tabs: [...document.querySelectorAll('#mcOn .w > .tabs button')].map(b => b.textContent), form: !!document.querySelector('#mcOn #onEm') && !!document.querySelector('#mcOn #onPw') }));
-await page.click('#mcOn .tabs button:has-text("Nube")'); await page.waitForTimeout(150); cu.nube = /necesitás una cuenta/.test(await page.textContent('#mcOn'));
-await page.click('#mcOn .tabs button:has-text("Amigos")'); await page.waitForTimeout(150); cu.amigos = /necesitás una cuenta/.test(await page.textContent('#mcOn'));
-await page.click('#mcOn .tabs button:has-text("Cuenta")'); await page.click('#mcOn .tabs.s button:has-text("Crear cuenta")'); cu.registro = !!(await page.$('#mcOn #onUs'));
-await page.click('#mcOn .tabs.s button:has-text("Olvidé")'); cu.olvido = /Mandarme el link/.test(await page.textContent('#mcOn'));
-await page.click('#mcOn .x'); cu.cerro = !(await page.$('#mcOn'));
-A.cuenta = cu; ok(/CUENTA/.test(cu.h1) && cu.tabs.join() === 'Cuenta,Nube,Amigos' && cu.form && cu.nube && cu.amigos && cu.registro && cu.olvido && cu.cerro, 'A: el panel de Cuenta sin sesión no funciona: ' + JSON.stringify(cu));
+const cu = await page.evaluate(() => ({ abierta: !!document.getElementById('mcCta'), pantalla: (document.getElementById('mcCta') || {}).className, titulo: ((document.querySelector('#mcCta h1') || {}).textContent || '').trim(),
+  tabs: [...document.querySelectorAll('#mcCta .ctabs2 button')].map(b => b.textContent.trim()), form: !!document.querySelector('#mcCta #cEm') && !!document.querySelector('#mcCta #cPw') }));
+await page.click('#mcCta .ctabs2 button:has-text("Crear Cuenta")'); cu.registro = !!(await page.$('#mcCta #cUsr'));
+await page.click('#mcCta .ctabs2 button:has-text("Iniciar Sesión")'); await page.click('#mcCta .crec > button'); cu.olvido = /Escribí tu correo/.test(await page.textContent('#mcCta'));
+await page.click('#mcCta .cat'); cu.cerro = !(await page.$('#mcCta'));
+A.cuenta = cu; ok(cu.abierta && cu.pantalla === 'cv-login' && /JUEGA\s*ONLINE/.test(cu.titulo) && cu.tabs.join() === 'Iniciar Sesión,Crear Cuenta' && cu.form && cu.registro && cu.olvido && cu.cerro, 'A: la pantalla de cuenta sin sesión no funciona: ' + JSON.stringify(cu));
 await page.screenshot({ path: 'tests/out/rediseno-cel-inicio-carrera.png' });
 /* engranaje, logo */
-await page.click('#miH .cfg'); marca('.cfg'); A.engranaje = await activa(); ok(A.engranaje === 'more', 'A: el engranaje no abrió Configuración: ' + A.engranaje); await casa();
+await page.click('#miH .cfg'); marca('.cfg'); A.engranaje = await page.evaluate(() => (document.getElementById('mcCta') || {}).className || ''); ok(A.engranaje === 'cv-ajustes', 'A: el engranaje no abrió Ajustes: ' + A.engranaje); await page.evaluate(() => MCCuenta.cerrar()); await casa();
 await page.click('#miH .logo'); marca('.logo'); A.logo = await activa(); ok(A.logo === 'home', 'A: el logo no lleva al inicio');
 /* ligas */
 const ligas = await page.$$eval('#miH .lc', L => L.length); A.ligas.n = ligas;

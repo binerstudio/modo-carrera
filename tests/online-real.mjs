@@ -31,10 +31,11 @@ async function nuevo(nombre) {
 }
 const espera = (p, fn, ms) => p.waitForFunction(fn, null, { timeout: ms || 30000 });
 async function entrar(p, email) {
-  await p.click('#miH .usr'); await p.waitForSelector('#mcOn #onEm');   // 12.15: ícono de persona del inicio
-  await p.fill('#mcOn #onEm', email); await p.fill('#mcOn #onPw', PASS); await p.click('#mcOn .btn:has-text("Entrar")');
-  /* espera a que también aparezca el nombre de usuario (el perfil se crea justo después de entrar) */
-  await espera(p, () => window.MCNube.sesion() && /usuario @/.test(document.querySelector('#mcOn').textContent));
+  await p.click('#miH .usr'); await p.waitForSelector('#mcCta #cEm');   // 12.17: pantalla Iniciar sesión (ícono de persona del inicio)
+  await p.fill('#mcCta #cEm', email); await p.fill('#mcCta #cPw', PASS); await p.click('#mcCta .cbtn:has-text("Iniciar Sesión")');
+  /* espera Mi cuenta (el perfil se crea justo después de entrar) */
+  await espera(p, () => window.MCNube.sesion() && document.getElementById('mcCta') && document.getElementById('mcCta').className === 'cv-cuenta');
+  await p.evaluate(() => MCCuenta.cerrar());
   return p.evaluate(async () => (await MCNube.miPerfil(true)) || null);
 }
 const A = await nuevo('A'), B = await nuevo('B');

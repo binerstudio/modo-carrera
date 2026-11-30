@@ -14,7 +14,10 @@ const C = window.MC_NUBE_CONFIG || {}, LS = window.localStorage;
 const KS = 'mc_nube_sesion', KM = 'mc_nube_meta', PFX = 'mc_career_v7_', IDX = 'mc_index_v7';
 const J = (k, d) => { try { const v = JSON.parse(LS.getItem(k)); return v == null ? d : v } catch (e) { return d } };
 const W = (k, v) => { try { LS.setItem(k, JSON.stringify(v)); return true } catch (e) { return false } };
-let ses = J(KS, null), perfil = null; const oyentes = [];
+/* 12.17 · "Recordarme": si no se marca, la sesión vive solo mientras esté abierto el navegador (sessionStorage) */
+const SS = (() => { try { return window.sessionStorage } catch (e) { return null } })();
+const recordar = () => LS.getItem('mc_nube_recordar') !== '0';
+let ses = J(KS, null) || (SS ? (() => { try { return JSON.parse(SS.getItem(KS)) } catch (e) { return null } })() : null), perfil = null; const oyentes = [];
 const enLinea = () => navigator.onLine !== false;
 const configurado = () => !!(C.url && C.clave);
 function avisar() { oyentes.forEach(f => { try { f() } catch (e) { } }) }
@@ -38,9 +41,10 @@ async function http(url, opt, ms) {
 }
 const H = auth => { const h = { apikey: C.clave, 'Content-Type': 'application/json' }; if (auth && ses && ses.access_token) h.Authorization = 'Bearer ' + ses.access_token; return h };
 function guardarSes(d) {
-  if (!d || !d.access_token) { ses = null; try { LS.removeItem(KS) } catch (e) { } }
+  if (!d || !d.access_token) { ses = null; try { LS.removeItem(KS); if (SS) SS.removeItem(KS) } catch (e) { } }
   else { ses = { access_token: d.access_token, refresh_token: d.refresh_token, expires_at: d.expires_at || (Math.floor(Date.now() / 1000) + (+d.expires_in || 3600)),
-    user: d.user ? { id: d.user.id, email: d.user.email, usuario: (d.user.user_metadata || {}).usuario || null } : (ses && ses.user) }; W(KS, ses) }
+    user: d.user ? { id: d.user.id, email: d.user.email, usuario: (d.user.user_metadata || {}).usuario || null, creado: d.user.created_at || null } : (ses && ses.user) };
+    if (recordar()) { W(KS, ses); try { SS && SS.removeItem(KS) } catch (e) { } } else { try { LS.removeItem(KS); SS && SS.setItem(KS, JSON.stringify(ses)) } catch (e) { } } }
   perfil = null; avisar();
 }
 async function token() {
@@ -66,7 +70,7 @@ async function registrar(email, pass, usuario) {
   if (d && d.access_token) { guardarSes(d); await asegurarPerfil(); return { entro: true } }
   return { confirmar: true };
 }
-async function entrar(email, pass) { guardarSes(await http(C.url + '/auth/v1/token?grant_type=password', { method: 'POST', headers: H(false), body: JSON.stringify({ email, password: pass }) })); await asegurarPerfil().catch(() => null); return true }
+async function entrar(email, pass, rec) { if (rec != null) try { LS.setItem('mc_nube_recordar', rec ? '1' : '0') } catch (e) { } guardarSes(await http(C.url + '/auth/v1/token?grant_type=password', { method: 'POST', headers: H(false), body: JSON.stringify({ email, password: pass }) })); await asegurarPerfil().catch(() => null); return true }
 async function salir() { try { if (ses) await http(C.url + '/auth/v1/logout', { method: 'POST', headers: H(true) }, 6000) } catch (e) { } guardarSes(null) }
 async function recuperar(email) { await http(C.url + '/auth/v1/recover?redirect_to=' + encodeURIComponent(volver()), { method: 'POST', headers: H(false), body: JSON.stringify({ email }) }); return true }
 async function nuevaClave(pass) { await api('/auth/v1/user', { method: 'PUT', body: JSON.stringify({ password: pass }) }); return true }
@@ -82,7 +86,7 @@ async function procesarRetorno() {
 }
 async function miPerfil(forzar) {
   if (!ses) return null; if (perfil && !forzar) return perfil;
-  const r = await rest('perfiles', 'select=id,usuario&id=eq.' + ses.user.id); perfil = r && r[0] || null; return perfil;
+  const r = await rest('perfiles', 'select=id,usuario,pais,avatar,creado&id=eq.' + ses.user.id); perfil = r && r[0] || null; return perfil;
 }
 async function asegurarPerfil() { const p = await miPerfil(true); if (p) return p; const u = ses && ses.user && ses.user.usuario; if (u && USR.test(u)) { try { return await crearPerfil(u) } catch (e) { } } return null }
 async function crearPerfil(usuario) {
@@ -155,7 +159,9 @@ async function borrarNube(id) { await rest('guardados', 'carrera=eq.' + encodeUR
 
 /* ---------- sincronización automática (solo con sesión y conexión) ---------- */
 let tSync = null, preguntado = new Set();
-function programar(id, ms) { if (!ses || !id) return; clearTimeout(tSync); tSync = setTimeout(() => sincronizar(id).catch(() => null), ms == null ? 20000 : ms) }
+/* 12.17: la sincronización automática se puede apagar (Guardado en la nube) */
+const auto = () => LS.getItem('mc_nube_auto') !== '0';
+function programar(id, ms) { if (!ses || !id || !auto()) return; clearTimeout(tSync); tSync = setTimeout(() => sincronizar(id).catch(() => null), ms == null ? 20000 : ms) }
 async function sincronizar(id) {
   if (!ses || !enLinea() || !id || !local(id)) return null;
   const r = await subir(id);
@@ -191,9 +197,37 @@ window.addEventListener('load', () => {
   else if (ses) setTimeout(() => { try { if (typeof career !== 'undefined' && career && career.id) programar(career.id, 0) } catch (e) { } }, 6000);
 });
 
+/* ---------- 12.17 · pantallas de cuenta ---------- */
+const urlAvatar = p => p ? C.url + '/storage/v1/object/public/' + p.split('/').map(encodeURIComponent).join('/') : '';
+async function actualizarPerfil(campos) { const r = await rest('perfiles', 'id=eq.' + ses.user.id, { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify(campos) }); perfil = r && r[0] || perfil; avisar(); return perfil }
+/* foto: el juego la achica a 256 px (webp) y la sube a la carpeta propia del usuario en Storage (avatares/<id>/...) */
+async function subirAvatar(blob, tipo) {
+  await token(); const ext = /png/.test(tipo) ? 'png' : /jpe?g/.test(tipo) ? 'jpg' : 'webp', nombre = 'foto-' + Date.now().toString(36) + '.' + ext, ruta = ses.user.id + '/' + nombre;
+  const r = await fetch(C.url + '/storage/v1/object/avatares/' + ruta, { method: 'POST', headers: { apikey: C.clave, Authorization: 'Bearer ' + ses.access_token, 'Content-Type': tipo || 'image/webp', 'x-upsert': 'true' }, body: blob });
+  if (!r.ok) { let m = 'No se pudo subir la foto (' + r.status + ')'; try { const d = await r.json(); m = traducir(d.message || d.error || m) } catch (e) { } throw new Error(m) }
+  const viejo = perfil && perfil.avatar; await actualizarPerfil({ avatar: 'avatares/' + ruta });
+  if (viejo) borrarArchivo(viejo).catch(() => null); return perfil;
+}
+async function borrarArchivo(path) { await token(); const p = String(path).replace(/^avatares\//, ''); const r = await fetch(C.url + '/storage/v1/object/avatares/' + p, { method: 'DELETE', headers: { apikey: C.clave, Authorization: 'Bearer ' + ses.access_token } }); return r.ok }
+async function cambiarEmail(email) { await api('/auth/v1/user?redirect_to=' + encodeURIComponent(volver()), { method: 'PUT', body: JSON.stringify({ email }) }); return true }
+async function borrarCuenta() { try { const p = await miPerfil(true); if (p && p.avatar) await borrarArchivo(p.avatar) } catch (e) { } await rpc('borrar_mi_cuenta', {}); guardarSes(null); return true }
+async function renombrarNube(id, nombre) { await rest('guardados', 'carrera=eq.' + encodeURIComponent(id), { method: 'PATCH', body: JSON.stringify({ nombre: String(nombre).slice(0, 60) }) }); return true }
+async function ajustesNube() { const r = await rest('cuenta_ajustes', 'select=ajustes,actualizado'); return r && r[0] || null }
+async function guardarAjustesNube(a) { await rest('cuenta_ajustes', 'on_conflict=usuario', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates' }, body: JSON.stringify({ usuario: ses.user.id, ajustes: a, actualizado: new Date().toISOString() }) }); return true }
+async function logrosNube() { return rest('logros', 'select=logro,fecha') }
+async function subirLogros(L) { if (!L.length) return true; await rest('logros', 'on_conflict=usuario,logro', { method: 'POST', headers: { Prefer: 'resolution=ignore-duplicates' }, body: JSON.stringify(L.map(x => ({ usuario: ses.user.id, logro: x.logro, fecha: new Date(x.fecha).toISOString() }))) }); return true }
+async function estadisticasOnline() { return rpc('mis_estadisticas_online', {}) }
+async function amigos() { return rest('amistades', 'select=de,para,estado&estado=eq.aceptada') }
+/* proveedores activos en el servidor (Google, Apple): si no están, los botones dicen "Próximamente" */
+let prov = null;
+async function proveedores() { if (prov) return prov; try { const d = await http(C.url + '/auth/v1/settings', { headers: H(false) }, 8000); prov = (d && d.external) || {} } catch (e) { prov = {} } return prov }
+function oauth(p) { location.href = C.url + '/auth/v1/authorize?provider=' + encodeURIComponent(p) + '&redirect_to=' + encodeURIComponent(volver()) }
+
 window.MCNube = {
+  urlAvatar, actualizarPerfil, subirAvatar, borrarArchivo, cambiarEmail, borrarCuenta, renombrarNube, ajustesNube, guardarAjustesNube, logrosNube, subirLogros, estadisticasOnline, amigos, proveedores, oauth,
+  auto, setAuto: v => { try { LS.setItem('mc_nube_auto', v ? '1' : '0') } catch (e) { } }, recordar,
   config: C, configurado, enLinea, sesion: () => ses, usuario: () => ses && ses.user, alCambiar: f => oyentes.push(f),
-  registrar, entrar, salir, recuperar, nuevaClave, google, procesarRetorno, usuarioLibre, miPerfil, crearPerfil,
+  registrar, entrar, salir, recuperar, nuevaClave, google, procesarRetorno, usuarioLibre, miPerfil, crearPerfil, asegurarPerfil,
   rest, rpc, fn, comprimir, descomprimir, enLaNube, estadoNube, clasificar, subir, bajar, borrarNube, sincronizar, preguntar, metas, local, _guardarSes: guardarSes
 };
 })();

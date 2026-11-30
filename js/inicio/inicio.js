@@ -72,7 +72,7 @@ function build() {
    <div class="top">
     <button class="usr${ses ? ' on' : ''}" onclick="MCInicio.cuenta()" aria-label="Cuenta" title="Cuenta: sesión, nube y amigos">${I.persona}</button>
     <a class="logo" onclick="go('home')" aria-label="Modo Carrera"><span class="arco"></span><span class="cr">${I.corona}</span><b>MODO</b><b>CARRERA</b><small>MANAGER DE FÚTBOL</small></a>
-    <button class="cfg" onclick="go('more')" aria-label="Configuración" title="Configuración">${I.engranaje}</button>
+    <button class="cfg" onclick="MCInicio.ajustes()" aria-label="Ajustes" title="Ajustes">${I.engranaje}</button>
    </div>
    <div class="txt">${m.escudo ? `<span class="esc">${I.escudoMundo}</span>` : ''}<div>
     <h1><span>${m.t1}</span><span class="${m.t2oro ? 'oro' : ''}">${m.t2}${m.wifi ? `<i class="wf">${I.wifi}</i>` : ''}</span></h1>
@@ -122,7 +122,9 @@ const API = window.MCInicio = {
   modo(k) { if (!MODOS[k]) return; modo = k; try { localStorage.setItem(KM, k) } catch (e) { } build() },
   cargar() { (ACC[modo] || ACC.carrera).cargar() },
   nueva() { (ACC[modo] || ACC.carrera).nueva() },
-  cuenta() { if (window.MCOnline) MCOnline.abrir('cuenta', { cuenta: true }); else toast('La cuenta no está disponible en esta versión') },
+  /* 12.17: persona → Iniciar sesión (sin sesión) o Mi cuenta; engranaje → Ajustes (js/cuenta/cuenta.js) */
+  cuenta() { if (window.MCCuenta) MCCuenta.abrir(); else if (window.MCOnline) MCOnline.abrir('cuenta', { cuenta: true }); else toast('La cuenta no está disponible en esta versión') },
+  ajustes() { if (window.MCCuenta) MCCuenta.abrir('ajustes'); else go('more') },
   verTodas() { if (window.mc10OpenFinder) mc10OpenFinder(); else go('newcareer') },
   liga(p) { if (window.selectHomeLeague) selectHomeLeague(p); else go('newcareer') }
 };

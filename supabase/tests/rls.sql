@@ -94,6 +94,38 @@ begin
   select presupuesto into pres from public.comp_miembros where competencia = comp and usuario = a; if pres = 23 then ok := ok + 1; else mal := mal || ('presupuesto de A: ' || pres); end if;
   execute 'reset role';
 
+  -- ===== 12.17 · cuenta: perfil (país y foto), ajustes, logros, fotos, estadísticas online y borrado =====
+  perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true); execute 'set local role authenticated';
+  update public.perfiles set pais = 'Argentina', avatar = 'avatares/' || a || '/foto.webp' where id = a; get diagnostics n = row_count; if n = 1 then ok := ok + 1; else mal := mal || 'A no pudo guardar país y foto'::text; end if;
+  update public.perfiles set pais = 'Hackeado' where id = b; get diagnostics n = row_count; if n = 0 then ok := ok + 1; else mal := mal || 'A cambió el perfil de B'::text; end if;
+  begin update public.perfiles set avatar = 'avatares/' || b || '/../x' where id = a; mal := mal || 'aceptó una ruta de foto inválida'::text; exception when others then ok := ok + 1; end;
+  insert into public.cuenta_ajustes (ajustes) values ('{"tema":"dorado"}'); ok := ok + 1;
+  insert into public.logros (logro) values ('campeon_liga'), ('cuenta'); ok := ok + 1;
+  begin insert into public.logros (usuario, logro) values (b, 'campeon_liga'); mal := mal || 'A creó un logro a nombre de B'::text; exception when others then ok := ok + 1; end;
+  begin insert into public.cuenta_ajustes (usuario, ajustes) values (b, '{}'); mal := mal || 'A creó ajustes a nombre de B'::text; exception when others then ok := ok + 1; end;
+  begin insert into public.logros (logro) values ('MAL logro!'); mal := mal || 'aceptó un logro con nombre inválido'::text; exception when others then ok := ok + 1; end;
+  insert into storage.objects (bucket_id, name, owner_id) values ('avatares', a || '/foto.webp', a::text); ok := ok + 1;
+  begin insert into storage.objects (bucket_id, name, owner_id) values ('avatares', b || '/foto.webp', a::text); mal := mal || 'A subió una foto en la carpeta de B'::text; exception when others then ok := ok + 1; end;
+  r := public.mis_estadisticas_online(); if (r ->> 'partidas') is not null and (r ->> 'amigos')::int >= 0 then ok := ok + 1; else mal := mal || ('estadísticas online raras: ' || coalesce(r::text, 'null')); end if;
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', b, 'role', 'authenticated')::text, true); execute 'set local role authenticated';
+  select count(*) into n from public.logros; if n = 0 then ok := ok + 1; else mal := mal || 'B ve los logros de A'::text; end if;
+  select count(*) into n from public.cuenta_ajustes; if n = 0 then ok := ok + 1; else mal := mal || 'B ve los ajustes de A'::text; end if;
+  update public.logros set fecha = now() where usuario = a; get diagnostics n = row_count; if n = 0 then ok := ok + 1; else mal := mal || 'B cambió logros de A'::text; end if;
+  delete from public.cuenta_ajustes; get diagnostics n = row_count; if n = 0 then ok := ok + 1; else mal := mal || 'B borró ajustes de A'::text; end if;
+  select count(*) into n from storage.objects where bucket_id = 'avatares'; if n = 0 then ok := ok + 1; else mal := mal || 'B lista las fotos de A'::text; end if;
+  update storage.objects set name = name where bucket_id = 'avatares'; get diagnostics n = row_count; if n = 0 then ok := ok + 1; else mal := mal || 'B modificó la foto de A'::text; end if;
+  select pais into t from public.perfiles where id = a; if t = 'Argentina' then ok := ok + 1; else mal := mal || 'B no ve el país público de A'::text; end if;
+  execute 'reset role';
+  -- borrar la cuenta: como C (sin datos importantes) borra todo lo suyo en cascada
+  perform set_config('request.jwt.claims', json_build_object('sub', c, 'role', 'authenticated')::text, true); execute 'set local role authenticated';
+  insert into public.logros (logro) values ('cuenta');
+  perform public.borrar_mi_cuenta();
+  execute 'reset role';
+  select count(*) into n from auth.users where id = c; if n = 0 then ok := ok + 1; else mal := mal || 'borrar_mi_cuenta no borró el usuario'::text; end if;
+  select count(*) into n from public.logros where usuario = c; if n = 0 then ok := ok + 1; else mal := mal || 'quedaron logros de la cuenta borrada'::text; end if;
+  select count(*) into n from public.perfiles where id = c; if n = 0 then ok := ok + 1; else mal := mal || 'quedó el perfil de la cuenta borrada'::text; end if;
+
   -- ===== anónimo (sin cuenta) =====
   perform set_config('request.jwt.claims', '{"role":"anon"}', true); execute 'set local role anon';
   begin select count(*) into n from public.perfiles; mal := mal || 'anon lee perfiles'::text; exception when others then ok := ok + 1; end;
@@ -101,6 +133,10 @@ begin
   begin select count(*) into n from public.competencias; mal := mal || 'anon lee competencias'::text; exception when others then ok := ok + 1; end;
   begin r := public.crear_competencia('{}'::jsonb); mal := mal || 'anon creó una competencia'::text; exception when others then ok := ok + 1; end;
   if public.usuario_libre('prueba_rls_zz') then ok := ok + 1; else mal := mal || 'anon no puede preguntar si un usuario está libre'::text; end if;
+  begin select count(*) into n from public.logros; mal := mal || 'anon lee logros'::text; exception when others then ok := ok + 1; end;
+  begin select count(*) into n from public.cuenta_ajustes; mal := mal || 'anon lee ajustes'::text; exception when others then ok := ok + 1; end;
+  begin perform public.borrar_mi_cuenta(); mal := mal || 'anon llamó a borrar_mi_cuenta'::text; exception when others then ok := ok + 1; end;
+  begin insert into storage.objects (bucket_id, name) values ('avatares', a || '/anon.webp'); mal := mal || 'anon subió una foto'::text; exception when others then ok := ok + 1; end;
   execute 'reset role';
 
   if array_length(mal, 1) is null then raise exception 'RLS_OK %/%', ok, ok;

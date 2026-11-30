@@ -64,6 +64,8 @@ jobs:
         run: node tests/zona-torneo.mjs http://localhost:8080/index.html
       - name: Actualización automática (el service worker sirve la versión nueva apenas se publica, sin borrar nada)
         run: node tests/actualizacion-sw.mjs
+      - name: Pantallas de cuenta (crear cuenta, entrar y salir, recuperar, foto, perfil, nube, estadísticas reales, logros, ajustes, ningún botón muerto, capturas comparadas)
+        run: node tests/cuenta.mjs http://localhost:8080/index.html
       - name: Carrera guardada con la 12.2.2 se abre con esta versión y pasa al v3
         run: node tests/actualizacion.mjs http://localhost:8081/app/index.html /tmp/srvroot/app "$PWD/_base" "$PWD" 12.2.2
       - name: Carreras guardadas con la 12.6.0 (v1, v2 y v3) se abren con esta versión y pasan al v3
