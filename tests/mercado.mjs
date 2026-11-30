@@ -97,11 +97,12 @@ const R = await page.evaluate(() => {
 /* ---- 2/3) cierres de temporada: las cuotas y los bonos se pagan en la temporada correcta ---- */
 const cierres = [];
 for (let t = 0; t < 3; t++) {
-  const x = await page.evaluate(nombre => {
+  const x = await page.evaluate(async nombre => {
     const P = career.players.find(p => p.name === nombre);
     if (P && career.season === career.e5.bonos.find(b => b.tipo === 'goles').desde + 1) P.goals = 5;   // el bono de goles se cumple recién en la 2ª temporada
     const s = career.season, b0 = career.budget, pend = career.e5.pagos.filter(p => p.estado === 'pendiente' && p.dir < 0 && p.jug === nombre).map(p => ({ d: p.d, m: p.m }));
-    mcNewSeason();
+    /* si las ligas del mundo (se bajan por demanda) todavía no llegaron, el cierre las espera: se espera a que termine */
+    const fin = mcNewSeason(); if (fin && typeof fin.then === 'function') await fin;
     const pag = career.e5.pagos.filter(p => p.jug === nombre && p.estado === 'pagado' && p.sp === s).map(p => ({ t: p.t, d: p.d, m: p.m }));
     return { cierre: s, pendientesAntes: pend, pagadosEnEsteCierre: pag, bonos: career.e5.bonos.filter(b => b.jug === nombre).map(b => ({ tipo: b.tipo, estado: b.estado, sp: b.sp || null })), ultimo: career.e5.ultimoCierre, budgetAntes: b0, budgetDespues: career.budget };
   }, R.compra.jugador);

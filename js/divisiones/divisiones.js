@@ -237,7 +237,9 @@ function sync(c){apply(c);setActivo(c?R.paisDe(c.country):'')}
 /* cierre de temporada: antes de resolver ascensos y descensos tienen que estar todas las ligas (se esperan si faltan) */
 const oNew=window.mcNewSeason;
 if(oNew)window.mcNewSeason=function(){const self=this,args=arguments;if(!R.pendientes().length)return oNew.apply(self,args);
- try{window.xToast&&xToast('Cargando las ligas del mundo…')}catch(e){}R.cargarTodo().then(()=>oNew.apply(self,args))};
+ try{window.xToast&&xToast('Cargando las ligas del mundo…')}catch(e){}
+ /* 12.13: devuelve la promesa, así quien cierra la temporada puede esperar a que termine */
+ return R.cargarTodo().then(()=>oNew.apply(self,args))};
 /* precarga en segundo plano, después de que la página ya se ve (no demora la apertura) */
 window.addEventListener('load',()=>setTimeout(()=>{try{R.cargarTodo()}catch(e){}},4000));
 const oAct=window.mcActivate;
