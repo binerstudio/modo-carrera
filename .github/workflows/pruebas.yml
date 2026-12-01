@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    timeout-minutes: 60
+    timeout-minutes: 85
     env:
       A_MANO: ${{ github.event_name == 'workflow_dispatch' }}
     steps:
@@ -70,6 +70,8 @@ jobs:
         run: node tests/ligas.mjs http://localhost:8080/index.html
       - name: 12.19 · pantallas en celular y computadora (390, 430, 1280, 1440 y 1920 px; inicio, cuenta, torneos, partido y todo el online; nada gigante, nada diminuto, nada afuera; capturas)
         run: node tests/escritorio.mjs http://localhost:8080/index.html
+      - name: 12.19 · el partido del torneo y de la liga online es el MISMO del modo carrera (cancha 2D, 4 cámaras, menú; en vivo hasta el 90; resultado guardado / igual al del servidor; capturas lado a lado)
+        run: node tests/partido-igual.mjs http://localhost:8080/index.html
       - name: 12.19 · revisión del partido v3 de punta a punta (saltos, superposiciones, pelota al pie, arqueros, festejos)
         run: node tests/v3-revision.mjs 6
       - name: Carrera guardada con la 12.2.2 se abre con esta versión y pasa al v3

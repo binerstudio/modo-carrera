@@ -254,16 +254,6 @@
 #mcTor .zrg.t{flex-direction:row;align-items:center;justify-content:space-between}
 #mcTor .zrg .sw{position:relative;width:56px;height:32px;min-height:32px;border-radius:16px;border:0;background:#3a4a66;padding:0}#mcTor .zrg .sw i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .15s}#mcTor .zrg .sw.on{background:var(--oro)}#mcTor .zrg .sw.on i{left:27px}
 /* visor del partido (cinta v3) */
-#mcTor .zvisor{position:fixed;inset:0;z-index:20;background:#04080f;display:flex;flex-direction:column}
-#mcTor .zvtop{display:grid;grid-template-columns:1fr auto 1fr auto;align-items:center;gap:10px;height:58px;padding:0 12px;background:#0a1428;border-bottom:1px solid #1d2c48}
-#mcTor .zvtop .tm{display:flex;align-items:center;gap:8px;min-width:0}#mcTor .zvtop .tm.r{justify-content:flex-end}#mcTor .zvtop .tm b{font:700 17px var(--ff);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-#mcTor .zvtop .mk{font:800 26px var(--ff);padding:0 12px;border:2px solid var(--oro2);border-radius:10px}#mcTor .zvtop .mn{font:700 16px var(--ff);color:var(--oro2);min-width:52px;text-align:right}
-#mcTor .zvisor canvas{flex:1;width:100%;min-height:0;display:block}
-#mcTor .zvbt{display:flex;justify-content:center;gap:10px;padding:10px;background:#0a1428}
-#mcTor .zvbt button{height:46px;padding:0 18px;border-radius:23px;border:1.5px solid var(--oro2);background:none;font:700 17px var(--ff);color:#fff}
-#mcTor .zvfin:empty{display:none}#mcTor .zvfin{position:absolute;inset:0;display:grid;place-items:center;background:rgba(3,7,16,.78)}
-#mcTor .zvfin>div{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:20px}#mcTor .zvfin small{font:700 18px var(--ff);color:var(--oro2);letter-spacing:.2em;text-transform:uppercase}
-#mcTor .zvfin b{font:800 34px/1.1 var(--ff)}#mcTor .zvfin button{display:inline-flex;align-items:center;gap:10px;height:58px;padding:0 28px;border-radius:29px;border:0;background:var(--oro);color:#160f02;font:800 22px var(--ff)}#mcTor .zvfin button svg{width:24px;height:24px}
 #mcTor .zcarga{position:fixed;inset:0;z-index:25;display:grid;place-items:center;background:rgba(3,7,16,.7)}#mcTor .zcarga>div{display:flex;align-items:center;gap:14px;font:700 20px var(--ff);background:#101c32;border:1.5px solid var(--oro2);border-radius:16px;padding:18px 24px}
 #mcTor .zcarga i{width:26px;height:26px;border-radius:50%;border:3px solid #33476a;border-top-color:var(--oro2);animation:zgira .8s linear infinite}@keyframes zgira{to{transform:rotate(360deg)}}
 #mcTor .ztoast,.ztoast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:30;background:#101c32;border:1.5px solid var(--oro2,#f3c84b);color:#fff;border-radius:14px;padding:12px 18px;font:600 16px 'Barlow Semi Condensed',Arial;box-shadow:0 8px 24px rgba(0,0,0,.5);max-width:90vw}
@@ -305,4 +295,3 @@
 @media (max-width:370px){#mcTor .ztabs button span{font-size:13px}#mcTor .zres span.fm{display:none}#mcTor .zht h1{font-size:27px}}
 #mcTor .tmenu button.gd{border-color:var(--oro2);background:var(--oro);color:#160f02;align-items:center}
 
-#mcTor.visorsolo{background:transparent;overflow:hidden;z-index:9500}

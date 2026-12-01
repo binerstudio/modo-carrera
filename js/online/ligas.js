@@ -486,10 +486,8 @@ function previa() { const c = D.liga; if (!c) return '<div class="lvac">Cargando
   return `${cabezaOnline('Jugar mi partido', 'Jornada ' + (c.fecha + 1) + ' · ' + esc(c.nombre))}
   <div class="lmio grande">${badge(mio.h, 56)}<b>${esc(mio.h)}</b><span class="vs">VS</span><b>${esc(mio.a)}</b>${badge(mio.a, 56)}</div>
   <div class="lcard"><div class="lct">${IC.camiseta}<b>Tu equipo</b><small>${esc(a.tactica.formacion)} · ${esc(a.tactica.estilo)} (cambialo en Plantilla)</small></div><button class="lbtn2 ancho" onclick="MCLigas._tabDesdePrevia('plantilla')"><span>Editar alineación y táctica</span>${IC.der}</button></div>
-  <div class="lcard"><div class="lct">${IC.play}<b>¿Cómo querés ver el partido?</b><em class="lvivo">Motor v3</em></div>
-   ${op('completo', '▶ Partido completo', 'Lo ves en la cancha; lo que no tiene peligro pasa rápido.')}${v.modo === 'completo' ? `<label class="lrng"><span>Duración <b>${v.min} min</b></span><input type="range" min="3" max="15" value="${v.min}" onchange="MCLigas._min(+this.value)" aria-label="Duración"></label>` : ''}
-   ${op('mejores', '⭐ Mejores jugadas', 'Se simula entero y ves solo lo mejor.')}${op('simular', '⏭ Simular partido', 'Directo al resultado.')}
-   <p class="lnota">El resultado lo calcula el servidor con una semilla secreta: después tu juego lo vuelve a simular igual para mostrártelo. Si tu rival es otro usuario, se juega cuando los dos mandaron la alineación (o se simula al vencer el plazo).</p></div>
+  <div class="lcard"><div class="lct">${IC.play}<b>El partido</b><em class="lvivo">Motor v3</em></div>
+   <p class="lnota">Se juega en la misma pantalla del partido del modo carrera: cancha 2D, cámaras TV / Seguimiento / Cenital / Táctica, velocidades y el menú <b>Partido completo / Mejores jugadas / Simular partido</b>. El resultado lo calcula el servidor con una semilla secreta y tu juego lo juega en vivo igual. Si tu rival es otro usuario, se juega cuando los dos mandaron la alineación (o se simula al vencer el plazo).</p></div>
   <button class="lbtn grande" onclick="MCLigas._jugar()">${IC.play}<span>JUGAR</span></button>` }
 
 /* ---------- gestionar (administrador) ---------- */
@@ -553,7 +551,7 @@ function hoja() { const k = V.hoja, c = D.liga, B = (t, body) => `<div class="lh
   if (k === 'partido') { const p = V.partido; if (!p) return ''; const ev = (p.eventos || []).filter(e => e.t === 'gol' || e.t === 'roja');
     return B(`${p.local} ${p.gl} - ${p.gv} ${p.visitante}`, `<div class="lres">${ev.map(e => `<p>${e.t === 'gol' ? IC.pelota : '<i class="lroja"></i>'}<b>${esc(e.mt || e.m)}'</b> ${esc(e.j || '')} <small>(${esc(e.s === 'o' ? p.local : p.visitante)})</small></p>`).join('') || '<p class="lnota">Sin goles.</p>'}</div>
      <p class="lnota">${(p.stats || {}).motor === 'v3' ? 'Jugado con el motor v3' : 'Simulado con el motor v2'} · semilla publicada: cualquiera puede volver a simularlo y comprobarlo.</p>
-     ${(p.equipos || {}).motor === 'v3' ? `<button class="ok" onclick="MCLigas._repetir()"><b>Ver mejores jugadas</b><small>Se vuelve a simular igual en tu juego</small></button>` : ''}`) }
+     ${(p.equipos || {}).motor === 'v3' ? `<button class="ok" onclick="MCLigas._repetir()"><b>Ver el partido</b><small>En la pantalla del partido: completo, mejores jugadas o simulado</small></button>` : ''}`) }
   return '' }
 
 /* ---------- acciones ---------- */
@@ -561,7 +559,7 @@ const recargar = async () => { if (V.id) await cargarLiga(V.id); render() };
 const vozRPC = async (t, fn, args, ok) => { try { const r = await ocupado(t, () => N().rpc(fn, args)); if (ok) toast(ok); await recargar(); return r } catch (e) { fallo(e) } };
 const avisoOferta = r => { if (!r) return; toast(r.estado === 'aceptada' ? '✅ Trato cerrado' + (r.monto ? ' por ' + mon(r.monto) : '') : r.estado === 'contraoferta' ? '↔ Te piden ' + mon(r.monto) + ': respondé en Mis ofertas' : r.estado === 'pendiente' ? 'Oferta enviada: la decide el otro participante' : '✕ Rechazada: ' + (r.motivo || '')) };
 window.MCLigas = {
-  abrir, cerrar, _mundo: () => MUNDO, _estado: () => V, _datos: () => D, _rt: () => RT ? { unido: RT.unido, eventos: RT.eventos, cerrado: !!RT.cerrado, error: RT.error } : null, _descDe: () => descDe(V.f),
+  abrir, cerrar, _verPartidoV3: p => mostrarV3(p, { modo: 'completo' }), _mundo: () => MUNDO, _estado: () => V, _datos: () => D, _rt: () => RT ? { unido: RT.unido, eventos: RT.eventos, cerrado: !!RT.cerrado, error: RT.error } : null, _descDe: () => descDe(V.f),
   _atras: atras, _ir: p => ir(p), _reintentar: () => { V.err = ''; cargar() }, _hoja(k) { V.hoja = k; render() },
   _v(k, v, r) { V[k] = v; if (r === 1) render(); else if (r === 2) { render(); const i = document.querySelector('#mcLig .lbus input'); if (i) { i.focus(); i.setSelectionRange(v.length, v.length) } } },
   _crear() { nuevoForm(); ir('crear') },
@@ -632,7 +630,7 @@ window.MCLigas = {
       if (r.estado === 'esperando') { toast('Alineación enviada: se juega cuando tu rival mande la suya (o al vencer el plazo)'); V.p = 'liga'; V.tab = 'resumen'; await recargar(); return }
       if (r.estado !== 'jugado' || !r.partido) { toast(r.motivo || 'Sin partido'); V.p = 'liga'; await recargar(); return }
       V.p = 'liga'; V.tab = 'resumen'; await recargar();
-      if (v.modo === 'simular' || !(r.partido.equipos || {}).motor) { V.partido = r.partido; V.hoja = 'partido'; render(); return }
+      if (!(r.partido.equipos || {}).motor) { V.partido = r.partido; V.hoja = 'partido'; render(); return }
       await mostrarV3(r.partido, v) } catch (e) { fallo(e) } },
   _verPartido(f, h, a) { const p = D.liga.partidos.find(x => x.fecha === f && x.local === h && x.visitante === a); if (!p) return; V.partido = p; V.hoja = 'partido'; render() },
   async _repetir() { const p = V.partido; V.hoja = null; render(); await mostrarV3(p, { modo: 'mejores' }) },
@@ -663,13 +661,21 @@ window.MCLigas = {
   async _borrar() { if (((document.getElementById('lBor') || {}).value || '').trim().toUpperCase() !== 'BORRAR') return toast('Escribí BORRAR para confirmar'); V.hoja = null;
     try { await ocupado('Borrando…', () => N().rpc('borrar_liga', { p_comp: V.id })); toast('Liga borrada'); pararRT(); V.pila = []; V.p = 'principal'; V.id = null; D = {}; render(); cargar() } catch (e) { fallo(e) } }
 };
-/* el partido del usuario: se vuelve a simular con la cinta (misma semilla y equipos que usó el servidor) y se muestra */
+/* 12.19 · el partido del usuario se juega en la MISMA pantalla del partido del modo carrera (js/partido2d/partido-aparte.js:
+   cancha 2D, cámaras, velocidades y el menú Partido completo / Mejores jugadas / Simular). Se juega en vivo con los equipos,
+   la semilla y la matemática determinista del servidor: es exactamente el partido que jugó el servidor. */
 async function mostrarV3(p, v) {
-  const nu = await nucleo(); let r = null;
-  await ocupado('Armando el partido en la cancha…', async () => { await new Promise(res => setTimeout(res, 30)); r = nu.jugarEquiposV3(p.equipos.local, p.equipos.visitante, p.semilla, p.neutral, true) });
-  const igual = r && r.h === p.gl && r.a === p.gv; V.verificado = igual;
-  if (!igual || !window.MCVisorV3) { V.partido = p; V.hoja = 'partido'; render(); if (!igual) toast('No se pudo verificar el partido en este dispositivo: se muestra el resultado del servidor'); return }
-  MCVisorV3.abrir(r, p.local, p.visitante, { modo: v.modo === 'completo' ? 'completo' : 'mejores', min: v.min || 3, tipos: v.tipos, alFin: () => { V.partido = p; V.hoja = 'partido'; render() } });
+  const ver = () => { V.partido = p; V.hoja = 'partido'; render() };
+  if (!window.MCPartido || !p.equipos || !p.equipos.local || !p.semilla) { ver(); return }
+  const mc = D.miClub, propio = mc === p.visitante ? 'visitante' : 'local', c = D.liga || {};
+  const ok = MCPartido.jugar({ local: p.local, visitante: p.visitante, propio, plantel: { local: p.equipos.local.players, visitante: p.equipos.visitante.players },
+    tactica: { local: p.equipos.local.tac, visitante: p.equipos.visitante.tac }, neutral: !!p.neutral,
+    forzar: { semilla: p.semilla, equipos: { local: p.equipos.local, visitante: p.equipos.visitante }, neutral: !!p.neutral },
+    titulo: c.nombre || 'Liga online', competicion: c.nombre || 'Liga online', volver: 'Volver a la liga',
+    alTerminar: res => { V.verificado = !!(res && res.gl === p.gl && res.gv === p.gv); V.ultimoVivo = res ? { gl: res.gl, gv: res.gv, minuto: res.minuto } : null;
+      if (res && !V.verificado) toast('El partido en tu juego no coincidió con el del servidor: vale el del servidor'); ver() } });
+  if (!ok) { ver(); return }
+  setTimeout(() => { try { if (v && v.modo && window.mcVerPartido) mcVerPartido() } catch (e) { } }, 150);
 }
 /* link de invitación: ?unirse=CODIGO abre "Unirse" con el código cargado (pide sesión si hace falta) */
 const alCargar = f => document.readyState === 'complete' ? setTimeout(f, 0) : window.addEventListener('load', f);   // 12.19: este archivo se carga cuando se usa (puede llegar después del load)

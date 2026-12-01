@@ -1,4 +1,42 @@
-# MODO CARRERA 12.19.0 · Arreglos del online y de la vista en computadora
+# MODO CARRERA 12.19.1 · Arreglos del online y de la vista en computadora
+
+## 12.19.1 · URGENTE: el partido del torneo y del online es el del modo carrera
+
+**Qué pasaba (el video):** el torneo personalizado abría un visor propio de la cinta del v3: una cancha con puntitos numerados, y el reloj quedaba en 1'. No era el partido del modo carrera.
+
+**Qué cambié:**
+- **Borré la vista de puntitos** del torneo y del online: el código del visor (`abrirVisor`, `MCVisorV3`) y sus estilos.
+- **Un mismo componente para cualquier partido:** `js/partido2d/partido-aparte.js` (`MCPartido.jugar`). Monta la MISMA pantalla del partido de la carrera (`#match`, con las mismas funciones `createMatch`, el v3 en vivo y `js/partido2d/vista2d.js`), con todo lo de la carrera:
+  - figuras, camisetas de cada club, árbitro, pelota con sombra y estadio;
+  - gráfica de TV, carteles, festejos, repeticiones y escena final;
+  - pantalla completa, las 4 cámaras y las velocidades;
+  - cambios, tácticas y el menú Partido completo / Mejores jugadas / Simular partido.
+- **Cómo funciona:** mientras dura el partido se arma una carrera *en memoria* con los dos clubes, sus planteles (once y banco en el orden del equipo), las tácticas completas y los roles (capitán, penales, tiros libres, córners). Esa carrera no se guarda nunca. Al salir vuelve todo como estaba: la carrera real, la pantalla y lo guardado.
+- **Torneo personalizado:** ▶ → previa → JUGAR abre la pantalla del partido. Se juega en vivo, con cambios y tácticas, y el resultado queda guardado en el torneo. El botón de arriba dice "‹ Volver al torneo".
+- **Liga online:** el partido lo decide el servidor. Se juega en vivo con sus mismos equipos, su semilla y la matemática determinista, así que el resultado en vivo es el del servidor. Los cambios y la táctica se eligen antes, en Plantilla: durante el partido no se pueden tocar, porque darían otro partido. "Ver el partido" lo vuelve a abrir en la misma pantalla.
+- **El reloj:** lo mueve el mismo motor de la carrera, así que corre y termina igual que en la carrera.
+- **La cabecera** del partido muestra el nombre del torneo o de la liga.
+
+**Prueba nueva:** `tests/partido-igual.mjs`, en el CI. Juega en vivo, en un navegador real, tres partidos hasta el final: uno del modo carrera, uno de torneo personalizado (creado con el asistente, ▶ → JUGAR) y uno de liga online (armado con el núcleo del servidor y abierto como lo abre la liga). Controla:
+- que los tres tengan la misma pantalla: cancha 2D, las 4 cámaras, pantalla completa, velocidades, pestañas y el mismo tamaño de cancha;
+- que aparezca el menú de la carrera;
+- que no exista la vista de puntitos;
+- que el reloj avance y llegue al 90;
+- que el resultado del torneo quede guardado y que el del online sea igual al del servidor;
+- que no quede ninguna carrera abierta ni nada guardado de más.
+
+Capturas en `capturas-ci`: `partido-<carrera|torneo|online>-<tv|seg|cen|tac>.png` y la comparación lado a lado `comparar-partido-<cámara>.png`.
+
+**Resultados (en esta máquina):**
+
+| Prueba | Resultado |
+|---|---|
+| `tests/partido-igual.mjs` | OK. La carrera terminó en 90+7 (2-2). El torneo terminó en 90+4 (2-0) y quedó guardado en el torneo (motor v3, jugado en vivo). El online dio 2-1 en vivo, igual que el servidor (2-1). La misma pantalla en los tres y sin puntitos. |
+| `tests/ligas-real.mjs` (Supabase real, 3 usuarios temporales, ya borrados) | OK. Un partido real de la liga se jugó en vivo en la pantalla de la carrera (Partido completo y después x4) hasta 90+8. Dio 1-3, igual que el servidor. Las jornadas 2 y 3 se jugaron desde la pantalla del partido. |
+| `tests/ligas.mjs` | OK. El partido de A se jugó en la pantalla de la carrera con los datos del servidor, llegó a 90+8 y quedó verificado. |
+| `tests/zona-torneo.mjs` | OK. 32 equipos hasta el campeón con ▶ en la pantalla del partido. El equipo editado (once, 4-4-2, Contraataque y pateador) se respeta en el partido en vivo. Ningún botón muerto (279 de 303; el resto, deshabilitados o ya elegidos). |
+| v3 en el juego, marcador y reloj, rediseño, online sin cuenta, núcleo online, escritorio | OK. |
+
 
 Rama: `online-ligas`. Nada pasó a `main`.
 

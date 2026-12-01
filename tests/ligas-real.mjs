@@ -60,12 +60,20 @@ try {
   out.rtB = await pb.evaluate(() => ({ rt: MCLigas._rt(), estado: MCLigas._datos().liga.estado }));
   ok(out.rtB.rt && out.rtB.rt.unido && out.rtB.rt.eventos > 0 && out.rtB.estado === 'en_juego', 'tiempo real: a B no le llegó el inicio: ' + JSON.stringify(out.rtB));
   out.plazo = await pa.evaluate(() => MCLigas._datos().liga.fecha_limite); ok(out.plazo && new Date(out.plazo).getUTCHours() === 20, 'plazo de la jornada: ' + out.plazo);
-  /* ---- A juega con "Mejores jugadas": servidor (Deno) vs navegador ---- */
+  /* ---- A juega EN VIVO, en la pantalla del partido del modo carrera (MCPartido): servidor (Deno) vs navegador ---- */
   const t0 = Date.now();
-  await espera(pa, () => document.querySelector('#mcLig .lmio .lbtn'), null, 15000); await clic(pa, '#mcLig .lmio .lbtn'); await clic(pa, '#mcLig .lop:has-text("Mejores jugadas")'); await clic(pa, '#mcLig .lbtn.grande');
-  await espera(pa, () => document.querySelector('#mcTor.visorsolo') || MCLigas._estado().hoja === 'partido' || /esperando|Alineación enviada/i.test(document.body.textContent), null, 90000);
-  out.aJugo = await pa.evaluate(() => ({ visor: !!document.querySelector('#mcTor.visorsolo'), verificado: MCLigas._estado().verificado, hoja: MCLigas._estado().hoja })); out.aJugo.ms = Date.now() - t0;
-  await pa.evaluate(() => { try { MCVisorV3.cerrar() } catch (e) { } });
+  await espera(pa, () => document.querySelector('#mcLig .lmio .lbtn'), null, 15000); await clic(pa, '#mcLig .lmio .lbtn'); await clic(pa, '#mcLig .lbtn.grande');
+  await espera(pa, () => (window.MCPartido && MCPartido.activo() && document.querySelector('#sheet .vp #vpJugar')) || MCLigas._estado().hoja === 'partido' || /esperando|Alineación enviada/i.test(document.body.textContent), null, 90000);
+  out.aJugo = await pa.evaluate(() => ({ partido: !!(window.MCPartido && MCPartido.activo()), forzado: !!(MCPartido.estado() && MCPartido.estado().forzado), cancha: !!document.querySelector('#m2dHost canvas.m2d') })); out.aJugo.ms = Date.now() - t0;
+  if (out.aJugo.partido) {
+    await pa.click('#sheet .vp-op[data-m="completo"]'); await pa.$eval('#vpRango', e => { e.value = '3'; e.dispatchEvent(new Event('input')) }); await pa.click('#vpJugar');
+    await pa.waitForTimeout(15000); out.aJugo.min15s = await pa.evaluate(() => match.minute); await pa.screenshot({ path: 'tests/out/ligas-real-partido.png' });
+    await pa.evaluate(() => { const b = [...document.querySelectorAll('#m12M button')].find(x => x.textContent.trim() === 'x4'); if (b) b.click() });
+    await espera(pa, () => MCPartido.estado() && MCPartido.estado().res, null, 900000);
+    out.aJugo.fin = await pa.evaluate(() => { const r = MCPartido.estado().res; return { min: r.minuto, gl: r.gl, gv: r.gv } });
+    await pa.click('#mcPartBarra button'); await espera(pa, () => !MCPartido.activo(), null, 15000) }
+  Object.assign(out.aJugo, await pa.evaluate(() => ({ verificado: MCLigas._estado().verificado, hoja: MCLigas._estado().hoja })));
+  ok(!out.aJugo.partido || (out.aJugo.forzado && out.aJugo.cancha && out.aJugo.min15s > 0 && out.aJugo.fin.min >= 90 && out.aJugo.verificado === true), 'A: el partido en vivo no llegó al 90 o no dio lo del servidor: ' + JSON.stringify(out.aJugo));
   /* ---- B y C juegan (simular) ---- */
   for (const pg of [pb, pc]) out['juega_' + (pg === pb ? 'B' : 'C')] = await pg.evaluate(async id => { const r = await MCNube.fn('liga-online', { accion: 'jugar', competencia: id, alineacion: {} }); return { estado: r.estado, res: r.partido ? r.partido.gl + '-' + r.partido.gv : null, motor: r.partido && r.partido.equipos && r.partido.equipos.motor } }, L.id);
   /* si A jugaba contra un usuario quedó esperando: ahora vuelve a pedir */
@@ -74,12 +82,19 @@ try {
   out.partidosJ1 = ps.length; const nu = await pa.evaluate(async () => { const m = await import(new URL('supabase/functions/liga-online/nucleo.js', document.baseURI).href); return !!m });
   out.verificados = await pa.evaluate(async ps => { const m = await import(new URL('supabase/functions/liga-online/nucleo.js', document.baseURI).href); return ps.filter(p => p.equipos && p.equipos.motor === 'v3').map(p => { const r = m.jugarEquiposV3(p.equipos.local, p.equipos.visitante, p.semilla, p.neutral, false); return r.h === p.gl && r.a === p.gv }) }, ps);
   ok(out.verificados.length >= 2 && out.verificados.every(Boolean), 'los partidos v3 del servidor no se re-simulan igual en el navegador: ' + JSON.stringify(out.verificados));
-  /* A ve la repetición de su partido de la jornada 1 ("Ver mejores jugadas"): el juego lo re-simula y lo compara */
+  /* A vuelve a ver su partido de la jornada 1 ("Ver el partido"): se abre la pantalla del partido; simulado da lo mismo */
   await pa.evaluate(() => MCLigas._reintentar()); await pa.waitForTimeout(1500);
-  out.repeticion = await pa.evaluate(async () => { const c = MCLigas._datos().liga, mc = MCLigas._datos().miClub, p = c.partidos.find(x => x.fecha === 0 && (x.local === mc || x.visitante === mc));
-    MCLigas._verPartido(0, p.local, p.visitante); await new Promise(r => setTimeout(r, 300)); await MCLigas._repetir(); await new Promise(r => setTimeout(r, 1500));
-    const r = { visor: !!document.querySelector('#mcTor.visorsolo'), verificado: MCLigas._estado().verificado, res: p.gl + '-' + p.gv }; try { MCVisorV3.cerrar() } catch (e) { } return r });
-  ok(out.repeticion.visor && out.repeticion.verificado === true, 'A: la repetición no se verificó en el juego: ' + JSON.stringify(out.repeticion));
+  await pa.evaluate(async () => { const c = MCLigas._datos().liga, mc = MCLigas._datos().miClub, p = c.partidos.find(x => x.fecha === 0 && (x.local === mc || x.visitante === mc));
+    MCLigas._verPartido(0, p.local, p.visitante); await new Promise(r => setTimeout(r, 300)); MCLigas._repetir() });
+  await espera(pa, () => window.MCPartido && MCPartido.activo() && document.querySelector('#sheet .vp #vpJugar'), null, 20000);
+  /* en vivo (Partido completo, 3 min, después a x4) hasta el final */
+  await pa.click('#sheet .vp-op[data-m="completo"]'); await pa.$eval('#vpRango', e => { e.value = '3'; e.dispatchEvent(new Event('input')) }); await pa.click('#vpJugar');
+  await pa.waitForTimeout(15000); const min15 = await pa.evaluate(() => match.minute); await pa.screenshot({ path: 'tests/out/ligas-real-partido.png' });
+  await pa.evaluate(() => { const b = [...document.querySelectorAll('#m12M button')].find(x => x.textContent.trim() === 'x4'); if (b) b.click() });
+  await espera(pa, () => MCPartido.estado() && MCPartido.estado().res, null, 900000); await pa.screenshot({ path: 'tests/out/ligas-real-final.png' });
+  await pa.click('#mcPartBarra button'); await espera(pa, () => !MCPartido.activo(), null, 15000);
+  out.repeticion = await pa.evaluate(() => ({ verificado: MCLigas._estado().verificado, vivo: MCLigas._estado().ultimoVivo, puntitos: !!document.querySelector('.zvisor, #mcTor.visorsolo') })); out.repeticion.min15s = min15;
+  ok(out.repeticion.verificado === true && !out.repeticion.puntitos && out.repeticion.min15s > 0 && out.repeticion.vivo && out.repeticion.vivo.minuto >= 90, 'A: la repetición no dio lo del servidor: ' + JSON.stringify(out.repeticion));
   await espera(pa, () => MCLigas._datos().liga.fecha === 1, null, 20000); await pa.evaluate(() => MCLigas._reintentar()); await pa.waitForTimeout(1500);
   out.fecha = await pa.evaluate(() => MCLigas._datos().liga.fecha); ok(out.fecha === 1 && out.partidosJ1 === 3, 'la jornada no avanzó sola: ' + JSON.stringify([out.fecha, out.partidosJ1]));
   /* ---- mercado ---- */
@@ -117,6 +132,9 @@ try {
       await pg.evaluate(() => MCLigas._hoja(null)); const hay = await pg.evaluate(() => !!document.querySelector('#mcLig .lmio .lbtn')); if (!hay) { reg.jugaron.push(n + ':sin partido o ya jugado'); continue }
       await pg.click('#mcLig .lmio .lbtn'); await espera(pg, () => document.querySelector('#mcLig.lv-previa .lbtn.grande'), null, 30000);
       await pg.evaluate(() => { MCLigas._estado().ver = { modo: 'simular', min: 3 } }); await pg.click('#mcLig .lbtn.grande');
+      { await pg.waitForFunction(() => !!(window.MCPartido && MCPartido.activo() && document.querySelector('#sheet .vp #vpJugar')) || /Alineación enviada/.test(document.body.textContent), null, { timeout: 30000 }).catch(() => null);
+        const hay = await pg.evaluate(() => !!(window.MCPartido && MCPartido.activo()));
+        if (hay) { await pg.click('#sheet .vp-op[data-m="simular"]'); await pg.click('#vpJugar'); await espera(pg, () => MCPartido.estado() && MCPartido.estado().res, null, 60000); await pg.click('#mcPartBarra button'); await espera(pg, () => !MCPartido.activo(), null, 15000) } }
       await espera(pg, () => !document.querySelector('#mcLig .lcarga') && MCLigas._estado().p === 'liga', null, 90000);
       reg.jugaron.push(n + ':' + await pg.evaluate(() => /Alineación enviada/.test([...document.querySelectorAll('.ctoast')].map(x => x.textContent).join(' ')) ? 'esperando' : 'jugado')) }
     await espera(pa, f => { MCLigas._reintentar(); return MCLigas._datos().liga && MCLigas._datos().liga.fecha === f + 1 }, f, 60000);

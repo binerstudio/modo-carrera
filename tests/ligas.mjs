@@ -48,7 +48,7 @@ async function cap(pg, n, nombre, entero) {
 /* toca todos los botones visibles de la pantalla (cada uno en una copia del estado) y controla que hagan algo y no rompan */
 async function barrer(pg, nombre) {
   const r = await pg.evaluate(async () => {
-    const firma = () => { const el = document.getElementById('mcLig'); return (el ? el.className + '|' + el.innerHTML : '') + '|' + document.querySelectorAll('.ctoast,#mcCta,#mcTor,input[type=file]').length };
+    const firma = () => { const el = document.getElementById('mcLig'); return (el ? el.className + '|' + el.innerHTML : '') + '|' + document.querySelectorAll('.ctoast,#mcCta,#mcTor,input[type=file]').length + (window.MCPartido && MCPartido.activo() ? '|partido' : '') };
     const base = JSON.stringify(MCLigas._estado()), lista = [...document.querySelectorAll('#mcLig button')].filter(b => b.offsetParent && !b.disabled);
     const muertos = []; let tocados = 0;
     const etiquetas = lista.map(b => (b.getAttribute('aria-label') || b.textContent || '').trim().slice(0, 40) + '#' + [...b.parentNode.children].indexOf(b));
@@ -58,6 +58,7 @@ async function barrer(pg, nombre) {
       if (/Crear liga online|Borrar la liga|Expulsar|Darle la administración|Pausar|Reanudar|JUGAR|Empezar liga|Avanzar jornada|Unirme|Confirmar|Aceptar|Rechazar|Cancelar|Comprar|Pedir a préstamo|Pagar la cláusula|Fichar libre|Guardar|Votar|Volver al inicio|Subir imagen|^Atrás$/.test(tx)) continue;   // acciones de verdad: se prueban aparte
       const antes = firma(); b.click(); await new Promise(r => setTimeout(r, 60)); tocados++;
       if (firma() === antes && !window.__compartido.length && !window.__copiado) muertos.push(tx.slice(0, 40));
+      if (window.MCPartido && MCPartido.activo()) { try { closeModal() } catch (e) { } MCPartido.terminar() }
       document.querySelectorAll('.ctoast,#mcCta,#mcTor,input[type=file]').forEach(x => x.remove()); window.__compartido = []; window.__copiado = null;
       const v = MCLigas._estado(); Object.keys(v).forEach(k => delete v[k]); Object.assign(v, JSON.parse(base)); MCLigas._hoja(null);
     }
@@ -187,21 +188,29 @@ const jornada = () => N.partidosDeFecha(L1.estado_juego);
 D.j1 = jornada().filter(p => ['Liverpool', 'Arsenal', 'Chelsea'].some(c => p.h === c || p.a === c)).map(p => p.h + '-' + p.a);
 await espera(pa, () => document.querySelector('#mcLig .lmio .lbtn'));
 await cap(pa, '09', 'resumen');
-/* A juega su partido con "Mejores jugadas": el servidor lo resuelve (v3) y el juego lo vuelve a simular igual */
+/* A juega su partido: el servidor lo resuelve (v3) y se abre la MISMA pantalla del partido del modo carrera (MCPartido) con
+   los equipos y la semilla del servidor; se elige "Simular partido" en su menú y el resultado en vivo es el del servidor */
 await clic(pa, '#mcLig .lmio .lbtn'); D.previa = (await V(pa)).p; await cap(pa, '10', 'jugar');
-await clic(pa, '#mcLig .lop:has-text("Mejores jugadas")'); await clic(pa, '#mcLig .lbtn.grande');
-await espera(pa, () => document.querySelector('#mcTor.visorsolo') || MCLigas._estado().hoja === 'partido' || /Alineación enviada/.test(document.body.textContent), null, 30000);
-D.aJugo = await pa.evaluate(() => ({ visor: !!document.querySelector('#mcTor.visorsolo'), verificado: MCLigas._estado().verificado, hoja: MCLigas._estado().hoja }));
-if (D.aJugo.visor) { await pa.waitForTimeout(1500); await cap(pa, '10', 'visor-v3', false); await pa.evaluate(() => MCVisorV3.cerrar()); await pa.waitForTimeout(300) }
+await clic(pa, '#mcLig .lbtn.grande');
+await espera(pa, () => (window.MCPartido && MCPartido.activo() && document.querySelector('#sheet .vp #vpJugar')) || MCLigas._estado().hoja === 'partido' || /Alineación enviada/.test(document.body.textContent), null, 30000);
+D.aJugo = await pa.evaluate(() => ({ partido: !!(window.MCPartido && MCPartido.activo()), forzado: !!(MCPartido.estado() && MCPartido.estado().forzado), cancha: !!document.querySelector('#m2dHost canvas.m2d'), puntitos: !!document.querySelector('.zvisor, #mcTor.visorsolo') }));
+if (D.aJugo.partido) { await cap(pa, '10', 'partido-carrera', false); await pa.click('#sheet .vp-op[data-m="simular"]'); await pa.click('#vpJugar');
+  await espera(pa, () => MCPartido.estado() && MCPartido.estado().res, null, 60000); D.aJugo.min = await pa.evaluate(() => MCPartido.estado().res.minuto);
+  await pa.click('#mcPartBarra button'); await espera(pa, () => !MCPartido.activo() && MCLigas._estado().hoja === 'partido', null, 15000) }
+Object.assign(D.aJugo, await pa.evaluate(() => ({ verificado: MCLigas._estado().verificado, hoja: MCLigas._estado().hoja, career: typeof career !== 'undefined' ? career : 'x' })));
 const pA = S.partidos.find(p => p.competencia === L1.id && p.fecha === 0 && (p.local === 'Liverpool' || p.visitante === 'Liverpool'));
 const contraUsuario = !pA;
-ok(contraUsuario || (pA.equipos.motor === 'v3' && D.aJugo.verificado === true && D.aJugo.visor), 'D: el partido de A no se jugó con el v3 o no se verificó igual en el juego: ' + JSON.stringify(D.aJugo));
+ok(contraUsuario || (pA.equipos.motor === 'v3' && D.aJugo.partido && D.aJugo.forzado && D.aJugo.cancha && !D.aJugo.puntitos && D.aJugo.min >= 90 && D.aJugo.verificado === true && D.aJugo.career === null), 'D: el partido de A no se jugó en la pantalla del partido o no dio lo del servidor: ' + JSON.stringify(D.aJugo));
 /* el servidor lo vuelve a calcular con la semilla publicada y da lo mismo (cualquiera puede comprobarlo) */
 if (pA) { const r = N.jugarEquiposV3(pA.equipos.local, pA.equipos.visitante, pA.semilla, pA.neutral, false); D.reSim = [r.h, r.a, pA.gl, pA.gv]; ok(r.h === pA.gl && r.a === pA.gv, 'D: re-simular con la semilla publicada dio otro resultado: ' + D.reSim) }
+/* 12.19: JUGAR abre la pantalla del partido del modo carrera (MCPartido): se elige "Simular partido" y se vuelve a la liga */
+async function cerrarPartido(pg) { const hay = await pg.waitForFunction(() => !!(window.MCPartido && MCPartido.activo() && document.querySelector('#sheet .vp #vpJugar')), null, { timeout: 5000 }).then(() => true).catch(() => false);
+  if (!hay) return false; await pg.click('#sheet .vp-op[data-m="simular"]'); await pg.click('#vpJugar');
+  await pg.waitForFunction(() => MCPartido.estado() && MCPartido.estado().res, null, { timeout: 60000 }); await pg.click('#mcPartBarra button'); await pg.waitForFunction(() => !MCPartido.activo(), null, { timeout: 15000 }); return true }
 /* B y C juegan (simular) → como ya jugaron todos los partidos de usuarios, la jornada avanza sola */
 for (const [pg, u] of [[pb, uB], [pc, uC]]) { await pg.evaluate(() => { MCLigas._estado().ver = { modo: 'simular' }; MCLigas._ir('previa') }); await espera(pg, () => document.querySelector('#mcLig.lv-previa .lbtn.grande'));
-  await pg.evaluate(() => { MCLigas._estado().ver = { modo: 'simular', min: 3 } }); await clic(pg, '#mcLig .lbtn.grande'); await espera(pg, () => MCLigas._estado().hoja === 'partido' || MCLigas._estado().p === 'liga', null, 30000); await pg.evaluate(() => MCLigas._hoja(null)) }
-if (contraUsuario) { /* A quedó esperando al rival: ahora que el rival mandó la suya, A vuelve a pedir y se juega */ await pa.evaluate(() => MCLigas._ir('previa')); await pa.evaluate(() => { MCLigas._estado().ver = { modo: 'simular' } }); await clic(pa, '#mcLig .lbtn.grande'); await pa.waitForTimeout(1500) }
+  await pg.evaluate(() => { MCLigas._estado().ver = { modo: 'simular', min: 3 } }); await clic(pg, '#mcLig .lbtn.grande'); await espera(pg, () => MCLigas._estado().hoja === 'partido' || MCLigas._estado().p === 'liga', null, 30000); await cerrarPartido(pg); await pg.evaluate(() => MCLigas._hoja(null)) }
+if (contraUsuario) { /* A quedó esperando al rival: ahora que el rival mandó la suya, A vuelve a pedir y se juega */ await pa.evaluate(() => MCLigas._ir('previa')); await pa.evaluate(() => { MCLigas._estado().ver = { modo: 'simular' } }); await clic(pa, '#mcLig .lbtn.grande'); await pa.waitForTimeout(1500); await cerrarPartido(pa) }
 await espera(pa, () => MCLigas._datos().liga && MCLigas._datos().liga.fecha === 1, null, 10000);
 D.fecha = L1.fecha; D.partidosJ1 = S.partidos.filter(p => p.competencia === L1.id && p.fecha === 0).length;
 D.usuariosV3 = S.partidos.filter(p => p.competencia === L1.id && p.fecha === 0 && ['Liverpool', 'Arsenal', 'Chelsea'].some(c => c === p.local || c === p.visitante)).map(p => p.equipos.motor);
@@ -219,7 +228,8 @@ for (const fecha of [1, 2]) { const reg = { fecha: fecha + 1, jugaron: [] };
     await pg.evaluate(() => { MCLigas._hoja(null) }); await pg.click('#mcLig .lmio .lbtn'); await espera(pg, () => document.querySelector('#mcLig.lv-previa .lbtn.grande'));
     await pg.evaluate(() => { MCLigas._estado().ver = { modo: 'simular', min: 3 } }); await pg.click('#mcLig .lbtn.grande');
     await espera(pg, () => !document.querySelector('#mcLig .lcarga') && MCLigas._estado().p === 'liga', null, 30000); await pg.waitForTimeout(300);
-    reg.jugaron.push(n + ':' + (await pg.evaluate(() => { const t = [...document.querySelectorAll('.ctoast')].map(x => x.textContent).join(' '); return /Alineación enviada/.test(t) ? 'esperando' : 'jugado' })));
+    const enCancha = await cerrarPartido(pg);
+    reg.jugaron.push(n + ':' + (await pg.evaluate(() => { const t = [...document.querySelectorAll('.ctoast')].map(x => x.textContent).join(' '); return /Alineación enviada/.test(t) ? 'esperando' : 'jugado' })) + (enCancha ? ' en la cancha' : ''));
     await pg.evaluate(() => MCLigas._hoja(null)) }
   await espera(pa, f => MCLigas._datos().liga.fecha === f + 1, fecha, 10000);
   reg.fechaServidor = L1.fecha; reg.partidos = S.partidos.filter(p => p.competencia === L1.id && p.fecha === fecha).length;

@@ -196,7 +196,6 @@ function encabezado(T,conResumen){const S=T.estado,d=S.desc,temp=T.temporada?`${
  ${conResumen?`<div class="zres"><div>${IC.gente}<span><b>${S.equipos.length}</b>Equipos</span></div><i></i><div>${IC.capas}<span><b>${seg2[0]}</b>${seg2[1]}</span></div><i></i><div>${IC.cuadro}<span class="fm">${fmtLbl(d).replace(' ','<br>')}</span></div></div>`:''}
  <div class="ztabs">${tabs.map(([k,l,ic])=>`<button class="${sub===k?'on':''}" onclick="MCTorneos._sub('${k}')">${ic}<span>${l}</span></button>`).join('')}</div>`}
 function ver(T){REG=[];const z=Z();
- if(z.visor)return '<div class="zvwait"></div>';
  if(z.ed)return editar(T);   // también desde la previa: al guardar o volver, se vuelve a la previa
  if(z.previa)return previa(T);
  if(z.res)return resumen(T);
@@ -354,10 +353,8 @@ function previa(T){const z=Z(),P=z.previa,{h,a}=P,S=T.estado,x=jornadas(T)[S.jug
  <div class="zvs"><div>${badge(h,64)}<b>${esc(h)}</b><small>${(T.reglas||{}).mostrarGRL!==false?'GRL '+Math.round(I.fuerzaDe(T,h)):''}</small></div><span>VS</span><div>${badge(a,64)}<b>${esc(a)}</b><small>${(T.reglas||{}).mostrarGRL!==false?'GRL '+Math.round(I.fuerzaDe(T,a)):''}</small></div></div>
  ${cancha2(T,h,a)}
  <div class="zprev-ed"><button onclick="MCTorneos._z('editar',${rg(h)})">${IC.lapiz}Editar ${esc(corto(h))}</button><button onclick="MCTorneos._z('editar',${rg(a)})">${IC.lapiz}Editar ${esc(corto(a))}</button></div>
- <div class="zcard zvp"><div class="zct">${IC.play}<b>¿Cómo querés ver el partido?</b><small class="mv">Motor v3</small></div>
- ${tarjeta('completo','▶ Partido completo','Se ve en la cancha; lo que no tiene peligro pasa rápido.',`<div class="zsl"><span><b>Duración</b><em>${v.min} min</em></span><input type="range" min="3" max="15" step="1" value="${v.min}" oninput="this.previousElementSibling.lastChild.textContent=this.value+' min'" onchange="MCTorneos._z('pmin',0,+this.value)" aria-label="Duración en minutos reales"></div>`)}
- ${tarjeta('mejores','⭐ Mejores jugadas','Se simula entero y ves solo lo que marcás.',`<div class="zck">${TIPOS_HL.map(([k,t])=>`<label><input type="checkbox" ${v.tipos.includes(k)?'checked':''} onchange="MCTorneos._z('ptipo',${rg(k)},this.checked)">${t}</label>`).join('')}</div>`)}
- ${tarjeta('simular','⏭ Simular partido','Directo al resultado con todas las estadísticas.')}</div>
+ <div class="zcard zvp"><div class="zct">${IC.play}<b>El partido se juega en la cancha del modo carrera</b><small class="mv">Motor v3</small></div>
+  <p class="zmut">Al tocar JUGAR se abre el mismo partido que en el modo carrera: elegís <b>Partido completo</b>, <b>Mejores jugadas</b> o <b>Simular partido</b>, con las cámaras TV, Seguimiento, Cenital y Táctica, velocidades, cambios y tácticas. El resultado vuelve al torneo.</p></div>
  <button class="zsim" onclick="MCTorneos._z('pjugar')">${IC.play}<span>JUGAR</span></button>`}
 
 /* ---------- 8) RESUMEN DEL PARTIDO ---------- */
@@ -388,7 +385,7 @@ function resumen(T){const z=Z(),R=z.res,{x,p}=infoPartido(T,R.j,R.h,R.a);const d
    ${evs.filter(e=>e[1]==='c'&&e[2]===s).map(e=>`<div class="zjg cb"><span class="ps">${mt(e)}</span><b>↑ ${esc(e[3])}</b><small>↓ ${esc(e[4]||'')}</small></div>`).join('')}</div>`).join('')}</div>`;
   else if(rt==='eventos')h+=`<div class="zcard zevs">${evs.length?evs.sort((a,b)=>a[0]-b[0]).map(e=>`<div class="zev s${e[2]}"><b>${mt(e)}</b><span>${{g:IC.pelota,a:'<i class="tj am"></i>',r:'<i class="tj ro"></i>',l:'✚',c:IC.cambio}[e[1]]}</span><p>${esc(e[3])}${e[1]==='g'&&e[4]?` <small>(asist. ${esc(e[4])})</small>`:''}${e[1]==='c'&&e[4]?` <small>por ${esc(e[4])}</small>`:''}<small> · ${esc(e[2]?R.a:R.h)}</small></p></div>`).join(''):'<div class="zvacio">Sin goles ni tarjetas.</div>'}</div>`;
   else h+=`<div class="zcard zcom">${relato(T,R,d,evs,gh+eh,ga+ea).map(([m,t,b])=>`<p class="${b?'b':''}"><b>${m}</b>${esc(t)}</p>`).join('')}</div>`;
-  h+=`<button class="zres-v" onclick="MCTorneos._z('resver')">${IC.play}<span>Ver resumen del partido</span>${IC.video}</button>`}
+  h+=`<button class="zres-v" onclick="MCTorneos._z('resver')">${IC.play}<span>${d&&d.m==='v3'&&d.sem&&d.eq?'Ver el partido':'Ver el relato del partido'}</span>${IC.video}</button>`}
  h+=`<div class="znav"><button onclick="MCTorneos._z('rnav',-1)"${i0<=0?' disabled':''}>${IC.izq}<span>Partido anterior</span></button><button onclick="MCTorneos._z('rnav',1)"${i0>=lista.length-1?' disabled':''}><span>Siguiente partido</span>${IC.der}</button></div>`;
  return h}
 const ARB_N=['Martín','Facundo','Andrés','Pablo','Diego','Hernán','Darío','Javier','Nicolás','Sergio','Leandro','Fernando','Gustavo','Mariano','Raúl','Ramiro'],ARB_A=['Herrera','Lunati','Mastrángelo','Echenique','Ferreyra','Bassi','Rapallini','Merlos','Tello','Zunino','Arasa','Espinoza','Delfino','Loustau','Pitana','Vigliano'];
@@ -453,93 +450,44 @@ function elegirImagen(id){const inp=document.createElement('input');inp.type='fi
   const T=MT.obtener(id);if(T){T.logo=u;MT.actualizar(T);toast('Imagen del torneo actualizada')}ren()};im.onerror=()=>toast('No se pudo leer esa imagen');im.src=rd.result};rd.readAsDataURL(f)};
  document.body.appendChild(inp);inp.click()}
 
-/* =================================================================================================
-   VISOR DEL PARTIDO (cinta del motor v3)
-   ================================================================================================= */
-let VZ=null;
-function abrirVisor(T,o){/* o: {r (resultado v3 con cinta), h, a, modo:'completo'|'mejores', min, tipos, alFin} */
- cerrarVisor(true);const cin=o.r.cinta;if(!cin||!cin.frames){o.alFin&&o.alFin();return}
- const K=kits(o.h,o.a),J=o.r.jugadores,eqDe=new Map(J.map(j=>[j.id,j.equipo])),ev=o.r.eventos||[];
- const dorsal=new Map();[0,1].forEach(e=>J.filter(j=>j.equipo===e&&(j.entro===0||j.entro==null)).slice(0,11).forEach((j,i)=>dorsal.set(j.id,i+1)));
- const nombres=new Map(J.map(j=>[j.id,j.nombre]));const t0=cin.t[0],tN=cin.t[cin.frames-1];
- /* tramos a mostrar */
- let tramos=[];const add=(a,b,tipo,pri,t)=>{a=Math.max(t0,a);b=Math.min(tN,b);const L=tramos[tramos.length-1];if(L&&a<=L.b+20){L.b=Math.max(L.b,b);if(pri>L.pri){L.pri=pri;L.tipo=tipo;L.t=t}return}tramos.push({a,b,tipo,pri,t})};
- if(o.modo==='mejores'){const ty=new Set(o.tipos||VER_DEF.tipos);let libre=null,pen=null;
-  ev.forEach(x=>{if(libre&&x.t-libre.t>150)libre=null;if(libre&&x.tipo==='remate'&&!x.penal&&x.equipo===libre.e){add(libre.t-30,x.t+30,libre.tipo,2.5,libre.t);libre=null}
-   switch(x.tipo){case 'gol':if(ty.has('goles'))add(x.t-120,x.t+50,'goles',6,x.t);break;case 'penal':pen=x.t;break;
-    case 'remate':if(x.penal&&pen!=null){if(ty.has('penales'))add(pen-10,x.t+40,'penales',4,x.t);pen=null}else if(x.xg>=.25&&ty.has('peligro'))add(x.t-80,x.t+25,'peligro',5+x.xg,x.t);break;
-    case 'palo':if(ty.has('peligro'))add(x.t-80,x.t+30,'peligro',5.4,x.t);break;case 'atajada':if(!x.penal&&ty.has('atajadas'))add(x.t-60,x.t+25,'atajadas',x.p!=null&&x.p<.85?5.2:.8,x.t);break;
-    case 'tiro_libre':if(x.modo&&x.modo!=='pase'&&ty.has('tirosLibres'))libre={e:x.equipo,t:x.t,tipo:'tirosLibres'};break;case 'corner':if(ty.has('corners'))libre={e:x.equipo,t:x.t,tipo:'corners'};break;
-    case 'amarilla':case 'roja':if(ty.has('faltas'))add(x.t-60,x.t+40,'faltas',1.5,x.t);break;case 'lesion':case 'cambio':if(ty.has('cambios'))add(x.t-30,x.t+70,'cambios',1,x.t);break}});
-  tramos=tramos.slice().sort((p,q)=>q.pri-p.pri||p.a-q.a).slice(0,12).sort((p,q)=>p.a-q.a);
-  if(!tramos.length)tramos=[{a:t0,b:Math.min(tN,t0+300),tipo:'inicio',pri:0,t:t0}]}
- else{/* partido completo: los momentos de peligro a velocidad real y el resto rápido, para que entre en los minutos elegidos */
-  ev.forEach(x=>{if(x.tipo==='gol')add(x.t-150,x.t+60,'goles',6,x.t);else if((x.tipo==='remate'&&x.xg>=.12)||x.tipo==='palo'||x.tipo==='penal'||x.tipo==='roja')add(x.t-80,x.t+30,'peligro',3,x.t)})}
- const est={o,cin,K,eqDe,dorsal,nombres,ev,tramos,ti:0,t:o.modo==='mejores'?tramos[0].a:t0,t0,tN,k:0,vel:1,ultEv:0,cartel:null,fin:false,titulo:o.modo==='mejores'?1.4:0,raf:0,last:0,slotN:new Map()};
- if(o.modo!=='mejores'){const dentro=tramos.reduce((s,x)=>s+(x.b-x.a),0),fuera=Math.max(1,tN-t0-dentro),T=o.min*60;let ve=1;if(dentro/10>T*.75)ve=(dentro/10)/(T*.75);
-  est.vIn=ve;est.vOut=Math.max(1,(fuera/10)/Math.max(10,T-dentro/10/ve))}
- const div=document.createElement('div');div.className='zvisor';div.innerHTML=`<div class="zvtop"><span class="tm">${badge(o.h,26)}<b>${esc(corto2(o.h))}</b></span><span class="mk" id="zvMk">0 - 0</span><span class="tm r"><b>${esc(corto2(o.a))}</b>${badge(o.a,26)}</span><span class="mn" id="zvMin">0'</span></div>
- <canvas id="zvCv"></canvas><div class="zvbt"><button onclick="MCTorneos._z('vvel')" id="zvVel">×1</button><button onclick="MCTorneos._z('vsaltar')">Saltar al final ⏭</button></div><div class="zvfin" id="zvFin"></div>`;
- (document.getElementById('mcTor')||document.body).appendChild(div);VZ=Object.assign(est,{div,cv:div.querySelector('canvas')});
- VZ.raf=requestAnimationFrame(cuadroVisor)}
-function cerrarVisor(silencio){if(!VZ)return;cancelAnimationFrame(VZ.raf);VZ.div.remove();const f=VZ.o.alFin;VZ=null;if(!silencio&&f)f()}
-function frameEn(cin,t){/* índice del cuadro anterior a t (búsqueda binaria) */let lo=0,hi=cin.frames-1;while(lo<hi){const m=(lo+hi+1)>>1;if(cin.t[m]<=t)lo=m;else hi=m-1}return lo}
-function cuadroVisor(ts){const S=VZ;if(!S)return;S.raf=requestAnimationFrame(cuadroVisor);if(!S.div.isConnected){cerrarVisor(true);return}
- const real=S.last?Math.min(.1,(ts-S.last)/1000):0;S.last=ts;
- if(!S.fin){
-  if(S.o.modo==='mejores'){if(S.titulo>0){S.titulo-=real*S.vel}else{S.t+=real*10*S.vel;const tr=S.tramos[S.ti];if(S.t>=tr.b){S.ti++;if(S.ti>=S.tramos.length){S.t=S.tN;terminarVisor()}else{S.t=S.tramos[S.ti].a;S.titulo=1.2}}}}
-  else{const dentro=S.tramos.some(x=>S.t>=x.a&&S.t<=x.b);S.t+=real*10*S.vel*(dentro?S.vIn:S.vOut);if(S.t>=S.tN){S.t=S.tN;terminarVisor()}}}
- /* eventos que ya pasaron: marcador, minuto, carteles y cambios */
- while(S.ultEv<S.ev.length&&S.ev[S.ultEv].t<=S.t){const e=S.ev[S.ultEv++];if(e.tipo==='gol')S.cartel={txt:'¡GOL! '+corto(e.jugador||''),d:2.5};else if(e.tipo==='roja')S.cartel={txt:'ROJA · '+corto(e.jugador||''),d:2};if(e.tipo==='cambio'&&e.sid!=null)S.slotN.set(e.sid,e.entra||e.jugador)}
- if(S.cartel){S.cartel.d-=real;if(S.cartel.d<=0)S.cartel=null}
- const ult=S.ev[S.ultEv-1];let g=[0,0];for(let i=0;i<S.ultEv;i++)if(S.ev[i].tipo==='gol'){g=S.ev[i].marcador||g}
- const mk=document.getElementById('zvMk'),mn=document.getElementById('zvMin');if(mk)mk.textContent=g[0]+' - '+g[1];if(mn&&ult)mn.textContent=(ult.anadido?`${ult.min}+${ult.anadido}`:ult.min)+"'";
- dibujar(S)}
-function dibujar(S){const cv=S.cv,dpr=Math.min(2,window.devicePixelRatio||1),W=cv.clientWidth||600,H=cv.clientHeight||380;if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
- const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);const m=12,vert=H>W*1.1;/* celular vertical: la cancha se dibuja parada */
- const sc=vert?Math.min((W-2*m)/68,(H-2*m)/105):Math.min((W-2*m)/105,(H-2*m)/68),ox=vert?(W-68*sc)/2:(W-105*sc)/2,oy=vert?(H-105*sc)/2:(H-68*sc)/2;
- const P=(a,b)=>vert?[ox+(68-b)*sc,oy+a*sc]:[ox+a*sc,oy+b*sc];
- const rect=(a,b,w,h,fill)=>{const p=P(a,b),q=P(a+w,b+h),X0=Math.min(p[0],q[0]),Y0=Math.min(p[1],q[1]),ww=Math.abs(q[0]-p[0]),hh=Math.abs(q[1]-p[1]);if(fill)x.fillRect(X0,Y0,ww,hh);else x.strokeRect(X0,Y0,ww,hh)};
- x.fillStyle='#164f2a';x.fillRect(0,0,W,H);x.fillStyle='#1d6b33';rect(-3,-3,111,74,1);for(let i=0;i<10;i+=2){x.fillStyle='rgba(255,255,255,.05)';rect(i*10.5,0,10.5,68,1)}
- x.strokeStyle='rgba(255,255,255,.85)';x.lineWidth=1.4;rect(0,0,105,68);{const a=P(52.5,0),b=P(52.5,68);x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke();const c=P(52.5,34);x.beginPath();x.arc(c[0],c[1],9.15*sc,0,7);x.stroke()}
- rect(0,13.84,16.5,40.32);rect(88.5,13.84,16.5,40.32);rect(0,24.84,5.5,18.32);rect(99.5,24.84,5.5,18.32);x.fillStyle='rgba(255,255,255,.9)';rect(-1.2,30.34,1.2,7.32,1);rect(105,30.34,1.2,7.32,1);
- const C=S.cin,k=frameEn(C,S.t),k2=Math.min(C.frames-1,k+1),f=C.t[k2]>C.t[k]?Math.max(0,Math.min(1,(S.t-C.t[k])/(C.t[k2]-C.t[k]))):0,n=C.porCuadro,d=C.datos,A=k*n,B=k2*n;
- const L=(i)=>{const a=d[A+i],b=d[B+i];return a===-32768?null:b===-32768?a/10:(a+(b-a)*f)/10};
- const fin=C.arbitro||n,owner=d[A+3],rad=Math.max(8,1.25*sc);
- for(let j=0;5+j*2<fin;j++){const px=L(5+j*2),py=L(6+j*2);if(px==null)continue;const e=S.eqDe.get(j),gk=S.dorsal.get(j)===1&&!S.slotN.has(j);const kk=gk?S.K[2+(e||0)]:S.K[e||0];const q=P(px,py);
-  x.beginPath();x.arc(q[0],q[1],rad,0,7);x.fillStyle=kk.c1;x.fill();x.lineWidth=2;x.strokeStyle=kk.c2||'#000';x.stroke();
-  const num=S.dorsal.get(j);if(num&&rad>=6){x.fillStyle=kk.c2||'#000';x.font=`800 ${Math.round(rad*1.15)}px "Barlow Semi Condensed",Arial`;x.textAlign='center';x.textBaseline='middle';x.fillText(num,q[0],q[1]+.5)}
-  if(j===owner){x.fillStyle='#fff';x.font=`700 ${Math.max(11,Math.round(rad*1.2))}px "Barlow Semi Condensed",Arial`;x.textAlign='center';x.textBaseline='bottom';x.fillText(corto(S.slotN.get(j)||S.nombres.get(j)||''),q[0],q[1]-rad-2)}}
- if(C.arbitro){const rx=L(fin),ry=L(fin+1);if(rx!=null){const q=P(rx,ry);x.beginPath();x.arc(q[0],q[1],Math.max(3.5,rad*.6),0,7);x.fillStyle='#ffd400';x.fill()}}
- const bx=L(0),by=L(1),bz=L(2)||0,qb=P(bx,by);x.beginPath();x.ellipse(qb[0]+bz*sc*.25,qb[1]+bz*sc*.25,Math.max(3,.55*sc),Math.max(2,.4*sc),0,0,7);x.fillStyle='rgba(0,0,0,.35)';x.fill();
- x.beginPath();x.arc(qb[0],qb[1]-bz*sc*.6,Math.max(3.5,.6*sc+bz*.15*sc),0,7);x.fillStyle='#fff';x.fill();x.strokeStyle='#111';x.lineWidth=1;x.stroke();
- const cartel=S.titulo>0&&S.o.modo==='mejores'?(()=>{const tr=S.tramos[S.ti];if(!tr)return null;const e=S.ev.find(q=>q.t>=tr.t-1);const mi=e?(e.anadido?`${e.min}+${e.anadido}`:e.min)+"' · ":'';return mi+({goles:'GOL',penales:'PENAL',peligro:'JUGADA DE PELIGRO',atajadas:'ATAJADA',tirosLibres:'TIRO LIBRE',corners:'CÓRNER',faltas:'FALTA Y TARJETA',cambios:'CAMBIO',inicio:'INICIO'}[tr.tipo]||'')})():S.cartel&&S.cartel.txt;
- if(S.titulo>0&&S.o.modo==='mejores'){x.fillStyle='rgba(4,8,20,.72)';x.fillRect(0,0,W,H)}
- if(cartel){x.font='italic 900 '+Math.round(Math.min(44,W*.09))+'px "Barlow Semi Condensed",Arial';x.textAlign='center';x.textBaseline='middle';const tw=Math.min(W-10,x.measureText(cartel).width+40);x.fillStyle='rgba(4,8,20,.82)';x.fillRect(W/2-tw/2,H*.42-30,tw,60);x.fillStyle='#f3c84b';x.fillText(cartel,W/2,H*.42,W-20)}}
-function terminarVisor(){const S=VZ;if(!S||S.fin)return;S.fin=true;S.ultEv=0;S.t=S.tN;while(S.ultEv<S.ev.length)S.ultEv++;
- const r=S.o.r,el=document.getElementById('zvFin');if(el)el.innerHTML=`<div><small>Final</small><b>${esc(corto2(S.o.h))} ${r.h} - ${r.a} ${esc(corto2(S.o.a))}</b><button onclick="MCTorneos._z('vcerrar')">${IC.lista}Ver resumen</button></div>`}
+/* 12.19: el visor de puntitos se borró: todos los partidos se ven en la pantalla del partido de la carrera (MCPartido) */
 
 /* =================================================================================================
    ACCIONES
    ================================================================================================= */
 function T0(){return MT.obtener(V().id)}
-function jugarPrevia(){const T=T0(),z=Z(),P=z.previa;if(!T||!P)return;const v=Object.assign({},P.ver);guardarVer(v);
+/* 12.19: el partido se juega con EXACTAMENTE el componente del modo carrera (js/partido2d/partido-aparte.js): pantalla
+   del partido, cancha 2D, cámaras, velocidades, cambios, tácticas y el menú completo / mejores jugadas / simular. */
+function jugarPrevia(){const T=T0(),z=Z(),P=z.previa;if(!T||!P)return;
+ if(window.MCPartido&&window.MCMotorV3){const {h,a}=P,neutral=neutralDe(T,h,a),eh=equipoDe(T,h),ea=equipoDe(T,a),sem=semillaV3(T,h,a);
+  const ok=MCPartido.jugar({local:h,visitante:a,propio:T.club===a?'visitante':'local',plantel:{local:eh.players,visitante:ea.players},tactica:{local:eh.tac,visitante:ea.tac},neutral,equipos:{local:eh,visitante:ea},
+   titulo:T.nombre,competicion:T.nombre,volver:'Volver al torneo',alTerminar:res=>{const T2=T0();if(!T2)return;if(!res||!res.v3){toast('El partido no terminó: no se guardó');ren();return}
+    T2.pre=T2.pre||{};const d=detV3(res.v3,eh,ea,sem,neutral);d.vivo=1;d.sem=null;T2.pre[h+'|'+a]=d;MT.actualizar(T2);
+    const j=T2.estado.jugadas;z.previa=null;z.res={j,h,a};z.rt='resumen';ren();setTimeout(()=>{const el=document.getElementById('mcTor');if(el){el.scrollTop=0;el.querySelectorAll('*').forEach(x=>{if(x.scrollTop)x.scrollTop=0})}},30);toast('Resultado guardado: '+h+' '+d.gh+' - '+d.ga+' '+a)}});
+  if(ok){setTimeout(()=>{try{window.mcVerPartido&&mcVerPartido()}catch(e){}},150);return}}
+ jugarPreviaVieja()}
+function jugarPreviaVieja(){const T=T0(),z=Z(),P=z.previa;if(!T||!P)return;const v=Object.assign({},P.ver);guardarVer(v);
  if(!window.MCMotorV3)toast('El motor v3 no está disponible: se simula con el v2');
  const {h,a}=P,neutral=neutralDe(T,h,a),eh=equipoDe(T,h),ea=equipoDe(T,a),sem=semillaV3(T,h,a);
  z.cargando=true;const el=document.getElementById('mcTor');if(el){const w=document.createElement('div');w.className='zcarga';w.innerHTML='<div><i></i>Preparando el partido en la cancha…</div>';el.appendChild(w)}
- setTimeout(()=>{let r=null;try{r=window.MCMotorV3?correrV3(sem,eh,ea,neutral,v.modo!=='simular'):null}catch(e){console.warn('torneo v3',e)}
+ setTimeout(()=>{let r=null;try{r=window.MCMotorV3?correrV3(sem,eh,ea,neutral,false):null}catch(e){console.warn('torneo v3',e)}
   const T2=T0();if(!T2)return;T2.pre=T2.pre||{};
   const d=r?detV3(r,eh,ea,sem,neutral):jugarV2(T2,h,a,neutral,'pre|'+T2.estado.jugadas+'|'+h+'|'+a);T2.pre[h+'|'+a]=d;MT.actualizar(T2);
   z.cargando=false;z.previa=null;const j=T2.estado.jugadas;z.res={j,h,a};z.rt='resumen';
-  if(r&&v.modo!=='simular'){z.visor=1;ren();abrirVisor(T2,{r,h,a,modo:v.modo,min:v.min,tipos:v.tipos,alFin:()=>{z.visor=0;ren()}})}else ren()},40)}
+  ren()},40)}
+/* 12.19: "ver las jugadas" de un partido ya jugado: se vuelve a jugar en la MISMA pantalla del partido de la carrera,
+   con los mismos equipos y semilla (matemática determinista: es el mismo partido). Si no se puede, el relato. */
 function verCinta(){const T=T0(),z=Z(),R=z.res;const d=detDe(T,R.j,R.h,R.a);if(!d)return;
- if(d.m!=='v3'||!d.sem||!d.eq||!window.MCMotorV3){z.rt='coment';ren();toast('Este partido se simuló con el v2: no tiene cinta. Acá está el relato.');return}
- const el=document.getElementById('mcTor');if(el){const w=document.createElement('div');w.className='zcarga';w.innerHTML='<div><i></i>Armando las mejores jugadas…</div>';el.appendChild(w)}
- setTimeout(()=>{let r=null;try{r=correrV3(d.sem,d.eq[0],d.eq[1],d.n,true)}catch(e){}
-  if(!r||r.h!==d.gh||r.a!==d.ga){z.rt='coment';ren();toast('No se pudo rearmar la cinta: acá está el relato.');return}
-  z.visor=1;ren();abrirVisor(T,{r,h:R.h,a:R.a,modo:'mejores',tipos:leerVer().tipos,alFin:()=>{z.visor=0;ren()}})},40)}
+ if(d.m!=='v3'||!d.sem||!d.eq||!window.MCPartido||!window.MCMotorV3){z.rt='coment';ren();toast(d.vivo?'Este partido lo jugaste en vivo: acá está el relato.':'Este partido no tiene repetición: acá está el relato.');return}
+ /* tiene que dar el mismo resultado con la matemática determinista (los partidos viejos se simularon sin ella) */
+ let r=null;try{r=MCMotorV3.simular(d.eq[0],d.eq[1],{semilla:d.sem,neutral:!!d.n,det:true})}catch(e){}
+ if(!r||r.h!==d.gh||r.a!==d.ga){z.rt='coment';ren();toast('Este partido no se puede volver a jugar igual: acá está el relato.');return}
+ const ok=MCPartido.jugar({local:R.h,visitante:R.a,propio:T.club===R.a?'visitante':'local',plantel:{local:d.eq[0].players,visitante:d.eq[1].players},
+  tactica:{local:d.eq[0].tac,visitante:d.eq[1].tac},neutral:!!d.n,forzar:{semilla:d.sem,equipos:{local:d.eq[0],visitante:d.eq[1]},neutral:!!d.n},
+  titulo:T.nombre,competicion:T.nombre,volver:'Volver al torneo',alTerminar:()=>ren()});
+ if(ok)setTimeout(()=>{try{window.mcVerPartido&&mcVerPartido()}catch(e){}},150);else{z.rt='coment';ren()}}
 function cerrarHojas(){const v=V();v.z.hoja=null;v.menu=null}
-MT._z=function(act,i,val){const v=V(),z=v.z,T=T0();if(!T&&act!=='vcerrar')return;const R0=REG;const arg=i!=null&&R0[i]!==undefined?R0[i]:i;const sc=()=>{v.mantenerScroll=true};
+MT._z=function(act,i,val){const v=V(),z=v.z,T=T0();if(!T)return;const R0=REG;const arg=i!=null&&R0[i]!==undefined?R0[i]:i;const sc=()=>{v.mantenerScroll=true};
  switch(act){
   case 'menu':v.menu=T.id;z.hoja=null;break;
   case 'cerrarHoja':z.hoja=null;v.menu=null;sc();break;
@@ -602,22 +550,13 @@ MT._z=function(act,i,val){const v=V(),z=v.z,T=T0();if(!T&&act!=='vcerrar')return
   case 'eset':z.ed.draft[arg[0]]=arg[1]!=null?arg[1]:val;sc();break;
   case 'efichar':{if(!val)return;try{MT.fichar(T.id,arg,z.ed.club,val);toast(arg+' pasó a '+val);const T2=T0();z.ed.draft=Object.assign(z.ed.draft,{xi:cfgDe(Object.assign({},T2,{eq:Object.assign({},T2.eq,{[z.ed.club]:z.ed.draft})}),z.ed.club).xi})}catch(e){toast(e.message)}sc();break}
   case 'eguardar':{const E=z.ed;T.eq=T.eq||{};T.eq[E.club]=JSON.parse(JSON.stringify(E.draft));MT.actualizar(T);toast('Cambios guardados para '+E.club);z.ed=null;break}
-  case 'vvel':if(VZ){VZ.vel=VZ.vel>=4?1:VZ.vel*2;const b=document.getElementById('zvVel');if(b)b.textContent='×'+VZ.vel}return;
-  case 'vsaltar':if(VZ){terminarVisor()}return;
-  case 'vcerrar':cerrarVisor(false);return;
  }
  ren()};
 /* atrás dentro de la zona: cierra la sub-pantalla abierta (true) o deja que torneos.js vuelva a la lista (false) */
-function atras(){const v=V(),z=v.z;if(VZ){cerrarVisor(false);return true}
+function atras(){const v=V(),z=v.z;
  if(z.ed){if(z.ed.sub){z.ed.sub=null;z.ed.sel=null}else z.ed=null;return true}
  if(z.previa){z.previa=null;return true}if(z.res){z.res=null;return true}if(z.cuadro){z.cuadro=null;return true}if(z.gestion){z.gestion=null;return true}
  if(z.ko&&v.sub==='tabla'&&T0()&&T0().estado.desc.tipo!=='ko'){z.ko=false;return true}
  return false}
-/* 12.18: el mismo visor de la cinta v3 para otras pantallas (ligas online): si no hay un torneo abierto, arma su propio
-   contenedor (con el estilo de la zona) y lo saca al cerrar */
-window.MCVisorV3={abrir(r,h,a,o){o=o||{};let host=document.getElementById('mcTor'),propio=false;
-  if(!host){host=document.createElement('div');host.id='mcTor';host.className='zona visorsolo';document.body.appendChild(host);propio=true}
-  abrirVisor(null,{r,h,a,modo:o.modo||'mejores',min:o.min||3,tipos:o.tipos,alFin:()=>{if(propio&&host.isConnected)host.remove();o.alFin&&o.alFin()}})},
- cerrar(){cerrarVisor(false)},estado:()=>VZ?{t:VZ.t,tN:VZ.tN,fin:VZ.fin,modo:VZ.o.modo,tramos:VZ.tramos.length}:null};
-MT._zona={barra,ver,menu,atras,opciones,despues(){},_jornadas:jornadas,_cfgDe:cfgDe,_equipoDe:equipoDe,_detDe:detDe,_rondasKO:rondasKO,_textoTorneo:textoTorneo,_csv:csv,visor:()=>VZ?{t:VZ.t,tN:VZ.tN,fin:VZ.fin,modo:VZ.o.modo,tramos:VZ.tramos.length}:null};
+MT._zona={barra,ver,menu,atras,opciones,despues(){},_jornadas:jornadas,_cfgDe:cfgDe,_equipoDe:equipoDe,_detDe:detDe,_rondasKO:rondasKO,_textoTorneo:textoTorneo,_csv:csv};
 })();

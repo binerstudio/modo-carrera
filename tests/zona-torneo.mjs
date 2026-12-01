@@ -3,7 +3,7 @@
    B) Editar un equipo (táctica, formación, alineación y pateador de penales) y comprobar que se respeta en el torneo:
       en el partido siguiente simulado (motor v2) y en uno jugado con ▶ (motor v3).
    C) Se juega completo hasta el campeón: fechas con "Simular fecha" y partidos con ▶ (Simular partido, Partido
-      completo y Mejores jugadas con el visor de la cinta v3); el campeón sale en Partidos y en el Cuadro.
+      completo y Mejores jugadas en la MISMA pantalla del partido del modo carrera, MCPartido); el campeón sale en Partidos y en el Cuadro.
    D) Ningún botón muerto: en cada pantalla (Partidos, Tabla, Calendario, Equipos, Editar equipo y sus 4 sub-pantallas,
       Ajustes, Eliminatorias, Resumen del partido, Cuadro, Menú ⋮ y la Previa) se toca cada botón, uno por uno, con el
       torneo restaurado antes de cada toque, y tiene que pasar algo (cambia la pantalla, se baja un archivo, se abre
@@ -88,29 +88,37 @@ await capturar('zona-cel-01-partidos');
 
 /* ---------- C) jugar con ▶ y simular hasta el campeón ---------- */
 const C = out.C = { jugadosV3: [], fechas: 0 };
+/* 12.19: ▶ → previa → JUGAR abre la MISMA pantalla del partido del modo carrera (MCPartido) con su menú; se elige el modo
+   ahí. Partido completo / Mejores jugadas: se controla que la cancha 2D corra y se simula hasta el final (la prueba
+   completa en vivo hasta el 90 está en tests/partido-igual.mjs). */
+async function jugarCarrera(modo) {
+  await page.click('#mcTor .zsim:has-text("JUGAR")'); await page.waitForSelector('#sheet .vp #vpJugar', { timeout: 20000 });
+  await page.click(`#sheet .vp-op[data-m="${modo}"]`); if (modo === 'completo') await page.$eval('#vpRango', e => { e.value = '3'; e.dispatchEvent(new Event('input')) });
+  await page.click('#vpJugar');
+  if (modo === 'completo') { await page.waitForFunction(() => match && match.minute > 0, null, { timeout: 60000 }).catch(() => { }); const v = await page.evaluate(() => ({ min: match.minute, v3: !!(MC2D.estado && MC2D.estado().v3), cv: !!document.querySelector('#m2dHost canvas.m2d') }));
+    C['partido_' + modo] = v; ok(v.v3 && v.cv && v.min > 0, 'C: la cancha del partido no corrió en ' + modo + ': ' + JSON.stringify(v)); await capturar('zona-cel-12-partido');
+    await page.evaluate(() => mcSimEnd()) }
+  await page.waitForFunction(() => MCPartido.estado() && MCPartido.estado().res, null, { timeout: 60000 });
+  C.ultimo = await page.evaluate(() => { const r = MCPartido.estado().res, v = r.v3 || {}; return { titulares: (v.jugadores || []).filter(j => j.entro === 0 || j.entro == null).map(j => [j.equipo, j.nombre]), estado: MCPartido.estado().club } });
+  await page.click('#mcPartBarra button'); await page.waitForSelector('#mcTor .zsc2', { timeout: 30000 });
+}
 async function jugarPlay(modo) {
   const fila = await page.$(`#mcTor .zfx:has(.zpl)`); if (!fila) return null;
   const par = await fila.evaluate(f => [...f.querySelectorAll('.e b')].map(b => b.textContent));
   await (await fila.$('.zpl')).click(); await page.waitForSelector('#mcTor .zvp');
   if (modo === 'completo') await capturar('zona-cel-11-previa');
-  await page.click(`#mcTor .zvo .hd:has-text("${modo === 'completo' ? 'Partido completo' : modo === 'mejores' ? 'Mejores jugadas' : 'Simular partido'}")`);
-  if (modo === 'completo') await page.$eval('#mcTor .zvo.on input[type=range]', e => { e.value = '3'; e.dispatchEvent(new Event('change')) });
-  await page.click('#mcTor .zsim:has-text("JUGAR")');
-  if (modo !== 'simular') { await page.waitForSelector('#mcTor .zvisor', { timeout: 30000 }); await page.waitForTimeout(2500);
-    const v = await page.evaluate(() => MCTorneos._zona.visor()); C['visor_' + modo] = v; ok(v && v.t > 0 && v.tramos > 0, 'C: el visor no avanzó en ' + modo);
-    if (modo === 'completo') await capturar('zona-cel-12-visor');
-    await page.click('#mcTor .zvbt button:has-text("Saltar")'); await page.waitForSelector('#mcTor .zvfin button'); await page.click('#mcTor .zvfin button') }
-  await page.waitForSelector('#mcTor .zsc2', { timeout: 30000 });
-  const r = await page.evaluate(par => { const v = MCTorneos._int.V(), T = MCTorneos.obtener(v.id), d = T.pre[par[0] + '|' + par[1]]; return d ? { m: d.m, gh: d.gh, ga: d.ga, sem: !!d.sem, eq: !!d.eq, form: d.f } : null }, par);
-  C.jugadosV3.push({ par, modo, r }); ok(r && r.m === 'v3' && r.sem && r.eq, 'C: el partido jugado con ▶ no quedó con el motor v3: ' + JSON.stringify(r));
+  await jugarCarrera(modo);
+  const r = await page.evaluate(par => { const v = MCTorneos._int.V(), T = MCTorneos.obtener(v.id), d = T.pre[par[0] + '|' + par[1]]; return d ? { m: d.m, gh: d.gh, ga: d.ga, vivo: d.vivo, form: d.f } : null }, par);
+  C.jugadosV3.push({ par, modo, r }); ok(r && r.m === 'v3' && r.vivo === 1, 'C: el partido jugado con ▶ no quedó guardado con el motor v3: ' + JSON.stringify(r));
   await page.click('#mcTor .zatr'); return { par, r };
 }
 /* jornada 2: tres partidos con ▶ (simular, completo, mejores); uno es del club editado si se puede */
 const conClub = await page.$(`#mcTor .zfx:has(.zpl):has-text("${club}")`);
 if (conClub) { const par = await conClub.evaluate(f => [...f.querySelectorAll('.e b')].map(b => b.textContent)); await (await conClub.$('.zpl')).click(); await page.waitForSelector('#mcTor .zvp');
-  await page.click('#mcTor .zvo .hd:has-text("Simular partido")'); await page.click('#mcTor .zsim:has-text("JUGAR")'); await page.waitForSelector('#mcTor .zsc2', { timeout: 30000 });
+  await jugarCarrera('simular');
   C.v3Club = await page.evaluate(([par, c]) => { const T = MCTorneos.obtener(MCTorneos._int.V().id); const d = T.pre[par[0] + '|' + par[1]]; const s = par[0] === c ? 0 : 1; return { m: d.m, form: d.f[s], xi: d.xi[s], pen: (d.eq[s].players.find(p => p.pen) || {}).name, estilo: d.eq[s].tac.style } }, [par, club]);
-  ok(C.v3Club.m === 'v3' && C.v3Club.form === '4-4-2' && C.v3Club.xi.includes(B.entra) && C.v3Club.pen === B.penales && C.v3Club.estilo === 'Contraataque', 'C: el partido v3 no respetó el equipo editado: ' + JSON.stringify(C.v3Club));
+  C.v3Club.jugo = C.ultimo.titulares.filter(x => x[0] === (par[0] === club ? 0 : 1)).map(x => x[1]);
+  ok(C.v3Club.m === 'v3' && C.v3Club.form === '4-4-2' && C.v3Club.xi.includes(B.entra) && C.v3Club.jugo.includes(B.entra) && C.v3Club.pen === B.penales && C.v3Club.estilo === 'Contraataque', 'C: el partido v3 no respetó el equipo editado: ' + JSON.stringify(C.v3Club));
   await page.click('#mcTor .zatr') }
 await jugarPlay('completo'); await jugarPlay('mejores'); await jugarPlay('simular');
 const preAntes = (await est()).pre.length; C.preAntes = preAntes;
@@ -124,9 +132,11 @@ await page.click('#mcTor .zant'); await page.waitForTimeout(100);
   for (const t of ['Estadísticas', 'Alineaciones', 'Eventos', 'Comentarios', 'Resumen']) { await page.click(`#mcTor .zrtabs button:has-text("${t}")`); C['tab' + t] = await page.$eval('#mcTor .zrtabs button.on', b => b.textContent) === t; ok(C['tab' + t], 'C: la pestaña ' + t + ' del resumen no abrió') } }
 { const L = await page.evaluate(() => { const T = MCTorneos.obtener(MCTorneos._int.V().id); return Object.entries(T.det).filter(([k, d]) => d.m === 'v3').map(([k]) => k.split('|')) });
   const [j, h, a] = L[0]; await page.evaluate(([j, h, a]) => { const v = MCTorneos._int.V(); v.z.res = { j: +j, h, a }; v.z.rt = 'resumen'; MCTorneos._int.render() }, [j, h, a]);
-  await page.click('#mcTor .zres-v'); await page.waitForSelector('#mcTor .zvisor', { timeout: 30000 }); await page.waitForTimeout(1500);
-  C.cinta = await page.evaluate(() => MCTorneos._zona.visor()); ok(C.cinta && C.cinta.modo === 'mejores' && C.cinta.tramos > 0, 'C: "Ver resumen del partido" no armó las mejores jugadas: ' + JSON.stringify(C.cinta));
-  await page.click('#mcTor .zvbt button:has-text("Saltar")'); await page.click('#mcTor .zvfin button'); await page.click('#mcTor .zatr') }
+  /* 12.19: los partidos jugados en vivo (con cambios y tácticas del usuario) no se pueden repetir igual: se ve el relato */
+  await page.click('#mcTor .zres-v'); await page.waitForTimeout(400);
+  C.cinta = await page.evaluate(() => ({ rt: MCTorneos._int.V().z.rt, puntitos: !!document.querySelector('.zvisor'), visorViejo: typeof window.MCVisorV3 !== 'undefined' }));
+  ok(C.cinta.rt === 'coment' && !C.cinta.puntitos && !C.cinta.visorViejo, 'C: "Ver el relato del partido" no mostró el relato (o sigue el visor de puntitos): ' + JSON.stringify(C.cinta));
+  await page.click('#mcTor .zatr') }
 /* fecha 3 de grupos simulada; después, eliminatorias con un ▶ en cada ronda */
 let guard = 0;
 while (!(await est()).campeon && guard++ < 20) {
@@ -149,7 +159,7 @@ let evento = '';
 page.on('download', () => { evento = 'descarga' });
 page.on('filechooser', fc => { evento = 'imagen'; fc.setFiles({ name: 'logo.png', mimeType: 'image/png', buffer: PNG }).catch(() => { }) });
 const firma = () => page.evaluate(() => { const el = document.getElementById('mcTor'); const t = el ? el.innerHTML : 'CERRADO'; let h = 0; for (let i = 0; i < t.length; i++)h = (h * 31 + t.charCodeAt(i)) | 0;
-  return h + '|' + document.querySelectorAll('.ztoast,.x-toast,.zvisor,.zcarga').length + '|' + (el ? el.scrollTop : 0) });
+  return h + '|' + document.querySelectorAll('.ztoast,.x-toast,.zcarga').length + '|' + (el ? el.scrollTop : 0) + '|' + (window.MCPartido && MCPartido.activo() ? 'partido' : '') });
 async function barrer(nombre, ir, sel) {
   sel = sel || '#mcTor button, #mcTor a.zlg';
   await restaurar(base); await ir(); const n = await page.$$eval(sel, L => L.length); const R = { botones: 0, vivos: 0, activos: 0, deshab: 0 };
@@ -163,8 +173,8 @@ async function barrer(nombre, ir, sel) {
     await page.waitForTimeout(160); let despues = await firma();
     if (despues === antes && !evento) { await page.waitForTimeout(500); despues = await firma() }
     if (despues !== antes || evento) R.vivos++; else D.muertos.push(`${nombre}: "${inf.txt}"`);
-    await page.evaluate(() => { document.querySelectorAll('.ztoast').forEach(t => t.remove()); try { const v = MCTorneos._int.V(); if (v.z) v.z.visor = 0 } catch (e) { } });
-    if (await page.$('#mcTor .zvisor')) await page.evaluate(() => MCTorneos._z('vcerrar'));
+    await page.evaluate(() => { document.querySelectorAll('.ztoast').forEach(t => t.remove()); });
+    await page.evaluate(() => { if (window.MCPartido && MCPartido.activo()) { try { closeModal() } catch (e) { } MCPartido.terminar() } });
   }
   D.pantallas[nombre] = R; return R }
 /* un torneo a mitad de camino (jornada 2 de grupos) para Partidos / previa, y el terminado para el resto */
@@ -183,7 +193,7 @@ async function barrer2(nombre, ir, sel) { const tmp = { v: baseMitad };
     try { await el.click({ timeout: 3000 }) } catch (e) { D.muertos.push(`${nombre}: "${inf.txt}" (no se pudo tocar)`); continue }
     await page.waitForTimeout(160); let despues = await firma(); if (despues === antes && !evento) { await page.waitForTimeout(500); despues = await firma() }
     if (despues !== antes || evento) R.vivos++; else D.muertos.push(`${nombre}: "${inf.txt}"`);
-    if (await page.$('#mcTor .zvisor')) await page.evaluate(() => MCTorneos._z('vcerrar'));
+    await page.evaluate(() => { if (window.MCPartido && MCPartido.activo()) { try { closeModal() } catch (e) { } MCPartido.terminar() } });
     await page.evaluate(() => { document.querySelectorAll('.ztoast').forEach(t => t.remove()) });
   }
   D.pantallas[nombre] = R; return R }
@@ -262,7 +272,7 @@ writeFileSync('tests/out/zona-torneo.json', JSON.stringify(out, null, 1));
 console.log(`ZONA DEL TORNEO · ${out.ok ? 'OK' : 'FALLÓ'}`);
 console.log(`A) ${A.equipos} equipos, ${A.grupos} grupos de 4 (pasan ${A.clasifican}), motor ${A.motor}, tu equipo ${A.club}`);
 console.log(`B) editado ${B.club}: 4-4-2 Contraataque, entra ${B.entra} por ${B.sale}, penales ${B.penales} · v2 ${JSON.stringify({ form: B.v2.form, entra: B.v2.xi.includes(B.entra) })} · v3 ${JSON.stringify(C.v3Club ? { form: C.v3Club.form, pen: C.v3Club.pen } : null)}`);
-console.log(`C) campeón ${C.campeon} en ${C.jugadas} fechas · ${C.jugadosV3.length} partidos con ▶ (${C.jugadosV3.map(x => x.modo).join(', ')}) · detalle ${JSON.stringify(C.totales)} · visor ${JSON.stringify(C.visor_completo)} · cinta rearmada ${JSON.stringify(C.cinta)}`);
+console.log(`C) campeón ${C.campeon} en ${C.jugadas} fechas · ${C.jugadosV3.length} partidos con ▶ (${C.jugadosV3.map(x => x.modo).join(', ')}) · detalle ${JSON.stringify(C.totales)} · partido ${JSON.stringify(C.partido_completo)} · relato ${JSON.stringify(C.cinta)}`);
 console.log(`D) botones: ${D.vivos} vivos de ${D.total} (${Object.entries(D.pantallas).map(([k, r]) => `${k} ${r.vivos}/${r.botones - r.activos - r.deshab}`).join(' · ')}) · muertos ${D.muertos.length}`);
 console.log(`E) capturas tests/out/zona-*.png · ${E.comparadas} comparaciones (tests/out/comparar-zona-*.png) · desbordes ${E.desborde} · guardado ${Math.round(E.peso / 1024)} KB`);
 fallas.forEach(x => console.log('FALLA:', x));

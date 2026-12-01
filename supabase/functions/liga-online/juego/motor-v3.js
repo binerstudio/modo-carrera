@@ -1663,9 +1663,11 @@ P.resultado=function(){
 function enVivo(loc,vis,opt){
  opt=Object.assign({},opt||{});if(opt.semilla==null)opt.semilla=1;
  const R=mkRng(typeof opt.semilla==='number'?opt.semilla>>>0:hash(opt.semilla));
- const p=new Partido(loc,vis,R,opt);let leidos=0,enCurso=false,terminado=false;
+ /* 12.19: con {det:true} el partido en vivo usa la misma matemática determinista que simular (da lo mismo que el servidor) */
+ const det=f=>function(){if(!opt.det)return f.apply(this,arguments);const antes=MATH;MATH=DMATH;try{return f.apply(this,arguments)}finally{MATH=antes}};
+ const p=det(()=>new Partido(loc,vis,R,opt))();let leidos=0,enCurso=false,terminado=false;
  const porClave=(e,clave)=>p.eq[e].find(j=>j.clave===clave)||null;
- return{
+ return envolver({
   partido:p,
   get parte(){return p.parte},get terminado(){return terminado},
   /* arranca un tiempo (1 o 2); false si el partido se suspendió */
@@ -1690,8 +1692,10 @@ function enVivo(loc,vis,opt){
   puestos:()=>p.J.map(j=>({id:j.id,eq:j.eq,clave:j.clave,nombre:j.nombre,gk:!!j.gk,pos:j.pos,rol:j.rol})),
   formato:()=>({porCuadro:5+p.J.length*2+2+6,jugadores:p.J.length,arbitro:5+p.J.length*2,salientes:7+p.J.length*2,nSalientes:3}),
   t:()=>p.t
- };
+ },det);
 }
+/* envuelve los métodos del partido en vivo (no los getters) */
+function envolver(o,det){for(const k of Object.keys(o)){const d=Object.getOwnPropertyDescriptor(o,k);if(d&&typeof d.value==='function')o[k]=det(d.value)}return o}
 function simular(loc,vis,opt){
  opt=Object.assign({},opt||{});if(opt.semilla==null)opt.semilla=1;
  const R=mkRng(typeof opt.semilla==='number'?opt.semilla>>>0:hash(opt.semilla));
