@@ -304,3 +304,5 @@
 }
 @media (max-width:370px){#mcTor .ztabs button span{font-size:13px}#mcTor .zres span.fm{display:none}#mcTor .zht h1{font-size:27px}}
 #mcTor .tmenu button.gd{border-color:var(--oro2);background:var(--oro);color:#160f02;align-items:center}
+
+#mcTor.visorsolo{background:transparent;overflow:hidden;z-index:9500}

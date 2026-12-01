@@ -13,7 +13,7 @@ import * as N from '../supabase/functions/liga-online/servidor.js';
 const fallas = [], out = {};
 const raiz = new URL('..', import.meta.url);
 /* ---------- A ---------- */
-const pares = [['js/motor/atributos.js', 'atributos.js'], ['js/motor/motor-v2.js', 'motor-v2.js'], ['js/competiciones/formatos.js', 'formatos.js']];
+const pares = [['js/motor/atributos.js', 'atributos.js'], ['js/motor/motor-v2.js', 'motor-v2.js'], ['js/competiciones/formatos.js', 'formatos.js'], ['js/motor/motor-v3.js', 'motor-v3.js']];
 out.A = pares.map(([o, c]) => ({ archivo: o, igual: readFileSync(new URL(o, raiz), 'utf8') === readFileSync(new URL('supabase/functions/liga-online/juego/' + c, raiz), 'utf8') }));
 out.A.filter(x => !x.igual).forEach(x => fallas.push(`A: la copia del servidor de ${x.archivo} quedó distinta (correr tools/copiar-juego-online.sh)`));
 

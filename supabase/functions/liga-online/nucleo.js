@@ -11,7 +11,7 @@
 const F = () => globalThis.MCFormatos;
 /* simularBase: el motor sin los agregados del juego (p. ej. el de clásicos), que son propios de la carrera */
 const M = () => ({ simular: (globalThis.MCMotor.simularBase || globalThis.MCMotor.simular) });
-export const VERSION = 2;
+export const VERSION = 3;
 const ROLES = ['POR', 'LI', 'DFC', 'DFC', 'LD', 'MCD', 'MC', 'MC', 'EI', 'DC', 'ED'];
 const POS = ['POR', 'DEF', 'MED', 'DEL'];
 export const ESTILOS = {
@@ -80,7 +80,7 @@ export function equipoV3(club, jugadores, alin) {
 }
 export function jugarEquiposV3(H, A, semilla, neutral, cinta) {
   const V3 = globalThis.MCMotorV3; if (!V3) throw new Error('falta el motor v3');
-  return V3.simular(H, A, { semilla, neutral: !!neutral, cinta: !!cinta, cintaCada: 2 });
+  return V3.simular(H, A, { semilla, neutral: !!neutral, cinta: !!cinta, cintaCada: 2, det: true });   // det: igual en el servidor y en cualquier navegador
 }
 export function resumenV3(r) {
   const ev = []; (r.eventos || []).forEach(e => {

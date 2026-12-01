@@ -45,9 +45,9 @@ for (const k of ['carrera', 'torneos', 'online', 'federacion']) {
   for (const b of ['b1', 'b2']) {
     await page.click(`#miH .bts .${b}`); marca('.bts .' + b); await page.waitForTimeout(350);
     const e = await page.evaluate(() => ({ pagina: (document.querySelector('.page.active') || {}).id, tor: !!document.getElementById('mcTor'), torTxt: (document.getElementById('mcTor') || {}).textContent || '',
-      on: !!document.getElementById('mcOn'), onTxt: (document.getElementById('mcOn') || {}).textContent || '', toast: [...document.querySelectorAll('.x-toast')].map(t => t.textContent).join('|') }));
+      on: !!document.getElementById('mcOn'), onTxt: (document.getElementById('mcOn') || {}).textContent || '', cta: (document.getElementById('mcCta') || {}).className || '', toast: [...document.querySelectorAll('.x-toast')].map(t => t.textContent).join('|') }));
     const esperado = { carrera: { b1: e.pagina === 'saves', b2: e.pagina === 'newcareer' }, torneos: { b1: e.tor && /MIS TORNEOS/.test(e.torTxt), b2: e.tor && /General/.test(e.torTxt) && /CREAR TORNEO/.test(e.torTxt) },
-      online: { b1: e.on && /necesitás una cuenta|Ligas y torneos/.test(e.onTxt), b2: e.tor && /ONLINE/.test(e.torTxt) }, federacion: { b1: /próximamente/i.test(e.toast), b2: /próximamente/i.test(e.toast) } }[k][b];
+      online: { b1: e.cta === 'cv-login', b2: e.cta === 'cv-login' }, /* 12.18: el online (ligas) pide iniciar sesión y después vuelve */ federacion: { b1: /próximamente/i.test(e.toast), b2: /próximamente/i.test(e.toast) } }[k][b];
     r[b] = esperado; ok(esperado, `A: ${b === 'b1' ? 'CARGAR PARTIDA' : 'NUEVA PARTIDA'} en el modo ${k} no hizo lo esperado: ${JSON.stringify(e).slice(0, 220)}`);
     await casa(); await page.click(`#miH .md.${k}`);
   }

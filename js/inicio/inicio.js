@@ -55,7 +55,7 @@ const LG = [['Argentina', 'ARGENTINA', 'Liga Profesional', 'a'], ['España', 'ES
 const ACC = {
   carrera: { cargar: () => go('saves'), nueva: () => go('newcareer') },
   torneos: { cargar: () => window.MCTorneos ? MCTorneos.abrir() : toast('Torneos no disponible'), nueva: () => window.MCTorneos ? MCTorneos.abrir({ nuevo: true }) : toast('Torneos no disponible') },
-  online: { cargar: () => window.MCOnline ? MCOnline.abrir('online') : toast('El online no está disponible'), nueva: () => window.MCTorneos ? MCTorneos.abrir({ online: true }) : toast('El online no está disponible') },
+  online: { cargar: () => window.MCLigas ? MCLigas.abrir() : toast('El online no está disponible'), nueva: () => window.MCLigas ? MCLigas.abrir('crear') : toast('El online no está disponible') },
   federacion: { cargar: () => pronto(), nueva: () => pronto() }
 };
 function pronto() { toast('Modo Federación: próximamente') ; const h = document.querySelector('#miH .hero'); if (h) { h.classList.remove('vibra'); void h.offsetWidth; h.classList.add('vibra') } }

@@ -17,7 +17,44 @@
 (function(root){
 'use strict';
 /* referencia local: dentro de un contexto vm el acceso a globales es lento */
-const MATH=Math;
+let MATH=Math;
+/* 12.18 · MATEMÁTICA DETERMINISTA (opción {det:true}, la usa el online): Math.exp, sin, cos, atan2... no están fijadas
+   por el estándar y cada motor de JavaScript (Node/Deno del servidor, Chrome, Safari, Firefox) puede dar distinto el
+   último decimal; el partido lo amplifica y termina en otro resultado. Estas versiones (las clásicas de fdlibm) usan solo
+   sumas, restas, multiplicaciones, divisiones y raíz cuadrada, que IEEE 754 fija exactas: dan lo mismo en todos lados.
+   Sin {det:true} el motor sigue usando Math como siempre (los partidos guardados se vuelven a ver igual). */
+const DMATH=(function(){
+ const M=Math,P2=new Array(2200);{let v=1;for(let k=0;k<=1100;k++){P2[1100+k]=v;v*=2}v=1;for(let k=0;k<=1099;k++){P2[1100-k]=v;v*=.5}}
+ const esc=(y,k)=>k>1023?y*P2[2123]*P2[1100+k-1023]:k<-1022?y*P2[1100-1022]*P2[1100+k+1022]:y*P2[1100+k];
+ const LN2H=6.93147180369123816490e-01,LN2L=1.90821492927058770002e-10,ILN2=1.44269504088896338700e+00;
+ const E1=1.66666666666666019037e-01,E2=-2.77777777770155933842e-03,E3=6.61375632143793436117e-05,E4=-1.65339022054652515390e-06,E5=4.13813679705723846039e-08;
+ function exp(x){if(x!==x)return x;if(x>709.782712893384)return Infinity;if(x<-745.1332191019411)return 0;if((x<0?-x:x)<3.725290298461914e-9)return 1+x;
+  const k=M.floor(x*ILN2+.5),hi=x-k*LN2H,lo=k*LN2L,r=hi-lo,t=r*r,c=r-t*(E1+t*(E2+t*(E3+t*(E4+t*E5))));return esc(1-((lo-(r*c)/(2-c))-hi),k)}
+ const S1=-1.66666666666666324348e-01,S2=8.33333333332248946124e-03,S3=-1.98412698298579493134e-04,S4=2.75573137070700676789e-06,S5=-2.50507602534068634195e-08,S6=1.58969099521155010221e-10;
+ const C1=4.16666666666666019037e-02,C2=-1.38888888888741095749e-03,C3=2.48015872894767294178e-05,C4=-2.75573143513906633035e-07,C5=2.08757232129817482790e-09,C6=-1.13596475577881948265e-11;
+ const ks=(x,y)=>{const z=x*x,v=z*x,r=S2+z*(S3+z*(S4+z*(S5+z*S6)));return x-((z*(.5*y-v*r)-y)-v*S1)};
+ const kc=(x,y)=>{const z=x*x,r=z*(C1+z*(C2+z*(C3+z*(C4+z*(C5+z*C6))))),hz=.5*z,w=1-hz;return w+(((1-w)-hz)+(z*r-x*y))};
+ const IP2=6.36619772367581382433e-01,PA=1.57079632673412561417e+00,PAT=6.07710050650619224932e-11;
+ function red(x){if((x<0?-x:x)<=.7853981633974483)return[0,x,0];const fn=M.floor(x*IP2+.5),r=x-fn*PA,w=fn*PAT,y0=r-w;return[((fn%4)+4)%4,y0,(r-y0)-w]}
+ function sin(x){if(x!==x||x===Infinity||x===-Infinity)return NaN;const[n,a,b]=red(x);return n===0?ks(a,b):n===1?kc(a,b):n===2?-ks(a,b):-kc(a,b)}
+ function cos(x){if(x!==x||x===Infinity||x===-Infinity)return NaN;const[n,a,b]=red(x);return n===0?kc(a,b):n===1?-ks(a,b):n===2?-kc(a,b):ks(a,b)}
+ const AH=[4.63647609000806093515e-01,7.85398163397448278999e-01,9.82793723247329054082e-01,1.57079632679489655800e+00],AL=[2.26987774529616870924e-17,3.06161699786838301793e-17,1.39033110312309984516e-17,6.12323399573676603587e-17];
+ const T=[3.33333333333329318027e-01,-1.99999999998764832476e-01,1.42857142725034663711e-01,-1.11111104054623557880e-01,9.09088713343650656196e-02,-7.69187620504482999495e-02,6.66107313738753120669e-02,-5.83357013379057348645e-02,4.97687799461593236017e-02,-3.65315727442169155270e-02,1.62858201153657823623e-02];
+ function atan(x){if(x!==x)return x;const ng=x<0;let a=ng?-x:x,id=-1;if(a>=7.378697629483821e19){const r=AH[3]+AL[3];return ng?-r:r}
+  if(a<.4375){if(a<7.450580596923828e-9)return x}else if(a<1.1875){if(a<.6875){id=0;a=(2*a-1)/(2+a)}else{id=1;a=(a-1)/(a+1)}}else if(a<2.4375){id=2;a=(a-1.5)/(1+1.5*a)}else{id=3;a=-1/a}
+  const z=a*a,w=z*z,s1=z*(T[0]+w*(T[2]+w*(T[4]+w*(T[6]+w*(T[8]+w*T[10]))))),s2=w*(T[1]+w*(T[3]+w*(T[5]+w*(T[7]+w*T[9]))));
+  const r=id<0?a-a*(s1+s2):AH[id]-((a*(s1+s2)-AL[id])-a);return ng?-r:r}
+ const PI=3.141592653589793;
+ function atan2(y,x){if(x!==x||y!==y)return NaN;if(x===0)return y>0?PI/2:y<0?-PI/2:(1/x<0?(1/y<0?-PI:PI):y);const t=atan(y/x);return x>0?t:y>=0?t+PI:t-PI}
+ const L1=6.666666666666735130e-01,L2=3.999999999940941908e-01,L3=2.857142874366239149e-01,L4=2.222219843214978396e-01,L5=1.818357216161805012e-01,L6=1.531383769920937332e-01,L7=1.479819860511658591e-01;
+ function log(x){if(x!==x||x<0)return NaN;if(x===0)return-Infinity;if(x===Infinity)return x;let k=0;while(x>=2){x*=.5;k++}while(x<1){x*=2;k--}if(x>1.4142135623730951){x*=.5;k++}
+  const f=x-1,s=f/(2+f),z=s*s,w=z*z,R=z*(L1+w*(L3+w*(L5+w*L7)))+w*(L2+w*(L4+w*L6)),hf=.5*f*f;return k*LN2H-((hf-(s*(hf+R)+k*LN2L))-f)}
+ function pow(a,b){if(b===0)return 1;if(b===M.floor(b)&&(b<0?-b:b)<=64){let r=1;const n=b<0?-b:b;for(let i=0;i<n;i++)r*=a;return b<0?1/r:r}
+  if(a===0)return b>0?0:Infinity;if(a<0)return NaN;return exp(b*log(a))}
+ function tanh(x){if(x!==x)return x;if(x>22)return 1;if(x<-22)return-1;const e=exp(2*x);return(e-1)/(e+1)}
+ return{abs:M.abs,floor:M.floor,ceil:M.ceil,round:M.round,max:M.max,min:M.min,imul:M.imul,sqrt:M.sqrt,sign:M.sign,trunc:M.trunc,hypot:(x,y)=>M.sqrt(x*x+y*y),PI,
+  exp,log,sin,cos,tan:x=>sin(x)/cos(x),atan,atan2,pow,tanh,random:()=>{throw new Error('Math.random en modo determinista')}};
+})();
 const VERSION='3.0.0-e6';
 const PW=105,PH=68,TPS=10,DT=1/TPS,G=9.81,SUB=4,H=DT/SUB;
 const GY0=34-3.66,GY1=34+3.66,GH=2.44,BR=0.11;            // arco y radio de la pelota
@@ -1658,7 +1695,8 @@ function enVivo(loc,vis,opt){
 function simular(loc,vis,opt){
  opt=Object.assign({},opt||{});if(opt.semilla==null)opt.semilla=1;
  const R=mkRng(typeof opt.semilla==='number'?opt.semilla>>>0:hash(opt.semilla));
- const p=new Partido(loc,vis,R,opt);p.jugar();return p.resultado();
+ const antes=MATH;if(opt.det)MATH=DMATH;   // 12.18: mismo resultado en cualquier motor de JavaScript
+ try{const p=new Partido(loc,vis,R,opt);p.jugar();return p.resultado()}finally{MATH=antes}
 }
 /* leer un cuadro de la cinta: devuelve {t, pelota:{x,y,z,dueno,enJuego}, jugadores:[[x,y]...]} en metros */
 function cuadro(cinta,k){const n=cinta.porCuadro,o=k*n,d=cinta.datos,J=[],fin=cinta.arbitro||n,S=[];
@@ -1669,5 +1707,5 @@ function cuadro(cinta,k){const n=cinta.porCuadro,o=k*n,d=cinta.datos,J=[],fin=ci
 
 /* roles de cada puesto de una formación (el 0 es el arquero), y la línea de cada rol */
 function rolesDe(f){const pl=plantilla(f,10),nDef=pl.filter(q=>q[1]>=64).length;return['POR'].concat(pl.map(q=>rolDe(q[0],q[1],nDef)))}
-root.MCMotorV3={VERSION,TPS,enVivo,TAC_BASE,FORMACIONES:Object.keys(PLANTILLAS),LINEA_ROL,rolesDe,_tactica:tactica,CANCHA:{largo:PW,ancho:PH,arco:[GY0,GY1],alturaArco:GH},simular,cuadro,_xg:xgDe,_trayectoria:trayectoria,_vAire:vAire,_velPaseRaso:d=>P.velPaseRaso(d)};
+root.MCMotorV3={VERSION,_dmath:DMATH,TPS,enVivo,TAC_BASE,FORMACIONES:Object.keys(PLANTILLAS),LINEA_ROL,rolesDe,_tactica:tactica,CANCHA:{largo:PW,ancho:PH,arco:[GY0,GY1],alturaArco:GH},simular,cuadro,_xg:xgDe,_trayectoria:trayectoria,_vAire:vAire,_velPaseRaso:d=>P.velPaseRaso(d)};
 })(typeof window!=='undefined'?window:globalThis);

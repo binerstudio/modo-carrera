@@ -613,5 +613,11 @@ function atras(){const v=V(),z=v.z;if(VZ){cerrarVisor(false);return true}
  if(z.previa){z.previa=null;return true}if(z.res){z.res=null;return true}if(z.cuadro){z.cuadro=null;return true}if(z.gestion){z.gestion=null;return true}
  if(z.ko&&v.sub==='tabla'&&T0()&&T0().estado.desc.tipo!=='ko'){z.ko=false;return true}
  return false}
+/* 12.18: el mismo visor de la cinta v3 para otras pantallas (ligas online): si no hay un torneo abierto, arma su propio
+   contenedor (con el estilo de la zona) y lo saca al cerrar */
+window.MCVisorV3={abrir(r,h,a,o){o=o||{};let host=document.getElementById('mcTor'),propio=false;
+  if(!host){host=document.createElement('div');host.id='mcTor';host.className='zona visorsolo';document.body.appendChild(host);propio=true}
+  abrirVisor(null,{r,h,a,modo:o.modo||'mejores',min:o.min||3,tipos:o.tipos,alFin:()=>{if(propio&&host.isConnected)host.remove();o.alFin&&o.alFin()}})},
+ cerrar(){cerrarVisor(false)},estado:()=>VZ?{t:VZ.t,tN:VZ.tN,fin:VZ.fin,modo:VZ.o.modo,tramos:VZ.tramos.length}:null};
 MT._zona={barra,ver,menu,atras,opciones,despues(){},_jornadas:jornadas,_cfgDe:cfgDe,_equipoDe:equipoDe,_detDe:detDe,_rondasKO:rondasKO,_textoTorneo:textoTorneo,_csv:csv,visor:()=>VZ?{t:VZ.t,tN:VZ.tN,fin:VZ.fin,modo:VZ.o.modo,tramos:VZ.tramos.length}:null};
 })();

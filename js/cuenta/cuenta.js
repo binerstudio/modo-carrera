@@ -87,7 +87,7 @@ function abrir(p, o) {
   o = o || {}; let el = host(); if (!el) { el = document.createElement('div'); el.id = 'mcCta'; document.body.appendChild(el) }
   if (!p) p = ses() ? 'cuenta' : 'login';
   if (!ses() && ['cuenta', 'perfil', 'nube', 'privacidad'].includes(p)) p = 'login';
-  V = { p, pila: [], tab: o.crear ? 'crear' : 'entrar', hoja: null, ver: {}, msg: o.msg || '', prov: PROV || V.prov };
+  V = { p, pila: [], tab: o.crear ? 'crear' : 'entrar', hoja: null, ver: {}, msg: o.msg || '', prov: PROV || V.prov, volver: o.volver || null };
   render(); el.scrollTop = 0; refrescar();
 }
 function cerrar() { const el = host(); if (el) el.remove(); try { if (window.MCInicio && document.querySelector('#home.active')) MCInicio.build() } catch (e) { } }
@@ -379,11 +379,11 @@ window.MCCuenta = {
   _atras: atras, _ir: (p) => ir(p), _tab: t => { V.tab = t; V.msg = ''; render() }, _v: (k, v) => { V.ver[k] = v; if (k === 'rec') { try { LS.setItem('mc_nube_recordar', v ? '1' : '0') } catch (e) { } } },
   _ojo: () => { V.ver.ojo = !V.ver.ojo; V.mantener = true; render(); const i = document.getElementById('cPw'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length) } },
   async _entrar() { const em = (V.ver.em || '').trim(), pw = V.ver.pw || ''; if (!em || !pw) return msg('Escribí tu correo y tu contraseña.');
-    try { await ocupado('Entrando…', () => N().entrar(em, pw, V.ver.rec !== false)); try { await N().asegurarPerfil() } catch (e) { } await alEntrar(); V.ver = {}; V.pila = []; V.p = 'cuenta'; V.msg = ''; render(); refrescar(); toast('✅ Entraste a tu cuenta') } catch (e) { msg(e.message) } },
+    try { await ocupado('Entrando…', () => N().entrar(em, pw, V.ver.rec !== false)); try { await N().asegurarPerfil() } catch (e) { } await alEntrar(); if (V.volver) { const f = V.volver; cerrar(); toast('✅ Entraste a tu cuenta'); try { f() } catch (e) { } return } V.ver = {}; V.pila = []; V.p = 'cuenta'; V.msg = ''; render(); refrescar(); toast('✅ Entraste a tu cuenta') } catch (e) { msg(e.message) } },
   async _crear() { const u = (V.ver.usr || '').trim().toLowerCase(), em = (V.ver.em || '').trim(), pw = V.ver.pw || '';
     if (!u || !em || !pw) return msg('Completá usuario, correo y contraseña.'); if (pw.length < 6) return msg('La contraseña tiene que tener al menos 6 caracteres.');
     try { const r = await ocupado('Creando tu cuenta…', () => N().registrar(em, pw, u));
-      if (ses()) { await alEntrar(); V.ver = {}; V.p = 'cuenta'; V.msg = ''; render(); refrescar(); toast('✅ Cuenta creada') }
+      if (ses()) { await alEntrar(); if (V.volver) { const f = V.volver; cerrar(); try { f() } catch (e) { } return } V.ver = {}; V.p = 'cuenta'; V.msg = ''; render(); refrescar(); toast('✅ Cuenta creada') }
       else { V.tab = 'entrar'; V.ver.pw = ''; msg('✅ Cuenta creada. Te mandamos un mail a ' + em + ' para confirmarla: después iniciá sesión acá.', true) } } catch (e) { msg(e.message) } },
   async _olvido() { const em = (V.ver.em || (document.getElementById('cEm') || {}).value || '').trim(); if (!em) return msg('Escribí tu correo arriba y tocá de nuevo "¿Olvidaste tu contraseña?".');
     try { await ocupado('Enviando…', () => N().recuperar(em)); msg('📧 Si hay una cuenta con ' + em + ', te llegó un mail para elegir una contraseña nueva.', true) } catch (e) { msg(e.message) } },
