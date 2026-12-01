@@ -1,4 +1,4 @@
--- ===== MODO CARRERA · ETAPA 7 · PRUEBA DE SEGURIDAD (RLS) =====
+-- ===== MODO CARRERA · ETAPA 7 / 12.17 / 12.18 · PRUEBA DE SEGURIDAD (RLS) =====
 -- Se corre en el SQL Editor de Supabase (o con la herramienta execute_sql). Crea 3 usuarios de prueba, actúa como cada
 -- uno (rol authenticated con su sub) y como anónimo, y comprueba que nadie lee ni escribe lo que no le corresponde.
 -- Todo pasa dentro de un bloque que TERMINA SIEMPRE CON UN ERROR a propósito: así la transacción se descarta y en la
@@ -126,11 +126,64 @@ begin
   select count(*) into n from public.logros where usuario = c; if n = 0 then ok := ok + 1; else mal := mal || 'quedaron logros de la cuenta borrada'::text; end if;
   select count(*) into n from public.perfiles where id = c; if n = 0 then ok := ok + 1; else mal := mal || 'quedó el perfil de la cuenta borrada'::text; end if;
 
+  -- ===== 12.18 · ligas online (crear_liga, unirse, elegir club, administración, mercado, actividad, logos) =====
+  declare l2 uuid; cod2 text; o2 bigint; ja bigint;
+  begin
+  perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true); execute 'set local role authenticated';
+  select jsonb_agg(jsonb_build_object('club', cl, 'nombre', cl || ' ' || i, 'pos', (array['POR','DEF','DEF','DEF','DEF','MED','MED','MED','DEL','DEL','DEL','POR','DEF','MED','DEL','MED','DEF','DEL'])[i], 'grl', 60 + i, 'edad', 25, 'valor', 2))
+    into planteles from unnest(array['L1','L2','L3','L4']) cl, generate_series(1, 18) i;
+  r := public.crear_liga(jsonb_build_object('nombre', 'RLS liga', 'equipos', '["L1","L2","L3","L4"]'::jsonb, 'club', 'L1', 'elegir_equipo', true, 'publica', true,
+        'formato', '{"tipo":"liga","ruedas":1}'::jsonb, 'planteles', planteles, 'reglas', '{"horario":"anfitrion","hora":99,"frecuencia":5,"raro":1}'::jsonb));
+  l2 := (r ->> 'id')::uuid; cod2 := r ->> 'codigo';
+  if cod2 ~ '^[A-Z0-9]{7}$' then ok := ok + 1; else mal := mal || 'crear_liga: código raro'::text; end if;
+  select reglas into r from public.competencias where id = l2;
+  if (r ->> 'hora')::int = 23 and (r ->> 'frecuencia')::int = 24 and not (r ? 'raro') then ok := ok + 1; else mal := mal || ('reglas sin sanear: ' || r::text); end if;
+  begin perform public.crear_liga(jsonb_build_object('nombre', 'x', 'equipos', '["L1","L1"]'::jsonb, 'formato', '{}'::jsonb, 'planteles', planteles)); mal := mal || 'crear_liga con equipos repetidos'::text; exception when others then ok := ok + 1; end;
+  begin perform public.crear_liga(jsonb_build_object('nombre', 'x', 'descripcion', repeat('a', 201), 'equipos', '["L1","L2"]'::jsonb, 'formato', '{}'::jsonb, 'planteles', planteles)); mal := mal || 'descripción de más de 200'::text; exception when others then ok := ok + 1; end;
+  begin insert into public.comp_actividad (competencia, tipo, texto) values (l2, 'fin', 'trampa'); mal := mal || 'A escribió actividad directo'::text; exception when others then ok := ok + 1; end;
+  begin insert into storage.objects (bucket_id, name, owner_id) values ('logos', b || '/x.webp', a::text); mal := mal || 'A subió un logo en la carpeta de B'::text; exception when others then ok := ok + 1; end;
+  execute 'reset role';
+  -- B: ve la liga pública, no la puede editar ni borrar, no puede elegir el club de A
+  perform set_config('request.jwt.claims', json_build_object('sub', b, 'role', 'authenticated')::text, true); execute 'set local role authenticated';
+  if exists (select 1 from jsonb_array_elements(public.listar_publicas()) x where x ->> 'codigo' = cod2) then ok := ok + 1; else mal := mal || 'la liga pública no aparece en la lista'::text; end if;
+  select count(*) into n from public.competencias where id = l2; if n = 0 then ok := ok + 1; else mal := mal || 'B ve la liga antes de unirse'::text; end if;
+  select count(*) into n from public.comp_actividad where competencia = l2; if n = 0 then ok := ok + 1; else mal := mal || 'B ve la actividad de una liga ajena'::text; end if;
+  begin perform public.unirse_liga(cod2, 'L1'); mal := mal || 'B se unió con el club de A'::text; exception when others then ok := ok + 1; end;
+  r := public.unirse_liga(cod2, null); if r ->> 'club' is null then ok := ok + 1; else mal := mal || 'B recibió club sin pedirlo'::text; end if;
+  begin perform public.elegir_club(l2, 'L1'); mal := mal || 'B eligió el club de A'::text; exception when others then ok := ok + 1; end;
+  if public.elegir_club(l2, 'L2') = 'L2' then ok := ok + 1; else mal := mal || 'B no pudo elegir un club libre'::text; end if;
+  begin perform public.editar_liga(l2, '{"nombre":"hack"}'); mal := mal || 'B editó la liga de A'::text; exception when others then ok := ok + 1; end;
+  begin perform public.borrar_liga(l2); mal := mal || 'B borró la liga de A'::text; exception when others then ok := ok + 1; end;
+  begin perform public.expulsar(l2, a); mal := mal || 'B expulsó a A'::text; exception when others then ok := ok + 1; end;
+  begin perform public.pausar_liga(l2, true); mal := mal || 'B pausó la liga'::text; exception when others then ok := ok + 1; end;
+  begin perform public.pasar_admin(l2, b); mal := mal || 'B se dio la administración'::text; exception when others then ok := ok + 1; end;
+  begin update public.comp_miembros set presupuesto = 9999 where competencia = l2; get diagnostics n = row_count; if n = 0 then ok := ok + 1; else mal := mal || 'B cambió su presupuesto'::text; end if;
+  exception when others then ok := ok + 1; end;
+  select id into ja from public.comp_jugadores where competencia = l2 and club = 'L1' order by id limit 1;
+  r := public.ofertar(l2, ja, 2, 'compra'); o2 := (r ->> 'id')::bigint; if r ->> 'estado' = 'pendiente' then ok := ok + 1; else mal := mal || ('oferta a A no quedó pendiente: ' || r::text); end if;
+  begin perform public.responder_oferta(o2, true); mal := mal || 'B aceptó su propia oferta'::text; exception when others then ok := ok + 1; end;
+  select count(*) into n from public.comp_actividad where competencia = l2; if n > 0 then ok := ok + 1; else mal := mal || 'B no ve la actividad de su liga'::text; end if;
+  execute 'reset role';
+  -- A: acepta, el jugador pasa y la plata se mueve; A pasa la administración y B la borra
+  perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true); execute 'set local role authenticated';
+  if public.responder_oferta(o2, true) = 'aceptada' then ok := ok + 1; else mal := mal || 'A no pudo aceptar'::text; end if;
+  select club into t from public.comp_jugadores where id = ja; if t = 'L2' then ok := ok + 1; else mal := mal || 'el jugador no pasó a B'::text; end if;
+  perform public.pasar_admin(l2, b);
+  begin perform public.editar_liga(l2, '{"nombre":"ya no soy admin"}'); mal := mal || 'A sigue editando después de pasar la administración'::text; exception when others then ok := ok + 1; end;
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', b, 'role', 'authenticated')::text, true); execute 'set local role authenticated';
+  perform public.borrar_liga(l2); select count(*) into n from public.competencias where id = l2; if n = 0 then ok := ok + 1; else mal := mal || 'el nuevo administrador no pudo borrar'::text; end if;
+  execute 'reset role';
+  end;
+
   -- ===== anónimo (sin cuenta) =====
   perform set_config('request.jwt.claims', '{"role":"anon"}', true); execute 'set local role anon';
   begin select count(*) into n from public.perfiles; mal := mal || 'anon lee perfiles'::text; exception when others then ok := ok + 1; end;
   begin select count(*) into n from public.guardados; mal := mal || 'anon lee guardados'::text; exception when others then ok := ok + 1; end;
   begin select count(*) into n from public.competencias; mal := mal || 'anon lee competencias'::text; exception when others then ok := ok + 1; end;
+  begin r := public.listar_publicas(); if jsonb_array_length(r) = 0 then ok := ok + 1; else mal := mal || 'anon ve ligas públicas'::text; end if; exception when others then ok := ok + 1; end;
+  begin r := public.crear_liga('{}'::jsonb); mal := mal || 'anon creó una liga'::text; exception when others then ok := ok + 1; end;
+  begin select count(*) into n from public.comp_actividad; mal := mal || 'anon lee actividad'::text; exception when others then ok := ok + 1; end;
   begin r := public.crear_competencia('{}'::jsonb); mal := mal || 'anon creó una competencia'::text; exception when others then ok := ok + 1; end;
   if public.usuario_libre('prueba_rls_zz') then ok := ok + 1; else mal := mal || 'anon no puede preguntar si un usuario está libre'::text; end if;
   begin select count(*) into n from public.logros; mal := mal || 'anon lee logros'::text; exception when others then ok := ok + 1; end;

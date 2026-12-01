@@ -66,6 +66,8 @@ jobs:
         run: node tests/actualizacion-sw.mjs
       - name: Pantallas de cuenta (crear cuenta, entrar y salir, recuperar, foto, perfil, nube, estadísticas reales, logros, ajustes, ningún botón muerto, capturas comparadas)
         run: node tests/cuenta.mjs http://localhost:8080/index.html
+      - name: Ligas online 12.18 (3 usuarios, servidor simulado con el núcleo real; asistente, unirse por link y lista pública, jugar con el v3 verificado, avance automático y por plazo, tiempo real, mercado, seguridad, administración, botones, medidas 390/430, capturas comparadas)
+        run: node tests/ligas.mjs http://localhost:8080/index.html
       - name: Carrera guardada con la 12.2.2 se abre con esta versión y pasa al v3
         run: node tests/actualizacion.mjs http://localhost:8081/app/index.html /tmp/srvroot/app "$PWD/_base" "$PWD" 12.2.2
       - name: Carreras guardadas con la 12.6.0 (v1, v2 y v3) se abren con esta versión y pasan al v3
@@ -78,6 +80,14 @@ jobs:
           MC_E2E_B: ${{ secrets.MC_E2E_B }}
           MC_E2E_PASS: ${{ secrets.MC_E2E_PASS }}
         run: node tests/online-real.mjs http://localhost:8080/index.html
+      - name: Ligas online 12.18 contra el Supabase real (solo a mano; secretos MC_LR_A, MC_LR_B, MC_LR_C y MC_LR_PASS, si no están se saltea)
+        if: env.A_MANO == 'true'
+        env:
+          MC_LR_A: ${{ secrets.MC_LR_A }}
+          MC_LR_B: ${{ secrets.MC_LR_B }}
+          MC_LR_C: ${{ secrets.MC_LR_C }}
+          MC_LR_PASS: ${{ secrets.MC_LR_PASS }}
+        run: node tests/ligas-real.mjs http://localhost:8080/index.html
       - name: Motor v2 · validación masiva (1000 partidos; solo a mano)
         if: env.A_MANO == 'true'
         run: node tests/motor.mjs 1000

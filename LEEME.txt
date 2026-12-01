@@ -1,3 +1,21 @@
+MODO CARRERA 12.18.0 · MODO CARRERA ONLINE: LIGAS ENTRE AMIGOS (todo lo anterior se conserva; sin cuenta ni internet el juego sigue igual)
+==============================================================================================================================
+Detalle: INFORME_LIGAS.md
+- Desde el modo "MODO CARRERA ONLINE" del inicio (pide iniciar sesión y vuelve): crear liga, unirse con código o desde
+  la lista de ligas públicas, mis ligas e historial con campeón y tu puesto.
+- Asistente de 5 pasos (General, Equipos, Formato, Reglas, Confirmar): logo de la galería, de la liga o subido; cualquier
+  liga del juego; elegir club o al azar; liga, copa, liga + copa o grupos + eliminatorias; hora UTC con su equivalencia
+  real en Argentina, Nueva York y Madrid; frecuencia, mercado, presupuesto, cláusulas, préstamos, agentes libres...
+- Liga creada con código de 7 caracteres y "Compartir invitación" (link que abre Unirse con el código).
+- Liga: Resumen, Tabla, Calendario, Plantilla (formación, estilo y once), Mercado, Estadísticas, Participantes y
+  Gestionar (editar, pausar, expulsar, pasar la administración, borrar). Actividad y cambios en tiempo real.
+- Cada usuario juega su partido: lo resuelve el servidor con el motor v3 y una semilla secreta, y el juego lo vuelve a
+  simular igual para mostrarlo (partido completo o mejores jugadas). La jornada avanza sola cuando jugaron todos o al
+  vencer el plazo (lo que no se jugó se simula).
+- Motor v3: modo de matemática determinista (solo para el online) para que el servidor y cualquier celular den el mismo
+  partido. La carrera y los torneos siguen usando el motor como antes.
+- Al abrir la 12.18.0 se hace la copia automática "Antes de actualizar a la versión 12.18.0".
+
 MODO CARRERA 12.17.0 · PANTALLAS DE CUENTA (todo lo anterior se conserva; la cuenta sigue siendo opcional)
 =====================================================================================================
 Detalle: INFORME_CUENTA.md
