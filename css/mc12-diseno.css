@@ -1855,3 +1855,7 @@ body[data-page=newcareer] main{max-width:900px;padding-left:0;padding-right:0;pa
 
 /* 12.2.2: con foto real se oculta la silueta de fondo */
 .m12-av.hasph svg{display:none}
+/* 12.19 · en la compu la pantalla del partido se agrandaba con el ancho y la cancha quedaba cortada abajo (había que
+   bajar con el scroll durante el partido): el ancho se limita según el alto de la ventana para que el marcador y la
+   cancha entren enteros (marcador ≈ 0,27 del ancho + cancha 1/2,1 del ancho). */
+@media (min-width:760px){#m12M{max-width:min(100%,calc((100vh - 24px) * 1.3));margin-left:auto;margin-right:auto}}

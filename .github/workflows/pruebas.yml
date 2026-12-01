@@ -68,6 +68,10 @@ jobs:
         run: node tests/cuenta.mjs http://localhost:8080/index.html
       - name: Ligas online 12.18 (3 usuarios, servidor simulado con el núcleo real; asistente, unirse por link y lista pública, jugar con el v3 verificado, avance automático y por plazo, tiempo real, mercado, seguridad, administración, botones, medidas 390/430, capturas comparadas)
         run: node tests/ligas.mjs http://localhost:8080/index.html
+      - name: 12.19 · pantallas en celular y computadora (390, 430, 1280, 1440 y 1920 px; inicio, cuenta, torneos, partido y todo el online; nada gigante, nada diminuto, nada afuera; capturas)
+        run: node tests/escritorio.mjs http://localhost:8080/index.html
+      - name: 12.19 · revisión del partido v3 de punta a punta (saltos, superposiciones, pelota al pie, arqueros, festejos)
+        run: node tests/v3-revision.mjs 6
       - name: Carrera guardada con la 12.2.2 se abre con esta versión y pasa al v3
         run: node tests/actualizacion.mjs http://localhost:8081/app/index.html /tmp/srvroot/app "$PWD/_base" "$PWD" 12.2.2
       - name: Carreras guardadas con la 12.6.0 (v1, v2 y v3) se abren con esta versión y pasan al v3

@@ -24,6 +24,7 @@ async function nueva(email, url) { const ctx = await browser.newContext({ viewpo
   return { ctx, page } }
 const espera = (pg, f, a, ms) => pg.waitForFunction(f, a, { timeout: ms || 30000 }).catch(() => null);
 const clic = async (pg, s) => { await pg.click(s); await pg.waitForTimeout(200) };
+const R0 = (pg, f, a) => pg.evaluate(async ([f, a]) => { try { return await MCNube.rpc(f, a) } catch (e) { return { ERROR: e.message } } }, [f, a]);
 const err = (pg, f, a) => pg.evaluate(async ([f, a]) => { try { const r = await (new Function('a', 'return (' + f + ')(a)'))(a); return 'pasó: ' + JSON.stringify(r).slice(0, 80) } catch (e) { return e.message } }, [f.toString(), a]);
 const A = await nueva(EA), pa = A.page;
 try {
@@ -108,6 +109,39 @@ try {
   out.seg.ok = { editar: !mal(s.editar), resultado: !mal(s.resultado), cambiarResultado: !mal(s.cambiarResultado), jugadores: !mal(s.jugadores), presupuesto: !mal(s.presupuesto), estadoLiga: !mal(s.estadoLiga), secretos: !mal(s.secretos), responderAjena: !mal(s.responderAjena), borrar: !mal(s.borrar), avanzar: /"avanzo":false|faltan/.test(s.avanzarSinPermiso) || !mal(s.avanzarSinPermiso), actividad: !mal(s.actividadFalsa) };
   ok(Object.values(out.seg.ok).every(Boolean), 'seguridad: ' + JSON.stringify(out.seg));
   const sigue = await pa.evaluate(async id => (await MCNube.rest('competencias', 'select=nombre,fecha&id=eq.' + id))[0], L.id); ok(!/hackeada/.test(sigue.nombre) && sigue.fecha === 1, 'la liga cambió: ' + JSON.stringify(sigue));
+  /* ---- 12.19: jornadas 2 y 3, cada participante juega SU partido desde su pantalla; la tabla se actualiza para todos ---- */
+  out.jornadas = [];
+  for (const f of [1, 2]) { const reg = { jornada: f + 1, jugaron: [] };
+    for (const [n, pg] of [['A', pa], ['B', pb], ['C', pc]]) {
+      await pg.evaluate(id => { MCLigas.abrir('principal'); MCLigas._abrirLiga(id) }, L.id); await espera(pg, f => MCLigas._datos().liga && MCLigas._datos().liga.fecha === f, f, 30000);
+      await pg.evaluate(() => MCLigas._hoja(null)); const hay = await pg.evaluate(() => !!document.querySelector('#mcLig .lmio .lbtn')); if (!hay) { reg.jugaron.push(n + ':sin partido o ya jugado'); continue }
+      await pg.click('#mcLig .lmio .lbtn'); await espera(pg, () => document.querySelector('#mcLig.lv-previa .lbtn.grande'), null, 30000);
+      await pg.evaluate(() => { MCLigas._estado().ver = { modo: 'simular', min: 3 } }); await pg.click('#mcLig .lbtn.grande');
+      await espera(pg, () => !document.querySelector('#mcLig .lcarga') && MCLigas._estado().p === 'liga', null, 90000);
+      reg.jugaron.push(n + ':' + await pg.evaluate(() => /Alineación enviada/.test([...document.querySelectorAll('.ctoast')].map(x => x.textContent).join(' ')) ? 'esperando' : 'jugado')) }
+    await espera(pa, f => { MCLigas._reintentar(); return MCLigas._datos().liga && MCLigas._datos().liga.fecha === f + 1 }, f, 60000);
+    reg.tablas = [];
+    for (const pg of [pa, pb, pc]) { await pg.evaluate(() => MCLigas._reintentar()); await pg.waitForTimeout(2500); reg.tablas.push(await pg.evaluate(() => { const c = MCLigas._datos().liga, t = MCFormatos.tablas(c.estado_juego)[0].grupos[0]; return { fecha: c.fecha, pj: t.reduce((a, r) => a + r.pj, 0) } })) }
+    out.jornadas.push(reg);
+    ok(reg.jugaron.every(x => /jugado|esperando/.test(x)) && reg.tablas.every(t => t.fecha === f + 1 && t.pj === 6 * (f + 1)), 'jornada ' + (f + 1) + ': ' + JSON.stringify(reg)) }
+  /* ---- 12.19: mercado nuevo contra el servidor real ---- */
+  const MR = out.mercado = {};
+  const jA2 = await pa.evaluate(async a => MCNube.rest('comp_jugadores', 'select=id,club,nombre,valor&competencia=eq.' + a[0] + '&club=eq.' + encodeURIComponent(a[1]) + '&order=grl.asc'), [L.id, eq[0]]);
+  await R0(pa, 'editar_liga', { p_comp: L.id, p: { reglas: { ventana: 'siempre' } } });
+  const of = await R0(pb, 'ofertar', { p_comp: L.id, p_jugador: jA2[0].id, p_monto: +(jA2[0].valor * 0.7).toFixed(2), p_tipo: 'compra' });
+  MR.sinTurno = await R0(pb, 'contraofertar', { p_oferta: of.id, p_monto: 1 });
+  MR.contra = await R0(pa, 'contraofertar', { p_oferta: of.id, p_monto: +(jA2[0].valor * 1.1).toFixed(2) });
+  MR.acepta = await R0(pb, 'responder_oferta', { p_oferta: of.id, p_acepta: true });
+  ok(/no te toca/.test(MR.sinTurno.ERROR || '') && MR.contra.turno === 'comprador' && MR.acepta === 'aceptada', 'mercado: contraoferta entre usuarios: ' + JSON.stringify(MR));
+  MR.venta = await R0(pa, 'poner_en_venta', { p_jugador: jA2[1].id, p_venta: jA2[1].valor, p_prestamo: null }); MR.ofertasIA = await R0(pa, 'pedir_ofertas', { p_jugador: jA2[1].id });
+  MR.vendido = Array.isArray(MR.ofertasIA) && MR.ofertasIA.length ? await R0(pa, 'responder_oferta', { p_oferta: MR.ofertasIA[0].id, p_acepta: true }) : 'sin ofertas';
+  ok(MR.vendido === 'aceptada', 'mercado: venta a la IA: ' + JSON.stringify(MR.ofertasIA).slice(0, 200));
+  MR.mundo = await pb.evaluate(async id => { await MC_DIVR.cargarTodo(); const h = s => { let x = 2166136261; s = String(s); for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619) } return (x >>> 0).toString(36) }; const out = [];
+    for (const k of ['España', 'Brasil']) { const c = CLUBS[k][5]; window.__mcNoCareer = true; const r = rosterFor(c); window.__mcNoCareer = false; const x = r.filter(y => +y[5] <= 2).pop() || r[r.length - 1]; let monto = +(x[5] * 1.2).toFixed(2), res = null;
+      for (let i = 0; i < 6; i++) { try { res = await MCNube.rpc('fichar_mundo', { p_comp: id, p_clave: h(c + '|' + x[0]) + h(x[0] + '|' + c), p_monto: monto }) } catch (e) { res = { estado: 'error', motivo: e.message } }
+        if (res.estado === 'contraoferta') { await MCNube.rpc('responder_oferta', { p_oferta: res.id, p_acepta: true }); res.estado = 'aceptada'; break } if (res.estado === 'aceptada' || res.estado === 'error') break; monto = +(monto * 1.3).toFixed(2) }
+      out.push({ liga: k, club: c, jugador: x[0], estado: res.estado, motivo: res.motivo }) } return out }, L.id);
+  ok(MR.mundo.every(x => x.estado === 'aceptada'), 'mercado: compras en el mundo: ' + JSON.stringify(MR.mundo));
   await B.ctx.close(); await C.ctx.close();
 } catch (e) { fallas.push('excepción: ' + e.message) }
 await browser.close();

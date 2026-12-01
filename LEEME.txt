@@ -1,3 +1,14 @@
+MODO CARRERA 12.19.0 · ONLINE COMPLETO Y VISTA EN COMPUTADORA (todo lo anterior se conserva)
+=========================================================================================
+Detalle: INFORME_1219.md
+- Computadora: el inicio ya no se rompe (íconos gigantes y textos diminutos); diseño de escritorio de 1100 px, los 4
+  modos en fila y la cancha del partido entera en pantalla. Probado a 390, 430, 1280, 1440 y 1920 px.
+- Online: vender y prestar (precio pedido, ofertas de participantes y de clubes de la IA, aceptar, rechazar,
+  contraofertar y vender directo); comprar en todas las ligas del mundo con filtros; negociación con probabilidades
+  (también en la carrera); cada participante juega su partido de cada jornada; tabla y resumen de jornada para todos.
+- Simulador: revisión de partidos completos (sin saltos, superposiciones ni pelota lejos del pie).
+- Al abrir la 12.19.0 se hace la copia automática "Antes de actualizar a la versión 12.19.0".
+
 MODO CARRERA 12.18.0 · MODO CARRERA ONLINE: LIGAS ENTRE AMIGOS (todo lo anterior se conserva; sin cuenta ni internet el juego sigue igual)
 ==============================================================================================================================
 Detalle: INFORME_LIGAS.md

@@ -25,3 +25,7 @@ tests/out/ligas-*
 tests/out/comparar-ligas-*
 tests/out/ligas.json
 tests/out/ligas-real.json
+tests/out/pantalla-*
+tests/out/pantallas.json
+tests/out/v3-revision.json
+tests/tmp/
