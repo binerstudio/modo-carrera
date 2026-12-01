@@ -29,3 +29,6 @@ tests/out/pantalla-*
 tests/out/pantallas.json
 tests/out/v3-revision.json
 tests/tmp/
+
+# 12.19.1: capturas de tests/partido-igual.mjs (el CI las sube a capturas-ci)
+tests/out/partido-*
