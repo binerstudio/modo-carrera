@@ -23,3 +23,5 @@ tests/out/cuenta*
 tests/tmp/
 tests/out/ligas-*
 tests/out/comparar-ligas-*
+tests/out/ligas.json
+tests/out/ligas-real.json
