@@ -40,7 +40,7 @@ const ok = <T>(r: { data: T; error: unknown }) => { if (r.error) throw new Falla
 async function cargar(id: string) {
   const comp = ok(await db.from('competencias').select('*').eq('id', id).maybeSingle());
   if (!comp) throw new Falla('no existe la competencia', 404);
-  const miembros = (ok(await db.from('comp_miembros').select('usuario, club, listo').eq('competencia', id)) as { usuario: string; club: string; listo: boolean }[]).filter(m => m.club);
+  const miembros = (ok(await db.from('comp_miembros').select('usuario, club, listo, voto').eq('competencia', id)) as { usuario: string; club: string; listo: boolean; voto: boolean }[]).filter(m => m.club);
   const jugadores = (ok(await db.from('comp_jugadores').select('id, club, nombre, pos, grl, edad, valor').eq('competencia', id)) as Record<string, unknown>[])
     .map(j => ({ ...j, id: Number(j.id) }));
   return { comp, miembros, jugadores };
@@ -90,7 +90,7 @@ async function avanzarFecha(id: string, forzado: boolean, yo: string | null = nu
   if (comp.estado !== 'en_juego') return { avanzo: false, motivo: 'la competencia no está en juego' };
   if (comp.pausada) return { avanzo: false, motivo: 'la liga está pausada' };
   // forzar: el administrador (cuando el horario lo define él) o la mayoría de los participantes (votación)
-  if (forzado) { const h = (comp.reglas || {}).horario, votos = miembros.filter(m => m.listo).length;
+  if (forzado) { const h = (comp.reglas || {}).horario, votos = miembros.filter(m => m.voto).length;   // 12.19: el voto va aparte de "mandé la alineación"
     const okAdmin = yo && comp.creador === yo, okVotos = h === 'votacion' && votos * 2 > miembros.length;
     if (!okAdmin && !okVotos) forzado = false }
   const S = comp.estado_juego, fecha = comp.fecha as number;
@@ -120,7 +120,7 @@ async function avanzarFecha(id: string, forzado: boolean, yo: string | null = nu
   if (!fin) upd.mercado_abierto = N.mercadoAbierto(comp.reglas, upd.fecha, N.totalFechas(upd.estado_juego));
   const r = ok(await db.from('competencias').update(upd).eq('id', id).eq('fecha', fecha).select('id'));
   if (!(r as unknown[]).length) return { avanzo: false, motivo: 'otro pedido ya pasó la fecha' };
-  ok(await db.from('comp_miembros').update({ listo: false }).eq('competencia', id));
+  ok(await db.from('comp_miembros').update({ listo: false, voto: false }).eq('competencia', id));
   return { avanzo: true, fecha: upd.fecha, campeon: S.campeon || null, porPlazo: !!(pendientes.length && vencido), forzado, temporada: upd.temporada_n || comp.temporada_n };
 }
 

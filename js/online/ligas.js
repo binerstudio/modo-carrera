@@ -109,8 +109,8 @@ async function cargar() {
 }
 async function cargarLiga(id) {
   const [c] = await N().rest('competencias', 'select=*&id=eq.' + id); if (!c) { D.liga = null; return }
-  const [mi, js, ps, of, ac] = await Promise.all([N().rest('comp_miembros', 'select=usuario,club,presupuesto,listo,unido&competencia=eq.' + id),
-    N().rest('comp_jugadores', 'select=id,club,nombre,pos,grl,edad,valor,clausula,prestado_de&competencia=eq.' + id),
+  const [mi, js, ps, of, ac] = await Promise.all([N().rest('comp_miembros', 'select=usuario,club,presupuesto,listo,voto,unido&competencia=eq.' + id),
+    N().rest('comp_jugadores', 'select=id,club,nombre,pos,grl,edad,valor,clausula,prestado_de,en_venta,en_prestamo,origen&competencia=eq.' + id),
     N().rest('comp_partidos', 'select=fecha,local,visitante,gl,gv,eventos,stats,semilla,equipos,neutral,jugado&competencia=eq.' + id + '&order=fecha.asc'),
     N().rest('comp_ofertas', 'select=*&competencia=eq.' + id + '&order=creado.desc'),
     N().rest('comp_actividad', 'select=tipo,texto,usuario,creado&competencia=eq.' + id + '&order=creado.desc&limit=40')]);
@@ -119,6 +119,11 @@ async function cargarLiga(id) {
   const nom = new Map(pf.map(p => [p.id, p.usuario]));
   D.liga = Object.assign(c, { miembros: mi.map(m => Object.assign(m, { nombre: nom.get(m.usuario) || '—' })), jugadores: js, partidos: ps, ofertas: of, actividad: ac, admin: c.creador === yo(), adminNombre: nom.get(c.creador) || '—' });
   D.miClub = (mi.find(m => m.usuario === yo()) || {}).club || null;
+  /* 12.19: terminó una jornada desde la última vez que la viste → resumen con los resultados y la tabla */
+  try { const kv = 'mc_liga_vista_' + id, marca = (c.temporada_n || 1) * 1000 + (c.fecha || 0), antes = LS.getItem(kv);
+    if (c.estado !== 'abierta' && antes !== null && +antes < marca && V.p === 'liga' && !V.hoja && !document.getElementById('mcTor')) {
+      const f = (c.fecha || 0) - 1; if (f >= 0 && c.partidos.some(p => p.fecha === f)) { V.jorRes = f; V.hoja = 'jornada' } }
+    if (c.estado !== 'abierta') LS.setItem(kv, String(marca)) } catch (e) { }
 }
 async function buscarCodigo(cod) { cod = String(cod || '').trim().toUpperCase(); if (!/^[A-Z0-9]{6,7}$/.test(cod)) { D.ver = null; V.errCod = 'El código tiene 7 letras o números.'; return }
   const r = await N().rpc('ver_competencia', { p_codigo: cod }); D.ver = r || null; V.errCod = r ? '' : 'No hay ninguna liga con ese código.' }
@@ -140,6 +145,9 @@ function conectarRT(id) {
     RT = { id, ws, eventos: 0, unido: false };
   } catch (e) { RT = { id, error: e.message } }
 }
+/* 12.19: al volver a la app (el celular corta el WebSocket en segundo plano) se recarga la liga y se reconecta */
+document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible' || !host() || !V.id || !['liga', 'creada', 'previa'].includes(V.p)) return;
+  if (RT && (RT.cerrado || !RT.ws || RT.ws.readyState > 1)) { const id = V.id; pararRT(); conectarRT(id) } cargarLiga(V.id).then(render).catch(() => { }) });
 function pararRT() { clearInterval(POLL); POLL = null; if (RT) { clearInterval(RT.hb); try { RT.ws && RT.ws.close() } catch (e) { } } RT = null }
 
 /* ---------- formulario del asistente ---------- */
@@ -343,7 +351,7 @@ function resumen() { const c = D.liga, mc = D.miClub, ps = proximos(c), mio = ps
   if (c.estado === 'terminada') h += `<div class="laviso">${IC.copa}<span><b>Liga terminada</b><small>Campeón: ${esc((c.estado_juego || {}).campeon || '—')}</small></span></div>`;
   if (mio && !c.pausada) h += `<div class="lmio">${badge(mio.h, 34)}<b>${esc(corto(mio.h))}</b><span class="vs">${jugado ? `${jugado.gl} - ${jugado.gv}` : 'VS'}</span><b>${esc(corto(mio.a))}</b>${badge(mio.a, 34)}
     ${jugado ? `<button class="lbtn2 sm" onclick="MCLigas._verPartido(${c.fecha},${JSON.stringify(mio.h).replace(/"/g, '&quot;')},${JSON.stringify(mio.a).replace(/"/g, '&quot;')})">${IC.play}<span>Ver</span></button>` : yoM.listo ? '<span class="lnota">Alineación enviada: esperando al rival</span>' : `<button class="lbtn sm" onclick="MCLigas._ir('previa')">${IC.play}<span>Jugar mi partido</span></button>`}</div>`;
-  if (c.estado === 'en_juego' && r.horario === 'votacion' && !c.pausada) { const v = c.miembros.filter(m => m.listo).length; h += `<div class="laviso az">${IC.voto}<span><b>Votación para avanzar (${v}/${c.miembros.filter(m => m.club).length})</b><small>Con la mayoría se cierra la jornada y se simula lo que falte.</small></span>${yoM.listo ? '<span class="lnota">Ya votaste</span>' : `<button class="lbtn sm" onclick="MCLigas._votar()">${IC.voto}<span>Votar avanzar</span></button>`}</div>` }
+  if (c.estado === 'en_juego' && r.horario === 'votacion' && !c.pausada) { const v = c.miembros.filter(m => m.voto).length; h += `<div class="laviso az">${IC.voto}<span><b>Votación para avanzar (${v}/${c.miembros.filter(m => m.club).length})</b><small>Con la mayoría se cierra la jornada y se simula lo que falte.</small></span>${yoM.voto ? '<span class="lnota">Ya votaste</span>' : `<button class="lbtn sm" onclick="MCLigas._votar()">${IC.voto}<span>Votar avanzar</span></button>`}</div>` }
   h += `<div class="l2c"><div class="lcard"><div class="lct">${IC.cal}<b>Próxima jornada</b></div>${c.estado === 'en_juego' ? `<div class="ljor"><b>Jornada ${c.fecha + 1}</b><small>${IC.reloj}${fechaTxt(c.fecha_limite ? new Date(c.fecha_limite) : null)}</small></div>
     ${pp ? `<div class="lpp"><button onclick="MCLigas._pi(-1)" aria-label="Partido anterior">${IC.izq}</button><span>${badge(pp.h, 44)}<b>${esc(corto(pp.h))}</b></span><em>VS</em><span>${badge(pp.a, 44)}<b>${esc(corto(pp.a))}</b></span><button onclick="MCLigas._pi(1)" aria-label="Partido siguiente">${IC.der}</button></div>` : '<div class="lvac">Sin partidos.</div>'}`
     : '<div class="lvac">' + (c.estado === 'abierta' ? 'El calendario se genera al empezar la liga.' : 'La liga terminó.') + '</div>'}<button class="lbtn2 ancho" onclick="MCLigas._tab('calendario')"><span>Ver calendario</span>${IC.der}</button></div>
@@ -373,7 +381,7 @@ function calendario() { const c = D.liga, J = jornadasLista(c); if (!J.length) r
   return `${secc(IC.cal, 'Calendario', 'Jornadas y partidos de la liga.')}<div class="lcard lcalc">
   <div class="ljt">${J.map((_, i) => `<button class="${i === k ? 'on' : ''}${i < c.fecha ? ' ok' : ''}" onclick="MCLigas._cj(${i})">Jornada ${i + 1}</button>`).join('')}</div>
   <div class="ldia">${IC.cal}${fechaTxt(fechaJornada(c, k))}</div>
-  ${ps.length ? ps.map(q => `<div class="lpar${q.h === D.miClub || q.a === D.miClub ? ' yo' : ''}"><span class="e r"><b>${esc(corto(q.h))}</b>${badge(q.h, 28)}</span>${q.p ? `<button class="sc" onclick="MCLigas._verPartido(${k},${JSON.stringify(q.h).replace(/"/g, '&quot;')},${JSON.stringify(q.a).replace(/"/g, '&quot;')})">${q.p.gl} - ${q.p.gv}</button>` : '<em>VS</em>'}<span class="e">${badge(q.a, 28)}<b>${esc(corto(q.a))}</b></span></div>`).join('') : '<div class="lvac">Los cruces se definen cuando termine la ronda anterior.</div>'}</div>` }
+  ${ps.length ? ps.map(q => `<div class="lpar${q.h === D.miClub || q.a === D.miClub ? ' yo' : ''}"><span class="e r"><b>${esc(corto(q.h))}</b>${badge(q.h, 28)}</span>${q.p ? `<button class="sc" onclick="MCLigas._verPartido(${k},${JSON.stringify(q.h).replace(/"/g, '&quot;')},${JSON.stringify(q.a).replace(/"/g, '&quot;')})">${q.p.gl} - ${q.p.gv}</button>` : k === c.fecha && c.estado === 'en_juego' && (q.h === D.miClub || q.a === D.miClub) && !c.pausada ? `<button class="sc jugar" onclick="MCLigas._ir('previa')">Jugar</button>` : '<em>VS</em>'}<span class="e">${badge(q.a, 28)}<b>${esc(corto(q.a))}</b></span></div>`).join('') : '<div class="lvac">Los cruces se definen cuando termine la ronda anterior.</div>'}</div>` }
 /* plantilla: mi club, formación, estilo y once (se manda con "Jugar mi partido") */
 const KAL = id => 'mc_liga_alin_' + id;
 function alinDe(c) { const mc = D.miClub, js = c.jugadores.filter(j => j.club === mc); let a = null; try { a = JSON.parse(LS.getItem(KAL(c.id))) } catch (e) { }
@@ -388,27 +396,61 @@ function plantilla() { const c = D.liga, mc = D.miClub; if (!mc) return `<div cl
   <div class="lpitch"><svg viewBox="0 0 100 100" preserveAspectRatio="none" class="cn"><rect x="2" y="2" width="96" height="96" rx="2"/><path d="M2 50h96M30 2v14h40V2M30 98V84h40v14"/><circle cx="50" cy="50" r="10"/></svg>
    ${a.once.map((id, i) => { const j = js.find(x => x.id === id) || {}; const p = pos[i] || [50, 50]; return `<button class="lpj${V.selJ === id ? ' sel' : ''}" style="left:${p[0]}%;top:${p[1]}%" onclick="MCLigas._selJ(${id})"><i>${j.grl || ''}</i><span>${esc(corto(j.nombre || ''))}</span></button>` }).join('')}</div>
   <p class="lnota">${V.selJ != null ? 'Tocá otro jugador (titular o suplente) para cambiarlos.' : 'Tocá un titular y después el que entra. El once se manda al jugar tu partido.'}</p></div>
-  <div class="lcard"><div class="lct">${IC.gente}<b>Plantel</b></div>${js.sort((x, y) => ['POR', 'DEF', 'MED', 'DEL'].indexOf(x.pos) - ['POR', 'DEF', 'MED', 'DEL'].indexOf(y.pos) || y.grl - x.grl).map(j => `<button class="ljg${on.has(j.id) ? ' tit' : ''}${V.selJ === j.id ? ' sel' : ''}" onclick="MCLigas._selJ(${j.id})"><span class="ps ${j.pos}">${j.pos}</span><b>${esc(j.nombre)}</b>${j.prestado_de ? '<small>a préstamo</small>' : ''}${on.has(j.id) ? '<small class="t">Titular</small>' : ''}<em>${j.grl}</em></button>`).join('')}</div>` }
-/* mercado */
-function mercado() { const c = D.liga, t = V.mt || 'fichajes', yoId = yo();
-  const tabs = [['fichajes', 'Fichajes'], ['ofertas', 'Mis ofertas'], ['prestamos', 'Préstamos'], ['historial', 'Historial']];
-  let h = `${secc(IC.cambio, 'Mercado', c.mercado_abierto ? 'Transferencias, compras y préstamos.' : 'La ventana de fichajes está cerrada.')}<div class="lseg">${tabs.map(([k, l]) => `<button class="${t === k ? 'on' : ''}" onclick="MCLigas._mt('${k}')">${l}</button>`).join('')}</div>`;
-  const dueno = new Map(c.miembros.filter(m => m.club).map(m => [m.club, m.nombre])), mc = D.miClub;
-  if (t === 'fichajes') { const q = fold(V.mq || ''), pf = V.mpos || '', mx = +V.mmax || 0;
-    const L = c.jugadores.filter(j => j.club !== mc && (!q || fold(j.nombre + ' ' + j.club).includes(q)) && (!pf || j.pos === pf) && (!mx || +j.valor <= mx)).sort((a, b) => b.grl - a.grl).slice(0, 60);
-    h += `<div class="lban"><i class="lz"></i>${IC.mano}<b>Mercado de fichajes</b><small>Comprá, vendé o cedé jugadores a otros clubes de la liga.</small><button class="lbtn" onclick="const i=document.querySelector('#mcLig .lfil input');if(i){i.focus();i.scrollIntoView({block:'center'})}">${IC.lupa}<span>Buscar jugadores</span></button></div>
-    <div class="lfil"><label class="lbus">${IC.lupa}<input placeholder="Buscar jugadores" value="${esc(V.mq || '')}" oninput="MCLigas._v('mq',this.value,2)" aria-label="Buscar jugadores"></label>
-     <span class="lsel"><select onchange="MCLigas._v('mpos',this.value,1)" aria-label="Posición"><option value="">Todas</option>${['POR', 'DEF', 'MED', 'DEL'].map(p => `<option${pf === p ? ' selected' : ''}>${p}</option>`).join('')}</select>${IC.abajo}</span>
-     <span class="lsel"><select onchange="MCLigas._v('mmax',this.value,1)" aria-label="Valor máximo"><option value="">Cualquier valor</option>${[5, 10, 20, 40, 80].map(v => `<option value="${v}"${+V.mmax === v ? ' selected' : ''}>Hasta ${v} M</option>`).join('')}</select>${IC.abajo}</span></div>
-    ${L.map(j => `<button class="ljg" onclick="MCLigas._ofertarHoja(${j.id})"><span class="ps ${j.pos}">${j.pos}</span><b>${esc(j.nombre)}</b><small>${j.club === '__libres__' ? 'Agente libre' : esc(j.club) + (dueno.has(j.club) ? ' (@' + esc(dueno.get(j.club)) + ')' : ' (IA)')} · ${j.edad} años · ${(+j.valor).toFixed(1)} M${j.clausula ? ' · cláusula ' + (+j.clausula).toFixed(1) + ' M' : ''}</small><em>${j.grl}</em></button>`).join('') || '<div class="lvac">No hay jugadores con esos filtros.</div>'}` }
-  if (t === 'ofertas') { const O = c.ofertas.filter(o => o.estado === 'pendiente'), env = O.filter(o => o.de_usuario === yoId), rec = O.filter(o => o.para_usuario === yoId), J = new Map(c.jugadores.map(j => [j.id, j]));
-    const fila = (o, mia) => { const j = J.get(o.jugador) || {}; return `<div class="lof"><span class="ps ${j.pos}">${j.pos}</span><span><b>${esc(j.nombre)}</b><small>${o.tipo === 'prestamo' ? 'Préstamo' : 'Compra'} · ${(+o.monto).toFixed(1)} M · ${esc(mia ? 'a ' + (dueno.get(j.club) || j.club) : 'de ' + ((c.miembros.find(m => m.usuario === o.de_usuario) || {}).nombre || ''))}</small></span>
-      ${mia ? `<button class="lbtn2 sm" onclick="MCLigas._cancelar(${o.id})">Cancelar</button>` : `<button class="lbtn sm" onclick="MCLigas._responder(${o.id},true)">Aceptar</button><button class="lbtn2 sm rojo" onclick="MCLigas._responder(${o.id},false)">Rechazar</button>`}</div>` };
-    h += `<span class="lsub">Recibidas (${rec.length})</span>${rec.map(o => fila(o, false)).join('') || '<div class="lvac">No recibiste ofertas.</div>'}<span class="lsub">Enviadas (${env.length})</span>${env.map(o => fila(o, true)).join('') || '<div class="lvac">No enviaste ofertas pendientes.</div>'}` }
+  <div class="lcard"><div class="lct">${IC.gente}<b>Plantel</b></div>${js.sort((x, y) => ['POR', 'DEF', 'MED', 'DEL'].indexOf(x.pos) - ['POR', 'DEF', 'MED', 'DEL'].indexOf(y.pos) || y.grl - x.grl).map(j => `<div class="ljf"><button class="ljg${on.has(j.id) ? ' tit' : ''}${V.selJ === j.id ? ' sel' : ''}" onclick="MCLigas._selJ(${j.id})"><span class="ps ${j.pos}">${j.pos}</span><b>${esc(j.nombre)}</b>${j.prestado_de ? '<small>a préstamo</small>' : ''}${j.en_venta != null ? '<small class="t">En venta</small>' : j.en_prestamo != null ? '<small class="t">A préstamo</small>' : ''}${on.has(j.id) ? '<small class="t">Titular</small>' : ''}<em>${j.grl}</em></button><button class="lven" onclick="MCLigas._venderHoja(${j.id})" aria-label="Vender o prestar a ${esc(j.nombre)}">${IC.monedas}</button></div>`).join('')}</div>` }
+/* mercado (12.19): fichajes en la liga y en TODAS las ligas del mundo (con filtros), vender y prestar, ofertas con
+   contraofertas por turnos (entre usuarios y con clubes de la IA), préstamos e historial */
+/* el mundo: todos los jugadores del juego (los mismos del catálogo del servidor: misma clave) */
+let MUNDO = null;
+const claveMundo = (club, nom) => { const h = s => { let x = 2166136261; s = String(s); for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619) } return (x >>> 0).toString(36) }; return h(club + '|' + nom) + h(nom + '|' + club) };
+async function mundo() { if (MUNDO) return MUNDO;
+  try { if (window.MC_DIVR && MC_DIVR.cargarTodo) await MC_DIVR.cargarTodo() } catch (e) { }
+  const out = [], hay = typeof career !== 'undefined'; let cc = null;
+  try { if (hay) { cc = career; career = null } window.__mcNoCareer = true;
+    for (const k of Object.keys(CL())) { let pais = k; try { pais = MC_DIVR.esDiv(k) ? MC_DIVR.paisDe(k) : k } catch (e) { } const liga = lgName(k);
+      for (const c of CL()[k]) { let r = []; try { r = (window.rosterFor ? rosterFor(c) : []) || [] } catch (e) { }
+        for (const x of r) if (['POR', 'DEF', 'MED', 'DEL'].includes(x[1])) out.push({ clave: claveMundo(c, x[0]), nombre: String(x[0]).slice(0, 60), pos: x[1], grl: Math.max(30, Math.min(99, Math.round(+x[2] || 60))), edad: Math.round(+x[3] || 26), valor: +(+x[5] || .5).toFixed(2), club: c, liga, lk: k, pais }) } } }
+  finally { window.__mcNoCareer = false; if (hay) career = cc }
+  return (MUNDO = out) }
+const mon = v => (+v || 0).toFixed(1) + ' M';
+function mercado() { const c = D.liga, t = V.mt || 'fichajes', yoId = yo(), mc = D.miClub, m = c.miembros.find(x => x.usuario === yoId) || {};
+  const tabs = [['fichajes', 'Fichajes'], ['ofertas', 'Mis ofertas'], ['vender', 'Vender'], ['prestamos', 'Préstamos'], ['historial', 'Historial']];
+  const pend = c.ofertas.filter(o => o.estado === 'pendiente' && turnoDe(o) === yoId).length;
+  let h = `${secc(IC.cambio, 'Mercado', c.mercado_abierto ? 'Transferencias, compras y préstamos.' : 'La ventana de fichajes está cerrada.')}<div class="lpres">${IC.monedas}<span>Tu presupuesto</span><b>${mon(m.presupuesto)}</b></div>
+  <div class="lseg">${tabs.map(([k, l]) => `<button class="${t === k ? 'on' : ''}" onclick="MCLigas._mt('${k}')">${l}${k === 'ofertas' && pend ? ` <i class="lnum">${pend}</i>` : ''}</button>`).join('')}</div>`;
+  const dueno = new Map(c.miembros.filter(x => x.club).map(x => [x.club, x.nombre])), enLiga = new Set(c.equipos.concat('__libres__'));
+  if (t === 'fichajes') { const fu = V.mfu || 'liga', q = fold(V.mq || ''), pf = V.mpos || '', mx = +V.mmax || 0, gmin = +V.mgrl || 0, emax = +V.medad || 0;
+    h += `<div class="lban"><i class="lz"></i>${IC.mano}<b>Mercado de fichajes</b><small>Comprá en tu liga o en cualquier liga del mundo (${fu === 'mundo' && MUNDO ? MUNDO.length.toLocaleString('es-AR') + ' jugadores' : '326 ligas'}).</small>
+     <div class="lseg mini">${[['liga', 'En la liga'], ['mundo', 'Todo el mundo']].map(([k, l]) => `<button class="${fu === k ? 'on' : ''}" onclick="MCLigas._fuente('${k}')">${l}</button>`).join('')}</div></div>
+    <div class="lfil"><label class="lbus">${IC.lupa}<input placeholder="Buscar jugador o club" value="${esc(V.mq || '')}" oninput="MCLigas._v('mq',this.value,2)" aria-label="Buscar jugadores"></label>
+     <span class="lsel"><select onchange="MCLigas._v('mpos',this.value,1)" aria-label="Posición"><option value="">Posición</option>${['POR', 'DEF', 'MED', 'DEL'].map(p => `<option${pf === p ? ' selected' : ''}>${p}</option>`).join('')}</select>${IC.abajo}</span>
+     <span class="lsel"><select onchange="MCLigas._v('mmax',this.value,1)" aria-label="Precio máximo"><option value="">Precio</option>${[1, 3, 5, 10, 20, 40, 80].map(v => `<option value="${v}"${+V.mmax === v ? ' selected' : ''}>Hasta ${v} M</option>`).join('')}</select>${IC.abajo}</span>
+     <span class="lsel"><select onchange="MCLigas._v('mgrl',this.value,1)" aria-label="GRL mínimo"><option value="">GRL</option>${[60, 65, 70, 75, 80, 85].map(v => `<option value="${v}"${+V.mgrl === v ? ' selected' : ''}>${v}+</option>`).join('')}</select>${IC.abajo}</span>
+     <span class="lsel"><select onchange="MCLigas._v('medad',this.value,1)" aria-label="Edad máxima"><option value="">Edad</option>${[19, 21, 23, 25, 28, 31].map(v => `<option value="${v}"${+V.medad === v ? ' selected' : ''}>Hasta ${v}</option>`).join('')}</select>${IC.abajo}</span>
+     ${fu === 'mundo' ? `<span class="lsel"><select onchange="MCLigas._v('mpais',this.value,1)" aria-label="País"><option value="">País</option>${[...new Set((MUNDO || []).map(x => x.pais))].sort().map(v => `<option${V.mpais === v ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select>${IC.abajo}</span>
+      <span class="lsel"><select onchange="MCLigas._v('mliga',this.value,1)" aria-label="Liga"><option value="">Liga</option>${[...new Map((MUNDO || []).filter(x => !V.mpais || x.pais === V.mpais).map(x => [x.lk, x.liga])).entries()].sort((a, b) => a[1].localeCompare(b[1])).map(([k, l]) => `<option value="${esc(k)}"${V.mliga === k ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>${IC.abajo}</span>` : ''}</div>`;
+    const ok = x => (!q || fold(x.nombre + ' ' + x.club).includes(q)) && (!pf || x.pos === pf) && (!mx || +x.valor <= mx) && (!gmin || x.grl >= gmin) && (!emax || x.edad <= emax);
+    if (fu === 'liga') { const L = c.jugadores.filter(j => j.club !== mc && enLiga.has(j.club) && ok(j)).sort((a, b) => b.grl - a.grl).slice(0, 80);
+      h += L.map(j => `<button class="ljg" onclick="MCLigas._ofertarHoja(${j.id})"><span class="ps ${j.pos}">${j.pos}</span><b>${esc(j.nombre)}</b>${j.en_venta != null ? '<small class="t">En venta</small>' : j.en_prestamo != null ? '<small class="t">A préstamo</small>' : ''}<small>${j.club === '__libres__' ? 'Agente libre' : esc(j.club) + (dueno.has(j.club) ? ' (@' + esc(dueno.get(j.club)) + ')' : ' (IA)')} · ${j.edad} años · ${mon(j.valor)}${j.en_venta != null ? ' · pide ' + mon(j.en_venta) : ''}${j.clausula ? ' · cláusula ' + mon(j.clausula) : ''}</small><em>${j.grl}</em></button>`).join('') || '<div class="lvac">No hay jugadores con esos filtros.<br><button class="lbtn2 sm" onclick="MCLigas._limpiar()">Limpiar filtros</button></div>' }
+    else if (!MUNDO) { h += '<div class="lvac">Cargando los jugadores de todas las ligas…</div>'; mundo().then(() => { if (V.mt === 'fichajes' && V.mfu === 'mundo') render() }) }
+    else { const yaEsta = new Set(c.jugadores.map(j => j.origen).filter(Boolean));
+      const L = MUNDO.filter(x => !enLiga.has(x.club) && !yaEsta.has(x.clave) && (!V.mpais || x.pais === V.mpais) && (!V.mliga || x.lk === V.mliga) && ok(x)).sort((a, b) => b.grl - a.grl || a.valor - b.valor).slice(0, 80);
+      h += L.map(x => `<button class="ljg" onclick="MCLigas._mundoHoja('${x.clave}')"><span class="ps ${x.pos}">${x.pos}</span><b>${esc(x.nombre)}</b><small>${badge(x.club, 14)}${esc(x.club)} · ${esc(x.liga)}${x.pais !== x.liga ? ' (' + esc(x.pais) + ')' : ''} · ${x.edad} años · ${mon(x.valor)}</small><em>${x.grl}</em></button>`).join('') || '<div class="lvac">No hay jugadores con esos filtros.<br><button class="lbtn2 sm" onclick="MCLigas._limpiar()">Limpiar filtros</button></div>' } }
+  if (t === 'ofertas') { const O = c.ofertas.filter(o => o.estado === 'pendiente'), J = new Map(c.jugadores.map(j => [j.id, j]));
+    const mias = O.filter(o => turnoDe(o) === yoId), espera = O.filter(o => turnoDe(o) !== yoId && (o.de_usuario === yoId || o.para_usuario === yoId));
+    const fila = o => { const j = J.get(o.jugador) || (o.mundo_clave && MUNDO ? MUNDO.find(x => x.clave === o.mundo_clave) : null) || { nombre: o.mundo_clave ? 'Jugador de otra liga' : '—' }, toca = turnoDe(o) === yoId, compro = o.de_usuario === yoId;
+      const otro = o.de_club ? o.de_club + ' (IA)' : compro ? (dueno.get(j.club) ? '@' + dueno.get(j.club) : (j.club || 'club de la IA') + ' (IA)') : '@' + ((c.miembros.find(x => x.usuario === o.de_usuario) || {}).nombre || '');
+      return `<div class="lof"><span class="ps ${j.pos || ''}">${j.pos || '·'}</span><span><b>${esc(j.nombre)}</b><small>${compro ? 'Comprás' : 'Vendés'} · ${o.tipo === 'prestamo' ? 'préstamo' : 'traspaso'} · <b>${mon(o.monto)}</b> · ${esc(otro)} · ronda ${o.ronda || 1} de 3${toca ? '' : ' · le toca al otro'}</small></span>
+      ${toca ? `<button class="lbtn sm" onclick="MCLigas._responder(${o.id},true)">Aceptar</button><button class="lbtn2 sm" onclick="MCLigas._contraHoja(${o.id})"${(o.ronda || 1) >= 3 ? ' disabled' : ''}>Contraofertar</button><button class="lbtn2 sm rojo" onclick="MCLigas._responder(${o.id},false)">Rechazar</button>` : compro ? `<button class="lbtn2 sm" onclick="MCLigas._cancelar(${o.id})">Cancelar</button>` : ''}</div>` };
+    h += `<span class="lsub">Te toca responder (${mias.length})</span>${mias.map(fila).join('') || '<div class="lvac">No tenés ofertas para responder.</div>'}<span class="lsub">Esperando al otro (${espera.length})</span>${espera.map(fila).join('') || '<div class="lvac">No hay ofertas esperando respuesta.</div>'}` }
+  if (t === 'vender') { const L = c.jugadores.filter(j => j.club === mc).sort((a, b) => (b.en_venta != null || b.en_prestamo != null) - (a.en_venta != null || a.en_prestamo != null) || b.grl - a.grl);
+    h += `<p class="lnota">Poné un jugador en venta o a préstamo con el precio que pedís: le pueden ofertar los otros participantes y clubes de la IA (de tu liga y de todo el mundo). Tocá "Buscar compradores" para recibir ofertas.</p>` +
+      L.map(j => `<button class="ljg" onclick="MCLigas._venderHoja(${j.id})"><span class="ps ${j.pos}">${j.pos}</span><b>${esc(j.nombre)}</b>${j.en_venta != null ? `<small class="t">En venta ${mon(j.en_venta)}</small>` : j.en_prestamo != null ? `<small class="t">A préstamo ${mon(j.en_prestamo)}</small>` : ''}<small>${j.edad} años · vale ${mon(j.valor)}${j.prestado_de ? ' · a préstamo' : ''}</small><em>${j.grl}</em></button>`).join('') }
   if (t === 'prestamos') { const L = c.jugadores.filter(j => j.prestado_de && (j.club === mc || j.prestado_de === mc));
-    h += L.map(j => `<div class="ljg"><span class="ps ${j.pos}">${j.pos}</span><b>${esc(j.nombre)}</b><small>${j.club === mc ? 'Lo tenés a préstamo de ' + esc(j.prestado_de) : 'Cedido a ' + esc(j.club)}</small><em>${j.grl}</em></div>`).join('') || `<div class="lvac">${c.reglas && c.reglas.prestamos === false ? 'Esta liga no permite préstamos.' : 'No tenés jugadores a préstamo. Pedí uno desde Fichajes ("Préstamo").'}</div>` }
-  if (t === 'historial') h += (c.actividad || []).filter(a => a.tipo === 'fichaje').map(a => `<div class="lact"><span>${IC.cambio}</span><p>${esc(a.texto)}</p><small>${hace(a.creado)}</small></div>`).join('') || '<div class="lvac">Todavía no hubo fichajes.</div>';
+    h += L.map(j => `<div class="ljg"><span class="ps ${j.pos}">${j.pos}</span><b>${esc(j.nombre)}</b><small>${j.club === mc ? 'Lo tenés a préstamo de ' + esc(j.prestado_de) : 'Cedido a ' + esc(j.club)}</small><em>${j.grl}</em></div>`).join('') || `<div class="lvac">${c.reglas && c.reglas.prestamos === false ? 'Esta liga no permite préstamos.' : 'No tenés jugadores a préstamo. Pedí uno desde Fichajes o cedé uno desde Vender.'}</div>` }
+  if (t === 'historial') h += (c.actividad || []).filter(a => a.tipo === 'fichaje' || a.tipo === 'mercado').map(a => `<div class="lact"><span>${IC.cambio}</span><p>${esc(a.texto)}</p><small>${hace(a.creado)}</small></div>`).join('') || '<div class="lvac">Todavía no hubo fichajes.</div>';
   return h }
+/* a quién le toca responder una oferta pendiente */
+function turnoDe(o) { if (o.turno === 'comprador') return o.de_usuario; if (o.para_usuario) return o.para_usuario; return null }
 /* estadísticas: de los partidos guardados (goles y asistencias de cada relato) */
 function estadisticas() { const c = D.liga, t = V.et || 'goleadores';
   const tabs = [['goleadores', 'Goleadores'], ['asistencias', 'Asistencias'], ['valor', 'Valor de mercado'], ['rendimiento', 'Rendimiento']];
@@ -467,9 +509,31 @@ function hoja() { const k = V.hoja, c = D.liga, B = (t, body) => `<div class="lh
   if (k === 'oferta') { const j = c.jugadores.find(x => x.id === V.ofJ) || {}, own = c.miembros.find(m => m.club === j.club), libre = j.club === '__libres__', r = c.reglas || {};
     return B('Ofertar por ' + j.nombre, `<p>${esc(libre ? 'Agente libre' : j.club + (own ? ' (de @' + own.nombre + ')' : ' (IA)'))} · ${j.pos} ${j.grl} · vale ${(+j.valor).toFixed(1)} M${j.clausula ? ' · cláusula ' + (+j.clausula).toFixed(1) + ' M' : ''}</p>
      <label class="lmonto"><span>Monto (M)</span><input id="lMonto" type="number" min="0" step="0.5" value="${libre ? (+j.valor * 0.2).toFixed(1) : (+j.valor).toFixed(1)}"></label>
-     ${libre ? `<button class="ok" onclick="MCLigas._ofertar('libre')"><b>Fichar libre</b><small>Prima de fichaje (al menos el 20% de su valor)</small></button>` : `<button class="ok" onclick="MCLigas._ofertar('compra')"><b>Comprar</b><small>${own ? 'Le llega a @' + esc(own.nombre) + ' para aceptar o rechazar' : 'La IA acepta si llegás a su valor'}</small></button>
-     ${r.prestamos !== false ? `<button onclick="MCLigas._ofertar('prestamo')"><b>Pedir a préstamo</b><small>${own ? 'Lo decide @' + esc(own.nombre) : 'La IA acepta desde el 25% de su valor'}</small></button>` : ''}
+     ${libre ? `<button class="ok" onclick="MCLigas._ofertar('libre')"><b>Fichar libre</b><small>Prima de fichaje (al menos el 20% de su valor)</small></button>` : `<button class="ok" onclick="MCLigas._ofertar('compra')"><b>Comprar</b><small>${own ? 'Le llega a @' + esc(own.nombre) + ' para aceptar, rechazar o contraofertar' : 'El club decide: acepta, rechaza o te pide más (importancia, contrato, edad, economía)'}</small></button>
+     ${r.prestamos !== false ? `<button onclick="MCLigas._ofertar('prestamo')"><b>Pedir a préstamo</b><small>${own ? 'Lo decide @' + esc(own.nombre) : 'Se evalúa sobre el 25 % de su valor'}</small></button>` : ''}
      ${j.clausula && r.clausulas !== false ? `<button onclick="MCLigas._ofertar('clausula')"><b>Pagar la cláusula (${(+j.clausula).toFixed(1)} M)</b><small>Se cierra en el momento</small></button>` : ''}`}`) }
+  if (k === 'jornada') { const f = V.jorRes, ps = c.partidos.filter(p => p.fecha === f), tb = tablaDe(c), mc = D.miClub, pos = tb ? tb.rows.findIndex(r => r.name === mc) : -1;
+    return B('Jornada ' + (f + 1) + ' terminada', `<div class="lres">${ps.map(p => `<p class="${p.local === mc || p.visitante === mc ? 'yo' : ''}">${badge(p.local, 18)}<b>${esc(corto(p.local))}</b> <b class="sc">${p.gl} - ${p.gv}</b> <b>${esc(corto(p.visitante))}</b>${badge(p.visitante, 18)}</p>`).join('')}</div>
+     ${tb ? `<span class="lsub">Tabla${pos >= 0 ? ' · vas ' + (pos + 1) + 'º' : ''}</span>${miniTabla(tb.rows.slice(0, 8), tb.zona)}` : ''}
+     <button class="ok" onclick="MCLigas._tab('tabla')"><b>Ver tabla completa</b></button><button onclick="MCLigas._tab('calendario')"><b>Ver todos los resultados</b></button>`) }
+  if (k === 'mundo') { const x = (MUNDO || []).find(y => y.clave === V.ofM) || {}, r = c.reglas || {};
+    return B('Ofertar por ' + x.nombre, `<p>${badge(x.club, 16)} ${esc(x.club)} · ${esc(x.liga)} (${esc(x.pais)}) · ${x.pos} ${x.grl} · ${x.edad} años · vale ${mon(x.valor)}</p>
+     <p class="lnota">El club decide según lo que ofrecés, su importancia en el plantel, el contrato, la edad y su economía: puede aceptar, rechazar o pedirte más.</p>
+     <label class="lmonto"><span>Monto (M)</span><input id="lMonto" type="number" min="0" step="0.5" value="${(+x.valor || 0).toFixed(1)}"></label>
+     <button class="ok" onclick="MCLigas._ofertarMundo('compra')"><b>Comprar</b><small>Traspaso: viene a tu plantel</small></button>
+     ${r.prestamos !== false ? `<button onclick="MCLigas._ofertarMundo('prestamo')"><b>Pedir a préstamo</b><small>Se evalúa sobre el 25 % de su valor</small></button>` : ''}`) }
+  if (k === 'contra') { const o = c.ofertas.find(x => x.id === V.ofO) || {};
+    return B('Contraofertar', `<p>Ahora: <b>${mon(o.monto)}</b> · ronda ${o.ronda || 1} de 3. ${o.de_usuario === yo() ? 'Proponé cuánto querés pagar.' : 'Proponé cuánto querés cobrar.'}</p>
+     <label class="lmonto"><span>Monto (M)</span><input id="lContra" type="number" min="0" step="0.5" value="${(+o.monto * (o.de_usuario === yo() ? 0.92 : 1.12)).toFixed(1)}"></label>
+     <button class="ok" onclick="MCLigas._contra()"><b>Mandar contraoferta</b><small>${o.de_club || (!o.para_usuario && o.de_usuario === yo()) ? 'El club de la IA responde en el momento' : 'Le llega al otro participante para que responda'}</small></button>`) }
+  if (k === 'vender') { const j = c.jugadores.find(x => x.id === V.venJ) || {}, ofs = V.venOfs || [];
+    return B(j.nombre || 'Vender', `<p>${j.pos} ${j.grl} · ${j.edad} años · vale <b>${mon(j.valor)}</b>${j.en_venta != null ? ' · en venta por ' + mon(j.en_venta) : ''}${j.en_prestamo != null ? ' · a préstamo por ' + mon(j.en_prestamo) : ''}</p>
+     <label class="lmonto"><span>Precio de venta (M)</span><input id="lVenta" type="number" min="0" step="0.5" value="${(+(j.en_venta != null ? j.en_venta : j.valor * 1.1)).toFixed(1)}"></label>
+     <button class="ok" onclick="MCLigas._ponerVenta('venta')"><b>Poner en venta</b><small>Te pueden ofertar los participantes y los clubes de la IA</small></button>
+     <label class="lmonto"><span>Precio del préstamo (M)</span><input id="lPrest" type="number" min="0" step="0.5" value="${(+(j.en_prestamo != null ? j.en_prestamo : j.valor * .25)).toFixed(1)}"></label>
+     <button onclick="MCLigas._ponerVenta('prestamo')"><b>Ofrecer a préstamo</b><small>Lo cedés: sigue siendo tuyo</small></button>
+     ${j.en_venta != null || j.en_prestamo != null ? `<button onclick="MCLigas._buscarCompradores()"><b>Buscar compradores</b><small>Clubes de la IA interesados te hacen una oferta</small></button><button class="rojo" onclick="MCLigas._ponerVenta('sacar')"><b>Sacar del mercado</b></button>` : ''}
+     ${ofs.length ? `<span class="lsub">Clubes interesados</span>${ofs.map(o => `<div class="lof"><span>${badge(o.club, 22)}</span><span><b>${esc(o.club)}</b><small>${o.tipo === 'prestamo' ? 'Préstamo' : 'Compra'} · ${mon(o.monto)} · ronda ${o.ronda} de 3</small></span><button class="lbtn sm" onclick="MCLigas._responder(${o.id},true)">Vender</button><button class="lbtn2 sm" onclick="MCLigas._contraHoja(${o.id})"${o.ronda >= 3 ? ' disabled' : ''}>Contraofertar</button><button class="lbtn2 sm rojo" onclick="MCLigas._responder(${o.id},false)">Rechazar</button></div>`).join('')}` : ''}`) }
   if (k === 'datos') return B('Datos generales', `<label class="lfld"><span>Nombre</span><input id="gNom" maxlength="60" value="${esc(c.nombre)}"></label><label class="lfld"><span>Descripción</span><textarea id="gDesc" maxlength="200">${esc(c.descripcion || '')}</textarea></label>
    <label class="lfld"><span>Temporada</span><span class="lsel"><select id="gTemp">${[2025, 2026, 2027, 2028].map(t => `<option value="${t}"${t === c.temporada ? ' selected' : ''}>${t}/${t + 1}</option>`).join('')}</select>${IC.abajo}</span></label>
    <div class="lpriv sm">${[[false, 'Privada'], [true, 'Pública']].map(([v, l]) => `<button class="${!!c.publica === v ? 'on' : ''}" onclick="MCLigas._editar({publica:${v}})"><b>${l}</b></button>`).join('')}</div>
@@ -495,8 +559,9 @@ function hoja() { const k = V.hoja, c = D.liga, B = (t, body) => `<div class="lh
 /* ---------- acciones ---------- */
 const recargar = async () => { if (V.id) await cargarLiga(V.id); render() };
 const vozRPC = async (t, fn, args, ok) => { try { const r = await ocupado(t, () => N().rpc(fn, args)); if (ok) toast(ok); await recargar(); return r } catch (e) { fallo(e) } };
+const avisoOferta = r => { if (!r) return; toast(r.estado === 'aceptada' ? '✅ Trato cerrado' + (r.monto ? ' por ' + mon(r.monto) : '') : r.estado === 'contraoferta' ? '↔ Te piden ' + mon(r.monto) + ': respondé en Mis ofertas' : r.estado === 'pendiente' ? 'Oferta enviada: la decide el otro participante' : '✕ Rechazada: ' + (r.motivo || '')) };
 window.MCLigas = {
-  abrir, cerrar, _estado: () => V, _datos: () => D, _rt: () => RT ? { unido: RT.unido, eventos: RT.eventos, cerrado: !!RT.cerrado, error: RT.error } : null, _descDe: () => descDe(V.f),
+  abrir, cerrar, _mundo: () => MUNDO, _estado: () => V, _datos: () => D, _rt: () => RT ? { unido: RT.unido, eventos: RT.eventos, cerrado: !!RT.cerrado, error: RT.error } : null, _descDe: () => descDe(V.f),
   _atras: atras, _ir: p => ir(p), _reintentar: () => { V.err = ''; cargar() }, _hoja(k) { V.hoja = k; render() },
   _v(k, v, r) { V[k] = v; if (r === 1) render(); else if (r === 2) { render(); const i = document.querySelector('#mcLig .lbus input'); if (i) { i.focus(); i.setSelectionRange(v.length, v.length) } } },
   _crear() { nuevoForm(); ir('crear') },
@@ -575,8 +640,21 @@ window.MCLigas = {
   async _ofertar(tipo) { const m = +((document.getElementById('lMonto') || {}).value || 0), j = D.liga.jugadores.find(x => x.id === V.ofJ) || {};
     const monto = tipo === 'clausula' ? +j.clausula : m; V.hoja = null;
     const r = await vozRPC('Ofertando…', 'ofertar', { p_comp: V.id, p_jugador: V.ofJ, p_monto: monto, p_tipo: tipo });
-    if (r) toast(r.estado === 'aceptada' ? '✅ Fichaje cerrado' : r.estado === 'pendiente' ? 'Oferta enviada: la decide el otro participante' : 'Rechazada: ' + (r.motivo || '')) },
-  _responder: (id, si) => vozRPC(si ? 'Aceptando…' : 'Rechazando…', 'responder_oferta', { p_oferta: id, p_acepta: si }, si ? 'Aceptaste la oferta' : 'Rechazaste la oferta'),
+    avisoOferta(r) },
+  _limpiar() { ['mq', 'mpos', 'mmax', 'mgrl', 'medad', 'mpais', 'mliga'].forEach(k => { V[k] = '' }); render() },
+  _fuente(k) { V.mfu = k; render(); if (k === 'mundo' && !MUNDO) mundo().then(render) },
+  _mundoHoja(cl) { if (!D.liga.mercado_abierto) return toast('La ventana de fichajes está cerrada'); V.ofM = cl; V.hoja = 'mundo'; render() },
+  async _ofertarMundo(tipo) { const m = +((document.getElementById('lMonto') || {}).value || 0); V.hoja = null;
+    const r = await vozRPC('Ofertando…', 'fichar_mundo', { p_comp: V.id, p_clave: V.ofM, p_monto: m, p_tipo: tipo }); avisoOferta(r) },
+  _contraHoja(id) { V.ofO = id; V.hoja = 'contra'; render() },
+  async _contra() { const m = +((document.getElementById('lContra') || {}).value || 0), vol = V.venJ && (V.venOfs || []).some(o => o.id === V.ofO); V.hoja = null;
+    const r = await vozRPC('Mandando la contraoferta…', 'contraofertar', { p_oferta: V.ofO, p_monto: m }); avisoOferta(r); if (vol) { V.venOfs = (D.liga.ofertas || []).filter(o => o.jugador === V.venJ && o.de_club && o.estado === 'pendiente'); V.hoja = 'vender'; render() } },
+  _venderHoja(id) { V.venJ = id; V.venOfs = (D.liga.ofertas || []).filter(o => o.jugador === id && o.de_club && o.estado === 'pendiente'); V.hoja = 'vender'; render() },
+  async _ponerVenta(que) { const v = +((document.getElementById('lVenta') || {}).value || 0), pr = +((document.getElementById('lPrest') || {}).value || 0), j = D.liga.jugadores.find(x => x.id === V.venJ) || {};
+    const args = que === 'sacar' ? { p_jugador: V.venJ, p_venta: null, p_prestamo: null } : que === 'venta' ? { p_jugador: V.venJ, p_venta: v, p_prestamo: j.en_prestamo != null ? +j.en_prestamo : null } : { p_jugador: V.venJ, p_venta: j.en_venta != null ? +j.en_venta : null, p_prestamo: pr };
+    await vozRPC('Guardando…', 'poner_en_venta', args, que === 'sacar' ? 'Lo sacaste del mercado' : que === 'venta' ? 'En venta por ' + mon(v) : 'A préstamo por ' + mon(pr)); V.hoja = 'vender'; render() },
+  async _buscarCompradores() { const r = await vozRPC('Buscando clubes interesados…', 'pedir_ofertas', { p_jugador: V.venJ }); if (r) { V.venOfs = r; V.hoja = 'vender'; render(); toast(r.length ? r.length + ' club' + (r.length > 1 ? 'es' : '') + ' ofertaron' : 'Nadie ofertó') } },
+  async _responder(id, si) { const enVenta = V.hoja === 'vender'; const r = await vozRPC(si ? 'Aceptando…' : 'Rechazando…', 'responder_oferta', { p_oferta: id, p_acepta: si }, si ? '✅ Trato cerrado' : 'Rechazaste la oferta'); if (enVenta) { V.venOfs = (D.liga.ofertas || []).filter(o => o.jugador === V.venJ && o.de_club && o.estado === 'pendiente'); V.hoja = (D.liga.jugadores.find(x => x.id === V.venJ) || {}).club === D.miClub ? 'vender' : null; render() } return r },
   _cancelar: id => vozRPC('Cancelando…', 'cancelar_oferta', { p_oferta: id }, 'Oferta cancelada'),
   async _editar(p, cerrar) { if (cerrar) V.hoja = null; await vozRPC('Guardando…', 'editar_liga', { p_comp: V.id, p }, 'Guardado'); },
   async _expulsar(u) { if (!confirm('¿Expulsar a este participante? Su club pasa a la IA.')) return; V.hoja = null; await vozRPC('Expulsando…', 'expulsar', { p_comp: V.id, p_usuario: u }, 'Participante expulsado') },

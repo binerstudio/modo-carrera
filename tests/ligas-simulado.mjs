@@ -6,9 +6,11 @@
    Supabase de verdad en supabase/tests/rls.sql y tests/ligas-real.mjs.                                             */
 import { createHash, randomUUID } from 'node:crypto';
 import * as N from '../supabase/functions/liga-online/servidor.js';
+import '../js/mercado/probabilidad.js';   // la misma fórmula de negociación (privado.decidir_ia en SQL)
+const NEG = globalThis.MCNegocio;
 export const SUPA = 'https://jeccovucmdjnyokhhpzb.supabase.co';
 export function crearServidor() {
-  const S = { users: [], perfiles: [], comps: [], miembros: [], jugadores: [], partidos: [], ofertas: [], actividad: [], alineaciones: [], secretos: {}, archivos: {}, pedidos: [], sockets: [], seq: { j: 1, o: 1 } };
+  const S = { mundo: {}, users: [], perfiles: [], comps: [], miembros: [], jugadores: [], partidos: [], ofertas: [], actividad: [], alineaciones: [], secretos: {}, archivos: {}, pedidos: [], sockets: [], seq: { j: 1, o: 1 } };
   const tok = u => 'tok-' + u.id;
   const ses = u => ({ access_token: tok(u), refresh_token: 'r-' + u.id, expires_in: 360000, expires_at: Math.floor(Date.now() / 1000) + 360000, user: { id: u.id, email: u.email, created_at: '2026-11-01T00:00:00Z', user_metadata: { usuario: u.usuario } } });
   S.usuario = (usuario, email, pass) => { const u = { id: randomUUID(), usuario, email: email || usuario.toLowerCase() + '@prueba.test', pass: pass || 'clave123' }; S.users.push(u); S.perfiles.push({ id: u.id, usuario, pais: 'AR', avatar: null, creado: new Date().toISOString() }); return u };
@@ -37,13 +39,35 @@ export function crearServidor() {
   const codigo = () => { let v; do { v = Array.from({ length: 7 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join('') } while (S.comps.some(c => c.codigo === v)); return v };
   function addMiembro(c, u, club) { S.miembros.push({ competencia: c.id, usuario: u, club: club || null, presupuesto: c.presupuesto, listo: false, unido: new Date().toISOString() });
     const n = miembrosDe(c.id).length; act(c.id, 'union', nombre(u) + ' se unió (' + n + '/' + c.equipos.length + ')', u); if (club) act(c.id, 'club', nombre(u) + ' juega con ' + club, u); avisar('comp_miembros', c.id) }
-  function transferir(o) { const j = S.jugadores.find(x => x.id === o.jugador), c = comp(o.competencia), m = S.miembros.find(x => x.competencia === o.competencia && x.usuario === o.de_usuario);
+  function transferir(o) { const j0 = S.jugadores.find(x => x.id === o.jugador);
+    if (o.de_club) { const c = comp(o.competencia), m = S.miembros.find(x => x.competencia === o.competencia && x.usuario === o.para_usuario && x.club === j0.club); if (!m) throw new E('el jugador ya no es de ese participante');
+      if (S.jugadores.filter(x => x.competencia === c.id && x.club === j0.club).length <= 16) throw new E('tu plantel se quedaría con menos de 16 jugadores');
+      m.presupuesto = +(+m.presupuesto + +o.monto).toFixed(2); j0.prestado_de = o.tipo === 'prestamo' ? j0.club : null; j0.club = o.de_club; j0.en_venta = null; j0.en_prestamo = null; o.estado = 'aceptada';
+      S.ofertas.filter(x => x.jugador === j0.id && x.estado === 'pendiente' && x.id !== o.id).forEach(x => x.estado = 'cancelada');
+      act(c.id, 'fichaje', o.de_club + (o.tipo === 'prestamo' ? ' recibe a préstamo a ' : ' compró a ') + j0.nombre + ' (' + o.monto + ' M)', o.para_usuario); avisar('comp_ofertas', c.id); return }
+    const j = j0, c = comp(o.competencia), m = S.miembros.find(x => x.competencia === o.competencia && x.usuario === o.de_usuario);
     if (!m.club) throw new E('todavía no tenés club en esta liga'); if (j.club === m.club) throw new E('el jugador ya es tuyo'); if (+m.presupuesto < +o.monto) throw new E('no te alcanza el presupuesto');
     const lim = (c.reglas || {}).limite || 32, nv = S.jugadores.filter(x => x.competencia === c.id && x.club === j.club).length, nc = S.jugadores.filter(x => x.competencia === c.id && x.club === m.club).length;
     if (j.club !== '__libres__' && nv <= 16) throw new E('el club vendedor se quedaría con menos de 16 jugadores'); if (nc >= lim) throw new E('tu plantel ya tiene ' + lim + ' jugadores (límite de la liga)');
     m.presupuesto = +(+m.presupuesto - +o.monto).toFixed(2); const v = S.miembros.find(x => x.competencia === c.id && x.club === j.club); if (v && j.club !== '__libres__') v.presupuesto = +(+v.presupuesto + +o.monto).toFixed(2);
-    j.prestado_de = o.tipo === 'prestamo' ? j.club : null; j.club = m.club; o.estado = 'aceptada'; S.ofertas.filter(x => x.jugador === j.id && x.estado === 'pendiente' && x.id !== o.id).forEach(x => x.estado = 'cancelada');
+    j.prestado_de = o.tipo === 'prestamo' ? j.club : null; j.club = m.club; j.en_venta = null; j.en_prestamo = null; o.estado = 'aceptada'; S.ofertas.filter(x => x.jugador === j.id && x.estado === 'pendiente' && x.id !== o.id).forEach(x => x.estado = 'cancelada');
     act(c.id, 'fichaje', m.club + ({ prestamo: ' recibe a préstamo a ', clausula: ' pagó la cláusula de ', libre: ' fichó libre a ' }[o.tipo] || ' fichó a ') + j.nombre + ' (' + o.monto + ' M)', o.de_usuario); avisar('comp_ofertas', c.id) }
+  /* ---------- negociación (misma fórmula que privado.decidir_ia) ---------- */
+  const decidir = (valor, oferta, imp, an, edad, ec, riv, ronda) => { const ref = NEG.referencia({ valor, imp, anos: an, edad, eco: ec, rival: riv }), r = oferta / ref, p = NEG.pAceptar(r);
+    if (Math.random() < p) return { t: 'acepta', p }; if (ronda < 3 && r >= .75 && Math.random() < .7) return { t: 'contra', pide: +Math.max(oferta * 1.02, ref * (1.02 + .08 * Math.random())).toFixed(2), p };
+    return { t: 'rechaza', p, motivo: r < .75 ? 'la oferta está lejos de lo que vale para el club' : 'el club prefiere no venderlo por ahora' } };
+  const importancia = j => { const n = S.jugadores.filter(o => o.competencia === j.competencia && o.club === j.club && o.grl > j.grl).length; return n < 3 ? 'figura' : n < 11 ? 'titular' : 'suplente' };
+  const impMundo = m => { const n = Object.values(S.mundo).filter(o => o.club === m.club && o.grl > m.grl).length; return n < 3 ? 'figura' : n < 11 ? 'titular' : 'suplente' };
+  const anos = k => 1 + (NEG.hash(k) % 5);
+  const eco = (cid, club) => { const L = S.jugadores.filter(x => x.competencia === cid && x.club === club), v = L.length ? L.reduce((a, x) => a + +x.valor, 0) / L.length : 5; return v < .8 ? -1 : v > 15 ? 100 : 20 };
+  const rival = (cid, a, b) => { const g = k => { const L = S.jugadores.filter(x => x.competencia === cid && x.club === k).map(x => x.grl).sort((x, y) => y - x).slice(0, 14); return L.reduce((s, x) => s + x, 0) / (L.length || 1) }; return Math.abs(g(a) - g(b)) <= 1.5 };
+  function ficharMundo(cid, u, clave, monto, tipo) { const m = S.mundo[clave], mi = S.miembros.find(x => x.competencia === cid && x.usuario === u), c = comp(cid);
+    if (+mi.presupuesto < +monto) throw new E('no te alcanza el presupuesto'); if (S.jugadores.filter(x => x.competencia === cid && x.club === mi.club).length >= ((c.reglas || {}).limite || 32)) throw new E('tu plantel ya tiene el límite de jugadores');
+    mi.presupuesto = +(+mi.presupuesto - +monto).toFixed(2); S.jugadores.push({ id: S.seq.j++, competencia: cid, club: mi.club, nombre: m.nombre, pos: m.pos, grl: m.grl, edad: m.edad, valor: m.valor, clausula: +(m.valor * 2.5).toFixed(2), prestado_de: tipo === 'prestamo' ? m.club : null, origen: clave, en_venta: null, en_prestamo: null });
+    act(cid, 'fichaje', mi.club + (tipo === 'prestamo' ? ' recibe a préstamo a ' : ' fichó a ') + m.nombre + ' de ' + m.club + ' (' + m.liga + ', ' + monto + ' M)', u); avisar('comp_jugadores', cid) }
+  function aplicar(o, d) { if (d.t === 'acepta') { if (o.mundo_clave) { ficharMundo(o.competencia, o.de_usuario, o.mundo_clave, o.monto, o.tipo); o.estado = 'aceptada' } else transferir(o); return { id: o.id, estado: 'aceptada', monto: o.monto, p: d.p } }
+    if (d.t === 'contra') { o.monto = d.pide; o.turno = o.de_club ? 'vendedor' : 'comprador'; o.ronda++; avisar('comp_ofertas', o.competencia); return { id: o.id, estado: 'contraoferta', monto: d.pide, p: d.p } }
+    o.estado = 'rechazada'; avisar('comp_ofertas', o.competencia); return { id: o.id, estado: 'rechazada', motivo: d.motivo, p: d.p } }
   /* ---------- funciones SQL ---------- */
   const RPC = {
     crear_liga(yo, { p }) { const eq = p.equipos; if (!Array.isArray(eq) || eq.length < 2 || eq.length > 40) throw new E('entre 2 y 40 equipos'); if (new Set(eq).size !== eq.length) throw new E('hay equipos repetidos');
@@ -85,8 +109,8 @@ export function crearServidor() {
     pausar_liga(yo, { p_comp, p_pausa }) { const c = comp(p_comp); if (!c || c.creador !== yo) throw new E('solo el administrador puede pausar la liga'); actualizar(c, Object.assign({ pausada: !!p_pausa }, p_pausa ? { fecha_limite: null } : {})); return p_pausa ? 'pausada' : 'reanudada' },
     borrar_liga(yo, { p_comp }) { const c = comp(p_comp); if (!c || c.creador !== yo) throw new E('solo el administrador puede borrar la liga');
       S.comps = S.comps.filter(x => x !== c); ['miembros', 'jugadores', 'partidos', 'ofertas', 'actividad', 'alineaciones'].forEach(t => S[t] = S[t].filter(r => r.competencia !== p_comp)); return 'borrada' },
-    votar_avance(yo, { p_comp }) { const m = S.miembros.find(x => x.competencia === p_comp && x.usuario === yo); if (!m) throw new E('no jugás esta liga'); m.listo = true;
-      const L = miembrosDe(p_comp).filter(x => x.club), v = L.filter(x => x.listo).length; act(p_comp, 'voto', nombre(yo) + ' votó para avanzar (' + v + '/' + L.length + ')', yo); return { votos: v, total: L.length } },
+    votar_avance(yo, { p_comp }) { const m = S.miembros.find(x => x.competencia === p_comp && x.usuario === yo); if (!m) throw new E('no jugás esta liga'); m.voto = true;
+      const L = miembrosDe(p_comp).filter(x => x.club), v = L.filter(x => x.voto).length; act(p_comp, 'voto', nombre(yo) + ' votó para avanzar (' + v + '/' + L.length + ')', yo); return { votos: v, total: L.length } },
     ofertar(yo, { p_comp, p_jugador, p_monto, p_tipo }) { const c = comp(p_comp); let t = p_tipo || 'compra'; if (!c || !esMiembro(p_comp, yo)) throw new E('no jugás esta liga');
       if (c.estado === 'terminada') throw new E('la liga terminó'); if (c.pausada) throw new E('la liga está pausada'); if (!c.mercado_abierto) throw new E('la ventana de fichajes está cerrada');
       const mi = S.miembros.find(x => x.competencia === p_comp && x.usuario === yo).club; if (!mi) throw new E('primero elegí tu club');
@@ -96,14 +120,39 @@ export function crearServidor() {
       if (dueno && ['compra', 'prestamo'].includes(t) && r.compras === false) throw new E('en esta liga no se permiten compras entre participantes'); if (t === 'prestamo' && r.prestamos === false) throw new E('esta liga no permite préstamos');
       if (t === 'clausula' && (r.clausulas === false || j.clausula == null)) throw new E('ese jugador no tiene cláusula'); if (t === 'clausula' && +p_monto < j.clausula) throw new E('la cláusula es de ' + j.clausula + ' M');
       if (t !== 'libre' && !(+p_monto > 0)) throw new E('monto inválido');
-      const o = { id: S.seq.o++, competencia: p_comp, de_usuario: yo, para_usuario: ['clausula', 'libre'].includes(t) ? null : dueno, jugador: j.id, monto: +(+p_monto).toFixed(2), tipo: t, estado: 'pendiente', creado: new Date().toISOString() }; S.ofertas.push(o); avisar('comp_ofertas', p_comp);
+      const o = { id: S.seq.o++, competencia: p_comp, de_usuario: yo, para_usuario: ['clausula', 'libre'].includes(t) ? null : dueno, jugador: j.id, monto: +(+p_monto).toFixed(2), tipo: t, estado: 'pendiente', turno: 'vendedor', ronda: 1, creado: new Date().toISOString() }; S.ofertas.push(o); avisar('comp_ofertas', p_comp);
       if (t === 'clausula' || (t === 'libre' && +p_monto >= +(j.valor * 0.2).toFixed(2))) { transferir(o); return { id: o.id, estado: 'aceptada' } }
       if (t === 'libre') { o.estado = 'rechazada'; return { id: o.id, estado: 'rechazada', motivo: 'pide al menos ' + (j.valor * 0.2).toFixed(2) + ' M de prima' } }
-      if (!dueno) { const min = t === 'prestamo' ? +(j.valor * 0.25).toFixed(2) : j.valor; if (+p_monto >= min) { transferir(o); return { id: o.id, estado: 'aceptada' } } o.estado = 'rechazada'; return { id: o.id, estado: 'rechazada', motivo: 'el club pide al menos ' + min + ' M' } }
+      if (!dueno) { const base = t === 'prestamo' ? j.valor * 0.25 : j.valor; return aplicar(o, decidir(base, +p_monto, importancia(j), anos(String(j.id)), j.edad, eco(c.id, j.club), rival(c.id, j.club, mi), 1)) }
       return { id: o.id, estado: 'pendiente' } },
     responder_oferta(yo, { p_oferta, p_acepta }) { const o = S.ofertas.find(x => x.id === +p_oferta); if (!o || o.estado !== 'pendiente') throw new E('la oferta ya no está pendiente');
-      const j = S.jugadores.find(x => x.id === o.jugador), dueno = (S.miembros.find(x => x.competencia === o.competencia && x.club === j.club) || {}).usuario; if (dueno !== yo) throw new E('solo el dueño del club puede responder');
-      if (p_acepta) { transferir(o); return 'aceptada' } o.estado = 'rechazada'; avisar('comp_ofertas', o.competencia); return 'rechazada' },
+      const j = S.jugadores.find(x => x.id === o.jugador), dueno = j ? (S.miembros.find(x => x.competencia === o.competencia && x.club === j.club) || {}).usuario : null;
+      const quien = o.turno === 'comprador' ? o.de_usuario : dueno; if (quien !== yo) throw new E('solo el dueño del club puede responder');
+      if (p_acepta) { if (o.mundo_clave) { ficharMundo(o.competencia, o.de_usuario, o.mundo_clave, o.monto, o.tipo); o.estado = 'aceptada' } else transferir(o); avisar('comp_ofertas', o.competencia); return 'aceptada' }
+      o.estado = 'rechazada'; avisar('comp_ofertas', o.competencia); return 'rechazada' },
+    contraofertar(yo, { p_oferta, p_monto }) { const o = S.ofertas.find(x => x.id === +p_oferta); if (!o || o.estado !== 'pendiente') throw new E('la oferta ya no está pendiente'); if (!(+p_monto > 0)) throw new E('monto inválido');
+      const j = S.jugadores.find(x => x.id === o.jugador), dueno = j ? (S.miembros.find(x => x.competencia === o.competencia && x.club === j.club) || {}).usuario || null : null;
+      const quien = o.turno === 'comprador' ? o.de_usuario : dueno; if (quien !== yo) throw new E('no te toca responder esta oferta'); if (o.ronda >= 3) throw new E('ya van 3 rondas: aceptá o rechazá');
+      const previo = o.monto; o.monto = +(+p_monto).toFixed(2); o.ronda++; o.turno = o.turno === 'vendedor' ? 'comprador' : 'vendedor'; avisar('comp_ofertas', o.competencia);
+      if (o.de_club) { const base = o.tipo === 'prestamo' ? j.valor * .25 : j.valor; const d = decidir(+p_monto, base * (1 + .2 * Math.random()), 'suplente', 3, 26, 20, false, o.ronda); if (d.t === 'contra') d.pide = +(previo + (+p_monto - previo) * .4).toFixed(2); return aplicar(o, d) }
+      if (o.mundo_clave) { const m = S.mundo[o.mundo_clave]; const base = o.tipo === 'prestamo' ? m.valor * .25 : m.valor; return aplicar(o, decidir(base, +p_monto, impMundo(m), anos(o.mundo_clave), m.edad, 20, false, o.ronda)) }
+      if (j && !dueno) { const base = o.tipo === 'prestamo' ? j.valor * .25 : j.valor; return aplicar(o, decidir(base, +p_monto, importancia(j), anos(String(j.id)), j.edad, eco(o.competencia, j.club), false, o.ronda)) }
+      act(o.competencia, 'mercado', 'Contraoferta por ' + (j ? j.nombre : 'un jugador') + ': ' + o.monto + ' M', yo); return { id: o.id, estado: 'pendiente', monto: o.monto, turno: o.turno } },
+    poner_en_venta(yo, { p_jugador, p_venta, p_prestamo }) { const j = S.jugadores.find(x => x.id === +p_jugador); if (!j || !S.miembros.some(m => m.competencia === j.competencia && m.usuario === yo && m.club === j.club)) throw new E('ese jugador no es tuyo');
+      j.en_venta = p_venta == null ? null : +(+p_venta).toFixed(2); j.en_prestamo = p_prestamo == null ? null : +(+p_prestamo).toFixed(2);
+      if (p_venta != null || p_prestamo != null) act(j.competencia, 'mercado', j.club + ' puso a ' + j.nombre + (p_venta != null ? ' en venta (' + j.en_venta + ' M)' : '') + (p_prestamo != null ? ' a préstamo (' + j.en_prestamo + ' M)' : ''), yo); avisar('comp_jugadores', j.competencia); return { ok: true } },
+    pedir_ofertas(yo, { p_jugador }) { const j = S.jugadores.find(x => x.id === +p_jugador); if (!j || !S.miembros.some(m => m.competencia === j.competencia && m.usuario === yo && m.club === j.club)) throw new E('ese jugador no es tuyo');
+      const c = comp(j.competencia); if (!c.mercado_abierto) throw new E('la ventana de fichajes está cerrada'); if (j.en_venta == null && j.en_prestamo == null) throw new E('primero ponelo en venta o a préstamo');
+      if (!S.ofertas.some(o => o.jugador === j.id && o.de_club && o.estado === 'pendiente')) { const t = j.en_venta != null ? 'compra' : 'prestamo', pedido = j.en_venta != null ? j.en_venta : j.en_prestamo, base = t === 'prestamo' ? j.valor * .25 : j.valor;
+        const ia = c.equipos.filter(e => !miembrosDe(c.id).some(m => m.club === e)), mundo = [...new Set(Object.values(S.mundo).map(x => x.club))].filter(k => !c.equipos.includes(k)).slice(0, 20);
+        ia.concat(mundo).sort(() => Math.random() - .5).slice(0, 3).forEach(k => S.ofertas.push({ id: S.seq.o++, competencia: c.id, de_usuario: null, para_usuario: yo, jugador: j.id, de_club: k, monto: +Math.min(Math.max(base * (.8 + .3 * Math.random()), pedido * (.78 + .25 * Math.random())), base * 1.35).toFixed(2), tipo: t, estado: 'pendiente', turno: 'vendedor', ronda: 1, creado: new Date().toISOString() })); avisar('comp_ofertas', c.id) }
+      return S.ofertas.filter(o => o.jugador === j.id && o.de_club && o.estado === 'pendiente').sort((a, b) => b.monto - a.monto).map(o => ({ id: o.id, club: o.de_club, monto: o.monto, tipo: o.tipo, ronda: o.ronda, turno: o.turno })) },
+    fichar_mundo(yo, { p_comp, p_clave, p_monto, p_tipo }) { const c = comp(p_comp), t = p_tipo || 'compra'; if (!c || !esMiembro(p_comp, yo)) throw new E('no jugás esta liga'); if (!c.mercado_abierto) throw new E('la ventana de fichajes está cerrada');
+      const m = S.mundo[p_clave]; if (!m) throw new E('ese jugador no existe en el juego'); if (c.equipos.includes(m.club)) throw new E('ese club juega la liga: ofertá desde la lista de la liga');
+      if (S.jugadores.some(x => x.competencia === p_comp && x.origen === p_clave)) throw new E('ese jugador ya está en la liga'); if (!(+p_monto > 0)) throw new E('monto inválido');
+      if (+S.miembros.find(x => x.competencia === p_comp && x.usuario === yo).presupuesto < +p_monto) throw new E('no te alcanza el presupuesto');
+      const o = { id: S.seq.o++, competencia: p_comp, de_usuario: yo, para_usuario: null, jugador: null, mundo_clave: p_clave, monto: +(+p_monto).toFixed(2), tipo: t, estado: 'pendiente', turno: 'vendedor', ronda: 1, creado: new Date().toISOString() }; S.ofertas.push(o);
+      const base = t === 'prestamo' ? m.valor * .25 : m.valor; return Object.assign(aplicar(o, decidir(base, +p_monto, impMundo(m), anos(p_clave), m.edad, 20, false, 1)), { jugador: m.nombre, club: m.club }) },
     cancelar_oferta(yo, { p_oferta }) { const o = S.ofertas.find(x => x.id === +p_oferta && x.de_usuario === yo && x.estado === 'pendiente'); if (!o) return 'no_existe'; o.estado = 'cancelada'; avisar('comp_ofertas', o.competencia); return 'cancelada' },
     mis_estadisticas_online() { return { competencias: 0, partidas: 0, victorias: 0, empates: 0, derrotas: 0, goles: 0, titulos: 0, amigos: 0 } }
   };
@@ -124,7 +173,7 @@ export function crearServidor() {
     const semilla = randomUUID(); S.secretos[id] = randomUUID() + randomUUID(); const St = N.iniciar({ formato: c.formato, equipos: c.equipos, semilla });
     actualizar(c, { estado: 'en_juego', semilla, estado_juego: St, fecha: 0, fecha_limite: plazo(c), mercado_abierto: N.mercadoAbierto(c.reglas, 0, N.totalFechas(St)) }); return { estado: 'en_juego', fecha: 0, fecha_limite: c.fecha_limite } }
   function avanzarFecha(id, forzado, yo) { const { c, miembros, jugadores } = cargar(id); if (c.estado !== 'en_juego') return { avanzo: false, motivo: 'la competencia no está en juego' }; if (c.pausada) return { avanzo: false, motivo: 'la liga está pausada' };
-    if (forzado) { const v = miembros.filter(m => m.listo).length; if (!(yo && c.creador === yo) && !((c.reglas || {}).horario === 'votacion' && v * 2 > miembros.length)) forzado = false }
+    if (forzado) { const v = miembros.filter(m => m.voto).length; if (!(yo && c.creador === yo) && !((c.reglas || {}).horario === 'votacion' && v * 2 > miembros.length)) forzado = false }
     const St = c.estado_juego, fecha = c.fecha, { jugados, alineaciones } = deLaFecha(id, fecha, miembros), hum = new Set(miembros.map(m => m.club));
     const pend = N.partidosDeFecha(St).filter(p => (hum.has(p.h) || hum.has(p.a)) && !jugados[N.clave(p.h, p.a)]); const vencido = c.fecha_limite && Date.now() >= Date.parse(c.fecha_limite);
     if (pend.length && !vencido && !forzado) return { avanzo: false, motivo: 'faltan partidos de usuarios', faltan: pend };
@@ -133,7 +182,7 @@ export function crearServidor() {
     if (fin && c.temporada_n < ((c.reglas || {}).temporadas || 1)) { const s2 = randomUUID(); S.secretos[id] = randomUUID() + randomUUID(); S.partidos.filter(p => p.competencia === id).forEach(p => { p.fecha += 1000 * c.temporada_n });
       Object.assign(upd, { estado: 'en_juego', estado_juego: N.iniciar({ formato: c.formato, equipos: c.equipos, semilla: s2 }), semilla: s2, fecha: 0, temporada_n: c.temporada_n + 1, temporada: c.temporada ? c.temporada + 1 : null }); fin = false; act(id, 'temporada', 'Empezó la temporada ' + upd.temporada_n) }
     upd.fecha_limite = fin ? null : plazo(c); if (!fin) upd.mercado_abierto = N.mercadoAbierto(c.reglas, upd.fecha, N.totalFechas(upd.estado_juego));
-    actualizar(c, upd); miembrosDe(id).forEach(m => m.listo = false); avisar('comp_miembros', id);
+    actualizar(c, upd); miembrosDe(id).forEach(m => { m.listo = false; m.voto = false }); avisar('comp_miembros', id);
     return { avanzo: true, fecha: upd.fecha, campeon: St.campeon || null, porPlazo: !!(pend.length && vencido), forzado } }
   function jugar(yo, id, alineacion) { const { c, miembros, jugadores } = cargar(id); if (c.estado !== 'en_juego') throw new E('la competencia no está en juego'); if (c.pausada) throw new E('la liga está pausada');
     const yoM = miembros.find(m => m.usuario === yo); if (!yoM) throw new E('no jugás esta competencia', 403); const St = c.estado_juego, fecha = c.fecha;
@@ -180,7 +229,7 @@ export function crearServidor() {
       const t = p.replace('/rest/v1/', '');
       if (t === 'perfiles') { if (m === 'GET') return json(route, 200, filtrar(q, S.perfiles)); return json(route, 200, []) }
       if (TAB[t]) { if (m !== 'GET') return json(route, 403, { message: 'permission denied for table ' + t });   // escrituras directas: el RLS no deja (todo pasa por funciones)
-        let rows = S[TAB[t]].filter(r => esMiembro(t === 'competencias' ? r.id : r.competencia, yo.id)); if (t === 'comp_ofertas') rows = rows.filter(o => o.de_usuario === yo.id || o.para_usuario === yo.id || o.estado !== 'pendiente');
+        let rows = S[TAB[t]].filter(r => esMiembro(t === 'competencias' ? r.id : r.competencia, yo.id)); if (t === 'comp_ofertas') rows = rows.filter(o => o.de_usuario === yo.id || o.para_usuario === yo.id);   // como la política comp_ofertas_leer
         return json(route, 200, JSON.parse(JSON.stringify(filtrar(q, rows)))) }
       if (['guardados', 'logros', 'cuenta_ajustes', 'amistades'].includes(t)) return json(route, m === 'GET' ? 200 : 201, []);
       return json(route, 404, { message: 'no simulado: ' + m + ' ' + p });

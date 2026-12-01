@@ -307,3 +307,14 @@
 @media (min-width:1024px){#mcLig .lw{zoom:1.25;max-width:880px;padding-left:16px;padding-right:16px}#mcLig .lbar{height:56px}#mcLig .llg b{font-size:20px}#mcLig .llg i svg{width:28px;height:18px}
  #mcLig .lat,#mcLig .ldt{width:44px;height:44px}#mcLig .lat svg{width:24px;height:24px}#mcLig .lhj .b{max-width:560px;border-radius:16px;margin-bottom:24px}#mcLig .lhj{align-items:center}
  #mcLig .lbg .lf{width:12%}}
+
+/* 12.19 · mercado: presupuesto, fuente (liga / mundo), números de pendientes, filas de plantel con botón de venta, resumen de jornada */
+#mcLig .lpres{display:flex;align-items:center;gap:8px;margin:-2px 2px 7px;padding:6px 10px;border-radius:8px;border:1px solid #2a3c5e;background:rgba(8,14,28,.6)}#mcLig .lpres svg{width:18px;height:18px;color:#f3c84b}#mcLig .lpres span{flex:1;font:600 12px/1 var(--ff)}#mcLig .lpres b{font:800 15px/1 var(--ff);color:#f3c84b}
+#mcLig .lnum{display:inline-grid;place-items:center;min-width:15px;height:15px;padding:0 3px;border-radius:8px;background:#e5484d;color:#fff;font:800 10px/1 var(--ff);font-style:normal}
+#mcLig .lseg.mini{margin:8px 0 0;width:92%}#mcLig .lseg.mini button{height:24px}
+#mcLig .lfil{grid-template-columns:repeat(3,1fr)}#mcLig .lfil .lbus{grid-column:1/-1}
+#mcLig .ljf{display:flex;gap:4px;align-items:stretch;margin-bottom:4px}#mcLig .ljf .ljg{margin:0;flex:1}#mcLig .lven{width:38px;border-radius:8px!important;border:1px solid #2a3c5e!important;background:rgba(10,18,34,.85)!important;display:grid;place-items:center;color:#f3c84b;flex:none}#mcLig .lven svg{width:18px;height:18px}
+#mcLig .lof button[disabled]{opacity:.4}
+#mcLig .lres p.yo{color:#f3c84b}#mcLig .lres p{font:600 13px/1.2 var(--ff)}#mcLig .lres .sc{color:#f3c84b;margin:0 4px}#mcLig .lres p svg,#mcLig .lres p img{width:18px!important;height:18px!important}
+#mcLig .lpar .sc.jugar{background:var(--oro)!important;color:#1b1400;font-size:11.5px}
+#mcLig .ljg small.t{color:#5ff08a}

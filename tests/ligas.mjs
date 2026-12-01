@@ -208,11 +208,43 @@ D.usuariosV3 = S.partidos.filter(p => p.competencia === L1.id && p.fecha === 0 &
 ok(D.fecha === 1 && D.partidosJ1 === 10, 'D: la jornada no avanzó sola cuando jugaron todos: ' + JSON.stringify([D.fecha, D.partidosJ1]));
 ok(D.usuariosV3.length && D.usuariosV3.every(x => x === 'v3'), 'D: los partidos de usuarios no fueron con el v3: ' + D.usuariosV3);
 D.actividad = S.actividad.filter(a => a.competencia === L1.id).map(a => a.tipo); ok(D.actividad.includes('resultado') && D.actividad.includes('jornada'), 'D: la actividad no registró resultados y jornada');
-/* jornada 2: nadie juega; vence el plazo y el tick (pg_cron) la simula */
+/* 12.19 · jornadas 2 y 3: CADA participante juega su partido desde su pantalla (sin depender del anfitrión), la jornada
+   avanza sola y a todos se les actualiza la tabla y les aparece el resumen de la jornada */
+const PGS = [['A', pa, uA], ['B', pb, uB], ['C', pc, uC]];
+D.jornadas = [];
+for (const fecha of [1, 2]) { const reg = { fecha: fecha + 1, jugaron: [] };
+  for (const [n, pg] of PGS) {
+    await pg.evaluate(() => { MCLigas._hoja(null); MCLigas._tab('resumen') }); await espera(pg, f => MCLigas._datos().liga && MCLigas._datos().liga.fecha === f, fecha, 8000);
+    const hay = await pg.evaluate(() => !!document.querySelector('#mcLig .lmio .lbtn')); if (!hay) { reg.jugaron.push(n + ':sin botón'); continue }
+    await pg.evaluate(() => { MCLigas._hoja(null) }); await pg.click('#mcLig .lmio .lbtn'); await espera(pg, () => document.querySelector('#mcLig.lv-previa .lbtn.grande'));
+    await pg.evaluate(() => { MCLigas._estado().ver = { modo: 'simular', min: 3 } }); await pg.click('#mcLig .lbtn.grande');
+    await espera(pg, () => !document.querySelector('#mcLig .lcarga') && MCLigas._estado().p === 'liga', null, 30000); await pg.waitForTimeout(300);
+    reg.jugaron.push(n + ':' + (await pg.evaluate(() => { const t = [...document.querySelectorAll('.ctoast')].map(x => x.textContent).join(' '); return /Alineación enviada/.test(t) ? 'esperando' : 'jugado' })));
+    await pg.evaluate(() => MCLigas._hoja(null)) }
+  await espera(pa, f => MCLigas._datos().liga.fecha === f + 1, fecha, 10000);
+  reg.fechaServidor = L1.fecha; reg.partidos = S.partidos.filter(p => p.competencia === L1.id && p.fecha === fecha).length;
+  reg.usuariosV3 = S.partidos.filter(p => p.competencia === L1.id && p.fecha === fecha && ['Liverpool', 'Arsenal', 'Chelsea'].some(c => c === p.local || c === p.visitante)).every(p => p.equipos && p.equipos.motor === 'v3');
+  /* a todos: la tabla con los partidos jugados y el resumen de la jornada */
+  reg.vista = [];
+  for (const [n, pg] of PGS) { await espera(pg, f => MCLigas._datos().liga && MCLigas._datos().liga.fecha === f + 1, fecha, 8000); await pg.evaluate(() => MCLigas._reintentar()); await pg.waitForTimeout(500);
+    reg.vista.push(await pg.evaluate(n => { const c = MCLigas._datos().liga, S2 = c.estado_juego, t = MCFormatos.tablas(S2)[0].grupos[0], mc = MCLigas._datos().miClub, f = t.find(r => r.name === mc);
+      return { n, fecha: c.fecha, pjMiClub: f && f.pj, totalPJ: t.reduce((a, r) => a + r.pj, 0), hoja: MCLigas._estado().hoja } }, n)) }
+  D.jornadas.push(reg);
+  ok(reg.fechaServidor === fecha + 1 && reg.partidos === 10 && reg.usuariosV3 && reg.jugaron.every(x => /jugado|esperando/.test(x)), `D: jornada ${fecha + 1}: no la pudieron jugar todos o no avanzó: ` + JSON.stringify(reg));
+  ok(reg.vista.every(v => v.fecha === fecha + 1 && v.pjMiClub === fecha + 1 && v.totalPJ === 20 * (fecha + 1)), `D: jornada ${fecha + 1}: la tabla no se actualizó para todos: ` + JSON.stringify(reg.vista));
+  if (fecha === 1) { const pg = pb; await pg.evaluate(() => { MCLigas._tab('resumen') }); }
+}
+/* el resumen de la jornada: a B (que tenía la liga abierta) le aparece al terminar la jornada 3 */
+await pb.evaluate(() => { MCLigas._hoja(null); localStorage.setItem('mc_liga_vista_' + MCLigas._estado().id, String(1000 + 2)); MCLigas._reintentar() }); await espera(pb, () => MCLigas._estado().hoja === 'jornada', null, 6000);
+D.resumenJornada = await pb.evaluate(() => ({ hoja: MCLigas._estado().hoja, txt: (document.querySelector('#mcLig .lhj') || {}).textContent || '' }));
+ok(D.resumenJornada.hoja === 'jornada' && /Jornada 3 terminada/.test(D.resumenJornada.txt) && /Tabla/.test(D.resumenJornada.txt), 'D: no apareció el resumen de la jornada: ' + JSON.stringify(D.resumenJornada).slice(0, 200));
+await cap(pb, '12', 'resumen-jornada'); await pb.evaluate(() => MCLigas._hoja(null));
+/* jornada 4: nadie juega; vence el plazo y el tick (pg_cron) la simula */
 L1.fecha_limite = new Date(Date.now() - 1000).toISOString(); const tk = await pa.evaluate(async () => (await fetch(MCNube.config.url + '/functions/v1/liga-online', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ accion: 'tick' }) })).json());
-D.tick = tk; D.fecha2 = L1.fecha; D.porPlazo = tk.resultados[0] && tk.resultados[0].porPlazo; D.j2 = S.partidos.filter(p => p.competencia === L1.id && p.fecha === 1).map(p => p.equipos.motor || 'v2');
-ok(D.fecha2 === 2 && D.porPlazo && D.j2.length === 10 && D.j2.every(m => m !== 'v3'), 'D: al vencer el plazo no se simuló la jornada: ' + JSON.stringify([D.fecha2, D.porPlazo, D.j2]));
-await espera(pa, () => MCLigas._datos().liga.fecha === 2, null, 6000); D.rtA = await pa.evaluate(() => MCLigas._datos().liga.fecha); ok(D.rtA === 2, 'D: la pantalla de A no se actualizó sola después del tick: ' + D.rtA);
+D.tick = tk; D.fecha2 = L1.fecha; D.porPlazo = tk.resultados[0] && tk.resultados[0].porPlazo; D.j2 = S.partidos.filter(p => p.competencia === L1.id && p.fecha === 3).map(p => p.equipos.motor || 'v2');
+ok(D.fecha2 === 4 && D.porPlazo && D.j2.length === 10 && D.j2.every(m => m !== 'v3'), 'D: al vencer el plazo no se simuló la jornada: ' + JSON.stringify([D.fecha2, D.porPlazo, D.j2]));
+await espera(pa, () => MCLigas._datos().liga.fecha === 4, null, 6000); D.rtA = await pa.evaluate(() => MCLigas._datos().liga.fecha); ok(D.rtA === 4, 'D: la pantalla de A no se actualizó sola después del tick: ' + D.rtA);
+await pa.evaluate(() => MCLigas._hoja(null));
 
 /* ---------- E) mercado ---------- */
 const E = out.E = {};
@@ -234,12 +266,67 @@ E.j1 = S.jugadores.find(j => j.id === j1.id).club; E.j2 = S.jugadores.find(j => 
 E.plata = [presB0 - S.miembros.find(m => m.competencia === L1.id && m.usuario === uB.id).presupuesto, S.miembros.find(m => m.competencia === L1.id && m.usuario === uA.id).presupuesto - presA0].map(x => +x.toFixed(2));
 ok(E.pendientes === 2 && E.j1 === 'Arsenal' && E.j2 === 'Liverpool' && E.estados.join() === 'aceptada,rechazada' && E.plata[0] === j1.valor && E.plata[1] === j1.valor, 'E: oferta entre usuarios aceptada/rechazada: ' + JSON.stringify(E));
 /* préstamo de un club de la IA (25% de su valor) y agente libre (prima del 20%) */
-E.prestamo = await pb.evaluate(async ([c, j, m]) => (await MCNube.rpc('ofertar', { p_comp: c, p_jugador: j, p_monto: m, p_tipo: 'prestamo' })).estado, [L1.id, ia.id, +(ia.valor * 0.25 + 0.01).toFixed(2)]);
+/* préstamo de un club de la IA: el club decide con probabilidades; si pide más se acepta su contraoferta, si rechaza se sube la oferta */
+E.prestamoRondas = await pb.evaluate(async ([c, j, v]) => { const out = []; let m = +(v * 0.25).toFixed(2);
+  for (let i = 0; i < 8; i++) { const r = await MCNube.rpc('ofertar', { p_comp: c, p_jugador: j, p_monto: m, p_tipo: 'prestamo' }); out.push(r.estado);
+    if (r.estado === 'aceptada') break; if (r.estado === 'contraoferta') { const t = await MCNube.rpc('responder_oferta', { p_oferta: r.id, p_acepta: true }); out.push('acepto contra:' + t); break } m = +(m * 1.25).toFixed(2) } return out }, [L1.id, ia.id, ia.valor]);
+E.prestamo = E.prestamoRondas.some(x => x === 'aceptada' || /acepto contra:aceptada/.test(x)) ? 'aceptada' : E.prestamoRondas.join();
 E.libre = lib ? await pb.evaluate(async ([c, j, m]) => (await MCNube.rpc('ofertar', { p_comp: c, p_jugador: j, p_monto: m, p_tipo: 'libre' })).estado, [L1.id, lib.id, +(lib.valor * 0.2 + 0.01).toFixed(2)]) : 'sin libres';
 E.prestado = S.jugadores.find(j => j.id === ia.id).prestado_de;
 ok(E.prestamo === 'aceptada' && E.prestado === iaClub && E.libre === 'aceptada', 'E: préstamo/libre: ' + JSON.stringify([E.prestamo, E.prestado, E.libre]));
 await pb.evaluate(() => { MCLigas._reintentar(); MCLigas._mt('prestamos') }); await pb.waitForTimeout(400); E.vePrestamo = await pb.evaluate(() => /a préstamo de/.test(document.getElementById('mcLig').textContent)); ok(E.vePrestamo, 'E: la pestaña Préstamos no muestra el préstamo');
 await pb.evaluate(() => MCLigas._mt('historial')); await pb.waitForTimeout(200); E.historial = await pb.evaluate(() => document.querySelectorAll('#mcLig .lact').length); ok(E.historial >= 3, 'E: el historial de fichajes está vacío');
+/* E2) entre usuarios con contraoferta (por pantalla): B ofrece poco, A contraoferta, B acepta la contraoferta */
+{ const j3 = S.jugadores.filter(j => j.competencia === L1.id && j.club === 'Liverpool').sort((a, b) => a.grl - b.grl)[0];
+  await pb.evaluate(() => MCLigas._mt('fichajes')); await pb.evaluate(id => MCLigas._ofertarHoja(id), j3.id); await pb.fill('#lMonto', String(+(j3.valor * 0.7).toFixed(2))); await clic(pb, '#mcLig .lhj button.ok'); await pb.waitForTimeout(400);
+  await pa.evaluate(() => { MCLigas._reintentar(); MCLigas._mt('ofertas') }); await espera(pa, n => [...document.querySelectorAll('#mcLig .lof')].some(x => x.textContent.includes(n)), j3.nombre, 6000);
+  await clic(pa, `#mcLig .lof:has-text("${j3.nombre}") button:has-text("Contraofertar")`); await pa.fill('#lContra', String(+(j3.valor * 1.2).toFixed(2))); await clic(pa, '#mcLig .lhj button.ok'); await pa.waitForTimeout(400);
+  const o = S.ofertas.filter(x => x.jugador === j3.id).pop(); E.contraUsuarios = { turno: o.turno, monto: o.monto, ronda: o.ronda };
+  await pb.evaluate(() => { MCLigas._reintentar(); MCLigas._mt('ofertas') }); await espera(pb, n => [...document.querySelectorAll('#mcLig .lof')].some(x => x.textContent.includes(n) && x.querySelector('.lbtn')), j3.nombre, 6000);
+  await cap(pb, '08', 'contraoferta');
+  await clic(pb, `#mcLig .lof:has-text("${j3.nombre}") .lbtn`); await pb.waitForTimeout(400);
+  E.contraUsuarios.final = o.estado; E.contraUsuarios.club = S.jugadores.find(x => x.id === j3.id).club;
+  ok(E.contraUsuarios.turno === 'comprador' && E.contraUsuarios.ronda === 2 && E.contraUsuarios.final === 'aceptada' && E.contraUsuarios.club === 'Arsenal' && Math.abs(E.contraUsuarios.monto - j3.valor * 1.2) < .02, 'E2: contraoferta entre usuarios: ' + JSON.stringify(E.contraUsuarios)) }
+/* E3) A vende a la IA por pantalla: Vender → poner en venta → buscar compradores → Vender */
+{ const j4 = S.jugadores.filter(j => j.competencia === L1.id && j.club === 'Liverpool').sort((a, b) => a.grl - b.grl)[0]; const p0 = S.miembros.find(m => m.competencia === L1.id && m.usuario === uA.id).presupuesto;
+  await pa.evaluate(() => MCLigas._mt('vender')); await pa.waitForTimeout(200); await clic(pa, `#mcLig .ljg:has-text("${j4.nombre}")`);
+  await pa.fill('#lVenta', String(j4.valor)); await clic(pa, '#mcLig .lhj button.ok'); await pa.waitForTimeout(400);
+  await clic(pa, '#mcLig .lhj button:has-text("Buscar compradores")'); await espera(pa, () => document.querySelectorAll('#mcLig .lhj .lof').length > 0, null, 6000);
+  E.ia = { ofertas: await pa.evaluate(() => [...document.querySelectorAll('#mcLig .lhj .lof b')].map(b => b.textContent)) }; await cap(pa, '08', 'vender-ia');
+  const of = S.ofertas.filter(o => o.jugador === j4.id && o.de_club && o.estado === 'pendiente').sort((a, b) => b.monto - a.monto)[0];
+  await clic(pa, `#mcLig .lhj .lof:has-text("${of.de_club}") .lbtn`); await pa.waitForTimeout(500);
+  E.ia.club = S.jugadores.find(x => x.id === j4.id).club; E.ia.cobro = +(S.miembros.find(m => m.competencia === L1.id && m.usuario === uA.id).presupuesto - p0).toFixed(2); E.ia.monto = of.monto;
+  ok(E.ia.ofertas.length >= 1 && E.ia.club === of.de_club && Math.abs(E.ia.cobro - of.monto) < .02, 'E3: venta a un club de la IA: ' + JSON.stringify(E.ia));
+  await pa.evaluate(() => MCLigas._hoja(null)) }
+/* E4) comprar en otras ligas del mundo (por pantalla: Todo el mundo, filtro de liga) */
+{ await pb.evaluate(() => { MCLigas._mt('fichajes'); MCLigas._fuente('mundo') }); await espera(pb, () => document.querySelectorAll('#mcLig .ljg').length > 5, null, 30000);
+  const ligas = ['España', 'Brasil']; E.mundo = [];
+  const todos = await pb.evaluate(async L => { const M = await (async () => { for (let i = 0; i < 50 && !document.querySelector('#mcLig select[aria-label="Liga"]'); i++) await new Promise(r => setTimeout(r, 100)); return true })(); return true }, ligas);
+  const filas = await pb.evaluate(L => window.__mundoPrueba = null, ligas);
+  const cat = await pb.evaluate(L => { const out = {}; for (const k of L) { for (const c of (CLUBS[k] || [])) { window.__mcNoCareer = true; const r = rosterFor(c); window.__mcNoCareer = false;
+      const h = s => { let x = 2166136261; s = String(s); for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619) } return (x >>> 0).toString(36) };
+      r.filter(x => ['POR', 'DEF', 'MED', 'DEL'].includes(x[1])).forEach(x => { const cl = h(c + '|' + x[0]) + h(x[0] + '|' + c); out[cl] = { clave: cl, club: c, liga: k, nombre: x[0], pos: x[1], grl: Math.round(x[2]), edad: Math.round(x[3]), valor: +(+x[5]).toFixed(2) } }) } } return out }, ligas);
+  Object.assign(S.mundo, cat);
+  for (const lk of ligas) {
+    await pb.evaluate(() => MCLigas._limpiar()); await pb.waitForTimeout(150);
+    E.selPais = E.selPais || []; E.selPais.push(await pb.selectOption('#mcLig select[aria-label="País"]', { label: lk }).then(() => 'ok', e => e.message.slice(0, 80))); await pb.waitForTimeout(200);
+    await pb.selectOption('#mcLig select[aria-label="Precio máximo"]', '1').catch(() => null); await pb.waitForTimeout(200);
+    E.filas = E.filas || []; E.filas.push(await pb.evaluate(() => ({ n: document.querySelectorAll('#mcLig .ljg').length, pais: MCLigas._estado().mpais, fu: MCLigas._estado().mfu, txt: (document.querySelector('#mcLig .ljg') || {}).outerHTML })));
+    const fila = await pb.evaluate(L => { const b = [...document.querySelectorAll('#mcLig .ljg')].find(x => x.getAttribute('onclick') && x.getAttribute('onclick').includes('_mundoHoja')); return b ? b.getAttribute('onclick').match(/'([0-9a-z]+)'/)[1] : null }, lk);
+    if (!fila || !S.mundo[fila]) { E.mundo.push({ liga: lk, error: 'sin fila ' + fila }); continue }
+    if (lk === 'España') await cap(pb, '08', 'mercado-mundo');
+    let r = null, monto = +(S.mundo[fila].valor * 1.15).toFixed(2), rondas = [];
+    for (let i = 0; i < 6; i++) { await pb.evaluate(cl => MCLigas._mundoHoja(cl), fila); await pb.fill('#lMonto', String(monto)); await clic(pb, '#mcLig .lhj button.ok'); await pb.waitForTimeout(400);
+      const o = S.ofertas.filter(x => x.mundo_clave === fila).pop(); rondas.push(o.estado + (o.estado === 'pendiente' ? '(contra ' + o.monto + ')' : ''));
+      if (o.estado === 'aceptada') break; if (o.estado === 'pendiente') { const t = await pb.evaluate(id => MCNube.rpc('responder_oferta', { p_oferta: id, p_acepta: true }), o.id); rondas.push('acepto:' + t); break } monto = +(monto * 1.3).toFixed(2) }
+    const ya = S.jugadores.find(j => j.competencia === L1.id && j.origen === fila); E.mundo.push({ liga: lk, club: S.mundo[fila].club, jugador: S.mundo[fila].nombre, rondas, enPlantel: !!ya && ya.club === 'Arsenal' }) }
+  ok(E.mundo.length === 2 && E.mundo.every(x => x.enPlantel), 'E4: compras en otras ligas del mundo: ' + JSON.stringify(E.mundo));
+  E.mundoTrampa = await pb.evaluate(async id => { try { await MCNube.rpc('fichar_mundo', { p_comp: id, p_clave: 'zzzzzzzzzzzz', p_monto: 1 }); return 'pasó' } catch (e) { return e.message } }, L1.id); ok(/no existe/.test(E.mundoTrampa), 'E4: se pudo comprar un jugador inventado') }
+/* E5) 100 ofertas al valor de mercado (fórmula del juego, la misma del servidor): no se aceptan todas */
+E.cien = await pb.evaluate(() => { const M = Object.values(MCLigas._mundo() || {}).filter(x => x.valor >= 1); const out = { acepta: 0, contra: 0, rechaza: 0 };
+  for (let i = 0; i < 100; i++) { const x = M[(i * 9973) % M.length]; const pl = M.filter(y => y.club === x.club); const d = MCNegocio.decidir({ valor: x.valor, oferta: x.valor, imp: MCNegocio.importancia(x, pl), anos: 1 + MCNegocio.hash(x.clave) % 5, edad: x.edad, eco: 20, ronda: 1, semilla: x.clave + i }); out[d.t]++ } return out });
+ok(E.cien.acepta > 0 && E.cien.acepta < 100 && E.cien.contra > 0 && E.cien.rechaza > 0, 'E5: 100 ofertas al valor de mercado: ' + JSON.stringify(E.cien));
+
 
 /* ---------- F) seguridad (simulado) ---------- */
 const F = out.F = {};

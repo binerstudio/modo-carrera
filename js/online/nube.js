@@ -53,10 +53,10 @@ async function token() {
   try { guardarSes(await http(C.url + '/auth/v1/token?grant_type=refresh_token', { method: 'POST', headers: H(false), body: JSON.stringify({ refresh_token: ses.refresh_token }) })); return ses.access_token }
   catch (e) { if (e.status === 400 || e.status === 401 || e.status === 403) { guardarSes(null); throw new Error('Tu sesión venció: volvé a entrar.') } throw e }
 }
-async function api(path, opt) { await token(); opt = opt || {}; return http(C.url + path, Object.assign({}, opt, { headers: Object.assign(H(true), opt.headers || {}) })) }
+async function api(path, opt, ms) { await token(); opt = opt || {}; return http(C.url + path, Object.assign({}, opt, { headers: Object.assign(H(true), opt.headers || {}) }), ms) }   // 12.19: respeta el tiempo de espera (la función del servidor puede tardar más de 15 s)
 const rest = (t, q, opt) => api('/rest/v1/' + t + (q ? '?' + q : ''), opt);
 const rpc = (f, args) => api('/rest/v1/rpc/' + f, { method: 'POST', body: JSON.stringify(args || {}) });
-const fn = (n, body) => api('/functions/v1/' + n, { method: 'POST', body: JSON.stringify(body || {}) }, 30000);
+const fn = (n, body) => api('/functions/v1/' + n, { method: 'POST', body: JSON.stringify(body || {}) }, 60000);
 const volver = () => location.href.split('#')[0].split('?')[0];
 
 /* ---------- cuenta ---------- */

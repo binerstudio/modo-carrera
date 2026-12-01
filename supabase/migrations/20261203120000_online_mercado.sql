@@ -75,9 +75,9 @@ begin
     * (case when p_rival then 1.15 else 1 end);
   r := p_oferta / ref;
   p := case when r >= 1.4 then 0.99 else 1 / (1 + exp(-(r - 1) / 0.07)) end;
-  if random() < p then return jsonb_build_object('t', 'acepta', 'p', round(p, 3), 'ref', round(ref, 2)); end if;
-  if p_ronda < 3 and r >= 0.75 and random() < 0.7 then
-    return jsonb_build_object('t', 'contra', 'pide', round(greatest(p_oferta * 1.02, ref * (1.02 + 0.08 * random())), 2), 'p', round(p, 3), 'ref', round(ref, 2));
+  if random()::numeric < p then return jsonb_build_object('t', 'acepta', 'p', round(p, 3), 'ref', round(ref, 2)); end if;
+  if p_ronda < 3 and r >= 0.75 and random()::numeric < 0.7 then
+    return jsonb_build_object('t', 'contra', 'pide', round(greatest(p_oferta * 1.02, ref * (1.02 + 0.08 * random()::numeric)), 2), 'p', round(p, 3), 'ref', round(ref, 2));
   end if;
   return jsonb_build_object('t', 'rechaza', 'p', round(p, 3), 'ref', round(ref, 2),
     'motivo', case when r < 0.75 then 'la oferta está lejos de lo que vale para el club' else 'el club prefiere no venderlo por ahora' end);
@@ -291,7 +291,7 @@ begin
       union select club from (select club from public.mundo_jugadores where club not in (select jsonb_array_elements_text(c.equipos)) group by club having avg(grl) between j.grl - 6 and j.grl + 2 limit 60) w) z;
     foreach k in array coalesce(clubes[1:3], '{}') loop
       insert into public.comp_ofertas (competencia, de_usuario, para_usuario, jugador, de_club, monto, tipo)
-      values (c.id, null, yo, p_jugador, k, round(least(greatest(base * (0.8 + 0.3 * random()), pedido * (0.78 + 0.25 * random())), base * 1.35), 2), t);
+      values (c.id, null, yo, p_jugador, k, round(least(greatest(base * (0.8 + 0.3 * random()::numeric), pedido * (0.78 + 0.25 * random()::numeric)), base * 1.35), 2), t);
       n := n + 1;
     end loop;
     if n = 0 then raise exception 'por ahora ningún club se interesó'; end if;
@@ -337,7 +337,7 @@ begin
   if o.de_club is not null then
     -- un club de la IA te compra: decide si paga lo que pedís (desde su lado: vale lo que está dispuesto a pagar)
     base := case when o.tipo = 'prestamo' then j.valor * 0.25 else j.valor end;
-    d := privado.decidir_ia(p_monto, base * (1.0 + 0.2 * random()), 'suplente', 3, 26, 20, false, o.ronda);
+    d := privado.decidir_ia(p_monto, base * (1.0 + 0.2 * random()::numeric), 'suplente', 3, 26, 20, false, o.ronda);
     -- si contraoferta, la IA sube su oferta un 40 % de la diferencia entre lo que ofrecía y lo que pedís
     if d ->> 't' = 'contra' then d := jsonb_set(d, '{pide}', to_jsonb(round(previo + (p_monto - previo) * 0.4, 2))); end if;
     return privado.aplicar_decision(p_oferta, d);
