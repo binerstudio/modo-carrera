@@ -18,7 +18,7 @@ const browser = await chromium.launch();
 async function nueva(email, url) { const ctx = await browser.newContext({ viewport: { width: 393, height: 852 } }); const page = await ctx.newPage();
   page.on('pageerror', e => errores.push(email + ': ' + e.message)); page.on('dialog', d => d.accept());
   await page.addInitScript(() => { window.__compartido = []; Object.defineProperty(navigator, 'share', { value: d => { window.__compartido.push(d); return Promise.resolve() }, configurable: true }) });
-  await page.goto(URL0, { waitUntil: 'load' }); await page.waitForTimeout(1200);
+  await page.goto(URL0, { waitUntil: 'load' }); await page.evaluate(() => window.MCLigas && MCLigas.cargar && MCLigas.cargar()).catch(() => null); await page.waitForTimeout(1200);
   await page.evaluate(async ([e, p]) => MCNube.entrar(e, p), [email, PASS]);
   if (url) { await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(1500) }
   return { ctx, page } }

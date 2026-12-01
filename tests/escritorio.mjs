@@ -35,7 +35,7 @@ async function pagina(vp, usuario) {
   await ctx.route(x => !x.href.startsWith(new URL(URL0).origin), r => { const h = r.request().url(); if (h.startsWith(SUPA)) return S.manejar(r); return r.abort() });
   await ctx.routeWebSocket(/realtime\/v1\/websocket/, ws => S.websocket(ws));
   if (usuario) await pg.addInitScript(s => { if (!sessionStorage.getItem('pr')) { localStorage.setItem('mc_nube_sesion', JSON.stringify(s)); sessionStorage.setItem('pr', '1') } }, S.sesion(usuario));
-  await pg.goto(URL0, { waitUntil: 'load' }); await pg.waitForTimeout(1400); return { ctx, pg } }
+  await pg.goto(URL0, { waitUntil: 'load' }); await pg.evaluate(() => window.MCLigas && MCLigas.cargar && MCLigas.cargar()).catch(() => null); await pg.waitForTimeout(1400); return { ctx, pg } }
 const cap = async (pg, ancho, nombre, entero) => { await pg.evaluate(() => document.querySelectorAll('.ctoast,.mcLogroToast,.x-toast').forEach(x => x.remove())); await pg.screenshot({ path: `tests/out/pantalla-${ancho}-${nombre}.png`, fullPage: !!entero }) };
 /* una liga online lista para mirar (la crea A con el asistente; B se une; arranca y se juega una jornada) */
 let LIGA = null;

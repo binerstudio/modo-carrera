@@ -365,11 +365,14 @@ input,select{background:#061534;color:#fff;border:1px solid #3a86ff99;border-rad
 <script id="mc-online" src="js/online/online.js?v=12.19.0"></script>
 <script id="mc-cuenta-datos" src="js/cuenta/datos.js?v=12.19.0"></script>
 <script id="mc-cuenta" src="js/cuenta/cuenta.js?v=12.19.0"></script>
-<script id="mc-ligas" src="js/online/ligas.js?v=12.19.0"></script>
+<script id="mc-ligas">/* 12.19: el online (ligas) se carga recién cuando se usa: así el juego abre más liviano en el celular */
+(function(){var c=null;function cargar(){if(c)return c;c=new Promise(function(ok,no){var l=document.createElement('link');l.rel='stylesheet';l.href='css/ligas.css?v=12.19.0';document.head.appendChild(l);
+ var s=document.createElement('script');s.src='js/online/ligas.js?v=12.19.0';s.onload=ok;s.onerror=function(){c=null;no(new Error('no se pudo cargar el online'))};document.head.appendChild(s)});return c}
+ window.MCLigas={_diferido:true,cargar:cargar,abrir:function(p,o){cargar().then(function(){if(!window.MCLigas._diferido)MCLigas.abrir(p,o)},function(){try{xToast('No se pudo abrir el online: revisá la conexión')}catch(e){}})},cerrar:function(){}};
+ if(/[?&]unirse=/.test(location.search))cargar()})();</script>
 <link rel="stylesheet" href="css/inicio.css?v=12.19.0">
 <link rel="stylesheet" href="css/torneos.css?v=12.19.0">
 <link rel="stylesheet" href="css/torneo-zona.css?v=12.19.0">
 <link rel="stylesheet" href="css/cuenta.css?v=12.19.0">
-<link rel="stylesheet" href="css/ligas.css?v=12.19.0">
 <script id="mc-inicio" src="js/inicio/inicio.js?v=12.19.0"></script>
 </body></html>

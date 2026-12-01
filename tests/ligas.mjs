@@ -32,7 +32,7 @@ async function nueva(u, vp, url) {
   await page.addInitScript(([s]) => { if (s && !sessionStorage.getItem('pr_ses')) { localStorage.setItem('mc_nube_sesion', JSON.stringify(s)); sessionStorage.setItem('pr_ses', '1') }
     window.__compartido = []; Object.defineProperty(navigator, 'share', { value: d => { window.__compartido.push(d); return Promise.resolve() }, configurable: true });
     Object.defineProperty(navigator, 'clipboard', { value: { writeText: t => { window.__copiado = t; return Promise.resolve() } }, configurable: true }) }, [u ? S.sesion(u) : null]);
-  await page.goto(url || URL0, { waitUntil: 'load' }); await page.waitForTimeout(1300);
+  await page.goto(url || URL0, { waitUntil: 'load' }); await page.evaluate(() => window.MCLigas && MCLigas.cargar && MCLigas.cargar()).catch(() => null); await page.waitForTimeout(1300);
   return { ctx, page, afuera };
 }
 const V = pg => pg.evaluate(() => { const v = MCLigas._estado(); return { p: v.p, paso: v.paso, tab: v.tab, err: v.errPaso || v.err || '', id: v.id } });

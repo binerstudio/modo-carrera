@@ -672,6 +672,7 @@ async function mostrarV3(p, v) {
   MCVisorV3.abrir(r, p.local, p.visitante, { modo: v.modo === 'completo' ? 'completo' : 'mejores', min: v.min || 3, tipos: v.tipos, alFin: () => { V.partido = p; V.hoja = 'partido'; render() } });
 }
 /* link de invitación: ?unirse=CODIGO abre "Unirse" con el código cargado (pide sesión si hace falta) */
-window.addEventListener('load', () => { try { const u = new URL(location.href), cod = u.searchParams.get('unirse'); if (!cod) return; u.searchParams.delete('unirse'); history.replaceState(null, '', u.pathname + (u.search || '') + u.hash);
+const alCargar = f => document.readyState === 'complete' ? setTimeout(f, 0) : window.addEventListener('load', f);   // 12.19: este archivo se carga cuando se usa (puede llegar después del load)
+alCargar(() => { try { const u = new URL(location.href), cod = u.searchParams.get('unirse'); if (!cod) return; u.searchParams.delete('unirse'); history.replaceState(null, '', u.pathname + (u.search || '') + u.hash);
   setTimeout(() => abrir('unirse', { codigo: cod.toUpperCase().slice(0, 7) }), 1200) } catch (e) { } });
 })();
