@@ -21,3 +21,5 @@ tests/out/comparar-*
 tests/out/zona-*
 tests/out/cuenta*
 tests/tmp/
+tests/out/ligas-*
+tests/out/comparar-ligas-*
