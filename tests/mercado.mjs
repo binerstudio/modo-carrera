@@ -47,7 +47,10 @@ const R = await page.evaluate(() => {
   const bonos = [{ tipo: 'goles', meta: 3, monto: .7 }, { tipo: 'partidos', meta: 200, monto: .4 }];
   let ofc = { monto: 0, cuotas: 3, bonos };
   { const v0 = RG.valorOferta({ ...ofc, monto: 0, base: cxc.valor }, { b: cxc.eco.b, valor: cxc.valor }), v1 = RG.valorOferta({ ...ofc, monto: 1, base: cxc.valor }, { b: cxc.eco.b, valor: cxc.valor }) - v0; ofc.monto = R2((cxc.ped.A - v0) / v1 + .05); }
-  const rc = MCE5.ofertarClub(pc.id, ofc);
+  /* 12.19: el club decide con probabilidades; si contraoferta se acepta su pedido y si rechaza se sube la oferta */
+  let rc = MCE5.ofertarClub(pc.id, ofc); const intentos = [rc.t];
+  for (let i = 0; i < 3 && rc.t !== 'acepta'; i++) { if (rc.t === 'contra') { rc = MCE5.aceptarContra(pc.id); ofc = career.e5.neg[pc.id].acuerdo || ofc } else if (!rc.final) { ofc = { ...ofc, monto: R2(ofc.monto * 1.35) }; rc = MCE5.ofertarClub(pc.id, ofc) } else break; intentos.push(rc.t) }
+  out.intentosCompra = intentos;
   const con = MCE5.contratoBase(pc), pdj = MCReglas.pideJugador(pc, MCE5.ctxJugador(pc)); con.sueldo = R2(pdj.sueldo * 1.1); con.anos = pdj.anos[0]; con.comision = pdj.comision; con.clausula = R2(Math.max(.5, pc.value) * 3);   // cláusula normal: con una barata la IA puede pagarla en el cierre
   const rj = MCE5.proponerJugador(pc.id, con);
   const partes = RG.partes(ofc.monto, 3), com = MCE5.comisionMonto(pc, ofc.monto, con.comision);
@@ -89,6 +92,10 @@ const R = await page.evaluate(() => {
   out.venta = venta; out.ofertas = ofs.length;
   /* la IA revende a ese jugador: cobrás tu % */
   if (venta && venta.vendido) { const bb = career.budget; mcE5TrasMercadoIA([[vend.name, venta.club, 'Otro Club', 20, 'traspaso']], career.season, false); out.futuraVenta = { cobrado: R2(career.budget - bb), esperado: R2(20 * .2) }; }
+  /* 12.19: 100 ofertas al valor de mercado (primera ronda, jugadores distintos): no se aceptan todas */
+  { const pool = d.list.filter(x => x.club !== career.club && !career.players.some(y => y.name === x.name) && x.value >= 1 && !(career.e5.neg[x.id])).slice(0, 400); const res = { acepta: 0, contra: 0, rechaza: 0, error: 0 }; const bG = career.budget; career.budget = 1e6; let n = 0;
+    for (const x of pool) { if (n >= 100) break; const r = MCE5.ofertarClub(x.id, { monto: R2(+x.value), cuotas: 1 }); if (r.t === 'error') { res.error++; continue } res[r.t]++; n++ }
+    career.budget = bG; out.cien = Object.assign(res, { n }) }
   out.s0 = s0; out.cuotasEsperadas = partes;
   out.estadoAntes = { budget: career.budget, players: career.players.length };
   save(); return out;
@@ -135,6 +142,8 @@ const tam = await page.evaluate(() => Math.round(JSON.stringify(career).length *
 await browser.close();
 
 /* ---- verificaciones ---- */
+ok(R.cien && R.cien.n === 100 && R.cien.acepta > 0 && R.cien.acepta < 100 && R.cien.contra > 0 && R.cien.rechaza > 0, `100 ofertas al valor de mercado: ${JSON.stringify(R.cien)}`);
+console.log('12.19 · 100 ofertas al valor de mercado:', JSON.stringify(R.cien), '· compra en cuotas:', JSON.stringify(R.intentosCompra));
 const g = R.reglas; ok(g.contratoBaja && g.deudaBaja && g.cuotasValenMenos, `reglas del precio: ${JSON.stringify(g)}`);
 ok(R.rondas.max <= 3 && R.rondas.rondas.some(x => x.t === 'contra'), `rondas con el club: ${JSON.stringify(R.rondas.rondas)}`);
 ok(R.ridicula.rondas.length <= 3 && R.ridicula.rondas.at(-1).final && R.ridicula.estado === 'rota' && R.ridicula.despuesDeCortar === 'rechaza', `oferta ridícula: ${JSON.stringify(R.ridicula)}`);

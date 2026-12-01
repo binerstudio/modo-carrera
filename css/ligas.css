@@ -303,3 +303,7 @@
 /* 430 px: un poco más de aire */
 @media (min-width:420px){#mcLig .lw{padding-left:12px;padding-right:12px}#mcLig .lhd h1{font-size:25px}#mcLig .lbig b{font-size:16.5px}#mcLig .l3op b{font-size:11.5px}#mcLig .l3op small{font-size:9.5px}#mcLig .l6a b{font-size:11.5px}#mcLig .l6a small{font-size:9px}#mcLig .lop small{font-size:10px}}
 @media (max-width:360px){#mcLig .l3op{grid-template-columns:1fr 1fr}#mcLig .l3op>.tg{grid-column:1/-1}#mcLig .l6a{grid-template-columns:1fr 1fr}#mcLig .l5d b{font-size:10px}}
+/* 12.19 · computadora: contenido de ~1100 px reales, texto base ~17 px, botones de ~48 px */
+@media (min-width:1024px){#mcLig .lw{zoom:1.25;max-width:880px;padding-left:16px;padding-right:16px}#mcLig .lbar{height:56px}#mcLig .llg b{font-size:20px}#mcLig .llg i svg{width:28px;height:18px}
+ #mcLig .lat,#mcLig .ldt{width:44px;height:44px}#mcLig .lat svg{width:24px;height:24px}#mcLig .lhj .b{max-width:560px;border-radius:16px;margin-bottom:24px}#mcLig .lhj{align-items:center}
+ #mcLig .lbg .lf{width:12%}}

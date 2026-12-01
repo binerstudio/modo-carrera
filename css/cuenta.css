@@ -182,3 +182,5 @@ html.mc-claro{filter:invert(1) hue-rotate(180deg);background:#fff}
 html.mc-claro img,html.mc-claro canvas,html.mc-claro video,html.mc-claro .club-badge,html.mc-claro svg image{filter:invert(1) hue-rotate(180deg)}
 /* tamaño de texto */
 html[data-texto="chico"] body{zoom:.92}html[data-texto="grande"] body{zoom:1.1}
+/* 12.19 · computadora: un poco más grande (texto ~17 px, botones ~50 px) y centrado */
+@media (min-width:1024px){#mcCta .cw{zoom:1.15;max-width:520px}}

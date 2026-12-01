@@ -22,6 +22,8 @@ const toast=m=>{try{window.xToast?xToast(m):0}catch(e){}};
 const findP=id=>{try{const d=mcDB();return d.byId.get(id)||((C().mkt||{}).extra||[]).find(x=>x.id===id)||null}catch(e){return null}};
 const findByName=n=>{try{n=fold(n);const ex=((C().mkt||{}).extra||[]).filter(x=>fold(x.name)===n).pop();if(ex)return ex;return mcDB().list.find(x=>(x._n||fold(x.name))===n)||null}catch(e){return null}};
 const XI=RG.XI;
+/* rival directo: mismo país/liga que tu club y de fuerza parecida (±3 de nivel) */
+function esRival(k){try{const c=C(),cn=window.mcCountryOf?mcCountryOf(k):null;return !!cn&&cn===c.country&&Math.abs(nivelClub(k)-nivelUsuario())<=3}catch(e){return false}}
 /* fuerza del plantel del usuario en la misma escala que mcClubStrength (promedio de los 14 mejores) */
 function nivelUsuario(){const a=(C().players||[]).map(p=>+p.rating||0).sort((x,y)=>y-x).slice(0,14);return a.length?a.reduce((s,x)=>s+x,0)/a.length:60}
 const nivelClub=k=>window.mcClubStrength?mcClubStrength(k):60;
@@ -57,7 +59,12 @@ function ofertarClub(id,of){const c=C(),p=findP(id);if(!p)return{t:'error',motiv
  const cx=ctxClub(p);of={monto:R2(+of.monto||0),cuotas:clamp(+of.cuotas||1,1,3),bonos:(of.bonos||[]).filter(b=>b&&+b.monto>0).map(b=>({tipo:b.tipo,meta:+b.meta,monto:R2(b.monto)})),fv:clamp(+of.fv||0,0,50)};
  const err=validarOferta(of,cx);if(err)return{t:'error',motivo:err};
  if(!n.pide){n.pide=cx.ped.A;n.min=cx.ped.min}
- n.r++;const E=valor(of,cx),res=RG.responder(E,n.pide,n.min,n.r);res.r=n.r;res.E=E;n.ult=of;
+ n.r++;const E=valor(of,cx);let res;
+ /* 12.19: el club decide con probabilidades (importancia, contrato, edad, economía, rival directo y la oferta) */
+ if(window.MCNegocio){const d=MCNegocio.decidir({valor:cx.valor,oferta:E,imp:cx.imp,anos:cx.anos,edad:+p.age||26,eco:cx.eco.b,rival:esRival(p.club),ronda:n.r,rondas:RG.RONDAS,semilla:'c|'+fold(p.name)+'|'+c.season});
+  res=d.t==='acepta'?{t:'acepta'}:d.t==='contra'?{t:'contra',pide:d.pide}:{t:'rechaza',final:!!d.final,motivo:d.motivo};res.p=d.p}
+ else res=RG.responder(E,n.pide,n.min,n.r);
+ res.r=n.r;res.E=E;n.ult=of;
  if(res.t==='acepta'){n.estado='jugador';n.acuerdo=of;n.contra=null}
  else if(res.t==='contra'){n.pide=res.pide;n.contra={...of,monto:montoPara(res.pide,of,cx)};res.contra=n.contra}
  else{n.contra=null;if(res.final){n.estado='rota'}else if(n.r>=RG.RONDAS){n.estado='rota';res.final=true}}
@@ -199,7 +206,10 @@ function contraofertar(oid,ask){const c=C(),e=F.E5(),o=e.ofertas.find(x=>x.id===
  ask={monto:R2(+ask.monto||0),fv:clamp(+ask.fv||0,0,50),rec:ask.rec&&+ask.rec.precio>0?{precio:R2(ask.rec.precio),anos:clamp(+ask.rec.anos||1,1,2)}:null};
  if(!(ask.monto>0))return{t:'error',motivo:'Ingresá el monto que pedís.'};
  const maxMonto=R2(o.max-costoExtras(o,ask));o.pedido=ask;
- if(ask.monto<=maxMonto+1e-9){o.monto=ask.monto;o.fv=ask.fv;o.rec=ask.rec;const v=vender(oid);return v.t==='error'?v:{t:'acepta',venta:v}}
+ /* 12.19: el club comprador decide con probabilidades (cuánto pedís contra lo que está dispuesto a pagar) */
+ const pAc=window.MCNegocio?MCNegocio.pAceptar(maxMonto/Math.max(.01,ask.monto)):(ask.monto<=maxMonto+1e-9?1:0),uAc=window.MCNegocio?MCNegocio.azar('v|'+oid+'|'+ask.monto+'|'+o.r):0;
+ const propia=ask.monto<=o.monto+1e-9&&!(ask.fv>(+o.fv||0))&&!(ask.rec&&!o.rec);   // pedís lo que ellos mismos ofrecieron: aceptan
+ if(propia||(ask.monto<=maxMonto*1.08+1e-9&&uAc<pAc)){o.monto=ask.monto;o.fv=ask.fv;o.rec=ask.rec;const v=vender(oid);return v.t==='error'?v:{t:'acepta',venta:v}}
  if(o.r>=RG.RONDAS||maxMonto<=o.monto*.5){o.estado='retirada';c.marketDeals.push({player:o.jug,kind:'Venta',status:'RECHAZADA',detail:`${o.club} se retiró de la negociación`});save();return{t:'rechaza',final:true,motivo:`${o.club} se retiró: no llega a lo que pedís`}}
  o.r++;o.monto=R2(Math.min(maxMonto,o.monto+(ask.monto-o.monto)*.4));o.fv=ask.fv;o.rec=ask.rec;save();return{t:'contra',monto:o.monto,r:o.r}}
 function vender(oid){const c=C(),e=F.E5(),o=e.ofertas.find(x=>x.id===oid);if(!o||o.estado!=='abierta')return{t:'error',motivo:'La oferta ya no está abierta'};

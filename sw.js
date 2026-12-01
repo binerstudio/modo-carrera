@@ -68,6 +68,7 @@ const CORE=[
   'js/motor/motor-v3.js',
   'js/motor/conexion-v3.js',
   'js/mercado/reglas.js',
+  'js/mercado/probabilidad.js',
   'js/ia/mercado-ia.js',
   'js/ia/partidos-ia.js',
   'js/ia/estado-ia.js',
