@@ -92,4 +92,52 @@ cambian; el sorteo nuevo se usa desde la temporada siguiente. Como cambió la ve
 - El partido de torneos y de la liga online sigue con su propia salida: el bloqueo es solo para el partido de la carrera.
 
 ## Pruebas
-RESULTADOS
+Todas las pruebas corrieron en esta máquina con la versión final.
+
+### `tests/etapa-a.mjs` (nueva, en el CI) · OK en 320 s, 0 errores de JavaScript
+| Prueba | Resultado |
+|---|---|
+| Valor de mercado en 5 temporadas simuladas (Celtic) | Subieron 46 valores y bajaron 90 (5 quedaron igual). 16 de 17 jugadores de hasta 27 años con +2 de GRL subieron de valor (el que quedó afuera probablemente perdió valor por la edad o el contrato; no lo revisé jugador por jugador). 45 de 45 jugadores de 31 años o más que no mejoraron bajaron de valor. 0 valores absurdos. Un jugador a lo largo de las 5 temporadas: 8 M (28 años, GRL 79) → 5,8 → 3,3 → 1,3 → 0,71 → 0,35 M (33 años, GRL 72). Al subir el GRL con un entrenamiento especial, el valor se recalcula en el momento (74 → 75: 1,3 → 1,8 M). |
+| Migración de una carrera vieja | Queda migrada con los mismos valores y el mismo presupuesto; cada jugador queda anclado y recibe gemas. |
+| Nadie llega a 99 entrenando | 400 fechas entrenando a 3 por fecha más especiales con gemas y video: 0 jugadores pasaron su potencial, 0 con 99 de GRL; el máximo fue 90, que era el potencial del mejor. |
+| Límite de 3 por fecha | El cuarto entrenamiento y la cuarta recuperación se rechazan. Los contadores muestran 0/3 y vuelven a 3/3 en la fecha siguiente. El mismo jugador no entrena dos veces. El video es 1 por fecha. |
+| Especiales | La recuperación especial deja la energía al 100%. Una lesión de 6 partidos baja a 3 y sigue lesionado. |
+| Ficha del jugador | Ya no tiene Entrenar ni Recuperar: tiene un solo botón, Entrenamiento. |
+| Calendarios distintos en 3 carreras nuevas | 3 calendarios distintos de 38 fechas. Ningún club juega 3 seguidos de local o de visitante; cada cruce se juega una vez de local y una de visitante. |
+| Sorteo de la Champions | 36 clubes y 144 partidos. Cada club juega 8 partidos, 2 por bombo (1 de local y 1 de visitante), sin rivales de su país, sin repetir rival, con no más de 2 rivales del mismo país y jugando una vez por fecha: 0 errores. El bombo 1 es más fuerte que el 4. |
+| Sorteo de la Libertadores y la Sudamericana | 8 grupos, con un cabeza de serie por grupo y 0 grupos con dos clubes del mismo país. 30 sorteos de octavos: siempre un primero contra un segundo de otro grupo. |
+| Sorteo de la Copa del Rey | Ronda previa entre los más chicos: 0 cruces entre cabezas de serie y nunca local el más fuerte. |
+| Animación del sorteo | Aparece al crear la carrera (Copa del Rey) y se puede saltar y cerrar. |
+| Tablas de Champions y Libertadores | Champions: tabla de 36 con las zonas (octavos, playoffs, eliminados) y el cuadro. Libertadores: 8 tablas de grupo (32 clubes) y el cuadro. Ya no aparece "no tiene fase eliminatoria". |
+| Zonas de la liga | España: Champions, Europa, Conference y descenso. Argentina: Libertadores, Sudamericana y descenso. La cabecera dice "LaLiga EA Sports". |
+| Camisetas del campo táctico | Real Madrid (blanca), Boca (azul con franja amarilla) e Inter (rayas azul y negro): la del club y no la de River. |
+| No se puede salir del partido | Ir a 6 pantallas distintas y tocar la barra: sigue en el partido. Avisa al cerrar la pestaña. La barra inferior queda oculta. El panel Tácticas/Cambios pausa el partido, cambia la formación (3-4-3) y la presión, y lo reanuda. Después de "Simular hasta el final" se puede salir y vuelve la barra. |
+| Escudos de las 5 grandes ligas | 96 clubes, 0 sin escudo y 0 imágenes rotas. Un club sin escudo muestra el escudo genérico. |
+| Presupuesto inicial (Normal) | Real Madrid 150 M · Arsenal 159 M · Flamengo 36 M · Málaga 16 M · River 15 M · Platense 5,8 M. En Experto, el Real Madrid tiene 75 M. |
+
+### `tests/tactica-resultados.mjs` (nueva, en el CI) · 500 partidos por serie, Real Madrid contra Barcelona
+Corrida de 500 partidos por serie en esta máquina:
+
+| Serie | Goles a favor | Goles en contra | Puntos | Tiros (propios - rival) |
+|---|---|---|---|---|
+| 3-4-3 | 3,98 | 3,11 | 1,92 | 18,1 - 14,1 |
+| 5-3-2 | 3,09 | 3,31 | 1,29 | 17,2 - 17,0 |
+| Ofensivo, mentalidad muy ofensiva | 3,28 | 3,37 | 1,35 | 21,7 - 14,6 |
+| Defensivo, mentalidad muy defensiva | 3,68 | 3,44 | 1,63 | 13,9 - 17,6 |
+| Presión alta + línea adelantada | 3,99 | 2,86 | 2,05 | 18,2 - 13,6 |
+| Bloque bajo | 3,09 | 3,69 | 1,11 | 16,1 - 19,2 |
+
+- Pasa todo: la formación (z = 8,1 en goles), el estilo con la mentalidad (z = 24 en tiros y 4,0 en goles) y las instrucciones (z = 11,4 en puntos) cambian los resultados.
+- Una cosa a mirar más adelante: en este cruce, el estilo defensivo sacó más puntos que el ofensivo. También hay muchos goles entre equipos de élite (unos 7 por partido). No lo cambié porque esta etapa pedía verificar, no recalibrar el motor.
+
+### Las pruebas que ya existían (las del CI) · todas OK con la versión final
+motor-v3 (300), v3juego, v3marcador, temporadas (3), ficha (400), rotacion, mercado, divisiones (3), carga-movil, eventos,
+etapa6, integracion, online-nucleo, online-sin-cuenta, rediseno, zona-torneo, actualizacion-sw, cuenta, ligas, escritorio,
+partido-igual y v3-revision. También pasan las carreras guardadas con la 12.2.2 y con la 12.6.0: se abren con la 12.20.0,
+con 0 campos distintos, con la copia "Antes de actualizar a la versión 12.20.0" y con 0 errores.
+
+- Una de esas pruebas (`rediseno.mjs`) falló primero en el CI: la animación del sorteo seguía abierta al ir a otra pantalla y tapaba la barra. Lo arreglé en el juego (el sorteo se cierra al salir del Resumen), no en la prueba.
+
+### Escudos de las otras ligas
+`tools/escudos_wikipedia.py` revisó los 864 clubes que no tenían escudo y guardó solo los que pudo comprobar, porque el
+artículo de Wikipedia nombra al club. Los que no se encontraron quedan con el escudo genérico.

@@ -1,3 +1,17 @@
+MODO CARRERA 12.20.0 · ETAPA A DEL REDISEÑO DE LA CARRERA: ERRORES GRAVES Y EQUILIBRIO (todo lo anterior se conserva)
+=====================================================================================================================
+Detalle: INFORME_ETAPA_A.md
+- Valor de mercado con fórmula (GRL, potencial, edad, posición y contrato): sube si mejora y baja si empeora o envejece.
+- Pestaña Entrenamiento: 3 entrenamientos y 3 recuperaciones por fecha; especiales con video o gemas; nunca pasa el
+  potencial. Los botones salieron de la ficha.
+- Calendario de liga al azar en cada carrera y temporada (local y visitante alternados); sorteos con bombos y reglas en
+  copas e internacionales, con animación.
+- Escudos para los clubes que faltaban y escudo genérico con colores e iniciales.
+- Camisetas del club en el campo táctico; tablas de Champions, Libertadores y demás copas con zonas y cuadro.
+- Presupuesto inicial según el club y su liga.
+- Partido: no se sale hasta terminar (o "Simular hasta el final"); panel de Tácticas/Cambios sin salir; sin barras.
+- Al abrir la 12.20.0 se hace la copia automática "Antes de actualizar a la versión 12.20.0".
+
 MODO CARRERA 12.19.0 · ONLINE COMPLETO Y VISTA EN COMPUTADORA (todo lo anterior se conserva)
 =========================================================================================
 Detalle: INFORME_1219.md
