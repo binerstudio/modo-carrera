@@ -35,16 +35,20 @@ function pens(a,b,R){R=R||Math.random;const pa=.5+clamp((TG(a)-TG(b))*.006,-.12,
  while(x===y){if(R()<.76)x++;if(R()<.76)y++}if((x>y)!==(R()<pa)){const t=x;x=y;y=t}return[x,y]}
 window.mcPens=pens;
 /* fixture todos contra todos (método del círculo, igual que la 6.3 para no alterar partidas guardadas) */
-function circle(teams,pivot){
+function circle(teams,pivot,alt){
  const T=teams.slice();if(T.length%2)T.push(null);
  const F=T.includes(pivot)?pivot:T[0],L=T.filter(x=>x!==F),m=L.length,first=[];
  for(let r=0;r<m;r++){const day=[],o=L[r];
   if(o!==null)day.push(r%2===0?[F,o]:[o,F]);
-  for(let k=1;k<=(m-1)/2;k++){const a=L[(r+k)%m],b=L[(r-k+m)%m];if(a===null||b===null)continue;day.push(2*k<=(m-1)/2?[a,b]:[b,a])}
+  for(let k=1;k<=(m-1)/2;k++){const a=L[(r+k)%m],b=L[(r-k+m)%m];if(a===null||b===null)continue;day.push(alt?(k%2?[a,b]:[b,a]):(2*k<=(m-1)/2?[a,b]:[b,a]))}
   first.push(day)}
  return first}
-function rr(teams,pivot,legs,startLeg){const first=circle(teams,pivot),out=[];
- for(let l=0;l<legs;l++)first.forEach(d=>out.push(d.map(p=>(l+(startLeg||0))%2?[p[1],p[0]]:[p[0],p[1]])));return out}
+function rr(teams,pivot,legs,startLeg,alt){const first=circle(teams,pivot,alt),out=[];
+ /* Etapa A (alt): local y visitante alternados (método de Berger) y la segunda rueda arranca en la fecha que evita tres
+    partidos seguidos de local o de visitante en el cambio de rueda. Sin alt queda el armado anterior (partidas guardadas). */
+ let off=0;if(alt&&legs>=2){let best=1e9;for(let j=0;j<first.length&&best>2;j++){const t=first.concat(first.slice(j).concat(first.slice(0,j)).map(d=>d.map(p=>[p[1],p[0]])));const r=rachaMax(t);if(r<best){best=r;off=j}}}
+ for(let l=0;l<legs;l++){const base=alt&&l%2?first.slice(off).concat(first.slice(0,off)):first;base.forEach(d=>out.push(d.map(p=>(l+(startLeg||0))%2?[p[1],p[0]]:[p[0],p[1]])))}return out}
+function rachaMax(days){const st=new Map();let mx=0;days.forEach(d=>{const hoy=new Set();d.forEach(([h,a])=>{[[h,'L'],[a,'V']].forEach(([x,c])=>{hoy.add(x);const s=st.get(x);const run=s&&s.c===c?s.r+1:1;st.set(x,{c,r:run});if(run>mx)mx=run})});st.forEach((v,k)=>{if(!hoy.has(k))st.delete(k)})});return mx}
 window.mcRoundRobin=rr;
 /* ---------- formato de la liga ---------- */
 const HALF={'Austria':[0,1],'Rumanía':[0,1],'Bélgica':[0]};
@@ -66,7 +70,10 @@ function projected(L){const f=L.fmt,n=L.teams.length,one=n%2?n:n-1;let t=one*f.l
 function newLeague(c){
  const country=c.country,teams=teamsFor(country,c.club),f=fmtOf(country);
  const L={v:1,mc10:1,season:c.season,country,teams,rounds:[],kinds:[],fmt:f,stage:f.apcl?'A':'R',po:null,champs:[],notes:[]};
- addRounds(L,rr(teams,c.club,f.legs,0),f.apcl?'A':'L');
+ /* Etapa A: el orden de los rivales sale al azar en cada carrera y temporada (el método del círculo mantiene local y
+    visitante alternados); L.orden y L.ini guardan el sorteo para armar el Clausura igual */
+ if(window.mcMezclarLiga){L.orden=mcMezclarLiga(teams,c);L.ini=window.mcInicioLiga?mcInicioLiga(c):0}
+ addRounds(L,rr(L.orden||teams,c.club,f.legs,L.ini||0,!!L.orden),f.apcl?'A':'L');
  L.p1=L.rounds.length;L.total=projected(L);return L}
 /* migración de ligas 6.3 (v:1): se conservan TODOS los resultados ya jugados */
 function migrate(L,c){const f=fmtOf(L.country);L.mc10=1;L.fmt=f;L.kinds=L.rounds.map(()=>f.apcl?'A':'L');L.stage=f.apcl?'A':'R';L.po=null;L.champs=L.champs||[];L.notes=L.notes||[];L.p1=L.rounds.length;L.total=projected(L);return L}
@@ -149,13 +156,13 @@ function resolvePORound(L,r0,r1){const po=L.po;
 function stageStep(L){const f=L.fmt;
  if(L.po){/* ronda de playoff recién completada */const n=L.po.curLegs,r1=L.rounds.length-1,r0=r1-n+1;const res=resolvePORound(L,r0,r1);
   if(res==='more')return true;
-  if(f.apcl&&L.stage==='PA'){addRounds(L,rr(L.teams,career.club,f.legs,1),'C');L.stage='C';L.total=L.rounds.length+0;career.inbox.unshift(`Comienza el Clausura de ${leagueName(L.country)}.`);return true}
+  if(f.apcl&&L.stage==='PA'){addRounds(L,L.orden?(D=>D.slice(D.length/2))(rr(L.orden,career.club,f.legs*2,L.ini||0,true)):rr(L.teams,career.club,f.legs,1),'C');L.stage='C';L.total=L.rounds.length+0;career.inbox.unshift(`Comienza el Clausura de ${leagueName(L.country)}.`);return true}
   L.stage='done';return false}
  if(f.apcl){
   if(L.stage==='A'){const t=table(L,{kinds:['A']});
    if(f.po>0){L.stage='PA';buildPO(L,'A',['A']);return true}
    L.champs.push({tag:'A',name:t[0].name,title:'Apertura'});career.inbox.unshift(`🏆 ${t[0].name} ganó el Apertura de ${leagueName(L.country)}.`);
-   addRounds(L,rr(L.teams,career.club,f.legs,1),'C');L.stage='C';return true}
+   addRounds(L,L.orden?(D=>D.slice(D.length/2))(rr(L.orden,career.club,f.legs*2,L.ini||0,true)):rr(L.teams,career.club,f.legs,1),'C');L.stage='C';return true}
   if(L.stage==='C'){const t=table(L,{kinds:['C']});
    if(f.po>0){L.stage='PC';buildPO(L,'C',['C']);return true}
    L.champs.push({tag:'C',name:t[0].name,title:'Clausura'});career.inbox.unshift(`🏆 ${t[0].name} ganó el Clausura de ${leagueName(L.country)}.`);L.stage='done';return false}

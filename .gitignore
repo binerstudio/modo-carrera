@@ -32,3 +32,6 @@ tests/tmp/
 
 # 12.19.1: capturas de tests/partido-igual.mjs (el CI las sube a capturas-ci)
 tests/out/partido-*
+tests/out/etapa-a*
+tests/out/tactica-*
+tools/__pycache__/

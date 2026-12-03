@@ -278,7 +278,7 @@ function openPlayer12(i){const c=C();if(!c)return;const p=c.players[i],box=$('pl
   <div class="m12-panel"><div class="m12-ph"><i data-i="heart"></i>Estado físico y moral</div><div class="m12-ar"><span>Estado físico</span>${bar(p.fitness,lv(p.fitness))}<b>${p.fitness}</b></div><div class="m12-ar"><span>Moral</span>${bar(p.morale,lv(p.morale))}<b>${p.morale}</b></div>${row('Situación',p.injury?'Lesionado':p.suspended?'Suspendido':'Disponible')}</div>
   <div class="m12-panel"><div class="m12-ph"><i data-i="user"></i>Información personal</div>${row('Edad',p.age+' años')}${p.nat&&p.nat!=='—'?row('Nacionalidad',flag(p.nat)+' '+esc(p.nat)):''}${row('Posición',`<span class="pp ${p.pos}">${p.pos}</span>`)}${p.foot?row('Pie hábil',esc(p.foot)):''}${p.weakFoot?row('Pierna menos hábil','★'.repeat(Math.max(1,Math.min(5,+p.weakFoot||1)))):''}${p.personality?row('Personalidad',esc(p.personality)):''}${row('Club',esc(c.club))}</div>
  </div></div>
- <div class="m12-pacts"><button class="btn secondary" onclick="trainPlayer(${i})">Entrenar</button><button class="btn secondary" onclick="recoverPlayer(${i})">Recuperar</button><button class="btn secondary" onclick="renewPlayer(${i})">Renovar</button><button class="btn m12-warn" onclick="listPlayerSale(${i})">Transferible</button><button class="btn wide" onclick="go('squad')">Volver al plantel</button></div>`;
+ <div class="m12-pacts"><button class="btn secondary" onclick="(window.MCEntreno?MCEntreno.abrir(${i}):go('squad'))">Entrenamiento</button><button class="btn secondary" onclick="renewPlayer(${i})">Renovar</button><button class="btn m12-warn" onclick="listPlayerSale(${i})">Transferible</button><button class="btn wide" onclick="go('squad')">Volver al plantel</button></div>`;
  icons(box);try{go('player')}catch(e){}}
 M.openPlayer12=openPlayer12;
 })();
@@ -654,7 +654,7 @@ function matchBuild(){const s=$('match'),m=curMatch(),c=C();if(!s||!c)return;let
  if(MT==='stats')body=`<div class="g2"><div class="pn st">${stH}</div>${evP}</div>`;
  else if(MT==='form'){const L=(t,f,l)=>`<div class="pn fm"><h4>${esc(t)} · ${esc(f)}</h4>${l.map(p=>`<div class="fr"><b>${p.n||''}</b><span>${esc(nm(p.name))}</span><em>${esc(p.g||'')}</em></div>`).join('')}</div>`;body=`<div class="g2">${L(LN,fH,R.H)}${L(VN,fA,R.A)}</div>`}
  else if(MT==='tac')body=`<div class="g2"><div class="pn fm"><h4>TU PLANTEO</h4><div class="fr"><span>Formación</span><em>${esc(c.formation||'—')}</em></div><div class="fr"><span>Estilo</span><em>${esc(c.style||'—')}</em></div>${[['Mentalidad','mentality'],['Presión','pressing'],['Ritmo','rhythm'],['Anchura','width'],['Profundidad','depth']].map(x=>`<div class="fr"><span>${x[0]}</span><em>${c[x[1]]!=null?c[x[1]]:'—'}</em></div>`).join('')}</div>
-  <div class="pn fm"><h4>DECISIONES</h4><p class="em" style="text-align:left">Cambios realizados: <b>${m.subsOwn||0}/5</b></p><button class="gb sm" onclick="openMatchSubs()">${sv('swap','bi')}HACER CAMBIOS</button><button class="gh" onclick="go('tactics')">${sv('sliders','bi')}CAMBIAR TÁCTICA</button><p class="em" style="text-align:left">Rival: ${esc(m.tacR?m.tacR.formation+' · '+m.tacR.style:'—')}</p></div></div>`;
+  <div class="pn fm"><h4>DECISIONES</h4><p class="em" style="text-align:left">Cambios realizados: <b>${m.subsOwn||0}/5</b></p><button class="gb sm" onclick="openMatchSubs()">${sv('swap','bi')}HACER CAMBIOS</button><button class="gh" onclick="window.MCPartidoPanel?MCPartidoPanel.abrir():go('tactics')">${sv('sliders','bi')}CAMBIAR TÁCTICA</button><p class="em" style="text-align:left">Rival: ${esc(m.tacR?m.tacR.formation+' · '+m.tacR.style:'—')}</p></div></div>`;
  else body=`<div class="pn ev all"><h4>TODOS LOS EVENTOS</h4>${E.map(evRow).join('')||'<p class="em">Todavía no hubo eventos.</p>'}</div>`;
  box.innerHTML=`<div class="w">
  <div class="top"><div class="sbg"></div>${LOGO}
@@ -880,7 +880,7 @@ const LS={res:false,round:null,mo:null,off:{}};
 function lgView(){let v='table';try{v=leagueView}catch(e){}return LS.res&&v==='table'?'results':v}
 M.lg=function(t){if(!C()){go('newcareer');return}LS.res=t==='results';if(t==='results')t='table';try{go('league');const el=[...document.querySelectorAll('#league .tabs button')].find(b=>(b.getAttribute('onclick')||'').includes("'"+t+"'"))||document.createElement('i');leagueTab(t,el)}catch(e){warn('lg',e)}};
 M.leagueTab=M.lg;
-function lgHeader(c,v){const LN=String(lgName(c.country)),sp=LN.split(' ');const a=sp.length>2?sp.slice(0,-1).join(' '):LN,b=sp.length>2?sp[sp.length-1]:'';
+function lgHeader(c,v){const LN=String(lgName(c.country)),sp=LN.split(' ');const a=String(c.country||'').split(' · ')[0],b=LN;
  const T=[['dash','home','Resumen',"go('dashboard')"],['table','list','Tabla de Liga',"MC12.lg('table')"],['results','res','Resultados',"MC12.lg('results')"],['calendar','cal','Calendario',"MC12.lg('calendar')"],['scorers','bars','Estadísticas',"MC12.lg('scorers')"],['cup','trophyo','Copas',"MC12.lg('cup')"]];
  return `<div class="hdr"><button class="bk" onclick="go('dashboard')" title="Volver">${sv('back')}</button><div class="clb"><span class="lgi">${sv('trophy')}</span><div><small>${esc(a)}</small><b>${esc(b||c.country)}</b></div></div>${LOGO}<button class="sea" onclick="mc10World('hist')">Temporada ${c.season}-${String(c.season+1).slice(-2)} ${sv('chev')}</button></div>
  <div class="tt">${T.map(t=>`<button class="${t[0]===v?'on':''}" onclick="${t[3]}">${sv(t[1],'ti')}${t[2]}</button>`).join('')}</div>`}
@@ -890,13 +890,13 @@ function nextCard(c,title,btn){const cur=M.current();if(!cur||!cur.home)return `
  return `<div class="pn nc"><h3>${title}</h3><div class="sub">${esc(cur.label?String(cur.label).replace(/^LIGA\s*·\s*/i,lgName(c.country).split(' ').map(w=>w[0]).join('').toUpperCase()+' – ').replace(/FECHA/i,'Fecha'):'')}</div>
   <div class="vs"><div>${badge(cur.home,74)}<b>${esc(short(cur.home))}</b></div><em>VS</em><div>${badge(cur.away,74)}<b>${esc(short(cur.away))}</b></div></div>
   <div class="inf">${d?`<span>${sv('cal')}${DIAL[d.getDay()]}, ${d.getDate()} de ${MES[d.getMonth()]}</span>`:''}<span>${sv('stadium')}Estadio de ${esc(cur.home)}</span></div>${btn?`<button class="pp" onclick="openMatch()">${sv('tactic','bi')}Preparar Partido</button>`:''}</div>`}
-function tableHTML(c){const li=M.leagueInfo();if(!li)return '';const z=zones();const t=li.t;
- const rows=t.map((r,i)=>{const zz=z[r.name]||(i===0?'top':'');return `<tr class="${r.name===c.club?'you':''}"><td class="ps ${zz}">${i+1}</td><td class="cl"><span>${badge(r.name,24)}<b>${esc(r.name)}</b></span></td><td>${r.pj}</td><td>${r.g}</td><td>${r.e}</td><td>${r.p}</td><td class="x">${r.gf}</td><td class="x">${r.gc}</td><td>${r.dg>0?'+':''}${r.dg}</td><td class="pt">${r.pts}</td></tr>`}).join('');
+function tableHTML(c){const li=M.leagueInfo();if(!li)return '';const t=li.t;const z=window.mcZonasLiga?mcZonasLiga(c,t):zones();
+ const rows=t.map((r,i)=>{const zz=z[r.name]||(i===0?'top':'');return `<tr class="${r.name===c.club?'you':''}${zz?' z-'+zz:''}${t[i+1]&&(z[t[i+1].name]||'')!==(z[r.name]||'')?' zcut':''}"><td class="ps ${zz}">${i+1}</td><td class="cl"><span>${badge(r.name,24)}<b>${esc(r.name)}</b></span></td><td>${r.pj}</td><td>${r.g}</td><td>${r.e}</td><td>${r.p}</td><td class="x">${r.gf}</td><td class="x">${r.gc}</td><td>${r.dg>0?'+':''}${r.dg}</td><td class="pt">${r.pts}</td></tr>`}).join('');
  const me=li.row;const hasPo=Object.values(z).includes('po'),hasRel=Object.values(z).includes('rel');
  return `<div class="g2"><div class="pn tb"><div class="th2"><span class="lgi">${(window.mcLeagueLogoHTML&&mcLeagueLogoHTML(c.country,22))||sv('trophy')}</span><b>${esc(lgName(c.country))}</b></div><div class="tw"><table><tr><th>#</th><th class="cl">Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th class="x">GF</th><th class="x">GC</th><th>DG</th><th>Pts</th></tr>${rows}</table></div></div>
  <div class="sd">${me?`<div class="pn me"><div class="mh">${badge(c.club,70)}<div><b>${esc(c.club)}</b><span>${li.pos+1}º Posición</span></div></div><div class="g4">${[['PJ',me.pj],['G',me.g],['E',me.e],['P',me.p]].map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}</div><div class="g4">${[['GF',me.gf],['GC',me.gc],['DG',(me.dg>0?'+':'')+me.dg]].map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}<div class="hl"><small>Pts</small><b>${me.pts}</b></div></div></div>`:''}
  ${nextCard(c,'Próximo partido',false)}
- <div class="pn rf"><h3>Referencias</h3><span><i class="top"></i>Puntero</span>${hasPo?'<span><i class="po"></i>'+(window.mcDivNota&&mcDivNota(c.country)!=null?'Ascenso o playoff de ascenso':'Zona de clasificación')+'</span>':''}${hasRel?'<span><i class="rel"></i>'+(window.mcDivNota&&mcDivNota(c.country)!=null?'Descenso o playoff de permanencia':'Descenso')+'</span>':''}<span><i class="you"></i>Tu club</span></div></div></div>`}
+ <div class="pn rf"><h3>Referencias</h3><span><i class="top"></i>Puntero</span>${window.mcZonaTexto?['ucl','uel','uecl','lib','sud','po','rel'].filter(k=>Object.values(z).includes(k)).map(k=>`<span><i class="${k}"></i>${esc(mcZonaTexto(k,c))}</span>`).join(''):''}${window.mcZonaTexto?'':hasPo?'<span><i class="po"></i>'+(window.mcDivNota&&mcDivNota(c.country)!=null?'Ascenso o playoff de ascenso':'Zona de clasificación')+'</span>':''}${!window.mcZonaTexto&&hasRel?'<span><i class="rel"></i>'+(window.mcDivNota&&mcDivNota(c.country)!=null?'Descenso o playoff de permanencia':'Descenso')+'</span>':''}<span><i class="you"></i>Tu club</span></div></div></div>`}
 function resultsHTML(c){const L=c.league;if(!L)return '';const n=L.rounds.length;let last=-1;L.rounds.forEach((d,r)=>{if(d.some(f=>f[2]!=null))last=r});
  if(LS.round==null)LS.round=Math.max(0,last);LS.round=Math.max(0,Math.min(n-1,LS.round));const r=LS.round,ui=L.teams.indexOf(c.club);
  const fx=L.rounds[r].map(f=>{const pl=f[2]!=null,mine=f[0]===ui||f[1]===ui;return `<div class="fx${mine?' you':''}"><span class="h">${esc(L.teams[f[0]])}${badge(L.teams[f[0]],26)}</span><span class="sc${pl?'':' p'}">${pl?f[2]+' - '+f[3]:'vs'}</span><span class="a">${badge(L.teams[f[1]],26)}${esc(L.teams[f[1]])}</span></div>`}).join('');
@@ -987,7 +987,7 @@ const sur=n=>{n=String(nm(n)||'').trim();const p=n.split(/\s+/);if(p.length<2)re
 const zone=i=>{try{return zoneOf(i)}catch(e){return i<11?'xi':'bench'}};
 function hdr(c,tabs,active){return `<div class="hdr"><button class="bk" onclick="go('dashboard')" title="Volver">${sv('back')}</button><div class="clb">${badge(c.club,42)}<div><b>${esc(c.club)}</b><small>Mi Club</small></div></div>${LOGO}<button class="sea" onclick="mc10World('hist')">Temporada ${c.season}-${String(c.season+1).slice(-2)} ${sv('chev')}</button></div>
  <div class="tt" style="grid-template-columns:repeat(${tabs.length},minmax(0,1fr))">${tabs.map(t=>`<button class="${t[0]===active?'on':''}" onclick="${t[3]}">${sv(t[1],'ti')}${t[2]}</button>`).join('')}</div>`}
-const TOP=[['dash','home','Resumen',"go('dashboard')"],['plantel','people','Plantel',"MC12.sqView('list')"],['xi','field','Equipo Titular',"MC12.sqView('xi')"],['tac','board','Tácticas',"go('tactics')"],['est','bars','Estadísticas',"MC12.lg('scorers')"]];
+const TOP=[['dash','home','Resumen',"go('dashboard')"],['plantel','people','Plantel',"MC12.sqView('list')"],['xi','field','Equipo Titular',"MC12.sqView('xi')"],['tac','board','Tácticas',"go('tactics')"],['ent','bolt','Entrenamiento',"go('training')"],['est','bars','Estadísticas',"MC12.lg('scorers')"]];M.hdr=hdr;M.TOP=TOP;
 
 /* =====================================================================
    1) EQUIPO TITULAR / PLANTEL
@@ -1026,8 +1026,9 @@ function tacBuild(){const c=C(),s=$('tactics');if(!c||!s)return;let box=$('m12T'
  ['mentality','width','depth','pressing','rhythm'].forEach(k=>{if(c[k]==null)c[k]=50});
  let co=[];try{co=positions(c.formation||'4-3-3')}catch(e){}let sel=null;try{sel=selectedSpot}catch(e){}
  const shirt=(n,gk)=>`<svg viewBox="0 0 44 40"><path d="M14 2L2 8l5 10 6-3v23h18V15l6 3 5-10L30 2c-1 4-4 6-8 6s-7-2-8-6z" fill="${gk?'#2fbf5a':'#f6f6f6'}" stroke="${gk?'#14702e':'#b9b9b9'}" stroke-width="1.5"/>${gk?'':'<path d="M31 3l-17 34h5L35 5z" fill="#d3212f"/>'}<text x="22" y="29" text-anchor="middle" font-size="16" font-weight="900" fill="${gk?'#fff':'#111'}" stroke="${gk?'#0b4d1e':'#fff'}" stroke-width=".6" font-family="Arial">${n}</text></svg>`;
+ const shirt0=shirt,shirtC=(n,gk)=>{try{if(window.MCCamisetaSVG)return MCCamisetaSVG(c.club,n,gk)}catch(e){}return shirt0(n,gk)};
  const toks=c.players.slice(0,11).map((p,i)=>{const q=co[i]||[50,50];let lab=p.pos;try{lab=slotLabel(i)}catch(e){}const fit=+p.fitness||0;
-  return `<button class="tk${sel===i?' sel':''}" style="left:${q[0]}%;top:${6+q[1]*.86}%" onclick="selectSpot(${i})">${shirt(p.number||i+1,p.pos==='POR')}<span class="nm">${esc(sur(p.name))}</span><i class="ft"><em style="width:${fit}%" class="${fit<60?'lo':fit<80?'md':''}"></em></i><small>${esc(lab)}</small></button>`}).join('');
+  return `<button class="tk${sel===i?' sel':''}" style="left:${q[0]}%;top:${6+q[1]*.86}%" onclick="selectSpot(${i})">${shirtC(p.number||i+1,p.pos==='POR')}<span class="nm">${esc(sur(p.name))}</span><i class="ft"><em style="width:${fit}%" class="${fit<60?'lo':fit<80?'md':''}"></em></i><small>${esc(lab)}</small></button>`}).join('');
  const si=Math.max(0,STY.findIndex(x=>x[0]===c.style));const st=STY[si];
  const m=MENT.reduce((a,b)=>Math.abs(b[0]-c.mentality)<Math.abs(a[0]-c.mentality)?b:a);
  const SLD=[['Presión','pressing'],['Anchura','width'],['Líneas','depth'],['Ritmo','rhythm']];
@@ -1079,14 +1080,15 @@ function cupBuild(){const c=C(),s=$('league');if(!c||!s)return null;const list=M
   <div class="fn"><span class="fl">FINAL</span>${ft||k.champ?`<div class="fv"><div>${badge(ft?ft.a:k.champ,70)}<b>${esc(ft?ft.a:k.champ)}</b></div>${ft&&(ft.legs||[]).length?`<em>${score(ft).join(' - ')}</em>`:'<em>VS</em>'}<div>${ft&&ft.b?badge(ft.b,70):''}<b>${esc(ft&&ft.b?ft.b:'')}</b></div></div>`:`<div class="fv"><div><span class="ph0">?</span><b>Por definir</b></div><em>VS</em><div><span class="ph0">?</span><b>Por definir</b></div></div>`}
   ${k.champ?`<div class="ch">${sv('trophy')} Campeón: <b>${esc(k.champ)}</b></div>`:''}</div>`}
  else{const r=b.rounds[CS.focus!=null?CS.focus:Math.max(0,b.rounds.findIndex(x=>!x.fut)>=0?b.rounds.filter(x=>!x.fut).length-1:0)]||b.rounds[0];
-  mid=r?`<h4 class="rn">${esc(r.name)} · ${r.ties.length} cruces</h4><div class="gridT">${r.ties.map(t=>tieBox(t,club)).join('')}</div>`:'<p class="em">Este torneo no tiene fase eliminatoria.</p>'}
+  mid=r?`<h4 class="rn">${esc(r.name)} · ${r.ties.length} cruces</h4><div class="gridT">${r.ties.map(t=>tieBox(t,club)).join('')}</div>`:(window.mcCopaTablas?'':'<p class="em">Este torneo no tiene fase eliminatoria.</p>')}
  const grp=(k.stages||[]).filter(x=>x.type!=='ko');
  const cur=M.current();const isMine=cur&&/copa|cup/i.test(String(cur.label||''))&&String(cur.label||'').toLowerCase().includes(String(k.name).toLowerCase().split(' ')[0]);
  const others=all.filter(x=>x.teams&&x.teams.includes(club));
  return `<div class="cp2">
  <div class="cb2"><span class="cbi">${sv('trophy')}</span><div><h1>${esc(k.name)}</h1><p>${esc(k.kind==='cup'?'Torneo Nacional':'Torneo Internacional')} · ${esc(k.kind==='cup'?c.country:(k.conf||'Internacional'))}</p></div>${others.length>1?`<div class="fs"><select onchange="MC12.cupSel(this.value)">${others.map(x=>`<option value="${esc(x.id||x.name)}"${(x.id||x.name)===CS.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select>${sv('chev')}</div>`:''}</div>
- ${grp.length?`<p class="em">Este torneo empieza con fase de grupos; abajo está el detalle completo de cada grupo.</p>`:''}
- <div class="stt">${stTabs}</div>${mid}
+ ${grp.length&&!window.mcCopaTablas?`<p class="em">Este torneo empieza con fase de grupos; abajo está el detalle completo de cada grupo.</p>`:''}
+ ${window.mcCopaTablas?mcCopaTablas(k,club,b.rounds.length>0):''}
+ ${b.rounds.length?`<div class="stt">${stTabs}</div>${mid}`:''}
  <div class="acts"><button class="gb" onclick="openMatch()">${sv('play','ti')}${isMine?'JUGAR PARTIDO':'IR AL PRÓXIMO PARTIDO'}</button><button class="gh" onclick="MC12.lg('calendar')">${sv('cal','ti')}VER CALENDARIO</button><button class="gh" onclick="MC12.cupDetail()">${sv('list','ti')}DETALLE COMPLETO</button></div></div>`}
 M.cupFocus=i=>{CS.focus=i;M.lg('cup')};M.cupSel=v=>{CS.id=v;CS.focus=null;M.lg('cup')};
 M.cupDetail=()=>{const d=$('m12LOld');if(d){d.classList.toggle('m12-hidden');if(!d.classList.contains('m12-hidden'))d.scrollIntoView({behavior:'smooth'})}};

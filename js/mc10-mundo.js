@@ -40,7 +40,7 @@ window.mcDB=function(){const car=CAR();const pre=car?car.id+'|'+car.season+'|'+(
   const k=o._n||fold(o.name);
   if(w.retired[k])return;
   if(w.moves[k])o.club=w.moves[k];
-  if(yrs){o.age=o._b.age+yrs;o.rating=evolve(o._b.rating,o._b.age,yrs,o.name);o.value=valFor(o.rating,o.age,o._b.value,o._b.rating);if(o.age>=39)return}
+  if(yrs){o.age=o._b.age+yrs;o.rating=evolve(o._b.rating,o._b.age,yrs,o.name);o.value=window.MCValor?MCValor.mundo(o):valFor(o.rating,o.age,o._b.value,o._b.rating);if(o.age>=39)return}
   o.league=countryOfClub(o.club)||'Otras ligas';keep.push(o)});
  d.list=keep;d.byId=new Map(keep.map(p=>[p.id,p]));d._ov=key;IDX=null;return d};
 function bump(){const w=W();w.mv=(w.mv||0)+1;IDX=null;try{mcClearGRL()}catch(e){}}
@@ -219,9 +219,16 @@ function contDefsLegacy(season){const used=new Set(),defs=[];const S=season;
 window.mcContDefs=s=>contDefs(s);window.mcContDefsLegacy=s=>contDefsLegacy(s);
 /* construye la primera fase de un torneo continental */
 function firstStage(d,R,dates){const t=d.teams;
- if(d.fmt==='swiss'||d.fmt==='swiss8'){const n=t.length,mds=d.fmt==='swiss'?8:Math.min(8,n-1);return swissStage('Fase liga',t,mds,dates.slice(0,mds),R)}
+ if(d.fmt==='swiss'||d.fmt==='swiss8'){const n=t.length,mds=d.fmt==='swiss'?8:Math.min(8,n-1);
+  /* Etapa A: sorteo con 4 bombos y reglas (js/carrera/etapa-a.js); si no se puede, el armado anterior */
+  const S=window.MCSorteo?MCSorteo.suizo(t,mds,R):null;
+  if(S)return{type:'grp',swiss:true,name:'Fase liga',groups:[t],legs:1,at:dates.slice(0,mds),fx:S.fx,mds,adv:0,sorteo:{tipo:'suizo',bombos:S.bombos,reglas:'4 bombos según la fuerza de cada club. Cada uno juega con 2 rivales de cada bombo (uno de local y otro de visitante) y nunca con un club de su país.'}};
+  return swissStage('Fase liga',t,mds,dates.slice(0,mds),R)}
  if(d.fmt==='g32'||d.fmt==='g16'||d.fmt==='g8'){const ng=Math.max(2,Math.floor(t.length/4));const sh=t.slice(0,ng*4);const pots=[0,1,2,3].map(p=>shuffle(sh.slice(p*ng,(p+1)*ng),R));
-  const groups=[...Array(ng)].map((_,g)=>pots.map(p=>p[g]));return grpStage('Fase de grupos',groups,2,dates.slice(0,6),2)}
+  let groups=[...Array(ng)].map((_,g)=>pots.map(p=>p[g]));
+  const S=window.MCSorteo?MCSorteo.grupos(t,ng,R):null;if(S)groups=S.groups;
+  const st=grpStage('Fase de grupos',groups,2,dates.slice(0,6),2);
+  if(S)st.sorteo={tipo:'grupos',bombos:S.bombos,pasos:S.pasos,reglas:'4 bombos: en el bombo 1 están los cabezas de serie. Dos clubes del mismo país no pueden compartir grupo.'};return st}
  return koStage(null,t,2,dates.slice(0,2),{seedPairs:true})}
 /* Etapa 6: el formato de cada copa está descrito en js/competiciones/formatos.js (MCFormatos.COPAS); las fechas salen de ahí.
    compScheduleLegacy queda solo para la prueba de equivalencia. */
@@ -232,7 +239,7 @@ function compScheduleLegacy(d){/* fechas planificadas totales para todo el torne
 function makeComp(d,kind,season){const R=rng(hash(d.id+season+(career?career.id:'')));const span=leagueSpan(),start=Math.max(career.round||0,Math.round(span*.08)),end=Math.max(start+2,Math.round(span*.94));
  const plan=planDates(compSchedule(d),start,end);
  const c={id:d.id,kind,name:d.name,short:d.short,conf:d.conf||null,country:d.country||null,season,teams:d.teams.slice(),fmt:d.fmt,plan,pi:0,stages:[],si:0,champ:null,runner:null,lvl:d.lvl||1};
- const st=firstStage(d,R,plan);c.pi=st.type==='ko'?st.legs:st.mds;c.stages.push(st);return c}
+ const st=firstStage(d,R,plan);if(st.sorteo){c.sorteo=st.sorteo;delete st.sorteo}c.pi=st.type==='ko'?st.legs:st.mds;c.stages.push(st);return c}
 /* copa nacional: eliminación directa a partido único (final en cancha neutral) */
 function makeCup(country,season,name,idx){const teams=(window.mcCupTeams?mcCupTeams(country):CLUBS[country]||[]).slice();if(career.country===country&&!teams.includes(career.club))teams.push(career.club);
  const R=rng(hash(country+name+season+career.id));const ord=teams.slice().sort((a,b)=>window.mcTeamGRL(b)-window.mcTeamGRL(a));
@@ -240,7 +247,9 @@ function makeCup(country,season,name,idx){const teams=(window.mcCupTeams?mcCupTe
  const span=leagueSpan(),start=Math.max(career.round||0,Math.round(span*(.12+idx*.03))),end=Math.max(start+1,Math.round(span*(.9-idx*.03)));
  const plan=planDates(rounds,start,end);
  const c={id:'cup'+idx,kind:'cup',name,short:name.toUpperCase(),country,season,teams:ord,fmt:'cup',plan,pi:0,stages:[],si:0,champ:null,runner:null};
- const st=koStage(null,shuffle(ord,R),1,[plan[0]],{});c.pi=1;c.stages.push(st);return c}
+ const S=window.MCSorteo?MCSorteo.copa(ord,R):null;
+ const st=koStage(null,S?S.orden:shuffle(ord,R),1,[plan[0]],{});c.pi=1;c.stages.push(st);
+ if(S)c.sorteo={tipo:'copa',bombos:S.bombos,reglas:S.previa?'Los clubes más chicos juegan una ronda previa; los cabezas de serie no se cruzan entre sí y el más chico es local.':'Los cabezas de serie no se cruzan entre sí en la primera ronda y el club más chico es local.'};return c}
 /* avanza al siguiente stage cuando el actual terminó */
 function nextStage(c){const st=c.stages[c.si];const R=rng(hash(c.id+c.season+c.si));
  const at=n=>{const a=c.plan.slice(c.pi,c.pi+n);while(a.length<n)a.push((a[a.length-1]||c.plan[c.plan.length-1]||0)+1);c.pi+=n;return a};
@@ -249,7 +258,7 @@ function nextStage(c){const st=c.stages[c.si];const R=rng(hash(c.id+c.season+c.s
   if(c.fmt==='swiss'){const top=t.slice(0,8),po=t.slice(8,24);c.stages.push(koStage('Playoffs de eliminación',po,2,at(2),{seedPairs:true,noPrelim:true}));c.waitTop=top;c.si++;return true}
   q=t.slice(0,c.fmt==='swiss8'?8:16)}
  else if(st.type==='grp'){const firsts=[],seconds=[];st.groups.forEach((g,gi)=>{const t=grpTable(st,gi);firsts.push(t[0].name);seconds.push(t[1].name)});q=[];firsts.forEach((f,i)=>{q.push(f)});seconds.reverse().forEach(s=>q.push(s));
-  const pairs=[];for(let i=0;i<firsts.length;i++)pairs.push(firsts[i],seconds[i]);q=pairs;
+  const pairs=[];if(window.MCSorteo){MCSorteo.cruces(firsts,seconds.slice().reverse(),R).forEach(([a,b])=>pairs.push(a,b))}else for(let i=0;i<firsts.length;i++)pairs.push(firsts[i],seconds[i]);q=pairs;
   c.stages.push({type:'ko',name:koName(q.length),legs:2,at:at(2),ties:chunk(q).map(([a,b])=>({a,b,legs:[],w:null}))});c.si++;return true}
  else if(st.type==='ko'){resolveKO(st);let w=st.ties.map(t=>t.w);
   if(st.direct){w=st.direct.concat(w)}
@@ -473,7 +482,7 @@ function changeClub(club){const w=W();const old=career.club;
  career.mkt=career.mkt||{gone:{},extra:[]};career.mkt.gone={};
  const cn=countryOfClub(club)||career.country;bump();const np=defaultPlayers(club);career.club=club;career.country=cn;bump();
  career.players=np;const t=CLUB_TIER[club]||2,f=career.difficulty==='Experto'?.5:career.difficulty==='Difícil'?.75:1;
- career.budget=Math.round([8,18,40,70,120][clamp(t-1,0,4)]*f);career.board=72;career.league=null;
+ career.budget=window.mcPresupuestoInicial?mcPresupuestoInicial(club,cn,career.difficulty):Math.round([8,18,40,70,120][clamp(t-1,0,4)]*f);career.board=72;career.league=null;
  const prevCoach=w.coaches[club];if(prevCoach){prevCoach.club=null;coachPool().push(prevCoach);delete w.coaches[club]}
  w.coachLog.unshift({season:career.season,round:career.round,club,out:prevCoach?prevCoach.name:'—',in:career.manager,why:'Llega el usuario'});
  w.coachLog.unshift({season:career.season,round:career.round,club:old,out:career.manager,in:(w.coaches[old]=genCoach(old,'post'+career.season)).name,why:'El usuario se fue'});
