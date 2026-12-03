@@ -1301,6 +1301,8 @@
         return;
       }
       if (id === "training") asegurarPagina();
+      /* el sorteo animado es del Resumen: si se va a otra pantalla, se cierra (queda visto) */
+      if (SORTEO_ABIERTO && id !== "dashboard") cerrarSorteo();
       const r = og.apply(this, arguments);
       try {
         if (id === "training") render();
