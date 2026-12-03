@@ -1,0 +1,65 @@
+{
+ "ok": true,
+ "casos": [
+  {
+   "nombre": "liga de local",
+   "venue": "h",
+   "local": "River Plate",
+   "visita": "Gimnasia y Esgrima (La Plata)",
+   "comp": "LIGA · FECHA 1",
+   "muestras": 133,
+   "malos": 0,
+   "velocidadVistaMax": 8.49,
+   "adelantoEncabezado": 0,
+   "adelantoReloj": -1,
+   "finCon2D": 95
+  },
+  {
+   "nombre": "liga de visitante",
+   "venue": "a",
+   "local": "Sarmiento",
+   "visita": "River Plate",
+   "comp": "LIGA · FECHA 2",
+   "muestras": 112,
+   "malos": 0,
+   "velocidadVistaMax": 7.63,
+   "adelantoEncabezado": 0,
+   "adelantoReloj": -1,
+   "finCon2D": 96
+  },
+  {
+   "nombre": "copa (de visitante)",
+   "venue": "a",
+   "local": "Platense",
+   "visita": "River Plate",
+   "comp": "COPA DE PRUEBA · OCTAVOS",
+   "muestras": 119,
+   "malos": 0,
+   "velocidadVistaMax": 7.53,
+   "adelantoEncabezado": 0,
+   "adelantoReloj": -1,
+   "finCon2D": 94
+  },
+  {
+   "nombre": "cancha neutral",
+   "venue": "n",
+   "local": "River Plate",
+   "visita": "Cerro Porteño",
+   "comp": "Copa Libertadores · Fase de grupos · fecha 1",
+   "muestras": 163,
+   "malos": 0,
+   "velocidadVistaMax": 7.55,
+   "adelantoEncabezado": 0,
+   "adelantoReloj": -1,
+   "finCon2D": 97
+  }
+ ],
+ "simular": {
+  "done": true,
+  "ms": 510,
+  "h": 1,
+  "a": 0
+ },
+ "errores": [],
+ "fallas": []
+}

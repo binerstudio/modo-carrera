@@ -1,0 +1,92 @@
+{
+ "A": [
+  {
+   "archivo": "js/motor/atributos.js",
+   "igual": true
+  },
+  {
+   "archivo": "js/motor/motor-v2.js",
+   "igual": true
+  },
+  {
+   "archivo": "js/competiciones/formatos.js",
+   "igual": true
+  },
+  {
+   "archivo": "js/motor/motor-v3.js",
+   "igual": true
+  }
+ ],
+ "B": [
+  {
+   "nombre": "Liga ida y vuelta (8)",
+   "equipos": 8,
+   "fechas": 14,
+   "partidos": 56,
+   "partidosUsuario": 26,
+   "esperas": 2,
+   "campeon": "Club C",
+   "campeonValido": true,
+   "distintos": 0,
+   "otraSemilla": 36,
+   "golesPorPartido": 2.46,
+   "relatoOk": true,
+   "pjTabla": 112
+  },
+  {
+   "nombre": "Liga con playoff de 4 (10)",
+   "equipos": 10,
+   "fechas": 12,
+   "partidos": 50,
+   "partidosUsuario": 17,
+   "esperas": 1,
+   "campeon": "Club E",
+   "campeonValido": true,
+   "distintos": 0,
+   "otraSemilla": 36,
+   "golesPorPartido": 2.66,
+   "relatoOk": true,
+   "pjTabla": 90
+  },
+  {
+   "nombre": "Grupos + eliminación (16)",
+   "equipos": 16,
+   "fechas": 6,
+   "partidos": 31,
+   "partidosUsuario": 6,
+   "esperas": 0,
+   "campeon": "Club N",
+   "campeonValido": true,
+   "distintos": 0,
+   "otraSemilla": 30,
+   "golesPorPartido": 2.29,
+   "relatoOk": true,
+   "pjTabla": 48
+  },
+  {
+   "nombre": "Eliminación directa ida y vuelta (12)",
+   "equipos": 12,
+   "fechas": 7,
+   "partidos": 21,
+   "partidosUsuario": 7,
+   "esperas": 0,
+   "campeon": "Club C",
+   "campeonValido": true,
+   "distintos": 0,
+   "otraSemilla": 21,
+   "golesPorPartido": 3,
+   "relatoOk": true,
+   "pjTabla": 0
+  }
+ ],
+ "C": {
+  "ajenos": true,
+  "doce": true,
+  "tacticaRara": {
+   "estilo": "Equilibrado",
+   "formacion": "4-3-3"
+  }
+ },
+ "fallas": [],
+ "ok": true
+}

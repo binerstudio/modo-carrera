@@ -1,0 +1,36 @@
+{
+ "url": "http://localhost:8080/index.html",
+ "msHastaLoad": 3644,
+ "msHastaVisible": 3886,
+ "kbAlAbrir": 5160,
+ "archivos": 98,
+ "escudosDescargados": 10,
+ "kbEscudos": 34,
+ "jugadores": 51893,
+ "dbMs": 1784,
+ "heapMB": 54,
+ "ligas": 263,
+ "errores": [],
+ "masPesados": [
+  "data/mundo.js 2507 KB",
+  "css/mc12-diseno.css 201 KB",
+  "js/mc12-diseno.js 179 KB",
+  "assets/estadio/tribuna.jpg 152 KB",
+  "js/motor/motor-v3.js 117 KB",
+  "data/divisiones.js 103 KB",
+  "js/core/01-base-v4.js 94 KB",
+  "data/jugadores.js 93 KB"
+ ],
+ "conCarreraPrimera": {
+  "ms": 10134,
+  "club": "Arsenal",
+  "jugadores": 54290,
+  "heapMB": 54
+ },
+ "conCarreraDivision": {
+  "ms": 10183,
+  "club": "Wrexham",
+  "jugadores": 54290,
+  "heapMB": 54
+ }
+}

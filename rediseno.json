@@ -1,0 +1,506 @@
+{
+ "A": {
+  "modos": {
+   "carrera": {
+    "portada": true,
+    "b1": true,
+    "b2": true
+   },
+   "torneos": {
+    "portada": true,
+    "b1": true,
+    "b2": true
+   },
+   "online": {
+    "portada": true,
+    "b1": true,
+    "b2": true
+   },
+   "federacion": {
+    "portada": true,
+    "b1": true,
+    "b2": true
+   }
+  },
+  "ligas": {
+   "n": 10,
+   "ARGENTINA": {
+    "p": "newcareer",
+    "c": "Argentina",
+    "clubes": 30
+   },
+   "ESPAÑA": {
+    "p": "newcareer",
+    "c": "España",
+    "clubes": 20
+   },
+   "INGLATERRA": {
+    "p": "newcareer",
+    "c": "Inglaterra",
+    "clubes": 20
+   },
+   "ITALIA": {
+    "p": "newcareer",
+    "c": "Italia",
+    "clubes": 20
+   },
+   "ALEMANIA": {
+    "p": "newcareer",
+    "c": "Alemania",
+    "clubes": 18
+   },
+   "FRANCIA": {
+    "p": "newcareer",
+    "c": "Francia",
+    "clubes": 18
+   },
+   "BRASIL": {
+    "p": "newcareer",
+    "c": "Brasil",
+    "clubes": 20
+   },
+   "PORTUGAL": {
+    "p": "newcareer",
+    "c": "Portugal",
+    "clubes": 18
+   },
+   "PAÍSES BAJOS": {
+    "p": "newcareer",
+    "c": "Países Bajos",
+    "clubes": 18
+   },
+   "MÉXICO": {
+    "p": "newcareer",
+    "c": "México",
+    "clubes": 18
+   }
+  },
+  "nav": {
+   "dashboard": {
+    "aviso": true,
+    "pagina": "home"
+   },
+   "m12cal": {
+    "aviso": true,
+    "pagina": "home"
+   },
+   "squad": {
+    "aviso": true,
+    "pagina": "home"
+   },
+   "market": {
+    "aviso": true,
+    "pagina": "home"
+   },
+   "m12comp": {
+    "aviso": true,
+    "pagina": "home"
+   },
+   "dashboardConCarrera": "dashboard",
+   "squadConCarrera": "squad",
+   "marketConCarrera": "market",
+   "m12calConCarrera": "league",
+   "m12compConCarrera": "league"
+  },
+  "cuenta": {
+   "abierta": true,
+   "pantalla": "cv-login",
+   "titulo": "JUEGA ONLINE",
+   "tabs": [
+    "Iniciar Sesión",
+    "Crear Cuenta"
+   ],
+   "form": true,
+   "registro": true,
+   "olvido": true,
+   "cerro": true
+  },
+  "engranaje": "cv-ajustes",
+  "logo": "home",
+  "verTodas": {
+   "p": "newcareer",
+   "buscador": true
+  },
+  "intl": {
+   "copas": 14,
+   "txt": "COMPETICIONES INTERNACIONALES✕\n  Las copas continentales de clubes de esta temporada y quiénes las juegan. (Con una carrera abierta las ves en vivo en Competiciones.)\n  UEFA Champions LeagueUEFA · 36 clubes · Fase liga (8 fechas) + eliminación ida y vuelta (final a un partido) y penales.\n   Los clubes salen de la tabla de cada liga cuando empezás una carrera.UEFA Europa LeagueUEFA · 36 clubes · Fase liga (8 fechas) + eliminación ida y vuelta (final a un partido) y penales.\n   Los clubes salen de la tabla de cada liga cuando empezás una carrera.UEFA Conference LeagueUEFA · 36 clubes · Fase liga (8 fechas) + eliminación ida y vuelta (final a un partido) y penales.\n   Los clubes salen de la tabla de cada liga cuando empezás una carrera.Copa LibertadoresCONMEBOL · 32 clubes · 8 grupos (ida y vuelta), clasifican 2 por grupo + eliminación ida y vuelta (final a un partido) y penales.\n   Los clubes salen de la tabla de cada liga cuando empezás una carrera.Copa SudamericanaCONMEBOL · 32 clubes · 8 grupos (ida y vuelta), clasifican 2 por grupo + eliminación ida y vuelta (final a un partido) y penales.\n   Los clubes salen de la tabla de cada liga cuando empezás una carrera.AFC Champions League EliteAFC · 24 clubes · Fase liga (8 fechas) + eliminación ida y vuelta (final a un partido) y penales.\n   Los clubes salen de la tabla de cada liga cuando empezás una carrera.AFC Champions League TwoAFC · 32 clubes · 8 grupos (ida y vuelta), clasifican 2 por grupo + eliminación ida y vuelta (final a un partido) y penales.\n   Los clubes salen de la tabla de cada liga cuando empezás una carrera.AFC Challenge LeagueAFC · 16 clubes · 4 grupos (ida y vuelta), clasifican 2 por grupo + eliminación ida y vuelta (final a un partido) y penales.\n   Los clubes salen de la tabla de cada liga cuando empezás una carrera.CAF Champions LeagueCAF · 16 clubes · 4 grupos (ida y vuelta), clasifican 2 por grupo + eliminación ida y vuelta (final a un partido) y penales.\n   Los clubes salen de la tabla de cada liga cuando empezás una carrera.CAF Confederation CupCAF · 16 clubes · 4 grupos (ida y vuelta), clasifican 2 por grupo + eliminación ida y vuelta (final a un partido) y penales.\n   Los clubes salen de la tabla de cada liga cuando empezás una carrera.CONCACAF Champions CupCONCACAF · 16 clubes · Eliminación directa ida y vuelta (final a un partido) y penales.\n   Los clubes salen de la tabla de cada liga cuando empezás una carrera.Concacaf Central American CupCONCACAF · 16 clubes · Eliminación directa ida y vuelta (final a un partido) y penales.\n   Los clubes salen de la tabla de cada liga cuando empezás una carrera.Concacaf Caribbean CupCONCACAF · 8 clubes · Eliminación directa ida y vuelta (final a un partido) y penales.\n   Los clubes salen de la tabla de cada liga cuando empezás una carrera.OFC Champions LeagueOFC · 8 clubes · 2 grupos (ida y vuelta), clasifican 2 por grupo + eliminación ida y vuelta (final a un partido) y penales.\n   Los clubes salen de la tabla de cada liga cuando empezás una carrera.\n  "
+  },
+  "botones": 21,
+  "continuar": true
+ },
+ "B": {
+  "region": "conf:CONMEBOL",
+  "paso2": true,
+  "bloqueo": true,
+  "tabLigas": 30,
+  "tabPaíses": 153,
+  "tabBuscar": 3,
+  "tabMis equipos": 1,
+  "ligaSel": "Argentina",
+  "desempates": {
+   "antes": [
+    "dg",
+    "gf",
+    "dir",
+    "pp"
+   ],
+   "despues": [
+    "gf",
+    "dir",
+    "dg",
+    "pp"
+   ]
+  },
+  "interruptores": 7,
+  "tuEquipo": "Lanús",
+  "creado": true
+ },
+ "C": {
+  "liga": {
+   "id": "tmx7o7af2iz",
+   "tipo": "liga",
+   "equipos": 10,
+   "jugadas": 1,
+   "puntos": [
+    3,
+    2,
+    1
+   ],
+   "sede": "neutral",
+   "reglas": {
+    "calendario": "lista",
+    "sede": "neutral",
+    "fichajes": true,
+    "plantillas": true,
+    "mostrarGRL": true,
+    "arbitros": true
+   },
+   "planteles": 10,
+   "resultados": 5,
+   "ultimos": true,
+   "tabla": [
+    {
+     "n": "Arsenal",
+     "pts": 3,
+     "g": 1,
+     "e": 0,
+     "p": 0
+    },
+    {
+     "n": "Manchester City",
+     "pts": 3,
+     "g": 1,
+     "e": 0,
+     "p": 0
+    },
+    {
+     "n": "AC Milan",
+     "pts": 3,
+     "g": 1,
+     "e": 0,
+     "p": 0
+    },
+    {
+     "n": "Flamengo",
+     "pts": 3,
+     "g": 1,
+     "e": 0,
+     "p": 0
+    },
+    {
+     "n": "Inter",
+     "pts": 3,
+     "g": 1,
+     "e": 0,
+     "p": 0
+    },
+    {
+     "n": "Ipswich Town",
+     "pts": 1,
+     "g": 0,
+     "e": 0,
+     "p": 1
+    },
+    {
+     "n": "Liverpool",
+     "pts": 1,
+     "g": 0,
+     "e": 0,
+     "p": 1
+    },
+    {
+     "n": "Lyon",
+     "pts": 1,
+     "g": 0,
+     "e": 0,
+     "p": 1
+    },
+    {
+     "n": "Grêmio",
+     "pts": 1,
+     "g": 0,
+     "e": 0,
+     "p": 1
+    },
+    {
+     "n": "Manchester United",
+     "pts": 1,
+     "g": 0,
+     "e": 0,
+     "p": 1
+    }
+   ]
+  },
+  "grupos": {
+   "id": "tmx7o7bgk2nn",
+   "tipo": "grupos-ko",
+   "equipos": 16,
+   "jugadas": 1,
+   "puntos": [
+    2,
+    1,
+    0
+   ],
+   "sede": "local",
+   "reglas": {
+    "calendario": "lista",
+    "sede": "local",
+    "fichajes": true,
+    "plantillas": true,
+    "mostrarGRL": true,
+    "arbitros": true
+   },
+   "planteles": 16,
+   "resultados": 8,
+   "ultimos": true,
+   "tabla": [
+    {
+     "n": "Real Madrid",
+     "pts": 2,
+     "g": 1,
+     "e": 0,
+     "p": 0
+    },
+    {
+     "n": "América",
+     "pts": 2,
+     "g": 1,
+     "e": 0,
+     "p": 0
+    },
+    {
+     "n": "Barcelona",
+     "pts": 0,
+     "g": 0,
+     "e": 0,
+     "p": 1
+    },
+    {
+     "n": "Atalanta",
+     "pts": 0,
+     "g": 0,
+     "e": 0,
+     "p": 1
+    }
+   ]
+  },
+  "ko": {
+   "id": "tmx7o7cjw3la",
+   "tipo": "ko",
+   "equipos": 12,
+   "jugadas": 1,
+   "puntos": [
+    3,
+    1,
+    0
+   ],
+   "sede": "local",
+   "reglas": {
+    "calendario": "lista",
+    "sede": "local",
+    "fichajes": true,
+    "plantillas": true,
+    "mostrarGRL": true,
+    "arbitros": true
+   },
+   "planteles": 12,
+   "resultados": 4,
+   "ultimos": true,
+   "tabla": []
+  },
+  "playoff": {
+   "id": "tmx7o7drw6zz",
+   "tipo": "liga-playoff",
+   "equipos": 8,
+   "jugadas": 1,
+   "puntos": [
+    3,
+    1,
+    0
+   ],
+   "sede": "local",
+   "reglas": {
+    "calendario": "lista",
+    "sede": "local",
+    "fichajes": true,
+    "plantillas": true,
+    "mostrarGRL": true,
+    "arbitros": false
+   },
+   "planteles": 8,
+   "resultados": 4,
+   "ultimos": true,
+   "tabla": [
+    {
+     "n": "América",
+     "pts": 3,
+     "g": 1,
+     "e": 0,
+     "p": 0
+    },
+    {
+     "n": "Paris Saint-Germain",
+     "pts": 3,
+     "g": 1,
+     "e": 0,
+     "p": 0
+    },
+    {
+     "n": "Arsenal",
+     "pts": 3,
+     "g": 1,
+     "e": 0,
+     "p": 0
+    },
+    {
+     "n": "Tottenham",
+     "pts": 3,
+     "g": 1,
+     "e": 0,
+     "p": 0
+    },
+    {
+     "n": "Al-Hilal",
+     "pts": 0,
+     "g": 0,
+     "e": 0,
+     "p": 1
+    },
+    {
+     "n": "Atlanta United",
+     "pts": 0,
+     "g": 0,
+     "e": 0,
+     "p": 1
+    },
+    {
+     "n": "Atlético de Madrid",
+     "pts": 0,
+     "g": 0,
+     "e": 0,
+     "p": 1
+    },
+    {
+     "n": "Fulham",
+     "pts": 0,
+     "g": 0,
+     "e": 0,
+     "p": 1
+    }
+   ]
+  },
+  "rojas": [
+   13,
+   0,
+   "Arsenal",
+   "Al-Hilal"
+  ],
+  "botonContinuar": true,
+  "botonTabla": true,
+  "botonCalendario": true,
+  "botonEquipos": true,
+  "botonAjustes": true,
+  "renombrar": "Renombrado",
+  "duplicar": 6,
+  "borrar": 5,
+  "fichajes": {
+   "antes": [
+    86.63636363636364,
+    74.81818181818181
+   ],
+   "despues": [
+    86.0909090909091,
+    75.54545454545455,
+    1
+   ]
+  }
+ },
+ "escala": {
+  "390": {
+   "carrera": {
+    "mal": [],
+    "hero": 300,
+    "ligas": 4.7,
+    "intl": 565,
+    "barra": 604
+   },
+   "torneos": {
+    "mal": [],
+    "hero": 300,
+    "ligas": 4.7,
+    "intl": 565,
+    "barra": 604
+   },
+   "online": {
+    "mal": [],
+    "hero": 300,
+    "ligas": 4.7,
+    "intl": 568,
+    "barra": 604
+   },
+   "federacion": {
+    "mal": [],
+    "hero": 326,
+    "ligas": 4.7,
+    "intl": 590,
+    "barra": 604
+   },
+   "tapa": 114
+  },
+  "430": {
+   "carrera": {
+    "mal": [],
+    "hero": 331,
+    "ligas": 4.7,
+    "intl": 623,
+    "barra": 672
+   },
+   "torneos": {
+    "mal": [],
+    "hero": 331,
+    "ligas": 4.7,
+    "intl": 623,
+    "barra": 672
+   },
+   "online": {
+    "mal": [],
+    "hero": 331,
+    "ligas": 4.7,
+    "intl": 627,
+    "barra": 672
+   },
+   "federacion": {
+    "mal": [],
+    "hero": 358,
+    "ligas": 4.7,
+    "intl": 650,
+    "barra": 672
+   },
+   "tapa": 114
+  }
+ },
+ "desborde": 0,
+ "comparadas": 10,
+ "fallas": [],
+ "ok": true
+}

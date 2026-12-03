@@ -1,0 +1,58 @@
+{
+ "A": {
+  "botonInicio": true,
+  "carrera": {
+   "id": "cmx7o60bx88w9",
+   "round": 2,
+   "played": 2,
+   "guardado": true
+  },
+  "torneo": "River Plate",
+  "pantalla": true,
+  "sesion": false,
+  "pedidosSupabase": 0
+ },
+ "B": {
+  "avisoSinRed": true,
+  "errEntrar": "Sin conexión: el juego sigue funcionando, esto se puede hacer cuando vuelva internet.",
+  "antes": 2,
+  "despues": {
+   "round": 4,
+   "played": 4,
+   "guardada": 4
+  }
+ },
+ "C": {
+  "carrera": {
+   "id": "cmx7o6ezywynq",
+   "round": 2,
+   "played": 2,
+   "guardado": true
+  },
+  "sync": "sin error visible",
+  "sesion": true
+ },
+ "D": {
+  "archivos": 89,
+  "malos": [],
+  "clavePublica": true
+ },
+ "E": {
+  "originalKB": 142,
+  "comprimidoKB": 34,
+  "formato": "gzip-b64",
+  "igual": true,
+  "casos": {
+   "soloLocal": "subir",
+   "soloNube": "bajar",
+   "igual": "igual",
+   "subir": "subir",
+   "bajar": "bajar",
+   "conflicto": "conflicto",
+   "sinHistoriaDistinto": "conflicto"
+  }
+ },
+ "errores": [],
+ "fallas": [],
+ "ok": true
+}

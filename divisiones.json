@@ -1,0 +1,2218 @@
+{
+ "datos": {
+  "divisiones": 137,
+  "clubes": 1958,
+  "jugadores": 48927,
+  "escudosReales": 1631,
+  "escudosGenericos": 327,
+  "conColores": 1465,
+  "carreras": [
+   [
+    "ENG2",
+    "Birmingham City",
+    25,
+    24,
+    46,
+    "ok"
+   ],
+   [
+    "ENG3",
+    "Doncaster Rovers",
+    25,
+    24,
+    46,
+    "ok"
+   ],
+   [
+    "ENG4",
+    "Oldham Athletic",
+    25,
+    24,
+    46,
+    "ok"
+   ],
+   [
+    "ENG5",
+    "Woking",
+    25,
+    24,
+    46,
+    "ok"
+   ],
+   [
+    "ESP2",
+    "Celta Fortuna",
+    25,
+    22,
+    42,
+    "ok"
+   ],
+   [
+    "ESP3A",
+    "Pontevedra",
+    25,
+    20,
+    38,
+    "ok"
+   ],
+   [
+    "ESP3B",
+    "Algeciras",
+    25,
+    20,
+    38,
+    "ok"
+   ],
+   [
+    "ESP4A",
+    "Ourense CF",
+    25,
+    18,
+    34,
+    "ok"
+   ],
+   [
+    "ESP4B",
+    "Barcelona Atlètic",
+    25,
+    18,
+    34,
+    "ok"
+   ],
+   [
+    "ESP4C",
+    "Mallorca B",
+    25,
+    18,
+    34,
+    "ok"
+   ],
+   [
+    "ESP4D",
+    "Tenerife B",
+    25,
+    18,
+    34,
+    "ok"
+   ],
+   [
+    "ESP4E",
+    "Ávila",
+    25,
+    18,
+    34,
+    "ok"
+   ],
+   [
+    "ITA2",
+    "Carrarese",
+    25,
+    20,
+    38,
+    "ok"
+   ],
+   [
+    "ITA3A",
+    "Lumezzane",
+    25,
+    20,
+    38,
+    "ok"
+   ],
+   [
+    "ITA3B",
+    "Vado",
+    25,
+    20,
+    38,
+    "ok"
+   ],
+   [
+    "ITA3C",
+    "Casertana",
+    25,
+    20,
+    38,
+    "ok"
+   ],
+   [
+    "GER2",
+    "Energie Cottbus",
+    25,
+    18,
+    34,
+    "ok"
+   ],
+   [
+    "GER3",
+    "Würzburger Kickers",
+    25,
+    20,
+    38,
+    "ok"
+   ],
+   [
+    "FRA2",
+    "Annecy",
+    25,
+    18,
+    34,
+    "ok"
+   ],
+   [
+    "FRA3",
+    "Fleury",
+    25,
+    18,
+    34,
+    "ok"
+   ],
+   [
+    "POR2",
+    "Tondela",
+    25,
+    18,
+    34,
+    "ok"
+   ],
+   [
+    "POR3A",
+    "Varzim",
+    25,
+    10,
+    18,
+    "ok"
+   ],
+   [
+    "POR3B",
+    "Lusitano Évora",
+    25,
+    10,
+    18,
+    "ok"
+   ],
+   [
+    "NED2",
+    "De Graafschap",
+    25,
+    20,
+    38,
+    "ok"
+   ],
+   [
+    "BEL2",
+    "Francs Borains",
+    25,
+    15,
+    30,
+    "ok"
+   ],
+   [
+    "SCO2",
+    "Inverness Caledonian Thistle",
+    25,
+    10,
+    36,
+    "ok"
+   ],
+   [
+    "SCO3",
+    "East Kilbride",
+    25,
+    10,
+    36,
+    "ok"
+   ],
+   [
+    "TUR2",
+    "İstanbulspor",
+    25,
+    20,
+    38,
+    "ok"
+   ],
+   [
+    "ARG2A",
+    "Acassuso",
+    25,
+    18,
+    34,
+    "ok"
+   ],
+   [
+    "ARG2B",
+    "Deportivo Maipú",
+    25,
+    18,
+    34,
+    "ok"
+   ],
+   [
+    "ARG3M",
+    "Flandria",
+    25,
+    22,
+    42,
+    "ok"
+   ],
+   [
+    "ARG3F1",
+    "Independiente (Chivilcoy)",
+    25,
+    10,
+    18,
+    "ok"
+   ],
+   [
+    "ARG3F2",
+    "Tucumán Central",
+    25,
+    9,
+    18,
+    "ok"
+   ],
+   [
+    "ARG3F3",
+    "Huracán Las Heras",
+    25,
+    9,
+    18,
+    "ok"
+   ],
+   [
+    "ARG3F4",
+    "Kimberley",
+    25,
+    9,
+    18,
+    "ok"
+   ],
+   [
+    "ARG4A",
+    "Juventud Unida",
+    25,
+    14,
+    26,
+    "ok"
+   ],
+   [
+    "ARG4B",
+    "Luján",
+    25,
+    14,
+    26,
+    "ok"
+   ],
+   [
+    "BRA2",
+    "Vila Nova",
+    25,
+    20,
+    38,
+    "ok"
+   ],
+   [
+    "BRA3",
+    "Confiança",
+    25,
+    20,
+    19,
+    "ok"
+   ],
+   [
+    "BRA4A",
+    "Monte Roraima",
+    25,
+    6,
+    10,
+    "ok"
+   ],
+   [
+    "BRA4B",
+    "Independência",
+    25,
+    6,
+    10,
+    "ok"
+   ],
+   [
+    "BRA4C",
+    "Primavera",
+    25,
+    6,
+    10,
+    "ok"
+   ],
+   [
+    "BRA4D",
+    "Capital CF",
+    25,
+    6,
+    10,
+    "ok"
+   ],
+   [
+    "BRA4E",
+    "Imperatriz",
+    25,
+    6,
+    10,
+    "ok"
+   ],
+   [
+    "BRA4F",
+    "Maracanã",
+    25,
+    6,
+    10,
+    "ok"
+   ],
+   [
+    "BRA4G",
+    "Fluminense de Feira",
+    25,
+    6,
+    10,
+    "ok"
+   ],
+   [
+    "BRA4H",
+    "Maguary",
+    25,
+    6,
+    10,
+    "ok"
+   ],
+   [
+    "BRA4I",
+    "Treze",
+    25,
+    6,
+    10,
+    "ok"
+   ],
+   [
+    "BRA4J",
+    "Arapiraquense",
+    25,
+    6,
+    10,
+    "ok"
+   ],
+   [
+    "BRA4K",
+    "Betim",
+    25,
+    6,
+    10,
+    "ok"
+   ],
+   [
+    "BRA4L",
+    "Real Noroeste Capixaba",
+    25,
+    6,
+    10,
+    "ok"
+   ],
+   [
+    "BRA4M",
+    "Portuguesa (RJ)",
+    25,
+    6,
+    10,
+    "ok"
+   ],
+   [
+    "BRA4N",
+    "Velo Clube",
+    25,
+    6,
+    10,
+    "ok"
+   ],
+   [
+    "BRA4O",
+    "São Luiz",
+    25,
+    6,
+    10,
+    "ok"
+   ],
+   [
+    "BRA4P",
+    "Azuriz",
+    25,
+    6,
+    10,
+    "ok"
+   ],
+   [
+    "URU2",
+    "Oriental",
+    25,
+    14,
+    26,
+    "ok"
+   ],
+   [
+    "CHI2",
+    "Deportes Temuco",
+    25,
+    16,
+    30,
+    "ok"
+   ],
+   [
+    "COL2",
+    "Real Santander",
+    25,
+    16,
+    30,
+    "ok"
+   ],
+   [
+    "MEX2",
+    "Cruz Azul Hidalgo",
+    25,
+    16,
+    30,
+    "ok"
+   ],
+   [
+    "EST1",
+    "Nõmme Kalju",
+    25,
+    10,
+    36,
+    "ok"
+   ],
+   [
+    "MKD1",
+    "KF Arsimi",
+    25,
+    10,
+    36,
+    "ok"
+   ],
+   [
+    "MDA1",
+    "FC Petrocub Hîncești",
+    25,
+    8,
+    28,
+    "ok"
+   ],
+   [
+    "BON1",
+    "SV Estrellas",
+    25,
+    11,
+    33,
+    "ok"
+   ],
+   [
+    "SMT1",
+    "Saint-Louis Stars",
+    25,
+    8,
+    28,
+    "ok"
+   ],
+   [
+    "SXM1",
+    "758 Boyz",
+    25,
+    5,
+    20,
+    "ok"
+   ],
+   [
+    "KOR1",
+    "Ulsan HD",
+    25,
+    12,
+    33,
+    "ok"
+   ],
+   [
+    "JOR1",
+    "Al-Faisaly (Amman)",
+    25,
+    10,
+    18,
+    "ok"
+   ],
+   [
+    "SYR1",
+    "Al-Nawair",
+    25,
+    14,
+    26,
+    "ok"
+   ],
+   [
+    "LBN1",
+    "Sagesse",
+    25,
+    12,
+    22,
+    "ok"
+   ],
+   [
+    "AFG1",
+    "Arman",
+    25,
+    10,
+    18,
+    "ok"
+   ],
+   [
+    "SRI1",
+    "Up Country Lions SC",
+    25,
+    10,
+    18,
+    "ok"
+   ],
+   [
+    "YEM1",
+    "Al Mukalla",
+    25,
+    14,
+    26,
+    "ok"
+   ],
+   [
+    "SEN1",
+    "Casa Sports",
+    25,
+    16,
+    30,
+    "ok"
+   ],
+   [
+    "TUN1",
+    "ES Hammam Sousse",
+    25,
+    16,
+    30,
+    "ok"
+   ],
+   [
+    "EGY2",
+    "FC Masar",
+    25,
+    17,
+    34,
+    "ok"
+   ],
+   [
+    "MAR2",
+    "US Boujaâd",
+    25,
+    16,
+    30,
+    "ok"
+   ],
+   [
+    "RSA2",
+    "Hope F.C.",
+    25,
+    16,
+    30,
+    "ok"
+   ],
+   [
+    "TUN2A",
+    "Baath sportif de Bou Hajla",
+    25,
+    14,
+    26,
+    "ok"
+   ],
+   [
+    "TUN2B",
+    "AS Kasserine",
+    25,
+    14,
+    26,
+    "ok"
+   ],
+   [
+    "ALB2",
+    "Besëlidhja",
+    25,
+    12,
+    33,
+    "ok"
+   ],
+   [
+    "ARM2",
+    "Andranik",
+    25,
+    13,
+    39,
+    "ok"
+   ],
+   [
+    "AUT2",
+    "Schwarz-Weiß Bregenz",
+    25,
+    16,
+    30,
+    "ok"
+   ],
+   [
+    "AZE2",
+    "Shahdag Qusar FK",
+    25,
+    10,
+    27,
+    "ok"
+   ],
+   [
+    "BLR2",
+    "Minsk-2",
+    25,
+    15,
+    30,
+    "ok"
+   ],
+   [
+    "BIH2A",
+    "TOŠK",
+    25,
+    16,
+    30,
+    "ok"
+   ],
+   [
+    "BUL2",
+    "Vihren",
+    25,
+    18,
+    34,
+    "ok"
+   ],
+   [
+    "CZE2",
+    "FK Viktoria Žižkov",
+    25,
+    16,
+    30,
+    "ok"
+   ],
+   [
+    "CYP2",
+    "Ermis Aradippou",
+    25,
+    15,
+    30,
+    "ok"
+   ],
+   [
+    "CRO2",
+    "Dinamo II",
+    25,
+    16,
+    30,
+    "ok"
+   ],
+   [
+    "DEN2",
+    "Vendsyssel FF",
+    25,
+    12,
+    33,
+    "ok"
+   ],
+   [
+    "SVK2",
+    "FK Pohronie",
+    25,
+    16,
+    30,
+    "ok"
+   ],
+   [
+    "SVN2",
+    "Bilje",
+    25,
+    15,
+    30,
+    "ok"
+   ],
+   [
+    "FIN2",
+    "JäPS",
+    25,
+    10,
+    27,
+    "ok"
+   ],
+   [
+    "GEO2",
+    "Gareji",
+    25,
+    10,
+    36,
+    "ok"
+   ],
+   [
+    "GRE2",
+    "Niki Volos",
+    25,
+    16,
+    30,
+    "ok"
+   ],
+   [
+    "HUN2",
+    "Mezőkövesd Zsóry FC",
+    25,
+    16,
+    30,
+    "ok"
+   ],
+   [
+    "IRL2",
+    "Treaty United",
+    25,
+    9,
+    36,
+    "ok"
+   ],
+   [
+    "NIR2",
+    "Harland & Wolff Welders",
+    25,
+    16,
+    30,
+    "ok"
+   ],
+   [
+    "ISR2",
+    "Maccabi Jaffa F.C.",
+    25,
+    16,
+    30,
+    "ok"
+   ],
+   [
+    "KAZ2",
+    "Ekibastuz",
+    25,
+    13,
+    26,
+    "ok"
+   ],
+   [
+    "KOS2",
+    "Vëllaznimi",
+    25,
+    18,
+    34,
+    "ok"
+   ],
+   [
+    "LVA2",
+    "AFA Olaine",
+    25,
+    14,
+    26,
+    "ok"
+   ],
+   [
+    "LTU2",
+    "Žalgiris B",
+    25,
+    18,
+    34,
+    "ok"
+   ],
+   [
+    "MNE2",
+    "Grbalj",
+    25,
+    10,
+    36,
+    "ok"
+   ],
+   [
+    "NOR2",
+    "Strømmen",
+    25,
+    16,
+    30,
+    "ok"
+   ],
+   [
+    "POL2",
+    "Chrobry Głogów",
+    25,
+    18,
+    34,
+    "ok"
+   ],
+   [
+    "ROU2",
+    "ASA Târgu Mureș",
+    25,
+    22,
+    42,
+    "ok"
+   ],
+   [
+    "RUS2",
+    "FC Arsenal Tula",
+    25,
+    18,
+    34,
+    "ok"
+   ],
+   [
+    "SRB2",
+    "Napredak",
+    25,
+    16,
+    30,
+    "ok"
+   ],
+   [
+    "SWE2",
+    "Ljungskile SK",
+    25,
+    16,
+    30,
+    "ok"
+   ],
+   [
+    "SUI2",
+    "FC Stade Lausanne-Ouchy",
+    25,
+    10,
+    36,
+    "ok"
+   ],
+   [
+    "UKR2",
+    "Prykarpattia-Blaho",
+    25,
+    16,
+    30,
+    "ok"
+   ],
+   [
+    "EST2",
+    "Flora U21",
+    25,
+    10,
+    36,
+    "ok"
+   ],
+   [
+    "MKD2",
+    "Novaci",
+    25,
+    14,
+    26,
+    "ok"
+   ],
+   [
+    "MDA2",
+    "Stăuceni",
+    25,
+    13,
+    26,
+    "ok"
+   ],
+   [
+    "JPN2",
+    "Tegevajaro Miyazaki",
+    25,
+    20,
+    38,
+    "ok"
+   ],
+   [
+    "KOR2",
+    "Seoul E-Land",
+    25,
+    17,
+    34,
+    "ok"
+   ],
+   [
+    "CHN2",
+    "Guangxi Hengchen",
+    25,
+    16,
+    30,
+    "ok"
+   ],
+   [
+    "KSA2",
+    "Al-Jeel",
+    25,
+    18,
+    34,
+    "ok"
+   ],
+   [
+    "IRN2",
+    "Qeshm Island",
+    25,
+    16,
+    30,
+    "ok"
+   ],
+   [
+    "UZB2",
+    "FC Aral Nukus",
+    25,
+    14,
+    26,
+    "ok"
+   ],
+   [
+    "THA2",
+    "Kanchanaburi Power",
+    25,
+    18,
+    34,
+    "ok"
+   ],
+   [
+    "VIE2",
+    "Aurora Saigon United",
+    25,
+    14,
+    26,
+    "ok"
+   ],
+   [
+    "IDN2",
+    "PSMS",
+    25,
+    20,
+    38,
+    "ok"
+   ],
+   [
+    "IND2",
+    "Sreenidi Deccan",
+    25,
+    11,
+    33,
+    "ok"
+   ],
+   [
+    "KUW2",
+    "Burgan SC",
+    25,
+    7,
+    28,
+    "ok"
+   ],
+   [
+    "CAM2",
+    "Lion King",
+    25,
+    5,
+    20,
+    "ok"
+   ],
+   [
+    "BAN2",
+    "Wari Club",
+    25,
+    10,
+    36,
+    "ok"
+   ],
+   [
+    "ECU2",
+    "Liga de Portoviejo",
+    25,
+    12,
+    33,
+    "ok"
+   ],
+   [
+    "PAR2",
+    "Resistencia",
+    25,
+    16,
+    30,
+    "ok"
+   ],
+   [
+    "PER2",
+    "Pirata",
+    25,
+    18,
+    34,
+    "ok"
+   ],
+   [
+    "VEN2",
+    "Zamora \"B\"",
+    25,
+    17,
+    34,
+    "ok"
+   ],
+   [
+    "USA2",
+    "Tampa Bay Rowdies",
+    25,
+    25,
+    25,
+    "ok"
+   ],
+   [
+    "SLV2",
+    "CD Neo Pipil",
+    25,
+    24,
+    23,
+    "ok"
+   ],
+   [
+    "GUA2",
+    "Universidad SC",
+    25,
+    20,
+    19,
+    "ok"
+   ],
+   [
+    "NCA2",
+    "CD Junior",
+    25,
+    14,
+    26,
+    "ok"
+   ],
+   [
+    "PAN2",
+    "Bocas FC",
+    25,
+    22,
+    21,
+    "ok"
+   ]
+  ],
+  "enBase": {
+   "Inglaterra": 2400,
+   "España": 3800,
+   "Italia": 2000,
+   "Alemania": 950,
+   "Francia": 900,
+   "Portugal": 950,
+   "Países Bajos": 500,
+   "Bélgica": 375,
+   "Escocia": 500,
+   "Turquía": 500,
+   "Argentina": 3075,
+   "Brasil": 3400,
+   "Uruguay": 350,
+   "Chile": 400,
+   "Colombia": 400,
+   "México": 400,
+   "Estonia": 500,
+   "Macedonia del Norte": 600,
+   "Moldavia": 525,
+   "Bonaire": 275,
+   "San Martín": 200,
+   "Sint Maarten": 125,
+   "Corea del Sur": 725,
+   "Jordania": 250,
+   "Siria": 350,
+   "Líbano": 300,
+   "Afganistán": 250,
+   "Sri Lanka": 250,
+   "Yemen": 350,
+   "Senegal": 400,
+   "Túnez": 1100,
+   "Egipto": 425,
+   "Marruecos": 400,
+   "Sudáfrica": 400,
+   "Albania": 300,
+   "Armenia": 325,
+   "Austria": 400,
+   "Azerbaiyán": 250,
+   "Bielorrusia": 375,
+   "Bosnia y Herzegovina": 400,
+   "Bulgaria": 450,
+   "Chequia": 400,
+   "Chipre": 375,
+   "Croacia": 400,
+   "Dinamarca": 300,
+   "Eslovaquia": 400,
+   "Eslovenia": 375,
+   "Finlandia": 250,
+   "Georgia": 250,
+   "Grecia": 400,
+   "Hungría": 400,
+   "Irlanda": 225,
+   "Irlanda del Norte": 400,
+   "Israel": 400,
+   "Kazajistán": 325,
+   "Kosovo": 450,
+   "Letonia": 350,
+   "Lituania": 450,
+   "Montenegro": 250,
+   "Noruega": 400,
+   "Polonia": 450,
+   "Rumanía": 550,
+   "Rusia": 450,
+   "Serbia": 400,
+   "Suecia": 400,
+   "Suiza": 250,
+   "Ucrania": 400,
+   "Japón": 500,
+   "China": 400,
+   "Arabia Saudita": 450,
+   "Irán": 400,
+   "Uzbekistán": 350,
+   "Tailandia": 450,
+   "Vietnam": 350,
+   "Indonesia": 500,
+   "India": 275,
+   "Kuwait": 175,
+   "Camboya": 125,
+   "Bangladesh": 250,
+   "Ecuador": 300,
+   "Paraguay": 400,
+   "Perú": 450,
+   "Venezuela": 425,
+   "Estados Unidos": 625,
+   "El Salvador": 600,
+   "Guatemala": 500,
+   "Nicaragua": 350,
+   "Panamá": 550
+  },
+  "nivel": [
+   [
+    "ENG2",
+    71.2
+   ],
+   [
+    "ENG3",
+    66.1
+   ],
+   [
+    "ENG4",
+    62
+   ],
+   [
+    "ENG5",
+    58.4
+   ],
+   [
+    "ESP2",
+    69.8
+   ],
+   [
+    "ESP3A",
+    64
+   ],
+   [
+    "ESP3B",
+    64.3
+   ],
+   [
+    "ESP4A",
+    59
+   ],
+   [
+    "ESP4B",
+    58.6
+   ],
+   [
+    "ESP4C",
+    58.8
+   ],
+   [
+    "ESP4D",
+    58.8
+   ],
+   [
+    "ESP4E",
+    58.8
+   ],
+   [
+    "ITA2",
+    67.2
+   ],
+   [
+    "ITA3A",
+    61.5
+   ],
+   [
+    "ITA3B",
+    60.6
+   ],
+   [
+    "ITA3C",
+    61.3
+   ],
+   [
+    "GER2",
+    68.9
+   ],
+   [
+    "GER3",
+    64.2
+   ],
+   [
+    "FRA2",
+    66.9
+   ],
+   [
+    "FRA3",
+    60.9
+   ],
+   [
+    "POR2",
+    60.1
+   ],
+   [
+    "POR3A",
+    54.9
+   ],
+   [
+    "POR3B",
+    55.4
+   ],
+   [
+    "NED2",
+    63.6
+   ],
+   [
+    "BEL2",
+    62
+   ],
+   [
+    "SCO2",
+    60.7
+   ],
+   [
+    "SCO3",
+    56.2
+   ],
+   [
+    "TUR2",
+    65.6
+   ],
+   [
+    "ARG2A",
+    65.5
+   ],
+   [
+    "ARG2B",
+    65.9
+   ],
+   [
+    "ARG3M",
+    60.2
+   ],
+   [
+    "ARG3F1",
+    58.8
+   ],
+   [
+    "ARG3F2",
+    59.1
+   ],
+   [
+    "ARG3F3",
+    59.2
+   ],
+   [
+    "ARG3F4",
+    59.1
+   ],
+   [
+    "ARG4A",
+    55.1
+   ],
+   [
+    "ARG4B",
+    55.5
+   ],
+   [
+    "BRA2",
+    69.1
+   ],
+   [
+    "BRA3",
+    63.9
+   ],
+   [
+    "BRA4A",
+    59.8
+   ],
+   [
+    "BRA4B",
+    58.9
+   ],
+   [
+    "BRA4C",
+    59.1
+   ],
+   [
+    "BRA4D",
+    58.4
+   ],
+   [
+    "BRA4E",
+    59.2
+   ],
+   [
+    "BRA4F",
+    58.3
+   ],
+   [
+    "BRA4G",
+    58.9
+   ],
+   [
+    "BRA4H",
+    59
+   ],
+   [
+    "BRA4I",
+    59.5
+   ],
+   [
+    "BRA4J",
+    58.4
+   ],
+   [
+    "BRA4K",
+    59.1
+   ],
+   [
+    "BRA4L",
+    59.2
+   ],
+   [
+    "BRA4M",
+    58.9
+   ],
+   [
+    "BRA4N",
+    59.5
+   ],
+   [
+    "BRA4O",
+    58.8
+   ],
+   [
+    "BRA4P",
+    59.4
+   ],
+   [
+    "URU2",
+    61.3
+   ],
+   [
+    "CHI2",
+    61
+   ],
+   [
+    "COL2",
+    62.1
+   ],
+   [
+    "MEX2",
+    64
+   ],
+   [
+    "EST1",
+    56.4
+   ],
+   [
+    "MKD1",
+    58.4
+   ],
+   [
+    "MDA1",
+    56.7
+   ],
+   [
+    "BON1",
+    43.4
+   ],
+   [
+    "SMT1",
+    41.5
+   ],
+   [
+    "SXM1",
+    41.1
+   ],
+   [
+    "KOR1",
+    70
+   ],
+   [
+    "JOR1",
+    63.2
+   ],
+   [
+    "SYR1",
+    60.4
+   ],
+   [
+    "LBN1",
+    59.1
+   ],
+   [
+    "AFG1",
+    51
+   ],
+   [
+    "SRI1",
+    52.4
+   ],
+   [
+    "YEM1",
+    53.1
+   ],
+   [
+    "SEN1",
+    61.9
+   ],
+   [
+    "TUN1",
+    66.1
+   ],
+   [
+    "EGY2",
+    61.4
+   ],
+   [
+    "MAR2",
+    62.2
+   ],
+   [
+    "RSA2",
+    60.7
+   ],
+   [
+    "TUN2A",
+    59.8
+   ],
+   [
+    "TUN2B",
+    60.1
+   ],
+   [
+    "ALB2",
+    60.6
+   ],
+   [
+    "ARM2",
+    57.2
+   ],
+   [
+    "AUT2",
+    61.9
+   ],
+   [
+    "AZE2",
+    61.9
+   ],
+   [
+    "BLR2",
+    61.2
+   ],
+   [
+    "BIH2A",
+    60.1
+   ],
+   [
+    "BUL2",
+    63
+   ],
+   [
+    "CZE2",
+    62.1
+   ],
+   [
+    "CYP2",
+    61.1
+   ],
+   [
+    "CRO2",
+    63.9
+   ],
+   [
+    "DEN2",
+    62.7
+   ],
+   [
+    "SVK2",
+    58.5
+   ],
+   [
+    "SVN2",
+    58.7
+   ],
+   [
+    "FIN2",
+    59.3
+   ],
+   [
+    "GEO2",
+    59.8
+   ],
+   [
+    "GRE2",
+    62.7
+   ],
+   [
+    "HUN2",
+    60.2
+   ],
+   [
+    "IRL2",
+    58.9
+   ],
+   [
+    "NIR2",
+    61.4
+   ],
+   [
+    "ISR2",
+    62.5
+   ],
+   [
+    "KAZ2",
+    61.4
+   ],
+   [
+    "KOS2",
+    58.3
+   ],
+   [
+    "LVA2",
+    56.5
+   ],
+   [
+    "LTU2",
+    62.2
+   ],
+   [
+    "MNE2",
+    59.8
+   ],
+   [
+    "NOR2",
+    62.2
+   ],
+   [
+    "POL2",
+    64.9
+   ],
+   [
+    "ROU2",
+    61.2
+   ],
+   [
+    "RUS2",
+    65.3
+   ],
+   [
+    "SRB2",
+    61.9
+   ],
+   [
+    "SWE2",
+    63.3
+   ],
+   [
+    "SUI2",
+    63.5
+   ],
+   [
+    "UKR2",
+    64.9
+   ],
+   [
+    "EST2",
+    49.5
+   ],
+   [
+    "MKD2",
+    52.3
+   ],
+   [
+    "MDA2",
+    51.3
+   ],
+   [
+    "JPN2",
+    64.4
+   ],
+   [
+    "KOR2",
+    64.4
+   ],
+   [
+    "CHN2",
+    63.3
+   ],
+   [
+    "KSA2",
+    66.1
+   ],
+   [
+    "IRN2",
+    62.4
+   ],
+   [
+    "UZB2",
+    50.9
+   ],
+   [
+    "THA2",
+    48.9
+   ],
+   [
+    "VIE2",
+    58.7
+   ],
+   [
+    "IDN2",
+    60.1
+   ],
+   [
+    "IND2",
+    55.2
+   ],
+   [
+    "KUW2",
+    56.6
+   ],
+   [
+    "CAM2",
+    51.8
+   ],
+   [
+    "BAN2",
+    51
+   ],
+   [
+    "ECU2",
+    60.5
+   ],
+   [
+    "PAR2",
+    63.8
+   ],
+   [
+    "PER2",
+    60.3
+   ],
+   [
+    "VEN2",
+    59.3
+   ],
+   [
+    "USA2",
+    67.7
+   ],
+   [
+    "SLV2",
+    61.7
+   ],
+   [
+    "GUA2",
+    62.9
+   ],
+   [
+    "NCA2",
+    53.4
+   ],
+   [
+    "PAN2",
+    61.9
+   ]
+  ],
+  "malos": [],
+  "nMalos": 0
+ },
+ "sinIntervencion": {
+  "inicio": {
+   "club": "Birmingham City",
+   "country": "Inglaterra · EFL Championship",
+   "peso": 125481
+  },
+  "temporadas": [
+   {
+    "temporada": 2026,
+    "partidos": 48,
+    "pos": 22,
+    "comps": [],
+    "mal": [],
+    "nMal": 0,
+    "stats": {
+     "bajaron": 184,
+     "subieron": 139,
+     "playoffs": 0,
+     "filiales": 0
+    },
+    "pesoKB": 274,
+    "dvKB": 8.4,
+    "movimientos": 380,
+    "miClub": [
+     "ENG2",
+     "ENG3",
+     "Descenso directo"
+    ],
+    "country": "Inglaterra · EFL League One",
+    "ligaOk": true,
+    "msCierre": 2377,
+    "ms": 33867
+   },
+   {
+    "temporada": 2027,
+    "partidos": 51,
+    "pos": 6,
+    "comps": [
+     "Playoff de ascenso de League One: Plymouth Argyle"
+    ],
+    "mal": [],
+    "nMal": 0,
+    "stats": {
+     "bajaron": 184,
+     "subieron": 139,
+     "playoffs": 0,
+     "filiales": 0
+    },
+    "pesoKB": 408,
+    "dvKB": 16.1,
+    "movimientos": 384,
+    "miClub": null,
+    "country": "Inglaterra · EFL League One",
+    "ligaOk": true,
+    "msCierre": 2374,
+    "ms": 34818
+   },
+   {
+    "temporada": 2028,
+    "partidos": 50,
+    "pos": 1,
+    "comps": [],
+    "mal": [],
+    "nMal": 0,
+    "stats": {
+     "bajaron": 184,
+     "subieron": 139,
+     "playoffs": 0,
+     "filiales": 0
+    },
+    "pesoKB": 519,
+    "dvKB": 16.4,
+    "movimientos": 386,
+    "miClub": [
+     "ENG3",
+     "ENG2",
+     "Ascenso directo"
+    ],
+    "country": "Inglaterra · EFL Championship",
+    "ligaOk": true,
+    "msCierre": 2136,
+    "ms": 35248
+   }
+  ],
+  "crecimientoKB": 396
+ },
+ "sinIntervencionAmerica": {
+  "inicio": {
+   "club": "Quilmes",
+   "country": "Argentina · Primera Nacional · Zona B",
+   "peso": 119030
+  },
+  "temporadas": [
+   {
+    "temporada": 2026,
+    "partidos": 36,
+    "pos": 4,
+    "comps": [
+     "Reducido de la Primera Nacional: Mitre (Santiago del Estero)"
+    ],
+    "mal": [],
+    "nMal": 0,
+    "stats": {
+     "bajaron": 184,
+     "subieron": 139,
+     "playoffs": 0,
+     "filiales": 0
+    },
+    "pesoKB": 254,
+    "dvKB": 8.4,
+    "movimientos": 382,
+    "miClub": null,
+    "country": "Argentina · Primera Nacional · Zona B",
+    "ligaOk": true,
+    "msCierre": 1531,
+    "ms": 25341
+   },
+   {
+    "temporada": 2027,
+    "partidos": 36,
+    "pos": 13,
+    "comps": [],
+    "mal": [],
+    "nMal": 0,
+    "stats": {
+     "bajaron": 184,
+     "subieron": 139,
+     "playoffs": 0,
+     "filiales": 0
+    },
+    "pesoKB": 372,
+    "dvKB": 15.4,
+    "movimientos": 380,
+    "miClub": null,
+    "country": "Argentina · Primera Nacional · Zona B",
+    "ligaOk": true,
+    "msCierre": 1632,
+    "ms": 24749
+   },
+   {
+    "temporada": 2028,
+    "partidos": 37,
+    "pos": 13,
+    "comps": [],
+    "mal": [],
+    "nMal": 0,
+    "stats": {
+     "bajaron": 184,
+     "subieron": 139,
+     "playoffs": 0,
+     "filiales": 0
+    },
+    "pesoKB": 472,
+    "dvKB": 15.3,
+    "movimientos": 380,
+    "miClub": null,
+    "country": "Argentina · Primera Nacional · Zona B",
+    "ligaOk": true,
+    "msCierre": 2398,
+    "ms": 26800
+   }
+  ],
+  "crecimientoKB": 356
+ },
+ "pierdeTodo": {
+  "g": 48,
+  "pos": 24,
+  "seen": [],
+  "comps": [],
+  "antes": "Inglaterra · EFL League One",
+  "despues": "Inglaterra · EFL League Two",
+  "previsto": "ENG4",
+  "mov": [
+   "ENG3",
+   "ENG4",
+   "Descenso directo"
+  ],
+  "nMal": 0,
+  "mal": [],
+  "ligaOk": true,
+  "jugable": true
+ },
+ "ganaTodo": {
+  "g": 45,
+  "pos": 1,
+  "seen": [],
+  "comps": [],
+  "antes": "España · Primera Federación · Grupo 2",
+  "despues": "España · Segunda División",
+  "previsto": "ESP2",
+  "mov": [
+   "ESP3B",
+   "ESP2",
+   "Ascenso directo"
+  ],
+  "nMal": 0,
+  "mal": [],
+  "ligaOk": true,
+  "jugable": true
+ },
+ "primeraBaja": {
+  "g": 35,
+  "pos": 18,
+  "seen": [],
+  "comps": [],
+  "antes": "Alemania",
+  "despues": "Alemania · 2. Bundesliga",
+  "previsto": "GER2",
+  "mov": [
+   "GER1",
+   "GER2",
+   "Descenso directo"
+  ],
+  "nMal": 0,
+  "mal": [],
+  "ligaOk": true,
+  "jugable": true
+ },
+ "argentinaBaja": {
+  "g": 30,
+  "pos": 30,
+  "seen": [],
+  "comps": [],
+  "antes": "Argentina",
+  "despues": "Argentina · Primera Nacional · Zona A",
+  "previsto": "ARG2A",
+  "mov": [
+   "ARG1",
+   "ARG2A",
+   "Descenso directo"
+  ],
+  "nMal": 0,
+  "mal": [],
+  "ligaOk": true,
+  "jugable": true
+ },
+ "finalPrimeraNacional": {
+  "g": 41,
+  "pos": 1,
+  "seen": [],
+  "comps": [
+   {
+    "n": "Final de la Primera Nacional",
+    "champ": "Colón"
+   }
+  ],
+  "antes": "Argentina · Primera Nacional · Zona A",
+  "despues": "Argentina",
+  "previsto": "ARG1",
+  "mov": [
+   "ARG2A",
+   "ARG1",
+   "Ascenso por playoff (Final de la Primera Nacional)"
+  ],
+  "nMal": 0,
+  "mal": [],
+  "ligaOk": true,
+  "jugable": true
+ },
+ "serieD": {
+  "g": 23,
+  "pos": 1,
+  "seen": [],
+  "comps": [
+   {
+    "n": "Fase final de la Série D (llave 1)",
+    "champ": "Brasiliense"
+   }
+  ],
+  "antes": "Brasil · Série D · Grupo A3",
+  "despues": "Brasil · Série C",
+  "previsto": "BRA3",
+  "mov": [
+   "BRA4C",
+   "BRA3",
+   "Ascenso por playoff (Fase final de la Série D (llave 1))"
+  ],
+  "nMal": 0,
+  "mal": [],
+  "ligaOk": true,
+  "jugable": true
+ },
+ "metroBaja": {
+  "g": 43,
+  "pos": 22,
+  "seen": [],
+  "comps": [],
+  "antes": "Argentina · Primera B Metropolitana",
+  "despues": "Argentina · Primera C · Zona B",
+  "previsto": "ARG4B",
+  "mov": [
+   "ARG3M",
+   "ARG4B",
+   "Descenso directo"
+  ],
+  "nMal": 0,
+  "mal": [],
+  "ligaOk": true,
+  "jugable": true
+ },
+ "pnBajaAMBA": {
+  "g": 35,
+  "pos": 18,
+  "seen": [],
+  "comps": [],
+  "antes": "Argentina · Primera Nacional · Zona B",
+  "despues": "Argentina · Primera B Metropolitana",
+  "previsto": "ARG3M",
+  "mov": [
+   "ARG2B",
+   "ARG3M",
+   "Descenso directo"
+  ],
+  "nMal": 0,
+  "mal": [],
+  "ligaOk": true,
+  "jugable": true
+ },
+ "pnBajaInterior": {
+  "g": 35,
+  "pos": 18,
+  "seen": [],
+  "comps": [],
+  "antes": "Argentina · Primera Nacional · Zona A",
+  "despues": "Argentina · Torneo Federal A · Zona 4",
+  "previsto": "ARG3F4",
+  "mov": [
+   "ARG2A",
+   "ARG3F4",
+   "Descenso directo"
+  ],
+  "nMal": 0,
+  "mal": [],
+  "ligaOk": true,
+  "jugable": true
+ },
+ "primeraNuevaBaja": {
+  "g": 37,
+  "pos": 10,
+  "seen": [],
+  "comps": [],
+  "antes": "Estonia",
+  "despues": "Estonia · Esiliiga",
+  "previsto": "EST2",
+  "mov": [
+   "EST1",
+   "EST2",
+   "Descenso directo"
+  ],
+  "nMal": 0,
+  "mal": [],
+  "ligaOk": true,
+  "jugable": true
+ },
+ "segundaUEFASube": {
+  "g": 39,
+  "pos": 1,
+  "seen": [],
+  "comps": [],
+  "antes": "Polonia · I liga",
+  "despues": "Polonia",
+  "previsto": "POL1",
+  "mov": [
+   "POL2",
+   "POL1",
+   "Ascenso directo"
+  ],
+  "nMal": 0,
+  "mal": [],
+  "ligaOk": true,
+  "jugable": true
+ },
+ "segundaAmericaSube": {
+  "g": 39,
+  "pos": 1,
+  "seen": [],
+  "comps": [],
+  "antes": "Perú · Liga 2",
+  "despues": "Perú",
+  "previsto": "PER1",
+  "mov": [
+   "PER2",
+   "PER1",
+   "Ascenso directo"
+  ],
+  "nMal": 0,
+  "mal": [],
+  "ligaOk": true,
+  "jugable": true
+ },
+ "segundaAFCSube": {
+  "g": 50,
+  "pos": 1,
+  "seen": [],
+  "comps": [],
+  "antes": "Japón · J2 League",
+  "despues": "Japón",
+  "previsto": "JPN1",
+  "mov": [
+   "JPN2",
+   "JPN1",
+   "Ascenso directo"
+  ],
+  "nMal": 0,
+  "mal": [],
+  "ligaOk": true,
+  "jugable": true
+ },
+ "primeraAFCBaja": {
+  "g": 34,
+  "pos": 12,
+  "seen": [],
+  "comps": [],
+  "antes": "Corea del Sur",
+  "despues": "Corea del Sur · K League 2",
+  "previsto": "KOR2",
+  "mov": [
+   "KOR1",
+   "KOR2",
+   "Descenso directo"
+  ],
+  "nMal": 0,
+  "mal": [],
+  "ligaOk": true,
+  "jugable": true
+ },
+ "segundaCAFSube": {
+  "g": 32,
+  "pos": 1,
+  "seen": [],
+  "comps": [],
+  "antes": "Túnez · Ligue Professionnelle 2 · Grupo A",
+  "despues": "Túnez",
+  "previsto": "TUN1",
+  "mov": [
+   "TUN2A",
+   "TUN1",
+   "Ascenso directo"
+  ],
+  "nMal": 0,
+  "mal": [],
+  "ligaOk": true,
+  "jugable": true
+ },
+ "playoff": {
+  "g": 49,
+  "pos": 6,
+  "seen": [
+   "Playoff de ascenso del Championship · Cuartos de final"
+  ],
+  "comps": [
+   {
+    "n": "Playoff de ascenso del Championship",
+    "champ": "West Ham United"
+   }
+  ],
+  "antes": "Inglaterra · EFL Championship",
+  "despues": "Inglaterra · EFL Championship",
+  "previsto": null,
+  "mov": null,
+  "nMal": 0,
+  "mal": [],
+  "ligaOk": true,
+  "jugable": true
+ },
+ "errores": [],
+ "fallas": [],
+ "ok": true
+}

@@ -1,0 +1,131 @@
+{
+ "ok": true,
+ "carrera": {
+  "motor": "v2",
+  "v3": true,
+  "opcionMotor": false,
+  "filaMotor": false,
+  "esV3": true,
+  "version": "3.0.0-e6"
+ },
+ "previo": {
+  "v3": true,
+  "v2": true,
+  "previa": true,
+  "aviso": true
+ },
+ "vivo": {
+  "minuto": 45,
+  "fase": "second",
+  "h": 0,
+  "a": 0,
+  "tiros": [
+   7,
+   4
+  ],
+  "pos": 49
+ },
+ "cambio": {
+  "hecho": true,
+  "entra": "Santiago Beltrán",
+  "clave": "o12"
+ },
+ "fin": {
+  "done": true,
+  "h": 0,
+  "a": 0,
+  "golesRelato": [
+   0,
+   0
+  ],
+  "tiros": [
+   13,
+   6
+  ],
+  "alArco": [
+   2,
+   1
+  ],
+  "pos": 50,
+  "ratings": 15,
+  "historial": 1,
+  "ultimo": {
+   "result": "D",
+   "h": 0,
+   "a": 0,
+   "opp": "Boca Juniors",
+   "venue": "a",
+   "season": 2026,
+   "round": 1,
+   "shots": [
+    13,
+    6
+   ],
+   "pos": 50
+  },
+  "minuto": 95,
+  "tiposGol": [],
+  "entroCambio": true,
+  "eventos": 40
+ },
+ "fechas": {
+  "res": [
+   [
+    "River Plate",
+    "Gimnasia y Esgrima (Mendoza)",
+    1,
+    0
+   ],
+   [
+    "River Plate",
+    "Peñarol",
+    0,
+    0
+   ],
+   [
+    "River Plate",
+    "Huracán",
+    1,
+    1
+   ],
+   [
+    "River Plate",
+    "Independiente Rivadavia",
+    2,
+    1
+   ],
+   [
+    "River Plate",
+    "Universitario",
+    0,
+    0
+   ]
+  ],
+  "v3": 5,
+  "round": 4,
+  "jugados": 60,
+  "porFecha": 15,
+  "id": "cmx7nen1nqqn0",
+  "points": 8
+ },
+ "recarga": {
+  "id": "cmx7nen1nqqn0",
+  "round": 4,
+  "points": 8,
+  "v3": true,
+  "motor": "v2"
+ },
+ "vuelta": {
+  "partidoV3": false,
+  "v2": true,
+  "aviso": true,
+  "con2D": false,
+  "termino": true,
+  "marcadorOk": true,
+  "siguienteV3": true,
+  "v3career": true,
+  "motor": "v2"
+ },
+ "errores": [],
+ "fallas": []
+}

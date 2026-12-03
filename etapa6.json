@@ -1,0 +1,349 @@
+{
+ "fallas": [],
+ "A": {
+  "ligas": 263,
+  "difLigas": [],
+  "copas": 376,
+  "difCopas": [],
+  "tipos": {
+   "liga": 222,
+   "liga-playoff": 10,
+   "liga-playoff+AyC": 9,
+   "liga+2ªfase": 19,
+   "liga+AyC": 3
+  }
+ },
+ "B": {
+  "res": [
+   {
+    "nom": "liga, ida y vuelta (20)",
+    "fechas": 38,
+    "campeon": "Boca Juniors",
+    "sub": "Argentinos Juniors",
+    "liga": {
+     "partidos": 380,
+     "grupos": 1
+    }
+   },
+   {
+    "nom": "liga, una rueda, impar (9)",
+    "fechas": 9,
+    "campeon": "Manchester City",
+    "sub": "Arsenal",
+    "liga": {
+     "partidos": 36,
+     "grupos": 1
+    }
+   },
+   {
+    "nom": "liga + playoff de 4, ida y vuelta (12)",
+    "fechas": 26,
+    "campeon": "Inter",
+    "sub": "AC Milan",
+    "liga": {
+     "partidos": 132,
+     "grupos": 1
+    },
+    "rondas": [
+     "Semifinales (2)",
+     "Final (1)"
+    ],
+    "alargues": 0,
+    "penales": 0
+   },
+   {
+    "nom": "liga + playoff de 6 con byes, a un partido (10)",
+    "fechas": 12,
+    "campeon": "Borussia Dortmund",
+    "sub": "Union Berlin",
+    "liga": {
+     "partidos": 45,
+     "grupos": 1
+    },
+    "rondas": [
+     "Cuartos de final (2)",
+     "Semifinales (2)",
+     "Final (1)"
+    ],
+    "alargues": 0,
+    "penales": 0
+   },
+   {
+    "nom": "4 grupos de 4 + cuartos, ida y vuelta (16)",
+    "fechas": 11,
+    "campeon": "Atlético Mineiro",
+    "sub": "Flamengo",
+    "liga": {
+     "partidos": 48,
+     "grupos": 4
+    },
+    "rondas": [
+     "Cuartos de final (4)",
+     "Semifinales (2)",
+     "Final (1)"
+    ],
+    "alargues": 1,
+    "penales": 0
+   },
+   {
+    "nom": "3 grupos de 4, clasifican 2 + llave de 6 (12)",
+    "fechas": 6,
+    "campeon": "Columbus Crew",
+    "sub": "FC Cincinnati",
+    "liga": {
+     "partidos": 18,
+     "grupos": 3
+    },
+    "rondas": [
+     "Cuartos de final (2)",
+     "Semifinales (2)",
+     "Final (1)"
+    ],
+    "alargues": 2,
+    "penales": 2
+   },
+   {
+    "nom": "fase liga suiza 6 fechas + 8 (24)",
+    "fechas": 11,
+    "campeon": "Twente",
+    "sub": "PSV",
+    "liga": {
+     "partidos": 72,
+     "grupos": 1
+    },
+    "rondas": [
+     "Cuartos de final (4)",
+     "Semifinales (2)",
+     "Final (1)"
+    ],
+    "alargues": 2,
+    "penales": 1
+   },
+   {
+    "nom": "eliminación a un partido, alargue y penales (16)",
+    "fechas": 4,
+    "campeon": "Santos Laguna",
+    "sub": "Pumas UNAM",
+    "rondas": [
+     "Octavos de final (8)",
+     "Cuartos de final (4)",
+     "Semifinales (2)",
+     "Final (1)"
+    ],
+    "alargues": 1,
+    "penales": 1
+   },
+   {
+    "nom": "eliminación ida y vuelta, 12 con byes (12)",
+    "fechas": 8,
+    "campeon": "Al-Shabab",
+    "sub": "Al-Diraiyah",
+    "rondas": [
+     "Octavos de final (4)",
+     "Cuartos de final (4)",
+     "Semifinales (2)",
+     "Final (1)"
+    ],
+    "alargues": 0,
+    "penales": 1
+   }
+  ],
+  "errs": [],
+  "desempate": "A6/1 B4/2 C4/-2 D2/-1",
+  "porNombre": "AB"
+ },
+ "C": {
+  "errs": [],
+  "mov": 8,
+  "llaves": [
+   {
+    "nombre": "Playoff",
+    "parts": [
+     "B2",
+     "C2"
+    ],
+    "ganador": "B2"
+   },
+   {
+    "nombre": "Promoción",
+    "parts": [
+     "X5",
+     "Y2"
+    ],
+    "ganador": "X5"
+   }
+  ]
+ },
+ "D": [
+  {
+   "pais": "Inglaterra",
+   "club": "Manchester City",
+   "fmt": "Liga, ida y vuelta.",
+   "terminada": true,
+   "partidosJugados": 380,
+   "partidosTotales": 380,
+   "fechas": 38,
+   "campeones": [],
+   "playoff": null,
+   "lider": "Chelsea",
+   "formato": "liga"
+  },
+  {
+   "pais": "Estados Unidos",
+   "club": "Atlanta United",
+   "fmt": "Liga (una rueda) + playoff de 16 a un partido y penales.",
+   "terminada": true,
+   "partidosJugados": 450,
+   "partidosTotales": 450,
+   "fechas": 33,
+   "campeones": [
+    "Fase regular: Inter Miami",
+    "Campeón: Austin FC"
+   ],
+   "playoff": null,
+   "lider": "Inter Miami",
+   "formato": "liga-playoff+po1"
+  },
+  {
+   "pais": "México",
+   "club": "América",
+   "fmt": "Liga (una rueda) + playoff de 8 ida y vuelta y penales.",
+   "terminada": true,
+   "partidosJugados": 334,
+   "partidosTotales": 334,
+   "fechas": 46,
+   "campeones": [
+    "Apertura: Monterrey",
+    "Clausura: Tigres UANL"
+   ],
+   "playoff": null,
+   "lider": "América",
+   "formato": "liga-playoff+AyC"
+  },
+  {
+   "pais": "Islandia",
+   "club": "Víkingur Reykjavík",
+   "fmt": "Liga, ida y vuelta, con segunda fase dividida.",
+   "terminada": true,
+   "partidosJugados": 162,
+   "partidosTotales": 162,
+   "fechas": 27,
+   "campeones": [],
+   "playoff": null,
+   "lider": "Valur Reykjavík",
+   "formato": "liga+2ªfase"
+  },
+  {
+   "pais": "Paraguay",
+   "club": "Cerro Porteño",
+   "fmt": "Liga, ida y vuelta (Apertura y Clausura).",
+   "terminada": true,
+   "partidosJugados": 264,
+   "partidosTotales": 264,
+   "fechas": 44,
+   "campeones": [
+    "Apertura: Club Guaraní",
+    "Clausura: Club Libertad"
+   ],
+   "playoff": null,
+   "lider": "Club Libertad",
+   "formato": "liga+AyC"
+  }
+ ],
+ "E": {
+  "total": 282,
+  "errs": [],
+  "esClasico": true,
+  "amarillasClasico": 4.14,
+  "amarillasNormal": 3.12,
+  "faltasClasico": 21.6,
+  "faltasNormal": 20.8,
+  "usuario": {
+   "marcasCalendario": 350,
+   "partido": {
+    "rival": "River Plate",
+    "nombre": "Superderby",
+    "rotulo": "Copa Argentina · Octavos de final · CLÁSICO",
+    "imp": 1.35,
+    "sev": 1.32,
+    "previa": true,
+    "aviso": true,
+    "marcador": "1-3"
+   }
+  }
+ },
+ "F": {
+  "res": [
+   {
+    "nom": "Liga ida y vuelta",
+    "equipos": 10,
+    "fechas": 18,
+    "campeon": "PEC Zwolle",
+    "formato": "Liga, ida y vuelta."
+   },
+   {
+    "nom": "Liga a una rueda",
+    "equipos": 7,
+    "fechas": 7,
+    "campeon": "Al-Nassr",
+    "formato": "Liga, una rueda."
+   },
+   {
+    "nom": "Liga con playoffs",
+    "equipos": 12,
+    "fechas": 27,
+    "campeon": "Derry City",
+    "formato": "Liga (ida y vuelta) + playoff de 6 ida y vuelta (final a un partido), alargue y penales."
+   },
+   {
+    "nom": "Grupos + eliminación",
+    "equipos": 16,
+    "fechas": 6,
+    "campeon": "Glentoran FC",
+    "formato": "4 grupos (una rueda), clasifican 2 por grupo + eliminación a un partido, alargue y penales."
+   },
+   {
+    "nom": "Eliminación directa",
+    "equipos": 20,
+    "fechas": 9,
+    "campeon": "Grenades FC",
+    "formato": "Eliminación directa ida y vuelta (final a un partido) y penales."
+   }
+  ],
+  "errs": [],
+  "guardados": 5,
+  "pantalla": {
+   "campeon": "Porto",
+   "torneos": 6
+  }
+ },
+ "G": {
+  "registro": {
+   "cargadas": [
+    {
+     "pais": "Liga de Prueba",
+     "liga": "Torneo de Prueba",
+     "clubes": 8,
+     "jugadores": 160,
+     "fuente": "archivo de prueba de tests/etapa6.mjs (no es una liga real)"
+    }
+   ],
+   "ignoradas": [],
+   "errores": []
+  },
+  "clubes": 8,
+  "nombre": "Torneo de Prueba",
+  "formato": "Liga (ida y vuelta) + playoff de 4 a un partido y penales.",
+  "plantel": 20,
+  "enOrden": true,
+  "temporada": {
+   "terminada": true,
+   "fechas": 16,
+   "playoff": "Fase regular: Prueba FC G · Campeón: Prueba FC C",
+   "campeon": "Prueba FC C",
+   "jugadores": 20
+  }
+ },
+ "errores": [],
+ "ok": true
+}

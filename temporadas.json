@@ -1,0 +1,283 @@
+{
+ "creada": {
+  "club": "River Plate",
+  "motor": "v2",
+  "v3": true,
+  "ia": "v2"
+ },
+ "temporadas": [
+  {
+   "est": {
+    "rivalesConFisico": 39,
+    "rivalesSinArquero": 0,
+    "rivalesMenos11": 0,
+    "lesionadosEnCancha": 0,
+    "maxLesionados": 20,
+    "fitMin": 48,
+    "partidosIA": 406,
+    "onceIAmal": 0,
+    "invierno": {
+     "total": 75,
+     "tipos": {
+      "traspaso": 60,
+      "préstamo": 15
+     }
+    }
+   },
+   "season": 2026,
+   "partidosUsuario": 39,
+   "golesLiga": 2.5,
+   "partidosLiga": 435,
+   "goleadas5": 0,
+   "golesConDetalle": "55/55",
+   "partidosV3": 39,
+   "temporada": 2026,
+   "ia": "v2",
+   "movimientos": 305,
+   "tipos": {
+    "vuelve de préstamo": 15,
+    "traspaso": 240,
+    "préstamo": 50
+   },
+   "dinero": 583.1,
+   "ejemplos": [
+    "Nico Paz: Como → Nottingham Forest (72.73M)",
+    "Francisco Conceição: Juventus → Crystal Palace (28.52M)",
+    "Carlos Romero (Villarreal): Villarreal → Crystal Palace (28M)",
+    "Mohamed Simakan: Al-Nassr → Sunderland (23.36M)"
+   ],
+   "eco": {
+    "clubes": 380,
+    "noNumericos": 0,
+    "min": 0.44,
+    "mediana": 6.41,
+    "max": 345.44
+   },
+   "prestamosActivos": 50,
+   "plantelMin": 24,
+   "arquerosMin": 1,
+   "defMin": 7,
+   "medMin": 6,
+   "delMin": 5,
+   "enDosClubes": [],
+   "enDosCount": 0,
+   "tamanoKB": 529,
+   "e5": {
+    "clubes": 380,
+    "negativos": 0,
+    "quiebra": 0,
+    "peor": [
+     "Fenerbahçe 8.98M (plantel 196.3M)",
+     "LAFC 4.57M (plantel 55.2M)"
+    ],
+    "deudaMax": 36.37,
+    "cuotasPendientes": 11,
+    "atrasadas": 0,
+    "bonosAtrasados": 0,
+    "pagos": {
+     "cuotas": 3,
+     "monto": 37.9,
+     "bonos": 6,
+     "bonosMonto": 16.81,
+     "bonosNo": 1
+    },
+    "com": 44.31,
+    "enCuotas": 11,
+    "clausulas": 0,
+    "usuario": {
+     "budget": 65,
+     "e5": false
+    }
+   },
+   "plantelUsuarioIntacto": true,
+   "salieronDelPlantel": [
+    "Nicolás Otamendi"
+   ],
+   "ms": 27924
+  },
+  {
+   "est": {
+    "rivalesConFisico": 40,
+    "rivalesSinArquero": 0,
+    "rivalesMenos11": 0,
+    "lesionadosEnCancha": 0,
+    "maxLesionados": 18,
+    "fitMin": 42,
+    "partidosIA": 406,
+    "onceIAmal": 0,
+    "invierno": {
+     "total": 75,
+     "tipos": {
+      "traspaso": 60,
+      "préstamo": 15
+     }
+    }
+   },
+   "season": 2027,
+   "partidosUsuario": 40,
+   "golesLiga": 2.52,
+   "partidosLiga": 435,
+   "goleadas5": 0,
+   "golesConDetalle": "66/66",
+   "partidosV3": 40,
+   "temporada": 2027,
+   "ia": "v2",
+   "movimientos": 526,
+   "tipos": {
+    "vuelve de préstamo": 64,
+    "retiro": 30,
+    "libre": 140,
+    "traspaso": 242,
+    "préstamo": 50
+   },
+   "dinero": 375.7,
+   "ejemplos": [
+    "Boubacar Kamara: Aston Villa → Bayern München (56.18M)",
+    "Morgan Gibbs-White: Nottingham Forest → Manchester City (48.14M)",
+    "Gregor Kobel: Borussia Dortmund → Bayern München (41.52M)",
+    "Pierre Kalulu: Juventus → Liverpool (29.34M)"
+   ],
+   "eco": {
+    "clubes": 661,
+    "noNumericos": 0,
+    "min": -0.67,
+    "mediana": 4.57,
+    "max": 355.06
+   },
+   "prestamosActivos": 50,
+   "plantelMin": 22,
+   "arquerosMin": 2,
+   "defMin": 7,
+   "medMin": 5,
+   "delMin": 5,
+   "enDosClubes": [],
+   "enDosCount": 0,
+   "tamanoKB": 786,
+   "e5": {
+    "clubes": 661,
+    "negativos": 0,
+    "quiebra": 0,
+    "peor": [
+     "West Ham 9.33M (plantel 242.53M)",
+     "Hellas Verona 3.22M (plantel 78.19M)"
+    ],
+    "deudaMax": 1.45,
+    "cuotasPendientes": 3,
+    "atrasadas": 0,
+    "bonosAtrasados": 0,
+    "pagos": {
+     "cuotas": 11,
+     "monto": 59.5,
+     "bonos": 10,
+     "bonosMonto": 12.64,
+     "bonosNo": 2
+    },
+    "com": 26.47,
+    "enCuotas": 3,
+    "clausulas": 0,
+    "usuario": {
+     "budget": 110,
+     "e5": false
+    }
+   },
+   "plantelUsuarioIntacto": true,
+   "salieronDelPlantel": [],
+   "ms": 28233
+  },
+  {
+   "est": {
+    "rivalesConFisico": 36,
+    "rivalesSinArquero": 0,
+    "rivalesMenos11": 0,
+    "lesionadosEnCancha": 0,
+    "maxLesionados": 18,
+    "fitMin": 42,
+    "partidosIA": 406,
+    "onceIAmal": 0,
+    "invierno": {
+     "total": 75,
+     "tipos": {
+      "traspaso": 60,
+      "préstamo": 15
+     }
+    }
+   },
+   "season": 2028,
+   "partidosUsuario": 36,
+   "golesLiga": 2.39,
+   "partidosLiga": 435,
+   "goleadas5": 1,
+   "golesConDetalle": "66/66",
+   "partidosV3": 36,
+   "temporada": 2028,
+   "ia": "v2",
+   "movimientos": 531,
+   "tipos": {
+    "vuelve de préstamo": 65,
+    "libre": 140,
+    "retiro": 35,
+    "traspaso": 240,
+    "préstamo": 51
+   },
+   "dinero": 393.3,
+   "ejemplos": [
+    "Robin Risser: Lens → Real Madrid (59.1M)",
+    "Francisco Trincão: Al-Ahli → Newcastle (47.94M)",
+    "Abdukodir Khusanov: Manchester City → Paris Saint-Germain (32.87M)",
+    "Mathys Tel: Tottenham → Bayern München (20.39M)"
+   ],
+   "eco": {
+    "clubes": 887,
+    "noNumericos": 0,
+    "min": 0.16,
+    "mediana": 3.95,
+    "max": 454.3
+   },
+   "prestamosActivos": 51,
+   "plantelMin": 22,
+   "arquerosMin": 1,
+   "defMin": 7,
+   "medMin": 6,
+   "delMin": 4,
+   "enDosClubes": [],
+   "enDosCount": 0,
+   "tamanoKB": 1001,
+   "e5": {
+    "clubes": 887,
+    "negativos": 0,
+    "quiebra": 0,
+    "peor": [
+     "Sunderland 19.53M (plantel 420.2M)",
+     "West Ham 12.98M (plantel 255.34M)"
+    ],
+    "deudaMax": 8.28,
+    "cuotasPendientes": 3,
+    "atrasadas": 0,
+    "bonosAtrasados": 0,
+    "pagos": {
+     "cuotas": 5,
+     "monto": 21.52,
+     "bonos": 8,
+     "bonosMonto": 7.18,
+     "bonosNo": 1
+    },
+    "com": 31.57,
+    "enCuotas": 2,
+    "clausulas": 0,
+    "usuario": {
+     "budget": 147,
+     "e5": false
+    }
+   },
+   "plantelUsuarioIntacto": true,
+   "salieronDelPlantel": [
+    "Giovanni González",
+    "Marcos Acuña"
+   ],
+   "ms": 26398
+  }
+ ],
+ "errores": [],
+ "fallas": [],
+ "ok": true
+}
