@@ -140,4 +140,5 @@ con 0 campos distintos, con la copia "Antes de actualizar a la versión 12.20.0"
 
 ### Escudos de las otras ligas
 `tools/escudos_wikipedia.py` revisó los 864 clubes que no tenían escudo y guardó solo los que pudo comprobar, porque el
-artículo de Wikipedia nombra al club. Los que no se encontraron quedan con el escudo genérico.
+artículo de Wikipedia nombra al club. Hay 334 escudos nuevos: la lista pasó de 1517 a 1851, contando los 10 de las 5 grandes
+ligas. El resto queda con el escudo genérico.
