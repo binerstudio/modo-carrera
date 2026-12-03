@@ -177,9 +177,7 @@ body .ctoast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bott
 /* tema: color de acento de las pantallas rediseñadas (inicio, torneos, cuenta) */
 html[data-tema="grafito"] #miH,html[data-tema="grafito"] #mcTor,html[data-tema="grafito"] #mcCta{--oro:linear-gradient(180deg,#e9edf3 0%,#a7b0bf 50%,#6c7686 100%);--oro2:#b9c2d0}
 html[data-tema="blanco"] #miH,html[data-tema="blanco"] #mcTor,html[data-tema="blanco"] #mcCta{--oro:linear-gradient(180deg,#ffffff 0%,#eef2f8 50%,#c9d2e0 100%);--oro2:#f4f7fb}
-/* modo claro: colores invertidos (las imágenes, escudos y la cancha vuelven a su color) */
-html.mc-claro{filter:invert(1) hue-rotate(180deg);background:#fff}
-html.mc-claro img,html.mc-claro canvas,html.mc-claro video,html.mc-claro .club-badge,html.mc-claro svg image{filter:invert(1) hue-rotate(180deg)}
+/* modo claro: 12.21 paleta propia (js/etapa-b/tema.js y css/etapa-b.css), ya no se invierten los colores */
 /* tamaño de texto */
 html[data-texto="chico"] body{zoom:.92}html[data-texto="grande"] body{zoom:1.1}
 /* 12.19 · computadora: un poco más grande (texto ~17 px, botones ~50 px) y centrado */

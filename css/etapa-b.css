@@ -1,0 +1,6 @@
+/* ===== MODO CARRERA 12.21 · ETAPA B · diseño sobrio (esta hoja no la toca js/etapa-b/tema.js) ===== */
+:root{--eb-bg:#0e1116;--eb-s1:#151a21;--eb-s2:#1b222b;--eb-line:rgba(255,255,255,.08);--eb-tx:#e6eaf0;--eb-tx2:#8f9aab;--eb-acc:#e2b13c;--eb-ok:#3fb37f;--eb-bad:#e5534b;--eb-r:12px}
+html.mc-claro{--eb-bg:#f3f5f8;--eb-s1:#ffffff;--eb-s2:#f6f8fb;--eb-line:#e1e6ed;--eb-tx:#141a23;--eb-tx2:#5d6878;--eb-acc:#d9a521}
+/* íconos de línea fina, todos iguales */
+svg.si [stroke],svg.ti [stroke],svg.cn [stroke]{stroke-width:1.7!important}
+svg.si [fill="currentColor"],svg.ti [fill="currentColor"]{fill:none!important;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}

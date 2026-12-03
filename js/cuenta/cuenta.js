@@ -252,7 +252,7 @@ const OPC = {
   dificultad: ['Dificultad', [['Normal', 'Normal', 'Como siempre'], ['Difícil', 'Difícil', 'Menos presupuesto y fichajes más caros'], ['Experto', 'Experto', 'Para los que buscan un desafío']]],
   velocidad: ['Velocidad de simulación', [[1, 'x1', 'Los partidos van más lentos'], [2, 'x2', 'Normal'], [4, 'x4', 'Lo más rápido']]],
   estilo: ['Estilo de simulación', [['completo', 'Realista', 'Partido completo en la cancha'], ['mejores', 'Mejores jugadas', 'Solo las jugadas que marcás'], ['simular', 'Solo resultado', 'Directo al resultado con estadísticas']]],
-  modo: ['Modo', [['oscuro', 'Oscuro', ''], ['claro', 'Claro', 'Colores invertidos, fondo claro']]],
+  modo: ['Modo', [['oscuro', 'Oscuro', ''], ['claro', 'Claro', 'Fondo claro y tarjetas blancas']]],
   texto: ['Tamaño de texto', [['chico', 'Chico', ''], ['medio', 'Medio', ''], ['grande', 'Grande', '']]],
   idioma: ['Idioma', [['es', 'Español', ''], ['en', 'English', ''], ['he', 'עברית', '']]]
 };
