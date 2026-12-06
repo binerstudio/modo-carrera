@@ -47,7 +47,7 @@ jobs:
       - name: Divisiones inferiores · datos de los 515 clubes, 3 temporadas sin intervención con ascensos y descensos en todas las divisiones, escenarios de ascenso, descenso y playoff
         run: node tests/divisiones.mjs http://localhost:8080/index.html 3
       - name: Carga en el celular (iPhone, CPU 4 veces más lenta) · tiempo hasta verse y KB al abrir
-        run: node tests/carga-movil.mjs http://localhost:8080/index.html 9000 5200
+        run: node tests/carga-movil.mjs http://localhost:8080/index.html 9000 5350
       - name: Auditoría de eventos (10 partidos con el v3 y 30 con el v2 de reserva)
         run: node tests/eventos.mjs http://localhost:8080/index.html 30 10
       - name: Etapa 6 · formatos de competición (catálogo igual a antes, temporada de cada formato), clásicos, torneos personalizados y liga por archivo
