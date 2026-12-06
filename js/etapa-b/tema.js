@@ -58,6 +58,8 @@ function oscuro(c, rol, ctx) {
     if (a < .4) return out(255, 255, 255, Math.min(.1, a * .6));
     return out(NEUTRO_SEL[0], NEUTRO_SEL[1], NEUTRO_SEL[2], a);
   }
+  /* velos azules semitransparentes (paneles teñidos) → velo neutro */
+  if (h >= 195 && h <= 245 && k > .2 && a < .5 && !ctx.pri) { if (rol === 'bg') return out(255, 255, 255, Math.min(.05, a * .18)); if (rol === 'brd') return out(255, 255, 255, Math.min(.1, a * .25 + .03)) }
   /* azul marino → pizarra (menos saturado), tanto fondos como bordes oscuros */
   if (l < .34 && k > .06 && (rol === 'bg' || rol === 'brd' || rol === 'var')) return fromHsl(h, s * .38, l * .96, a);
   return null;
@@ -76,10 +78,12 @@ function claro(c, rol, ctx) {
   }
   if (rol === 'brd') {
     if (marca) return out(196, 205, 217, a);
+    if (h >= 195 && h <= 245 && k > .2 && a < .5 && l >= .3) return out(15, 23, 42, Math.min(.12, a * .3 + .04));
     if (l < .38) return fromHsl(h, Math.min(s, .22), .86 + l * .1, a < 1 ? Math.min(1, a + .3) : 1);
     if (l > .6 && k < .25) return a < .6 ? out(15, 23, 42, Math.min(.16, a * 1.3 + .02)) : out(205, 212, 222, a);
     return null;
   }
+  if (h >= 195 && h <= 245 && k > .2 && a < .5 && !ctx.pri && l >= .3) return out(15, 23, 42, Math.min(.05, a * .15 + .01));
   /* fondos */
   if (marca) return out(223, 229, 237, a);
   if (l < .3) {

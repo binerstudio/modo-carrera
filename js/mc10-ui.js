@@ -89,7 +89,7 @@ let WT='comps',WSUB={};
 function ensureWorldPage(){if($('world'))return;const s=document.createElement('section');s.id='world';s.className='page';
  s.innerHTML=`<div class="eyebrow">MODO CARRERA 11.0</div><h1>Mundo</h1><div class="mc10-tabs" id="mc10WTabs"></div><div id="mc10WBody"></div>`;
  const ref=$('more')||document.querySelector('.page:last-of-type');ref.parentNode.insertBefore(s,ref)}
-const WTABS=[['comps','🏆 Torneos'],['nt','🌐 Selecciones'],['rank','📈 Rankings'],['leagues','🗺️ Ligas'],['hist','📜 Historial'],['coach','🧑‍💼 Entrenadores'],['clubs','🏟️ Clubes'],['moves','🔁 Traspasos']];
+const WTABS=[['comps','Torneos'],['nt','Selecciones'],['rank','Rankings'],['leagues','Ligas'],['hist','Historial'],['coach','Entrenadores'],['clubs','Clubes'],['moves','Traspasos']];
 window.mc10World=function(tab){if(tab)WT=tab;go('world')};
 function renderWorld(){ensureWorldPage();if(!career)return;$('mc10WTabs').innerHTML=WTABS.map(([k,l])=>`<button class="${WT===k?'on':''}" onclick="mc10World('${k}')">${l}</button>`).join('');
  const b=$('mc10WBody');try{b.innerHTML=({comps:compsView,nt:ntView,rank:rankView,leagues:leaguesView,hist:histView,coach:coachView,clubs:()=>window.mcClubesHTML?mcClubesHTML():'',moves:movesView}[WT]||compsView)()}catch(e){console.error(e);b.innerHTML='<div class="card"><p>No se pudo mostrar esta sección.</p></div>'}}

@@ -574,10 +574,10 @@ function clubBuild(){const c=C(),s=$('dashboard');if(!c||!s)return;let box=$('m1
   const fpill=isL&&tot?`FECHA ${Math.min(rr+1,tot)}/${tot}`:esc(String(cur.label||'').replace(/^.*·\s*/,'').toUpperCase()||'COPA');
   const ln=String(lgName(c.country));const comp=isL?`${esc(ln.length>16?'Liga':ln)} - Fecha ${Math.min(rr+1,tot)}`:esc(cur.label||'Copa');
   nx=`<div class="pn nx"><div class="ph"><b>Próximo desafío</b><span class="pill">${sv('cal')}${fpill}</span></div>
-   <div class="vs"><div class="tm">${badge(cur.home,62)}<div><b>${esc(cur.home)}</b><small>LOCAL</small></div></div><em>VS</em><div class="tm r"><div><b>${esc(cur.away)}</b><small>VISITANTE</small></div>${badge(cur.away,62)}</div></div>
+   <div class="vs"><div class="tm">${badge(cur.home,62)}<div><b>${esc(cur.home)}</b><small>Local</small></div></div><em>VS</em><div class="tm r"><div><b>${esc(cur.away)}</b><small>Visitante</small></div>${badge(cur.away,62)}</div></div>
    <div class="inf"><span>${sv('trophy')}${comp}</span><span>${sv('cal')}${ddate(d)}</span><span>${sv('stadium')}Estadio de ${esc(cur.home)}</span></div>
-   <button class="go" onclick="openMatch()">${sv('play')}IR A LA PREVIA DEL PARTIDO →</button></div>`}
- else nx=`<div class="pn nx"><div class="ph"><b>Próximo desafío</b></div><p class="em">No hay partidos pendientes. Revisá la tabla y el cierre de temporada.</p><button class="go" onclick="MC12.leagueTab('table')">VER CLASIFICACIÓN →</button></div>`;
+   <button class="go" onclick="openMatch()">${sv('play')}Ir a la previa del partido</button></div>`}
+ else nx=`<div class="pn nx"><div class="ph"><b>Próximo desafío</b></div><p class="em">No hay partidos pendientes. Revisá la tabla y el cierre de temporada.</p><button class="go" onclick="MC12.leagueTab('table')">Ver clasificación</button></div>`;
  const news=(M.news?M.news().filter(x=>x.cat==='club'&&!x.plain):[]).slice(0,2);
  box.innerHTML=`<div class="w">
  <div class="hd"><div class="stb"></div><div class="eb">CENTRO DE OPERACIONES</div><h1>${esc(c.club)}</h1><p>Entrenador: ${esc(c.manager||'—')}</p></div>
@@ -1183,18 +1183,15 @@ function mkt2(){const c=C(),s=$('market');if(!c||!s)return;let box=$('m12K2');
  let body='';
  if(T==='buy'||T==='wish'){if(T==='buy'&&!RES)run();const L=T==='wish'?segGet().map(id=>{try{return mcDB().byId.get(id)}catch(e){return null}}).filter(Boolean):RES;
   const CH=[['all','Todos'],['pos','Por Posición'],['club','Por Equipo'],['nat','Por Nacionalidad'],['more','Más '+(K.filters?'↑':'↓')]];
-  let sub='';
-  if(T==='buy'){if(K.chip==='pos')sub=`<div class="sb2"><div class="sl"><select onchange="MC12.k2F('pos',this.value)">${opt('','Todas las posiciones',K.pos)}${Object.entries(POSL).map(([k,v])=>opt(k,v+'s',K.pos)).join('')}</select>${sv('chev')}</div></div>`;
-   else if(K.chip==='club')sub=`<div class="sb2"><input type="search" placeholder="Nombre del equipo…" value="${esc(K.club)}" oninput="MC12.k2F('club',this.value,1)"></div>`;
-   else if(K.chip==='nat')sub=`<div class="sb2"><div class="sl"><select onchange="MC12.k2F('nat',this.value)">${opt('','Todas las nacionalidades',K.nat)}${nats().map(n=>opt(n,n,K.nat)).join('')}</select>${sv('chev')}</div></div>`}
-  const fil=K.filters&&T==='buy'?`<div class="flt"><label>Liga<div class="sl"><select onchange="MC12.k2F('lg',this.value)">${opt('','Todas las ligas',K.lg)}${lgs().map(l=>opt(l,lgName(l),K.lg)).join('')}</select>${sv('chev')}</div></label>
+  const sub=T==='buy'?`<div class="qf"><div class="sl"><select aria-label="Posición" onchange="MC12.k2F('pos',this.value)">${opt('','Todas las posiciones',K.pos)}${Object.entries(POSL).map(([k,v])=>opt(k,v+'s',K.pos)).join('')}</select>${sv('chev')}</div><div class="sl"><select aria-label="Nacionalidad" onchange="MC12.k2F('nat',this.value)">${opt('','Todas las nacionalidades',K.nat)}${nats().map(n=>opt(n,n,K.nat)).join('')}</select>${sv('chev')}</div></div>`:'';
+  const fil=K.filters&&T==='buy'?`<div class="flt"><label>Equipo<input type="search" placeholder="Nombre del equipo…" value="${esc(K.club)}" oninput="MC12.k2F('club',this.value,1)"></label><label>Liga<div class="sl"><select onchange="MC12.k2F('lg',this.value)">${opt('','Todas las ligas',K.lg)}${lgs().map(l=>opt(l,lgName(l),K.lg)).join('')}</select>${sv('chev')}</div></label>
    <label>Edad<div class="rg"><input type="number" min="15" max="45" value="${K.a0}" onchange="MC12.k2F('a0',+this.value)"><span>–</span><input type="number" min="15" max="45" value="${K.a1}" onchange="MC12.k2F('a1',+this.value)"></div></label>
    <label>GRL mínimo<input type="number" min="40" max="99" value="${K.g0}" onchange="MC12.k2F('g0',+this.value)"></label>
    <label>Valor<div class="sl"><select onchange="MC12.k2F('val',this.value)">${opt('','Cualquiera',K.val)}${opt('1','Hasta $1M',K.val)}${opt('5','Hasta $5M',K.val)}${opt('20','Hasta $20M',K.val)}${opt('50','Hasta $50M',K.val)}${opt('51','Más de $50M',K.val)}</select>${sv('chev')}</div></label>
    <label>Ordenar por<div class="sl"><select onchange="MC12.k2F('sort',this.value)">${opt('value','Valor de mercado',K.sort)}${opt('rating','GRL',K.sort)}${opt('pot','Potencial',K.sort)}${opt('young','Más jóvenes',K.sort)}${opt('cheap','Más baratos',K.sort)}</select>${sv('chev')}</div></label>
    <label class="ck"><input type="checkbox" ${K.tl?'checked':''} onchange="MC12.k2F('tl',this.checked)">Solo transferibles</label><label class="ck"><input type="checkbox" ${K.free?'checked':''} onchange="MC12.k2F('free',this.checked)">Agentes libres</label><button class="lk" onclick="MC12.k2Reset()">Limpiar filtros</button></div>`:'';
   body=`${T==='buy'?`<div class="srow"><div class="sr">${sv('search')}<input id="m12k2q" type="search" placeholder="Buscar jugador..." value="${esc(K.q)}" oninput="MC12.k2F('q',this.value,1)"></div><button class="fb${K.filters?' on':''}" onclick="MC12.k2Filt()">${sv('filter')}Filtros</button></div>
-   <div class="chips">${CH.map(x=>`<button class="${(x[0]==='more'?K.filters:K.chip===x[0])?'on':''}" onclick="MC12.k2Chip('${x[0]}')">${x[1]}</button>`).join('')}</div>${sub}${fil}<div class="cnt">${RES.length.toLocaleString('es-AR')} jugadores</div>`:`<div class="cnt">${L.length} ${L.length===1?'jugador':'jugadores'} en tu lista de deseos</div>`}
+   ${sub}${fil}<div class="cnt">${RES.length.toLocaleString('es-AR')} jugadores</div>`:`<div class="cnt">${L.length} ${L.length===1?'jugador':'jugadores'} en tu lista de deseos</div>`}
    <div class="lst">${L.slice(0,T==='buy'?K.n:999).map(p=>card(p,c)).join('')||`<p class="em">${T==='wish'?'Tu lista está vacía. Tocá la estrella de un jugador para agregarlo.':'No hay jugadores con esos filtros.'}</p>`}</div>
    ${T==='buy'&&RES.length>K.n?`<button class="more" onclick="MC12.k2More()">Mostrar más (${(RES.length-K.n).toLocaleString('es-AR')} restantes)</button>`:''}`}
  else body='<div id="m12K2Other"></div>';

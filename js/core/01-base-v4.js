@@ -237,7 +237,7 @@ function listPlayerSale(i){career.players[i].transferListed=true;career.inbox.un
 function renderAll(){[renderHome,renderDashboard,renderTactics,renderSquad,renderMarket,renderBoard,renderLeague,applyLanguage].forEach(f=>{try{f()}catch(e){console.warn(e)}})}
 
 const LANG={
- es:{nav:['INICIO','CLUB','TÁCTICA','PLANTEL','MERCADO','MÁS'],reset:'BORRAR PARTIDA GUARDADA',confirmReset:'¿Borrar definitivamente la carrera guardada en este dispositivo?'},
+ es:{nav:['Inicio','Club','Táctica','Plantel','Mercado','Más'],reset:'Borrar partida guardada',confirmReset:'¿Borrar definitivamente la carrera guardada en este dispositivo?'},
  en:{nav:['HOME','CLUB','TACTICS','SQUAD','TRANSFERS','MORE'],reset:'DELETE SAVED CAREER',confirmReset:'Permanently delete the career saved on this device?'},
  he:{nav:['בית','מועדון','טקטיקה','סגל','העברות','עוד'],reset:'מחיקת הקריירה השמורה',confirmReset:'למחוק לצמיתות את הקריירה השמורה במכשיר הזה?'}
 };

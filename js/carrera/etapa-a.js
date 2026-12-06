@@ -451,14 +451,14 @@
     const usados = TAB === "ent" ? e.ent.length : e.rec.length;
     const video = TAB === "ent" ? e.ve : e.vr;
     box.innerHTML = `<div class="w">${head}
- <div class="ea-top"><div class="ea-ti"><span class="ea-ic">🏋️</span><div><h2>Entrenamiento</h2><p>Fecha ${(c.round || 0) + 1} · temporada ${c.season}/${String(c.season + 1).slice(-2)}</p></div></div>
-  <div class="ea-cnt"><div class="${e.ent.length >= POR_FECHA ? "fin" : ""}"><small>Entrenamientos disponibles</small><b id="eaCntEnt">${POR_FECHA - e.ent.length}/${POR_FECHA}</b></div><div class="${e.rec.length >= POR_FECHA ? "fin" : ""}"><small>Recuperaciones disponibles</small><b id="eaCntRec">${POR_FECHA - e.rec.length}/${POR_FECHA}</b></div><div class="gem"><small>Gemas</small><b id="eaGemas">💎 ${+c.gemas || 0}</b></div></div>
-  <p class="ea-nota">Los contadores se renuevan en cada fecha. Ganá gemas con cada victoria de liga (+1 💎).</p></div>
+ <div class="ea-top"><div class="ea-ti"><div><h2>Entrenamiento</h2><p>Fecha ${(c.round || 0) + 1} · temporada ${c.season}/${String(c.season + 1).slice(-2)}</p></div></div>
+  <div class="ea-cnt"><div class="${e.ent.length >= POR_FECHA ? "fin" : ""}"><small>Entrenamientos</small><b id="eaCntEnt">${POR_FECHA - e.ent.length}/${POR_FECHA}</b></div><div class="${e.rec.length >= POR_FECHA ? "fin" : ""}"><small>Recuperaciones</small><b id="eaCntRec">${POR_FECHA - e.rec.length}/${POR_FECHA}</b></div><div class="gem"><small>Gemas</small><b id="eaGemas">${+c.gemas || 0}</b></div></div>
+  <p class="ea-nota">Se renuevan cada fecha. +1 gema por victoria de liga.</p></div>
  <div class="ea-tabs"><button class="${TAB === "ent" ? "on" : ""}" onclick="MCEntreno._tab('ent')">Entrenar</button><button class="${TAB === "rec" ? "on" : ""}" onclick="MCEntreno._tab('rec')">Recuperar</button></div>
  <div class="ea-info">${
    TAB === "ent"
-     ? `<b>Entrenar (${usados}/${POR_FECHA} usados)</b>: mejora chica y gradual según la edad y lo que le falta para su potencial; nunca pasa su potencial. <b>★ Especial</b>: +1 de GRL directo (video ${video ? "ya usado" : "disponible"} o ${COSTO_ENT} 💎), sin pasar el potencial.`
-     : `<b>Recuperar (${usados}/${POR_FECHA} usados)</b>: +20% de energía. <b>★ Especial</b>: energía al 100% o, si está lesionado, la lesión se acorta a la mitad (no se cura del todo). Video ${video ? "ya usado" : "disponible"} o ${COSTO_REC} 💎.`
+     ? `<b>Entrenar</b> (${usados}/${POR_FECHA}): mejora gradual hasta el potencial. <b>Especial</b>: +1 GRL (video ${video ? "usado" : "disponible"} o ${COSTO_ENT} gemas).`
+     : `<b>Recuperar</b> (${usados}/${POR_FECHA}): +20% de energía. <b>Especial</b>: energía al 100% o lesión a la mitad (video ${video ? "usado" : "disponible"} o ${COSTO_REC} gemas).`
  }</div>
  ${e.log.length ? `<div class="ea-log">${e.log.slice(0, 3).map((x) => `<p>${esc(x)}</p>`).join("")}</div>` : ""}
  <div class="ea-list">${orden.map((x) => filaJugador(c, x.p, x.i, e)).join("")}</div></div>`;
@@ -1284,7 +1284,7 @@
     if (on && !bar) {
       const b = document.createElement("div");
       b.id = "eaMatchBar";
-      b.innerHTML = `<button type="button" class="ea-mt" onclick="MCPartidoPanel.abrir()"><span>⚙</span>Tácticas / Cambios</button><button type="button" class="ea-ms" onclick="MCPartidoPanel.simular()">Simular hasta el final »</button>`;
+      b.innerHTML = `<button type="button" class="ea-mt" onclick="MCPartidoPanel.abrir()">Tácticas y cambios</button><button type="button" class="ea-ms" onclick="MCPartidoPanel.simular()">Simular hasta el final »</button>`;
       document.body.appendChild(b);
     } else if (!on && bar) bar.remove();
     if (!on) panelCerrar();
