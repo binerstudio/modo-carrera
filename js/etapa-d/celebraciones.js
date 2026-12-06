@@ -97,6 +97,8 @@ function flash(ic, kick, txt, club) {
   setTimeout(() => { el.classList.remove('in'); el.classList.add('out'); setTimeout(() => { el.remove(); mostrando = false; siguiente() }, animOn() ? 380 : 0) }, 2600) }
 function siguiente() {
   if (mostrando || !cola.length) return; if (document.getElementById('mdCel') || document.querySelector('.mdFlash')) return;
+  /* con otro panel abierto (torneos, configuración, fichas...) la celebración espera */
+  if (cola[0] && cola[0][0] === 'titulo' && otroPanel()) { setTimeout(siguiente, 1500); return }
   /* durante un partido en curso se espera a que termine */
   try { if (typeof match !== 'undefined' && match && !match.done && match.phase !== 'pre' && document.body.dataset.page === 'match') { setTimeout(siguiente, 1500); return } } catch (e) { }
   const [t, x] = cola.shift(); mostrando = true;
@@ -134,6 +136,12 @@ const oNew = window.mcNewSeason; if (typeof oNew === 'function') window.mcNewSea
 const oCreate = window.createCareer; if (typeof oCreate === 'function') window.createCareer = function () { const r = oCreate.apply(this, arguments); try { const c = C(); if (c) { c.celeb = null; estado(c) } } catch (e) { } return r };
 /* las copas pueden terminar en fechas sin jornada de liga: se mira cada 2 s (barato) */
 setInterval(() => { try { const c = C(); if (c && c.club) revisar() } catch (e) { } }, 2000);
+/* otro panel a pantalla completa abierto encima (o un cambio de pantalla) cierra la celebración: queda en Mis títulos */
+function otroPanel() { for (const n of document.body.children) { if (n.id === 'mdCel' || n.classList.contains('mdFlash') || n.id === 'mdPrensa') continue;
+    try { const c = getComputedStyle(n); if (c.position === 'fixed' && c.display !== 'none' && c.visibility !== 'hidden' && n.offsetWidth >= innerWidth * .9 && n.offsetHeight >= innerHeight * .6) return true } catch (e) { } } return false }
+try { new MutationObserver(ms => { if (!document.getElementById('mdCel')) return; for (const m of ms) for (const n of m.addedNodes) { if (n.nodeType !== 1 || n.id === 'mdCel' || n.classList.contains('mdFlash')) continue;
+    if (n.id === 'mcTor' || n.matches('.ebPan,.mdPan,.modal,[role=dialog]') || (getComputedStyle(n).position === 'fixed' && n.offsetWidth >= innerWidth * .9)) { cerrar(); return } } }).observe(document.body, { childList: true }) } catch (e) { }
+if (typeof window.go === 'function') { const oGo = window.go; window.go = function () { if (document.getElementById('mdCel')) cerrar(); return oGo.apply(this, arguments) } }
 
 window.MCCeleb = { revisar, celebrar, cerrar, corta, ver: verGuardada, estado, resumen, animOn, aplicarAnim, revisarTemporada, _cola: () => cola.length };
 })();
