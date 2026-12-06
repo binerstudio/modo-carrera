@@ -35,3 +35,5 @@ tests/out/partido-*
 tests/out/etapa-a*
 tests/out/tactica-*
 tools/__pycache__/
+tests/out/etapa-b/
+tests/out/etapa-b.json
