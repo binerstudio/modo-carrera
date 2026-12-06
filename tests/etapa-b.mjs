@@ -20,7 +20,7 @@ import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';
 const URL = process.argv[2] || 'http://localhost:8080/index.html';
 const DIR = 'tests/out/etapa-b/'; mkdirSync(DIR, { recursive: true });
-const fallas = [], out = {}, errores = [];
+const fallas = [], out = {}, errores = []; let T6 = {};
 const ok = (c, m) => { if (!c) fallas.push(m); return !!c };
 const browser = await chromium.launch();
 async function nueva(vp, modo) {
@@ -32,7 +32,7 @@ async function nueva(vp, modo) {
   return { ctx, page };
 }
 const crear = (pg, club = 'Real Madrid', pais = 'España') => pg.evaluate(([club, pais]) => { go('newcareer'); const c = document.getElementById('country'); c.value = pais; fillClubs(); document.getElementById('clubChoice').value = club; createCareer(); try { MCSorteoVer.cerrar() } catch (e) { } }, [club, pais]);
-const jugarTemporada = pg => pg.evaluate(() => { let g = 0; while (!mcSeasonOver() && g++ < 160) { openMatch(); if (!match) break; mcSimEnd(); match.finished = true } mcNewSeason(); try { MCSorteoVer.cerrar() } catch (e) { } });
+const jugarTemporada = pg => pg.evaluate(async () => { let g = 0; while (!mcSeasonOver() && g++ < 160) { openMatch(); if (!match) break; mcSimEnd(); match.finished = true } const s0 = career.season; await mcNewSeason(); try { MCSorteoVer.cerrar() } catch (e) { } if (career.season === s0) throw new Error('la temporada no avanzó') });   // mcNewSeason espera a que carguen las ligas del mundo
 
 /* ---------- revisión de una pantalla: desborde, pestañas, dorado, rayas ---------- */
 const revisar = pg => pg.evaluate(() => {
@@ -182,7 +182,7 @@ async function recorrido(w, h, modo) {
   out.directiva = await page.evaluate(() => { const el = document.getElementById('ebDir'); return el ? { txt: el.textContent.replace(/\s+/g, ' '), graf: el.querySelectorAll('svg polyline, svg path').length } : null });
   ok(out.directiva && /Objetivos/i.test(out.directiva.txt) && /\d+\s*%/.test(out.directiva.txt) && /Historial/i.test(out.directiva.txt), '5: la directiva no muestra objetivos, nivel e historial: ' + (out.directiva && out.directiva.txt.slice(0, 200)));
   await page.evaluate(() => { MCClub.cerrar(); go('dashboard') }); await page.click('header .x-club'); await page.waitForTimeout(150); await page.click('#ebClubMenu button:has-text("Finanzas")'); await page.waitForTimeout(200);
-  out.finanzas = await page.evaluate(() => { const el = document.getElementById('ebFin'); return el ? { txt: el.textContent.replace(/\s+/g, ' '), barras: el.querySelectorAll('.bar, .barras > *, svg rect').length, temporadas: Object.keys(career.ebFin && career.ebFin.t || {}).length } : null });
+  out.finanzas = await page.evaluate(() => { const el = document.getElementById('ebFin'); return el ? { txt: el.textContent.replace(/\s+/g, ' '), barras: el.querySelectorAll('.bars > *, svg rect').length, temporadas: Object.keys(career.ebFin && career.ebFin.t || {}).length } : null });
   ok(out.finanzas && ['Ingresos', 'Gastos', 'fichajes', 'sueldos'].every(x => new RegExp(x, 'i').test(out.finanzas.txt)), '5: finanzas no muestra ingresos, gastos y presupuestos: ' + (out.finanzas && out.finanzas.txt.slice(0, 240)));
   ok(out.finanzas && out.finanzas.barras >= 2 && out.finanzas.temporadas >= 2, '5: finanzas no tiene el gráfico por temporada: ' + JSON.stringify(out.finanzas && { b: out.finanzas.barras, t: out.finanzas.temporadas }));
   await page.evaluate(() => MCClub.cerrar());
@@ -191,12 +191,12 @@ async function recorrido(w, h, modo) {
   out.temporadas = await page.evaluate(async () => { const pasada = career.season - 1; MCTemporadas.abrir(); const sel = document.getElementById('ebTsel'), opts = [...sel.options].map(o => +o.value);
     MCTemporadas.ver(pasada); await new Promise(r => setTimeout(r, 100)); const el = document.getElementById('ebTemp');
     const liga = { filas: el.querySelectorAll('.ebT tbody tr').length, campeon: (el.querySelector('.camp b') || {}).textContent, goles: el.querySelectorAll('.gl').length, txt: el.textContent.replace(/\s+/g, ' ').slice(0, 200) };
-    MCTemporadas.tab('copa'); await new Promise(r => setTimeout(r, 80)); const copa = { campeones: [...el.querySelectorAll('.camp b')].map(b => b.textContent), txt: el.textContent.replace(/\s+/g, ' ').slice(0, 200) };
-    MCTemporadas.tab('int'); await new Promise(r => setTimeout(r, 80)); const intl = { comps: [...el.querySelectorAll('section.cp h2')].map(h => h.textContent), campeones: [...el.querySelectorAll('.camp b')].map(b => b.textContent) };
+    MCTemporadas.tab('copa'); await new Promise(r => setTimeout(r, 80)); const copa = { campeones: [...el.querySelectorAll('.camp b, .otra b')].map(b => b.textContent), txt: el.textContent.replace(/\s+/g, ' ').slice(0, 200) };
+    MCTemporadas.tab('int'); await new Promise(r => setTimeout(r, 80)); const intl = { comps: [...el.querySelectorAll('section.cp h2, .otra small')].map(h => h.textContent), campeones: [...el.querySelectorAll('.camp b, .otra b')].map(b => b.textContent) };
     const filasTabs = el.querySelectorAll('.tabs1').length; MCTemporadas.cerrar();
     const e = career.world.hist.find(h => h.season === pasada) || {};
     return { opts, pasada, liga, copa, intl, filasTabs, campeonGuardado: String(e.league || '').split(' · ').map(x => x.replace(/^[^:]*:\s*/, '')), copasGuardadas: Object.values(e.cups || {}), intGuardadas: Object.values(e.cont || {}) } });
-  const T6 = out.temporadas;
+  T6 = out.temporadas;
   ok(T6.opts.includes(T6.pasada) && T6.opts.length >= 2, '6: la temporada jugada no aparece en el selector: ' + JSON.stringify(T6.opts));
   ok(T6.liga.filas >= 18 && T6.campeonGuardado.includes(T6.liga.campeon) && T6.liga.goles >= 3, '6: la liga pasada no muestra tabla final, campeón y goleadores: ' + JSON.stringify(T6.liga));
   ok(T6.copasGuardadas.length ? T6.copasGuardadas.every(c => T6.copa.campeones.includes(c)) : true, '6: la copa pasada no muestra su campeón: ' + JSON.stringify(T6.copa));
@@ -205,7 +205,7 @@ async function recorrido(w, h, modo) {
 
   /* 7) negociaciones */
   out.nego = await page.evaluate(async () => { const d = mcDB(); const o = d.list.find(x => x.club !== career.club && x.rating > 75) || d.list[0]; MC12.nego(o.id); await new Promise(r => setTimeout(r, 250));
-    const el = document.getElementById('m12N'); const r = { filas: el.querySelectorAll('.st').length, tabs: [...el.querySelectorAll('.st button')].map(b => b.textContent.trim()), campos: [...el.querySelectorAll('.of2 label, .of2 .lb, .of2 small')].map(x => x.textContent.trim()).join('|'), res: (document.getElementById('m12nRes') || {}).textContent || '', send: !!el.querySelector('.send'), palabras: el.textContent.trim().split(/\s+/).length };
+    const el = document.getElementById('m12N'); const r = { filas: el.querySelectorAll('.st').length, tabs: [...el.querySelectorAll('.st button')].map(b => b.textContent.trim()), campos: [...el.querySelectorAll('.of2 .fr > span')].map(x => x.textContent.trim()).join('|'), res: (document.getElementById('m12nRes') || {}).textContent || '', send: !!el.querySelector('.send'), palabras: el.textContent.trim().split(/\s+/).length };
     return r });
   ok(out.nego.filas === 1 && out.nego.tabs.length >= 4, '7: las negociaciones no tienen una sola fila de pestañas: ' + JSON.stringify(out.nego.tabs));
   ok(['Monto', 'Tipo', 'Contrato', 'Salario'].every(x => new RegExp(x, 'i').test(out.nego.campos)), '7: al formulario le falta monto, tipo, contrato o salario: ' + out.nego.campos);

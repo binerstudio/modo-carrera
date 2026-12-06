@@ -309,3 +309,5 @@ nav.nav button:before,nav.nav button:after{box-shadow:none!important}
 #mcCta .cbg .luz,#mcCta .cbg .fila{display:none!important}
 #eaMatchBar button{text-transform:none!important;letter-spacing:0!important;font-weight:600!important;box-shadow:none!important}
 #eaMatchBar .ea-mt{background:var(--eb-s2)!important;color:var(--eb-tx)!important;border:1px solid var(--eb-line)!important}
+#ebTemp .otra .t{display:flex;justify-content:space-between;gap:10px;width:100%}
+#ebTemp .otra small{color:var(--eb-tx2)}

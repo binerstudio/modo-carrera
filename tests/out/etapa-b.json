@@ -1,0 +1,1375 @@
+{
+ "fallas": [],
+ "pantallas": {
+  "390-oscuro": {
+   "01-inicio": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "filasQue": [
+     "modos"
+    ],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "02-mis-titulos": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "03-elegir-equipo": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "04-resumen": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "05-plantel": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "06-titular": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "filasQue": [
+     "tabs1 t3"
+    ],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "07-tacticas": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "08-entrenamiento": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "09-ficha-resumen": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "filasQue": [
+     "ftabs"
+    ],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "10-ficha-atributos": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "filasQue": [
+     "ftabs"
+    ],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "11-ficha-acciones": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "filasQue": [
+     "ftabs"
+    ],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "12-mercado": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "filasQue": [
+     "tabs1"
+    ],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "13-negociacion": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "filasQue": [
+     "st"
+    ],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "14-tabla": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "15-calendario": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "16-copas": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "17-menu-club": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "18-directiva": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "19-finanzas": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "20-temporadas": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "filasQue": [
+     "tabs1"
+    ],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "21-mundo": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "22-configuracion": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "23-ajustes": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "24-partido": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "colores": {
+    "claro": false,
+    "fondo": 0.06558117647058823,
+    "tarjeta": 0.12864078431372547,
+    "texto": 0.9999999999999999,
+    "tema": "#0e1116"
+   }
+  },
+  "390-claro": {
+   "01-inicio": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "filasQue": [
+     "modos"
+    ],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "02-mis-titulos": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "03-elegir-equipo": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "04-resumen": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "05-plantel": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "06-titular": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "filasQue": [
+     "tabs1 t3"
+    ],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "07-tacticas": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "08-entrenamiento": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "09-ficha-resumen": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "filasQue": [
+     "ftabs"
+    ],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "10-ficha-atributos": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "filasQue": [
+     "ftabs"
+    ],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "11-ficha-acciones": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "filasQue": [
+     "ftabs"
+    ],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "12-mercado": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "filasQue": [
+     "tabs1"
+    ],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "13-negociacion": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "filasQue": [
+     "st"
+    ],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "14-tabla": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "15-calendario": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "16-copas": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "17-menu-club": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "18-directiva": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "19-finanzas": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "20-temporadas": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "filasQue": [
+     "tabs1"
+    ],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "21-mundo": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "22-configuracion": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "23-ajustes": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "24-partido": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "colores": {
+    "claro": true,
+    "fondo": 0.9599662745098039,
+    "tarjeta": 0.97592,
+    "texto": 0.10196078431372547,
+    "tema": "#f3f5f8"
+   }
+  },
+  "1280-oscuro": {
+   "01-inicio": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "filasQue": [
+     "modos"
+    ],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "02-mis-titulos": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "03-elegir-equipo": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "04-resumen": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "05-plantel": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "06-titular": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "filasQue": [
+     "tabs1 t3"
+    ],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "07-tacticas": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "08-entrenamiento": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "09-ficha-resumen": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "filasQue": [
+     "ftabs"
+    ],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "10-ficha-atributos": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "filasQue": [
+     "ftabs"
+    ],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "11-ficha-acciones": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "filasQue": [
+     "ftabs"
+    ],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "12-mercado": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "filasQue": [
+     "tabs1"
+    ],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "13-negociacion": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "filasQue": [
+     "st"
+    ],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "14-tabla": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "15-calendario": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "16-copas": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "17-menu-club": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "18-directiva": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "19-finanzas": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "20-temporadas": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "filasQue": [
+     "tabs1"
+    ],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "21-mundo": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "22-configuracion": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "23-ajustes": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "24-partido": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "colores": {
+    "claro": false,
+    "fondo": 0.06558117647058823,
+    "tarjeta": 0.12864078431372547,
+    "texto": 0.9999999999999999,
+    "tema": "#0e1116"
+   }
+  },
+  "1280-claro": {
+   "01-inicio": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "filasQue": [
+     "modos"
+    ],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "02-mis-titulos": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "03-elegir-equipo": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "04-resumen": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "05-plantel": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "06-titular": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "filasQue": [
+     "tabs1 t3"
+    ],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "07-tacticas": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "08-entrenamiento": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "09-ficha-resumen": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "filasQue": [
+     "ftabs"
+    ],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "10-ficha-atributos": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "filasQue": [
+     "ftabs"
+    ],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "11-ficha-acciones": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "filasQue": [
+     "ftabs"
+    ],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "12-mercado": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "filasQue": [
+     "tabs1"
+    ],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "13-negociacion": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "filasQue": [
+     "st"
+    ],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "14-tabla": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "15-calendario": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "16-copas": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "17-menu-club": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "18-directiva": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "19-finanzas": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "20-temporadas": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "filasQue": [
+     "tabs1"
+    ],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "21-mundo": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "22-configuracion": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "23-ajustes": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "24-partido": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "filasQue": [],
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": [],
+    "filtro": "none|none"
+   },
+   "colores": {
+    "claro": true,
+    "fondo": 0.9599662745098039,
+    "tarjeta": 0.97592,
+    "texto": 0.10196078431372547,
+    "tema": "#f3f5f8"
+   }
+  }
+ },
+ "inicio": {
+  "h1": "Modo Carrera",
+  "p": "Elegí un club y llevalo a lo más alto.",
+  "botones": 2,
+  "grandes": 0,
+  "arte": 0,
+  "intl": false,
+  "tit": "Mis títulosTu vitrina de carrera y online",
+  "curvas": 0
+ },
+ "elegir": {
+  "buscador": true,
+  "region": 7,
+  "liga": 263,
+  "antes": 30,
+  "h1": "Elegí tu equipo",
+  "busca": 3,
+  "txt": "Boca JuniorsArgentinaBoca UnidosArgentina · Torneo Federal A · Zona 2Boca Juniors de CaliColombia · Primera B",
+  "ligaElegida": "Liga Profesional Argentina · Argentina",
+  "h2": "Liga Profesional Argentina · Argentina30 equipos",
+  "enLiga": 30,
+  "regionElegida": "Europa",
+  "ligasRegion": 82
+ },
+ "temporadaSeg": 39,
+ "titulos": {
+  "esperados": 0,
+  "total": 0,
+  "filas": [],
+  "liga": "Barcelona",
+  "cups": {
+   "Copa del Rey": "Villarreal"
+  },
+  "cont": {
+   "ucl": "Barcelona",
+   "uel": "AC Milan",
+   "uecl": "Atalanta",
+   "lib": "Internacional",
+   "sud": "Bragantino",
+   "acle": "Shanghai Port",
+   "acl2": "Al-Ahli",
+   "aclc": "Al-Seeb Club",
+   "cafcl": "Al Ahly",
+   "cafcc": "Orlando Pirates",
+   "ccc": "Cruz Azul",
+   "cacc": "Alianza FC (Panamá)",
+   "cacb": "Treasure Beach FC",
+   "ofccl": "Hienghène Sport"
+  },
+  "club": "Real Madrid",
+  "temporada": 2026,
+  "txt": "Mis títulos 0Carrera0Torneos0Online Modo carreraTodavía no ganaste títulos en el modo carrera. Se suman al terminar cada temporada. Torneos personalizadosNingún torneo ganado con tu equipo. OnlineTodavía no ganaste títulos online. "
+ },
+ "titulosOtros": {
+  "copa": true,
+  "online": true
+ },
+ "ficha": {
+  "tabs": [
+   "Resumen",
+   "Atributos",
+   "Estadísticas",
+   "Contrato",
+   "Acciones"
+  ],
+  "sec": {
+   "res": {
+    "visibles": [
+     "res"
+    ],
+    "txt": "GRL87Potencial87PosiciónMediocampistaEdad29 añosValor€81 MContrato2 temporadas"
+   },
+   "atr": {
+    "visibles": [
+     "atr"
+    ],
+    "txt": "Atributos estimados No hay una fuente con atributos reales para este jugador: estos valores se estiman a partir de su posición, su GRL y su edad (perfil: creador). Son los que usa el motor en los partidos. Gráfico de atributos (estimados)RIT 83TIR 74PAS 92REG "
+   },
+   "est": {
+    "visibles": [
+     "est"
+    ],
+    "txt": "0Partidos0Goles0Asistencias Estado físico42Moral99SituaciónDisponible"
+   },
+   "con": {
+    "visibles": [
+     "con"
+    ],
+    "txt": "Salario anual€3,8 MContrato2 temporadasValor de mercado€81 MTransferibleNoPie hábilDerecho"
+   },
+   "acc": {
+    "visibles": [
+     "acc"
+    ],
+    "txt": "Marcar fijoPoner transferibleRenovar contratoEntrenamiento"
+   }
+  },
+  "atributos": 31
+ },
+ "menu": {
+  "abierto": true,
+  "items": [
+   "Confianza de la directivaAlta · Objetivos e historial99%",
+   "FinanzasIngresos, gastos y presupuestos€221 M",
+   "Ir a Mi Carrera"
+  ]
+ },
+ "directiva": {
+  "txt": "Confianza de la directiva 99%Confianza alta La directiva respalda el proyecto. Objetivos de la temporada 2027/28 Pelear el títuloLa liga no empezóSin empezarNo pasar el presupuesto de sueldosMasa salarial €88,6 M de €128,4 MEn caminoTerminar la temporada con caja positivaCaja: €221 MEn camino Historial 2027/28En curso · 99%Se completa fecha a fecha.2026/2799% ",
+  "graf": 2
+ },
+ "finanzas": {
+  "txt": "Finanzas Presupuesto de fichajes€221 MPresupuesto de sueldos (estimado)€128,4 M Masa salarial€88,6 MMargen salarial€39,8 M Temporada 2027/28 Ingresos+€0Gastos−€0 Por temporada 2026/272027/28IngresosGastos Movimientos de caja anotados desde la versión 12.21. Ver detalle e infraestructura ",
+  "barras": 2,
+  "temporadas": 2
+ },
+ "temporadas": {
+  "opts": [
+   2027,
+   2026
+  ],
+  "pasada": 2026,
+  "liga": {
+   "filas": 20,
+   "campeon": "Barcelona",
+   "goles": 15,
+   "txt": "TemporadasTemporada2027/28 (en curso)2026/27LigaCopaInternacionalCampeón · LaLiga EA SportsBarcelona Real Madrid terminó 2º Tabla final#EquipoPJDGPts1Barcelona38+41862Real Madrid38+60833Atlético de Ma"
+  },
+  "copa": {
+   "campeones": [
+    "Villarreal"
+   ],
+   "txt": "TemporadasTemporada2027/28 (en curso)2026/27LigaCopaInternacionalCopa del ReyCampeónVillarrealFinal: Betis 3-4 Villarreal "
+  },
+  "intl": {
+   "comps": [
+    "UEFA Champions League",
+    "UEFA Europa League",
+    "UEFA Conference League",
+    "Copa Libertadores",
+    "Copa Sudamericana",
+    "AFC Champions League Elite",
+    "AFC Champions League Two",
+    "AFC Challenge League",
+    "CAF Champions League",
+    "CAF Confederation Cup",
+    "CONCACAF Champions Cup",
+    "Concacaf Central American Cup",
+    "Concacaf Caribbean Cup",
+    "OFC Champions League"
+   ],
+   "campeones": [
+    "Barcelona",
+    "AC Milan",
+    "Atalanta",
+    "Internacional",
+    "Bragantino",
+    "Shanghai Port",
+    "Al-Ahli",
+    "Al-Seeb Club",
+    "Al Ahly",
+    "Orlando Pirates",
+    "Cruz Azul",
+    "Alianza FC (Panamá)",
+    "Treasure Beach FC",
+    "Hienghène Sport"
+   ]
+  },
+  "filasTabs": 1,
+  "campeonGuardado": [
+   "Barcelona"
+  ],
+  "copasGuardadas": [
+   "Villarreal"
+  ],
+  "intGuardadas": [
+   "Barcelona",
+   "AC Milan",
+   "Atalanta",
+   "Internacional",
+   "Bragantino",
+   "Shanghai Port",
+   "Al-Ahli",
+   "Al-Seeb Club",
+   "Al Ahly",
+   "Orlando Pirates",
+   "Cruz Azul",
+   "Alianza FC (Panamá)",
+   "Treasure Beach FC",
+   "Hienghène Sport"
+  ]
+ },
+ "nego": {
+  "filas": 1,
+  "tabs": [
+   "Fichajes",
+   "Renovaciones",
+   "Ventas",
+   "Cedidos",
+   "Seguimiento"
+  ],
+  "campos": "Tipo|Monto|Contrato|Salario anual",
+  "res": "Pagás$8,5MContrato3 temporadas · $2,5M/añoTe queda$212,5M\n   Probabilidad de acuerdo7%Club 72% · Jugador 10%",
+  "send": true,
+  "palabras": 52
+ },
+ "vieja": {
+  "abierta": true,
+  "dir": true,
+  "fin": true,
+  "temp": 20,
+  "tit": true
+ },
+ "errores": []
+}

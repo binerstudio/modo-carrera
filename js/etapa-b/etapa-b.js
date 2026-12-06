@@ -185,10 +185,12 @@ function archivar(c) {
   const w = c && c.world; if (!w || !w.hist) return; const s = c.season, e = w.hist.find(h => h && h.season === s); if (!e) return;
   const B = (w.stats && w.stats[s] && w.stats[s].liga) || { g: {}, a: {} };
   const top = (o, n) => Object.entries(o || {}).sort((a, b) => (b[1][1] || 0) - (a[1][1] || 0)).slice(0, n).map(x => [x[0], x[1][0], x[1][1]]);
-  const comps = ((w.comps && w.comps.list) || []).map(cp => { let runner = null, final = null;
+  /* tablas solo de las competiciones que jugó tu club (si no, la partida crece mucho por temporada) */
+  const juega = cp => (cp.stages || []).some(st => (st.groups || []).some(g => (g || []).includes(c.club)) || (st.ties || []).some(t => t && (t.a === c.club || t.b === c.club)) || (st.teams || []).includes(c.club));
+  const comps = ((w.comps && w.comps.list) || []).map(cp => { let runner = null, final = null; const mia = juega(cp);
     try { const st = cp.stages[cp.stages.length - 1]; if (st && st.type === 'ko' && st.ties && st.ties.length === 1) { const t = st.ties[0]; runner = t.w === t.a ? t.b : t.a; final = (t.legs || []).filter(l => Array.isArray(l) && l[2] != null).map(l => [l[0], l[1], l[2], l[3], l[4] || null]) } } catch (x) { }
-    const tablas = []; try { (cp.stages || []).filter(st => st.type === 'grp').forEach(st => (st.groups || []).forEach((g, gi) => { const t = window.mcGrpTable ? mcGrpTable(st, gi) : []; tablas.push({ n: st.swiss ? (st.name || 'Fase liga') : 'Grupo ' + String.fromCharCode(65 + gi), t: t.map(r => [r.name, r.pts, r.pj, r.gf, r.gc]) }) })) } catch (x) { }
-    return { id: cp.id, name: cp.name, kind: cp.kind, champ: cp.champ || null, runner, final, tablas } });
+    const tablas = []; if (mia) try { (cp.stages || []).filter(st => st.type === 'grp').forEach(st => (st.groups || []).forEach((g, gi) => { const t = window.mcGrpTable ? mcGrpTable(st, gi) : []; tablas.push({ n: st.swiss ? (st.name || 'Fase liga') : 'Grupo ' + String.fromCharCode(65 + gi), t: t.map(r => [r.name, r.pts, r.pj, r.gf, r.gc]) }) })) } catch (x) { }
+    return mia ? { id: cp.id, name: cp.name, kind: cp.kind, champ: cp.champ || null, runner, final, tablas, mia: 1 } : { id: cp.id, name: cp.name, kind: cp.kind, champ: cp.champ || null, runner, final } });
   e.eb = { v: 1, gol: top(B.g, 10), asi: top(B.a, 10), comps };
 }
 (function () { const o = window.mcSeasonEnd; if (typeof o !== 'function' || o.__eb) return; const w = function (c) { const r = o.apply(this, arguments); try { archivar(c) } catch (x) { console.warn('EB archivo', x) } return r }; w.__eb = 1; window.mcSeasonEnd = w })();
@@ -212,9 +214,12 @@ function vistaTemporada(c, e) {
   let L = (eb.comps || []).filter(x => x.kind === kind);
   if (!L.length) L = Object.entries(kind === 'cup' ? (e.cups || {}) : (e.cont || {})).map(([k, v]) => ({ name: kind === 'cup' ? k : (CONT[k] || k.toUpperCase()), champ: v, tablas: [] }));
   if (!L.length) return `<p class="vacio">${kind === 'cup' ? 'No hubo copas nacionales guardadas esa temporada.' : 'No hubo torneos internacionales guardados esa temporada.'}</p>`;
-  return L.map(x => { const t = (x.tablas || []); const mio = t.filter(g => g.t.some(r => r[0] === club));
+  const tarjeta = x => { const t = (x.tablas || []); const mio = t.filter(g => g.t.some(r => r[0] === club));
     return `<section class="cp"><h2>${esc(x.name)}</h2>${campeon(x.champ, 'Campeón')}${x.runner ? `<p class="mio">${x.final && x.final.length ? 'Final: ' + x.final.map(f => `${esc(f[0])} ${f[2]}-${f[3]} ${esc(f[1])}${f[4] ? ` (pen. ${f[4][0]}-${f[4][1]})` : ''}`).join(' · ') : `Finalista: ${esc(x.runner)}`}</p>` : ''}
-     ${t.length ? `<details class="tb"><summary>Tablas (${t.length})</summary>${(mio.length ? mio.concat(t.filter(g => !mio.includes(g))) : t).map(g => `<h3>${esc(g.n)}</h3>${tabla(g.t, club)}`).join('')}</details>` : ''}</section>` }).join('');
+     ${t.length ? `<details class="tb"><summary>Tablas (${t.length})</summary>${(mio.length ? mio.concat(t.filter(g => !mio.includes(g))) : t).map(g => `<h3>${esc(g.n)}</h3>${tabla(g.t, club)}`).join('')}</details>` : ''}</section>` };
+  const esMia = x => x.mia || !(eb.comps && eb.comps.length) || x.champ === club || x.runner === club || (x.tablas || []).some(g => g.t.some(r => r[0] === club)) || (x.final || []).some(f => f[0] === club || f[1] === club);
+  const mias = L.filter(esMia), otras = L.filter(x => !esMia(x));
+  return (mias.length ? mias.map(tarjeta).join('') : '') + (otras.length ? `<details class="tb otras"${mias.length ? '' : ' open'}><summary>${mias.length ? 'Otras competiciones' : 'Competiciones'} (${otras.length})</summary><div class="ebCard lst">${otras.map(x => `<div class="gl otra"><span class="t"><small>${esc(x.name)}</small><b>${esc(x.champ || '—')}</b></span></div>`).join('')}</div></details>` : '');
 }
 function temporadas() {
   const c = CAR(); if (!c) return; const w = c.world || {}; const H = (w.hist || []).filter(h => h && h.season != null).sort((a, b) => b.season - a.season);
