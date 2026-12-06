@@ -60,7 +60,7 @@ Plantel › "Reserva y juveniles", con pestañas Primera, Reserva, Juveniles y C
   y mensajes viejos: la partida queda en ~1 MB después de 3 temporadas.
 
 ## Pruebas
-`tests/etapa-c.mjs` (nueva, en el CI). RESULTADOS: ver al final.
+`tests/etapa-c.mjs` (nueva, en el CI). Resultados de la última corrida local al final de esta sección.
 - A) Con intervención (Arsenal): marcar 3 fechas y simularlas; ficha del rival y "Simular hasta esta fecha"; otra liga
   (la tabla coincide con la del juego) y una copa; ofertas de selección a mitad de temporada, convocatoria (sacar uno y
   poner otro, y que la selección use ese cambio), convocados del club y de la IA ausentes en su partido siguiente,
@@ -80,3 +80,22 @@ Sobre la brecha: el envejecimiento de los jugadores del juego no depende del pue
 veteranos) bajan con los años y la brecha del mundo entre una temporada y otra puede subir aunque el mercado la achique
 en cada ventana. Por eso la prueba mide el efecto del mercado antes y después de cada ventana, y muestra la brecha
 entre temporadas como dato. No se cambió el envejecimiento para no mover los GRL de las carreras en curso.
+
+### Resultados (corrida local, la misma que corre el CI)
+| Prueba | Resultado |
+|---|---|
+| Calendario: marcar 3 fechas y simularlas; ficha del rival; simular hasta una fecha | OK |
+| Otras ligas: tabla igual a la del juego (1º Atlético de Madrid), 10 resultados, 30 goleadores, 279 ligas y copas | OK |
+| Selección: 2 ofertas a mitad de temporada, aceptada; convocatoria cambiada y usada; 14 convocados del club ausentes; la IA también pierde convocados | OK |
+| Partido de selección con el v3 y resultado guardado en la competición | OK |
+| Reserva y juveniles: juveniles con nombres reales, subir/bajar, cedido en su club y de vuelta | OK |
+| Traspasos por verano: 782 / 1077 / 1068 (660 traspasos); invierno: 166 / 165 / 165 | OK |
+| Puestos débiles que mejoran en cada verano: 303/919, 282/993, 347/1251 | OK |
+| Brecha línea débil vs once en cada ventana (antes→después): 2.393→2.206 · 2.407→2.393 · 2.476→2.304 · 2.508→2.473 · 2.721→2.534 · 2.746→2.709 | OK (baja en las 6) |
+| Juveniles nuevos cada temporada (4, 4, 4) | OK |
+| Mundial completo: 48 equipos, 12 grupos, 104 partidos · Copa América: 16, 4 grupos, 32 partidos | OK |
+| Partida después de 3 temporadas | 1062 KB (≤ 1100) |
+| 15 pantallas × celular/compu × oscuro/claro: nada afuera, una fila de pestañas, dorado, rayas, errores de JS | OK |
+| `tests/temporadas.mjs` (3 temporadas, regresión) | OK, 1058 KB |
+
+La brecha del mundo entre temporadas (2.241 → 2.155 → 2.596 → 3.098) se informa como dato: incluye el envejecimiento.
