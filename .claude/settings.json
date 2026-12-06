@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(git:*)",
+      "Bash(gh:*)",
+      "Bash(node:*)",
+      "Bash(npm:*)",
+      "Bash(npx:*)",
+      "Bash(python3:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(grep:*)",
+      "Bash(mkdir:*)",
+      "Bash(cp:*)",
+      "Bash(mv:*)",
+      "Edit(./**)",
+      "Write(./**)"
+    ],
+    "deny": [
+      "Bash(git push origin main)",
+      "Bash(git push origin main:*)",
+      "Bash(git push -u origin main:*)",
+      "Bash(git push --set-upstream origin main:*)",
+      "Bash(git push origin HEAD:main:*)",
+      "Bash(git push origin +main:*)",
+      "Bash(git push --force origin main:*)",
+      "Bash(git push -f origin main:*)",
+      "Bash(git push origin :main:*)",
+      "Bash(gh api -X PUT repos/binerstudio/modo-carrera/pulls/*/merge:*)",
+      "Bash(gh api --method PUT repos/binerstudio/modo-carrera/pulls/*/merge:*)",
+      "Bash(gh api -X POST repos/binerstudio/modo-carrera/merges:*)",
+      "Bash(gh api --method POST repos/binerstudio/modo-carrera/merges:*)",
+      "Bash(gh api -X PATCH repos/binerstudio/modo-carrera/git/refs/heads/main:*)",
+      "Bash(gh api --method PATCH repos/binerstudio/modo-carrera/git/refs/heads/main:*)",
+      "Bash(rm -rf /:*)",
+      "Bash(rm -rf ~:*)",
+      "Bash(rm -rf ..:*)",
+      "Bash(rm -rf ../:*)"
+    ]
+  }
+}
