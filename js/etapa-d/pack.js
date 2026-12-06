@@ -165,7 +165,7 @@ function resumenPartido() {
     const tl = M.querySelector('.tbs, [role=tablist]'), anc = M.querySelector('.w');   /* antes de las pestañas de estadísticas */
     if (tl && tl.parentElement) tl.insertAdjacentHTML('beforebegin', h); else if (anc) anc.insertAdjacentHTML('beforeend', h) } catch (e) { } }
 let obsT = null;
-const obs = new MutationObserver(() => { if (obsT) return; obsT = setTimeout(() => { obsT = null; aplicarCaras(document); resumenPartido(); botonFicha() }, 150) });   /* cada 150 ms como máximo (con el partido en pantalla hay cambios todo el tiempo) */
+const obs = new MutationObserver(() => { if (obsT) return; obsT = setTimeout(() => { obsT = null; for (const f of [() => aplicarCaras(document), resumenPartido, botonFicha]) { try { f() } catch (e) { console.warn('MC pack', e) } } }, 150) });   /* cada 150 ms como máximo (con el partido en pantalla hay cambios todo el tiempo) */
 
 /* ---------- botón "Cambiar foto" en la ficha del jugador ---------- */
 function botonFicha() {

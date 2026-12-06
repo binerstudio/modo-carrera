@@ -181,7 +181,7 @@ const imagenes = pg => pg.evaluate(() => { const mk = (w, h, col, tipo) => { con
     /* mercado: el jugador con cara aparece en una tarjeta del mercado */
     r.mercado = MCPack.cara(career.players[0].name) ? 1 : 0;
     /* resumen del partido: figura y goles con su cara (o el avatar genérico) */
-    openMatch(); mcSimEnd(); await new Promise(z => setTimeout(z, 600)); r.resumen = !!document.querySelector('.mdRes'); r.resumenCaras = document.querySelectorAll('.mdRes img[src^="blob:"], .mdRes .mdGen').length;
+    openMatch(); mcSimEnd(); for (let t = 0; t < 25 && !document.querySelector('.mdRes'); t++) await new Promise(z => setTimeout(z, 200)); r.resumen = !!document.querySelector('.mdRes'); r.resumenCaras = document.querySelectorAll('.mdRes img[src^="blob:"], .mdRes .mdGen').length;
     return r });
   ok(out.vistas.plantel >= 3, '2: el plantel no muestra las 3 caras del pack: ' + JSON.stringify(out.vistas));
   ok(out.vistas.ficha, '2: la ficha no muestra la cara del pack');
