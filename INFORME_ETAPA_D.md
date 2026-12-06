@@ -148,8 +148,8 @@ jugadores del juego.
   confeti, en los colores del club. Muestra el resumen con números de la temporada: partidos, G-E-P, goles, goleador y
   figura (la mayor suma de goles y asistencias). Se guarda en **Mis títulos › Celebraciones** para volver a verla.
 - **Animación corta** (cartel que entra y se va) al ascender (`world.dvLog`), al clasificar a una copa internacional
-  (al empezar la temporada en la que el club la juega) y al conseguir un logro. Para los logros, la animación
-  reemplaza al cartelito anterior.
+  (al empezar la temporada en la que el club la juega) y al conseguir un logro. Para los logros se usa el cartel de
+  siempre, con la misma animación y el estilo sobrio.
 - **Sorteo de cruces:** usa la animación del sorteo de la etapa A (bolilleros y rivales que van saliendo).
 - **Transiciones** suaves entre pantallas, paneles y avisos.
 - **Configuración › Imágenes › "Animaciones y transiciones"** las apaga todas (para celulares lentos). Sin animaciones,
@@ -226,7 +226,7 @@ encima de otras pantallas. Quedó así:
   encima o si se cambia de pantalla; sigue guardada en Mis títulos.
 - **Conferencia posterior:** se da por salteada (respuesta neutra) al irse del partido. La previa se cierra y vuelve a
   aparecer si se regresa a la previa.
-- **Avisos de noticias y animaciones cortas:** van debajo de la barra de arriba, no toman los toques y muestran como
+- **Avisos de noticias, animaciones cortas y cartel de logros:** van debajo de la barra de arriba, no toman los toques y muestran como
   máximo 2 por tanda. La nota completa está en el diario.
 
 Resultados locales con estos cambios: etapa 6 OK, etapa A OK, etapa B OK, etapa C OK y etapa D OK.
