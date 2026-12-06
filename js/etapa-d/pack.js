@@ -162,9 +162,10 @@ function resumenPartido() {
     const club = x => x.side === 'o' ? (career && career.club) : (match.home === career.club ? match.away : match.home);
     const fila = (x, txt) => { const u = cara(x.name); return `<div class="mdResF">${u ? img(u, 'mdCaraMini') : gen}<b>${esc(window.mcShowName ? mcShowName(x.name) : x.name)}</b><small>${esc(txt)}</small></div>` };
     const h = `<div class="mdRes"><h3>Resumen</h3>${fila(fig, 'Figura · ' + (+fig.rating || 0).toFixed(1))}${goles.map(x => fila(x, `${x.gl} ${x.gl === 1 ? 'gol' : 'goles'} · ${club(x) || ''}`)).join('')}</div>`;
-    const anc = M.querySelector('.w'); if (anc) anc.insertAdjacentHTML('beforeend', h) } catch (e) { } }
+    const tl = M.querySelector('.tbs, [role=tablist]'), anc = M.querySelector('.w');   /* antes de las pestañas de estadísticas */
+    if (tl && tl.parentElement) tl.insertAdjacentHTML('beforebegin', h); else if (anc) anc.insertAdjacentHTML('beforeend', h) } catch (e) { } }
 let obsT = null;
-const obs = new MutationObserver(() => { clearTimeout(obsT); obsT = setTimeout(() => { aplicarCaras(document); resumenPartido(); botonFicha() }, 120) });
+const obs = new MutationObserver(() => { if (obsT) return; obsT = setTimeout(() => { obsT = null; aplicarCaras(document); resumenPartido(); botonFicha() }, 150) });   /* cada 150 ms como máximo (con el partido en pantalla hay cambios todo el tiempo) */
 
 /* ---------- botón "Cambiar foto" en la ficha del jugador ---------- */
 function botonFicha() {
