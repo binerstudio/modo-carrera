@@ -99,7 +99,7 @@ function mercado(s,inv){
     if(weak&&weak.rating<L-5)out.push([g,2,weak.rating+2,L-avg]);else if(top.length===XI[g]&&avg<L-1.5)out.push([g,2,Math.round(avg)+1,L-avg])}}
   return out.sort((x,y)=>y[1]-x[1]||y[3]-x[3])};
  /* Etapa C: mercado vivo. Más operaciones por ventana (verano 560, invierno 170) y hasta 5 compras por club (2 en invierno) */
- let comIA=0;const compras=new Map(),ventas=new Map(),LIM=320,TOPE={libre:170,traspaso:inv?110:620},XC=inv?2:4;let nLib=0,nTr=0;
+ let comIA=0;const compras=new Map(),ventas=new Map(),LIM=320,TOPE={libre:170,traspaso:inv?110:540},XC=inv?2:4;let nLib=0,nTr=0;
  /* índice de jugadores por puesto, ordenado por GRL */
  const pool={POR:[],DEF:[],MED:[],DEL:[]};by.forEach((a,k)=>a.forEach(o=>{if(pool[o.pos])pool[o.pos].push(o)}));for(const g in pool)pool[g].sort((x,y)=>x.rating-y.rating);
  const banda=(g,lo,hi)=>{const P=pool[g];let i=0,j=P.length;while(i<j){const m=(i+j)>>1;if(P[m].rating<lo)i=m+1;else j=m}const out=[];for(let k=i;k<P.length&&P[k].rating<=hi;k++)out.push(P[k]);return out};
@@ -172,7 +172,7 @@ function mercado(s,inv){
  /* Etapa C: cuántos de esos puestos débiles mejoraron (el peor titular del puesto ahora es mejor) */
  let dN=0,dM=0,dD=0;debil0.forEach((L0,k)=>L0.forEach(([g,r0])=>{const r1=(by.get(k)||[]).filter(o=>o.pos===g).sort((p,q)=>q.rating-p.rating)[XI[g]-1]?.rating||0;dN++;if(r1>r0){dM++;dD+=r1-r0}}));
  /* registro */
- const rel=moves.slice().sort((x,y)=>(y[4]==='traspaso')-(x[4]==='traspaso')||y[3]-x[3]).slice(0,inv?80:220);   /* invierno: solo los 80 más importantes (peso de la partida) */
+ const rel=moves.slice().sort((x,y)=>(y[4]==='traspaso')-(x[4]==='traspaso')||y[3]-x[3]).slice(0,inv?70:190);   /* invierno: solo los 70 más importantes (peso de la partida) */
  const tipos={};moves.forEach(m=>{tipos[m[4]]=(tipos[m[4]]||0)+1});
  w.aiMoves=w.aiMoves||[];w.aiMoves.unshift(Object.assign({season:s,moves:rel,total:moves.length,tipos,debiles:{n:dN,mejoran:dM,suben:+dD.toFixed(1),brecha:[brecha0,brecha()]},ia:'v2',com:+comIA.toFixed(2),cuotas:moves.filter(m=>/^c\d/.test(m[5]||'')).length,clausulas:moves.filter(m=>m[5]==='cl').length},pagos?{pagos}:{},inv?{ventana:'invierno'}:{}));/* se guardan los últimos 4 veranos (como antes) y los últimos 2 inviernos */
  {let ve=0,iv=0;w.aiMoves=w.aiMoves.filter(x=>x.ventana==='invierno'?++iv<=2:++ve<=2)}
