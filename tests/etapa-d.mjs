@@ -79,10 +79,7 @@ const imagenes = pg => pg.evaluate(() => { const mk = (w, h, col, tipo) => { con
   await page.evaluate(() => { mcSimEnd(); match.finished = true });
 
   /* 1) dos temporadas completas */
-  const t0 = Date.now();
-  for (let t = 0; t < 2; t++) { await jugarTemporada(page); await limpiar(page) }
-  out.segundos2T = Math.round((Date.now() - t0) / 1000);
-  out.noticias = await page.evaluate(() => {
+  const chequeo = () => page.evaluate(() => {
     const c = career, w = mcWorld(), d = c.diario, H = c.history || [], yo = c.club, problemas = [], tipos = {};
     const fold = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
     d.l.forEach(it => { const [t, s, r] = it, x = it.slice(4); tipos[t] = (tipos[t] || 0) + 1; const v = MCNoticias.vista(it);
@@ -95,10 +92,16 @@ const imagenes = pg => pg.evaluate(() => { const mk = (w, h, col, tipo) => { con
       if (t === 'A') { const [sube] = x; const dv = (w.dvLog || []).find(e => e.s === s || e.s === s - 1); if (!dv || !dv.mine || !!dv.sube !== !!sube) mal('ascenso/descenso que no figura') }
       if (t === 'F') { const [club, sale] = x; if (!(w.coachLog || []).some(e => e.club === club && e.out === sale)) mal('despido que no figura') }
       if (t === 'K' && x[0] === 'gol') { const [, name, club, n] = x; const B = ((w.stats || {})[s] || {}).liga || { g: {} }; const e = Object.entries(B.g).find(([k]) => fold(window.mcShowName ? mcShowName(k) : k) === fold(name) || fold(k) === fold(name)); if (!e || e[1][1] < n) mal('récord de goles que no cuadra') }
-      if (t === 'X') { const [name, de, a] = x; if (!JSON.stringify(w.moves || []).includes(name)) mal('traspaso de la IA que no figura') }
+      if (t === 'X') { const [name, de, a] = x; if (!(w.aiMoves || []).some(A => (A.moves || []).some(m => m[0] === name && m[1] === de && m[2] === a))) mal('traspaso de la IA que no figura en el mercado de la IA') }
     });
-    return { total: d.l.length, tipos, problemas: problemas.slice(0, 12), nProblemas: problemas.length, kb: +(JSON.stringify(d).length / 1024).toFixed(1), temporadas: [...new Set(d.l.map(x => x[1]))], destacadas: MCNoticias.destacadas ? MCNoticias.destacadas().length : null };
+    return { total: d.l.length, tipos, problemas: problemas.slice(0, 12), nProblemas: problemas.length, kb: +(JSON.stringify(d).length / 1024).toFixed(1), temporadas: [...new Set(d.l.map(x => x[1]))], destacadas: MCNoticias.destacadas ? MCNoticias.destacadas().length : null, ids: d.l.map(x => JSON.stringify(x)) };
   });
+  /* se revisa al terminar cada temporada (el diario guarda las últimas 110 noticias) */
+  const t0 = Date.now(), vistas = new Set(), tipos = {}, prob = [], temps = new Set(); let kb = 0, nTot = 0;
+  for (let t = 0; t < 2; t++) { await jugarTemporada(page); await limpiar(page); const r = await chequeo();
+    r.ids.forEach(id => { if (vistas.has(id)) return; vistas.add(id); const t2 = JSON.parse(id)[0]; tipos[t2] = (tipos[t2] || 0) + 1; nTot++ }); prob.push(...r.problemas); r.temporadas.forEach(x => temps.add(x)); kb = r.kb }
+  out.segundos2T = Math.round((Date.now() - t0) / 1000);
+  out.noticias = { total: nTot, tipos, problemas: [...new Set(prob)].slice(0, 12), nProblemas: new Set(prob).size, kb, temporadas: [...temps] };
   ok(out.noticias.total >= 40, '1: muy pocas noticias en 2 temporadas: ' + out.noticias.total);
   ok(out.noticias.nProblemas === 0, `1: ${out.noticias.nProblemas} noticias no coinciden con la partida: ${out.noticias.problemas.join(' | ')}`);
   ok(['R', 'T', 'L'].every(t => out.noticias.tipos[t] > 0) || out.noticias.tipos.R > 0, '1: faltan tipos básicos de noticia: ' + JSON.stringify(out.noticias.tipos));
@@ -120,7 +123,7 @@ const imagenes = pg => pg.evaluate(() => { const mk = (w, h, col, tipo) => { con
     for (let g = 0; g < 200 && !k.champ; g++) { if (window.mcSeasonOver && mcSeasonOver()) break; openMatch(); if (!match) break; mcSimEnd(); match.finished = true }
     const forzada = k.champ !== c.club;
     if (forzada) { k.champ = c.club; k.runner = k.runner || 'Boca Juniors' }
-    MCCeleb.revisar(); await new Promise(r => setTimeout(r, 400));
+    MCCeleb.revisar(); for (let t = 0; t < 40 && !document.getElementById('mdCel'); t++) await new Promise(r => setTimeout(r, 250));
     const el = document.getElementById('mdCel');
     return { forzada, campeon: k.champ, aparece: !!el, txt: el ? el.textContent.replace(/\s+/g, ' ').slice(0, 220) : '', nuevas: MCCeleb.estado(c).l.length - antes, confeti: !!(el && el.querySelector('canvas')) } });
   ok(out.final.aparece && /Copa Argentina/.test(out.final.txt) && /Goleador|Partidos/.test(out.final.txt), '6: no apareció la celebración del título: ' + JSON.stringify(out.final));

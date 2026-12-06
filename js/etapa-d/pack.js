@@ -152,18 +152,17 @@ function aplicarCaras(root) {
   /* jugadores destacados (torneos) */
   root.querySelectorAll('.zdest b, .zdest .n').forEach(b => { if (b.dataset.mdc) return; b.dataset.mdc = 1; const u = cara(b.textContent.trim()); if (u) b.insertAdjacentHTML('beforebegin', img(u, 'mdCaraMini')) });
 }
-/* resumen del partido: figura y goleadores con su cara (o el avatar genérico) */
+/* resumen del partido: figura y goleadores con su cara (o el avatar genérico), con las notas del partido (match.ratings) */
 function resumenPartido() {
-  try { const M = document.getElementById('m12M'); if (!M || typeof match === 'undefined' || !match || match.phase !== 'done' || M.querySelector('.mdRes')) return;
-    const goles = (match.events || []).filter(e => e.gol && e.gol.autor), R = match.ratings || {};
-    const own = (match.own || []).map(e => e.p && e.p.name).filter(Boolean); let fig = null, fr = -1;
-    Object.keys(R).forEach(k => { const v = +R[k]; if (v > fr) { fr = v; fig = k } });
-    const nombreFig = fig && isNaN(+fig) ? fig : (fig != null && match.own && match.own[+fig] && match.own[+fig].p ? match.own[+fig].p.name : null);
-    if (!goles.length && !nombreFig) return;
+  try { const M = document.getElementById('m12M'); if (!M || typeof match === 'undefined' || !match || !match.done || M.querySelector('.mdRes')) return;
+    const R = match.ratings || {}, todos = [].concat(...Object.values(R).filter(Array.isArray)).filter(x => x && x.name);
+    if (!todos.length) return;
+    const fig = todos.slice().sort((a, b) => (b.rating || 0) - (a.rating || 0))[0], goles = todos.filter(x => (x.gl || 0) > 0).sort((a, b) => b.gl - a.gl);
     const gen = `<span class="mdCaraMini mdGen">${L('<circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-3.9 3.6-6 7-6s6.2 2.1 7 6"/>')}</span>`;
-    const fila = (n, txt) => { const u = cara(n); return `<div class="mdResF">${u ? img(u, 'mdCaraMini') : gen}<b>${esc(n)}</b><small>${esc(txt)}</small></div>` };
-    const h = `<div class="mdRes"><h3>Resumen</h3>${nombreFig ? fila(nombreFig, 'Figura del partido' + (fr > 0 ? ' · ' + (+fr).toFixed(1) : '')) : ''}${goles.map(e => fila(e.gol.autor, `Gol ${e.min}'${e.gol.asist ? ' · asistencia de ' + e.gol.asist : ''}`)).join('')}</div>`;
-    const anc = M.querySelector('.st, .stats, .pn, .tabs') || M.querySelector('.w'); if (anc) anc.insertAdjacentHTML(anc.classList.contains('w') ? 'beforeend' : 'beforebegin', h) } catch (e) { } }
+    const club = x => x.side === 'o' ? (career && career.club) : (match.home === career.club ? match.away : match.home);
+    const fila = (x, txt) => { const u = cara(x.name); return `<div class="mdResF">${u ? img(u, 'mdCaraMini') : gen}<b>${esc(window.mcShowName ? mcShowName(x.name) : x.name)}</b><small>${esc(txt)}</small></div>` };
+    const h = `<div class="mdRes"><h3>Resumen</h3>${fila(fig, 'Figura · ' + (+fig.rating || 0).toFixed(1))}${goles.map(x => fila(x, `${x.gl} ${x.gl === 1 ? 'gol' : 'goles'} · ${club(x) || ''}`)).join('')}</div>`;
+    const anc = M.querySelector('.w'); if (anc) anc.insertAdjacentHTML('beforeend', h) } catch (e) { } }
 let obsT = null;
 const obs = new MutationObserver(() => { clearTimeout(obsT); obsT = setTimeout(() => { aplicarCaras(document); resumenPartido(); botonFicha() }, 120) });
 

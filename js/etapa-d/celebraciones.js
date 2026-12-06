@@ -63,7 +63,7 @@ function revisar(fuente) {
   actuales(c).concat(delHistorial(c)).forEach(t => { if (E.k.includes(t.k)) return; E.k.push(t.k);
     const r = resumen(c, t.s, t); const it = { k: t.k, comp: t.comp, s: t.s, club: c.club, tipo: t.tipo, r }; E.l.unshift(it); nuevos.push(it) });
   if (E.k.length > 200) E.k.splice(0, E.k.length - 200); if (E.l.length > 50) E.l.length = 50;
-  if (nuevos.length) { nuevos.forEach(n => cola.push(['titulo', n])); siguiente() }
+  if (nuevos.length) { nuevos.slice().reverse().forEach(n => cola.unshift(['titulo', n])); siguiente() }   /* los títulos van antes que las animaciones cortas */
   return nuevos }
 
 /* ---------- pantalla de celebración ---------- */
