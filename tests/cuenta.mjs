@@ -229,7 +229,7 @@ await opcion('Dificultad', 'Difícil'); H.dif = await pg.evaluate(() => [MCCuent
 await opcion('Velocidad de simulación', 'x4'); H.vel = await pg.evaluate(() => { const c = career; return MCCuenta.ajustes().velocidad });
 await opcion('Estilo de simulación', 'Mejores jugadas'); H.estilo = await pg.evaluate(() => JSON.parse(localStorage.getItem('mc_ver_partido')).modo);
 await pg.click('#mcCta .ctem button >> nth=1'); H.tema = await pg.evaluate(() => [document.documentElement.dataset.tema, getComputedStyle(document.getElementById('mcCta')).getPropertyValue('--oro2').trim()]);
-await opcion('Modo', 'Claro'); H.claro = await pg.evaluate(() => [document.documentElement.classList.contains('mc-claro'), getComputedStyle(document.documentElement).filter]);
+await opcion('Modo', 'Claro'); H.claro = await pg.evaluate(() => { const m = getComputedStyle(document.body).backgroundColor.match(/\d+/g).map(Number); return [document.documentElement.classList.contains('mc-claro'), getComputedStyle(document.documentElement).filter, (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255] });   // Etapa B: paleta clara propia, sin invertir colores
 await opcion('Modo', 'Oscuro'); await pg.click('#mcCta .ctem button >> nth=0');
 await opcion('Tamaño de texto', 'Grande'); H.texto = await pg.evaluate(() => [document.documentElement.dataset.texto, getComputedStyle(document.body).zoom]); await opcion('Tamaño de texto', 'Medio');
 await pg.click('#mcCta .cfila:has-text("Música") .csw'); H.musica = await pg.evaluate(() => MCCuenta.ajustes().musica);
@@ -243,7 +243,7 @@ ok(H.dif[0] === 'Difícil' && H.dif[1] === 'Difícil', 'H: dificultad no se apli
 ok(H.vel === 4 && H.partido === 4, 'H: velocidad no se aplicó al partido: ' + [H.vel, H.partido]);
 ok(H.estilo === 'mejores', 'H: estilo de simulación no se aplicó');
 ok(H.tema[0] === 'grafito' && H.tema[1] === '#b9c2d0', 'H: el tema no cambió el acento: ' + H.tema);
-ok(H.claro[0] && /invert/.test(H.claro[1]), 'H: el modo claro no se aplicó');
+ok(H.claro[0] && !/invert/.test(H.claro[1]) && H.claro[2] > .85, 'H: el modo claro no se aplicó (paleta clara propia, sin invertir): ' + JSON.stringify(H.claro));
 ok(H.texto[0] === 'grande' && +H.texto[1] > 1, 'H: el tamaño de texto no se aplicó: ' + H.texto);
 ok(H.musica === false && H.efectos === false, 'H: sonido no guarda');
 ok(H.idioma === 'en' && H.idioma2 === 'es', 'H: el idioma no cambió: ' + [H.idioma, H.idioma2]);

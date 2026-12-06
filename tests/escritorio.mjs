@@ -53,8 +53,9 @@ for (const vp of ANCHOS) { const [w] = vp, R = out.pantallas[w] = {};
   /* inicio sin cuenta: los 4 modos */
   { const { ctx, pg } = await pagina(vp);
     for (const m of ['carrera', 'torneos', 'online', 'federacion']) { await pg.evaluate(m => { MCInicio.modo(m); window.scrollTo(0, 0) }, m); await pg.waitForTimeout(250); R['inicio-' + m] = await revisar(pg, w, '#miH'); await cap(pg, w, 'inicio-' + m) }
-    if (w >= 1280) R.inicioEscritorio = await pg.evaluate(() => { const w = document.querySelector('#miH .w').getBoundingClientRect(), md = [...document.querySelectorAll('#miH .md')].map(x => x.getBoundingClientRect()), arte = document.querySelector('#miH .hero .arte').getBoundingClientRect(), txt = document.querySelector('#miH .txt').getBoundingClientRect(), h1 = parseFloat(getComputedStyle(document.querySelector('#miH .txt h1')).fontSize), bt = document.querySelector('#miH .bts button').getBoundingClientRect();
-      return { ancho: Math.round(w.width), modosEnFila: new Set(md.map(r => Math.round(r.top))).size === 1, arteDerecha: arte.left > txt.right - 20, h1, alturaBoton: Math.round(bt.height) } });
+    if (w >= 1280) R.inicioEscritorio = await pg.evaluate(() => { const w = document.querySelector('#miH .w').getBoundingClientRect(), md = [...document.querySelectorAll('#miH .md')].map(x => x.getBoundingClientRect()), arte = document.querySelectorAll('#miH .hero .arte, #miH .hero img').length,   // Etapa B: portada sin arte
+      txt = document.querySelector('#miH .txt').getBoundingClientRect(), h1 = parseFloat(getComputedStyle(document.querySelector('#miH .txt h1')).fontSize), bt = document.querySelector('#miH .bts button').getBoundingClientRect();
+      return { ancho: Math.round(w.width), modosEnFila: new Set(md.map(r => Math.round(r.top))).size === 1, sinArte: arte === 0, h1, alturaBoton: Math.round(bt.height) } });
     /* cuenta (sin sesión: iniciar sesión) y torneos personalizados */
     await pg.evaluate(() => MCCuenta.abrir('login')); await pg.waitForTimeout(300); R.cuenta = await revisar(pg, w, '#mcCta'); await cap(pg, w, 'cuenta'); await pg.evaluate(() => MCCuenta.cerrar());
     await pg.evaluate(() => { MCInicio.modo('torneos'); MCInicio.cargar() }); await pg.waitForTimeout(400); R.torneos = await revisar(pg, w, '#mcTor'); await cap(pg, w, 'torneos');
@@ -81,7 +82,7 @@ for (const vp of ANCHOS) { const [w] = vp, R = out.pantallas[w] = {};
     ok(!r.gig.length, `${w} px · ${n}: SVG gigantes ${r.gig.join(', ')}`);
     ok(!r.chico.length, `${w} px · ${n}: texto diminuto (${r.nChico}) ${r.chico.join(', ')}`);
     ok(!r.fuera.length && !r.scrollX, `${w} px · ${n}: se sale de la pantalla ${r.fuera.join(', ')}${r.scrollX ? ' (scroll horizontal)' : ''}`) }
-  if (R.inicioEscritorio) { const e = R.inicioEscritorio; ok(e.ancho <= 1110 && e.modosEnFila && e.arteDerecha && e.h1 >= 28 && e.alturaBoton >= 48, `${w} px · inicio de escritorio: ${JSON.stringify(e)}`) }
+  if (R.inicioEscritorio) { const e = R.inicioEscritorio; ok(e.ancho <= 1110 && e.modosEnFila && e.sinArte && e.h1 >= 28 && e.alturaBoton >= 48, `${w} px · inicio de escritorio: ${JSON.stringify(e)}`) }
   ok(R.partido && R.partido.entra, `${w} px · la cancha del partido no entra en la pantalla: ${JSON.stringify(R.partido)}`)
 }
 await browser.close();
