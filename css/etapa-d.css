@@ -113,3 +113,19 @@ header .mdGem b{color:var(--eb-tx)!important;-webkit-text-fill-color:var(--eb-tx
 .mdResF{display:flex;align-items:center;gap:10px;padding:5px 0}
 .mdResF b{font-weight:600}
 .mdResF small{margin-left:auto;color:var(--eb-tx2,#9aa6bd);font-size:13px;text-align:right}
+
+/* ---------- conferencias de prensa ---------- */
+.mdPrCab{display:flex;align-items:center;gap:12px;margin:14px 0 6px;padding:12px;border-radius:var(--eb-r,12px);background:var(--eb-s1);border:1px solid var(--eb-line)}
+.mdPrCab>svg{width:22px;height:22px;color:var(--eb-tx2);flex:none}
+.mdPrCab b{display:block;font-weight:600;color:var(--eb-tx)}
+.mdPrCab small{display:block;margin-top:2px;color:var(--eb-tx2);font-size:13px}
+.mdPrQ{margin-top:16px}
+.mdPrQ>p{margin:0 2px 8px;font-size:16px;font-weight:600;color:var(--eb-tx);line-height:1.3}
+.mdPrOp{display:grid;gap:8px}
+@media(min-width:760px){.mdPrOp{grid-template-columns:repeat(3,1fr)}}
+.mdPrOp button{display:block;text-align:left;padding:10px 12px;border-radius:10px;background:var(--eb-s1);border:1px solid var(--eb-line);color:var(--eb-tx);font:500 15px/1.3 'Barlow Semi Condensed',system-ui,sans-serif;cursor:pointer}
+.mdPrOp button small{display:block;margin-bottom:2px;font-size:12px;font-weight:600;color:var(--eb-tx2);text-transform:capitalize}
+.mdPrOp button.on{border-color:var(--eb-tx);background:var(--eb-s2)}
+.mdPrAcc{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+.mdPrAcc button{height:42px;padding:0 18px;border-radius:10px;font:600 15px/1 'Barlow Semi Condensed',system-ui,sans-serif;cursor:pointer}
+.mdPrAcc button:disabled{opacity:.5;cursor:default}

@@ -47,10 +47,11 @@ async function cargar() {
   return cargaP }
 /* las caras se publican en el gancho de fotos que ya usa el juego (window.MC_FOTOS: nombre → imagen) */
 function publicar() {
-  const F = window.MC_FOTOS = window.MC_FOTOS || {}; Object.keys(F).forEach(k => { if (String(F[k]).startsWith('blob:')) delete F[k] }); window.__mcFD = null;
+  const F = window.MC_FOTOS = window.MC_FOTOS || {}; Object.keys(F).forEach(k => { if (String(F[k]).startsWith('blob:')) delete F[k] }); Object.keys(Forig).forEach(k => { F[k] = Forig[k]; delete Forig[k] }); window.__mcFD = null; Object.keys(CLorig).forEach(k => { (window.MC_FOTOS_CLUB || {})[k] = CLorig[k]; delete CLorig[k] });
   if (!CARA.size) return; const names = new Map(); try { (mcDB().list || []).forEach(o => { const id = o.id || slug(o.name); if (CARA.has(id)) names.set(o.name, CARA.get(id).u) }) } catch (e) { }
   try { const c = career; (c && c.players || []).concat(c && c.reserva || [], c && c.academyPlayers || []).forEach(p => { const x = CARA.get(idJugador(p.name)); if (x) names.set(p.name, x.u) }) } catch (e) { }
-  names.forEach((u, n) => { F[n] = u }); aplicarCaras(document) }
+  const CL = window.MC_FOTOS_CLUB = window.MC_FOTOS_CLUB || {}; names.forEach((u, n) => { if (F[n] && !String(F[n]).startsWith('blob:')) Forig[n] = F[n]; F[n] = u; if (CL[n]) { CLorig[n] = CL[n]; delete CL[n] } }); aplicarCaras(document) }
+const CLorig = {}, Forig = {};   /* la cara del pack manda sobre la foto incluida para ese nombre (se restaura si se borra) */
 function imagenClub(club, semilla) { const l = CLUB.get(idClub(club)); if (!l || !l.length) return null; return l[(semilla >>> 0) % l.length].u }
 function cara(name) { const x = CARA.get(idJugador(name)); return x ? x.u : null }
 
@@ -171,7 +172,7 @@ function botonFicha() {
   const fh = document.querySelector('.ebFi .fh'); if (!fh || fh.querySelector('.mdFoto')) return; const h1 = fh.querySelector('h1'); if (!h1) return;
   const name = (() => { try { const p = (career.players || []).concat(career.reserva || [], career.academyPlayers || []).find(x => (window.mcShowName ? mcShowName(x.name) : x.name) === h1.textContent.trim() || x.name === h1.textContent.trim()); return p ? p.name : h1.textContent.trim() } catch (e) { return h1.textContent.trim() } })();
   const tiene = CARA.has(idJugador(name)) && CARA.get(idJugador(name)).propia;
-  fh.insertAdjacentHTML('beforeend', `<div class="mdFoto"><button type="button" class="sec" onclick="MCPack.elegirFoto(${JSON.stringify(name).replace(/"/g, '&quot;')})">${IC.foto}Cambiar foto</button>${tiene ? `<button type="button" class="sec" onclick="MCPack.quitarFoto(${JSON.stringify(name).replace(/"/g, '&quot;')}).then(()=>MCPack._refrescar())" aria-label="Quitar foto">${IC.tacho}</button>` : ''}</div>`) }
+  (fh.querySelector('.fn') || fh).insertAdjacentHTML('beforeend', `<div class="mdFoto"><button type="button" class="sec" onclick="MCPack.elegirFoto(${JSON.stringify(name).replace(/"/g, '&quot;')})">${IC.foto}Cambiar foto</button>${tiene ? `<button type="button" class="sec" onclick="MCPack.quitarFoto(${JSON.stringify(name).replace(/"/g, '&quot;')}).then(()=>MCPack._refrescar())" aria-label="Quitar foto">${IC.tacho}</button>` : ''}</div>`) }
 function refrescarPantalla() { try { const pg = document.body.dataset.page; if (pg && typeof go === 'function' && pg !== 'match') go(pg) } catch (e) { } aplicarCaras(document) }
 
 /* ---------- Configuración › Pack de imágenes ---------- */
