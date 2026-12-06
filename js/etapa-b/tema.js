@@ -169,7 +169,7 @@ function enLinea(el) {
   if (!o || ult.txt !== a) {     // el juego cambió el estilo: lo nuevo pasa a ser el original
     const nuevo = new Map(); for (let i = 0; i < st.length; i++) { const n = st[i]; if (rolDe(n)) { const v = st.getPropertyValue(n); const prev = o && o.get(n); nuevo.set(n, prev && ult.map && ult.map.get(n) === v ? prev : [v, st.getPropertyPriority(n)]) } } o = nuevo }
   const ctx = ctxDe('', st), map = new Map();
-  o.forEach(([v, p], n) => { let nv = mapear(v, n, MODO, ctx); if (n === 'background-image' && nv === 'none' && v !== 'none') { const pl = planoDe(v, n, MODO, ctx); if (pl) st.setProperty('background-color', pl, p) } map.set(n, nv); if (st.getPropertyValue(n) !== nv) st.setProperty(n, nv, p) });
+  o.forEach(([v, p], n) => { let nv = mapear(v, n, MODO, ctx); if (n === 'background-image' && nv === 'none' && v !== 'none') { const pl = planoDe(v, n, MODO, ctx); if (pl && st.getPropertyValue('background-color') !== pl) st.setProperty('background-color', pl, p) } map.set(n, nv); if (st.getPropertyValue(n) !== nv) st.setProperty(n, nv, p) });
   ULT.set(el, { o, map, txt: el.getAttribute('style') || '' });
 }
 function todosEnLinea(raiz) { if (raiz.nodeType !== 1) return; if (raiz.hasAttribute('style')) enLinea(raiz); raiz.querySelectorAll('[style]').forEach(enLinea) }
@@ -177,19 +177,20 @@ function todosEnLinea(raiz) { if (raiz.nodeType !== 1) return; if (raiz.hasAttri
 /* ---------- aplicar ---------- */
 function aplicar() {
   const m = H.classList.contains('mc-claro') ? 'c' : 'o'; const cambio = m !== MODO; MODO = m;
-  ocupado = true; try { hojas(); todosEnLinea(document.body || H) } finally { ocupado = false }
+  ocupado = true; try { hojas(); todosEnLinea(document.body || H) } finally { try { OBS.takeRecords() } catch (e) { } ocupado = false }
   try { const mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.setAttribute('content', m === 'c' ? '#f3f5f8' : '#0e1116') } catch (e) { }
   H.style.colorScheme = m === 'c' ? 'light' : 'dark';
   return cambio;
 }
-new MutationObserver(ms => {
+const OBS = new MutationObserver(ms => {
   if (ocupado) return; let hoja = false; const els = new Set();
   for (const m of ms) {
     if (m.type === 'attributes') { if (m.attributeName === 'style') els.add(m.target); continue }
     m.addedNodes.forEach(n => { if (n.nodeType !== 1) return; if (n.tagName === 'STYLE' || (n.tagName === 'LINK' && n.rel === 'stylesheet')) { hoja = true; if (n.tagName === 'LINK') n.addEventListener('load', () => { ocupado = true; try { hojas() } finally { ocupado = false } }, { once: true }) } else els.add(n) });
   }
-  ocupado = true; try { if (hoja) hojas(); els.forEach(e => { if (e.isConnected) { if (e.hasAttribute('style')) enLinea(e); if (e.children && e.children.length) e.querySelectorAll('[style]').forEach(enLinea) } }) } finally { ocupado = false }
-}).observe(H, { subtree: true, childList: true, attributes: true, attributeFilter: ['style'] });
+  ocupado = true; try { if (hoja) hojas(); els.forEach(e => { if (e.isConnected) { if (e.hasAttribute('style')) enLinea(e); if (e.children && e.children.length) e.querySelectorAll('[style]').forEach(enLinea) } }) } finally { OBS.takeRecords(); ocupado = false }   // los cambios propios no se vuelven a procesar (sin ciclos)
+});
+OBS.observe(H, { subtree: true, childList: true, attributes: true, attributeFilter: ['style'] });
 new MutationObserver(() => { if (!ocupado) aplicar() }).observe(H, { attributes: true, attributeFilter: ['class'] });
 
 window.MCTema = { aplicar, modo: () => MODO, mapear, parse, _rgb2hsl: rgb2hsl };
