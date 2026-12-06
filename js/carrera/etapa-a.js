@@ -194,8 +194,8 @@
      2) ENTRENAMIENTO
      ========================================================= */
   const POR_FECHA = 3,
-    COSTO_ENT = 10,
-    COSTO_REC = 8;
+    COSTO_ENT = 50,   /* Etapa D: precios de las gemas (entrenamiento especial 50, recuperación especial 30) */
+    COSTO_REC = 30;
   const GEMAS_INI = { Normal: 20, Difícil: 15, Experto: 10 };
   const claveFecha = (c) => c.season + "-" + (c.round || 0);
   function estadoEnt(c) {
@@ -224,7 +224,8 @@
     }
     const w = +c.w || 0;
     if (w > g.w) {
-      c.gemas = (+c.gemas || 0) + (w - g.w);
+      if (window.MCGemas) MCGemas.victoria(w - g.w);   /* Etapa D: la billetera (dispositivo o cuenta) */
+      else c.gemas = (+c.gemas || 0) + (w - g.w);
       g.w = w;
     } else if (w < g.w) g.w = w;
   }
@@ -297,6 +298,10 @@
       e[k]++;
       return null;
     }
+    /* Etapa D: 'probar' revisa sin cobrar; 'pagado' ya se cobró en la billetera (con cuenta, en el servidor) */
+    if (medio === "probar") return "__probar__";
+    if (medio === "pagado") return null;
+    if (window.MCGemas) return MCGemas.cobrarSync(tipo === "ent" ? "entreno_especial" : "recuperacion_especial");
     const costo = tipo === "ent" ? COSTO_ENT : COSTO_REC;
     if ((+c.gemas || 0) < costo) return `Te faltan gemas (necesitás ${costo} 💎 y tenés ${+c.gemas || 0}).`;
     c.gemas -= costo;

@@ -1,0 +1,32 @@
+/* ===== MODO CARRERA 12.23 · ETAPA D · noticias, pack de imágenes, conferencias, celebraciones y gemas
+   (mismo criterio sobrio de la etapa B: planos, una fila de pestañas, sin brillos ni rayas) ===== */
+
+/* ---------- gemas ---------- */
+header .mdGem{display:inline-flex!important;align-items:center;gap:6px;height:34px;padding:0 10px!important;border-radius:10px;cursor:pointer;color:var(--eb-tx)!important;font:600 15px 'Barlow Semi Condensed',system-ui,sans-serif;flex:none}
+header .mdGem svg{width:17px;height:17px;color:var(--eb-tx2)}
+header .mdGem b{color:var(--eb-tx)!important;-webkit-text-fill-color:var(--eb-tx)!important;font-weight:600}
+@media(max-width:420px){header .mdGem{padding:0 7px!important;gap:4px;font-size:14px}header .mdGem svg{width:15px;height:15px}}
+.mdPan .mdSaldo{display:flex;align-items:center;gap:12px;margin:14px 0 10px;padding:14px;border-radius:var(--eb-r,12px);background:var(--eb-s1);border:1px solid var(--eb-line)}
+.mdPan .mdSaldo b{display:block;font:600 28px/1 'Barlow Semi Condensed',system-ui,sans-serif;color:var(--eb-tx)}
+.mdPan .mdSaldo small{display:block;margin-top:4px;color:var(--eb-tx2);font-size:13px}
+.mdGi{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--eb-s2);color:var(--eb-tx2);flex:none}
+.mdGi svg{width:20px!important;height:20px!important}
+.mdLst{display:flex;flex-direction:column;gap:8px}
+.mdIt{display:flex;align-items:center;gap:12px;min-height:58px;padding:10px 12px;border-radius:var(--eb-r,12px);background:var(--eb-s1);border:1px solid var(--eb-line)}
+.mdIt .t{flex:1;min-width:0}
+.mdIt .t b{display:block;font-weight:600;font-size:15px;color:var(--eb-tx);overflow:hidden;text-overflow:ellipsis}
+.mdIt .t small{display:block;margin-top:2px;font-size:13px;color:var(--eb-tx2);line-height:1.3}
+.mdIt button,.mdAncho,.mdVbox button,.mdHoja button{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 14px;border-radius:10px;font:600 14px/1 'Barlow Semi Condensed',system-ui,sans-serif;cursor:pointer;flex:none}
+.mdPan .pri,.mdVbox .pri,.mdHoja .pri{background:var(--eb-acc);color:#17130a;border:0}
+.mdPan .sec,.mdVbox .sec,.mdHoja .sec{background:transparent;color:var(--eb-tx);border:1px solid var(--eb-line)}
+.mdPan button:disabled{opacity:.55;cursor:default}
+.mdAncho{width:100%;margin-top:12px}
+.mdTag{flex:none;min-width:44px;text-align:right;font-weight:600;color:var(--eb-tx)}
+.mdTag.neg{color:var(--eb-tx2)}
+.mdNota{margin:12px 2px 0;color:var(--eb-tx2);font-size:13px;line-height:1.4}
+.mdVideo{position:fixed;inset:0;z-index:2147483200;display:grid;place-items:center;background:rgba(0,0,0,.6);padding:16px}
+.mdVbox{width:min(380px,100%);padding:18px;border-radius:14px;background:var(--eb-s1,#111a2b);color:var(--eb-tx,#fff);border:1px solid var(--eb-line,#2a3550);font-family:'Barlow Semi Condensed',system-ui,sans-serif}
+.mdVbox b{font-size:18px;font-weight:600}
+.mdVbox p{margin:6px 0 14px;color:var(--eb-tx2,#9aa6bd);font-size:14px}
+.mdVbar{height:6px;border-radius:3px;background:var(--eb-s2,#1b2538);overflow:hidden;margin-bottom:14px}
+.mdVbar i{display:block;height:100%;width:0;background:var(--eb-tx,#fff)}

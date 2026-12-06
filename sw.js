@@ -4,7 +4,7 @@
    - Imágenes: primero la copia guardada (rápido); si no está, la red.
    NO toca las partidas: viven en localStorage/IndexedDB, no en esta caché.
    Al publicar una versión nueva, cambiar VERSION para renovar la caché. */
-const VERSION='mc-12.22.0';
+const VERSION='mc-12.23.0';
 const CORE=[
   './',
   'index.html',
@@ -43,6 +43,12 @@ const CORE=[
   'js/etapa-c/internacional.js',
   'js/etapa-c/cantera.js',
   'css/etapa-c.css',
+  'js/etapa-d/noticias.js',
+  'js/etapa-d/pack.js',
+  'js/etapa-d/prensa.js',
+  'js/etapa-d/celebraciones.js',
+  'js/etapa-d/gemas.js',
+  'css/etapa-d.css',
   'css/inicio.css',
   'css/torneos.css',
   'css/torneo-zona.css',

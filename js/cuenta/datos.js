@@ -126,7 +126,7 @@ const LOGROS = [
 const LEYENDA = ['leyenda', 'especiales', 'Manager de Leyenda', 'Completá todos los logros del juego.', 'corona'];
 const CAT = { carrera: 'Modo Carrera', online: 'Online', especiales: 'Especiales', trayectoria: 'Trayectoria' };
 const obtenidos = () => J(KL, {});
-let avisar = null, revisando = false;
+let revisando = false; const oyentes = [];   /* Etapa D: varios oyentes (cuenta, gemas, animación de logro) */
 /* revisa todos; guarda y avisa los nuevos (silencioso la primera vez que se usa, para no llenar de cartelitos) */
 function revisar(o) {
   if (revisando) return []; revisando = true;
@@ -138,7 +138,7 @@ function revisar(o) {
     if (nuevos.length && !(o && o.silencio)) {
       const ns = nuevos.map(id => (info(id) || {}).nombre).filter(Boolean);
       const t = primera && ns.length > 2 ? `🏆 ${ns.length} logros desbloqueados con lo que ya jugaste` : ns.length > 2 ? `🏆 ${ns.length} logros nuevos: ${ns.slice(0, 2).join(', ')}…` : ns.map(n => '🏆 Logro desbloqueado: ' + n).join(' · ');
-      cartel(t); if (avisar) try { avisar(nuevos) } catch (e) { }
+      cartel(t); oyentes.forEach(f => { try { f(nuevos) } catch (e) { } })
     }
     return nuevos;
   } finally { revisando = false }
@@ -160,5 +160,5 @@ const oSave = window.save; if (typeof oSave === 'function') window.save = functi
 if (window.MCTorneos && MCTorneos.actualizar) { const oA = MCTorneos.actualizar; MCTorneos.actualizar = function () { const r = oA.apply(this, arguments); programar(); return r } }
 window.addEventListener('load', () => setTimeout(() => { try { revisar() } catch (e) { } }, 4000));
 
-window.MCDatos = { carreras, deCarrera, torneos, online, guardarOnline, estadisticas, LOGROS, CAT, LEYENDA, lista, info, obtenidos, revisar, unir, marcar, extra, alNuevo: f => { avisar = f }, _cartel: cartel };
+window.MCDatos = { carreras, deCarrera, torneos, online, guardarOnline, estadisticas, LOGROS, CAT, LEYENDA, lista, info, obtenidos, revisar, unir, marcar, extra, alNuevo: f => { if (typeof f === 'function') oyentes.push(f) }, _cartel: cartel };
 })();
