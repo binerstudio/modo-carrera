@@ -151,7 +151,7 @@ const imagenes = pg => pg.evaluate(() => { const mk = (w, h, col, tipo) => { con
     const r = MCPack.resumen(), estado = document.getElementById('mdPackEstado').textContent;
     /* tamaños guardados: caras 256×256, noticias 800 de ancho, webp */
     const d = await new Promise(ok => { const q = indexedDB.open('mc_pack'); q.onsuccess = () => ok(q.result) });
-    const all = await new Promise(ok => { const t = d.transaction('img').objectStore('img'), a = t.getAll(), k = t.getAllKeys(); k.onsuccess = () => a.onsuccess = () => ok(k.result.map((x, i) => [x, a.result[i]])) });
+    const all = await new Promise(ok => { const t = d.transaction('img').objectStore('img'), a = t.getAll(), k = t.getAllKeys(); let n = 0; const f = () => { if (++n === 2) ok(k.result.map((x, i) => [x, a.result[i]])) }; a.onsuccess = f; k.onsuccess = f });
     const med = await Promise.all(all.map(async ([k, v]) => { const b = await createImageBitmap(v.b); return [k, b.width, b.height, v.b.type] }));
     return { r, estado, med } });
   ok(out.pack.r.clubes === 2 && out.pack.r.jugadores === 3 && out.pack.r.imagenes === 6, '2: el pack no se importó completo: ' + JSON.stringify(out.pack.r));
