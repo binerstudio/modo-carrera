@@ -146,13 +146,17 @@ function aviso(ef) { const f = (n, v) => v ? `${n} ${v > 0 ? '+' : ''}${v}` : ''
 let visto = '', desde = 0;
 function vigilar() {
   try { if (abierto || window.MC_PRENSA_OFF) return; const c = C(), m = M(); if (!c || !m || document.body.dataset.page !== 'match' || document.hidden) { visto = ''; return }
-    if (document.querySelector('.modal.show, #modal.show, .mdCel, .mdPack')) return;
+    if (document.querySelector('.modal.show, #modal.show, .mdCel, .mdPack') || (window.mdOtroPanel && mdOtroPanel('#mdPrensa'))) return;
     const fase = m.done ? 'post' : m.phase === 'pre' && !m.minute ? 'pre' : ''; if (!fase) { visto = ''; return }
     if (fase === 'post') cobrarPromesa(m);
     const k = fase + '|' + clave(m); if (k !== visto) { visto = k; desde = Date.now(); return }
     if (Date.now() - desde < 1000) return;
     if (fase === 'pre' ? importante(m) : postImportante(m)) abrir(fase, m); else estado(c).hechas.includes(k) || (estado(c).hechas.push(k)) } catch (e) { } }
 setInterval(vigilar, 700);
+/* al cambiar de pantalla: la conferencia posterior queda salteada (respuesta neutra); la previa se cierra y vuelve si se regresa a la previa */
+function alSalir() { if (!abierto) return; if (abierto.tipo === 'post') saltear(); else cerrar() }
+if (typeof window.go === 'function') { const oGo = window.go; window.go = function (id) { if (id !== 'match') alSalir(); return oGo.apply(this, arguments) } }
+try { new MutationObserver(ms => { if (!abierto) return; for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 && n.id !== 'mdPrensa' && (n.id === 'mcTor' || n.matches('.ebPan,.mdPan,.modal'))) { alSalir(); return } }).observe(document.body, { childList: true }) } catch (e) { }
 /* si se simula sin ver el partido, la promesa se cobra igual al cerrar la fecha */
 const oAfter = window.mcAfterRound; window.mcAfterRound = function (c) { const r = typeof oAfter === 'function' ? oAfter.apply(this, arguments) : undefined; try { const m = M(); if (m && m.done) cobrarPromesa(m) } catch (e) { } return r };
 

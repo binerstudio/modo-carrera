@@ -199,13 +199,21 @@ function inicio() {
 /* ---------- notificaciones de las importantes ---------- */
 const cola = [];
 function enPartido() { try { return document.body.dataset.page === 'match' || (typeof match !== 'undefined' && match && !match.finished && match.phase && match.phase !== 'pre') } catch (e) { return false } }
+/* ¿hay otro panel a pantalla completa abierto (torneos, configuración, fichas, sorteo...)? Lo usan también prensa.js y celebraciones.js */
+function otroPanel(menos) { for (const n of document.body.children) { if (n.id === 'ndAviso' || n.classList.contains('mdFlash') || (menos && n.matches(menos))) continue;
+    try { const c = getComputedStyle(n); if (c.position === 'fixed' && c.display !== 'none' && c.visibility !== 'hidden' && +c.opacity > .05 && n.offsetWidth >= innerWidth * .9 && n.offsetHeight >= innerHeight * .6) return true } catch (e) { } } return false }
+window.mdOtroPanel = otroPanel;
 function avisar() {
-  if (!cola.length || enPartido() || document.getElementById('ndAviso')) return; const it = cola.shift(), v = vista(it); if (!v) return;
+  if (!cola.length || enPartido() || document.getElementById('ndAviso')) return;
+  if (otroPanel()) { setTimeout(avisar, 2000); return } const it = cola.shift(), v = vista(it); if (!v) return;
   const d = document.createElement('div'); d.id = 'ndAviso'; d.className = 'ndAviso'; d.setAttribute('role', 'status');
   d.innerHTML = `<span class="ndK">${esc(v.kick)}</span><b>${esc(v.tit)}</b>`; d.onclick = () => { d.remove(); go('news'); setTimeout(() => ver(v.id), 50) };
   document.body.appendChild(d); requestAnimationFrame(() => d.classList.add('in'));
   setTimeout(() => { d.classList.remove('in'); setTimeout(() => { d.remove(); if (cola.length) avisar() }, 260) }, 3800) }
 
+/* el aviso se va al cambiar de pantalla o si se abre otro panel encima (la noticia queda en el diario) */
+const quitarAviso = () => { const d = document.getElementById('ndAviso'); if (d) d.remove() };
+try { new MutationObserver(ms => { if (!document.getElementById('ndAviso')) return; for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 && n.id !== 'ndAviso' && !n.classList.contains('mdFlash') && (n.id === 'mcTor' || n.matches('.ebPan,.mdPan,.modal,[role=dialog]'))) { quitarAviso(); return } }).observe(document.body, { childList: true }) } catch (e) { }
 /* ---------- ganchos ---------- */
 const oAfter = window.mcAfterRound; window.mcAfterRound = function (c, Lg) { const r = typeof oAfter === 'function' ? oAfter.apply(this, arguments) : undefined; try { revisar() } catch (e) { } return r };
 const oEnd = window.mcSeasonEnd; window.mcSeasonEnd = function () { const r = typeof oEnd === 'function' ? oEnd.apply(this, arguments) : undefined; try { revisar() } catch (e) { } return r };

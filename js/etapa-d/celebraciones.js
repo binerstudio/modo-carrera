@@ -98,7 +98,7 @@ function flash(ic, kick, txt, club) {
 function siguiente() {
   if (mostrando || !cola.length) return; if (document.getElementById('mdCel') || document.querySelector('.mdFlash')) return;
   /* con otro panel abierto (torneos, configuración, fichas...) la celebración espera */
-  if (cola[0] && cola[0][0] === 'titulo' && otroPanel()) { setTimeout(siguiente, 1500); return }
+  if (cola[0] && cola[0][0] === 'titulo' && (window.mdOtroPanel ? mdOtroPanel('#mdCel') : otroPanel())) { setTimeout(siguiente, 1500); return }
   /* durante un partido en curso se espera a que termine */
   try { if (typeof match !== 'undefined' && match && !match.done && match.phase !== 'pre' && document.body.dataset.page === 'match') { setTimeout(siguiente, 1500); return } } catch (e) { }
   const [t, x] = cola.shift(); mostrando = true;
