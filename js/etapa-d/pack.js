@@ -150,7 +150,7 @@ function aplicarCaras(root) {
   /* estadísticas (goleadores, asistencias, vallas): "1. Nombre · Club" */
   root.querySelectorAll('.statsrow > span:first-child').forEach(sp => { if (sp.dataset.mdc) return; const t = (sp.firstChild && sp.firstChild.nodeType === 3 ? sp.firstChild.textContent : '').replace(/^\s*\d+\.\s*/, '').trim(); const u = t && cara(t); sp.dataset.mdc = 1; if (u) sp.insertAdjacentHTML('afterbegin', img(u, 'mdCaraMini')) });
   /* jugadores destacados (torneos) */
-  root.querySelectorAll('.zdest b, .zdest .n').forEach(b => { if (b.dataset.mdc) return; b.dataset.mdc = 1; const u = cara(b.textContent.trim()); if (u) b.insertAdjacentHTML('beforebegin', img(u, 'mdCaraMini')) });
+  root.querySelectorAll('.zdest .zdj').forEach(z => { const b = z.querySelector('b'), av = z.querySelector('.av'); if (!b || !av || av.dataset.mdc) return; av.dataset.mdc = 1; const u = cara(b.textContent.trim()); if (u) av.innerHTML = img(u, 'mdCaraPh') });
 }
 /* resumen del partido: figura y goleadores con su cara (o el avatar genérico), con las notas del partido (match.ratings) */
 function resumenPartido() {

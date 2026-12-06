@@ -1,0 +1,197 @@
+# Etapa D · ambiente, animaciones, pack de imágenes y gemas (12.23.0)
+
+Rama `mc-d`, creada desde `mc-c`. No se pasó nada a `main`. Las carreras guardadas siguen andando. Cada campo nuevo se crea
+solo la primera vez que hace falta (`career.diario`, `career.prensa`, `career.celeb`). Las gemas que una carrera tenía en
+`career.gemas` se pasan una sola vez a la billetera nueva (ver abajo). Las carreras de antes marcan como vistos los
+títulos que ya tenían, para que no se celebren de golpe al actualizar.
+
+Mismo criterio de diseño que la etapa B: paneles planos, una sola fila de pestañas, poco texto, sin brillos ni líneas
+decorativas. Todo se probó en celular (390 px) y en compu (1280 px), en modo oscuro y claro.
+
+## 1) Noticias · `js/etapa-d/noticias.js`
+
+- **Diario de la Carrera** (pestaña Noticias): una portada con la nota principal, una grilla y una lista. Pestañas: Todo, Mi club,
+  Competiciones, Mercado y Mundo. Al tocar una noticia se abre la nota completa.
+- **Tipos de noticia:** resultados, goleadas (propias y de la liga), rachas, traspasos propios, resumen de cada ventana
+  del mercado de la IA y sus traspasos más caros, rumores, lesiones, récords, campeones de liga y de copa, selecciones,
+  ascensos y descensos, despidos de DT, convocatorias y conferencias de prensa.
+- **Todo sale de los datos de la partida:**
+  - `career.history` (resultados)
+  - la tabla de la liga
+  - `career.transferHistory`
+  - `world.aiMoves` (mercado de la IA)
+  - `career.marketDeals` (rumores, solo ofertas reales)
+  - lesiones del plantel
+  - estadísticas de la liga
+  - historial de campeones
+  - `world.dvLog` (divisiones)
+  - `world.coachLog`
+  - convocados
+
+  Nada se inventa. Se guarda lo mínimo (tipo, temporada, fecha, importancia y datos), hasta 110 noticias (unos 9 KB), y
+  el texto se arma al mostrarlas.
+- **Gráfico propio por noticia (SVG):**
+  - marcador con los dos escudos y los colores de cada club
+  - cifra grande (rachas, récords)
+  - trofeo con los colores del campeón
+  - cara del jugador (si el pack la tiene)
+  - ícono del tema
+
+  Si el club tiene imágenes en el pack, se usa una de ellas, elegida al azar pero siempre la misma para cada noticia.
+- **Inicio de la carrera:** las 3 noticias destacadas. Las importantes (títulos, ascensos, fichajes propios, rachas
+  largas) avisan con una notificación corta. Si hay un partido en juego, esperan a que termine.
+
+## 2) Pack de imágenes · `js/etapa-d/pack.js`
+
+Es opcional y lo arma el usuario. **No está en el repositorio ni viene con el juego.**
+`.gitignore` excluye `tests/out/` (donde la prueba arma su pack chico).
+
+### Formato exacto del .zip
+
+```
+mi-pack.zip
+├── manifest.json
+├── clubes/
+│   ├── river-plate/
+│   │   ├── 1.jpg
+│   │   └── 2.jpg
+│   └── boca-juniors/
+│       └── 1.jpg
+└── jugadores/
+    ├── franco-armani.png
+    ├── enzo-perez.png
+    └── miguel-borja.jpg
+```
+
+- `clubes/<id-club>/<archivo>` son las imágenes para las noticias de ese club. Puede haber varias y se usa una al azar.
+- `jugadores/<id-jugador>.<ext>` es la cara del jugador.
+- **Formatos:** `.jpg`, `.jpeg`, `.png` o `.webp`. El .zip puede venir con o sin compresión (deflate). Todo puede ir
+  dentro de una carpeta raíz (`mi-pack/clubes/...`).
+- **Ids:** son los de la lista que se exporta en *Configuración › Imágenes › Pack de imágenes › Exportar lista*
+  (CSV con `tipo,id,nombre,club,posicion`). Ejemplos:
+  - el club `River Plate` es `river-plate`
+  - el jugador `Ezequiel Centurión` es `ezequiel-centurion`
+
+  Son el nombre en minúsculas, sin tildes y con guiones.
+
+### `manifest.json` (ejemplo)
+
+```json
+{
+  "version": 1,
+  "nombre": "Mi pack de Argentina",
+  "clubes": {
+    "river-plate": ["1.jpg", "2.jpg"],
+    "boca-juniors": ["1.jpg"]
+  },
+  "jugadores": ["franco-armani.png", "enzo-perez.png", "miguel-borja.jpg"]
+}
+```
+
+Si hay `manifest.json`, se importan solo los archivos que figuran en él. Si no hay, se importa todo lo que esté en `clubes/`
+y `jugadores/`. Al terminar, el juego avisa cuántas imágenes entraron y cuántos ids no coinciden con clubes o
+jugadores del juego.
+
+### Qué hace el juego
+
+- **Al importar,** cada imagen se recorta y se achica en el dispositivo:
+  - caras: cuadradas de 256 × 256, con el recorte algo hacia arriba para que entre la cara
+  - imágenes de noticias: 800 px de ancho (alto máximo de 600)
+  - todo en webp
+
+  Se guardan en IndexedDB (`mc_pack`). Un pack nuevo reemplaza al anterior, pero las fotos propias se mantienen.
+- **Configuración › Imágenes › Pack de imágenes:**
+  - importar el .zip
+  - ver qué clubes y qué jugadores tienen imágenes (con miniaturas)
+  - borrar el pack
+  - exportar la lista
+  - *Sincronizar con mi cuenta*: solo si el usuario lo activa y tiene sesión. Sube las imágenes a una carpeta privada
+    suya en Supabase Storage (bucket `pack`: privado, 300 KB por archivo, cada usuario solo ve y toca su carpeta) y las
+    baja en otro dispositivo.
+- **Dónde se ven las caras:**
+  - ficha del jugador
+  - plantel (lista y once)
+  - mercado y negociaciones (que usan el retrato del juego)
+  - tarjetas clásicas de mercado y plantel
+  - estadísticas (goleadores, asistencias, vallas)
+  - jugadores destacados
+  - resumen del partido: un bloque nuevo con la figura (la nota más alta del partido) y los goleadores, cada uno con su
+    cara o el avatar genérico
+
+  La cara del pack manda sobre la foto incluida en el juego para ese jugador. Al borrar el pack vuelve la foto anterior.
+- **"Cambiar foto"** en la ficha de cada jugador carga una imagen del celular o la compu, con la misma lógica: se recorta
+  a 256 px webp, se guarda en IndexedDB y se sincroniza si está activado. También se puede quitar.
+
+## 3) Conferencias de prensa · `js/etapa-d/prensa.js`
+
+- **Cuándo aparecen:**
+  - **Antes** de los partidos importantes: clásicos reales (`MCClasicos`), finales y semifinales, y partidos
+    decisivos (en las últimas 3 fechas, cuando el club pelea el título o el descenso).
+  - **Después** de goleadas (a favor o en contra), clásicos, finales y semifinales, derrotas en partidos decisivos y,
+    de vez en cuando, algún partido cualquiera.
+- **Formato:** 2 o 3 preguntas, cada una con 3 respuestas (confiado, prudente, desafiante).
+- **Las respuestas cambian de verdad:**
+  - la moral de cada jugador del plantel (`p.morale`, que el motor del partido usa)
+  - la confianza de la directiva (`career.board`)
+  - la afición (nuevo: `career.prensa.afi`, de 0 a 100)
+
+  Algunas respuestas generan noticias.
+- **Las promesas se cobran:** si antes del partido se promete ganar y se pierde, la afición y la directiva lo notan, y
+  sale la noticia "Promesa incumplida".
+- **Se pueden saltear:** el asistente responde de forma neutra, sin cambios.
+- **No interrumpen las simulaciones:** solo aparecen si la previa o el final del partido quedan en pantalla más de un
+  segundo.
+
+## 4) Celebraciones y animaciones · `js/etapa-d/celebraciones.js`
+
+- **Título ganado** (liga, Apertura/Clausura, copa nacional, copa internacional): pantalla con el escudo, el trofeo y
+  confeti, en los colores del club. Muestra el resumen con números de la temporada: partidos, G-E-P, goles, goleador y
+  figura (la mayor suma de goles y asistencias). Se guarda en **Mis títulos › Celebraciones** para volver a verla.
+- **Animación corta** (cartel que entra y se va) al ascender (`world.dvLog`), al clasificar a una copa internacional
+  (al empezar la temporada en la que el club la juega) y al conseguir un logro. Para los logros, la animación
+  reemplaza al cartelito anterior.
+- **Sorteo de cruces:** usa la animación del sorteo de la etapa A (bolilleros y rivales que van saliendo).
+- **Transiciones** suaves entre pantallas, paneles y avisos.
+- **Configuración › Imágenes › "Animaciones y transiciones"** las apaga todas (para celulares lentos). Sin animaciones,
+  el sorteo se muestra completo de una vez. También se respeta "reducir movimiento" del sistema.
+
+## 5) Gemas · `js/etapa-d/gemas.js` + `supabase/migrations/20261206120000_etapa_d_gemas.sql`
+
+- **Saldo visible arriba,** al lado del presupuesto. Al tocarlo se abre el apartado **Gemas**:
+  - **Tienda:** 100 gemas a 0,99 USD, 550 a 4,99, 1.200 a 9,99, 2.500 a 19,99 y "Quitar anuncios" a 2,99 (pago
+    único). **No hay cobro real: el botón dice "Próximamente".**
+  - **Gemas gratis:**
+    - 5 por video con premio (simulado, hasta 5 por día)
+    - 10 por cada logro (una vez cada uno)
+    - las victorias de la etapa A (hasta 30 por día)
+  - **Usos:** entrenamiento especial (50) y recuperación especial (30) de la etapa A.
+  - **Historial de movimientos.**
+- **Con cuenta:** el saldo está en Supabase, en las tablas `gemas` y `gemas_mov`, con RLS de solo lectura. Toda
+  suma o resta pasa por funciones del servidor que validan el motivo, los límites diarios y el saldo suficiente. Las
+  funciones son:
+  - `gemas_estado`
+  - `gemas_video`
+  - `gemas_logro`
+  - `gemas_victoria`
+  - `gemas_gastar`
+  - `gemas_importar` (una sola vez, con tope de 300)
+
+  El navegador no puede escribir las tablas. Prueba SQL en la base real (`supabase/tests/gemas.sql`):
+  **GEMAS_OK 22/22**.
+- **Sin cuenta:** el saldo queda en el dispositivo, en una billetera firmada con copia de respaldo. Editar
+  `localStorage` o `career.gemas` no cambia el saldo: se detecta y se vuelve al último saldo válido.
+  **Aclaración honesta:** sin servidor no existe protección total. Alguien que reescriba el código del juego en su
+  propio navegador podría falsear su saldo local, pero ese saldo nunca llega a la cuenta. Con cuenta, el saldo que vale
+  es el del servidor.
+- **Migración:** las gemas que una carrera tenía en `career.gemas` se suman una sola vez a la billetera del
+  dispositivo. Una carrera nueva empieza con 50.
+- **Cambio de requisito en la etapa A:** antes la prueba ponía `career.gemas = 100000` para probar especiales sin
+  límite. Ahora eso ya no da gemas (es justamente lo que esta etapa prohíbe). La prueba de la etapa A sigue pasando
+  igual: los especiales con gemas se cortan cuando no alcanza el saldo y los con video siguen. Resultado local:
+  `OK · etapa A`.
+
+## Pruebas
+
+`tests/etapa-d.mjs` (en CI, paso "Etapa D"; capturas en la rama `capturas-ci`, carpeta `etapa-d/`).
+
+RESULTADOS_AQUI
