@@ -77,6 +77,9 @@ function mercado(s,inv){
  /* 0) préstamos que vuelven */
  if(!inv)w.loansIA=w.loansIA.filter(l=>{if(l.until>s)return true;const n=fold(l.name);const now=where.get(n);
   if(now&&now===l.to&&by.has(l.from)){const o=by.get(now).find(x=>(x._n||fold(x.name))===n);if(o)mover(o,now,l.from,0,'vuelve de préstamo')}return false});
+ /* Etapa C: brecha media entre la línea más débil y el once (todos los clubes), antes y después de esta ventana */
+ const brecha=()=>{let t=0,m=0;by.forEach(a=>{if(a.length<11)return;const lin=[];let x=0,nx=0;for(const g in XI){const P=a.filter(o=>o.pos===g).sort((p,q)=>q.rating-p.rating).slice(0,XI[g]);while(P.length<XI[g])P.push({rating:45});const v=P.reduce((p,o)=>p+o.rating,0);lin.push(v/XI[g]);x+=v;nx+=XI[g]}t+=x/nx-Math.min(...lin);m++});return m?+(t/m).toFixed(3):0};
+ const brecha0=brecha();
  const inicio=new Map();by.forEach((a,k)=>{const o={};for(const g in XI)o[g]=sigue(a,g);inicio.set(k,o)});
  /* 1) contratos que vencen esta temporada: los titulares jóvenes renuevan (el ciclo sigue solo);
        los demás pueden quedar libres (se evalúan los de mejor nivel, con tope) */
@@ -86,9 +89,11 @@ function mercado(s,inv){
  /* 2) necesidades por puesto */
  const necesidad=(k)=>{const a=by.get(k)||[],L=lvl.get(k),out=[];
   for(const g in MIN){const P=a.filter(o=>o.pos===g).sort((x,y)=>y.rating-x.rating),cnt=P.length;
-   if(cnt<MIN[g])out.push([g,3,L-4]);
-   else{const weak=P[XI[g]-1];if(weak&&weak.rating<L-5)out.push([g,2,weak.rating+2])}}
-  return out.sort((x,y)=>y[1]-x[1])};
+   if(cnt<MIN[g])out.push([g,3,L-4,9]);
+   else{const weak=P[XI[g]-1],top=P.slice(0,XI[g]),avg=top.reduce((x,o)=>x+o.rating,0)/(top.length||1);
+    /* Etapa C: además del titular flojo, la línea entera por debajo del nivel del once (p. ej. el arquero) */
+    if(weak&&weak.rating<L-5)out.push([g,2,weak.rating+2,L-avg]);else if(top.length===XI[g]&&avg<L-1.5)out.push([g,2,Math.round(avg)+1,L-avg])}}
+  return out.sort((x,y)=>y[1]-x[1]||y[3]-x[3])};
  /* Etapa C: mercado vivo. Más operaciones por ventana (verano 560, invierno 170) y hasta 5 compras por club (2 en invierno) */
  let comIA=0;const compras=new Map(),ventas=new Map(),LIM=320,TOPE={libre:170,traspaso:inv?110:430},XC=inv?2:4;let nLib=0,nTr=0;
  /* índice de jugadores por puesto, ordenado por GRL */
@@ -107,7 +112,7 @@ function mercado(s,inv){
  const orden=clubs.map(k=>[k,eco(k,by.get(k),s).b]).sort((x,y)=>y[1]-x[1]);
  for(const [k] of orden){if(nTr>=TOPE.traspaso)break;const E=eco(k,by.get(k),s),L=lvl.get(k);
   for(const [g,pri,lo] of necesidad(k)){if((compras.get(k)||0)>=XC||E.b<=0.05)break;
-   const C=banda(g,Math.max(lo,L-6),L+6).filter(o=>{const from=where.get(o._n||fold(o.name));return from&&from!==k&&o.age<=32&&(lvl.get(from)||0)<=L+3});
+   const C=banda(g,Math.max(lo,L-6),L+6).filter(o=>{const from=where.get(o._n||fold(o.name));return from&&from!==k&&o.age<=(g==='POR'?34:32)&&(lvl.get(from)||0)<=L+3});
    for(let t=0;t<20&&C.length;t++){const o=C.splice(Math.floor(R()*C.length),1)[0],n=o._n||fold(o.name),from=where.get(n),A=by.get(from)||[];
     if((ventas.get(from)||0)>=XC)continue;
     if(sigue(A,g)<=MIN[g])continue;                                 /* el vendedor necesita a su jugador */
@@ -165,7 +170,7 @@ function mercado(s,inv){
  /* registro */
  const rel=moves.slice().sort((x,y)=>(y[4]==='traspaso')-(x[4]==='traspaso')||y[3]-x[3]).slice(0,inv?80:220);   /* invierno: solo los 80 más importantes (peso de la partida) */
  const tipos={};moves.forEach(m=>{tipos[m[4]]=(tipos[m[4]]||0)+1});
- w.aiMoves=w.aiMoves||[];w.aiMoves.unshift(Object.assign({season:s,moves:rel,total:moves.length,tipos,debiles:{n:dN,mejoran:dM,suben:+dD.toFixed(1)},ia:'v2',com:+comIA.toFixed(2),cuotas:moves.filter(m=>/^c\d/.test(m[5]||'')).length,clausulas:moves.filter(m=>m[5]==='cl').length},pagos?{pagos}:{},inv?{ventana:'invierno'}:{}));/* se guardan los últimos 4 veranos (como antes) y los últimos 2 inviernos */
+ w.aiMoves=w.aiMoves||[];w.aiMoves.unshift(Object.assign({season:s,moves:rel,total:moves.length,tipos,debiles:{n:dN,mejoran:dM,suben:+dD.toFixed(1),brecha:[brecha0,brecha()]},ia:'v2',com:+comIA.toFixed(2),cuotas:moves.filter(m=>/^c\d/.test(m[5]||'')).length,clausulas:moves.filter(m=>m[5]==='cl').length},pagos?{pagos}:{},inv?{ventana:'invierno'}:{}));/* se guardan los últimos 4 veranos (como antes) y los últimos 2 inviernos */
  {let ve=0,iv=0;w.aiMoves=w.aiMoves.filter(x=>x.ventana==='invierno'?++iv<=2:++ve<=2)}
  w.mv=(w.mv||0)+1;try{if(window.mcMovePlayer&&moves.length){const m=moves.find(x=>x[2]!=='Retiro');if(m)mcMovePlayer(m[0],m[2])}}catch(e){}
  try{window.mcClearGRL&&mcClearGRL()}catch(e){}

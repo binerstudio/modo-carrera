@@ -10,7 +10,7 @@
          ceder (el cedido aparece en el plantel de su club y vuelve al terminar la temporada).
    B) Sin intervención (River Plate, IA v2), 3 temporadas:
       6) Mercado vivo: cantidad realista de traspasos por ventana (verano e invierno) y los clubes mejoran sus puestos
-         más débiles (medido en cada mercado y, aparte, por la brecha entre la línea más débil y el promedio del once).
+         más débiles (medido en cada mercado: puestos débiles que mejoran y brecha entre la línea más débil y el once antes y después de cada ventana).
       3) Internacional: Nations League, Copa Africana, Copa Oro y Copa Asiática (temporada 1), eliminatorias de la Euro
          con sus clasificados en la Eurocopa 2028, Copa América 2028 completa (temporada 2), eliminatorias al Mundial
          2030 en juego. Mundial 2030 (48 equipos, 104 partidos) y Copa América (16 equipos, 32 partidos) completos con
@@ -61,7 +61,7 @@ const jugarTemporada = pg => pg.evaluate(async () => { let g = 0; while (!mcSeas
   /* 2) otras ligas y competiciones */
   out.otras = await page.evaluate(() => { MCOtras.ver('L:España'); const el = () => document.getElementById('ecOtras');
     const filas = el().querySelectorAll('.ecT tbody tr').length, ft = mcFinalTable('España', career.season, Math.round(Math.min(1, career.round / (career.league.total || career.league.rounds.length)) * 20) / 20);
-    const primero = (el().querySelector('.ecT tbody tr td.cl span') || {}).textContent;
+    const primero = (el().querySelector('.ecT tbody tr td.cl > span:last-child') || {}).textContent;
     MCOtras.tab('res'); const res = el().querySelectorAll('.ecFx').length, conRes = [...el().querySelectorAll('.ecFx b')].filter(b => /\d+ - \d+/.test(b.textContent)).length;
     MCOtras.tab('est'); const gol = el().querySelectorAll('.ecRk li').length; const opts = el().querySelectorAll('select option').length;
     MCOtras.ver('C:' + mcWorld().comps.list.find(c => c.kind === 'cont').id); const copa = el().textContent.replace(/\s+/g, ' ').slice(0, 160), copaFilas = el().querySelectorAll('.ecT tbody tr, .ecFx').length; MCOtras.cerrar();
@@ -78,11 +78,11 @@ const jugarTemporada = pg => pg.evaluate(async () => { let g = 0; while (!mcSeas
       mcSimEnd(); match.finished = true }
     const of = mcWorld().int.of; const st = mcWorld().int, k = (career.season) + ':mar';
     const con = n => st.comps.some(cp => cp.st.some(S => S.k === 'g' ? S.fx.some(f => f[3] == null && (cp.teams[f[1]] === n || cp.teams[f[2]] === n)) : !S.fin && S.t.some(t => cp.teams[t[0]] === n || cp.teams[t[1]] === n)));
-    const nat = of.l.find(con) || of.l[0]; const acepto = MCInter.aceptar(nat);
+    const ofl = of.l.slice(), nat = of.l.find(con) || of.l[0]; const acepto = MCInter.aceptar(nat);
     /* convocatoria: sale el último, entra uno nuevo; la usa la selección */
     const S = career.sel, pool = MCInter.pool(nat), cv = MCInter.convocados(S), fuera = cv[cv.length - 1].name, nuevo = pool.find(x => !cv.some(y => y.name === x.name)).name; MCInter.conv(fuera); MCInter.conv(nuevo);
     const usa = mcNTSquad(nat).some(x => x.name === nuevo) && !mcNTSquad(nat).some(x => x.name === fuera);
-    return { round: career.round, of: of.l, rep: of.rep, nat, acepto, conv, ausente, iaFuera, usa, nuevo } });
+    return { round: career.round, of: ofl, rep: of.rep, nat, acepto, conv, ausente, iaFuera, usa, nuevo } });
   ok(out.sel.of.length >= 1 && out.sel.acepto, '4: no llegaron ofertas de selecciones a mitad de temporada o no se pudo aceptar: ' + JSON.stringify(out.sel));
   ok(out.sel.conv && out.sel.conv.length && out.sel.ausente === 0, '4: los convocados de tu club no se perdieron el partido siguiente: ' + JSON.stringify(out.sel));
   ok(out.sel.iaFuera, '4: los convocados de la IA de tu liga no se perdieron el partido siguiente');
@@ -146,7 +146,10 @@ const jugarTemporada = pg => pg.evaluate(async () => { let g = 0; while (!mcSeas
     ok(r.noticias.length >= 6 && /traspasos entre clubes/.test(r.noticias[0]), `6: T${t + 1} no hay noticias de los traspasos de la IA: ${JSON.stringify(r.noticias.slice(0, 3))}`);
   }
   const T = out.mundo.temporadas, H = T[2].hist, has = re => H.find(h => re.test(h.name));
-  ok(out.mundo.brecha[3] < out.mundo.brecha[0], '6: la brecha entre la línea más débil y el once no bajó en 3 temporadas: ' + out.mundo.brecha.join(' → '));
+  /* el efecto del mercado se mide en cada ventana (antes y después de los traspasos, todos los clubes): la brecha del
+     mundo entre temporadas también incluye el envejecimiento (que no depende del mercado) y se muestra como dato */
+  const vent = out.mundo.temporadas.flatMap(t => [t.verano, t.invierno]).filter(Boolean).map(v => (v.debiles || {}).brecha);
+  ok(vent.length === 6 && vent.every(b => b && b[1] < b[0]), '6: en alguna ventana el mercado no achicó la brecha entre la línea más débil y el once: ' + JSON.stringify(vent));
   ok(out.mundo.juveniles[0] >= 2, '5: la primera camada de juveniles no llegó');
   for (const re of [/Nations League 2026/, /Africana de Naciones 2027/, /Copa Oro.*2027/, /Asiática 2027/, /Eurocopa 2028/, /Copa América 2028/, /Africana de Naciones 2029/, /Copa Oro.*2029/, /Nations League 2028/])
     ok(has(re) && has(re).champ && has(re).runner && has(re).final, `3: no se completó ${re} en las 3 temporadas`);
@@ -223,7 +226,7 @@ console.log(`ETAPA C · ${out.ok ? 'OK' : 'FALLÓ'}`);
 console.log(`1) calendario: marcadas ${out.cal.marcadas} · simuladas ${out.cal.despues - out.cal.antes} · rival pos ${out.rival.d.pos}º GRL ${out.rival.d.grl} forma ${out.rival.d.forma.join('')} · hasta la fecha ${out.rival.j + 1}: ${out.rival.hasta && out.rival.noMas ? 'sí' : 'NO'}`);
 console.log(`2) otras ligas: tabla ${out.otras.filas} (1º ${out.otras.primero} = ${out.otras.ftPrimero}) · resultados ${out.otras.conRes} · goleadores ${out.otras.gol} · ${out.otras.opts} ligas y copas`);
 if (out.mundo) { out.mundo.temporadas.forEach((t, i) => console.log(`6) T${i + 1} (${t.s}): verano ${t.verano && t.verano.total} ${JSON.stringify(t.verano && t.verano.tipos)} débiles ${t.verano && t.verano.debiles.mejoran}/${t.verano && t.verano.debiles.n} (+${t.verano && t.verano.debiles.suben}) · invierno ${t.invierno && t.invierno.total} · juveniles nuevos ${t.juv}`));
-  console.log(`6) brecha línea débil vs once: ${out.mundo.brecha.join(' → ')}`); console.log('3) torneos: ' + out.mundo.temporadas[2].hist.map(h => `${h.name}: ${h.champ}`).join(' · ')) }
+  console.log(`6) brecha línea débil vs once por ventana (antes→después): ${out.mundo.temporadas.flatMap(t => [t.verano, t.invierno]).filter(Boolean).map(v => ((v.debiles || {}).brecha || []).join('→')).join(' · ')} · entre temporadas (incluye envejecimiento): ${out.mundo.brecha.join(' → ')}`); console.log('3) torneos: ' + out.mundo.temporadas[2].hist.map(h => `${h.name}: ${h.champ}`).join(' · ')) }
 if (out.torneos) console.log(`3) Mundial: ${out.torneos.wc.teams} equipos, ${out.torneos.wc.grupos} grupos, ${out.torneos.wc.partidos} partidos, campeón ${out.torneos.wc.champ} · Copa América: ${out.torneos.ca.teams}, ${out.torneos.ca.partidos} partidos, campeón ${out.torneos.ca.champ}`);
 if (out.sel) console.log(`4) selección: ofertas ${out.sel.of.join(', ')} (rep ${out.sel.rep}) · dirige ${out.sel.nat} · convocados del club ${out.sel.conv ? out.sel.conv.length : 0} (ausentes en el once: ${out.sel.ausente}) · IA ${JSON.stringify(out.sel.iaFuera)} · partido v3 ${out.selRes ? JSON.stringify(out.selRes.res) : '—'}`);
 console.log(`5) cantera: ${out.cant.juv} juveniles (${out.cant.ej.join(' | ')}) · cedido ${out.cant.cedido} a ${out.cant.a}: en su plantel ${out.cant.enClub ? 'sí' : 'NO'}, volvió ${out.cantVuelta.vuelve ? 'sí' : 'NO'}`);
