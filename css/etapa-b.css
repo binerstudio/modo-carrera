@@ -311,3 +311,5 @@ nav.nav button:before,nav.nav button:after{box-shadow:none!important}
 #eaMatchBar .ea-mt{background:var(--eb-s2)!important;color:var(--eb-tx)!important;border:1px solid var(--eb-line)!important}
 #ebTemp .otra .t{display:flex;justify-content:space-between;gap:10px;width:100%}
 #ebTemp .otra small{color:var(--eb-tx2)}
+/* sin fotos de estadio: tampoco se descargan */
+.x-bg:before,.m12-hero:before,.m12-cta:before,.m12-nbg:before,#dashboard>.between:before,.m12-pcard:before,.x-title:before,.m12-std:before,#m12N .ban:before,#m12Q .pt:before,#m12T .pt:before{background-image:none!important}
