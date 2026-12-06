@@ -64,6 +64,8 @@ const imagenes = pg => pg.evaluate(() => { const mk = (w, h, col, tipo) => { con
   await limpiar(page).catch(() => { }); await page.evaluate(() => { if (!MCPrensa.abierta()) MCPrensa.abrir('pre', match) });
   await page.screenshot({ path: DIR + '390-oscuro-conferencia.png' });
   /* se responde tocando los botones: confiado, desafiante, confiado */
+  /* si la moral ya está al tope (99), las respuestas no la pueden subir: se lleva a 80 para medir el efecto (queda anotado) */
+  out.prensa.moralAjustada = await page.evaluate(() => { if (MCPrensa.moral(career) < 96) return false; career.players.forEach(p => p.morale = 80); return true });
   out.prensa.antes = await page.evaluate(() => ({ moral: MCPrensa.moral(career), dir: career.board, afi: MCPrensa.estado().afi }));
   for (const [i, j] of [[0, 0], [1, 2], [2, 0]]) await page.click(`#mdPrensa .mdPrQ:nth-of-type(${i + 1}) .mdPrOp button:nth-child(${j + 1})`).catch(async () => { await page.evaluate(([a, b]) => MCPrensa._elegir(a, b), [i, j]) });
   await page.click('#mdPrensa .mdPrAcc .pri');
@@ -305,7 +307,7 @@ console.log(`1) noticias en 2 temporadas: ${out.noticias.total} (${JSON.stringif
 console.log(`2) pack: ${JSON.stringify(out.pack.r)} · ${out.pack.med.map(m => m[0] + ' ' + m[1] + '×' + m[2]).join(', ')} · vistas ${JSON.stringify(out.vistas)} · tras recargar ${JSON.stringify(out.persiste.resumen)} · al borrar ${JSON.stringify(out.borrar)}`);
 console.log(`3) lista exportada: ${out.export.archivo} · ${out.export.clubes} clubes y ${out.export.jugadores} jugadores · ej: ${out.export.ejemplo}`);
 console.log(`4) cambiar foto: ${out.foto.jugador} · en la ficha ${out.foto.enFicha ? 'sí' : 'NO'}`);
-console.log(`5) conferencia ${out.prensa.partido.join(' · ')} (${out.prensa.clasico}): moral ${out.prensa.antes.moral}→${out.prensa.despues.moral} · directiva ${out.prensa.antes.dir}→${out.prensa.despues.dir} · afición ${out.prensa.antes.afi}→${out.prensa.despues.afi} · noticia "${out.prensa.despues.noticia[0]}" · saltear sin cambios: ${out.prensa.saltear.igual ? 'sí' : 'NO'}`);
+console.log(`5) conferencia ${out.prensa.partido.join(' · ')} (${out.prensa.clasico}): moral ${out.prensa.antes.moral}→${out.prensa.despues.moral} · directiva ${out.prensa.antes.dir}→${out.prensa.despues.dir} · afición ${out.prensa.antes.afi}→${out.prensa.despues.afi} · noticia "${out.prensa.despues.noticia[0]}" · saltear sin cambios: ${out.prensa.saltear.igual ? 'sí' : 'NO'}${out.prensa.moralAjustada ? ' (la moral estaba al tope y se llevó a 80 para medir)' : ''}`);
 console.log(`6) títulos reales en 2 temporadas: ${out.celeb.reales.join(', ') || 'ninguno'} · celebradas: ${out.celeb.celebradas.join(', ') || 'ninguna'} · Copa Argentina ${out.final.forzada ? '(River puesto como campeón para ver la pantalla)' : '(ganada jugando)'}: ${out.final.aparece ? 'celebración ok' : 'NO'} · Mis títulos: ${out.misTitulos ? 'sí' : 'NO'}`);
 console.log(`7) gemas: ${out.gemas.inicial} → ${out.gemas.compra.saldo} tras el entrenamiento especial · sin saldo: ${out.gemas.sinSaldo.ok ? 'SE PUDO' : 'rechazado'} · editar localStorage/career: ${out.gemas.trasEditarLS}/${out.gemas.trasEditarCareer} · servidor ${JSON.stringify(out.gemas.servidor)}`);
 console.log(`partida tras 2 temporadas: ${out.kb} KB`);
