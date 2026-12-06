@@ -52,7 +52,7 @@ Plantel › "Reserva y juveniles", con pestañas Primera, Reserva, Juveniles y C
 - Cada club de la IA detecta sus puestos débiles (le faltan jugadores, el titular está por debajo del nivel del club o
   la línea entera está por debajo de su once, como pasa a menudo con el arquero) y compra para cubrirlos según su
   presupuesto, con negociación, cláusulas y cuotas. Los clubes con planteles largos venden los suplentes que les sobran.
-- Unos 950 movimientos por verano (550 traspasos, 170 libres, 90 préstamos, vueltas de préstamo y retiros) y unos 165
+- Unos 1100 movimientos por verano (650 a 750 traspasos, 170 libres, 90 préstamos, vueltas de préstamo y retiros) y unos 165
   por invierno, en las ligas de todo el mundo.
 - Noticias de cada ventana: resumen (cuántos traspasos y cuántos clubes reforzaron su puesto más débil) y los traspasos
   más importantes, primero los de tu liga.

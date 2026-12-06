@@ -86,6 +86,10 @@ function mercado(s,inv){
  const libres=[];
  if(!inv)by.forEach((a,k)=>a.forEach(o=>{if(fin(o,s)!==s)return;if(titular(a,o)&&o.age<=32)return;if(o.rating>=58)libres.push([o,k])}));
  libres.sort((x,y)=>y[0].rating-x[0].rating);libres.length=Math.min(libres.length,400);
+ /* Etapa C: el peor titular de un puesto (lo que hay que superar para reforzarlo) */
+ const peorTit=(k,g)=>{const P=(by.get(k)||[]).filter(o=>o.pos===g).sort((x,y)=>y.rating-x.rating);return P.length<XI[g]?0:P[XI[g]-1].rating};
+ /* Etapa C: el vendedor no se desprende de un titular si ese puesto le queda por debajo de su once (salvo cláusula) */
+ const dejaHueco=(A,o,L)=>{if(!titular(A,o))return false;const P=A.filter(x=>x.pos===o.pos&&x!==o).sort((x,y)=>y.rating-x.rating).slice(0,XI[o.pos]);if(P.length<XI[o.pos])return true;return P.reduce((x,y)=>x+y.rating,0)/P.length<L-1.5};
  /* 2) necesidades por puesto */
  const necesidad=(k)=>{const a=by.get(k)||[],L=lvl.get(k),out=[];
   for(const g in MIN){const P=a.filter(o=>o.pos===g).sort((x,y)=>y.rating-x.rating),cnt=P.length;
@@ -95,7 +99,7 @@ function mercado(s,inv){
     if(weak&&weak.rating<L-5)out.push([g,2,weak.rating+2,L-avg]);else if(top.length===XI[g]&&avg<L-1.5)out.push([g,2,Math.round(avg)+1,L-avg])}}
   return out.sort((x,y)=>y[1]-x[1]||y[3]-x[3])};
  /* Etapa C: mercado vivo. Más operaciones por ventana (verano 560, invierno 170) y hasta 5 compras por club (2 en invierno) */
- let comIA=0;const compras=new Map(),ventas=new Map(),LIM=320,TOPE={libre:170,traspaso:inv?110:430},XC=inv?2:4;let nLib=0,nTr=0;
+ let comIA=0;const compras=new Map(),ventas=new Map(),LIM=320,TOPE={libre:170,traspaso:inv?110:620},XC=inv?2:4;let nLib=0,nTr=0;
  /* índice de jugadores por puesto, ordenado por GRL */
  const pool={POR:[],DEF:[],MED:[],DEL:[]};by.forEach((a,k)=>a.forEach(o=>{if(pool[o.pos])pool[o.pos].push(o)}));for(const g in pool)pool[g].sort((x,y)=>x.rating-y.rating);
  const banda=(g,lo,hi)=>{const P=pool[g];let i=0,j=P.length;while(i<j){const m=(i+j)>>1;if(P[m].rating<lo)i=m+1;else j=m}const out=[];for(let k=i;k<P.length&&P[k].rating<=hi;k++)out.push(P[k]);return out};
@@ -103,7 +107,7 @@ function mercado(s,inv){
  const nec=new Map(clubs.map(k=>[k,new Set(necesidad(k).map(x=>x[0]))]));
  libres.forEach(([o,from])=>{if(nLib>=TOPE.libre)return;const n=o._n||fold(o.name);
   if(R()<.45){return}                                   /* muchos renuevan igual con su club */
-  const dest=clubs.filter(k=>k!==from&&nec.get(k).has(o.pos)&&Math.abs((lvl.get(k)||0)-o.rating)<=5);
+  const dest=clubs.filter(k=>k!==from&&nec.get(k).has(o.pos)&&Math.abs((lvl.get(k)||0)-o.rating)<=5&&o.rating>peorTit(k,o.pos));
   if(dest.length&&o.age<=34){const to=dest[Math.floor(R()*Math.min(dest.length,12))];w.ctr[n]=s+1+hash('lib'+n)%3;mover(o,from,to,0,'libre');nLib++;compras.set(to,(compras.get(to)||0)+1);nec.set(to,new Set(necesidad(to).map(x=>x[0])))}
   else if(o.age>=34){w.retired[n]=s;const A=by.get(from);const i=A?A.indexOf(o):-1;if(i>=0)A.splice(i,1);where.delete(n);moves.push([o.name,from,'Retiro',0,'retiro'])}});
  /* Etapa C: foto de los puestos débiles antes de comprar (para medir si el mercado los mejoró) */
@@ -120,7 +124,7 @@ function mercado(s,inv){
     const left=fin(o,s)-s,S=eco(from,A,s),val=+o.value||0,lf=lvl.get(from)||L;
     const sobra=sigue(A,g)>MIN[g]+2&&!titular(A,o),desc=sobra?.82:1;   /* Etapa C: al vendedor le sobra ese puesto: lo vende más barato */
     const tope=val*(left<=1?.75:1)*(1+(L-lf)*.01)*(pri>=3?1.12:1)*(.95+R()*.2);   /* lo máximo que el comprador está dispuesto a pagar */
-    const rehusa=!sobra&&titular(A,o)&&L<lf+1&&R()<.6;                       /* un titular solo se va a un club mejor... */
+    const rehusa=!sobra&&titular(A,o)&&(dejaHueco(A,o,lf)||L<lf+1&&R()<.6);                       /* un titular solo se va a un club mejor... */
     let fee=0,extra='';
     if(!rehusa){const P=RG.pedido({valor:val,anos:left,imp:RG.importancia(o,A),b:S.b,sv:valorPlantel(A),semilla:'ia'+n+s+(inv?'i':'')});
      let of=Math.min(tope,P.A*desc*(.8+R()*.1)),pide=P.A*desc;
