@@ -1,3 +1,21 @@
+MODO CARRERA 12.23.0 · ETAPA D: AMBIENTE, ANIMACIONES, PACK DE IMÁGENES Y GEMAS (todo lo anterior se conserva)
+==========================================================================================================
+Detalle: INFORME_ETAPA_D.md (incluye el formato exacto del pack de imágenes con un ejemplo de manifest.json)
+- Noticias: "Diario de la Carrera" con resultados, goleadas, rachas, traspasos, rumores, lesiones, récords, títulos,
+  ascensos y descensos, despidos de DT, convocatorias y conferencias. Todas salen de los datos de la partida.
+  Gráfico propio por noticia (escudos y colores del club). Destacadas en el inicio y aviso de las importantes.
+- Pack de imágenes (opcional, armado por vos, no viene con el juego): Configuración › Imágenes › Pack de imágenes.
+  Importar un .zip, ver qué clubes y jugadores tienen imágenes, borrarlo, exportar la lista de ids y sincronizar
+  con tu cuenta (si lo activás). "Cambiar foto" en la ficha de cada jugador.
+- Conferencias de prensa antes de clásicos, finales y partidos decisivos, y después de algunos partidos. Cambian la
+  moral del plantel, la confianza de la directiva y la afición. Se pueden saltear.
+- Celebración al ganar un título (queda en Mis títulos) y animaciones cortas al ascender, clasificar a una copa
+  internacional y conseguir un logro. Configuración › Imágenes › "Animaciones y transiciones" las apaga.
+- Gemas: saldo arriba, al lado del presupuesto. Tienda (por ahora "Próximamente", sin cobro real), gemas gratis
+  (videos con límite diario y logros), usos (entrenamiento especial 50, recuperación especial 30) e historial.
+  Con cuenta, el saldo lo valida el servidor.
+- Al abrir la 12.23.0 se hace la copia automática "Antes de actualizar a la versión 12.23.0".
+
 MODO CARRERA 12.22.0 · ETAPA C: CONTENIDO Y MUNDO VIVO (todo lo anterior se conserva)
 ====================================================================================
 Detalle: INFORME_ETAPA_C.md

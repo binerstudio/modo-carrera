@@ -80,6 +80,8 @@ jobs:
         run: node tests/etapa-b.mjs http://localhost:8080/index.html
       - name: Etapa C (calendario, otras ligas, internacional, selección, cantera, mercado vivo)
         run: node tests/etapa-c.mjs http://localhost:8080/index.html
+      - name: Etapa D (noticias en 2 temporadas, pack de imágenes, exportar lista, cambiar foto, conferencia, celebración, gemas; pantallas con capturas)
+        run: node tests/etapa-d.mjs http://localhost:8080/index.html
       - name: Etapa A · la táctica cambia los resultados del motor v3 (500 partidos por serie)
         run: node tests/tactica-resultados.mjs 500
       - name: Carrera guardada con la 12.2.2 se abre con esta versión y pasa al v3
@@ -129,6 +131,7 @@ jobs:
           mkdir -p /tmp/cap && cp tests/out/*.png tests/out/*.json /tmp/cap/ 2>/dev/null || true
           cp -r tests/out/etapa-b /tmp/cap/ 2>/dev/null || true
           cp -r tests/out/etapa-c /tmp/cap/ 2>/dev/null || true
+          cp -r tests/out/etapa-d /tmp/cap/ 2>/dev/null || true
           cd /tmp/cap && git init -q && git checkout -q -b capturas-ci
           git -c user.name=ci -c user.email=ci@local add -A && git -c user.name=ci -c user.email=ci@local commit -q -m "capturas ${{ github.ref_name }} ${{ github.sha }}" || exit 0
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" capturas-ci
