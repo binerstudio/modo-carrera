@@ -70,7 +70,7 @@ function av(p,size,cls){p=p||{};const c=POSC[p.pos]||['#7f93bd','#33415f'];let p
 
 /* ---------- marca ---------- */
 const CROWN='<svg viewBox="0 0 40 24"><path d="M2 8l8 7 10-13 10 13 8-7-3 14H5z" fill="currentColor"/><circle cx="20" cy="2.500" r="2.200" fill="currentColor"/><circle cx="2.500" cy="7.500" r="1.900" fill="currentColor"/><circle cx="37.500" cy="7.500" r="1.900" fill="currentColor"/></svg>';
-const logo=sub=>`<a class="m12-logo" onclick="go('home')" role="button" title="MODO CARRERA · Inicio"><span class="cr">${CROWN}</span><b>MODO</b><b>CARRERA</b>${sub?'<small>MANAGER DE FÚTBOL</small>':''}</a>`;
+const logo=sub=>`<a class="m12-logo" onclick="go('home')" role="button" title="MODO CARRERA · Inicio"><b>Modo Carrera</b></a>`;
 
 /* ---------- utilidades de liga (solo lectura) ---------- */
 function leagueInfo(){const c=C();if(!c||!c.league||!window.MC10L)return null;try{const L=c.league;const t=MC10L.table(L);const ui=L.teams.indexOf(c.club);const pos=t.findIndex(r=>r.name===c.club);return{L,t,ui,pos,row:t[pos]||null}}catch(e){return null}}
@@ -265,22 +265,26 @@ function openPlayer12(i){const c=C();if(!c)return;const p=c.players[i],box=$('pl
  const lv=v=>v>=70?'':v>=45?'a':'r',bar=(v,cl)=>`<div class="m12-bar"><i class="${cl||''}" style="width:${Math.max(0,Math.min(100,+v||0))}%"></i></div>`;
  const val=p.value!=null?p.value:Math.round(p.rating*p.rating/100),wage=+p.wage||0;
  const row=(k,v)=>`<div class="statsrow"><span>${k}</span><b>${v}</b></div>`;
- box.innerHTML=`<div class="m12-pcard">${av(p)}<div><div class="num">${p.number?'#'+esc(p.number):''}${zone?(p.number?' · ':'')+esc(zone.toUpperCase()):''}</div><h1>${esc(nm(p.name))}</h1>
-  <div class="meta"><span class="pp ${p.pos}">${p.pos}</span>${p.nat&&p.nat!=='—'?`<span>${flag(p.nat)} ${esc(p.nat)}</span>`:''}<span>${p.age} años</span></div>
-  <div class="club">${badge(c.club,22)}<span>${esc(c.club)}</span></div></div>
-  <div class="rs"><span class="m12-grl lg ${tier(p.rating)}"><small>GRL</small>${p.rating}</span><div class="m12-pot">POTENCIAL<b>${p.potential}</b></div></div></div>
- ${p.injury?`<div class="m12-alert"><i data-i="cross"></i>Lesionado: ${esc(p.injury)}</div>`:''}${p.suspended?'<div class="m12-alert"><i data-i="flag"></i>Suspendido para el próximo partido</div>':''}${p.transferListed?'<div class="m12-alert" style="background:rgba(243,197,82,.12);border-color:rgba(243,197,82,.5);color:#ffe9a6"><i data-i="tag"></i>En la lista de transferibles</div>':''}
- <div class="m12-kv"><div><small>Valor de mercado</small><b>${money(val)}</b></div><div><small>Salario anual</small><b>${money(wage)}</b></div><div><small>Contrato</small><b>${p.contract} ${p.contract===1?'temporada':'temporadas'}</b></div><div><small>Partidos jugados</small><b>${p.apps||0}</b></div></div>
- <div class="m12-cols eq"><div class="m12-col a">
-  <div class="m12-panel m12-gold"><div class="m12-ph"><i data-i="chart"></i>Atributos</div><div class="m12-attr">${radar(p)}<div>${GROUPS.map(g=>`<div class="m12-ag"><h4>${g[0]}</h4>${g[1].map(a=>{const v=+p[a[0]]||a[2];return `<div class="m12-ar"><span>${a[1]}</span>${bar(v,lv(v))}<b>${v}</b></div>`}).join('')}</div>`).join('')}</div></div></div>
-  <div class="m12-panel"><div class="m12-ph"><i data-i="bars"></i>Estadísticas de la temporada</div><div class="m12-lsum" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><b>${p.apps||0}</b><small>PARTIDOS</small></div><div class="hl"><b>${p.goals||0}</b><small>GOLES</small></div><div><b>${p.assists||0}</b><small>ASISTENCIAS</small></div></div></div>
- </div><div class="m12-col b">
-  <div class="m12-panel"><div class="m12-ph"><i data-i="heart"></i>Estado físico y moral</div><div class="m12-ar"><span>Estado físico</span>${bar(p.fitness,lv(p.fitness))}<b>${p.fitness}</b></div><div class="m12-ar"><span>Moral</span>${bar(p.morale,lv(p.morale))}<b>${p.morale}</b></div>${row('Situación',p.injury?'Lesionado':p.suspended?'Suspendido':'Disponible')}</div>
-  <div class="m12-panel"><div class="m12-ph"><i data-i="user"></i>Información personal</div>${row('Edad',p.age+' años')}${p.nat&&p.nat!=='—'?row('Nacionalidad',flag(p.nat)+' '+esc(p.nat)):''}${row('Posición',`<span class="pp ${p.pos}">${p.pos}</span>`)}${p.foot?row('Pie hábil',esc(p.foot)):''}${p.weakFoot?row('Pierna menos hábil','★'.repeat(Math.max(1,Math.min(5,+p.weakFoot||1)))):''}${p.personality?row('Personalidad',esc(p.personality)):''}${row('Club',esc(c.club))}</div>
- </div></div>
- <div class="m12-pacts"><button class="btn secondary" onclick="(window.MCEntreno?MCEntreno.abrir(${i}):go('squad'))">Entrenamiento</button><button class="btn secondary" onclick="renewPlayer(${i})">Renovar</button><button class="btn m12-warn" onclick="listPlayerSale(${i})">Transferible</button><button class="btn wide" onclick="go('squad')">Volver al plantel</button></div>`;
+ /* 12.21 (Etapa B): ficha minimalista por pestañas (Resumen, Atributos, Estadísticas, Contrato, Acciones).
+    Todas las pestañas quedan armadas y se muestra una sola: las acciones y los atributos completos (js/plantel/ficha.js) siguen igual. */
+ const posTxt={POR:'Arquero',DEF:'Defensor',MED:'Mediocampista',DEL:'Delantero'}[p.pos]||p.pos;
+ const kv=(k,v)=>`<div><small>${k}</small><b>${v}</b></div>`;
+ const FT=M._fiTab||'res';
+ const TABS=[['res','Resumen'],['atr','Atributos'],['est','Estadísticas'],['con','Contrato'],['acc','Acciones']];
+ box.innerHTML=`<div class="ebFi"><div class="fh">${av(p)}<div class="fn"><h1>${esc(nm(p.name))}</h1><p><span class="pp ${p.pos}">${p.pos}</span>${p.age} años${p.nat&&p.nat!=='—'?` · ${flag(p.nat)} ${esc(p.nat)}`:''}</p>
+  <p class="cl">${badge(c.club,18)}<span>${esc(c.club)}${p.number?' · #'+esc(p.number):''}${zone?' · '+esc(zone):''}</span></p></div><div class="fg"><b>${p.rating}</b><small>GRL</small></div></div>
+ ${p.injury?`<div class="m12-alert"><i data-i="cross"></i>Lesionado: ${esc(p.injury)}</div>`:''}${p.suspended?'<div class="m12-alert"><i data-i="flag"></i>Suspendido el próximo partido</div>':''}${p.transferListed?'<div class="m12-alert eb-tl"><i data-i="tag"></i>Transferible</div>':''}
+ <div class="ftabs" role="tablist">${TABS.map(t=>`<button role="tab" data-t="${t[0]}" class="${t[0]===FT?'on':''}" aria-selected="${t[0]===FT}" onclick="MC12.fiTab('${t[0]}')">${t[1]}</button>`).join('')}</div>
+ <section class="fp${FT==='res'?' on':''}" data-t="res"><div class="m12-kv">${kv('GRL',p.rating)}${kv('Potencial',p.potential)}${kv('Posición',posTxt)}${kv('Edad',p.age+' años')}${kv('Valor',money(val))}${kv('Contrato',p.contract+' '+(p.contract===1?'temporada':'temporadas'))}</div></section>
+ <section class="fp${FT==='atr'?' on':''}" data-t="atr"><div class="m12-col a"><div class="m12-panel m12-gold"><div class="m12-ph"><i data-i="chart"></i>Atributos</div><div class="m12-attr">${radar(p)}<div>${GROUPS.map(g=>`<div class="m12-ag"><h4>${g[0]}</h4>${g[1].map(a=>{const v=+p[a[0]]||a[2];return `<div class="m12-ar"><span>${a[1]}</span>${bar(v,lv(v))}<b>${v}</b></div>`}).join('')}</div>`).join('')}</div></div></div></div></section>
+ <section class="fp${FT==='est'?' on':''}" data-t="est"><div class="m12-lsum" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><b>${p.apps||0}</b><small>Partidos</small></div><div><b>${p.goals||0}</b><small>Goles</small></div><div><b>${p.assists||0}</b><small>Asistencias</small></div></div>
+  <div class="m12-panel"><div class="m12-ar"><span>Estado físico</span>${bar(p.fitness,lv(p.fitness))}<b>${p.fitness}</b></div><div class="m12-ar"><span>Moral</span>${bar(p.morale,lv(p.morale))}<b>${p.morale}</b></div>${row('Situación',p.injury?'Lesionado':p.suspended?'Suspendido':'Disponible')}</div></section>
+ <section class="fp${FT==='con'?' on':''}" data-t="con"><div class="m12-panel">${row('Salario anual',money(wage))}${row('Contrato',p.contract+' '+(p.contract===1?'temporada':'temporadas'))}${row('Valor de mercado',money(val))}${p.clausula?row('Cláusula',money(p.clausula)):''}${row('Transferible',p.transferListed?'Sí':'No')}${p.foot?row('Pie hábil',esc(p.foot)):''}</div></section>
+ <section class="fp${FT==='acc'?' on':''}" data-t="acc"><div class="m12-pacts"><button class="btn secondary" onclick="listPlayerSale(${i})">${p.transferListed?'Quitar de transferibles':'Poner transferible'}</button><button class="btn secondary" onclick="renewPlayer(${i})">Renovar contrato</button><button class="btn secondary" onclick="(window.MCEntreno?MCEntreno.abrir(${i}):go('squad'))">Entrenamiento</button></div></section>
+ <button class="btn wide eb-vol" onclick="go('squad')">Volver al plantel</button></div>`;
  icons(box);try{go('player')}catch(e){}}
 M.openPlayer12=openPlayer12;
+M._fiTab='res';M.fiTab=t=>{M._fiTab=t;const b=$('playerProfile');if(!b)return;b.querySelectorAll('.ftabs button').forEach(x=>{const on=x.dataset.t===t;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});b.querySelectorAll('.ebFi .fp').forEach(x=>x.classList.toggle('on',x.dataset.t===t))};
 })();
 
 /* ===== MC12 · Competiciones, cuadros, mercado, finanzas y arranque (solo presentación) ===== */
@@ -473,7 +477,7 @@ function build(){const s=$('home');if(!s)return;const c=C();let box=$('m12H');
  box.innerHTML=`<div class="w">
  <div class="hero"><div class="bg"></div>
   <div class="top"><button class="usr" onclick="${need("go('dashboard')")}"><span class="ua"><i data-i="user"></i></span><span><small>Bienvenido</small><b>${esc(mgr)}</b></span></button>
-   <a class="lg" onclick="go('home')"><span class="arc"></span><span class="cr">${CROWN}</span><b>MODO</b><b>CARRERA</b><small>MANAGER DE FÚTBOL</small></a>
+   <a class="lg" onclick="go('home')"><span class="arc"></span><b>Modo Carrera</b><small>MANAGER DE FÚTBOL</small></a>
    <button class="gr" onclick="go('more')" title="Configuración"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.7 7.7 0 000-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 00-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 00-1.7 1l-2.5-1-2 3.5L6.6 11a7.7 7.7 0 000 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z" transform="translate(-1 0)"/></svg></button></div>
   <div class="cp">${c?`<h1>CONTINÚA TU<br>CARRERA</h1><p>${esc(c.club)} te espera.<br>Temporada ${M.seasonTxt(c)}.</p><button class="ng" onclick="go('dashboard')"><span class="pl"></span>CONTINUAR</button><a class="sm" onclick="go('newcareer')">o empezá una nueva partida ›</a>`
    :`<h1>INICIA TU<br>CARRERA</h1><p>Elige un club, define tu proyecto<br>y conviértete en leyenda.</p><button class="ng" onclick="go('newcareer')"><span class="pl"></span>NUEVA PARTIDA</button>`}</div></div>
@@ -519,7 +523,7 @@ const tier=M.tier;
 const pct=(a,b)=>{const t=(+a||0)+(+b||0);return t?Math.round((+a||0)/t*100):50};
 const curMatch=()=>{try{return typeof match!=='undefined'?match:null}catch(e){return null}};
 const CROWN='<svg viewBox="0 0 40 24"><path d="M2 8l8 7 10-13 10 13 8-7-3 14H5z" fill="currentColor"/><circle cx="20" cy="2.5" r="2.2" fill="currentColor"/><circle cx="2.5" cy="7.5" r="1.9" fill="currentColor"/><circle cx="37.5" cy="7.5" r="1.9" fill="currentColor"/></svg>';
-const LOGO=`<a class="m12-lg2" onclick="go('home')"><span class="cr">${CROWN}</span><b>MODO</b><b>CARRERA</b></a>`;
+const LOGO=`<a class="m12-lg2" onclick="go('home')"><b>Modo Carrera</b></a>`;
 const S={ /* iconos rellenos al estilo de las referencias */
  trophy:'<path d="M6 3h12v2h3v3a5 5 0 01-4.6 5A6 6 0 0113 16.9V19h3v2H8v-2h3v-2.1A6 6 0 017.6 13 5 5 0 013 8V5h3zM5 7v1a3 3 0 002.1 2.9A9 9 0 016 7zm14 0h-1a9 9 0 01-1.1 3.9A3 3 0 0019 8z"/>',
  podium:'<path d="M9 8h6v13H9zM2 13h6v8H2zM16 11h6v10h-6z"/>',
@@ -693,7 +697,7 @@ const sh=n=>{n=String(nm(n)||'').trim().split(/\s+/);return n.length>1?n[0][0]+'
 const fmt=v=>'$'+(Math.round(v*10)/10).toLocaleString('es-AR',{minimumFractionDigits:1,maximumFractionDigits:1})+'M';
 function negosEnsure(){if($('negos'))return;const s=document.createElement('section');s.id='negos';s.className='page';s.innerHTML='<div id="m12N"></div>';document.querySelector('main').insertBefore(s,$('more')||null)}
 function negoHeader(c,active){const T=[['Resumen','bars',"go('dashboard')"],['Plantel','shirt',"go('squad')"],['Tácticas','sliders',"go('tactics')"],['Negociaciones','hand',"MC12.nego()"],['Fichajes','swap',"setMarketTab('buy');go('market')"],['Contratos','doc',"MC12.negoTab('renov')"]];
- return `<div class="hdr"><button class="bk" onclick="go('dashboard')" title="Volver">${sv('back')}</button><div class="clb">${badge(c.club,40)}<div><b>${esc(c.club)}</b><small>Mi Carrera</small></div></div>${LOGO}<button class="sea" onclick="MC12.leagueTab('table')">Temporada ${c.season}-${String(c.season+1).slice(-2)} ${sv('chev')}</button></div>
+ return `<div class="hdr"><button class="bk" onclick="go('dashboard')" title="Volver">${sv('back')}</button><div class="clb">${badge(c.club,40)}<div><b>${esc(c.club)}</b><small>Mi Carrera</small></div></div>${LOGO}<button class="sea" onclick="MCTemporadas.abrir()" aria-haspopup="dialog">Temporada ${c.season}-${String(c.season+1).slice(-2)} ${sv('chev')}</button></div>
  <div class="tt">${T.map(t=>`<button class="${t[0]===active?'on':''}" onclick="${t[2]}">${sv(t[1],'ti')}${t[0]}</button>`).join('')}</div>`}
 function negoRender(){negosEnsure();const c=C(),box=$('m12N');if(!c||!box)return;
  const ST=[['fichajes','down','Fichajes'],['renov','doc','Renovaciones'],['ventas','up','Ventas'],['cedidos','swap','Cedidos'],['seg','bino','Seguimiento']];
@@ -706,9 +710,9 @@ function negoRender(){negosEnsure();const c=C(),box=$('m12N');if(!c||!box)return
  else if(NG.tab==='cedidos'){const D=(c.marketDeals||[]).filter(d=>/Pr.stamo|Cesi/i.test(d.kind||'')).slice().reverse();const inn=c.players.filter(p=>p.loan||p.onLoan||p.loanFrom);
   main=`<div class="pn lst"><div class="ph">${sv('swap','hi')}<b>Cedidos y préstamos</b></div>${inn.map(p=>`<div class="li2">${av(p,46)}<div><b>${esc(nm(p.name))}</b><span>${p.pos} · GRL ${p.rating} · a préstamo${p.loanFrom?' desde '+esc(p.loanFrom):''}</span></div></div>`).join('')}${D.map(d=>`<div class="li2"><span class="ic">${sv('swap')}</span><div><b>${esc(nm(d.player))}</b><span>${esc(d.kind)} · ${esc(d.detail)}</span></div><span class="yr ${/ACEPT/.test(d.status)?'':/RECHAZ/.test(d.status)?'lo':'md'}">${esc(d.status)}</span></div>`).join('')||(inn.length?'':'<p class="em">Todavía no hay préstamos. Podés pedir uno desde el mercado, con el botón de préstamo de cada jugador, o eligiendo "Préstamo" en Realizar oferta.</p>')}</div>`}
  else{const t=targets();main=`<div class="pn lst"><div class="ph">${sv('bino','hi')}<b>Seguimiento</b><small>${t.seg.length} JUGADORES</small></div>${t.seg.length?t.seg.map(p=>`<div class="li2">${av(p,46)}<div><b>${esc(nm(p.name))}</b><span>${p.pos} · ${p.age} años · ${esc(p.club)} · valor ${money(p.value)}</span></div>${M.grl(p.rating)}<button class="gb sm" onclick="MC12.nego(${M.q(p.id)})">Negociar</button><button class="gh sm" onclick="MC12.seg(${M.q(p.id)})">Quitar</button></div>`).join(''):'<p class="em">No seguís a ningún jugador. Abrí una negociación y tocá la estrella para agregarlo.</p>'}</div>`}
- box.innerHTML=`<div class="w">${negoHeader(c,'Negociaciones')}
- <div class="ban"><span class="hb">${sv('hand')}</span><div><h1>Negociaciones y Contratos</h1><p>Gestiona fichajes, renovaciones y ventas de jugadores.</p></div><span class="bc">${badge(c.club,64)}</span></div>
- <div class="st">${ST.map(t=>`<button class="${NG.tab===t[0]?'on':''}" onclick="MC12.negoTab('${t[0]}')">${sv(t[1],'ti')}${t[2]}</button>`).join('')}</div>
+ /* 12.21 (Etapa B): una sola fila de pestañas y poco texto */
+ box.innerHTML=`<div class="w ebNg"><div class="nh"><button class="bk" onclick="go('market')" aria-label="Volver">${sv('back')}</button><h1>Negociaciones</h1><span class="bc">${badge(c.club,30)}</span></div>
+ <div class="st" role="tablist">${ST.map(t=>`<button role="tab" aria-selected="${NG.tab===t[0]}" class="${NG.tab===t[0]?'on':''}" onclick="MC12.negoTab('${t[0]}')">${t[2]}</button>`).join('')}</div>
  ${main}</div>`;
  negoLive()}
 function negoFichajes(c){const t=targets();if(!NG.id||!findP(NG.id)||c.players.some(p=>p.name===(findP(NG.id)||{}).name))NG.id=t.list[0]?t.list[0].id:null;const p=NG.id?findP(NG.id):null;
@@ -717,23 +721,27 @@ function negoFichajes(c){const t=targets();if(!NG.id||!findP(NG.id)||c.players.s
  if(NG.fee==null||NG.pid!==p.id){NG.pid=p.id;NG.fee=Math.max(.5,Math.round(p.value*1.12*2)/2);NG.wage=p.wage;NG.years=3;NG.type='def'}
  const deal=(c.marketDeals||[]).filter(d=>d.player===p.name&&/Fichaje|Pr.stamo/i.test(d.kind||'')).slice(-1)[0];
  let step=1,bad=false;if(deal){if(/ACEPT/.test(deal.status))step=5;else if(/RECHAZ/.test(deal.status)){step=1;bad=true}else step=2}
- const STEPS=['Contacto','Oferta','Negociación','Acuerdo','Oficial'];
- const stepper=`<div class="pn es"><div class="ph">${sv('bars','hi')}<b>Estado de la Negociación</b></div><div class="sp">${STEPS.map((s,i)=>`<div class="sx ${i<step||step===5?'ok':i===step?(bad?'ko':'cu'):''}"><i>${i<step||step===5?'✓':i===step&&bad?'✕':''}</i><span>${s}</span></div>`).join('')}</div>${deal?`<p class="em dl ${bad?'ko':''}">${esc(deal.status)} · ${esc(deal.detail)}</p>`:''}</div>`;
- const segd=segGet().includes(p.id);const nmP=String(nm(p.name)).trim().split(/\s+/);const fn=nmP.length>1?nmP[0]:'',ln=nmP.length>1?nmP.slice(1).join(' '):nmP[0];
+ const segd=segGet().includes(p.id);
  const sit=p.free?'Libre':p.listed?'Transferible':'Negociable';
- const card=`<div class="pn pc"><button class="sg${segd?' on':''}" onclick="MC12.seg(${M.q(p.id)})" title="${segd?'Dejar de seguir':'Seguir'}">${sv('star')}</button><div class="pt2"><span class="ccr">${badge(p.club,72)}</span>${av(p,null,'nb')}</div>
-  <div class="pi"><h2><span>${esc(fn)}</span>${esc(ln)}</h2><div class="nat">${flag(p.nat)} ${esc(p.nat&&p.nat!=='—'?p.nat:'')}</div><div class="ag">${p.age} años · ${esc(p.club)}</div><div class="ps">${esc(p.pos)}</div></div>
-  <div class="gq"><div class="gbx"><small>GRL</small><b>${p.rating}</b></div><small class="pl">Potencial</small><div class="pbx">${p.potential}</div></div>
-  <div class="k4"><div><small>Valor de mercado</small><b>${money(p.value)}</b></div><div><small>Contrato hasta</small><b>${p.contract?'Jun '+(c.season+(+p.contract)):'—'}</b></div><div><small>Salario actual</small><b>${money(p.wage)}</b></div><div><small>Situación</small><b class="gn">${sit}</b></div></div></div>`;
- const pm=(id,v)=>`<div class="pmx"><button onclick="MC12.nAdj('${id}',-1)">−</button><input id="m12n_${id}" type="text" inputmode="decimal" value="${fmt(v)}" onchange="MC12.nSet('${id}',this.value)"><button onclick="MC12.nAdj('${id}',1)">+</button></div>`;
- const form=`<div class="pn of"><div class="ph">${sv('hand','hi')}<b>Realizar Oferta</b></div><div class="fc"><div><label>Tipo de oferta</label><div class="sel"><select onchange="MC12.nType(this.value)"><option value="def"${NG.type==='def'?' selected':''}>Transferencia definitiva</option><option value="loan"${NG.type==='loan'?' selected':''}>Préstamo</option></select>${sv('chev')}</div>
-   ${NG.type==='def'?`<label>Monto de la oferta</label>${pm('fee',NG.fee)}<p class="hint">Presupuesto disponible: $${esc(c.budget)}M</p>`:`<p class="hint">El préstamo tiene sus propias condiciones (cargo, porcentaje del salario y opción de compra).</p>`}</div>
-  <div class="vr"></div><div><div class="sh">${sv('doc','hi')}<b>Contrato propuesto</b></div>${NG.type==='def'?`<div class="rw"><span>Duración</span><div class="sel"><select onchange="MC12.nYears(this.value)">${[2,3,4,5].map(y=>`<option value="${y}"${+NG.years===y?' selected':''}>${y} temporadas (${c.season+y})</option>`).join('')}</select>${sv('chev')}</div></div><div class="rw"><span>Salario anual</span>${pm('wage',NG.wage)}</div><p class="hint">Margen salarial: $${(c.wageBudget||Math.max(5,c.budget*.18)).toFixed(1)}M</p>`:''}</div></div>
-  <button class="send" onclick="MC12.nSend()">${sv('send','bi')}${NG.type==='def'?'Enviar Oferta':'Armar propuesta de préstamo'}</button></div>`;
- const b3=`<div class="b3"><div class="pn ib">${sv('user','hi')}<b>Interés del Jugador</b><div class="bw"><div class="br"><i id="m12nPl" class="g"></i></div><em id="m12nPlT"></em></div></div><div class="pn ib">${badge(p.club,26)}<b>Interés del Club (${esc(p.club)})</b><div class="bw"><div class="br"><i id="m12nCl" class="y"></i></div><em id="m12nClT"></em></div></div><div class="pn ib">${sv('target','hi')}<b>Probabilidad de acuerdo</b><div class="bw"><div class="br"><i id="m12nCh" class="b"></i></div><em id="m12nChT"></em></div></div></div>`;
- return `<div class="ng"><div class="cl1">${lst}${stepper}</div><div class="cl2">${card}${form}</div></div>${b3}`}
-function negoLive(){const p=NG.id&&findP(NG.id);if(!p||NG.tab!=='fichajes'||!$('m12nCh'))return;const r=chance(p,NG.type==='def'?NG.fee:p.value,NG.wage);
- [['m12nPl',r.pl],['m12nCl',r.club],['m12nCh',r.ch]].forEach(x=>{const e=$(x[0]);if(e){e.style.width=Math.round(x[1]*100)+'%';$(x[0]+'T').textContent=Math.round(x[1]*100)+'%'}})}
+ const estado=deal?`<p class="dl ${bad?'ko':step===5?'ok':''}">${step===5?'Acuerdo cerrado':bad?'Oferta rechazada':'Oferta enviada'} · ${esc(deal.detail)}</p>`:'';
+ const card=`<div class="pn pc2">${av(p,56)}<div class="pi2"><b>${esc(nm(p.name))}</b><small>${esc(p.pos)} · ${p.age} años · ${badge(p.club,16)} ${esc(p.club)}</small></div><div class="gr2"><b>${p.rating}</b><small>GRL</small></div>
+  <button class="sg${segd?' on':''}" onclick="MC12.seg(${M.q(p.id)})" aria-label="${segd?'Dejar de seguir':'Seguir'}" title="${segd?'Dejar de seguir':'Seguir'}">${sv('star')}</button>
+  <div class="k4"><div><small>Valor</small><b>${money(p.value)}</b></div><div><small>Salario</small><b>${money(p.wage)}</b></div><div><small>Contrato</small><b>${p.contract?'Jun '+(c.season+(+p.contract)):'—'}</b></div><div><small>Situación</small><b>${sit}</b></div></div></div>`;
+ const pm=(id,v)=>`<div class="pmx"><button onclick="MC12.nAdj('${id}',-1)" aria-label="Menos">−</button><input id="m12n_${id}" type="text" inputmode="decimal" value="${fmt(v)}" onchange="MC12.nSet('${id}',this.value)"><button onclick="MC12.nAdj('${id}',1)" aria-label="Más">+</button></div>`;
+ const def=NG.type==='def';
+ const form=`<div class="pn of2"><h2>Oferta</h2>
+  <label class="fr"><span>Tipo</span><div class="sel"><select onchange="MC12.nType(this.value)"><option value="def"${def?' selected':''}>Compra</option><option value="loan"${!def?' selected':''}>Préstamo</option></select>${sv('chev')}</div></label>
+  ${def?`<div class="fr"><span>Monto</span>${pm('fee',NG.fee)}</div>
+  <label class="fr"><span>Contrato</span><div class="sel"><select onchange="MC12.nYears(this.value)">${[2,3,4,5].map(y=>`<option value="${y}"${+NG.years===y?' selected':''}>${y} temporadas</option>`).join('')}</select>${sv('chev')}</div></label>
+  <div class="fr"><span>Salario anual</span>${pm('wage',NG.wage)}</div>`:'<p class="hint">El préstamo se arma en el paso siguiente.</p>'}
+  <div class="res2" id="m12nRes"></div>
+  <button class="send" onclick="MC12.nSend()">${def?'Enviar oferta':'Armar préstamo'}</button>${estado}</div>`;
+ return `<div class="ng2"><div class="ob2">${t.list.map(x=>`<button class="oi2${x.id===p.id?' on':''}" onclick="MC12.nego(${M.q(x.id)})">${av(x,34)}<span><b>${esc(sh(x.name))}</b><small>${x.pos} · ${x.rating}</small></span></button>`).join('')}</div>${card}${form}</div>`}
+function negoLive(){const p=NG.id&&findP(NG.id);if(!p||NG.tab!=='fichajes')return;const r=chance(p,NG.type==='def'?NG.fee:p.value,NG.wage);
+ [['m12nPl',r.pl],['m12nCl',r.club],['m12nCh',r.ch]].forEach(x=>{const e=$(x[0]);if(e){e.style.width=Math.round(x[1]*100)+'%';$(x[0]+'T').textContent=Math.round(x[1]*100)+'%'}});
+ const rs=$('m12nRes');if(rs){const c=C(),pc=x=>Math.round(x*100)+'%';const def=NG.type==='def';const falta=def&&NG.fee>(+c.budget||0);
+  rs.innerHTML=def?`<div class="rl"><span>Pagás</span><b class="${falta?'neg':''}">${fmt(NG.fee)}</b></div><div class="rl"><span>Contrato</span><b>${NG.years} temporadas · ${fmt(NG.wage)}/año</b></div><div class="rl"><span>Te queda</span><b class="${falta?'neg':''}">${(+c.budget||0)-NG.fee<0?'−'+fmt(NG.fee-(+c.budget||0)):fmt((+c.budget||0)-NG.fee)}</b></div>
+   <div class="rl pr"><span>Probabilidad de acuerdo</span><b>${pc(r.ch)}</b></div><div class="br2"><i style="width:${pc(r.ch)}"></i></div><p class="sub">Club ${pc(r.club)} · Jugador ${pc(r.pl)}</p>`:`<div class="rl pr"><span>Probabilidad de acuerdo</span><b>${pc(r.ch)}</b></div><div class="br2"><i style="width:${pc(r.ch)}"></i></div>`}}
 function parseM(v){v=String(v).replace(/[^0-9.,]/g,'');if(v.indexOf(',')>=0)v=v.replace(/\./g,'').replace(',','.');return parseFloat(v)}
 M.nego=function(id){if(!C()){go('newcareer');return}if(id){NG.id=id;NG.fee=null;NG.tab='fichajes'}negosEnsure();negoRender();go('negos');window.scrollTo(0,0)};
 M.negoTab=function(t){if(!C()){go('newcareer');return}NG.tab=t;negosEnsure();negoRender();go('negos')};
@@ -741,7 +749,7 @@ M.negoRender=negoRender;
 M.seg=function(id){const a=segGet();const i=a.indexOf(id);if(i>=0)a.splice(i,1);else a.unshift(id);segSet(a);negoRender()};
 M.nAdj=function(k,d){const st=k==='fee'?.5:.1;NG[k]=Math.max(k==='fee'?0:.1,Math.round((NG[k]+d*st)*10)/10);const e=$('m12n_'+k);if(e)e.value=fmt(NG[k]);negoLive()};
 M.nSet=function(k,v){const n=parseM(v);if(isFinite(n)&&n>=0)NG[k]=Math.round(n*10)/10;const e=$('m12n_'+k);if(e)e.value=fmt(NG[k]);negoLive()};
-M.nYears=v=>{NG.years=+v};M.nType=v=>{NG.type=v;negoRender()};
+M.nYears=v=>{NG.years=+v;negoLive()};M.nType=v=>{NG.type=v;negoRender()};
 M.nSend=function(){const p=NG.id&&findP(NG.id);if(!p)return;
  if(NG.type==='loan'){try{mc10Loan(p.id)}catch(e){warn('préstamo',e)}return}
  const box=document.createElement('div');box.style.display='none';box.innerHTML=`<input id="transferFee" value="${NG.fee}"><input id="transferWage" value="${NG.wage}"><select id="transferYears"><option value="${NG.years}" selected>${NG.years}</option></select>`;
@@ -797,7 +805,7 @@ const SV={
 };
 const sv=(k,c)=>`<svg class="${c||'si'}" viewBox="0 0 24 24" aria-hidden="true">${SV[k]||''}</svg>`;
 const CROWN='<svg viewBox="0 0 40 24"><path d="M2 8l8 7 10-13 10 13 8-7-3 14H5z" fill="currentColor"/><circle cx="20" cy="2.5" r="2.2" fill="currentColor"/><circle cx="2.5" cy="7.5" r="1.9" fill="currentColor"/><circle cx="37.5" cy="7.5" r="1.9" fill="currentColor"/></svg>';
-const LOGO=`<a class="m12-lg2" onclick="go('home')"><span class="cr">${CROWN}</span><b>MODO</b><b>CARRERA</b></a>`;
+const LOGO=`<a class="m12-lg2" onclick="go('home')"><b>Modo Carrera</b></a>`;
 const sh=n=>{n=String(nm(n)||'').trim().split(/\s+/);return n.length>1?n[0][0]+'. '+n.slice(1).join(' '):n[0]};
 const fullM=v=>'$'+Math.round((+v||0)*1e6).toLocaleString('es-AR');
 function keep(el,host,id){if(!el||!host)return;let k=$(id);if(!k){k=document.createElement('div');k.id=id;k.style.display='none';host.appendChild(k)}if(el.parentNode!==k)k.appendChild(el)}
@@ -882,7 +890,7 @@ M.lg=function(t){if(!C()){go('newcareer');return}LS.res=t==='results';if(t==='re
 M.leagueTab=M.lg;
 function lgHeader(c,v){const LN=String(lgName(c.country)),sp=LN.split(' ');const a=String(c.country||'').split(' · ')[0],b=LN;
  const T=[['dash','home','Resumen',"go('dashboard')"],['table','list','Tabla de Liga',"MC12.lg('table')"],['results','res','Resultados',"MC12.lg('results')"],['calendar','cal','Calendario',"MC12.lg('calendar')"],['scorers','bars','Estadísticas',"MC12.lg('scorers')"],['cup','trophyo','Copas',"MC12.lg('cup')"]];
- return `<div class="hdr"><button class="bk" onclick="go('dashboard')" title="Volver">${sv('back')}</button><div class="clb"><span class="lgi">${sv('trophy')}</span><div><small>${esc(a)}</small><b>${esc(b||c.country)}</b></div></div>${LOGO}<button class="sea" onclick="mc10World('hist')">Temporada ${c.season}-${String(c.season+1).slice(-2)} ${sv('chev')}</button></div>
+ return `<div class="hdr"><button class="bk" onclick="go('dashboard')" title="Volver">${sv('back')}</button><div class="clb"><span class="lgi">${sv('trophy')}</span><div><small>${esc(a)}</small><b>${esc(b||c.country)}</b></div></div>${LOGO}<button class="sea" onclick="MCTemporadas.abrir()" aria-haspopup="dialog">Temporada ${c.season}-${String(c.season+1).slice(-2)} ${sv('chev')}</button></div>
  <div class="tt">${T.map(t=>`<button class="${t[0]===v?'on':''}" onclick="${t[3]}">${sv(t[1],'ti')}${t[2]}</button>`).join('')}</div>`}
 function zones(){const z={};document.querySelectorAll('#leagueContent table tr').forEach(tr=>{const n=tr.querySelector('td.cl');if(!n)return;const name=n.textContent.trim();if(/mc10-z-rel/.test(tr.className))z[name]='rel';else if(/mc10-z-po|mc10-z-cl/.test(tr.className))z[name]='po'});return z}
 function nextCard(c,title,btn){const cur=M.current();if(!cur||!cur.home)return `<div class="pn nc"><h3>${title}</h3><p class="em">No hay partidos pendientes.</p></div>`;
@@ -980,12 +988,12 @@ const SV={
 };
 const sv=(k,c)=>`<svg class="${c||'si'}" viewBox="0 0 24 24" aria-hidden="true">${SV[k]||''}</svg>`;
 const CROWN='<svg viewBox="0 0 40 24"><path d="M2 8l8 7 10-13 10 13 8-7-3 14H5z" fill="currentColor"/><circle cx="20" cy="2.5" r="2.2" fill="currentColor"/><circle cx="2.5" cy="7.5" r="1.9" fill="currentColor"/><circle cx="37.5" cy="7.5" r="1.9" fill="currentColor"/></svg>';
-const LOGO=`<a class="m12-lg2" onclick="go('home')"><span class="cr">${CROWN}</span><b>MODO</b><b>CARRERA</b></a>`;
+const LOGO=`<a class="m12-lg2" onclick="go('home')"><b>Modo Carrera</b></a>`;
 const FORMS=['4-3-3','4-2-3-1','4-4-2','4-1-4-1','3-5-2','3-4-3','5-3-2'];
 const STY=[['Equilibrado','Equipo ordenado que alterna ataque y defensa según el momento del partido.','#2a4f9a'],['Ofensivo','Equipo agresivo, con muchos jugadores en ataque y búsqueda constante del gol.','#8a1c25'],['Defensivo','Bloque compacto que prioriza no recibir goles y salir con criterio.','#24527a'],['Posesión','Toque corto, paciencia y control del balón para desgastar al rival.','#1f6a45'],['Contraataque','Espera ordenado y lanza transiciones rápidas al recuperar la pelota.','#6b4a10'],['Presión alta','Asfixia al rival en su campo para recuperar la pelota cerca del arco.','#5a2a8a']];
 const sur=n=>{n=String(nm(n)||'').trim();const p=n.split(/\s+/);if(p.length<2)return n;const pre=/^(de|da|del|di|van|von|la|le|dos|el)$/i;return p.length>2&&pre.test(p[p.length-2])?p.slice(-2).join(' '):p[p.length-1]};
 const zone=i=>{try{return zoneOf(i)}catch(e){return i<11?'xi':'bench'}};
-function hdr(c,tabs,active){return `<div class="hdr"><button class="bk" onclick="go('dashboard')" title="Volver">${sv('back')}</button><div class="clb">${badge(c.club,42)}<div><b>${esc(c.club)}</b><small>Mi Club</small></div></div>${LOGO}<button class="sea" onclick="mc10World('hist')">Temporada ${c.season}-${String(c.season+1).slice(-2)} ${sv('chev')}</button></div>
+function hdr(c,tabs,active){return `<div class="hdr"><button class="bk" onclick="go('dashboard')" title="Volver">${sv('back')}</button><div class="clb">${badge(c.club,42)}<div><b>${esc(c.club)}</b><small>Mi Club</small></div></div>${LOGO}<button class="sea" onclick="MCTemporadas.abrir()" aria-haspopup="dialog">Temporada ${c.season}-${String(c.season+1).slice(-2)} ${sv('chev')}</button></div>
  <div class="tt" style="grid-template-columns:repeat(${tabs.length},minmax(0,1fr))">${tabs.map(t=>`<button class="${t[0]===active?'on':''}" onclick="${t[3]}">${sv(t[1],'ti')}${t[2]}</button>`).join('')}</div>`}
 const TOP=[['dash','home','Resumen',"go('dashboard')"],['plantel','people','Plantel',"MC12.sqView('list')"],['xi','field','Equipo Titular',"MC12.sqView('xi')"],['tac','board','Tácticas',"go('tactics')"],['ent','bolt','Entrenamiento',"go('training')"],['est','bars','Estadísticas',"MC12.lg('scorers')"]];M.hdr=hdr;M.TOP=TOP;
 
@@ -1135,7 +1143,7 @@ const SV={
 };
 const sv=(k,c)=>`<svg class="${c||'si'}" viewBox="0 0 24 24" aria-hidden="true">${SV[k]||''}</svg>`;
 const CROWN='<svg viewBox="0 0 40 24"><path d="M2 8l8 7 10-13 10 13 8-7-3 14H5z" fill="currentColor"/><circle cx="20" cy="2.5" r="2.2" fill="currentColor"/><circle cx="2.5" cy="7.5" r="1.9" fill="currentColor"/><circle cx="37.5" cy="7.5" r="1.9" fill="currentColor"/></svg>';
-const LOGO1=`<a class="lg1" onclick="go('home')"><span class="cr">${CROWN}</span><b>MODO CARRERA</b></a>`;
+const LOGO1=`<a class="lg1" onclick="go('home')"><b>Modo Carrera</b></a>`;
 const full=v=>'$'+Math.round((+v||0)*1e6).toLocaleString('es-AR');
 const segKey=()=>{const c=C();return 'mc12_seguimiento_'+(c?(c.saveName||c.club||'x'):'x')};
 const segGet=()=>{try{return JSON.parse(localStorage.getItem(segKey())||'[]')}catch(e){return[]}};
@@ -1251,15 +1259,18 @@ function ncBuild(){const s=$('newcareer');if(!s)return;let box=$('m12NC');
  else clubs=clubsOf(NC.country).filter(k=>!q||fold(k).includes(q)).map(k=>[k,NC.country]);
  if(!NC.club||!clubs.some(x=>x[0]===NC.club))NC.club=clubs[0]?clubs[0][0]:null;
  const sc=clubs.find(x=>x[0]===NC.club);
- const leagueCard=c=>{const L=LGT()[c]||{};return `<button class="lc1${c===NC.country?' on':''}" onclick="MC12.ncC(${M.q(c)})"><span class="li">${(window.mcLeagueLogoHTML&&mcLeagueLogoHTML(c,34))||sv('trophy')}</span><b>${esc(L.nombre||c)}</b><small>${esc(window.MC_DIVR&&MC_DIVR.esDiv(c)?MC_DIVR.paisDe(c)+' · '+(MC_DIVR.byKey[c].lv)+'ª división':c)}</small><span class="fl">${flag(c)}</span></button>`};
- box.innerHTML=`<div class="w"><div class="hd1"><a class="lg2" onclick="go('home')"><span class="cr">${CROWN}</span><b>MODO</b><b>CARRERA</b></a><h1>ELIGE TU EQUIPO</h1><p>Comenzá tu carrera como DT y llevá a tu club a la gloria</p><span class="cup">${sv('trophy')}</span></div>
- <div class="stp"><h2><i>1</i>SELECCIONÁ UNA REGIÓN</h2><div class="rgs">${REGS.map(r=>`<button class="${NC.reg===r[0]?'on':''}" onclick="MC12.ncR(${M.q(r[0])})">${r[2]?sv('globe'):''}${r[1]}</button>`).join('')}</div></div>
- <div class="stp"><h2><i>2</i>ELEGÍ LA LIGA <small>${CS.length} ligas</small></h2><div class="car"><button class="ar l" onclick="document.getElementById('m12Lc').scrollBy({left:-300,behavior:'smooth'})">${sv('left')}</button><div class="lcs" id="m12Lc">${CS.map(leagueCard).join('')}</div><button class="ar r" onclick="document.getElementById('m12Lc').scrollBy({left:300,behavior:'smooth'})">${sv('right')}</button></div></div>
- <div class="stp"><h2><i>3</i>ELEGÍ TU EQUIPO</h2><div class="srow"><div class="sr">${sv('search')}<input id="m12ncq" type="search" placeholder="Buscar equipo... (3 letras busca en todas las ligas)" value="${esc(NC.q)}" oninput="MC12.ncQ(this.value)"></div></div>
+ const lgLbl=c=>{const L=LGT()[c]||{};const d=window.MC_DIVR&&MC_DIVR.esDiv(c);return (L.nombre||c)+' · '+(d?MC_DIVR.paisDe(c):c)};
+ const nClubs=CS.reduce((n,c)=>n+clubsOf(c).length,0);
+ /* 12.21 (Etapa B): encabezado sobrio con buscador y filtros por región y por país/liga */
+ box.innerHTML=`<div class="w"><div class="nch"><button class="bk" onclick="go('home')" aria-label="Volver">${sv('left')}</button><div class="nct"><h1>Elegí tu equipo</h1><p>${CS.length} ligas · ${nClubs} equipos</p></div></div>
+ <div class="ncb"><div class="sr">${sv('search')}<input id="m12ncq" type="search" placeholder="Buscar equipo" aria-label="Buscar equipo" value="${esc(NC.q)}" oninput="MC12.ncQ(this.value)"></div>
+  <div class="ncf"><label class="fs"><span>Región</span><select id="m12ncR" onchange="MC12.ncR(this.value)">${REGS.map(r=>`<option value="${esc(r[0])}"${NC.reg===r[0]?' selected':''}>${esc(r[1])}</option>`).join('')}</select>${sv('chev')}</label>
+  <label class="fs"><span>País / liga</span><select id="m12ncL" onchange="MC12.ncC(this.value)">${CS.map(c=>`<option value="${esc(c)}"${c===NC.country?' selected':''}>${esc(lgLbl(c))}</option>`).join('')}</select>${sv('chev')}</label></div></div>
+ <div class="stp"><h2>${q.length>=3?`Resultados para “${esc(NC.q)}”`:esc(lgLbl(NC.country))}<small>${clubs.length} equipos</small></h2>
   <div class="cgr">${clubs.map(([k,c])=>`<button class="cc${k===NC.club?' on':''}" onclick="MC12.ncK(${M.q(k)},${M.q(c)})">${badge(k,64)}<b>${esc(k)}</b>${q.length>=3?`<small>${esc(c)}</small>`:''}</button>`).join('')||'<p class="em">No se encontraron equipos.</p>'}</div></div>
- <div class="stp"><h2><i>4</i>TUS DATOS</h2><div class="dts"><label>Nombre del entrenador<input id="m12ncM" placeholder="Ej. Marcelo Gallardo" value="${esc(($('manager')||{}).value||'')}"></label><label>Nombre de la partida<input id="m12ncS" placeholder="Ej. ${esc(NC.club||'Mi carrera')} 2026" value="${esc(($('saveName')||{}).value||'')}"></label><label>Dificultad<div class="sl"><select id="m12ncD">${['Normal','Difícil','Experto'].map(d=>opt(d,d,($('difficulty')||{}).value||'Normal')).join('')}</select>${sv('chev')}</div></label></div></div>
- <button class="go1" onclick="MC12.ncGo()" ${NC.club?'':'disabled'}>COMENZAR CARRERA ${sv('arrow')}</button>${sc?`<p class="cho">Vas a dirigir a <b>${esc(sc[0])}</b> · ${esc((LGT()[sc[1]]||{}).nombre||sc[1])}</p>`:''}</div>`;
- icons(box);const on=box.querySelector('.lc1.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})}
+ <div class="stp"><h2>Tus datos</h2><div class="dts"><label>Nombre del entrenador<input id="m12ncM" placeholder="Ej. Marcelo Gallardo" value="${esc(($('manager')||{}).value||'')}"></label><label>Nombre de la partida<input id="m12ncS" placeholder="Ej. ${esc(NC.club||'Mi carrera')} 2026" value="${esc(($('saveName')||{}).value||'')}"></label><label>Dificultad<div class="sl"><select id="m12ncD">${['Normal','Difícil','Experto'].map(d=>opt(d,d,($('difficulty')||{}).value||'Normal')).join('')}</select>${sv('chev')}</div></label></div></div>
+ <button class="go1 eb-pri" onclick="MC12.ncGo()" ${NC.club?'':'disabled'}>Comenzar carrera</button>${sc?`<p class="cho">Vas a dirigir a <b>${esc(sc[0])}</b> · ${esc((LGT()[sc[1]]||{}).nombre||sc[1])}</p>`:''}</div>`;
+ icons(box)}
 let TQ=null;
 M.ncR=r=>{NC.reg=r;NC.country=null;ncBuild()};M.ncC=c=>{NC.country=c;NC.club=null;NC.q='';ncBuild()};
 M.ncK=(k,c)=>{NC.club=k;NC.country=c;if(!countries().includes(c))NC.reg='';ncBuild()};

@@ -115,8 +115,8 @@ function completarPropia(i){const c=CAR(),p=c&&c.players[i],box=document.getElem
  else{const col=box.querySelector('.m12-col.a')||box;col.prepend(...tmp.children)}
  const acts=box.querySelector('.m12-pacts');
  if(acts&&!acts.querySelector('.mc4-fijob')){const b=document.createElement('button');b.className='btn secondary mc4-fijob'+(p.fijo?' mc4-fijo':'');b.setAttribute('onclick',`mcToggleFijo(${i})`);
-  b.textContent=p.fijo?'📌 Fijo (quitar)':'📌 Marcar fijo';b.title='Los fijos no los cambia la rotación automática';acts.prepend(b)}
- if(p.fijo&&!box.querySelector('.mc4-fijoal')){const d=document.createElement('div');d.className='m12-alert mc4-fijo mc4-fijoal';d.textContent=`📌 Fijo: la rotación automática no lo saca del once${c.rotacion?'':' (la rotación está apagada en Configuración)'}.`;const kv=box.querySelector('.m12-kv');if(kv)kv.before(d);else box.prepend(d)}
+  b.textContent=p.fijo?'Quitar fijo':'Marcar fijo';b.title='Los fijos no los cambia la rotación automática';acts.prepend(b)}
+ if(p.fijo&&!box.querySelector('.mc4-fijoal')){const d=document.createElement('div');d.className='m12-alert mc4-fijo mc4-fijoal';d.textContent=`Fijo: la rotación automática no lo saca del once${c.rotacion?'':' (la rotación está apagada en Configuración)'}.`;const kv=box.querySelector('.m12-kv');if(kv)kv.before(d);else box.prepend(d)}
  try{ico(box)}catch(e){}}
 function instalar(){const M=window.MC12;
  if(M&&typeof M.openPlayer12==='function'&&!M.openPlayer12._mc4){const o=M.openPlayer12;M.openPlayer12=function(i){const r=o.apply(this,arguments);try{completarPropia(i)}catch(e){console.warn('MC ficha',e)}return r};M.openPlayer12._mc4=1}

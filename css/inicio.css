@@ -1,115 +1,62 @@
-/* ===== MODO CARRERA · INICIO (referencias 1 a 4) · celular y computadora =====
-   12.16.2: sin fotos. Fondo de estadio hecho con CSS (degradé azul, reflectores y una curva dorada como la del logo) y
-   un ícono grande en SVG dorado por modo. Escala de la referencia: en un iPhone, sin scroll, se ven la portada, los
-   4 modos, las ligas (4 y media) y el comienzo de Competiciones internacionales. Medidas pensadas para 390 px de
-   ancho; --u escala en proporción entre 340 y 480 px. El texto y los botones van uno debajo del otro (nada se pisa). */
+/* ===== MODO CARRERA · INICIO · 12.21 (Etapa B): portada limpia =====
+   Título, texto corto y dos botones; los modos, las ligas y "Mis títulos" en tarjetas planas.
+   Sin arte grande, sin líneas doradas: el dorado queda solo en "Nueva partida" (la acción principal).
+   Colores con las variables de css/etapa-b.css, así el modo claro sale solo. */
 body.m12-on #home>#miH,#home>#miH{display:block!important}
 body.m12-on #home{max-width:none}
-#miH{--u:calc(clamp(340px,100vw,480px) / 390);--oro2:#f3c84b;--oro:linear-gradient(180deg,#ffe58f 0%,#f3c84b 45%,#d99d1e 100%);
- --ff:'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif;font-family:var(--ff);color:#fff;background:linear-gradient(180deg,#0a1527 0,#07101f 100%);
- padding-bottom:calc(76px + env(safe-area-inset-bottom));overflow-x:hidden;max-width:100vw}
+#miH{--ff:'Barlow Semi Condensed',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-family:var(--ff);color:var(--eb-tx);background:var(--eb-bg);
+ padding-bottom:calc(84px + env(safe-area-inset-bottom));overflow-x:hidden;max-width:100vw;min-height:100vh}
 #miH *{box-sizing:border-box}
-#miH .w{max-width:1180px;margin:0 auto}
-#miH button{font-family:var(--ff);cursor:pointer;-webkit-tap-highlight-color:transparent}
-/* --- portada --- */
-#miH .hero{position:relative;min-height:calc(300 * var(--u));overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;
- padding:calc(92 * var(--u)) calc(14 * var(--u)) calc(16 * var(--u));border-bottom:1px solid rgba(243,200,75,.14)}
-#miH .hero .fondo{position:absolute;inset:0;z-index:-2;overflow:hidden;
- background:radial-gradient(70% 55% at 78% 58%,rgba(40,90,190,.55),transparent 70%),radial-gradient(120% 70% at 50% 120%,#07101f 0,transparent 60%),linear-gradient(180deg,#0b1d3e 0,#0a1830 45%,#07101f 100%)}
-/* reflectores del estadio */
-#miH .hero .ref{position:absolute;top:-30%;width:70%;height:95%;filter:blur(2px);opacity:.75;pointer-events:none}
-#miH .hero .ref.r1{left:-22%;background:radial-gradient(closest-side,rgba(210,228,255,.55),rgba(120,160,255,.18) 45%,transparent 75%);transform:rotate(18deg)}
-#miH .hero .ref.r2{right:-26%;background:radial-gradient(closest-side,rgba(225,236,255,.6),rgba(120,160,255,.2) 45%,transparent 75%);transform:rotate(-18deg)}
-#miH .hero .fondo:before{content:"";position:absolute;left:0;right:0;top:12%;height:22%;background:repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.55) 0 1px,transparent 1.6px 7px);
- -webkit-mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);opacity:.18}
-#miH .hero .fondo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,10,22,.75) 0,rgba(5,10,22,.3) 55%,rgba(5,10,22,0) 80%),linear-gradient(180deg,transparent 60%,rgba(7,16,31,.9) 100%)}
-/* brillo dorado en curva, como el del logo */
-#miH .hero .curva{position:absolute;left:-15%;right:-15%;top:62%;height:70%;border-radius:50%;border-top:2px solid rgba(243,200,75,.75);transform:rotate(-6deg);
- filter:drop-shadow(0 0 6px rgba(243,200,75,.7));pointer-events:none}
-/* ícono grande del modo, a la derecha, con brillo suave */
-#miH .hero .arte{position:absolute;z-index:-1;right:calc(4 * var(--u));top:calc(70 * var(--u));width:calc(150 * var(--u));height:calc(150 * var(--u));pointer-events:none}
-#miH .hero .arte svg{position:relative;width:100%;height:100%;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
-#miH .hero .arte .brillo{position:absolute;inset:-30%;border-radius:50%;background:radial-gradient(closest-side,rgba(243,200,75,.35),rgba(243,200,75,.08) 55%,transparent 75%)}
-#miH .top{position:absolute;top:0;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;padding:calc(10 * var(--u)) calc(12 * var(--u)) 0;z-index:3}
-#miH .usr{position:relative;width:calc(38 * var(--u));height:calc(38 * var(--u));border-radius:50%;border:2px solid var(--oro2);background:rgba(6,12,26,.65);color:#fff;display:grid;place-items:center;box-shadow:0 0 12px rgba(243,200,75,.35);padding:0}
-#miH .usr svg{width:58%;height:58%}
-#miH .usr.on:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#3ddc84;border:2px solid #07101f;right:-2px;bottom:-2px}
-#miH .cfg{width:calc(38 * var(--u));height:calc(38 * var(--u));border:0;background:none;color:#fff;display:grid;place-items:center;padding:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.7))}
-#miH .cfg svg{width:70%;height:70%}
-#miH .logo{position:absolute;left:50%;top:calc(6 * var(--u));transform:translateX(-50%);width:calc(110 * var(--u));display:flex;flex-direction:column;align-items:center;text-decoration:none;cursor:pointer;line-height:.84;filter:drop-shadow(0 3px 6px rgba(0,0,0,.85))}
-#miH .logo .cr{width:calc(24 * var(--u));height:calc(16 * var(--u));margin-bottom:1px}#miH .logo .cr svg{width:100%;height:100%}
-#miH .logo b{font:italic 900 calc(25 * var(--u))/.86 var(--ff);letter-spacing:-.4px;background:linear-gradient(180deg,#fff 0,#e9eef8 55%,#a9b6cc 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-#miH .logo b+b{font-size:calc(27 * var(--u))}
-#miH .logo small{margin-top:calc(5 * var(--u));font:700 calc(6.5 * var(--u)) var(--ff);letter-spacing:.32em;color:#e8edf7;display:flex;align-items:center;gap:5px;white-space:nowrap}
-#miH .logo small:before,#miH .logo small:after{content:"";width:14px;height:1px;background:#e8edf7;opacity:.8}
-#miH .logo .arco{position:absolute;left:-18%;right:-15%;top:42%;height:42%;border-radius:50%;border:2px solid transparent;border-top-color:#f3c84b;transform:rotate(-12deg);opacity:.9;filter:drop-shadow(0 0 3px rgba(243,200,75,.6))}
-#miH .txt{position:relative;display:flex;gap:calc(8 * var(--u));align-items:flex-start;max-width:calc(262 * var(--u))}
-#miH .hero.online .txt,#miH .hero.federacion .txt{max-width:calc(300 * var(--u))}#miH .hero.online .txt p,#miH .hero.federacion .txt p{font-size:calc(13 * var(--u))}
-#miH .hero.online .arte,#miH .hero.federacion .arte{width:calc(120 * var(--u));height:calc(120 * var(--u));opacity:.85}
-#miH .txt .esc{flex:0 0 calc(44 * var(--u));height:calc(52 * var(--u))}#miH .txt .esc svg{width:100%;height:100%}
-#miH h1{margin:0;display:flex;flex-direction:column;font:italic 900 calc(34 * var(--u))/.92 var(--ff);letter-spacing:-.4px;text-shadow:0 2px 8px rgba(0,0,0,.95)}
-#miH h1 .oro{background:var(--oro);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 5px rgba(0,0,0,.6));display:flex;align-items:center;gap:5px}
-#miH h1 .wf{display:inline-block;width:calc(26 * var(--u));height:calc(26 * var(--u));color:var(--oro2);-webkit-text-fill-color:initial}#miH h1 .wf svg{width:100%;height:100%}
-#miH .txt p{margin:calc(6 * var(--u)) 0 0;font:500 calc(14 * var(--u))/1.25 var(--ff);color:#e9eef8;text-shadow:0 2px 6px rgba(0,0,0,.95)}
-#miH .raya{display:block;width:calc(44 * var(--u));height:3px;border-radius:2px;background:var(--oro);margin-top:calc(8 * var(--u))}
-#miH .pronto{display:inline-block;margin-top:calc(8 * var(--u));padding:3px 9px;border-radius:6px;font:800 calc(11 * var(--u)) var(--ff);letter-spacing:.12em;color:#1a1204;background:var(--oro)}
-#miH .cont{display:inline-block;margin-top:calc(6 * var(--u));font:700 calc(13 * var(--u)) var(--ff);color:var(--oro2);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-/* botones justo debajo del texto */
-#miH .bts{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:calc(8 * var(--u));margin-top:calc(12 * var(--u));max-width:calc(300 * var(--u))}
-#miH .bts button{height:calc(44 * var(--u));border-radius:calc(8 * var(--u));display:flex;align-items:center;justify-content:center;gap:calc(7 * var(--u));padding:0 calc(8 * var(--u));font:800 calc(13 * var(--u))/1 var(--ff);letter-spacing:.02em;white-space:nowrap}
-#miH .bts .b1{background:rgba(6,11,22,.82);color:#fff;border:1.5px solid var(--oro2);text-align:left}
-#miH .bts .b1 svg{width:calc(22 * var(--u));height:calc(22 * var(--u));flex:0 0 auto}
-#miH .bts .b2{background:var(--oro);color:#160f02;border:1px solid #fff0b0;box-shadow:0 3px 12px rgba(243,200,75,.35),inset 0 1px 0 rgba(255,255,255,.6);font-style:italic;font-weight:900;font-size:calc(16 * var(--u))}
-#miH .bts .b2 svg{width:calc(15 * var(--u));height:calc(15 * var(--u));flex:0 0 auto}
+#miH .w{max-width:1100px;margin:0 auto;padding:0 16px}
+#miH button{font-family:var(--ff);cursor:pointer;-webkit-tap-highlight-color:transparent;color:inherit}
+#miH svg{width:22px;height:22px;flex:none}
+#miH .top{display:flex;align-items:center;justify-content:space-between;height:60px}
+#miH .usr,#miH .cfg{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid var(--eb-line);background:var(--eb-s1);display:grid;place-items:center;padding:0;color:var(--eb-tx)}
+#miH .usr.on:after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--eb-ok);border:2px solid var(--eb-bg);right:0;bottom:0}
+#miH .logo{font:600 17px/1 var(--ff);letter-spacing:.02em;color:var(--eb-tx);cursor:pointer;text-decoration:none}
+#miH .hero{padding:28px 0 8px}
+#miH .txt{max-width:560px}
+#miH h1{margin:0;font:700 32px/1.1 var(--ff);letter-spacing:-.01em;color:var(--eb-tx)}
+#miH .txt p{margin:8px 0 0;font:400 16px/1.4 var(--ff);color:var(--eb-tx2)}
+#miH .pronto{display:inline-block;margin-top:12px;padding:4px 10px;border-radius:20px;border:1px solid var(--eb-line);font:600 12px var(--ff);color:var(--eb-tx2)}
+#miH .bts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;max-width:480px}
+#miH .bts button{height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:8px;font:600 15px var(--ff);padding:0 12px}
+#miH .bts svg{width:20px;height:20px}
+#miH .bts .b1{background:var(--eb-s1);border:1px solid var(--eb-line);color:var(--eb-tx)}
+#miH .bts .b2{background:var(--eb-acc);border:0;color:#17130a}
 #miH .hero.vibra .bts{animation:miVib .35s}@keyframes miVib{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-/* --- modos: 80 de alto, ícono 30, texto 12; el elegido en dorado y un poco más ancho --- */
-#miH .modos{display:grid;grid-template-columns:minmax(0,1.12fr) repeat(3,minmax(0,1fr));gap:calc(6 * var(--u));padding:calc(10 * var(--u)) calc(8 * var(--u)) 0}
-#miH .modos:has(.md:nth-child(2).sel){grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1fr) minmax(0,1fr)}
-#miH .modos:has(.md:nth-child(3).sel){grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.12fr) minmax(0,1fr)}
-#miH .modos:has(.md:nth-child(4).sel){grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.12fr)}
-#miH .md{position:relative;min-height:calc(80 * var(--u));border-radius:calc(9 * var(--u));background:linear-gradient(180deg,#14223a,#0b1527);border:1px solid #2a3f63;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(4 * var(--u));padding:calc(4 * var(--u)) 2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
-#miH .md svg{width:calc(30 * var(--u));height:calc(30 * var(--u));color:var(--oro2)}
-#miH .md span{font:600 calc(12 * var(--u))/1.05 var(--ff);text-align:center;white-space:nowrap}
-#miH .md.torneos span{letter-spacing:-.02em}
-#miH .md.sel{background:var(--oro);border-color:#fff2b8;color:#120c02;box-shadow:0 0 14px rgba(243,200,75,.45),inset 0 1px 0 rgba(255,255,255,.7)}
-#miH .md.sel svg{color:#120c02}#miH .md.sel span{font-weight:800;font-style:italic;font-size:calc(13 * var(--u))}
-#miH .md small{position:absolute;top:3px;right:3px;font:800 calc(7.5 * var(--u)) var(--ff);letter-spacing:.06em;color:#120c02;background:var(--oro2);border-radius:3px;padding:1px 3px}
-#miH .md.sel small{background:#120c02;color:var(--oro2)}
-/* --- ligas: tarjetas de 82 × 105 con logo de 40 --- */
-#miH .ligas{margin:calc(10 * var(--u)) calc(8 * var(--u)) 0;border-radius:calc(11 * var(--u));background:linear-gradient(180deg,#0e1b31,#0a1425);border:1px solid #1e3254;padding:calc(9 * var(--u)) 0 calc(10 * var(--u)) calc(7 * var(--u))}
-#miH .lh{display:flex;align-items:center;gap:calc(7 * var(--u));padding:0 calc(10 * var(--u)) calc(8 * var(--u)) calc(3 * var(--u))}#miH .lh svg{width:calc(18 * var(--u));height:calc(18 * var(--u));color:#fff}
-#miH .lh b{font:italic 900 calc(16 * var(--u)) var(--ff);letter-spacing:.01em}#miH .lh a{margin-left:auto;font:600 calc(12 * var(--u)) var(--ff);color:#eef2fa;cursor:pointer;white-space:nowrap}#miH .lh a span{font-size:1.2em}
-#miH .lr{display:flex;gap:calc(5 * var(--u));overflow-x:auto;scroll-snap-type:x mandatory;padding-right:calc(8 * var(--u));scrollbar-width:none}#miH .lr::-webkit-scrollbar{display:none}
-#miH .lc{position:relative;flex:0 0 calc(76 * var(--u));height:calc(105 * var(--u));border-radius:calc(7 * var(--u));border:1.5px solid rgba(255,255,255,.25);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 2px calc(8 * var(--u));color:#fff;scroll-snap-align:start;overflow:hidden}
-#miH .lc:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 45%);pointer-events:none}
-#miH .lc.a{background:linear-gradient(180deg,#123b78,#0b1c3c);border-color:rgba(110,170,255,.6)}#miH .lc.b{background:linear-gradient(180deg,#c3262e,#5b0f17);border-color:rgba(255,120,120,.7)}
-#miH .lc.c{background:linear-gradient(180deg,#5e1d70,#2a0d35);border-color:rgba(220,140,255,.6)}#miH .lc.d{background:linear-gradient(180deg,#14427e,#0a1f42);border-color:rgba(100,170,255,.6)}
-#miH .lc.e{background:linear-gradient(180deg,#2e3647,#141924);border-color:rgba(200,210,225,.45)}#miH .lc.f{background:linear-gradient(180deg,#1b2f5e,#0c1630);border-color:rgba(140,170,240,.5)}
-#miH .lc.g{background:linear-gradient(180deg,#167a37,#0a3a1b);border-color:rgba(120,240,140,.6)}
-#miH .lc .lo{position:absolute;top:calc(12 * var(--u));left:50%;transform:translateX(-50%);width:calc(44 * var(--u));height:calc(44 * var(--u));display:grid;place-items:center;background:#f3f5fa;border-radius:calc(8 * var(--u));padding:2px;box-shadow:0 3px 8px rgba(0,0,0,.35)}
-#miH .lc .lo img{width:calc(40 * var(--u));height:calc(40 * var(--u));object-fit:contain}#miH .lc .sinlogo{font:900 calc(14 * var(--u)) var(--ff);color:#13203a}
-#miH .lc b{position:relative;font:800 calc(12 * var(--u)) var(--ff);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-#miH .lc small{position:relative;margin-top:2px;font:500 calc(10 * var(--u))/1.1 var(--ff);color:#eef2fa;text-align:center;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-/* --- competiciones internacionales: 90 de alto, ícono de estrellas en SVG --- */
-#miH .intl{position:relative;display:flex;align-items:center;width:calc(100% - 16 * var(--u));margin:calc(10 * var(--u)) calc(8 * var(--u)) 0;height:calc(90 * var(--u));border-radius:calc(11 * var(--u));border:1.5px solid #2c4a7c;overflow:hidden;
- background:radial-gradient(60% 120% at 82% 50%,rgba(90,140,255,.45),transparent 65%),radial-gradient(30% 50% at 95% 0,rgba(220,235,255,.35),transparent 70%),linear-gradient(180deg,#10224a,#0a1630);color:#fff;text-align:left;padding:0 calc(16 * var(--u))}
-#miH .intl .tx{position:relative;z-index:1;display:flex;flex-direction:column;gap:calc(4 * var(--u))}#miH .intl b{font:italic 900 calc(19 * var(--u))/.98 var(--ff)}#miH .intl small{font:500 calc(12 * var(--u)) var(--ff);color:#c9d6ef}
-#miH .intl .arte{position:absolute;right:calc(10 * var(--u));top:50%;transform:translateY(-50%);width:calc(78 * var(--u));height:calc(78 * var(--u));filter:drop-shadow(0 0 10px rgba(243,200,75,.35))}#miH .intl .arte svg{width:100%;height:100%}
-/* --- barra de abajo en el inicio: 60 de alto, íconos de 22 y texto de 11 --- */
+#miH .cont{display:inline-flex;gap:4px;margin-top:14px;font:600 14px var(--ff);color:var(--eb-tx);cursor:pointer;opacity:.85}
+#miH .modos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:24px}
+#miH .md{position:relative;height:78px;border-radius:12px;background:var(--eb-s1);border:1px solid var(--eb-line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 4px;color:var(--eb-tx2)}
+#miH .md span{font:600 13px var(--ff);white-space:nowrap}
+#miH .md.sel{color:var(--eb-tx);border-color:var(--eb-tx2);background:var(--eb-s2)}
+#miH .md small{position:absolute;top:5px;right:6px;font:600 10px var(--ff);color:var(--eb-tx2)}
+#miH .ligas{margin-top:28px}
+#miH .lh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+#miH .lh b{font:600 17px var(--ff)}#miH .lh a{font:500 14px var(--ff);color:var(--eb-tx2);cursor:pointer}
+#miH .lr{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:0 16px}#miH .lr::-webkit-scrollbar{display:none}
+#miH .lc{flex:0 0 104px;height:116px;border-radius:12px;background:var(--eb-s1);border:1px solid var(--eb-line);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 6px 12px;scroll-snap-align:start;position:relative}
+#miH .lc .lo{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:40px;height:40px;display:grid;place-items:center}
+#miH .lc .lo img{width:40px;height:40px;object-fit:contain}
+#miH .lc .sinlogo{font:700 13px var(--ff);color:var(--eb-tx2)}
+#miH .lc b{font:600 13px var(--ff);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#miH .lc small{margin-top:2px;font:400 11px/1.15 var(--ff);color:var(--eb-tx2);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#miH .tit{display:flex;align-items:center;gap:14px;width:100%;margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--eb-s1);border:1px solid var(--eb-line);text-align:left}
+#miH .tit .ic{width:42px;height:42px;border-radius:50%;background:var(--eb-s2);border:1px solid var(--eb-line);display:grid;place-items:center;color:var(--eb-tx)}
+#miH .tit .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#miH .tit b{font:600 16px var(--ff)}#miH .tit small{font:400 13px var(--ff);color:var(--eb-tx2)}
+#miH .tit .ch{color:var(--eb-tx2)}
 @media (max-width:759px){
- body:has(#home.active) .nav{height:calc(60px + env(safe-area-inset-bottom));padding:3px 4px env(safe-area-inset-bottom);align-items:center}
- body:has(#home.active) .nav button{font-size:11px;letter-spacing:0;gap:2px;min-width:0;height:54px;justify-content:center;white-space:nowrap}
- body:has(#home.active) .nav button i{font-size:22px}
+ body:has(#home.active) .nav{height:calc(60px + env(safe-area-inset-bottom))}
 }
-/* --- tablet: la misma pantalla, más grande (12.19: --u con unidad; sin "px" todas las medidas quedaban inválidas
-   y en la compu los íconos salían gigantes y los textos diminutos) --- */
 @media (min-width:760px){
- #miH{--u:1.45px;padding-bottom:40px}
- #miH .hero{min-height:470px;padding:170px 48px 38px;border-radius:0 0 18px 18px}
- #miH .hero .arte{right:7%;top:110px;width:300px;height:300px}
- #miH .txt{max-width:560px}#miH .bts{max-width:470px}
- #miH .modos{padding:20px 20px 0;gap:14px}#miH .ligas,#miH .intl{margin-left:20px;margin-right:20px}#miH .intl{width:calc(100% - 40px)}
- #miH .lc{flex-basis:150px;height:180px}
+ #miH .w{padding:0 32px}
+ #miH .hero{padding:56px 0 12px}
+ #miH h1{font-size:42px}
+ #miH .txt p{font-size:18px}
+ #miH .md{height:96px}#miH .md svg{width:26px;height:26px}#miH .md span{font-size:15px}
+ #miH .lr{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));margin:0;padding:0;overflow:visible}
+ #miH .lc{height:128px}
 }
 /* --- panel de competiciones internacionales --- */
 #miPanel{position:fixed;inset:0;z-index:2147482000;background:rgba(3,8,18,.82);display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow:auto;font-family:'Barlow Semi Condensed',system-ui,sans-serif;color:#eaf1ff}
@@ -134,39 +81,9 @@ body #mcOn .x{background:#14223a;border:1px solid #2a4068}
 body #mcOn input,body #mcOn select{background:#0c182c;border-color:#2b4573;font-family:'Barlow Semi Condensed',sans-serif;font-size:16px}
 body #mcOn .cod{color:#f3c84b}
 
-/* ===== 12.19 · COMPUTADORA (1024 px o más): contenido centrado de 1100 px, tamaños de escritorio =====
-   portada: texto y botones a la izquierda, ícono a la derecha; los 4 modos en una fila de tarjetas medianas; ligas en
-   grilla. Todos los SVG con tamaño fijo (nunca al 100% de la pantalla). */
-@media (min-width:1024px){
- #miH{--u:1px;font-size:16px;padding-bottom:48px}
- #miH .w{max-width:1100px;margin:0 auto;padding:0 24px}
- #miH .hero{min-height:420px;padding:150px 48px 44px;border-radius:0 0 20px 20px;justify-content:center}
- #miH .hero .arte{right:84px;top:50%;transform:translateY(-38%);width:240px;height:240px;overflow:visible}
- #miH .hero .arte svg{width:240px;height:240px;max-width:240px;overflow:visible}
- #miH .top{height:auto}
- #miH .txt{max-width:520px}
- #miH .txt h1{font-size:40px!important;line-height:1}
- #miH .txt p{font-size:17px!important;line-height:1.35;max-width:480px}
- #miH .bts{max-width:480px;gap:14px;margin-top:22px}
- #miH .bts button{min-height:56px;font-size:17px!important;border-radius:12px}
- #miH .bts button svg{width:26px!important;height:26px!important;flex:none}
- #miH .modos{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:24px 0 0}
- #miH .md{height:150px!important;min-height:0;font-size:17px!important;border-radius:14px}
- #miH .md svg{width:64px!important;height:64px!important;max-width:64px}
- #miH .md span{font-size:17px!important;line-height:1.05}
- #miH .ligas,#miH .intl{margin-left:0;margin-right:0}
- #miH .intl{width:100%;height:120px}
- #miH .intl b{font-size:28px}#miH .intl small{font-size:15px}
- #miH .intl .arte{width:96px;height:96px}#miH .intl .arte svg{width:96px;height:96px}
- #miH .lh{font-size:20px}#miH .lh svg{width:26px!important;height:26px!important;max-width:26px}#miH .lh a{font-size:16px}
- #miH .lr{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;overflow:visible!important}
- #miH .lc{width:auto!important;height:170px!important;flex:none!important}
- #miH .lc b{font-size:16px!important}#miH .lc small{font-size:13px!important}
- #miH .lc .lo,#miH .lc .lo img{max-width:100%}
-}
-/* nunca un SVG del inicio más grande que su caja */
-#miH svg{max-width:100%;max-height:100%}
-
-/* 12.19 · nada diminuto: la bajada del logo y la etiqueta PRONTO con un mínimo legible */
-#miH .logo small{font-size:max(9.5px,calc(6.5 * var(--u)));letter-spacing:.22em}
-#miH .md small{font-size:max(9.5px,calc(7.5 * var(--u)))}
+/* reglas viejas genéricas (.hero, .page h1) que no van en la portada nueva */
+#miH .hero{background:none;border:0;box-shadow:none;overflow:visible;padding-left:0;padding-right:0}
+#miH .hero:before,#miH .hero:after{display:none}
+#miH h1{text-transform:none;text-shadow:none}
+#miH .lc .lo{background:#fff;border-radius:10px;width:48px;height:48px;padding:4px}
+#miH .lc .lo img{width:40px;height:40px}

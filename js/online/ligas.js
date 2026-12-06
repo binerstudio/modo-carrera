@@ -101,7 +101,11 @@ async function cargar() {
     if (V.p === 'principal' || V.p === 'historial') {
       const [cs, ms] = await Promise.all([N().rest('competencias', 'select=id,nombre,logo,liga_base,estado,equipos,temporada,temporada_n,creador,codigo,publica,pausada,fecha,tipo,estado_juego&order=actualizado.desc'),
         N().rest('comp_miembros', 'select=competencia,usuario,club')]);
-      D.mias = cs.map(c => Object.assign(c, { miembros: ms.filter(m => m.competencia === c.id) })); render();
+      D.mias = cs.map(c => Object.assign(c, { miembros: ms.filter(m => m.competencia === c.id) }));
+      /* 12.21: Mis títulos (vitrina del inicio) guarda las ligas online que ganaste */
+      try { if (window.MCTitulos) MCTitulos.guardarOnline(D.mias.filter(c => c.estado_juego && c.estado_juego.campeon).map(c => ({ c, mc: (c.miembros.find(m => m.usuario === yo()) || {}).club }))
+        .filter(x => x.mc && x.c.estado_juego.campeon === x.mc).map(x => ({ comp: x.c.nombre || 'Liga online', club: x.mc, temporada: x.c.temporada || null, temporadaTxt: tempTxt(x.c) }))) } catch (e) { }
+      render();
     } else if (V.p === 'unirse') {
       D.publicas = await N().rpc('listar_publicas', {}); if (V.codigo && !D.ver) await buscarCodigo(V.codigo); render();
     } else if (['liga', 'creada', 'gestionar', 'elegir', 'previa'].includes(V.p) && V.id) { await cargarLiga(V.id); render(); if (V.p === 'liga' || V.p === 'creada') conectarRT(V.id) }

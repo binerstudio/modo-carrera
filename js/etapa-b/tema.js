@@ -96,8 +96,10 @@ function claro(c, rol, ctx) {
 /* ---------- valores ---------- */
 const CACHE = new Map();
 function rolDe(prop) { if (prop.startsWith('--')) { const n = prop.toLowerCase(); return /bg|fondo|panel|card|surface|back/.test(n) ? 'bg' : /line|bord|sep/.test(n) ? 'brd' : /(^|-)(tx|txt|text|ink|fg|muted|texto)/.test(n) ? 'txt' : 'var' }
-  if (TXT.has(prop)) return 'txt'; if (BRD.test(prop)) return 'brd'; if (SHD.has(prop)) return 'shd'; if (BG.has(prop)) return 'bg'; return null }
+  if (TXT.has(prop)) return 'txt'; if (BRD.test(prop) || /^(border(-top|-right|-bottom|-left)?|outline)$/.test(prop)) return 'brd'; if (SHD.has(prop)) return 'shd'; if (BG.has(prop)) return 'bg'; return null }
 function mapear(v, prop, modo, ctx) {
+  /* fotos de estadio de fondo (encabezados y tarjetas): diseño plano, sin foto */
+  if ((prop === 'background-image' || prop === 'background') && /assets\/estadio\//.test(v || '')) return prop === 'background' ? 'none' : 'none';
   let rol = rolDe(prop); if (ctx.clip && rol === 'bg') rol = 'txt'; if (!rol || !v || !/#|rgb|hsl|white|black|gold|silver|gr[ae]y|orange|yellow/i.test(v)) return v;
   const k = modo + '|' + prop + '|' + (ctx.clip ? 'c' : '') + (ctx.pri ? 1 : 0) + (ctx.raya ? 1 : 0) + (ctx.fijo ? 1 : 0) + '|' + v; if (CACHE.has(k)) return CACHE.get(k);
   let r = v.replace(RE, t => { const c = parse(t); if (!c) return t; const x2 = { rol, prop };
@@ -120,7 +122,11 @@ function tipografia(st) {
   const fs = st.getPropertyValue('font-style'); if (fs === 'italic' || fs === 'oblique') st.setProperty('font-style', 'normal', st.getPropertyPriority('font-style'));
   const fw = parseInt(st.getPropertyValue('font-weight'), 10); if (fw >= 800) st.setProperty('font-weight', '700', st.getPropertyPriority('font-weight'));
   const ls = st.getPropertyValue('letter-spacing'); if (/em$/.test(ls) && parseFloat(ls) > .08) st.setProperty('letter-spacing', '.06em', st.getPropertyPriority('letter-spacing'));
+  /* "font: italic 900 … var(--f)": con var() el navegador no separa las partes, se corrige el texto del atajo */
+  const f = st.getPropertyValue('font'); if (f && /var\(/.test(f) && /\b(italic|oblique|800|900)\b/.test(f)) st.setProperty('font', f.replace(/\b(italic|oblique)\s+/g, '').replace(/\b(800|900)\b/, '700'), st.getPropertyPriority('font'));
 }
+/* atajos con var() (background, border…): sus partes quedan vacías, así que se mapea el atajo entero */
+const ATAJOS = { background: 'background-image', border: 'border-top-color', 'border-top': 'border-top-color', 'border-right': 'border-right-color', 'border-bottom': 'border-bottom-color', 'border-left': 'border-left-color', 'border-color': 'border-top-color', outline: 'outline-color' };
 /* ---------- reglas (en su lugar) ---------- */
 const ORIG = new WeakMap(), HECHO = new WeakSet();
 let MODO = 'o';
@@ -129,7 +135,9 @@ function ctxDe(sel, st) { return { clip: /text/.test(st.getPropertyValue('-webki
   fijo: st.getPropertyValue('position') === 'fixed' && /^0|^0px/.test(st.getPropertyValue('inset') || st.getPropertyValue('top') || '') } }
 function estilo(st, sel) {
   let o = ORIG.get(st);
-  if (!o) { o = new Map(); for (let i = 0; i < st.length; i++) { const n = st[i]; if (rolDe(n)) o.set(n, [st.getPropertyValue(n), st.getPropertyPriority(n)]) } ORIG.set(st, o); tipografia(st) }
+  if (!o) { o = new Map(); for (let i = 0; i < st.length; i++) { const n = st[i]; if (rolDe(n)) o.set(n, [st.getPropertyValue(n), st.getPropertyPriority(n)]) }
+    for (const k in ATAJOS) { const v = st.getPropertyValue(k); if (v && /var\(/.test(v) && RE.test(v)) { RE.lastIndex = 0; o.set(k, [v, st.getPropertyPriority(k)]) } RE.lastIndex = 0 }
+    ORIG.set(st, o); tipografia(st) }
   if (!o.size) return;
   const ctx = ctxDe(sel, st);
   const fondoPlano = {};
