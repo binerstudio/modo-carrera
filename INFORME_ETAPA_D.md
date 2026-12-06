@@ -236,4 +236,10 @@ Resultados locales con estos cambios: etapa 6 OK, etapa A OK, etapa B OK, etapa 
 En modo claro, la opción activa del menú lateral de la compu se leía casi blanca sobre fondo claro. Esto venía de
 antes; ahora se lee en el color del texto.
 
-CI_AQUI
+## CI y vista previa
+
+- **CI en verde** (commit `228f72c`, todos los pasos, incluidos etapa A, B, C y D):
+  https://github.com/binerstudio/modo-carrera/actions/runs/47681799570
+- **Vista previa:** https://mc-d.carreramod0.pages.dev
+- **Capturas:** rama `capturas-ci`, carpeta `etapa-d/` (13 pantallas × celular/compu × oscuro/claro, más pack, prensa,
+  celebración y gemas) y el resultado en `etapa-d.json`.
