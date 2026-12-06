@@ -200,8 +200,8 @@ jugadores del juego.
 | 2 | Importar un pack de prueba chico (2 clubes y 3 jugadores, con `manifest.json`) desde Configuración y que se vean las imágenes y las caras | **OK**. Entraron 6 imágenes. Caras a 256×256 webp; noticias a 800 px de ancho webp. Caras en el plantel (6), en la ficha y en el resumen del partido (figura y goleadores); imagen del pack en las noticias del club. Siguen ahí al recargar (IndexedDB). Al borrar el pack queda solo la foto propia |
 | 3 | Exportar la lista de jugadores | **OK**. `modo-carrera-lista-pack.csv` con `tipo,id,nombre,club,posicion`: 4.292 clubes y 54.969 jugadores (ej.: `jugador,ezequiel-centurion,Ezequiel Centurión,River Plate,POR`) |
 | 4 | "Cambiar foto" | **OK**. Se toca el botón en la ficha y se elige la imagen en el selector de archivos; la foto aparece en la ficha y queda guardada |
-| 5 | Una conferencia que cambie la moral | **OK**. Antes del Superderby (River-Boca, octavos de la Copa Argentina) aparece sola en la previa. Con confiado, desafiante y confiado: moral 94 → 99, afición 60 → 69, directiva sin cambios, y sale la noticia "Vamos a ganar…". Saltear no cambia nada |
-| 6 | Celebración al ganar un título | **OK**. En las 2 temporadas River ganó la Liga 2026 y la Copa Argentina 2027 (títulos reales) y **las dos se celebraron**. Además, en la 3.ª temporada se pone a River como campeón de la Copa Argentina para capturar la pantalla (dice "forzada" en la salida de la prueba). Queda en Mis títulos › Celebraciones |
+| 5 | Una conferencia que cambie la moral | **OK**. Antes del Superderby (River-Boca, octavos de la Copa Argentina) aparece sola en la previa. Con confiado, desafiante y confiado: moral 81 → 90, afición 60 → 69, directiva sin cambios, y sale la noticia "Vamos a ganar…". Saltear no cambia nada. Si el plantel llega con la moral al tope (99), las respuestas no la pueden subir: en ese caso la prueba la lleva a 80 antes de responder, y lo anota en su salida |
+| 6 | Celebración al ganar un título | **OK**. Cada título real de las 2 temporadas se compara con el historial y tiene su celebración. En una corrida: Liga 2026 y Copa Argentina 2027; en otra: Copa Argentina 2026. Después se juega la Copa Argentina de la 3.ª temporada: si River la gana jugando, se celebra esa; si queda afuera, se lo pone como campeón para capturar la pantalla, y la salida dice "puesto como campeón". Queda en Mis títulos › Celebraciones |
 | 7 | Comprar un entrenamiento especial con gemas y que el saldo baje | **OK**. Con el botón de Entrenamiento: 50 → 0 gemas y el jugador sube 1 de GRL. Un segundo especial sin saldo se rechaza |
 | 8 | Que no se pueda alterar el saldo desde el navegador | **OK**. Editar `localStorage` o `career.gemas` deja el saldo igual (0). En el servidor, insertar o actualizar `gemas` y llamar a `gemas_video` sin sesión devuelven 401, con 0 filas cambiadas. La prueba SQL en la base real da `GEMAS_OK 22/22` (saldo inicial, video con límite diario, logro una sola vez, gasto sin saldo rechazado, importación única con tope, otro usuario no ve tus filas, el cliente no puede escribir las tablas) |
 | 9 | Todo bien en celular y compu, oscuro y claro | **OK**. 13 pantallas × 4 (390/1280 × oscuro/claro), 52 revisiones: nada se sale del ancho, una sola fila de pestañas, dorado solo en la acción principal, sin rayas amarillas, **0 errores de JS**. Más 7 capturas del recorrido. El interruptor de animaciones las apaga y las vuelve a prender |
@@ -216,6 +216,20 @@ Capturas: `tests/out/etapa-d/` (en CI se suben a la rama `capturas-ci`, carpeta 
   suman unos 120 KB sin comprimir: `mc-c` medía 5.158 KB y `mc-d` mide 5.278 KB. El tiempo hasta verse sigue en 4,1 s,
   con un límite de 9 s. El juego no tiene paso de minificado; si se agrega uno, este tope puede volver a bajar.
 - **`etapa-a.mjs`:** no se tocó. Pasa igual con la regla nueva (ya no se pueden sumar gemas con `career.gemas`).
+
+### Convivencia con el resto del juego
+
+Las pruebas de etapas anteriores (6 y B) encontraron que la celebración, la conferencia y los avisos podían quedar
+encima de otras pantallas. Quedó así:
+
+- **Celebración:** espera si hay otro panel abierto (torneos, sorteo, configuración…). Se cierra si se abre otro panel
+  encima o si se cambia de pantalla; sigue guardada en Mis títulos.
+- **Conferencia posterior:** se da por salteada (respuesta neutra) al irse del partido. La previa se cierra y vuelve a
+  aparecer si se regresa a la previa.
+- **Avisos de noticias y animaciones cortas:** van debajo de la barra de arriba, no toman los toques y muestran como
+  máximo 2 por tanda. La nota completa está en el diario.
+
+Resultados locales con estos cambios: etapa 6 OK, etapa A OK, etapa B OK, etapa C OK y etapa D OK.
 
 ### Arreglo de paso
 
