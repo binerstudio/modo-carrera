@@ -1,3 +1,15 @@
+MODO CARRERA 12.21.0 · ETAPA B: DISEÑO PROFESIONAL Y MINIMALISTA (todo lo anterior se conserva)
+==============================================================================================
+Detalle: INFORME_ETAPA_B.md
+- Toda la app: dorado solo en la acción principal, sin brillos ni rayas amarillas, íconos de línea fina, letra sobria,
+  tarjetas planas y una sola fila de pestañas por pantalla. En compu nada se agranda de más.
+- Inicio limpio (título, texto corto y botones) y "Mis títulos": vitrina con los títulos de la carrera, torneos y online.
+- Elegir equipo con buscador y filtros por región y país/liga. Ficha del jugador por pestañas.
+- Tocando el club arriba: Confianza de la directiva y Finanzas, con historial y gráfico por temporada.
+- Temporadas pasadas: tabla final, campeón, goleadores y copas. Negociaciones con formulario simple y resumen.
+- Modo claro con paleta propia (no colores invertidos), también en el partido 2D.
+- Al abrir la 12.21.0 se hace la copia automática "Antes de actualizar a la versión 12.21.0".
+
 MODO CARRERA 12.20.0 · ETAPA A DEL REDISEÑO DE LA CARRERA: ERRORES GRAVES Y EQUILIBRIO (todo lo anterior se conserva)
 =====================================================================================================================
 Detalle: INFORME_ETAPA_A.md

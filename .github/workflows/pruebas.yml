@@ -76,6 +76,8 @@ jobs:
         run: node tests/v3-revision.mjs 6
       - name: Etapa A · valor de mercado en 5 temporadas, entrenamiento (3 por fecha, nadie a 99), calendarios y sorteos con reglas, escudos de las 5 grandes ligas, tablas de Champions y Libertadores, camisetas, presupuesto y partido sin salida
         run: node tests/etapa-a.mjs http://localhost:8080/index.html 5
+      - name: Etapa B · diseño profesional (inicio limpio, Mis títulos con datos reales, elegir equipo con buscador y filtros, ficha por pestañas, menú del club, temporadas pasadas, negociación simple, modo claro propio; 24 pantallas en celular y compu, oscuro y claro, con capturas)
+        run: node tests/etapa-b.mjs http://localhost:8080/index.html
       - name: Etapa A · la táctica cambia los resultados del motor v3 (500 partidos por serie)
         run: node tests/tactica-resultados.mjs 500
       - name: Carrera guardada con la 12.2.2 se abre con esta versión y pasa al v3
@@ -123,6 +125,7 @@ jobs:
         if: always()
         run: |
           mkdir -p /tmp/cap && cp tests/out/*.png tests/out/*.json /tmp/cap/ 2>/dev/null || true
+          cp -r tests/out/etapa-b /tmp/cap/ 2>/dev/null || true
           cd /tmp/cap && git init -q && git checkout -q -b capturas-ci
           git -c user.name=ci -c user.email=ci@local add -A && git -c user.name=ci -c user.email=ci@local commit -q -m "capturas ${{ github.ref_name }} ${{ github.sha }}" || exit 0
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" capturas-ci

@@ -67,7 +67,7 @@ label{font-size:10px;color:var(--muted);display:block;margin:9px 0 4px}input,sel
 .sub-player-v6 small{margin-left:auto;color:#a8c6dc;font-size:9px}
 @media(max-width:390px){.lineup-pitch-v6{height:350px}.lineup-player-v6{width:64px}.lineup-player-v6 span{font-size:8px}}
 </style>
-<link rel="stylesheet" href="css/fuentes.css?v=12.20.0"><style id="mc6-ui">:root{--bg:#030a1c;--panel:#0b1c3d;--panel2:#10285a;--line:#2f7bff;--gold:#ffc83d;--muted:#9db6dd;--white:#f4f8ff;--green:#3ccf6e;--red:#e5484d;--blue:#4aa3ff;--f:"Barlow Semi Condensed","Roboto Condensed","Arial Narrow",-apple-system,"Helvetica Neue",sans-serif}
+<link rel="stylesheet" href="css/fuentes.css?v=12.21.0"><style id="mc6-ui">:root{--bg:#030a1c;--panel:#0b1c3d;--panel2:#10285a;--line:#2f7bff;--gold:#ffc83d;--muted:#9db6dd;--white:#f4f8ff;--green:#3ccf6e;--red:#e5484d;--blue:#4aa3ff;--f:"Barlow Semi Condensed","Roboto Condensed","Arial Narrow",-apple-system,"Helvetica Neue",sans-serif}
 html{-webkit-text-size-adjust:100%}
 body{font-family:var(--f);background:var(--bg);padding:0;overflow-x:hidden;font-weight:600}
 .x-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 7% 3%,#fff 0,#bfe0ff 1.2%,#3d8bff66 7%,transparent 18%),radial-gradient(circle at 93% 3%,#fff 0,#bfe0ff 1.2%,#3d8bff66 7%,transparent 18%),conic-gradient(from 160deg at 4% -2%,transparent,#7cb9ff40 10deg,transparent 24deg),conic-gradient(from 200deg at 96% -2%,transparent,#7cb9ff40 10deg,transparent 24deg),radial-gradient(circle,#ffd9962e 1px,transparent 1.6px) 0 0/8px 6px,linear-gradient(180deg,#030818 0,#061636 30%,#071d46 44%,#030a1a 62%,#06260f 86%,#03140a 100%)}
@@ -194,7 +194,7 @@ input,select{background:#061534;color:#fff;border:1px solid #3a86ff99;border-rad
 .mc-std-vig{position:absolute;inset:0;z-index:5;background:radial-gradient(ellipse 85% 70% at 50% 62%,transparent 55%,#020818cc),linear-gradient(#0000 85%,#020818aa)}
 .mc-std-glow{position:absolute;left:0;right:0;top:30%;height:22%;z-index:1;background:radial-gradient(ellipse 60% 100% at 50% 100%,#9fd0ff22,transparent 70%)}
 </style>
-<!-- MODO CARRERA 12.2: rediseño visual (solo apariencia) --><link rel="stylesheet" href="css/mc12-diseno.css?v=12.20.0">
+<!-- MODO CARRERA 12.2: rediseño visual (solo apariencia) --><link rel="stylesheet" href="css/mc12-diseno.css?v=12.21.0">
 </head><body>
 <div class="x-bg"></div>
 <header><div class="x-chip x-club"><div class="av" id="xCrest"></div><div style="min-width:0"><b id="homeProfileName">Mi Club</b><small id="homeProfileLevel">Nivel 1</small><div class="x-xp"><i id="xXp" style="width:10%"></i></div></div></div><div class="x-chip x-coin" id="homeCoins">—</div><div class="x-chip x-gem" id="xRep">—</div><button class="x-gear" onclick="go('more')" aria-label="Configuración"><i data-i="gear"></i></button><span id="seasonText" style="display:none"></span></header>
@@ -277,34 +277,34 @@ input,select{background:#061534;color:#fff;border:1px solid #3a86ff99;border-rad
 </section></main>
 <nav class="nav"><button class="active" data-go="home" onclick="go('home')"><i data-i="home"></i>INICIO</button><button data-go="dashboard" onclick="go('dashboard')"><i data-i="shield"></i>CLUB</button><button data-go="tactics" onclick="go('tactics')"><i data-i="pitch"></i>TÁCTICA</button><button data-go="squad" onclick="go('squad')"><i data-i="people"></i>PLANTEL</button><button data-go="market" onclick="go('market')"><i data-i="swap"></i>MERCADO</button><button data-go="more" onclick="go('more')"><i data-i="menu"></i>MÁS</button></nav>
 <div class="modal" id="modal" onclick="if(event.target.id==='modal')closeModal()"><div class="sheet" id="sheet"></div></div>
-<script src="js/core/01-base-v4.js?v=12.20.0"></script>
+<script src="js/core/01-base-v4.js?v=12.21.0"></script>
 
-<script id="modo-51-page-mode-sync" src="js/core/02-modo-51-page-mode-sync.js?v=12.20.0"></script>
+<script id="modo-51-page-mode-sync" src="js/core/02-modo-51-page-mode-sync.js?v=12.21.0"></script>
 
 
-<script id="market-engine-51" src="js/core/03-market-engine-51.js?v=12.20.0"></script>
+<script id="market-engine-51" src="js/core/03-market-engine-51.js?v=12.21.0"></script>
 
-<script id="mc6-ui-js" src="js/core/04-mc6-ui-js.js?v=12.20.0"></script>
-<script src="data/jugadores.js?v=12.20.0"></script>
-<script src="js/mc13-arg-grl.js?v=12.20.0"></script>
-<script src="data/mundo.js?v=12.20.0"></script>
-<script id="mc-formatos" src="js/competiciones/formatos.js?v=12.20.0"></script>
-<script id="mc-ligas-archivo" src="js/competiciones/ligas-archivo.js?v=12.20.0"></script>
-<script src="data/ligas/indice.js?v=12.20.0"></script>
-<script src="js/mc10-datos.js?v=12.20.0"></script>
-<script src="data/divisiones.js?v=12.20.0"></script>
-<script id="mc-div-nombres" src="js/divisiones/nombres.js?v=12.20.0"></script>
-<script src="data/logos-ligas.js?v=12.20.0"></script>
-<script src="data/escudos-top.js?v=12.20.0"></script>
-<script src="data/mundo/indice.js?v=12.20.0"></script>
-<script id="mc-div-registro" src="js/divisiones/registro.js?v=12.20.0"></script>
-<script src="data/mundo/primeras.js?v=12.20.0"></script>
-<script id="mc9-datos" src="js/core/05-mc9-datos.js?v=12.20.0"></script>
-<script id="mc7-core" src="js/core/06-mc7-core.js?v=12.20.0"></script>
-<script id="mc7-match" src="js/core/07-mc7-match.js?v=12.20.0"></script>
-<script id="mc7-market" src="js/core/08-mc7-market.js?v=12.20.0"></script>
-<script id="mc7-ui" src="js/core/09-mc7-ui.js?v=12.20.0"></script>
-<script id="mc8-liga" src="js/core/10-mc8-liga.js?v=12.20.0"></script>
+<script id="mc6-ui-js" src="js/core/04-mc6-ui-js.js?v=12.21.0"></script>
+<script src="data/jugadores.js?v=12.21.0"></script>
+<script src="js/mc13-arg-grl.js?v=12.21.0"></script>
+<script src="data/mundo.js?v=12.21.0"></script>
+<script id="mc-formatos" src="js/competiciones/formatos.js?v=12.21.0"></script>
+<script id="mc-ligas-archivo" src="js/competiciones/ligas-archivo.js?v=12.21.0"></script>
+<script src="data/ligas/indice.js?v=12.21.0"></script>
+<script src="js/mc10-datos.js?v=12.21.0"></script>
+<script src="data/divisiones.js?v=12.21.0"></script>
+<script id="mc-div-nombres" src="js/divisiones/nombres.js?v=12.21.0"></script>
+<script src="data/logos-ligas.js?v=12.21.0"></script>
+<script src="data/escudos-top.js?v=12.21.0"></script>
+<script src="data/mundo/indice.js?v=12.21.0"></script>
+<script id="mc-div-registro" src="js/divisiones/registro.js?v=12.21.0"></script>
+<script src="data/mundo/primeras.js?v=12.21.0"></script>
+<script id="mc9-datos" src="js/core/05-mc9-datos.js?v=12.21.0"></script>
+<script id="mc7-core" src="js/core/06-mc7-core.js?v=12.21.0"></script>
+<script id="mc7-match" src="js/core/07-mc7-match.js?v=12.21.0"></script>
+<script id="mc7-market" src="js/core/08-mc7-market.js?v=12.21.0"></script>
+<script id="mc7-ui" src="js/core/09-mc7-ui.js?v=12.21.0"></script>
+<script id="mc8-liga" src="js/core/10-mc8-liga.js?v=12.21.0"></script>
 <style id="mc8-style">
 /* 6.3 · liga y calendario */
 .mc-tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px}
@@ -323,63 +323,63 @@ input,select{background:#061534;color:#fff;border:1px solid #3a86ff99;border-rad
 .modal{z-index:60!important;align-items:flex-start!important;padding:calc(env(safe-area-inset-top) + 64px) 12px calc(env(safe-area-inset-bottom) + 12px)!important}
 .modal .sheet,.sheet{max-height:calc(100vh - 96px - env(safe-area-inset-top));max-height:calc(100dvh - 96px - env(safe-area-inset-top));border-radius:16px}
 </style>
-<script id="mc7-boot" src="js/core/11-mc7-boot.js?v=12.20.0"></script>
-<script id="mc-global-no-fake-players" src="js/core/12-mc-global-no-fake-players.js?v=12.20.0"></script>
-<script src="js/mc10-liga.js?v=12.20.0"></script>
-<script src="js/mc10-mundo.js?v=12.20.0"></script>
-<script src="js/mc10-ui.js?v=12.20.0"></script>
-<script src="js/mc11-nombres.js?v=12.20.0"></script>
-<script src="js/mc13-arg-nombres.js?v=12.20.0"></script>
-<script id="mc10-boot" src="js/core/13-mc10-boot.js?v=12.20.0"></script>
-<script id="mc-atributos" src="js/motor/atributos.js?v=12.20.0"></script>
-<script id="mc-motor-v2" src="js/motor/motor-v2.js?v=12.20.0"></script>
-<script id="mc-motor-conexion" src="js/motor/conexion.js?v=12.20.0"></script>
-<script src="data/clasicos.js?v=12.20.0"></script>
-<script id="mc-clasicos" src="js/competiciones/clasicos.js?v=12.20.0"></script>
-<script id="mc-motor-v3" src="js/motor/motor-v3.js?v=12.20.0"></script>
-<script id="mc-motor-conexion-v3" src="js/motor/conexion-v3.js?v=12.20.0"></script>
-<script id="mc-mercado-reglas" src="js/mercado/reglas.js?v=12.20.0"></script>
-<script id="mc-mercado-probabilidad" src="js/mercado/probabilidad.js?v=12.20.0"></script>
-<script id="mc-ia-mercado" src="js/ia/mercado-ia.js?v=12.20.0"></script>
-<script id="mc-ia-partidos" src="js/ia/partidos-ia.js?v=12.20.0"></script>
-<script id="mc-ia-estado" src="js/ia/estado-ia.js?v=12.20.0"></script>
-<script id="mc-rotacion" src="js/plantel/rotacion.js?v=12.20.0"></script>
-<script id="mc-respaldo" src="js/core/14-mc-respaldo.js?v=12.20.0"></script>
-<script id="mc-ajustes" src="js/core/15-mc-ajustes.js?v=12.20.0"></script>
-<script id="mc-camisetas" src="js/partido2d/camisetas.js?v=12.20.0"></script>
-<script id="mc-vista2d" src="js/partido2d/vista2d.js?v=12.20.0"></script>
-<script id="mc-ver-partido" src="js/partido2d/ver-partido.js?v=12.20.0"></script>
-<script id="mc-partido-aparte" src="js/partido2d/partido-aparte.js?v=12.20.0"></script>
+<script id="mc7-boot" src="js/core/11-mc7-boot.js?v=12.21.0"></script>
+<script id="mc-global-no-fake-players" src="js/core/12-mc-global-no-fake-players.js?v=12.21.0"></script>
+<script src="js/mc10-liga.js?v=12.21.0"></script>
+<script src="js/mc10-mundo.js?v=12.21.0"></script>
+<script src="js/mc10-ui.js?v=12.21.0"></script>
+<script src="js/mc11-nombres.js?v=12.21.0"></script>
+<script src="js/mc13-arg-nombres.js?v=12.21.0"></script>
+<script id="mc10-boot" src="js/core/13-mc10-boot.js?v=12.21.0"></script>
+<script id="mc-atributos" src="js/motor/atributos.js?v=12.21.0"></script>
+<script id="mc-motor-v2" src="js/motor/motor-v2.js?v=12.21.0"></script>
+<script id="mc-motor-conexion" src="js/motor/conexion.js?v=12.21.0"></script>
+<script src="data/clasicos.js?v=12.21.0"></script>
+<script id="mc-clasicos" src="js/competiciones/clasicos.js?v=12.21.0"></script>
+<script id="mc-motor-v3" src="js/motor/motor-v3.js?v=12.21.0"></script>
+<script id="mc-motor-conexion-v3" src="js/motor/conexion-v3.js?v=12.21.0"></script>
+<script id="mc-mercado-reglas" src="js/mercado/reglas.js?v=12.21.0"></script>
+<script id="mc-mercado-probabilidad" src="js/mercado/probabilidad.js?v=12.21.0"></script>
+<script id="mc-ia-mercado" src="js/ia/mercado-ia.js?v=12.21.0"></script>
+<script id="mc-ia-partidos" src="js/ia/partidos-ia.js?v=12.21.0"></script>
+<script id="mc-ia-estado" src="js/ia/estado-ia.js?v=12.21.0"></script>
+<script id="mc-rotacion" src="js/plantel/rotacion.js?v=12.21.0"></script>
+<script id="mc-respaldo" src="js/core/14-mc-respaldo.js?v=12.21.0"></script>
+<script id="mc-ajustes" src="js/core/15-mc-ajustes.js?v=12.21.0"></script>
+<script id="mc-camisetas" src="js/partido2d/camisetas.js?v=12.21.0"></script>
+<script id="mc-vista2d" src="js/partido2d/vista2d.js?v=12.21.0"></script>
+<script id="mc-ver-partido" src="js/partido2d/ver-partido.js?v=12.21.0"></script>
+<script id="mc-partido-aparte" src="js/partido2d/partido-aparte.js?v=12.21.0"></script>
 <!-- MODO CARRERA 12.2: la hoja se repite al final para quedar por encima de los estilos anteriores; el script solo cambia la presentación -->
-<link rel="stylesheet" href="css/mc12-diseno.css?v=12.20.0">
-<script src="assets/jugadores/fotos.js?v=12.20.0"></script>
-<script src="js/mc12-diseno.js?v=12.20.0"></script>
-<script id="mc-ficha" src="js/plantel/ficha.js?v=12.20.0"></script>
-<script id="mc-mercado-finanzas" src="js/mercado/finanzas.js?v=12.20.0"></script>
-<script id="mc-mercado-negociacion" src="js/mercado/negociacion.js?v=12.20.0"></script>
-<script id="mc-mostrar" src="js/core/16-mc-mostrar.js?v=12.20.0"></script>
-<script id="mc-divisiones" src="js/divisiones/divisiones.js?v=12.20.0"></script>
-<script id="mc-torneos" src="js/competiciones/torneos.js?v=12.20.0"></script>
-<script id="mc-torneo-zona" src="js/competiciones/torneo-zona.js?v=12.20.0"></script>
-<script id="mc-nube-config" src="js/online/config.js?v=12.20.0"></script>
-<script id="mc-nube" src="js/online/nube.js?v=12.20.0"></script>
-<script id="mc-online" src="js/online/online.js?v=12.20.0"></script>
-<script id="mc-cuenta-datos" src="js/cuenta/datos.js?v=12.20.0"></script>
-<script id="mc-cuenta" src="js/cuenta/cuenta.js?v=12.20.0"></script>
+<link rel="stylesheet" href="css/mc12-diseno.css?v=12.21.0">
+<script src="assets/jugadores/fotos.js?v=12.21.0"></script>
+<script src="js/mc12-diseno.js?v=12.21.0"></script>
+<script id="mc-ficha" src="js/plantel/ficha.js?v=12.21.0"></script>
+<script id="mc-mercado-finanzas" src="js/mercado/finanzas.js?v=12.21.0"></script>
+<script id="mc-mercado-negociacion" src="js/mercado/negociacion.js?v=12.21.0"></script>
+<script id="mc-mostrar" src="js/core/16-mc-mostrar.js?v=12.21.0"></script>
+<script id="mc-divisiones" src="js/divisiones/divisiones.js?v=12.21.0"></script>
+<script id="mc-torneos" src="js/competiciones/torneos.js?v=12.21.0"></script>
+<script id="mc-torneo-zona" src="js/competiciones/torneo-zona.js?v=12.21.0"></script>
+<script id="mc-nube-config" src="js/online/config.js?v=12.21.0"></script>
+<script id="mc-nube" src="js/online/nube.js?v=12.21.0"></script>
+<script id="mc-online" src="js/online/online.js?v=12.21.0"></script>
+<script id="mc-cuenta-datos" src="js/cuenta/datos.js?v=12.21.0"></script>
+<script id="mc-cuenta" src="js/cuenta/cuenta.js?v=12.21.0"></script>
 <script id="mc-ligas">/* 12.19: el online (ligas) se carga recién cuando se usa: así el juego abre más liviano en el celular */
-(function(){var c=null;function cargar(){if(c)return c;c=new Promise(function(ok,no){var l=document.createElement('link');l.rel='stylesheet';l.href='css/ligas.css?v=12.20.0';document.head.appendChild(l);
- var s=document.createElement('script');s.src='js/online/ligas.js?v=12.20.0';s.onload=ok;s.onerror=function(){c=null;no(new Error('no se pudo cargar el online'))};document.head.appendChild(s)});return c}
+(function(){var c=null;function cargar(){if(c)return c;c=new Promise(function(ok,no){var l=document.createElement('link');l.rel='stylesheet';l.href='css/ligas.css?v=12.21.0';document.head.appendChild(l);
+ var s=document.createElement('script');s.src='js/online/ligas.js?v=12.21.0';s.onload=ok;s.onerror=function(){c=null;no(new Error('no se pudo cargar el online'))};document.head.appendChild(s)});return c}
  window.MCLigas={_diferido:true,cargar:cargar,abrir:function(p,o){cargar().then(function(){if(!window.MCLigas._diferido)MCLigas.abrir(p,o)},function(){try{xToast('No se pudo abrir el online: revisá la conexión')}catch(e){}})},cerrar:function(){}};
  if(/[?&]unirse=/.test(location.search))cargar()})();</script>
-<link rel="stylesheet" href="css/inicio.css?v=12.20.0">
-<link rel="stylesheet" href="css/torneos.css?v=12.20.0">
-<link rel="stylesheet" href="css/torneo-zona.css?v=12.20.0">
-<link rel="stylesheet" href="css/cuenta.css?v=12.20.0">
-<script id="mc-inicio" src="js/inicio/inicio.js?v=12.20.0"></script>
+<link rel="stylesheet" href="css/inicio.css?v=12.21.0">
+<link rel="stylesheet" href="css/torneos.css?v=12.21.0">
+<link rel="stylesheet" href="css/torneo-zona.css?v=12.21.0">
+<link rel="stylesheet" href="css/cuenta.css?v=12.21.0">
+<script id="mc-inicio" src="js/inicio/inicio.js?v=12.21.0"></script>
 <!-- ETAPA A del rediseño de la carrera: valor de mercado, entrenamiento, sorteos, escudos, tablas, presupuesto y partido -->
-<link rel="stylesheet" href="css/etapa-a.css?v=12.20.0">
-<script id="mc-etapa-a" src="js/carrera/etapa-a.js?v=12.20.0"></script>
-<link rel="stylesheet" href="css/etapa-b.css?v=12.20.0" data-tema="fijo">
-<script id="mc-etapa-b" src="js/etapa-b/etapa-b.js?v=12.20.0"></script>
-<script id="mc-tema" src="js/etapa-b/tema.js?v=12.20.0"></script>
+<link rel="stylesheet" href="css/etapa-a.css?v=12.21.0">
+<script id="mc-etapa-a" src="js/carrera/etapa-a.js?v=12.21.0"></script>
+<link rel="stylesheet" href="css/etapa-b.css?v=12.21.0" data-tema="fijo">
+<script id="mc-etapa-b" src="js/etapa-b/etapa-b.js?v=12.21.0"></script>
+<script id="mc-tema" src="js/etapa-b/tema.js?v=12.21.0"></script>
 </body></html>

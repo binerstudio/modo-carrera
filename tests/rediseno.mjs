@@ -36,11 +36,11 @@ const probados = new Set(); const marca = s => probados.add(s);
 
 /* ---------- A) inicio ---------- */
 const A = out.A = { modos: {}, ligas: {}, nav: {} };
-const TIT = { carrera: /INICIA TU\s*CARRERA/, torneos: /TORNEOS\s*PERSONALIZADOS/, online: /MODO CARRERA\s*ONLINE/, federacion: /MODO\s*FEDERACIÓN/ };
+const TIT = { carrera: /Modo Carrera/i, torneos: /Torneos personalizados/i, online: /Carrera online/i, federacion: /Modo Federación/i };   // Etapa B: portada limpia, títulos cortos
 for (const k of ['carrera', 'torneos', 'online', 'federacion']) {
   await casa(); await page.click(`#miH .md.${k}`); marca('.md.' + k); await page.waitForTimeout(200);
-  const h = await page.evaluate(() => ({ cls: document.querySelector('#miH .hero').className, h1: document.querySelector('#miH h1').textContent, sel: document.querySelector('#miH .md.sel').className, img: (document.querySelector('#miH .hero .arte svg linearGradient') || {}).id || '' }));   // 12.16.2: el ícono SVG de cada modo (sin fotos)
-  const r = A.modos[k] = { portada: h.cls.includes(k) && TIT[k].test(h.h1) && h.sel.includes(k) && h.img === { carrera: 'aC', torneos: 'aT', online: 'aO', federacion: 'aF' }[k] };
+  const h = await page.evaluate(() => ({ cls: document.querySelector('#miH .hero').className, h1: document.querySelector('#miH h1').textContent, sel: document.querySelector('#miH .md.sel').className, arte: document.querySelectorAll('#miH .hero .arte, #miH .hero img, #miH .hero svg linearGradient').length }));   // Etapa B: sin logos ni íconos grandes en la portada
+  const r = A.modos[k] = { portada: h.cls.includes(k) && TIT[k].test(h.h1) && h.sel.includes(k) && h.arte === 0 };
   ok(r.portada, `A: el modo ${k} no cambió la portada: ${JSON.stringify(h)}`);
   for (const b of ['b1', 'b2']) {
     await page.click(`#miH .bts .${b}`); marca('.bts .' + b); await page.waitForTimeout(350);
@@ -73,16 +73,17 @@ for (let i = 0; i < ligas; i++) { await casa(); const nom = await page.$eval(`#m
   A.ligas[nom] = r; ok(r.p === 'newcareer' && r.c && r.clubes > 3, `A: la liga ${nom} no abrió sus equipos: ${JSON.stringify(r)}`) }
 await casa(); await page.click('#miH .lh a'); marca('.lh a'); A.verTodas = await page.evaluate(() => ({ p: (document.querySelector('.page.active') || {}).id, buscador: !!document.getElementById('mc10Q') }));
 ok(A.verTodas.p === 'newcareer' && A.verTodas.buscador, 'A: "Ver todas" no abrió la lista con buscador');
-await casa(); await page.click('#miH .intl'); marca('.intl'); await page.waitForTimeout(200);
-A.intl = await page.evaluate(() => ({ copas: document.querySelectorAll('#miPanel details').length, txt: (document.querySelector('#miPanel') || {}).textContent || '' }));
-ok(A.intl.copas >= 10 && /Libertadores/.test(A.intl.txt) && /Champions/.test(A.intl.txt), 'A: Competiciones internacionales no abrió la lista: ' + A.intl.copas);
-await page.click('#miPanel .hd button'); ok(!(await page.$('#miPanel')), 'A: el panel de copas no cierra');
+/* Etapa B: "Mis títulos" reemplaza a Competiciones internacionales y abre la vitrina */
+await casa(); await page.click('#miH .tit'); marca('.tit'); await page.waitForTimeout(200);
+A.titulos = await page.evaluate(() => ({ abierta: !!document.getElementById('ebTit'), txt: (document.getElementById('ebTit') || {}).textContent || '' }));
+ok(A.titulos.abierta && /Mis títulos/.test(A.titulos.txt), 'A: "Mis títulos" no abrió la vitrina: ' + JSON.stringify(A.titulos).slice(0, 200));
+await page.click('#ebTit .ebHd button'); ok(!(await page.$('#ebTit')), 'A: la vitrina de títulos no cierra');
 /* barra de abajo sin carrera */
 for (const k of ['dashboard', 'm12cal', 'squad', 'market', 'm12comp']) { await casa(); await page.click(`nav.nav button[data-go="${k}"]`); await page.waitForTimeout(150); const t = await toast(), p = await activa();
   A.nav[k] = { aviso: /Cargá o creá una partida/.test(t), pagina: p }; ok(A.nav[k].aviso && p === 'home', `A: el botón ${k} de abajo sin carrera no avisó: ${JSON.stringify(A.nav[k])}`) }
 /* ningún botón del inicio sin probar */
 const todos = await page.$$eval('#miH button, #miH a', L => L.map(b => b.className || b.tagName));
-const sinProbar = todos.filter(c => !['usr', 'cfg', 'logo', 'b1', 'b2', 'lc', 'intl', 'md'].some(x => c.split(' ').includes(x)) && c !== 'A');
+const sinProbar = todos.filter(c => !['usr', 'cfg', 'logo', 'b1', 'b2', 'lc', 'tit', 'md'].some(x => c.split(' ').includes(x)) && c !== 'A');
 A.botones = todos.length; ok(!sinProbar.length, 'A: botones del inicio sin probar: ' + sinProbar.join(','));
 /* con carrera la barra navega */
 await page.evaluate(() => { go('newcareer'); const c = document.getElementById('country'); c.value = 'Argentina'; fillClubs(); document.getElementById('clubChoice').value = 'River Plate'; document.getElementById('manager').value = 'Rediseño'; createCareer() });
@@ -215,37 +216,33 @@ await Q.ctx.close();
 const W = await nueva({ width: 1366, height: 900 });
 for (const k of ['carrera', 'torneos', 'online', 'federacion']) { await W.page.evaluate(k => MCInicio.modo(k), k); await W.page.waitForTimeout(250); await W.page.screenshot({ path: `tests/out/rediseno-pc-inicio-${k}.png` }) }
 await W.page.evaluate(() => MCTorneos.abrir({ nuevo: true })); await W.page.screenshot({ path: 'tests/out/rediseno-pc-asistente.png' });
-/* 12.16.2: inicio a la escala de la referencia y sin fotos. En un iPhone (390 × 664 visibles) se ven sin scroll la
-   portada, los 4 modos, las ligas (4 y media) y el comienzo de Competiciones internacionales. Medidas de la guía (en
-   430 px, proporcionales). Capturas de los 4 modos en 390 y 430 al lado de la referencia de cada modo. */
+/* Etapa B: portada limpia (reemplaza la escala de la referencia 12.16.2). En un iPhone (390 × 664 visibles) se ven sin
+   scroll la portada con título, texto corto y botones, los 4 modos y las ligas; nada de logos grandes ni fotos; título
+   sobrio; botones con alto táctil; "Mis títulos" se alcanza con scroll sin quedar tapado por la barra. */
 out.escala = {}; const capsModo = {};
-for (const w of [390, 430]) { const E = await nueva({ width: w, height: Math.round(w * 664 / 390) }); const k = w / 390; const pedidos = [];
+for (const w of [390, 430]) { const E = await nueva({ width: w, height: Math.round(w * 664 / 390) }); const pedidos = [];
   E.page.on('request', r => pedidos.push(r.url()));
   for (const md of ['carrera', 'torneos', 'online', 'federacion']) {
     await E.page.evaluate(md => { MCInicio.modo(md); window.scrollTo(0, 0) }, md); await E.page.waitForTimeout(200);
     await E.page.screenshot({ path: `tests/out/rediseno-inicio-${w}-${md}.png` }); (capsModo[md] = capsModo[md] || {})[w] = `rediseno-inicio-${w}-${md}.png`;
     const m = await E.page.evaluate(() => { const r = s => { const e = document.querySelector(s); if (!e) return null; const b = e.getBoundingClientRect(); return { t: b.top, b: b.bottom, w: b.width, h: b.height } }; const fs = s => parseFloat(getComputedStyle(document.querySelector(s)).fontSize);
       const lcs = [...document.querySelectorAll('#miH .lc')].map(e => e.getBoundingClientRect()), vis = lcs.reduce((s, b) => s + Math.max(0, Math.min(b.right, innerWidth) - Math.max(b.left, 0)) / b.width, 0);
-      const pr = document.querySelector('#miH .pronto'), txt = document.querySelector('#miH .txt').getBoundingClientRect();
-      return { hero: r('#miH .hero'), logo: r('#miH .logo'), usr: r('#miH .usr'), h1: fs('#miH h1'), p: fs('#miH .txt p'), b1: r('#miH .bts .b1'), b2: r('#miH .bts .b2'), md: r('#miH .md:not(.sel)'), sel: r('#miH .md.sel'), mdi: r('#miH .md svg'), mdt: fs('#miH .md:not(.sel) span'),
-        lc: r('#miH .lc'), lo: r('#miH .lc .lo img'), intl: r('#miH .intl'), nav: r('nav.nav'), navi: r('nav.nav button i'), navt: fs('nav.nav button'), ligasVis: vis,
-        hueco: r('#miH .bts .b1').t - txt.bottom, pisa: pr ? pr.getBoundingClientRect().bottom > r('#miH .bts').t : false, fotos: document.querySelectorAll('#miH .hero img, #miH .intl img').length } });
-    const mal = [], cerca = (n, v, x, tol) => { if (Math.abs(v - x) > tol * k) mal.push(`${n} ${Math.round(v)} (guía ${Math.round(x)})`) };
-    cerca('portada', m.hero.h, 300 * k, md === 'federacion' || md === 'online' ? 40 : 12); cerca('logo', m.logo.w, 110 * k, 4); cerca('título', m.h1, 34 * k, 1.5); cerca('texto', m.p, (md === 'online' || md === 'federacion' ? 13 : 14) * k, 1);
-    cerca('CARGAR', m.b1.h, 44 * k, 2); cerca('NUEVA', m.b2.h, 44 * k, 2); cerca('modo', m.md.h, 80 * k, 12); cerca('ícono modo', m.mdi.w, 30 * k, 2); cerca('texto modo', m.mdt, 12 * k, 1);
-    cerca('liga ancho', m.lc.w, 80 * k, 6); cerca('liga alto', m.lc.h, 105 * k, 3); cerca('logo liga', m.lo.w, 40 * k, 2); cerca('internacionales', m.intl.h, 90 * k, 3);
-    cerca('barra', m.nav.h, 60, 1); cerca('ícono barra', m.navi.w, 22, 1); cerca('texto barra', m.navt, 11, .5);
-    if (m.hueco > 16 * k || m.hueco < 0) mal.push('hueco entre el texto y los botones: ' + Math.round(m.hueco));
-    if (m.pisa) mal.push('PRÓXIMAMENTE se pisa con los botones');
-    if (m.fotos) mal.push('la portada tiene fotos');
-    if (!(m.sel.w > m.md.w)) mal.push('el modo elegido no es más ancho');
-    if (m.ligasVis < 4.3) mal.push('se ven ' + m.ligasVis.toFixed(1) + ' ligas');
-    if (!(m.intl.t < m.nav.t - 4)) mal.push('sin scroll no se ve el comienzo de Competiciones internacionales');
-    (out.escala[w] = out.escala[w] || {})[md] = { mal, hero: Math.round(m.hero.h), ligas: +m.ligasVis.toFixed(1), intl: Math.round(m.intl.t), barra: Math.round(m.nav.t) };
+      const grandes = [...document.querySelectorAll('#miH svg, #miH img')].filter(e => { const b = e.getBoundingClientRect(); return b.width > 48 && !e.closest('.lc') }).length;
+      return { hero: r('#miH .hero'), h1: fs('#miH h1'), p: fs('#miH .txt p'), b1: r('#miH .bts .b1'), b2: r('#miH .bts .b2'), mds: [...document.querySelectorAll('#miH .md')].map(e => e.getBoundingClientRect().bottom), tit: r('#miH .tit'), nav: r('nav.nav'), ligasVis: vis, grandes,
+        fotos: document.querySelectorAll('#miH .hero img').length, fondo: getComputedStyle(document.querySelector('#miH .hero')).backgroundImage } });
+    const mal = [];
+    if (m.fotos || /url\(/.test(m.fondo)) mal.push('la portada tiene fotos');
+    if (m.grandes) mal.push(m.grandes + ' íconos o logos grandes');
+    if (m.h1 < 20 || m.h1 > 34) mal.push('título de ' + m.h1 + ' px');
+    if (m.b1.h < 44 || m.b2.h < 44) mal.push('botones bajos: ' + Math.round(m.b1.h) + '/' + Math.round(m.b2.h));
+    if (Math.max(...m.mds) > m.nav.t) mal.push('los 4 modos no se ven sin scroll');
+    if (m.ligasVis < 3) mal.push('se ven ' + m.ligasVis.toFixed(1) + ' ligas');
+    if (!m.tit) mal.push('falta "Mis títulos"');
+    (out.escala[w] = out.escala[w] || {})[md] = { mal, hero: Math.round(m.hero.h), h1: m.h1, ligas: +m.ligasVis.toFixed(1), barra: Math.round(m.nav.t) };
     ok(!mal.length, `D: inicio ${md} en ${w} px: ${mal.join(' · ')}`) }
   /* el contenido no queda tapado por la barra */
   await E.page.mouse.wheel(0, 5000); await E.page.waitForTimeout(300);
-  const tapa = await E.page.evaluate(() => Math.round(document.querySelector('nav.nav').getBoundingClientRect().top - document.querySelector('#miH .intl').getBoundingClientRect().bottom));
+  const tapa = await E.page.evaluate(() => Math.round(document.querySelector('nav.nav').getBoundingClientRect().top - document.querySelector('#miH .tit').getBoundingClientRect().bottom));
   ok(tapa >= 6, `D: en ${w} px la barra tapa el final del inicio (${tapa})`); out.escala[w].tapa = tapa;
   const recortes = pedidos.filter(u => /assets\/inicio\/(carrera|torneos|online|federacion|internacionales|torlista|asistente|tarjeta)\.webp/.test(u)); ok(!recortes.length, 'D: se siguen pidiendo recortes de las capturas: ' + recortes.join(' '));
   await E.ctx.close() }
@@ -270,7 +267,7 @@ if (errores.length) fallas.push(errores.length + ' errores de JavaScript: ' + er
 out.fallas = fallas; out.ok = !fallas.length;
 writeFileSync('tests/out/rediseno.json', JSON.stringify(out, null, 1));
 console.log(`REDISEÑO · ${out.ok ? 'OK' : 'FALLÓ'}`);
-console.log(`A) inicio: ${A.botones} botones probados · modos ${Object.entries(A.modos).map(([k, v]) => k + (v.portada && v.b1 && v.b2 ? ' ✓' : ' ✗')).join(' ')} · cuenta sin sesión ${JSON.stringify(A.cuenta)} · ligas ${A.ligas.n} · copas ${A.intl.copas} · barra sin carrera avisa ${Object.keys(A.nav).filter(k => A.nav[k].aviso).length}/5`);
+console.log(`A) inicio: ${A.botones} botones probados · modos ${Object.entries(A.modos).map(([k, v]) => k + (v.portada && v.b1 && v.b2 ? ' ✓' : ' ✗')).join(' ')} · cuenta sin sesión ${JSON.stringify(A.cuenta)} · ligas ${A.ligas.n} · Mis títulos ${A.titulos.abierta ? "✓" : "✗"} · barra sin carrera avisa ${Object.keys(A.nav).filter(k => A.nav[k].aviso).length}/5`);
 console.log(`B) asistente: región ${B.region} → liga ${B.ligaSel} · pestañas ${B.tabLigas}/${B['tabPaíses']}/${B.tabBuscar}/${B['tabMis equipos']} clubes · bloqueo sin cantidad ${B.bloqueo} · desempates ${JSON.stringify(B.desempates)} · interruptores ${B.interruptores} · creado ${B.creado}`);
 console.log(`C) torneos: ${['liga', 'grupos', 'ko', 'playoff'].map(k => `${C[k].tipo} ${C[k].equipos} eq. fecha ${C[k].jugadas} pts ${C[k].puntos.join('-')}${C[k].sede === 'neutral' ? ' neutral' : ''}`).join(' · ')} · rojas ${C.rojas} · fichaje ${JSON.stringify(C.fichajes)}`);
 console.log(`D) capturas en tests/out/rediseno-*.png · ${out.comparadas} comparaciones (tests/out/comparar-*.png) · desbordes ${out.desborde}`);
