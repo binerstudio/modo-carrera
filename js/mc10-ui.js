@@ -177,7 +177,7 @@ function filtersNow(){return{q:fold(V('searchPlayer')).replace(/\s+/g,' '),pos:V
 let PN=40,SIG='';
 function pool(){const d=mcDB(),sq=new Set(career.players.map(p=>fold(p.name))),gone=career.mkt.gone||{};
  const base=d.list.filter(p=>!gone[p.id]&&p.club!==career.club&&!sq.has(fold(p.name)));
- const ex=(career.mkt.extra||[]).filter(p=>!gone[p.id]&&!sq.has(fold(p.name))&&!base.some(b=>fold(b.name)===fold(p.name)));ex.forEach(p=>{if(!p._n)p._n=mcNorm(p.name);p.league=mcCountryOf(p.club)||'Otras ligas'});
+ const ex=(career.mkt.extra||[]).filter(p=>!p.ced&&!gone[p.id]&&!sq.has(fold(p.name))&&!base.some(b=>fold(b.name)===fold(p.name)));ex.forEach(p=>{if(!p._n)p._n=mcNorm(p.name);p.league=mcCountryOf(p.club)||'Otras ligas'});
  return base.concat(ex)}
 function confMatch(p,cf){if(!cf)return true;const c=p.league==='Otras ligas'?null:p.league;if(!c)return false;if(cf.startsWith('cf:'))return(c==='Argentina'?'CONMEBOL':M.confOf(c))===cf.slice(3);return regOf(c)===cf}
 window.mcBuyHTML=function(){const F=filtersNow(),s=JSON.stringify(F);if(s!==SIG){SIG=s;PN=40}

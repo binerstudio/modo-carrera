@@ -1,3 +1,18 @@
+MODO CARRERA 12.22.0 · ETAPA C: CONTENIDO Y MUNDO VIVO (todo lo anterior se conserva)
+====================================================================================
+Detalle: INFORME_ETAPA_C.md
+- Calendario: marcar varias fechas y simularlas de una vez; tocar un rival muestra su posición, forma, goleadores y GRL,
+  con "Simular hasta esta fecha".
+- Liga › "Otras ligas y competiciones": tablas, resultados y estadísticas de cualquier liga y copa del juego.
+- Liga › "Internacional": Mundial, Eurocopa, Copa América, Copa Africana, Copa Asiática, Copa Oro, Nations League y
+  Eliminatorias, con sus calendarios y formatos, jugadas por las selecciones del juego. Ranking de selecciones.
+- Selección nacional: ofertas a mitad de temporada según tu reputación; convocatoria, once y partidos con el motor v3.
+  Los convocados de todos los clubes se pierden los partidos de esas fechas.
+- Plantel › "Reserva y juveniles": reserva, juveniles nuevos cada temporada según la cantera, subir/bajar y ceder.
+- Mercado vivo: los clubes de la IA compran para sus puestos más débiles según su presupuesto y venden sobrantes;
+  noticias con el resumen de cada ventana.
+- Al abrir la 12.22.0 se hace la copia automática "Antes de actualizar a la versión 12.22.0".
+
 MODO CARRERA 12.21.0 · ETAPA B: DISEÑO PROFESIONAL Y MINIMALISTA (todo lo anterior se conserva)
 ==============================================================================================
 Detalle: INFORME_ETAPA_B.md

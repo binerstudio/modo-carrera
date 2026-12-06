@@ -1,0 +1,97 @@
+/* ===== MODO CARRERA 12.22 · ETAPA C · calendario, otras ligas, internacional, selección, cantera (mismo criterio sobrio de la etapa B) ===== */
+/* --- calendario: marcar fechas y datos del rival --- */
+#m12L .ci{cursor:pointer;grid-template-columns:calc(48 * var(--p)) calc(64 * var(--p)) calc(30 * var(--p)) minmax(0,1fr) calc(30 * var(--p)) calc(50 * var(--p)) 26px!important}
+#m12L .ci.sl{background:var(--eb-s2)!important;border-color:var(--eb-tx2)!important}
+#m12L .ci .ok.sb{width:24px;height:24px;padding:0;border-radius:6px;border:1px solid var(--eb-tx2);background:transparent;display:grid;place-items:center;cursor:pointer;color:transparent}
+#m12L .ci .ok.sb svg{width:16px;height:16px}
+#m12L .ci .ok.sb.on{background:var(--eb-tx);border-color:var(--eb-tx);color:var(--eb-bg)}
+@media(max-width:540px){#m12L .ci{grid-template-columns:54px minmax(0,1fr) 28px 40px 58px 26px!important}#m12L .ci .ok.sb{display:grid!important}}
+#m12L .grid .d.m{cursor:pointer}
+#m12L .grid .d.sl{box-shadow:inset 0 0 0 2px var(--eb-tx2)}
+#m12L .ecAy{margin:6px calc(8 * var(--p)) 4px;font-size:13px;line-height:1.35;color:var(--eb-tx2)}
+.ecSel{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px calc(8 * var(--p, 1px));padding:10px 12px;border-radius:10px;background:var(--eb-s2);border:1px solid var(--eb-line);color:var(--eb-tx);font-size:14px}
+.ecSel span{flex:1 1 120px}
+.ecSel button,.ecCaja .pri,.ecCaja .sec{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 14px;border-radius:10px;font:600 14px/1 'Barlow Semi Condensed',system-ui,sans-serif;cursor:pointer}
+.ecSel .pri,.ecCaja .pri{background:var(--eb-acc);color:#17130a;border:0}
+.ecSel .sec,.ecCaja .sec{background:transparent;color:var(--eb-tx);border:1px solid var(--eb-line)}
+.ecSel svg,.ecCaja .pri svg{width:16px;height:16px}
+#m12L .ecOtl{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+#m12L .ecOtl button{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--eb-line);background:var(--eb-s1);color:var(--eb-tx);font:500 14px/1 'Barlow Semi Condensed',system-ui,sans-serif;cursor:pointer}
+#m12L .ecOtl .ti{width:16px;height:16px}
+
+/* hoja inferior del rival */
+.ecHoja{position:fixed;inset:0;z-index:2147481500;display:flex;align-items:flex-end;justify-content:center;font-family:'Barlow Semi Condensed',system-ui,sans-serif}
+.ecFondo{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.ecCaja{position:relative;width:100%;max-width:520px;max-height:88vh;overflow-y:auto;background:var(--eb-bg);color:var(--eb-tx);border:1px solid var(--eb-line);border-radius:16px 16px 0 0;padding:16px 16px 20px;box-sizing:border-box}
+@media (min-width:700px){.ecHoja{align-items:center}.ecCaja{border-radius:16px}}
+.ecCaja *{box-sizing:border-box}
+.ecCaja header{display:grid;grid-template-columns:auto 1fr 36px;gap:12px;align-items:center}
+.ecCaja header .tt{min-width:0}.ecCaja header small,.ecCaja header span{display:block;font-size:13px;color:var(--eb-tx2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ecCaja header b{display:block;font-size:20px;font-weight:600;margin:2px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ecCaja .x{width:36px;height:36px;border-radius:50%;border:1px solid var(--eb-line);background:var(--eb-s1);color:var(--eb-tx);display:grid;place-items:center;padding:0;cursor:pointer}.ecCaja .x svg{width:18px;height:18px}
+.ecCaja .res{margin:12px 0 0;font-size:15px;color:var(--eb-tx2)}.ecCaja .res b{color:var(--eb-tx)}
+.ecCaja .kp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.ecCaja .kp>div{background:var(--eb-s1);border:1px solid var(--eb-line);border-radius:12px;padding:12px}
+.ecCaja .kp small{display:block;font-size:12px;color:var(--eb-tx2)}.ecCaja .kp b{display:block;font-size:26px;font-weight:600;line-height:1.1;margin-top:4px}.ecCaja .kp span{display:block;font-size:12px;color:var(--eb-tx2);margin-top:2px}
+.ecCaja h3{margin:16px 0 8px;font-size:13px;font-weight:600;color:var(--eb-tx2);text-transform:none;letter-spacing:0}
+.ecCaja .fo{display:flex;gap:6px}
+.ecF{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:7px;font:600 13px/1 inherit;font-style:normal;border:1px solid var(--eb-line);color:var(--eb-tx)}
+.ecF.W{background:rgba(63,179,127,.18);border-color:rgba(63,179,127,.5)}.ecF.L{background:rgba(229,83,75,.16);border-color:rgba(229,83,75,.45)}.ecF.D{background:var(--eb-s2)}
+.ecCaja .go{list-style:none;margin:0;padding:0;background:var(--eb-s1);border:1px solid var(--eb-line);border-radius:12px}
+.ecCaja .go li{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-bottom:1px solid var(--eb-line);font-size:14px}.ecCaja .go li:last-child{border-bottom:0}
+.ecCaja .nd{color:var(--eb-tx2);font-size:14px}
+.ecCaja .pri,.ecCaja .sec{width:100%;height:46px;margin-top:10px;font-size:15px}.ecCaja .pri{margin-top:18px}
+.ecAviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147482000;background:var(--eb-tx);color:var(--eb-bg);padding:10px 16px;border-radius:10px;font:500 14px 'Barlow Semi Condensed',system-ui,sans-serif;max-width:calc(100vw - 32px)}
+
+/* --- paneles de etapa C (otras ligas, internacional, selección, cantera) --- */
+.ebPan .ebBody{max-width:900px;margin:0 auto;padding:16px 0 40px}
+.ecSl{display:block;margin:0 0 12px}.ecSl span{display:block;font-size:12px;color:var(--eb-tx2);margin-bottom:6px}
+.ecSl select{width:100%;height:44px;border-radius:10px;border:1px solid var(--eb-line);background:var(--eb-s1);color:var(--eb-tx);padding:0 12px;font:500 15px 'Barlow Semi Condensed',system-ui,sans-serif}
+.ecTabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--eb-line);margin:4px 0 12px}
+.ecTabs::-webkit-scrollbar{display:none}
+.ecTabs button{flex:none;height:40px;padding:0 12px;border:0;border-bottom:2px solid transparent;background:none;color:var(--eb-tx2);font:500 15px 'Barlow Semi Condensed',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.ecTabs button.on{color:var(--eb-tx);border-bottom-color:var(--eb-tx)}
+.ecNota{margin:0 2px 8px;font-size:13px;color:var(--eb-tx2)}
+.ebPan .tw{overflow-x:auto;background:var(--eb-s1);border:1px solid var(--eb-line);border-radius:var(--eb-r)}
+.ecNav{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}
+.ecNav b{font-size:15px;font-weight:600}
+.ecNav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--eb-line);background:var(--eb-s1);color:var(--eb-tx);display:grid;place-items:center;padding:0;cursor:pointer}
+.ecNav button[disabled]{opacity:.35;cursor:default}.ecNav .sig svg{transform:rotate(180deg)}
+.ecFxs{background:var(--eb-s1);border:1px solid var(--eb-line);border-radius:var(--eb-r)}
+.ecFx{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);align-items:center;gap:8px;padding:9px 10px;border-bottom:1px solid var(--eb-line);font-size:14px}
+.ecFx:last-child{border-bottom:0}.ecFx.yo{background:var(--eb-s2);font-weight:600}
+.ecFx span{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.ecFx .h{justify-content:flex-end;text-align:right}
+.ecFx .w{font-weight:600}
+.ecFx img,.ecFx .badge-wrap{width:20px!important;height:20px!important;flex:none}
+.ecFx b{text-align:center;font-weight:600}.ecFx b.p{color:var(--eb-tx2);font-weight:500}
+.ecRk{list-style:none;margin:0;padding:0;background:var(--eb-s1);border:1px solid var(--eb-line);border-radius:var(--eb-r)}
+.ecRk li{display:flex;align-items:center;gap:12px;padding:9px 12px;border-bottom:1px solid var(--eb-line)}.ecRk li:last-child{border-bottom:0}.ecRk li.yo{background:var(--eb-s2)}
+.ecRk i{width:20px;font-style:normal;color:var(--eb-tx2);font-size:13px}.ecRk span{flex:1;min-width:0}.ecRk b{display:block;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ecRk small{font-size:12px;color:var(--eb-tx2)}.ecRk em{font-style:normal;font-weight:600;font-size:15px}
+.ebPan .camp{display:flex;align-items:center;gap:12px;margin:0 0 12px}.ebPan .camp small{display:block;font-size:12px;color:var(--eb-tx2)}.ebPan .camp b{font-size:16px}
+.ecBtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;margin-top:12px;border-radius:10px;border:1px solid var(--eb-line);background:var(--eb-s1);color:var(--eb-tx);font:600 15px 'Barlow Semi Condensed',system-ui,sans-serif;cursor:pointer}
+.ecBtn.pri{background:var(--eb-acc);color:#17130a;border:0}
+.ecBtn svg{width:18px;height:18px}
+.ecLst{display:flex;flex-direction:column;gap:8px}
+.ecIt{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--eb-s1);border:1px solid var(--eb-line);border-radius:var(--eb-r);color:var(--eb-tx);text-align:left;width:100%;font:inherit;cursor:pointer}
+.ecIt .t{flex:1;min-width:0}.ecIt b{display:block;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ecIt small{display:block;font-size:13px;color:var(--eb-tx2);margin-top:2px}
+.ecIt .tag{flex:none;font-size:12px;font-weight:600;padding:4px 9px;border-radius:20px;border:1px solid var(--eb-line);color:var(--eb-tx2)}
+.ecIt .tag.ok{color:var(--eb-ok);border-color:currentColor}
+.ecFlag{font-size:20px;line-height:1;flex:none}
+.ecGrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:12px}
+.ecJug{display:grid;grid-template-columns:28px minmax(0,1fr) 42px 40px 34px;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--eb-line);font-size:14px}
+.ecJug:last-child{border-bottom:0}.ecJug .n{min-width:0}.ecJug .n b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ecJug .n small{display:block;font-size:12px;color:var(--eb-tx2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ecJug .ps{font-size:12px;color:var(--eb-tx2)}.ecJug .gr{font-weight:600;text-align:right}
+.ecJug .ck{width:28px;height:28px;border-radius:7px;border:1px solid var(--eb-tx2);background:transparent;display:grid;place-items:center;padding:0;color:transparent;cursor:pointer}
+.ecJug .ck.on{background:var(--eb-tx);border-color:var(--eb-tx);color:var(--eb-bg)}.ecJug .ck svg{width:16px;height:16px}
+.ecJug .ac{height:30px;padding:0 8px;border-radius:8px;border:1px solid var(--eb-line);background:var(--eb-s2);color:var(--eb-tx);font:500 12px 'Barlow Semi Condensed',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.ecBox{background:var(--eb-s1);border:1px solid var(--eb-line);border-radius:var(--eb-r)}
+.ecKpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:8px;margin:0 0 12px}
+.ecKpi>div{background:var(--eb-s1);border:1px solid var(--eb-line);border-radius:var(--eb-r);padding:12px}
+.ecKpi small{display:block;font-size:12px;color:var(--eb-tx2)}.ecKpi b{display:block;font-size:22px;font-weight:600;margin-top:4px}
+/* reserva y juveniles: acciones debajo del nombre en el celular */
+.ecJ2{grid-template-columns:minmax(0,1fr) 40px 36px 40px auto}
+.ecJ2.cab{font-size:12px;color:var(--eb-tx2)}
+.ecJ2 .pt{text-align:right}.ecJ2 .acs{display:flex;gap:6px;justify-content:flex-end}
+@media(max-width:600px){.ecJ2{grid-template-columns:minmax(0,1fr) 40px 36px 40px}.ecJ2 .acs{grid-column:1/-1;justify-content:flex-start}}
+.ecTabs.ecSub{border-bottom:0;gap:6px;margin-top:0}.ecTabs.ecSub button{height:34px;border:1px solid var(--eb-line);border-radius:17px;padding:0 12px;font-size:14px}.ecTabs.ecSub button.on{background:var(--eb-s2);border-color:var(--eb-tx2)}
+#m12L .ci.sl .lv{color:var(--eb-tx)}

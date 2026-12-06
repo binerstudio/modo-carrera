@@ -37,3 +37,5 @@ tests/out/tactica-*
 tools/__pycache__/
 tests/out/etapa-b/
 tests/out/etapa-b.json
+tests/out/etapa-c/
+tests/out/etapa-c.json

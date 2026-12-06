@@ -28,7 +28,7 @@ function getP(id){const d=buildDB();if(d.byId.has(id))return d.byId.get(id);retu
 function pool(){
  const d=buildDB(),sq=new Set(career.players.map(p=>mcNorm(p.name))),gone=career.mkt.gone;
  const base=d.list.filter(p=>!gone[p.id]&&p.club!==career.club&&!sq.has(p._n));
- const ex=(career.mkt.extra||[]).filter(p=>!gone[p.id]&&!sq.has(mcNorm(p.name)));ex.forEach(p=>{if(!p._n)p._n=mcNorm(p.name);if(!p.league)p.league=clubLeague(p.club)});
+ const ex=(career.mkt.extra||[]).filter(p=>!p.ced&&!gone[p.id]&&!sq.has(mcNorm(p.name)));ex.forEach(p=>{if(!p._n)p._n=mcNorm(p.name);if(!p.league)p.league=clubLeague(p.club)});
  return base.concat(ex)}
 window.ensureMarketData=function(){if(!career)return;if(!career.mkt)career.mkt={gone:{},extra:[]};if(!Array.isArray(career.marketDeals))career.marketDeals=[];if(!Array.isArray(career.transferHistory))career.transferHistory=[];career.players.forEach(p=>{if(typeof p.transferListed!=='boolean')p.transferListed=false})};
 /* ---- filtros ---- */

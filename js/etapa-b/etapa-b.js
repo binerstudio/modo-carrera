@@ -126,6 +126,8 @@ function menuClub(ancla) {
   m.innerHTML = `<div class="mh">${badge(c.club, 34)}<div><b>${esc(c.club)}</b><small>${esc(c.country)} · ${esc(c.manager || 'DT')}</small></div></div>
    <button role="menuitem" class="mi" data-k="dir" onclick="MCClub.directiva()"><span class="t"><b>Confianza de la directiva</b><small>${nivel(c.board)} · ${pos && c.round ? pos[0] + 'º en la liga' : 'Objetivos e historial'}</small></span><span class="v">${c.board}%</span>${IC.der}</button>
    <button role="menuitem" class="mi" data-k="fin" onclick="MCClub.finanzas()"><span class="t"><b>Finanzas</b><small>Ingresos, gastos y presupuestos</small></span><span class="v">${money(c.budget)}</span>${IC.der}</button>
+   ${window.MCCantera ? `<button role="menuitem" class="mi" data-k="can" onclick="MCClub.cerrarMenu();MCCantera.abrir()"><span class="t"><b>Reserva y juveniles</b><small>Reserva, cantera y cedidos</small></span><span class="v">${(c.academyPlayers || []).length + (c.reserva || []).length}</span>${IC.der}</button>` : ''}
+   ${window.MCInter ? `<button role="menuitem" class="mi" data-k="int" onclick="MCClub.cerrarMenu();MCInter.abrir()"><span class="t"><b>Internacional</b><small>${c.sel && c.sel.nat ? 'Seleccionador de ' + esc(c.sel.nat) : 'Selecciones y torneos'}</small></span>${IC.der}</button>` : ''}
    <button role="menuitem" class="mi sec" onclick="MCClub.cerrarMenu();go('dashboard')"><span class="t"><b>Ir a Mi Carrera</b></span>${IC.der}</button>`;
   document.body.appendChild(m);
   const w = m.getBoundingClientRect(); if (w.right > innerWidth - 8) m.style.left = Math.max(8, innerWidth - 8 - w.width) + 'px';
@@ -192,6 +194,9 @@ function archivar(c) {
     const tablas = []; if (mia) try { (cp.stages || []).filter(st => st.type === 'grp').forEach(st => (st.groups || []).forEach((g, gi) => { const t = window.mcGrpTable ? mcGrpTable(st, gi) : []; tablas.push({ n: st.swiss ? (st.name || 'Fase liga') : 'Grupo ' + String.fromCharCode(65 + gi), t: t.map(r => [r.name, r.pts, r.pj, r.gf, r.gc]) }) })) } catch (x) { }
     return mia ? { id: cp.id, name: cp.name, kind: cp.kind, champ: cp.champ || null, runner, final, tablas, mia: 1 } : { id: cp.id, name: cp.name, kind: cp.kind, champ: cp.champ || null, runner, final } });
   e.eb = { v: 1, gol: top(B.g, 10), asi: top(B.a, 10), comps };
+  /* 12.22: lo de temporadas ya archivadas no se vuelve a leer -> fuera de la partida (que no crezca sin fin) */
+  if (w.stats) Object.keys(w.stats).forEach(k => { if (+k < s) delete w.stats[k] });
+  if (Array.isArray(c.inbox) && c.inbox.length > 250) c.inbox.length = 250;
 }
 (function () { const o = window.mcSeasonEnd; if (typeof o !== 'function' || o.__eb) return; const w = function (c) { const r = o.apply(this, arguments); try { archivar(c) } catch (x) { console.warn('EB archivo', x) } return r }; w.__eb = 1; window.mcSeasonEnd = w })();
 

@@ -26,7 +26,7 @@ window.createMatch=function(){
  const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,grlO=avg(own.map(e=>effRating(e.p,e.g))),grlR=avg(riv.map(e=>e.r));
  const tacR=rivalTac(grlR-grlO+(venue==='a'?3:-3));
  match={home:career.club,away:opp,venue,tacR,grlO:Math.round(grlO),grlR:Math.round(grlR),
-  suspIds:career.players.filter(p=>p.suspended>0).map(p=>p.id),injIds:career.players.filter(p=>p.injury).map(p=>p.id),injNew:[],
+  suspIds:career.players.filter(p=>p.suspended>0).map(p=>p.id),convIds:career.players.filter(p=>p.conv).map(p=>p.id),injIds:career.players.filter(p=>p.injury).map(p=>p.id),injNew:[],
   phase:'pre',clock:{half:1,limit:45,base:0,x:0},extra:{},minute:0,lbl:'0',h:0,a:0,
   shotsH:0,shotsA:0,onH:0,onA:0,pos:50,cornersH:0,cornersA:0,foulsH:0,foulsA:0,yH:0,yA:0,rH:0,rA:0,offH:0,offA:0,xgH:0,xgA:0,savesH:0,savesA:0,
   events:[],done:false,moments:0,own,ownBench,riv,rivBench,ownPlayers:own.map(e=>e.p),rivalPlayers:riv,pst:{},subsOwn:0,subsRiv:0,autoSubs:false,
@@ -285,6 +285,7 @@ window.finishMatch=function(){
  const susp=new Set(m.suspIds||[]),inj=new Set(m.injIds||[]);
  career.players.forEach(p=>{
   if(susp.has(p.id)&&p.suspended>0){p.suspended--;if(!p.suspended)career.inbox.unshift(p.name+' cumplió su sanción y vuelve a estar disponible.')}
+  if(p.conv&&(m.convIds||[]).includes(p.id)){p.convN=(p.convN||1)-1;if(p.convN<=0){career.inbox.unshift(p.name+' volvió de la selección de '+p.conv+'.');delete p.conv;delete p.convN}}
   if(inj.has(p.id)&&p.injury){p.injWeeks=(p.injWeeks||1)-1;if(p.injWeeks<=0){p.injury=null;p.injWeeks=0;p.fitness=Math.min(75,p.fitness);career.inbox.unshift(p.name+' se recuperó de su lesión y vuelve a estar disponible.')}}});
  const fat=Math.max(0,((m.fxO&&m.fxO.fat)||0));
  career.players.forEach(p=>{const s=m.pst['o'+p.id];const played=!!(s&&(s.on||m.own.some(e=>e.p===p)));
@@ -299,7 +300,7 @@ window.finishMatch=function(){
  const out=career.players.slice(0,11).filter(p=>mcUnavailable(p)).map(p=>p.name);
  mcReplaceUnavailable();
  career.lastResult=scoreTxt(m);
- const baja=career.players.filter(p=>mcUnavailable(p)).map(p=>`${p.name} (${p.injury?p.injury.split(' · ')[0].toLowerCase():'suspendido'})`);
+ const baja=career.players.filter(p=>mcUnavailable(p)).map(p=>`${p.name} (${p.injury?p.injury.split(' · ')[0].toLowerCase():p.suspended?'suspendido':p.conv?'con la selección':'suspendido'})`);
  /* 12.7: resumen con identificador y minuto real (antes repetía "FINAL" con minuto 90 fijo) */
  const EVX=o=>{m.evSeq=(m.evSeq||0)+1;const L=m.events[m.events.length-1],mn=Math.max(m.clock.base+m.clock.x,L&&L.min||0);m.events.push(Object.assign({id:m.evSeq,lbl:L&&L.min>m.clock.base+m.clock.x?L.lbl:label(m),min:mn},o))};
  EVX({title:'📊 RESUMEN DEL PARTIDO',msg:`${scoreTxt(m)}. ${res==='W'?'Gran victoria.':res==='D'?'Reparto de puntos.':'Derrota. A trabajar.'}`,key:true});

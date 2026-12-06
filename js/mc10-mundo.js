@@ -47,13 +47,15 @@ function bump(){const w=W();w.mv=(w.mv||0)+1;IDX=null;try{mcClearGRL()}catch(e){
 window.mcMovePlayer=function(name,club){const w=W();w.moves[fold(name)]=club;bump()};
 /* plantel de un club: base + traspasos de la carrera, sin los que están en tu plantel, ordenado (XI 4-3-3, banco, reservas) */
 let IDX=null,IDXK='';
-function index(){const career=CAR();const k=(career?career.id+'|'+career.season+'|'+((career.world&&career.world.mv)||0)+'|'+(career.mkt&&career.mkt.extra?career.mkt.extra.length:0)+'|'+career.players.length+'|'+Object.keys(career.mkt&&career.mkt.gone||{}).length:'-');
+function index(){const career=CAR();const k=(career?career.id+'|'+career.season+'|'+((career.world&&career.world.mv)||0)+'|'+(career.mkt&&career.mkt.extra?career.mkt.extra.length:0)+'|'+career.players.length+'|'+Object.keys(career.mkt&&career.mkt.gone||{}).length+'|'+(career.reserva||[]).length+'|'+(career.academyPlayers||[]).length+'|'+(career.cedidos||[]).length:'-');
  if(IDX&&IDXK===k)return IDX;const d=window.mcDB();IDXK=k;IDX=new Map();
- const mine=new Set(career?career.players.map(p=>fold(p.name)):[]),gone=career&&career.mkt?career.mkt.gone||{}:{};
+ /* 12.22: los de tu reserva, juveniles y cedidos tampoco son de la IA (el cedido aparece en su club por mkt.extra) */
+ const mine=new Set(career?career.players.concat(career.reserva||[],career.academyPlayers||[],(career.cedidos||[]).map(x=>x.p)).map(p=>fold(p.name)):[]),gone=career&&career.mkt?career.mkt.gone||{}:{};
+ const mineX=new Set(career?career.players.concat(career.reserva||[],career.academyPlayers||[]).map(p=>fold(p.name)):[]);
  d.list.forEach(o=>{if(mine.has(o._n||fold(o.name)))return;if(gone[o.id]&&!(career&&career.world&&career.world.moves[o._n||fold(o.name)]))return;
   const mv=career&&career.world&&career.world.moves[o._n||fold(o.name)];const club=mv||o.club;
   let a=IDX.get(club);if(!a)IDX.set(club,a=[]);a.push([o.name,o.pos,o.rating,o.age,o.nat==='—'?null:o.nat,o.value,o.number])});
- if(career&&career.mkt)(career.mkt.extra||[]).forEach(x=>{if(!x||!x.club||mine.has(fold(x.name)))return;let a=IDX.get(x.club);if(!a)IDX.set(x.club,a=[]);if(!a.some(r=>fold(r[0])===fold(x.name)))a.push([x.name,x.pos,x.rating,x.age,x.nat,x.value,null])});
+ if(career&&career.mkt)(career.mkt.extra||[]).forEach(x=>{if(!x||!x.club||mineX.has(fold(x.name)))return;let a=IDX.get(x.club);if(!a)IDX.set(x.club,a=[]);if(!a.some(r=>fold(r[0])===fold(x.name)))a.push([x.name,x.pos,x.rating,x.age,x.nat,x.value,null])});
  IDX.forEach((a,c)=>IDX.set(c,orderXI(a)));return IDX}
 function orderXI(all){const g=p=>all.filter(x=>x[1]===p).sort((a,c)=>c[2]-a[2]);const need={POR:1,DEF:4,MED:3,DEL:3},xi=[],used=new Set();
  ['POR','DEF','MED','DEL'].forEach(k=>g(k).slice(0,need[k]).forEach(x=>{xi.push(x);used.add(x)}));
@@ -358,7 +360,9 @@ function ntPools(){const d=window.mcDB();const k=(career?career.id+'|'+career.se
  const all=d.list.map(o=>({name:o.name,pos:o.pos,rating:o.rating,age:o.age,club:o.club,nat:o.nat})).concat((career?career.players:[]).map(p=>({name:p.name,pos:p.pos,rating:p.rating,age:p.age,club:career.club,nat:p.nat,mine:true})));
  const seen=new Set();all.forEach(o=>{const k=fold(o.name);if(seen.has(k)||!o.nat||o.nat==='—')return;seen.add(k);(NT[o.nat]=NT[o.nat]||[]).push(o)});
  for(const n in NT)NT[n].sort((a,b)=>b.rating-a.rating);return NT}
-function ntSquad(nat){const p=(ntPools()[nat]||[]);const need={POR:3,DEF:9,MED:8,DEL:6},out=[];['POR','DEF','MED','DEL'].forEach(k=>p.filter(x=>x.pos===k).slice(0,need[k]).forEach(x=>out.push(x)));
+function ntSquad(nat){const p=(ntPools()[nat]||[]);
+ /* 12.22: si dirigís esta selección, la convocatoria es la tuya */
+ const S=career&&career.sel;if(S&&S.nat===nat&&Array.isArray(S.conv)&&S.conv.length>=11){const by=new Map(p.map(x=>[fold(x.name),x]));const l=S.conv.map(n=>by.get(fold(n))).filter(Boolean);if(l.length>=11)return l}const need={POR:3,DEF:9,MED:8,DEL:6},out=[];['POR','DEF','MED','DEL'].forEach(k=>p.filter(x=>x.pos===k).slice(0,need[k]).forEach(x=>out.push(x)));
  p.forEach(x=>{if(out.length<26&&!out.includes(x))out.push(x)});return out}
 window.mcNTSquad=ntSquad;
 function ntStrength(nat){const s=ntSquad(nat);const xi=orderXI(s.map(x=>[x.name,x.pos,x.rating])).slice(0,11);const n=xi.length;const base=n?xi.reduce((a,x)=>a+x[2],0)/n:45;return base-(11-n)*1.8}
@@ -373,6 +377,7 @@ function ntSim(a,b,R,ko){const st=ntState();const sa=ntStrength(a)+(st.pts[a]-10
  if(ko&&g[0]===g[1]){pen=[3+Math.round(R()*2),3+Math.round(R()*2)];if(pen[0]===pen[1])pen[R()<.5?0:1]++}
  const ea=1/(1+Math.pow(10,(st.pts[b]-st.pts[a])/400)),res=g[0]>g[1]?1:g[0]<g[1]?0:pen?(pen[0]>pen[1]?.75:.25):.5,K=ko?40:30;
  st.pts[a]=Math.round(st.pts[a]+K*(res-ea));st.pts[b]=Math.round(st.pts[b]-K*(res-ea));return{g,pen}}
+window.mcNTSim=ntSim;
 function ntRanking(conf){const st=ntState();return Object.keys(st.pts).filter(c=>!conf||MC10.confOf(c)===conf).sort((a,b)=>st.pts[b]-st.pts[a])}
 window.mcNTRanking=c=>career?ntRanking(c):[];
 /* torneos de selecciones según el año en que termina la temporada (adaptado: la clasificación sale del ranking) */
@@ -415,9 +420,11 @@ window.mcSeasonStart=function(c){const w=W();w.comps=null;ensureComps();w.fifa={
  if(!w.coachInit){Object.keys(CLUBS).forEach(cn=>{});w.coachInit=1}};
 window.mcAfterRound=function(c,L){const w=W();const tot=Math.max(L.total||0,L.rounds.length),frac=c.round/tot;
  if(!w.fifa||w.fifa.season!==c.season)w.fifa={season:c.season,done:[]};
- FIFA_DATES.forEach((f,i)=>{if(frac>=f&&!w.fifa.done.includes(i)){w.fifa.done.push(i);try{fifaWindow(i)}catch(e){console.error(e)}}});
+ /* 12.22 (Etapa C): las fechas FIFA y los torneos de selecciones los maneja js/etapa-c/internacional.js (formatos y calendarios reales) */
+ if(window.MCInter){try{MCInter.tick(c,frac)}catch(e){console.error('MCInter',e)}}
+ else FIFA_DATES.forEach((f,i)=>{if(frac>=f&&!w.fifa.done.includes(i)){w.fifa.done.push(i);try{fifaWindow(i)}catch(e){console.error(e)}}});
  /* Copa Asiática (enero): se juega a mitad de temporada */
- if(frac>=.5&&!w.fifa.mid){w.fifa.mid=1;const y=c.season+1;ntTournaments(y).filter(t=>t.id==='asia').forEach(t=>{const r=playNT({...t,year:y},rng(hash(t.name+c.id)));if(r){w.ntHist.unshift(r);c.inbox.unshift(`🌏 ${r.name}: campeón ${r.champ}.`)}})}
+ if(!window.MCInter&&frac>=.5&&!w.fifa.mid){w.fifa.mid=1;const y=c.season+1;ntTournaments(y).filter(t=>t.id==='asia').forEach(t=>{const r=playNT({...t,year:y},rng(hash(t.name+c.id)));if(r){w.ntHist.unshift(r);c.inbox.unshift(`🌏 ${r.name}: campeón ${r.champ}.`)}})}
  /* despidos de entrenadores en tu liga */
  if(frac>.3&&c.round%4===0){const t=window.mcTable(L);t.slice(-3).forEach(r=>{if(r.name!==c.club&&Math.random()<.18){const n=fire(r.name,'Malos resultados');if(n)c.inbox.unshift(`📰 ${r.name} despidió a su entrenador. Asume ${n.name}.`)}})}
  /* tu continuidad: la directiva pierde la paciencia */
@@ -431,7 +438,7 @@ window.mcSeasonEnd=function(c,L){const w=W(),s=c.season;
  const leagues={};Object.keys(CLUBS).forEach(cn=>{if(cn===c.country){leagues[cn]=L.champs.length?L.champs.map(x=>x.title+': '+x.name).join(' · '):t[0].name;return}const ft=finalTable(cn,s);if(ft[0])leagues[cn]=ft[0].name});
  const cups={},cont={};(w.comps&&w.comps.list||[]).forEach(cp=>{let g=0;while(!cp.champ&&g++<30){const st=cp.stages[cp.si];if(!st)break;tickComp(cp,true)}if(cp.kind==='cup')cups[cp.name]=cp.champ;else cont[cp.id]=cp.champ});
  /* torneos de selecciones al terminar la temporada */
- const y=s+1;const nts=[];ntTournaments(y).filter(t=>t.id!=='asia').forEach(t=>{const r=playNT({...t,year:y},rng(hash(t.name+c.id)));if(r){w.ntHist.unshift(r);nts.push(r)}});
+ const y=s+1;let nts=[];if(window.MCInter){try{nts=MCInter.finTemporada(c)||[]}catch(e){console.error('MCInter',e)}}else ntTournaments(y).filter(t=>t.id!=='asia').forEach(t=>{const r=playNT({...t,year:y},rng(hash(t.name+c.id)));if(r){w.ntHist.unshift(r);nts.push(r)}});
  const mineCalled=nts.map(r=>{const pl=c.players.filter(p=>r.teams.includes(p.nat)&&ntSquad(p.nat).some(x=>fold(x.name)===fold(p.name)));return pl.length?`${r.name}: ${pl.map(p=>p.name).join(', ')}`:''}).filter(Boolean);
  if(mineCalled.length)c.inbox.unshift('🌍 Tus jugadores en torneos de selecciones — '+mineCalled.join(' · '));
  nts.forEach(r=>c.inbox.unshift(`🏆 ${r.name}: campeón ${r.champ} (final ${r.final[2]}-${r.final[3]}${r.final[4]?' pen. '+r.final[4][0]+'-'+r.final[4][1]:''} ante ${r.runner}).`));

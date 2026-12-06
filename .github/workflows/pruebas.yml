@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    timeout-minutes: 85
+    timeout-minutes: 115
     env:
       A_MANO: ${{ github.event_name == 'workflow_dispatch' }}
     steps:
@@ -78,6 +78,8 @@ jobs:
         run: node tests/etapa-a.mjs http://localhost:8080/index.html 5
       - name: Etapa B · diseño profesional (inicio limpio, Mis títulos con datos reales, elegir equipo con buscador y filtros, ficha por pestañas, menú del club, temporadas pasadas, negociación simple, modo claro propio; 24 pantallas en celular y compu, oscuro y claro, con capturas)
         run: node tests/etapa-b.mjs http://localhost:8080/index.html
+      - name: Etapa C (calendario, otras ligas, internacional, selección, cantera, mercado vivo)
+        run: node tests/etapa-c.mjs http://localhost:8080/index.html
       - name: Etapa A · la táctica cambia los resultados del motor v3 (500 partidos por serie)
         run: node tests/tactica-resultados.mjs 500
       - name: Carrera guardada con la 12.2.2 se abre con esta versión y pasa al v3
@@ -126,6 +128,7 @@ jobs:
         run: |
           mkdir -p /tmp/cap && cp tests/out/*.png tests/out/*.json /tmp/cap/ 2>/dev/null || true
           cp -r tests/out/etapa-b /tmp/cap/ 2>/dev/null || true
+          cp -r tests/out/etapa-c /tmp/cap/ 2>/dev/null || true
           cd /tmp/cap && git init -q && git checkout -q -b capturas-ci
           git -c user.name=ci -c user.email=ci@local add -A && git -c user.name=ci -c user.email=ci@local commit -q -m "capturas ${{ github.ref_name }} ${{ github.sha }}" || exit 0
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" capturas-ci

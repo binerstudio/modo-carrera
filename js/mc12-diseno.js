@@ -197,7 +197,10 @@ function news(){const c=C();if(!c)return[];const out=[],add=o=>out.push(o);const
   add({cat:'fichajes',kick:inn?'Alta':loan?'Préstamo':'Baja',tone:inn||loan?'g':'r',title:inn?`${nm(x.name)} es nuevo jugador de ${c.club}`:loan?`${nm(x.name)} llega a préstamo`:`${nm(x.name)} deja ${c.club}`,text:d,club:c.club,icon:'swap',go:"setMarketTab('hist');go('market')"})});
  (c.marketDeals||[]).filter(d=>d.status==='PENDIENTE').slice(-4).reverse().forEach(d=>add({cat:'fichajes',kick:'Rumor',tone:'v',title:`Oferta sobre la mesa por ${nm(d.player)}`,text:String(d.detail||''),club:c.club,icon:'mail',go:"setMarketTab('deals');go('market')"}));
  (c.players||[]).filter(p=>p.transferListed).slice(0,3).forEach(p=>add({cat:'fichajes',kick:'Transferible',tone:'v',title:`${nm(p.name)} está en la lista de transferibles`,text:`${p.pos} · ${p.age} años · GRL ${p.rating} · valor ${money(p.value)}.`,club:c.club,icon:'tag',go:"setMarketTab('sell');go('market')"}));
- (w.aiMoves||[]).slice(-1).forEach(s=>(s.moves||[]).slice(0,5).forEach(m=>add({cat:'fichajes',kick:'Mercado mundial',tone:'v',title:`${nm(m[0])} pasa a ${m[2]}`,text:`Llega desde ${m[1]} por ${money(m[3])}.`,club:m[2],icon:'globe',go:"mc10World('moves')"})));
+ /* Etapa C: noticias del mercado de la IA (la ventana más reciente): resumen y los traspasos más importantes, primero los de tu liga */
+ (w.aiMoves||[]).slice(0,1).forEach(s=>{const tr=(s.moves||[]).filter(m=>m[4]==='traspaso'),T=s.tipos||{},mia=new Set((li&&li.L&&li.L.teams)||[]);
+  add({cat:'fichajes',kick:s.ventana==='invierno'?'Mercado de invierno':'Mercado de pases',tone:'v',title:`${T.traspaso||0} traspasos entre clubes${T.préstamo?` y ${T['préstamo']} préstamos`:''}`,text:s.debiles&&s.debiles.n?`${s.debiles.mejoran} de ${s.debiles.n} clubes reforzaron su puesto más débil.`:'Los clubes se reforzaron según sus necesidades.',icon:'globe',go:"mc10World('moves')"});
+  tr.slice().sort((a,b)=>(mia.has(b[2])||mia.has(b[1]))-(mia.has(a[2])||mia.has(a[1]))||b[3]-a[3]).slice(0,8).forEach(m=>add({cat:'fichajes',kick:mia.has(m[2])||mia.has(m[1])?'Tu liga':'Mercado mundial',tone:'v',title:`${nm(m[0])} pasa a ${m[2]}`,text:`Llega desde ${m[1]} por ${money(m[3])}${m[5]==='cl'?' (pagó la cláusula)':m[5]==='sob'?' (le sobraba a su club)':''}.`,club:m[2],icon:'swap',go:"mc10World('moves')"}))});
  M.userComps().forEach(k=>{const st=k.stages[k.si]||k.stages[k.stages.length-1];
   if(k.champ)add({cat:'comp',kick:k.name,title:`${k.champ} es campeón de ${k.name}`,text:k.champ===c.club?'¡El título es tuyo!':'El torneo ya tiene dueño.',club:k.champ,icon:'trophy',go:"MC12.leagueTab('cup')"});
   else add({cat:'comp',kick:k.kind==='cup'?'Copa nacional':'Internacional',title:`${c.club} compite en ${k.name}`,text:`Instancia actual: ${st?st.name:'—'}. Participan ${k.teams.length} equipos.`,club:c.club,icon:'trophy',go:"MC12.leagueTab('cup')"})});
@@ -818,7 +821,7 @@ const segGet=()=>{try{return JSON.parse(localStorage.getItem(segKey())||'[]')}ca
 const F={name:'',pos:'',lg:'',a0:16,a1:40,g0:40,g1:99,val:'',tl:false,free:false,sort:'value',n:40,sel:null};
 let RES=null;
 function pool(){const c=C();let L=[];try{L=mcDB().list}catch(e){}const sq=new Set(c.players.map(p=>p.name)),gone=(c.mkt&&c.mkt.gone)||{};
- return L.filter(p=>p.club!==c.club&&!gone[p.id]&&!sq.has(p.name)).concat((c.mkt&&c.mkt.extra)||[])}
+ return L.filter(p=>p.club!==c.club&&!gone[p.id]&&!sq.has(p.name)).concat(((c.mkt&&c.mkt.extra)||[]).filter(x=>!x.ced))}
 function fold(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()}
 function search(){const q=fold(F.name).trim(),VM={'1':[0,1],'5':[0,5],'20':[0,20],'50':[0,50],'51':[50,1e9]}[F.val];
  RES=pool().filter(p=>(!q||fold(p.name).includes(q)||fold(p.club).includes(q))&&(!F.pos||p.pos===F.pos)&&(!F.lg||p.league===F.lg)&&p.age>=F.a0&&p.age<=F.a1&&p.rating>=F.g0&&p.rating<=F.g1&&(!VM||(p.value>=VM[0]&&p.value<=VM[1]))&&(!F.tl||p.listed)&&(!F.free||p.free));
@@ -884,6 +887,7 @@ function events(){const c=C();if(!c)return[];const ev=[];const LN=lgName(c.count
   else (st.fx||[]).forEach(f=>{if(f.h!==c.club&&f.a!==c.club)return;if(at[f.md]==null)return;const isH=f.h===c.club,pl=f.gh!=null;
    const o={d:roundDate(c,at[f.md],true),key:k.id||k.name,comp:k.name,sub:st.name,opp:isH?f.a:f.h,home:isH,played:pl};if(pl){o.gf=isH?f.gh:f.ga;o.ga=isH?f.ga:f.gh;o.res=o.gf>o.ga?'W':o.gf<o.ga?'L':'D'}ev.push(o)})})});
  return ev.sort((a,b)=>a.d-b.d)}
+M.calEvents=events;
 const LS={res:false,round:null,mo:null,off:{}};
 function lgView(){let v='table';try{v=leagueView}catch(e){}return LS.res&&v==='table'?'results':v}
 M.lg=function(t){if(!C()){go('newcareer');return}LS.res=t==='results';if(t==='results')t='table';try{go('league');const el=[...document.querySelectorAll('#league .tabs button')].find(b=>(b.getAttribute('onclick')||'').includes("'"+t+"'"))||document.createElement('i');leagueTab(t,el)}catch(e){warn('lg',e)}};
@@ -891,7 +895,7 @@ M.leagueTab=M.lg;
 function lgHeader(c,v){const LN=String(lgName(c.country)),sp=LN.split(' ');const a=String(c.country||'').split(' · ')[0],b=LN;
  const T=[['dash','home','Resumen',"go('dashboard')"],['table','list','Tabla de Liga',"MC12.lg('table')"],['results','res','Resultados',"MC12.lg('results')"],['calendar','cal','Calendario',"MC12.lg('calendar')"],['scorers','bars','Estadísticas',"MC12.lg('scorers')"],['cup','trophyo','Copas',"MC12.lg('cup')"]];
  return `<div class="hdr"><button class="bk" onclick="go('dashboard')" title="Volver">${sv('back')}</button><div class="clb"><span class="lgi">${sv('trophy')}</span><div><small>${esc(a)}</small><b>${esc(b||c.country)}</b></div></div>${LOGO}<button class="sea" onclick="MCTemporadas.abrir()" aria-haspopup="dialog">Temporada ${c.season}-${String(c.season+1).slice(-2)} ${sv('chev')}</button></div>
- <div class="tt">${T.map(t=>`<button class="${t[0]===v?'on':''}" onclick="${t[3]}">${sv(t[1],'ti')}${t[2]}</button>`).join('')}</div>`}
+ <div class="tt">${T.map(t=>`<button class="${t[0]===v?'on':''}" onclick="${t[3]}">${sv(t[1],'ti')}${t[2]}</button>`).join('')}</div>${window.MCOtras?`<div class="ecOtl"><button onclick="MCOtras.abrir()">${sv('trophyo','ti')}Otras ligas y competiciones</button>${window.MCInter?`<button onclick="MCInter.abrir()">${sv('trophy','ti')}Internacional</button>`:''}</div>`:''}`}
 function zones(){const z={};document.querySelectorAll('#leagueContent table tr').forEach(tr=>{const n=tr.querySelector('td.cl');if(!n)return;const name=n.textContent.trim();if(/mc10-z-rel/.test(tr.className))z[name]='rel';else if(/mc10-z-po|mc10-z-cl/.test(tr.className))z[name]='po'});return z}
 function nextCard(c,title,btn){const cur=M.current();if(!cur||!cur.home)return `<div class="pn nc"><h3>${title}</h3><p class="em">No hay partidos pendientes.</p></div>`;
  const ev=events().find(e=>!e.played);const d=ev?ev.d:null;
@@ -916,15 +920,16 @@ function calHTML(c){const all=events();if(!all.length)return '';
  if(LS.mo==null){const b=(nx||all[all.length-1]).d;LS.mo=b.getFullYear()*12+b.getMonth()}
  const y=Math.floor(LS.mo/12),mo=LS.mo%12;const inM=ev.filter(e=>e.d.getFullYear()===y&&e.d.getMonth()===mo);const by={};inM.forEach(e=>{(by[e.d.getDate()]=by[e.d.getDate()]||[]).push(e)});
  const abbr=s=>String(s).split(' ').filter(w=>w.length>2||/^[A-Z]/.test(w)).map(w=>w[0]).join('').toUpperCase().slice(0,4);
- const list=inM.map(e=>`<div class="ci${e===nx?' nx':''}"><b class="dd">${DIA[e.d.getDay()]} ${String(e.d.getDate()).padStart(2,'0')}</b><span class="cp"><small>${esc(e.key==='liga'?abbr(e.comp):short(e.comp))}</small>${esc(e.sub)}</span>${badge(e.opp,34)}<b class="op">${esc(e.opp)}</b><span class="lv">${sv(e.home?'home':'plane')}${e.home?'L':'V'}</span><span class="rs ${e.played?e.res:''}">${e.played?e.gf+' - '+e.ga:'- - -'}</span>${e.played?sv('check','ok'):'<span class="ok"></span>'}</div>`).join('')||'<p class="em">No hay partidos este mes.</p>';
+ const CC=window.MCCal,ix=e=>all.indexOf(e);
+ const list=inM.map(e=>`<div class="ci${e===nx?' nx':''}${CC&&CC.marcada(ix(e))?' sl':''}"${CC?` role="button" tabindex="0" onclick="MCCal.rival(${ix(e)})"`:''}><b class="dd">${DIA[e.d.getDay()]} ${String(e.d.getDate()).padStart(2,'0')}</b><span class="cp"><small>${esc(e.key==='liga'?abbr(e.comp):short(e.comp))}</small>${esc(e.sub)}</span>${badge(e.opp,34)}<b class="op">${esc(e.opp)}</b><span class="lv">${sv(e.home?'home':'plane')}${e.home?'L':'V'}</span><span class="rs ${e.played?e.res:''}">${e.played?e.gf+' - '+e.ga:'- - -'}</span>${e.played?sv('check','ok'):CC?`<button class="ok sb${CC.marcada(ix(e))?' on':''}" onclick="event.stopPropagation();MCCal.sel(${ix(e)})" aria-label="Marcar hasta esta fecha" aria-pressed="${CC.marcada(ix(e))}">${sv('check')}</button>`:'<span class="ok"></span>'}</div>`).join('')||'<p class="em">No hay partidos este mes.</p>';
  const first=new Date(y,mo,1),lead=(first.getDay()+6)%7,days=new Date(y,mo+1,0).getDate(),prevDays=new Date(y,mo,0).getDate();let cells='';
  ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'].forEach(d=>cells+=`<div class="dn">${d}</div>`);
  for(let i=lead;i>0;i--)cells+=`<div class="d o">${prevDays-i+1}</div>`;
  for(let d=1;d<=days;d++){const E=by[d];if(!E){cells+=`<div class="d">${d}</div>`;continue}const e=E[0];
-  cells+=`<div class="d m ${e.played?e.res:''}${e===nx?' nx':''}${e.key!=='liga'?' cup':''}" title="${esc(E.map(x=>x.comp+' · '+x.sub+' · '+(x.home?'vs ':'en ')+x.opp).join(' | '))}"><span>${d}</span>${badge(e.opp,26)}</div>`}
+  cells+=`<div class="d m ${e.played?e.res:''}${e===nx?' nx':''}${e.key!=='liga'?' cup':''}${CC&&CC.marcada(ix(e))?' sl':''}"${CC?` role="button" tabindex="0" onclick="MCCal.rival(${ix(e)})"`:''} title="${esc(E.map(x=>x.comp+' · '+x.sub+' · '+(x.home?'vs ':'en ')+x.opp).join(' | '))}"><span>${d}</span>${badge(e.opp,26)}</div>`}
  const tot=lead+days;for(let i=1;(tot+i-1)%7!==0||i===1;i++){if((tot+i-1)%7===0&&i>1)break;cells+=`<div class="d o">${i}</div>`;if(i>6)break}
  const comps=keys.map(([k,n])=>`<label class="cm"><input type="checkbox" ${LS.off[k]?'':'checked'} onchange="MC12.lgComp(${M.q(k)},!this.checked)"><span class="cbx">${sv('check')}</span><span class="ic">${sv(k==='liga'?'trophy':'trophyo')}</span>${esc(n)}</label>`).join('');
- return `<div class="g2 cal"><div class="cl1"><div class="pn ct"><div class="th2">${sv('cal','tc')}<b>Calendario de la Temporada</b></div><div class="mn"><button onclick="MC12.lgMo(-1)">${sv('left')}</button><b>${MES[mo]} ${y}</b><button onclick="MC12.lgMo(1)">${sv('right')}</button></div>${list}</div>
+ return `<div class="g2 cal"><div class="cl1"><div class="pn ct"><div class="th2">${sv('cal','tc')}<b>Calendario de la Temporada</b></div>${CC?CC.barra()||'<p class="ecAy">Tocá un partido para ver al rival. Marcá varias fechas para simularlas de una.</p>':''}<div class="mn"><button onclick="MC12.lgMo(-1)">${sv('left')}</button><b>${MES[mo]} ${y}</b><button onclick="MC12.lgMo(1)">${sv('right')}</button></div>${list}</div>
   <div class="pn gr"><div class="mn2"><button onclick="MC12.lgMo(-1)">${sv('left')}</button><b>${MES[mo]} ${y}</b><button onclick="MC12.lgMo(1)">${sv('right')}</button></div><div class="grid">${cells}</div></div></div>
   <div class="sd">${nextCard(c,'Próximo Partido',true)}<div class="pn cs"><h3>${sv('trophy','tc')}Competencias</h3>${comps}</div></div></div>`}
 M.lgMo=d=>{LS.mo+=d;leagueRender()};M.lgComp=(k,off)=>{LS.off[k]=off;leagueRender()};
@@ -1019,7 +1024,7 @@ function squadBuild(){if(M.sq2&&SQ==='xi')return M.sq2();const c=C(),s=$('squad'
  else main=`<div class="pn xi"><div class="ph">${sv('field','hi')}<b class="it">Equipo Titular</b><div class="fs"><select onchange="setFormation(this.value)">${FORMS.map(f=>`<option value="${f}"${f===c.formation?' selected':''}>${f} ${esc(c.style||'')}</option>`).join('')}</select>${sv('chev')}</div></div>
   <div class="pt"><div class="pb"><i class="l o"></i><i class="l h"></i><i class="l c"></i><i class="l a"></i><i class="l b"></i></div>${lineupPitch(c)}</div><p class="hint">Tocá un jugador para cambiarlo de lugar o reemplazarlo. Los cambios avisan si alguien juega fuera de su posición.</p></div>`;
  box.innerHTML=`<div class="w">${hdr(c,TOP,SQ==='list'?'plantel':'xi')}<div class="g2">${main}${side}</div>
- <div class="bt">${[['xi','field','Equipo Titular',"MC12.sqView('xi')"],['list','people','Plantel Completo',"MC12.sqView('list')"],['f','form','Formaciones',"go('tactics')"],['ins','tactic','Instrucciones',"go('tactics');setTimeout(()=>{const e=document.querySelector('#m12T .ins');e&&e.scrollIntoView({behavior:'smooth'})},80)"],['auto','magic','Alinear mejor once',"autoLineup();MC12.sqView('xi')"]].map(t=>`<button class="${t[0]===SQ?'on':''}" onclick="${t[3]}">${sv(t[1],'ti')}${t[2]}</button>`).join('')}</div></div>`;
+ <div class="bt">${[['xi','field','Equipo Titular',"MC12.sqView('xi')"],['list','people','Plantel Completo',"MC12.sqView('list')"],['f','form','Formaciones',"go('tactics')"],['ins','tactic','Instrucciones',"go('tactics');setTimeout(()=>{const e=document.querySelector('#m12T .ins');e&&e.scrollIntoView({behavior:'smooth'})},80)"],['auto','magic','Alinear mejor once',"autoLineup();MC12.sqView('xi')"]].concat(window.MCCantera?[['can','people','Reserva y juveniles',"MCCantera.abrir()"]]:[]).map(t=>`<button class="${t[0]===SQ?'on':''}" onclick="${t[3]}">${sv(t[1],'ti')}${t[2]}</button>`).join('')}</div></div>`;
  icons(box)}
 M.sqView=v=>{if(!C()){go('newcareer');return}SQ=v||'xi';go('squad');squadBuild();window.scrollTo(0,0)};M.sqMode=()=>SQ;
 
@@ -1163,7 +1168,7 @@ const budget=c=>`<div class="bud1" onclick="go('board')" title="Finanzas">${sv('
 const K={tab:'buy',q:'',pos:'',club:'',nat:'',lg:'',a0:15,a1:45,g0:40,val:'',tl:false,free:false,sort:'value',chip:'all',filters:false,n:30};
 let RES=null,NATS=null,LGS=null;
 function pool(){const c=C();let L=[];try{L=mcDB().list}catch(e){}const sq=new Set(c.players.map(p=>p.name)),gone=(c.mkt&&c.mkt.gone)||{};
- return L.filter(p=>p.club!==c.club&&!gone[p.id]&&!sq.has(p.name)).concat((c.mkt&&c.mkt.extra)||[])}
+ return L.filter(p=>p.club!==c.club&&!gone[p.id]&&!sq.has(p.name)).concat(((c.mkt&&c.mkt.extra)||[]).filter(x=>!x.ced))}
 function run(){const q=fold(K.q).trim(),qc=fold(K.club).trim(),VM={'1':[0,1],'5':[0,5],'20':[0,20],'50':[0,50],'51':[50,1e9]}[K.val];
  RES=pool().filter(p=>(!q||fold(p.name).includes(q))&&(!qc||fold(p.club).includes(qc))&&(!K.pos||p.pos===K.pos)&&(!K.nat||p.nat===K.nat)&&(!K.lg||p.league===K.lg)&&p.age>=K.a0&&p.age<=K.a1&&p.rating>=K.g0&&(!VM||(p.value>=VM[0]&&p.value<=VM[1]))&&(!K.tl||p.listed)&&(!K.free||p.free));
  const S={value:(a,b)=>b.value-a.value||b.rating-a.rating,rating:(a,b)=>b.rating-a.rating||b.value-a.value,young:(a,b)=>a.age-b.age||b.rating-a.rating,pot:(a,b)=>(b.potential||0)-(a.potential||0)||b.rating-a.rating,cheap:(a,b)=>a.value-b.value||b.rating-a.rating}[K.sort];RES.sort(S)}

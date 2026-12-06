@@ -115,14 +115,14 @@ window.effRating=(p,slot)=>Math.max(30,p.rating-posPenalty(p.pos,slot));
 window.xiEff=function(){const g=slotGroups(career.formation);return career.players.slice(0,11).map((p,i)=>effRating(p,g[i]))};
 window.avgRating=function(){if(!career||!career.players.length)return 0;const e=xiEff();return Math.round(e.reduce((a,b)=>a+b,0)/e.length)};
 window.slotLabel=function(i){const c=positions(career.formation)[i]||[50,50],g=slotGroups(career.formation)[i];return slotPos({pos:g},c)};
-const unavailable=p=>!!(p.injury||p.suspended);window.mcUnavailable=unavailable;
+const unavailable=p=>!!(p.injury||p.suspended||p.conv);/* 12.22: p.conv = convocado por su selección (se pierde el próximo partido) */window.mcUnavailable=unavailable;
 function check(){const n=career.players.length,s=new Set(career.players.map(p=>p.id));return s.size===n}
 function rebuild(arr){if(arr.length!==career.players.length||new Set(arr.map(p=>p.id)).size!==arr.length)return false;career.players=arr;return true}
 window.lineupSwap=function(i,j){const a=career.players;if(i===j||!a[i]||!a[j])return false;const b=a.slice();[b[i],b[j]]=[b[j],b[i]];if(!rebuild(b))return false;save();return true};
 /* advertencias al colocar jugadores */
 function warnFor(p,slotIdx,zone){const w=[];if(zone!=='xi')return w;const sg=slotGroups(career.formation)[slotIdx];
  if(p.pos!==sg){const pen=posPenalty(p.pos,sg);w.push(`${p.name} es ${p.pos} y jugará de ${sg} (${slotLabel(slotIdx)}): pierde ${pen} puntos de valoración.`)}
- if(p.injury)w.push(`${p.name} está lesionado (${p.injury}).`);if(p.suspended)w.push(`${p.name} está suspendido.`);return w}
+ if(p.injury)w.push(`${p.name} está lesionado (${p.injury}).`);if(p.suspended)w.push(`${p.name} está suspendido.`);if(p.conv)w.push(`${p.name} está con la selección de ${p.conv}.`);return w}
 window.mcTrySwap=function(i,j,fromModal){
  const a=career.players,p=a[i],q=a[j];if(!p||!q||i===j)return;
  /* 6.3: un lesionado o suspendido NO puede entrar al once titular */
