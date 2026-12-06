@@ -65,7 +65,7 @@ const imagenes = pg => pg.evaluate(() => { const mk = (w, h, col, tipo) => { con
   await page.screenshot({ path: DIR + '390-oscuro-conferencia.png' });
   /* se responde tocando los botones: confiado, desafiante, confiado */
   out.prensa.antes = await page.evaluate(() => ({ moral: MCPrensa.moral(career), dir: career.board, afi: MCPrensa.estado().afi }));
-  for (const [i, j] of [[0, 0], [1, 2], [2, 0]]) await page.click(`#mdPrensa .mdPrQ:nth-of-type(${i + 2}) .mdPrOp button:nth-child(${j + 1})`).catch(async () => { await page.evaluate(([a, b]) => MCPrensa._elegir(a, b), [i, j]) });
+  for (const [i, j] of [[0, 0], [1, 2], [2, 0]]) await page.click(`#mdPrensa .mdPrQ:nth-of-type(${i + 1}) .mdPrOp button:nth-child(${j + 1})`).catch(async () => { await page.evaluate(([a, b]) => MCPrensa._elegir(a, b), [i, j]) });
   await page.click('#mdPrensa .mdPrAcc .pri');
   out.prensa.despues = await page.evaluate(() => ({ moral: MCPrensa.moral(career), dir: career.board, afi: MCPrensa.estado().afi, hist: MCPrensa.estado().h.slice(-1)[0], noticia: MCNoticias.todas().filter(x => x.kick === 'Conferencia de prensa').map(x => x.tit), promesa: !!MCPrensa.estado().promesa }));
   ok(out.prensa.despues.moral !== out.prensa.antes.moral, '5: la conferencia no cambió la moral: ' + JSON.stringify(out.prensa));
