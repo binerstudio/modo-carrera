@@ -205,9 +205,10 @@ function otroPanel(menos) { for (const n of document.body.children) { if (n.id =
 window.mdOtroPanel = otroPanel;
 function avisar() {
   if (!cola.length || enPartido() || document.getElementById('ndAviso')) return;
-  if (otroPanel()) { setTimeout(avisar, 2000); return } const it = cola.shift(), v = vista(it); if (!v) return;
+  if (otroPanel()) { setTimeout(avisar, 2000); return }
+  if (cola.length > 2) cola.splice(0, cola.length - 2);   /* de una tanda se muestran las 2 últimas */ const it = cola.shift(), v = vista(it); if (!v) return;
   const d = document.createElement('div'); d.id = 'ndAviso'; d.className = 'ndAviso'; d.setAttribute('role', 'status');
-  d.innerHTML = `<span class="ndK">${esc(v.kick)}</span><b>${esc(v.tit)}</b>`; d.onclick = () => { d.remove(); go('news'); setTimeout(() => ver(v.id), 50) };
+  d.innerHTML = `<span class="ndK">${esc(v.kick)}</span><b>${esc(v.tit)}</b>`;   /* solo informa: no toma los toques (la nota completa está en el diario) */
   document.body.appendChild(d); requestAnimationFrame(() => d.classList.add('in'));
   setTimeout(() => { d.classList.remove('in'); setTimeout(() => { d.remove(); if (cola.length) avisar() }, 260) }, 3800) }
 

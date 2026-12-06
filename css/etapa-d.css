@@ -174,3 +174,7 @@ html.md-sinanim *,html.md-sinanim *::before,html.md-sinanim *::after{animation:n
 
 /* modo claro: la opción activa del menú lateral se leía casi blanca (venía de antes) */
 html.mc-claro .m12-nl.active,html.mc-claro .m12-nl.active *{color:var(--eb-tx,#191c25)!important;-webkit-text-fill-color:var(--eb-tx,#191c25)!important}
+
+/* el aviso de noticias va debajo de la barra de arriba y no toma los toques */
+.ndAviso{top:calc(76px + env(safe-area-inset-top,0px))!important;pointer-events:none!important;cursor:default!important}
+.mdFlash{top:calc(76px + env(safe-area-inset-top,0px));pointer-events:none}
