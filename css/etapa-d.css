@@ -171,3 +171,6 @@ header .mdGem b{color:var(--eb-tx)!important;-webkit-text-fill-color:var(--eb-tx
 @keyframes mdFade{from{opacity:0}to{opacity:1}}
 /* sin animaciones (Configuración, celulares lentos o "reducir movimiento") */
 html.md-sinanim *,html.md-sinanim *::before,html.md-sinanim *::after{animation:none!important;transition:none!important}
+
+/* modo claro: la opción activa del menú lateral se leía casi blanca (venía de antes) */
+html.mc-claro .m12-nl.active,html.mc-claro .m12-nl.active *{color:var(--eb-tx,#191c25)!important;-webkit-text-fill-color:var(--eb-tx,#191c25)!important}

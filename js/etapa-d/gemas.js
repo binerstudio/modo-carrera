@@ -104,7 +104,7 @@ function abrir(tab) {
   const T = [['tienda', 'Tienda'], ['gratis', 'Gratis'], ['usos', 'Usos'], ['historial', 'Historial']];
   let body = '';
   if (V.tab === 'tienda') body = `<div class="mdLst">${PACKS.map(p => `<div class="mdIt"><span class="mdGi">${IC.gema}</span><div class="t"><b>${p[0].toLocaleString('es-AR')} gemas</b><small>USD ${p[1]}</small></div><button type="button" class="sec" disabled>Próximamente</button></div>`).join('')}
-    <div class="mdIt"><span class="mdGi"></span><div class="t"><b>Quitar anuncios</b><small>Pago único · USD 2,99</small></div><button type="button" class="sec" disabled>Próximamente</button></div></div>
+    <div class="mdIt"><span class="mdGi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 20L20 4"/></svg></span><div class="t"><b>Quitar anuncios</b><small>Pago único · USD 2,99</small></div><button type="button" class="sec" disabled>Próximamente</button></div></div>
     <p class="mdNota">Todavía no hay compras con dinero real. Las gemas se consiguen gratis con videos y logros.</p>`;
   else if (V.tab === 'gratis') { const v = videosHoy(), G = window.MCDatos ? MCDatos.lista().filter(l => l.fecha) : [], cob = new Set(logrosCobrados());
     body = `<div class="mdLst"><div class="mdIt"><span class="mdGi">${IC.play}</span><div class="t"><b>Video con premio · +${VIDEO}</b><small>${v}/${VLIM} hoy</small></div><button type="button" class="pri" data-pri ${v >= VLIM ? 'disabled' : ''} onclick="MCGemas._video()">Ver video</button></div></div>
