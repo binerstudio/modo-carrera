@@ -138,8 +138,7 @@ function revisar(o) {
     if (nuevos.length && !(o && o.silencio)) {
       const ns = nuevos.map(id => (info(id) || {}).nombre).filter(Boolean);
       const t = primera && ns.length > 2 ? `🏆 ${ns.length} logros desbloqueados con lo que ya jugaste` : ns.length > 2 ? `🏆 ${ns.length} logros nuevos: ${ns.slice(0, 2).join(', ')}…` : ns.map(n => '🏆 Logro desbloqueado: ' + n).join(' · ');
-      let anim = false; try { anim = !!(window.MC_LOGRO_ANIM && !primera && MC_LOGRO_ANIM(nuevos, ns)) } catch (e) { }   /* Etapa D: animación corta del logro */
-      if (!anim) cartel(t); oyentes.forEach(f => { try { f(nuevos) } catch (e) { } })
+      cartel(t); oyentes.forEach(f => { try { f(nuevos) } catch (e) { } })
     }
     return nuevos;
   } finally { revisando = false }

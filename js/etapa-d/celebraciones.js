@@ -107,9 +107,7 @@ function corta(kick, txt, ic, club, key) {
   const c = C(); if (key && c) { const E = estado(c); if (E.k.includes(key)) return false; E.k.push(key) }
   cola.push(['flash', { kick, txt, ic: ic || IC.estrella, club }]); siguiente(); return true }
 
-/* logro nuevo: la animación corta reemplaza al cartelito (ver js/cuenta/datos.js) */
-window.MC_LOGRO_ANIM = (ids, nombres) => { if (!nombres || !nombres.length) return false;
-  if (nombres.length > 2) corta('Logros nuevos', `${nombres.length} logros desbloqueados`, IC.estrella); else nombres.forEach(n => corta('Logro desbloqueado', n, IC.estrella)); return true };
+/* logro nuevo: el cartel de logros de siempre (js/cuenta/datos.js) entra con la animación corta (ver css/etapa-d.css) */
 
 /* ascenso (divisiones) y clasificación a copas internacionales, con los datos de la partida */
 function revisarTemporada() {
