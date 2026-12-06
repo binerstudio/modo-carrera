@@ -184,7 +184,10 @@ window.mcSeasonEnd=function(c,L){if(oEnd)oEnd.apply(this,arguments);
   const mine=res.mov.find(m=>m[0]===c.club);
   apply(c,s+1);
   const code=codeOfClub(res.mem,c.club);if(code){const key=R.code2key[code];if(key!==c.country){c.country=key;c.league=null}}
-  const w=c.world;w.dvLog=w.dvLog||[];w.dvLog.unshift({s,n:res.mov.length,mine:mine?[mine[1],mine[2],mine[3]]:null});if(w.dvLog.length>6)w.dvLog.length=6;
+  const w=c.world;w.dvLog=w.dvLog||[];w.dvLog.unshift({s,n:res.mov.length,mine:mine?[mine[1],mine[2],mine[3]]:null});
+  /* Etapa D (noticias): si subiste o bajaste y los movimientos de tu país, con nombres */
+  try{if(mine){w.dvLog[0].sube=R.nivel(mine[2])<R.nivel(mine[1])?1:0;w.dvLog[0].nom=R.divs[mine[2]]?R.divs[mine[2]].n:leagueName(R.code2key[mine[2]])}
+   const pz=R.paisDe(c.country);w.dvLog[0].pais=pz;w.dvLog[0].ot=res.mov.filter(m=>m[0]!==c.club&&(R.divs[m[1]]&&R.divs[m[1]].p===pz||R.tops[m[1]]&&R.tops[m[1]]===pz)).slice(0,10).map(m=>[m[0],R.nivel(m[2])<R.nivel(m[1])?1:0,R.divs[m[2]]?R.divs[m[2]].n:LEAGUES[R.code2key[m[2]]].nombre])}catch(e){}if(w.dvLog.length>6)w.dvLog.length=6;
   if(mine){const up=R.nivel(mine[2])<R.nivel(mine[1]);c.inbox.unshift(`${up?'⬆️ ¡ASCENSO!':'⬇️ Descenso.'} ${c.club} jugará la temporada ${s+1}/${String(s+2).slice(-2)} en ${leagueName(R.code2key[mine[2]])} (${mine[3]}).`);
    c.board=clamp((c.board||60)+(up?12:-10),5,99)}
   const pais=R.paisDe(c.country);const otros=res.mov.filter(m=>m[0]!==c.club&&R.divs[m[1]]&&R.divs[m[1]].p===pais||R.tops[m[1]]&&R.tops[m[1]]===pais&&m[0]!==c.club);

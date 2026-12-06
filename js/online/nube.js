@@ -216,6 +216,14 @@ async function ajustesNube() { const r = await rest('cuenta_ajustes', 'select=aj
 async function guardarAjustesNube(a) { await rest('cuenta_ajustes', 'on_conflict=usuario', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates' }, body: JSON.stringify({ usuario: ses.user.id, ajustes: a, actualizado: new Date().toISOString() }) }); return true }
 async function logrosNube() { return rest('logros', 'select=logro,fecha') }
 async function subirLogros(L) { if (!L.length) return true; await rest('logros', 'on_conflict=usuario,logro', { method: 'POST', headers: { Prefer: 'resolution=ignore-duplicates' }, body: JSON.stringify(L.map(x => ({ usuario: ses.user.id, logro: x.logro, fecha: new Date(x.fecha).toISOString() }))) }); return true }
+/* Etapa D: archivos propios en Storage (pack de imágenes; solo en la carpeta del usuario, ver la migración) */
+async function storage(metodo, bucket, ruta, cuerpo, tipo) { await token(); const h = { apikey: C.clave, Authorization: 'Bearer ' + ses.access_token };
+  let url = C.url + '/storage/v1/object/' + bucket + '/' + ruta;
+  if (metodo === 'LIST') { const r = await fetch(C.url + '/storage/v1/object/list/' + bucket, { method: 'POST', headers: Object.assign(h, { 'Content-Type': 'application/json' }), body: JSON.stringify({ prefix: ses.user.id + '/' + (ruta || ''), limit: 1000, offset: 0 }) }); if (!r.ok) throw new Error('No se pudo listar (' + r.status + ')'); return r.json() }
+  if (metodo === 'GET') { const r = await fetch(C.url + '/storage/v1/object/authenticated/' + bucket + '/' + ses.user.id + '/' + ruta, { headers: h }); if (!r.ok) throw new Error('No se pudo bajar (' + r.status + ')'); return r.blob() }
+  url = C.url + '/storage/v1/object/' + bucket + '/' + ses.user.id + '/' + ruta;
+  const r = await fetch(url, { method: metodo === 'PUT' ? 'POST' : metodo, headers: Object.assign(h, metodo === 'PUT' ? { 'Content-Type': tipo || 'image/webp', 'x-upsert': 'true' } : {}), body: metodo === 'PUT' ? cuerpo : undefined });
+  if (!r.ok) throw new Error('No se pudo ' + (metodo === 'DELETE' ? 'borrar' : 'subir') + ' (' + r.status + ')'); return true }
 async function estadisticasOnline() { return rpc('mis_estadisticas_online', {}) }
 async function amigos() { return rest('amistades', 'select=de,para,estado&estado=eq.aceptada') }
 /* proveedores activos en el servidor (Google, Apple): si no están, los botones dicen "Próximamente" */
@@ -228,6 +236,6 @@ window.MCNube = {
   auto, setAuto: v => { try { LS.setItem('mc_nube_auto', v ? '1' : '0') } catch (e) { } }, recordar,
   config: C, configurado, enLinea, sesion: () => ses, usuario: () => ses && ses.user, alCambiar: f => oyentes.push(f),
   registrar, entrar, salir, recuperar, nuevaClave, google, procesarRetorno, usuarioLibre, miPerfil, crearPerfil, asegurarPerfil,
-  rest, rpc, fn, comprimir, descomprimir, enLaNube, estadoNube, clasificar, subir, bajar, borrarNube, sincronizar, preguntar, metas, local, _guardarSes: guardarSes
+  rest, rpc, fn, storage, comprimir, descomprimir, enLaNube, estadoNube, clasificar, subir, bajar, borrarNube, sincronizar, preguntar, metas, local, _guardarSes: guardarSes
 };
 })();
