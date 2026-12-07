@@ -1,3 +1,25 @@
+MODO CARRERA 12.24.0 · MODO FEDERACIÓN (nuevo modo de juego; todo lo anterior se conserva)
+======================================================================================
+Detalle: INFORME_FEDERACION.md
+- Inicio › FEDERACIÓN: presentación del modo (qué es y sus 8 funciones). "Comenzar" abre el asistente; si ya tenés
+  una federación guardada, "Continuar" y "Nueva federación".
+- Asistente de 4 pasos: federación (los 187 países con liga en el juego, con buscador y bandera); duración (5, 10, 15
+  o sin límite), dificultad (Principiante, Normal, Experto, Leyenda) y desarrollo inicial (Bajo, Medio, Alto);
+  objetivos; resumen y "Comenzar proyecto". La dificultad y el desarrollo cambian el presupuesto, el nivel de los
+  clubes y lo que exige la junta.
+- Pantalla principal: bandera, nombre y temporada; ranking mundial, reputación, desarrollo y presupuesto; la próxima
+  fecha FIFA (avanzar, jugar o simular el partido, simular la temporada, cerrar la temporada); 8 secciones y la barra
+  de abajo (Inicio, Selección, Ligas, Proyectos, Historial).
+- Selección: convocatoria de todas las ligas con filtros, alineación y estilo, partidos con el mismo partido del modo
+  carrera (v3), calendario de fechas FIFA, Sub-23, Sub-20 y Sub-17, Eliminatorias, copas continentales y Mundial.
+- Ligas del país ("modo dios"): ver y editar todas las divisiones, agregar, sacar y mover equipos, crear clubes
+  (nombre, colores, escudo genérico, estadio y plantel generado con jugadores ficticios), crear y borrar divisiones,
+  cambiar formatos (equipos, ruedas, playoff, ascensos y descensos) que rigen desde la temporada siguiente.
+- Fútbol juvenil, infraestructura (con costo, duración y efecto real), competiciones (copa nacional, supercopa y
+  torneos propios), relación con clubes, proyectos y objetivos (la junta evalúa cada temporada), ranking y
+  reputación (con gráfico), presupuesto (números rojos con consecuencias) e historial.
+- Es un juego aparte: se guarda en este dispositivo y, con sesión, en la nube (tabla propia). No toca las carreras.
+
 MODO CARRERA 12.23.0 · ETAPA D: AMBIENTE, ANIMACIONES, PACK DE IMÁGENES Y GEMAS (todo lo anterior se conserva)
 ==========================================================================================================
 Detalle: INFORME_ETAPA_D.md (incluye el formato exacto del pack de imágenes con un ejemplo de manifest.json)

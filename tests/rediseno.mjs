@@ -1,7 +1,7 @@
 /* MODO CARRERA · REDISEÑO DEL INICIO Y DE TORNEOS PERSONALIZADOS (12.15)
    A) Inicio: cada botón hace algo (ninguno muerto). Persona → panel de Cuenta (sin sesión funciona: entrar, nube y
       amigos piden cuenta); engranaje → Configuración; los 4 modos cambian la portada y sus CARGAR/NUEVA hacen lo de ese
-      modo (Federación avisa "próximamente"); cada liga abre sus equipos; "Ver todas" abre el buscador; Competiciones
+      modo (12.24: Federación ya no avisa "próximamente": CARGAR abre la presentación y NUEVA el asistente); cada liga abre sus equipos; "Ver todas" abre el buscador; Competiciones
       internacionales abre la lista; la barra de abajo sin carrera avisa "Cargá o creá una partida" y con carrera navega.
    B) Asistente: cada control de los 4 pasos hace algo (tipos, temporada, cantidad, región, pestañas de equipos,
       casillas, seleccionar todos, vaciar, al azar, formatos, vueltas, puntos, información, desempates arrastrando,
@@ -31,7 +31,7 @@ async function nueva(vp) {
 const P = await nueva(); const page = P.page;
 const activa = () => page.evaluate(() => (document.querySelector('.page.active') || {}).id || '');
 const toast = () => page.evaluate(() => [...document.querySelectorAll('.x-toast')].map(t => t.textContent).join(' | '));
-const casa = async () => { await page.evaluate(() => { try { MCOnline.cerrar() } catch (e) { } try { MCTorneos.cerrar() } catch (e) { } try { MCCuenta.cerrar() } catch (e) { } document.querySelectorAll('#miPanel,.x-toast').forEach(x => x.remove()); go('home') }); await page.waitForTimeout(250) };
+const casa = async () => { await page.evaluate(() => { try { MCOnline.cerrar() } catch (e) { } try { MCTorneos.cerrar() } catch (e) { } try { MCCuenta.cerrar() } catch (e) { } try { MCFedUI.cerrar() } catch (e) { } document.querySelectorAll('#miPanel,.x-toast').forEach(x => x.remove()); go('home') }); await page.waitForTimeout(250) };
 const probados = new Set(); const marca = s => probados.add(s);
 
 /* ---------- A) inicio ---------- */
@@ -45,9 +45,9 @@ for (const k of ['carrera', 'torneos', 'online', 'federacion']) {
   for (const b of ['b1', 'b2']) {
     await page.click(`#miH .bts .${b}`); marca('.bts .' + b); await page.waitForTimeout(350);
     const e = await page.evaluate(() => ({ pagina: (document.querySelector('.page.active') || {}).id, tor: !!document.getElementById('mcTor'), torTxt: (document.getElementById('mcTor') || {}).textContent || '',
-      on: !!document.getElementById('mcOn'), onTxt: (document.getElementById('mcOn') || {}).textContent || '', cta: (document.getElementById('mcCta') || {}).className || '', toast: [...document.querySelectorAll('.x-toast')].map(t => t.textContent).join('|') }));
+      on: !!document.getElementById('mcOn'), onTxt: (document.getElementById('mcOn') || {}).textContent || '', cta: (document.getElementById('mcCta') || {}).className || '', toast: [...document.querySelectorAll('.x-toast')].map(t => t.textContent).join('|'), fed: !!document.getElementById('mcFed'), fedTxt: (document.getElementById('mcFed') || {}).textContent || '' }));
     const esperado = { carrera: { b1: e.pagina === 'saves', b2: e.pagina === 'newcareer' }, torneos: { b1: e.tor && /MIS TORNEOS/.test(e.torTxt), b2: e.tor && /General/.test(e.torTxt) && /CREAR TORNEO/.test(e.torTxt) },
-      online: { b1: e.cta === 'cv-login', b2: e.cta === 'cv-login' }, /* 12.18: el online (ligas) pide iniciar sesión y después vuelve */ federacion: { b1: /próximamente/i.test(e.toast), b2: /próximamente/i.test(e.toast) } }[k][b];
+      online: { b1: e.cta === 'cv-login', b2: e.cta === 'cv-login' }, /* 12.18: el online (ligas) pide iniciar sesión y después vuelve */ federacion: { b1: e.fed && /Principales funciones/.test(e.fedTxt), b2: e.fed && /Paso 1 de 4/.test(e.fedTxt) } }[k][b];   /* 12.24: el modo Federación existe */
     r[b] = esperado; ok(esperado, `A: ${b === 'b1' ? 'CARGAR PARTIDA' : 'NUEVA PARTIDA'} en el modo ${k} no hizo lo esperado: ${JSON.stringify(e).slice(0, 220)}`);
     await casa(); await page.click(`#miH .md.${k}`);
   }

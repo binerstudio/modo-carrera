@@ -372,7 +372,9 @@ function cerrar() { const e = document.getElementById('ecInter'); if (e) e.remov
 
 window.MCInter = {
   on: () => !!CAR(), tick, finTemporada, antesDeNueva, fecha, asegurar, torneosDe, nuevoTorneo, nuevaNL, nuevaElim, avanzar, tabla, estado: I, naciones, reputacion, ofertas, aceptar, renunciar, convocados, onceDe, pool,
-  pendiente: () => I().pend, jugar: jugarMio, simular() { const r = autoMio('Partido simulado:'); try { save() } catch (e) { } abrir('sel'); return r }, resultado: ponerResultado,
+  pendiente: () => I().pend, jugar: jugarMio,
+  /* vista de una competición para otras pantallas (modo Federación): fn = función a la que llaman las pestañas de fase */
+  vista(cp, fase, fn) { V.fase = fase == null ? null : fase; return vistaComp(cp).replace(/MCInter\.fase\(/g, (fn || 'MCInter.fase') + '(') }, simular() { const r = autoMio('Partido simulado:'); try { save() } catch (e) { } abrir('sel'); return r }, resultado: ponerResultado,
   abrir(t) { if (t) V.cid = V.tab === t ? V.cid : null; abrir(t) }, cerrar, ver(id) { V.cid = id; V.fase = null; abrir('comp') }, fase(i) { V.fase = i; abrir() }, conf(x) { V.cf = x; abrir() },
   aceptar(n) { const r = aceptar(n); abrir('sel'); return r }, rechazar() { const st = I(); if (st.of) st.of.l = []; abrir('sel') }, renunciar() { renunciar(); abrir('sel') },
   conv(n) { const S = sel(); if (!S) return; const l = convocados(S).map(x => x.name); const i = l.findIndex(x => fold(x) === fold(n)); if (i >= 0) { if (l.length <= 18) { aviso('Mínimo 18 convocados.'); return } l.splice(i, 1); if (S.once) S.once = S.once.filter(x => fold(x) !== fold(n)) } else { if (l.length >= 26) { aviso('Máximo 26 convocados.'); return } l.push(n) } S.conv = l; NACK = ''; try { save() } catch (e) { } abrir() },

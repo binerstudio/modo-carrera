@@ -210,9 +210,9 @@ window.mdOtroPanel = otroPanel;
 function enCarrera() { try {
     if (window.MCPartido && MCPartido.activo && MCPartido.activo()) return false;
     const c = typeof career !== 'undefined' ? career : null, m = typeof match !== 'undefined' ? match : null;
-    if (!c || !c.club || c.__aparte || (m && m.__aparte)) return false;
+    if (!c || !c.club || c.__aparte || c.__fed || (m && m.__aparte)) return false;
     if (['home', 'newcareer', 'saves'].includes(document.body.dataset.page || 'home')) return false;
-    for (const id of ['mcTor', 'mcLig', 'mcCta', 'mcOn', 'mcPartBarra']) { const el = document.getElementById(id); if (el && el.getClientRects().length && getComputedStyle(el).display !== 'none') return false }
+    for (const id of ['mcTor', 'mcLig', 'mcCta', 'mcOn', 'mcFed', 'mcPartBarra']) { const el = document.getElementById(id); if (el && el.getClientRects().length && getComputedStyle(el).display !== 'none') return false }
     return true } catch (e) { return false } }
 window.mdEnCarrera = enCarrera;
 function avisar() {

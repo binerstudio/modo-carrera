@@ -29,7 +29,7 @@ function jugar(cfg) {
   A = { cfg, propio, club, rival, G: { career: typeof career !== 'undefined' ? career : null, match: typeof match !== 'undefined' ? match : null, speed: typeof matchSpeed !== 'undefined' ? matchSpeed : 1,
     page: (document.querySelector('.page.active') || {}).id || 'home', ls: ls(), overlays: [] }, o: {}, res: null, fin: false };
   /* las pantallas superpuestas (torneo / online) se esconden mientras se juega y vuelven al final */
-  ['mcTor', 'mcLig', 'mcCta', 'mcOn'].forEach(id => { const el = document.getElementById(id); if (el) { A.G.overlays.push([el, el.style.display]); el.style.display = 'none' } });
+  ['mcTor', 'mcLig', 'mcCta', 'mcOn', 'mcFed'].forEach(id => { const el = document.getElementById(id); if (el) { A.G.overlays.push([el, el.style.display]); el.style.display = 'none' } });
   /* lo que se reemplaza mientras dura (y se devuelve al salir) */
   const O = A.o; const rep = (k, f) => { O[k] = window[k]; window[k] = f };
   rep('save', function () { });   // la carrera de mentira nunca se guarda

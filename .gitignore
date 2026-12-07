@@ -41,3 +41,5 @@ tests/out/etapa-c/
 tests/out/etapa-c.json
 tests/out/etapa-d/
 tests/out/etapa-d.json
+tests/out/federacion/
+tests/out/federacion.json

@@ -1,7 +1,7 @@
 /* ===== MODO CARRERA · REDISEÑO DE LA PANTALLA DE INICIO (según las 4 imágenes de referencia) =====
    - Arriba: persona (abre el panel de Cuenta: sesión, nube, amigos), logo con corona y engranaje (Configuración).
    - Portada que cambia según el modo elegido abajo, con CARGAR PARTIDA y NUEVA PARTIDA para ese modo.
-   - Modos: Modo Carrera, Torneos personalizados, Modo Carrera Online y Modo Federación (próximamente).
+   - Modos: Modo Carrera, Torneos personalizados, Modo Carrera Online y Modo Federación (js/federacion/).
    - Ligas disponibles (carrusel; "Ver todas" abre el buscador; cada liga abre sus equipos) y Competiciones internacionales.
    - Barra de abajo: la de siempre; sin carrera cargada avisa "Cargá o creá una partida".
    Solo presentación y navegación: todas las acciones llaman a funciones que ya existían. */
@@ -23,7 +23,7 @@ const MODOS = {
     p: 'Crea tu propio torneo, elige los clubes, el formato, el país y las reglas.' },
   online: { tile: ['MODO', 'CARRERA', 'ONLINE'], ico: 'mOnline', t1: 'MODO CARRERA', t2: 'ONLINE', t2oro: true, wifi: true,
     p: 'Compite con amigos y otros mánagers de todo el mundo en carreras online, ligas compartidas y torneos en vivo.' },
-  federacion: { tile: ['MODO', 'FEDERACIÓN'], ico: 'mFederacion', t1: 'MODO', t2: 'FEDERACIÓN', t2oro: true, escudo: true, pronto: true,
+  federacion: { tile: ['MODO', 'FEDERACIÓN'], ico: 'mFederacion', t1: 'MODO', t2: 'FEDERACIÓN', t2oro: true, escudo: true,
     p: 'Toma el control total del fútbol: gestiona ligas, divisiones y equipos, crea nuevos clubes, reorganiza el sistema y haz evolucionar el fútbol temporada tras temporada.' }
 };
 const ORDEN = ['carrera', 'torneos', 'online', 'federacion'];
@@ -36,9 +36,9 @@ const ACC = {
   carrera: { cargar: () => go('saves'), nueva: () => go('newcareer') },
   torneos: { cargar: () => window.MCTorneos ? MCTorneos.abrir() : toast('Torneos no disponible'), nueva: () => window.MCTorneos ? MCTorneos.abrir({ nuevo: true }) : toast('Torneos no disponible') },
   online: { cargar: () => window.MCLigas ? MCLigas.abrir() : toast('El online no está disponible'), nueva: () => window.MCLigas ? MCLigas.abrir('crear') : toast('El online no está disponible') },
-  federacion: { cargar: () => pronto(), nueva: () => pronto() }
+  federacion: { cargar: () => window.MCFedUI ? MCFedUI.abrir() : pronto(), nueva: () => window.MCFedUI ? MCFedUI.abrir('asis') : pronto() }
 };
-function pronto() { toast('Modo Federación: próximamente') ; const h = document.querySelector('#miH .hero'); if (h) { h.classList.remove('vibra'); void h.offsetWidth; h.classList.add('vibra') } }
+function pronto() { toast('Modo Federación no disponible') ; const h = document.querySelector('#miH .hero'); if (h) { h.classList.remove('vibra'); void h.offsetWidth; h.classList.add('vibra') } }
 
 /* ---------- 12.21 (Etapa B): íconos de línea fina, todos del mismo estilo ---------- */
 const L = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
