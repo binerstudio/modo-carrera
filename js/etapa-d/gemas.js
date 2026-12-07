@@ -35,7 +35,8 @@ function leer() {
 function escribir(o) { o.sig = firma(o); const t = JSON.stringify(o); try { LS.setItem(K, t); LS.setItem(KB, t) } catch (e) { } W = o }
 function mover(d, m, r) { const o = leer(); if (o.s + d < 0) throw new Error('No te alcanzan las gemas.'); o.s += d; o.mov.unshift({ d, m, r: r || null, s: o.s, f: Date.now() }); o.mov.length = Math.min(o.mov.length, 200); escribir(o); return o.s }
 /* las gemas que ya tenía la carrera (Etapa A) pasan a la billetera la primera vez */
-function migrar() { const o = leer(), c = CAR(); if (o.mig || !c || !c.club) return; o.mig = 1; const g = Math.floor(+c.gemas || 0); escribir(o); if (g > o.s) mover(g - o.s, 'importado') }
+const aparte = () => { try { return !!(window.MCPartido && MCPartido.activo && MCPartido.activo()) } catch (e) { return false } };   /* partido de torneo u online: carrera de mentira */
+function migrar() { const o = leer(), c = CAR(); if (o.mig || !c || !c.club || c.__aparte || aparte()) return; o.mig = 1; const g = Math.floor(+c.gemas || 0); escribir(o); if (g > o.s) mover(g - o.s, 'importado') }
 
 /* ---------- cuenta ---------- */
 const N = () => window.MCNube;
@@ -142,7 +143,7 @@ function conLogros() { try { if (window.MCDatos && MCDatos.alNuevo) MCDatos.alNu
 /* al entrar o salir de la cuenta se actualiza el saldo; los logros que ya tenías se cobran (una vez) */
 function conCuenta() { try { N() && N().alCambiar(async () => { srv = null; if (enCuenta()) { await refrescar(true); await cobrarLogros() } espejo(); pintar() }) } catch (e) { } }
 const oGo = window.go; if (typeof oGo === 'function') window.go = function (id) { try { espejo() } catch (e) { } const r = oGo.apply(this, arguments); try { migrar(); espejo(); pintar(); if (id !== 'match') cerrar() } catch (e) { } return r };
-const oCreate = window.createCareer; if (typeof oCreate === 'function') window.createCareer = function () { const r = oCreate.apply(this, arguments); try { leer().mig = 1; escribir(leer()); espejo(); pintar() } catch (e) { } return r };
+const oCreate = window.createCareer; if (typeof oCreate === 'function') window.createCareer = function () { const r = oCreate.apply(this, arguments); if (aparte()) return r; try { leer().mig = 1; escribir(leer()); espejo(); pintar() } catch (e) { } return r };
 /* logros que ya tenías antes de esta versión: se cobran una vez */
 async function cobrarLogros() { const G = window.MCDatos ? MCDatos.lista().filter(l => l.fecha).map(l => l.id) : [], cob = new Set(logrosCobrados()); for (const id of G) if (!cob.has(id)) await logro(id) }
 window.addEventListener('load', () => setTimeout(async () => { enganchar(); conLogros(); conCuenta(); migrar(); if (enCuenta()) await refrescar(true); await cobrarLogros(); espejo(); pintar() }, 300));

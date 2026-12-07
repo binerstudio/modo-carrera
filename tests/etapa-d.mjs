@@ -211,6 +211,31 @@ const imagenes = pg => pg.evaluate(() => { const mk = (w, h, col, tipo) => { con
   await ctx.close();
 }
 
+/* ===================== 10) otros modos: nada de la etapa D tapa un partido de torneo personalizado / liga online =====================
+   Se juega un River-Boca (clásico: en la carrera tendría conferencia previa y posterior) con MCPartido.jugar, el mismo
+   componente que usan los torneos y el online, con una carrera real abierta. No tiene que salir conferencia, celebración
+   ni aviso, y el botón "Volver al torneo" tiene que poder tocarse. La carrera real queda igual. */
+{
+  const { ctx, page } = await nueva({ width: 390, height: 844 }, 'oscuro');
+  await crear(page, 'River Plate', 'Argentina');
+  const antes = await page.evaluate(() => { const P = MCPrensa.estado(); go('home'); return { hechas: P.hechas.length, h: P.h.length, celeb: (career.celeb && career.celeb.l || []).length, club: career.club } });
+  const jugo = await page.evaluate(() => MCPartido.jugar({ local: 'River Plate', visitante: 'Boca Juniors', propio: 'local', titulo: 'Torneo de prueba', competicion: 'FINAL', volver: 'Volver al torneo', alTerminar: r => { window.__otro = r } }));
+  await page.waitForTimeout(2600);   /* la previa queda en pantalla más que lo que necesita la conferencia en la carrera */
+  const previa = await page.evaluate(() => ({ prensa: !!document.getElementById('mdPrensa'), cel: !!document.getElementById('mdCel'), pagina: document.body.dataset.page }));
+  await page.evaluate(() => mcSimEnd()); await page.waitForFunction(() => MCPartido.estado() && MCPartido.estado().res, null, { timeout: 60000 });
+  await page.waitForTimeout(2600);
+  const fin = await page.evaluate(() => ({ prensa: !!document.getElementById('mdPrensa'), cel: !!document.getElementById('mdCel'), aviso: !!document.getElementById('ndAviso'), flash: !!document.querySelector('.mdFlash') }));
+  let volver = true; try { await page.click('#mcPartBarra button', { timeout: 5000 }) } catch (e) { volver = false }
+  const despues = await page.evaluate(() => { const P = MCPrensa.estado(); return { res: !!window.__otro, hechas: P.hechas.length, h: P.h.length, celeb: (career.celeb && career.celeb.l || []).length, club: career.club, aparte: !!career.__aparte, activo: MCPartido.activo() } });
+  out.otrosModos = { jugo, previa, fin, volver, antes, despues };
+  ok(jugo && previa.pagina === 'match', '10: no se pudo jugar el partido aparte: ' + JSON.stringify(out.otrosModos));
+  ok(!previa.prensa && !fin.prensa, '10: salió la conferencia de prensa en un partido de torneo');
+  ok(!previa.cel && !fin.cel && !fin.aviso && !fin.flash, '10: una celebración o aviso de la carrera tapó el partido de torneo: ' + JSON.stringify(fin));
+  ok(volver && despues.res && !despues.activo, '10: no se pudo tocar "Volver al torneo" o el resultado no volvió: ' + JSON.stringify(despues));
+  ok(despues.club === antes.club && !despues.aparte && despues.hechas === antes.hechas && despues.h === antes.h && despues.celeb === antes.celeb, '10: el partido de torneo cambió la carrera real: ' + JSON.stringify(out.otrosModos));
+  await ctx.close();
+}
+
 /* ===================== 7) gemas ===================== */
 {
   const { ctx, page } = await nueva({ width: 390, height: 844 }, 'oscuro', true);
@@ -310,6 +335,7 @@ console.log(`4) cambiar foto: ${out.foto.jugador} · en la ficha ${out.foto.enFi
 console.log(`5) conferencia ${out.prensa.partido.join(' · ')} (${out.prensa.clasico}): moral ${out.prensa.antes.moral}→${out.prensa.despues.moral} · directiva ${out.prensa.antes.dir}→${out.prensa.despues.dir} · afición ${out.prensa.antes.afi}→${out.prensa.despues.afi} · noticia "${out.prensa.despues.noticia[0]}" · saltear sin cambios: ${out.prensa.saltear.igual ? 'sí' : 'NO'}${out.prensa.moralAjustada ? ' (la moral estaba al tope y se llevó a 80 para medir)' : ''}`);
 console.log(`6) títulos reales en 2 temporadas: ${out.celeb.reales.join(', ') || 'ninguno'} · celebradas: ${out.celeb.celebradas.join(', ') || 'ninguna'} · Copa Argentina ${out.final.forzada ? '(River puesto como campeón para ver la pantalla)' : '(ganada jugando)'}: ${out.final.aparece ? 'celebración ok' : 'NO'} · Mis títulos: ${out.misTitulos ? 'sí' : 'NO'}`);
 console.log(`7) gemas: ${out.gemas.inicial} → ${out.gemas.compra.saldo} tras el entrenamiento especial · sin saldo: ${out.gemas.sinSaldo.ok ? 'SE PUDO' : 'rechazado'} · editar localStorage/career: ${out.gemas.trasEditarLS}/${out.gemas.trasEditarCareer} · servidor ${JSON.stringify(out.gemas.servidor)}`);
+console.log(`10) partido de torneo (River-Boca con MCPartido): conferencia ${out.otrosModos.previa.prensa || out.otrosModos.fin.prensa ? 'SALIÓ' : 'no sale'} · celebración/aviso ${out.otrosModos.fin.cel || out.otrosModos.fin.aviso ? 'SALIÓ' : 'no'} · Volver ${out.otrosModos.volver ? 'se toca' : 'TAPADO'} · carrera real igual ${out.otrosModos.despues.hechas === out.otrosModos.antes.hechas ? 'sí' : 'NO'}`);
 console.log(`partida tras 2 temporadas: ${out.kb} KB`);
 fallas.forEach(f => console.log('FALLA: ' + f));
 process.exit(out.ok ? 0 : 1);

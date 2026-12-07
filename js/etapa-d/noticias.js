@@ -84,7 +84,8 @@ function vista(it) {
 /* ---------- generadores (datos reales) ---------- */
 function compDe(h) { return '' }
 function revisar(o) {
-  const c = CAR(), d = D(), w = WLD(); if (!c || !d || !w) return; silencio = !!(o && o.silencio);
+  const c = CAR(); if (!c || c.__aparte || (window.MCPartido && MCPartido.activo && MCPartido.activo())) return;   /* el partido de un torneo u online no es noticia de la carrera */
+  const d = D(), w = WLD(); if (!d || !w) return; silencio = !!(o && o.silencio);
   try { const s = c.season, yo = c.club;
     /* 1) resultados propios: career.history desde el último revisado */
     const H = c.history || [], ini = d.p.h != null && d.p.h <= H.length ? d.p.h : Math.max(0, H.length - 3);
@@ -203,9 +204,20 @@ function enPartido() { try { return document.body.dataset.page === 'match' || (t
 function otroPanel(menos) { for (const n of document.body.children) { if (n.id === 'ndAviso' || n.classList.contains('mdFlash') || (menos && n.matches(menos))) continue;
     try { const c = getComputedStyle(n); if (c.position === 'fixed' && c.display !== 'none' && c.visibility !== 'hidden' && +c.opacity > .05 && n.offsetWidth >= innerWidth * .9 && n.offsetHeight >= innerHeight * .6) return true } catch (e) { } } return false }
 window.mdOtroPanel = otroPanel;
+/* ¿estamos en el modo carrera de verdad? Conferencias, celebraciones y avisos son solo del modo carrera: nunca en un partido
+   de torneo personalizado o de la liga online (que usan una carrera de mentira, ver partido-aparte.js), ni sobre las
+   pantallas de torneos, online o cuenta, ni en el inicio. Lo usan también prensa.js y celebraciones.js */
+function enCarrera() { try {
+    if (window.MCPartido && MCPartido.activo && MCPartido.activo()) return false;
+    const c = typeof career !== 'undefined' ? career : null, m = typeof match !== 'undefined' ? match : null;
+    if (!c || !c.club || c.__aparte || (m && m.__aparte)) return false;
+    if (['home', 'newcareer', 'saves'].includes(document.body.dataset.page || 'home')) return false;
+    for (const id of ['mcTor', 'mcLig', 'mcCta', 'mcOn', 'mcPartBarra']) { const el = document.getElementById(id); if (el && el.getClientRects().length && getComputedStyle(el).display !== 'none') return false }
+    return true } catch (e) { return false } }
+window.mdEnCarrera = enCarrera;
 function avisar() {
   if (!cola.length || enPartido() || document.getElementById('ndAviso')) return;
-  if (otroPanel()) { setTimeout(avisar, 2000); return }
+  if (otroPanel() || !enCarrera()) { setTimeout(avisar, 2000); return }
   if (cola.length > 2) cola.splice(0, cola.length - 2);   /* de una tanda se muestran las 2 últimas */ const it = cola.shift(), v = vista(it); if (!v) return;
   const d = document.createElement('div'); d.id = 'ndAviso'; d.className = 'ndAviso'; d.setAttribute('role', 'status');
   d.innerHTML = `<span class="ndK">${esc(v.kick)}</span><b>${esc(v.tit)}</b>`;   /* solo informa: no toma los toques (la nota completa está en el diario) */

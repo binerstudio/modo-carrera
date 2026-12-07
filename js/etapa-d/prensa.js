@@ -21,6 +21,8 @@ const L = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 const IC = { micro: L('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>') };
 
 function estado(c) { c = c || C(); if (!c) return null; const P = c.prensa = c.prensa && c.prensa.v === 1 ? c.prensa : { v: 1, afi: 60, h: [], hechas: [], promesa: null }; if (typeof P.afi !== 'number') P.afi = 60; return P }
+/* solo modo carrera: nunca en un partido de torneo personalizado ni de la liga online (carrera de mentira de partido-aparte.js) */
+const aparte = (c, m) => { try { return !!((c && c.__aparte) || (m && m.__aparte) || (window.MCPartido && MCPartido.activo && MCPartido.activo()) || document.getElementById('mcPartBarra')) } catch (e) { return true } };
 const rival = m => m.home === C().club ? m.away : m.home;
 const clasico = m => { try { return window.MCClasicos && MCClasicos.es(m.home, m.away) } catch (e) { return null } };
 
@@ -105,7 +107,7 @@ const clave = m => C().season + ':' + (m.compLabel || '') + ':' + m.home + '-' +
 /* ---------- panel ---------- */
 let abierto = null;
 function abrir(tipo, m) {
-  m = m || M(); const c = C(); if (!c || !m) return false; const P = estado(c), k = tipo + '|' + clave(m);
+  m = m || M(); const c = C(); if (!c || !m || aparte(c, m)) return false; const P = estado(c), k = tipo + '|' + clave(m);
   if (P.hechas.includes(k)) return false;
   const Q = tipo === 'pre' ? preguntasPre(m) : preguntasPost(m), sel = Q.map(() => null);
   abierto = { tipo, m, k, Q, sel }; pintar(); return true }
@@ -145,7 +147,7 @@ function aviso(ef) { const f = (n, v) => v ? `${n} ${v > 0 ? '+' : ''}${v}` : ''
    así no interrumpe las simulaciones de varias fechas. */
 let visto = '', desde = 0;
 function vigilar() {
-  try { if (abierto || window.MC_PRENSA_OFF) return; const c = C(), m = M(); if (!c || !m || document.body.dataset.page !== 'match' || document.hidden) { visto = ''; return }
+  try { if (abierto || window.MC_PRENSA_OFF) return; const c = C(), m = M(); if (!c || !m || aparte(c, m) || document.body.dataset.page !== 'match' || document.hidden) { visto = ''; return }
     if (document.querySelector('.modal.show, #modal.show, .mdCel, .mdPack') || (window.mdOtroPanel && mdOtroPanel('#mdPrensa'))) return;
     const fase = m.done ? 'post' : m.phase === 'pre' && !m.minute ? 'pre' : ''; if (!fase) { visto = ''; return }
     if (fase === 'post') cobrarPromesa(m);
@@ -158,7 +160,7 @@ function alSalir() { if (!abierto) return; if (abierto.tipo === 'post') saltear(
 if (typeof window.go === 'function') { const oGo = window.go; window.go = function (id) { if (id !== 'match') alSalir(); return oGo.apply(this, arguments) } }
 try { new MutationObserver(ms => { if (!abierto) return; for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 && n.id !== 'mdPrensa' && (n.id === 'mcTor' || n.matches('.ebPan,.mdPan,.modal'))) { alSalir(); return } }).observe(document.body, { childList: true }) } catch (e) { }
 /* si se simula sin ver el partido, la promesa se cobra igual al cerrar la fecha */
-const oAfter = window.mcAfterRound; window.mcAfterRound = function (c) { const r = typeof oAfter === 'function' ? oAfter.apply(this, arguments) : undefined; try { const m = M(); if (m && m.done) cobrarPromesa(m) } catch (e) { } return r };
+const oAfter = window.mcAfterRound; window.mcAfterRound = function (c) { const r = typeof oAfter === 'function' ? oAfter.apply(this, arguments) : undefined; try { const m = M(); if (m && m.done && !aparte(C(), m)) cobrarPromesa(m) } catch (e) { } return r };
 
 window.MCPrensa = { abrir, cerrar, responder, saltear, aplicar, estado, importante, postImportante, contexto, moral, cobrarPromesa, preguntasPre, preguntasPost, abierta: () => !!abierto,
   _elegir(i, j) { if (!abierto) return; abierto.sel[i] = j; pintar() } };

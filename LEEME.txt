@@ -14,6 +14,8 @@ Detalle: INFORME_ETAPA_D.md (incluye el formato exacto del pack de imágenes con
 - Gemas: saldo arriba, al lado del presupuesto. Tienda (por ahora "Próximamente", sin cobro real), gemas gratis
   (videos con límite diario y logros), usos (entrenamiento especial 50, recuperación especial 30) e historial.
   Con cuenta, el saldo lo valida el servidor.
+- Conferencias, celebraciones y avisos son solo del modo carrera: no aparecen en los partidos de torneos
+  personalizados ni de la liga online, ni sobre esas pantallas.
 - Al abrir la 12.23.0 se hace la copia automática "Antes de actualizar a la versión 12.23.0".
 
 MODO CARRERA 12.22.0 · ETAPA C: CONTENIDO Y MUNDO VIVO (todo lo anterior se conserva)

@@ -205,6 +205,7 @@ jugadores del juego.
 | 7 | Comprar un entrenamiento especial con gemas y que el saldo baje | **OK**. Con el botón de Entrenamiento: 50 → 0 gemas y el jugador sube 1 de GRL. Un segundo especial sin saldo se rechaza |
 | 8 | Que no se pueda alterar el saldo desde el navegador | **OK**. Editar `localStorage` o `career.gemas` deja el saldo igual (0). En el servidor, insertar o actualizar `gemas` y llamar a `gemas_video` sin sesión devuelven 401, con 0 filas cambiadas. La prueba SQL en la base real da `GEMAS_OK 22/22` (saldo inicial, video con límite diario, logro una sola vez, gasto sin saldo rechazado, importación única con tope, otro usuario no ve tus filas, el cliente no puede escribir las tablas) |
 | 9 | Todo bien en celular y compu, oscuro y claro | **OK**. 13 pantallas × 4 (390/1280 × oscuro/claro), 52 revisiones: nada se sale del ancho, una sola fila de pestañas, dorado solo en la acción principal, sin rayas amarillas, **0 errores de JS**. Más 7 capturas del recorrido. El interruptor de animaciones las apaga y las vuelve a prender |
+| 10 | Nada de la etapa D en los otros modos (torneo personalizado y liga online) | **OK**. Con una carrera real abierta se juega un River-Boca (clásico: en la carrera tendría conferencia) con `MCPartido.jugar`, el mismo componente de los torneos y del online. No sale conferencia (ni en la previa ni al final), ni celebración, ni aviso; "Volver al torneo" se puede tocar y el resultado vuelve. La carrera real queda igual (conferencias, celebraciones). Con el código anterior esta prueba falla ("salió la conferencia de prensa en un partido de torneo") |
 | — | Etapa A (con la regla nueva de gemas) | **OK** (`tests/etapa-a.mjs`, 0 fallas) |
 
 Capturas: `tests/out/etapa-d/` (en CI se suben a la rama `capturas-ci`, carpeta `etapa-d/`). Ahí también quedan el
@@ -229,7 +230,20 @@ encima de otras pantallas. Quedó así:
 - **Avisos de noticias, animaciones cortas y cartel de logros:** van debajo de la barra de arriba, no toman los toques y muestran como
   máximo 2 por tanda. La nota completa está en el diario.
 
-Resultados locales con estos cambios: etapa 6 OK, etapa A OK, etapa B OK, etapa C OK y etapa D OK.
+- **Solo en el modo carrera.** Un CI de `mc-d` falló en `tests/zona-torneo.mjs`: la conferencia posterior salía en un
+  partido de torneo personalizado y tapaba los botones. Los torneos y la liga online juegan con la pantalla del partido de
+  la carrera sobre una carrera de mentira en memoria (`js/partido2d/partido-aparte.js`), y la conferencia la tomaba
+  por un partido de la carrera. Ahora:
+  - **Conferencias:** nunca en un partido de torneo personalizado ni de la liga online (`MCPartido.activo()`,
+    `career.__aparte` o `match.__aparte`).
+  - **Celebraciones y animaciones cortas:** no se generan desde esos partidos y solo se muestran en las pantallas del modo
+    carrera. Si estás en el inicio o en torneos, online o cuenta, esperan a que vuelvas a la carrera.
+  - **Noticias:** esos partidos no generan noticias, y los avisos solo salen en las pantallas de la carrera.
+  - **Gemas:** la carrera de mentira no marca la importación de las gemas viejas.
+  - **Sorteo:** es el de la etapa A (solo carrera). La etapa D solo lo acorta si se apagan las animaciones; no agrega ningún panel.
+
+Resultados locales con estos cambios: etapa 6, etapa A, etapa B, etapa C, etapa D, zona del torneo, ligas online,
+partido igual, cuenta, rediseño y online sin cuenta: OK.
 
 ### Arreglo de paso
 

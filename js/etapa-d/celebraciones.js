@@ -58,8 +58,9 @@ function resumen(c, s, t) {
   return { pj, w, d, l, gf, gc, gol, fig: fig ? [fig[0], fig[1]] : null } }
 
 let cola = [], mostrando = false;
+const fuera = c => !c || c.__aparte || !!(window.MCPartido && MCPartido.activo && MCPartido.activo());   /* torneo personalizado u online: no es la carrera */
 function revisar(fuente) {
-  const c = C(); if (!c || !c.club) return []; const E = estado(c), nuevos = [];
+  const c = C(); if (!c || !c.club || fuera(c)) return []; const E = estado(c), nuevos = [];
   actuales(c).concat(delHistorial(c)).forEach(t => { if (E.k.includes(t.k)) return; E.k.push(t.k);
     const r = resumen(c, t.s, t); const it = { k: t.k, comp: t.comp, s: t.s, club: c.club, tipo: t.tipo, r }; E.l.unshift(it); nuevos.push(it) });
   if (E.k.length > 200) E.k.splice(0, E.k.length - 200); if (E.l.length > 50) E.l.length = 50;
@@ -97,6 +98,8 @@ function flash(ic, kick, txt, club) {
   setTimeout(() => { el.classList.remove('in'); el.classList.add('out'); setTimeout(() => { el.remove(); mostrando = false; siguiente() }, animOn() ? 380 : 0) }, 2600) }
 function siguiente() {
   if (mostrando || !cola.length) return; if (document.getElementById('mdCel') || document.querySelector('.mdFlash')) return;
+  /* solo en las pantallas del modo carrera (nunca en torneos, online, cuenta ni el inicio): si no, espera */
+  if (window.mdEnCarrera && !mdEnCarrera()) { setTimeout(siguiente, 1500); return }
   /* con otro panel abierto (torneos, configuración, fichas...) la celebración espera */
   if (cola[0] && cola[0][0] === 'titulo' && (window.mdOtroPanel ? mdOtroPanel('#mdCel') : otroPanel())) { setTimeout(siguiente, 1500); return }
   /* durante un partido en curso se espera a que termine */
@@ -104,14 +107,14 @@ function siguiente() {
   const [t, x] = cola.shift(); mostrando = true;
   if (t === 'titulo') celebrar(x); else flash(x.ic, x.kick, x.txt, x.club) }
 function corta(kick, txt, ic, club, key) {
-  const c = C(); if (key && c) { const E = estado(c); if (E.k.includes(key)) return false; E.k.push(key) }
+  const c = C(); if (c && fuera(c)) return false; if (key && c) { const E = estado(c); if (E.k.includes(key)) return false; E.k.push(key) }
   cola.push(['flash', { kick, txt, ic: ic || IC.estrella, club }]); siguiente(); return true }
 
 /* logro nuevo: el cartel de logros de siempre (js/cuenta/datos.js) entra con la animación corta (ver css/etapa-d.css) */
 
 /* ascenso (divisiones) y clasificación a copas internacionales, con los datos de la partida */
 function revisarTemporada() {
-  const c = C(); if (!c) return; const w = W() || {}, d = (w.dvLog || [])[0];
+  const c = C(); if (fuera(c)) return; const w = W() || {}, d = (w.dvLog || [])[0];
   if (d && d.mine && d.sube && d.s != null) corta('Ascenso', `${c.club} asciende a ${d.nom || 'la categoría superior'}`, IC.sube, c.club, 'A|' + d.s);
   try { ((w.comps && w.comps.list) || []).forEach(k => { if (k && k.kind === 'cont' && (k.teams || []).includes(c.club)) corta('Clasificación', `${c.club} juega la ${k.name} ${temp(c.season)}`, IC.mundo, null, 'Q|' + c.season + '|' + fold(k.name)) }) } catch (e) { } }
 
