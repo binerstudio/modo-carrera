@@ -1,4 +1,4 @@
-MODO CARRERA 12.24.0 · MODO FEDERACIÓN (nuevo modo de juego; todo lo anterior se conserva)
+MODO CARRERA 12.24.1 · MODO FEDERACIÓN (nuevo modo de juego; todo lo anterior se conserva)
 ======================================================================================
 Detalle: INFORME_FEDERACION.md
 - Inicio › FEDERACIÓN: presentación del modo (qué es y sus 8 funciones). "Comenzar" abre el asistente; si ya tenés
