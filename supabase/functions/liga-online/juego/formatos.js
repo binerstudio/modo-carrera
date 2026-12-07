@@ -44,6 +44,9 @@ function normalizar(d){d=Object.assign({},d||{});
  if(d.tipo==='liga-playoff')d.playoff=Object.assign({equipos:4},DEF_KO,d.playoff||{});
  if(d.tipo==='grupos-ko'){d.grupos=Object.assign({cantidad:2,clasifican:2,suizo:false,fechas:0},d.grupos||{});d.playoff=Object.assign({},DEF_KO,{partidos:2},d.playoff||{})}
  if(d.tipo==='ko')d.ko=Object.assign({},DEF_KO,d.ko||{});
+ /* opcionales (los usa el modo Federación): Apertura y Clausura, y segunda fase dividida (campeonato / descenso) */
+ if(d.cortos){if(d.tipo==='liga')d.cortos=Object.assign({final:0,partidos:2,ruedas:1,neutral:0},d.cortos===true?{}:d.cortos);else delete d.cortos}
+ if(d.fases2){if(d.tipo==='liga'&&!d.cortos)d.fases2=Object.assign({campeonato:6,arrastre:'todo',ruedas:1},d.fases2);else delete d.fases2}
  return d}
 function validar(d,n){const e=[];try{d=normalizar(d)}catch(x){return[x.message]}
  if(n<2)e.push('Hacen falta al menos 2 equipos.');
@@ -51,16 +54,21 @@ function validar(d,n){const e=[];try{d=normalizar(d)}catch(x){return[x.message]}
  if(d.tipo==='grupos-ko'&&!d.grupos.suizo){const g=d.grupos.cantidad;if(g<1||n<g*2)e.push('Con '+n+' equipos se pueden armar como mucho '+Math.floor(n/2)+' grupos.');
   if(d.grupos.clasifican<1||d.grupos.clasifican>Math.floor(n/g))e.push('Clasifican de 1 a '+Math.floor(n/g)+' por grupo.')}
  if(d.tipo==='grupos-ko'&&d.grupos.suizo){if(n%2)e.push('La fase liga necesita una cantidad par de equipos.');if(d.grupos.fechas<1||d.grupos.fechas>n-1)e.push('Fechas de la fase liga: de 1 a '+(n-1)+'.');if(d.grupos.clasifican<2||d.grupos.clasifican>n)e.push('Clasifican de 2 a '+n+'.')}
+ if(d.fases2&&(d.fases2.campeonato<2||d.fases2.campeonato>n-2))e.push('La fase campeonato va de 2 a '+Math.max(2,n-2)+' equipos.');
  return e}
 
 /* ---------- tabla de posiciones con desempates ---------- */
 /* partidos: [{h,a,gh,ga}] (los que tienen gh==null no cuentan). criterios: 'pts','dg','gf','dir' (enfrentamiento directo
    entre los empatados: puntos, diferencia y goles entre ellos), 'g' (victorias), 'pp' (menos derrotas), 'nombre', 'sorteo' (con semilla).
-   puntos (opcional): [ganado, empatado, perdido]; por defecto [3,1,0] (los torneos personalizados pueden usar 2-1-0 o 3-2-1) */
-function tabla(equipos,partidos,criterios,semilla,puntos){criterios=criterios||['pts','dg','gf','nombre'];const P=Array.isArray(puntos)&&puntos.length===3?puntos.map(Number):[3,1,0];
- const T=new Map(equipos.map(n=>[n,{name:n,pj:0,g:0,e:0,p:0,gf:0,gc:0,dg:0,pts:0}]));
+   puntos (opcional): [ganado, empatado, perdido]; por defecto [3,1,0] (los torneos personalizados pueden usar 2-1-0 o 3-2-1)
+   extra (opcional): {bonus:{dif,pts} (punto extra al que gana por dif goles o más), penal (los empates se definen por penales:
+   el ganador suma uno más), ajuste:{club:puntos} (quitas o sumas de puntos), base:{club:puntos} (puntos que arrastra de otra fase)} */
+function tabla(equipos,partidos,criterios,semilla,puntos,extra){criterios=criterios||['pts','dg','gf','nombre'];const P=Array.isArray(puntos)&&puntos.length===3?puntos.map(Number):[3,1,0];
+ const X=extra||null,BON=X&&X.bonus&&+X.bonus.dif>0?X.bonus:null,AJ=X&&X.ajuste||null,BA=X&&X.base||null;
+ const T=new Map(equipos.map(n=>[n,X?{name:n,pj:0,g:0,e:0,p:0,gf:0,gc:0,dg:0,pts:(BA&&+BA[n]||0)+(AJ&&+AJ[n]||0),aj:AJ&&+AJ[n]||0,base:BA&&+BA[n]||0}:{name:n,pj:0,g:0,e:0,p:0,gf:0,gc:0,dg:0,pts:0}]));
  const sumar=(T,f)=>{const H=T.get(f.h),A=T.get(f.a);if(!H||!A||f.gh==null)return;H.pj++;A.pj++;H.gf+=f.gh;H.gc+=f.ga;A.gf+=f.ga;A.gc+=f.gh;
-  if(f.gh>f.ga){H.g++;A.p++;H.pts+=P[0];A.pts+=P[2]}else if(f.gh<f.ga){A.g++;H.p++;A.pts+=P[0];H.pts+=P[2]}else{H.e++;A.e++;H.pts+=P[1];A.pts+=P[1]}};
+  if(f.gh>f.ga){H.g++;A.p++;H.pts+=P[0];A.pts+=P[2]}else if(f.gh<f.ga){A.g++;H.p++;A.pts+=P[0];H.pts+=P[2]}else{H.e++;A.e++;H.pts+=P[1];A.pts+=P[1]}
+  if(X){if(BON&&Math.abs(f.gh-f.ga)>=+BON.dif)(f.gh>f.ga?H:A).pts+=+BON.pts||1;if(X.penal&&f.gh===f.ga&&f.pen)(f.pen[0]>f.pen[1]?H:A).pts+=1}};
  partidos.forEach(f=>sumar(T,f));T.forEach(r=>r.dg=r.gf-r.gc);
  const sr=semilla!=null?rng(hash('sorteo|'+semilla)):null,sorteo=new Map(equipos.map(n=>[n,sr?sr():0]));
  const cmpBase=(c,a,b)=>c==='pts'?b.pts-a.pts:c==='dg'?b.dg-a.dg:c==='gf'?b.gf-a.gf:c==='g'?b.g-a.g:c==='pp'?a.p-b.p:c==='nombre'?a.name.localeCompare(b.name):c==='sorteo'?sorteo.get(a.name)-sorteo.get(b.name):0;
@@ -77,6 +85,10 @@ function tabla(equipos,partidos,criterios,semilla,puntos){criterios=criterios||[
    out.push(...bloque);i=j}
   return out};
  return ord(rows,criterios)}
+
+/* extras de la tabla según el descriptor (undefined si no usa ninguno: la tabla es la de siempre) */
+function extraDe(S,F){const d=S.desc;if(!d.bonus&&!d.penalesEmpate&&!d.ajustes&&!(F&&F.base))return undefined;
+ return{bonus:d.bonus||null,penal:!!d.penalesEmpate,ajuste:d.ajustes||null,base:F&&F.base||null}}
 
 /* ---------- partido simulado (se puede inyectar otro simulador) ---------- */
 function simDefault(opts){const fz=opts.fuerza||(n=>window.mcTeamGRL?window.mcTeamGRL(n):60);
@@ -108,7 +120,8 @@ function jugarPartidoKO(cr,idx,total,reglas,sim,R,neutral,fz){
 function crear(desc,equipos,semilla){desc=normalizar(desc);const err=validar(desc,equipos.length);if(err.length)throw new Error(err.join(' '));
  const S={v:1,desc,equipos:equipos.slice(),semilla:String(semilla==null?Date.now():semilla),fases:[],fi:0,campeon:null,subcampeon:null,jugadas:0};
  const R=rng(hash(S.semilla+'|inicio'));
- if(desc.tipo==='liga'||desc.tipo==='liga-playoff')S.fases.push(faseLiga('Liga',S.equipos,desc.ruedas,null));
+ if(desc.tipo==='liga'&&desc.cortos)S.fases.push(Object.assign(faseLiga('Apertura',S.equipos,desc.cortos.ruedas,null),{corto:'A'}));
+ else if(desc.tipo==='liga'||desc.tipo==='liga-playoff')S.fases.push(faseLiga(desc.fases2?'Fase regular':'Liga',S.equipos,desc.ruedas,null));
  else if(desc.tipo==='grupos-ko'){
   if(desc.grupos.suizo)S.fases.push(faseSuiza('Fase liga',S.equipos,desc.grupos.fechas,R));
   else{const g=desc.grupos.cantidad,sh=desc.grupos.sorteo===false?S.equipos.slice():shuffle(S.equipos,R);const grupos=[...Array(g)].map(()=>[]);
@@ -135,8 +148,8 @@ function rondaKO(F){const prev=F.ri<0?F.slots:F.rondas[F.ri].cruces.map(c=>c.w);
  const fin=prev.length===2;F.rondas.push({nombre:KO_NOMBRE(prev.length),final:fin,partidos:fin?F.reglas.final:F.reglas.partidos,cruces});F.ri++;F.pi=0}
 function koTerminada(F){return F.ri>=0&&F.rondas[F.ri].final&&F.rondas[F.ri].cruces[0].w!=null}
 function clasificadosGrupos(S,F){const d=S.desc;const k=d.grupos.clasifican;
- if(F.suizo){return tabla(F.grupos[0],F.fx,d.desempate,S.semilla,d.puntos).slice(0,d.grupos.clasifican||8).map(r=>r.name)}
- const tabs=F.grupos.map(g=>tabla(g,F.fx.filter(x=>F.grupos.indexOf(g)===x.g),d.desempate,S.semilla,d.puntos).map(r=>r.name));
+ if(F.suizo){return tabla(F.grupos[0],F.fx,d.desempate,S.semilla,d.puntos,extraDe(S,F)).slice(0,d.grupos.clasifican||8).map(r=>r.name)}
+ const tabs=F.grupos.map(g=>tabla(g,F.fx.filter(x=>F.grupos.indexOf(g)===x.g),d.desempate,S.semilla,d.puntos,extraDe(S,F)).map(r=>r.name));
  /* siembra: todos los primeros (por puntos), después los segundos... y la llave cruza 1º contra el peor clasificado */
  const out=[];for(let p=0;p<k;p++){const fila=tabs.map((t,gi)=>({n:t[p],gi})).filter(x=>x.n);
   const pts=new Map(tabla(fila.map(x=>x.n),F.fx,['pts','dg','gf','nombre'],null,d.puntos).map((r,i)=>[r.name,i]));
@@ -147,16 +160,26 @@ function avanzar(S,opts){opts=opts||{};if(S.campeon)return[];const sim=opts.sim|
  const R=rng(hash(S.semilla+'|'+S.jugadas));S.jugadas++;const F=S.fases[S.fi];const hechos=[];
  /* sede 'neutral' (torneos personalizados): todos los partidos en cancha neutral; si no se elige, como siempre */
  const todoNeutral=S.desc.sede==='neutral';
- if(F.tipo==='liga'){F.fx.filter(x=>x.f===F.ff&&x.gh==null).forEach(x=>{const s=sim(x.h,x.a,R,todoNeutral);x.gh=s[0];x.ga=s[1];hechos.push(x)});F.ff++;
+ if(F.tipo==='liga'){F.fx.filter(x=>x.f===F.ff&&x.gh==null).forEach(x=>{const s=sim(x.h,x.a,R,todoNeutral);x.gh=s[0];x.ga=s[1];if(S.desc.penalesEmpate&&x.gh===x.ga)x.pen=penales(x.h,x.a,R,fz);hechos.push(x)});F.ff++;
   if(F.ff>=F.fechas)terminarFase(S)}
  else{if(F.ri<0)rondaKO(F);const rd=F.rondas[F.ri],tot=rd.partidos;
   rd.cruces.forEach(c=>{if(c.w!=null||c.bye)return;hechos.push(jugarPartidoKO(c,F.pi,tot,F.reglas,sim,R,todoNeutral?'todos':rd.final&&F.reglas.neutralFinal,fz))});
   F.pi++;if(F.pi>=tot){if(rd.final){const c=rd.cruces[0];S.campeon=c.w;S.subcampeon=c.w===c.a?c.b:c.a}else rondaKO(F)}}
  return hechos}
-function terminarFase(S){const F=S.fases[S.fi],d=S.desc;
- if(d.tipo==='liga'){const t=tabla(F.grupos[0],F.fx,d.desempate,S.semilla,d.puntos);S.campeon=t[0].name;S.subcampeon=t[1]?t[1].name:null;return}
+function terminarFase(S){const F=S.fases[S.fi],d=S.desc,ex=extraDe(S,F);
+ /* Apertura y Clausura: la vuelta invierte las localías; si los campeones son distintos y hay final, la juegan (local en la vuelta el mejor de la tabla anual) */
+ if(d.tipo==='liga'&&d.cortos&&F.corto){const t=tabla(F.grupos[0],F.fx,d.desempate,S.semilla,d.puntos,ex);
+  if(F.corto==='A'){S.campeones={apertura:t[0].name,clausura:null};const G=faseLiga('Clausura',S.equipos,d.cortos.ruedas,null);if(d.cortos.ruedas%2)G.fx.forEach(x=>{const h=x.h;x.h=x.a;x.a=h});G.corto='C';S.fases.push(G);S.fi++;return}
+  const A=S.campeones.apertura,C=t[0].name;S.campeones.clausura=C;const an=tablaAnual(S).map(r=>r.name),ord=[A,C].sort((x,y)=>an.indexOf(x)-an.indexOf(y));
+  if(d.cortos.final&&A!==C){const p=d.cortos.partidos===1?1:2;S.fases.push(faseKO(ord,{partidos:p,final:p,neutralFinal:p===1&&!!d.cortos.neutral},'Final'));S.fi++;return}
+  S.campeon=ord[0];S.subcampeon=A===C?(an.find(n=>n!==A)||null):ord[1];return}
+ /* segunda fase dividida: los primeros juegan la fase campeonato y el resto la de descenso, con los puntos que arrastran */
+ if(d.tipo==='liga'&&d.fases2&&!F.f2){const t=tabla(F.grupos[0],F.fx,d.desempate,S.semilla,d.puntos,ex),k=d.fases2.campeonato,ar=d.fases2.arrastre,base={};
+  t.forEach(r=>base[r.name]=ar==='nada'?0:ar==='mitad'?Math.ceil(r.pts/2):r.pts);
+  const G=faseGrupos('Segunda fase',[t.slice(0,k).map(r=>r.name),t.slice(k).map(r=>r.name)],d.fases2.ruedas);G.f2=1;G.base=base;G.nombresG=['Fase campeonato','Fase descenso'];S.fases.push(G);S.fi++;return}
+ if(d.tipo==='liga'){const t=tabla(F.grupos[0],F.f2?F.fx.filter(x=>x.g===0):F.fx,d.desempate,S.semilla,d.puntos,ex);S.campeon=t[0].name;S.subcampeon=t[1]?t[1].name:null;return}
  let sembrados;
- if(d.tipo==='liga-playoff')sembrados=tabla(F.grupos[0],F.fx,d.desempate,S.semilla,d.puntos).slice(0,d.playoff.equipos).map(r=>r.name);
+ if(d.tipo==='liga-playoff')sembrados=tabla(F.grupos[0],F.fx,d.desempate,S.semilla,d.puntos,ex).slice(0,d.playoff.equipos).map(r=>r.name);
  else sembrados=clasificadosGrupos(S,F);
  const K=faseKO(sembrados,d.playoff,'Playoffs');
  if(d.tipo==='grupos-ko'&&!F.suizo)separarGrupos(K,n=>F.grupos.findIndex(g=>g.includes(n)));
@@ -166,7 +189,26 @@ function separarGrupos(K,gr){const s=K.slots;for(let i=0;i<s.length;i+=2){const 
   for(let j=0;j<s.length;j+=2){if(j===i)continue;const c=s[j],e=s[j+1];if(c==null||e==null)continue;
    if(gr(a)!==gr(e)&&gr(c)!==gr(b)){s[i+1]=e;s[j+1]=b;break}}}}
 function simularTodo(S,opts){let g=0;while(!S.campeon&&g++<5000)avanzar(S,opts);return S}
-function tablas(S){return S.fases.filter(f=>f.tipo==='liga').map(f=>({nombre:f.nombre,grupos:f.grupos.map((g,gi)=>tabla(g,f.fx.filter(x=>(x.g||0)===gi),S.desc.desempate,S.semilla,S.desc.puntos))}))}
+function tablas(S){return S.fases.filter(f=>f.tipo==='liga').map(f=>({nombre:f.nombre,grupos:f.grupos.map((g,gi)=>tabla(g,f.fx.filter(x=>(x.g||0)===gi),S.desc.desempate,S.semilla,S.desc.puntos,extraDe(S,f)))}))}
+/* tabla anual: suma todos los partidos de liga de la temporada (Apertura + Clausura, o las dos fases) */
+function tablaAnual(S){const fx=S.fases.filter(f=>f.tipo==='liga').flatMap(f=>f.fx);return tabla(S.equipos,fx,S.desc.desempate,S.semilla,S.desc.puntos,extraDe(S,null))}
+/* orden final de la temporada (el que usan los descensos y los cupos): liga → su tabla; Apertura/Clausura → tabla anual;
+   segunda fase → la de campeonato y después la de descenso; copas → campeón, subcampeón y por la ronda en la que quedaron */
+function tablaFinal(S){const d=S.desc,L=S.fases.filter(f=>f.tipo==='liga');
+ if(d.tipo==='liga'&&d.cortos)return tablaAnual(S).map(r=>r.name);
+ const F2=L.find(f=>f.f2);if(F2)return F2.grupos.flatMap((g,gi)=>tabla(g,F2.fx.filter(x=>x.g===gi),d.desempate,S.semilla,d.puntos,extraDe(S,F2)).map(r=>r.name));
+ if((d.tipo==='liga'||d.tipo==='liga-playoff')&&L[0])return tabla(L[0].grupos[0],L[0].fx,d.desempate,S.semilla,d.puntos,extraDe(S,L[0])).map(r=>r.name);
+ const out=[];const add=n=>{if(n&&!out.includes(n))out.push(n)};add(S.campeon);add(S.subcampeon);
+ S.fases.slice().reverse().forEach(f=>{if(f.tipo==='ko')f.rondas.slice().reverse().forEach(r=>r.cruces.forEach(c=>{add(c.w);add(c.a);add(c.b)}));
+  else tabla(f.grupos.flat(),f.fx,['pts','dg','gf','nombre'],null,d.puntos,extraDe(S,f)).forEach(r=>add(r.name))});
+ S.equipos.forEach(add);return out}
+/* descenso por promedios: reg = [[temporada, club, puntos, partidos]]; cuenta las últimas N temporadas (hasta 'temporada') */
+function promedios(reg,N,temporada,equipos){const m=new Map(equipos.map(n=>[n,{name:n,pts:0,pj:0,t:0,prom:0}]));
+ (reg||[]).forEach(x=>{const r=m.get(x[1]);if(!r||x[0]>temporada||x[0]<=temporada-N)return;r.pts+=+x[2]||0;r.pj+=+x[3]||0;r.t++});
+ const out=[...m.values()];out.forEach(r=>r.prom=r.pj?Math.round(r.pts/r.pj*1000)/1000:0);
+ return out.sort((a,b)=>b.prom-a.prom||b.pts-a.pts||a.name.localeCompare(b.name))}
+/* orden para descender: los k peores promedios van al fondo (el peor último); el resto mantiene el orden de la tabla */
+function ordenDescenso(orden,prom,k){if(!k)return orden.slice();const peor=prom.filter(r=>orden.includes(r.name)).slice(-k).map(r=>r.name);return orden.filter(n=>!peor.includes(n)).concat(peor)}
 /* partidos de la próxima fecha (liga, grupos o la ida/vuelta que toca de una llave), sin modificar el estado.
    En una llave, el local sigue la misma regla que avanzar(): a un partido o en la vuelta define el mejor sembrado. */
 function partidosProximos(S){if(S.campeon)return[];const F=S.fases[S.fi];
@@ -194,6 +236,14 @@ function normRegla(rg){if(rg&&rg.playoffs&&rg._f6)return rg;const o={_f6:1,sup:r
  else if(rg.liguilla)o.faseAscenso={equipos:rg.liguilla,suben:rg.suben||0,nombre:rg.nombreLig||'Fase de ascenso'};
  o.playoffs=(rg.playoffs||rg.po||[]).map(p=>p.cruces?Object.assign({},p):{nombre:p.n,cruces:p.s.slice(),
   partidosPorRonda:p.legs?p.legs.slice():null,final:p.final!=null?p.final:(p.final2?2:(p.partidos||1)),partidos:p.partidos||null,neutral:!!p.neutral,alargue:!!p.alargue,datos:p});
+ /* formas cortas (modo Federación): final entre los ganadores de las zonas, reducido (los de 'desde' a 'hasta' de abajo
+    se juegan un ascenso más) y promoción (el k-ésimo de abajo para arriba de la división superior contra el que sigue abajo).
+    ref: código de la tabla de abajo que se usa (por defecto la primera zona). */
+ const PO=(nombre,cruces,x)=>({nombre,cruces,partidosPorRonda:null,final:+x.partidos===1?1:2,partidos:+x.partidos===1?1:2,neutral:!!x.neutral,alargue:true});
+ if(rg.finalZonas&&o.inf.length>1)o.playoffs.push(PO(rg.finalZonas.nombre||'Final por el ascenso',o.inf.map(c=>c+':1'),rg.finalZonas));
+ if(rg.reducido&&rg.reducido.hasta>rg.reducido.desde){const r=rg.reducido,ref=r.ref||o.inf[0],c=[];for(let p=r.desde;p<=r.hasta;p++)c.push(ref+':'+p);o.playoffs.push(PO(r.nombre||'Reducido',c,r))}
+ if(rg.promocion&&rg.promocion.series>0){const r=rg.promocion,ref=r.ref||o.inf[0];for(let i=1;i<=r.series;i++)o.playoffs.push(PO((r.nombre||'Promoción')+(r.series>1?' '+i:''),[o.sup[0]+':-'+(o.bajan+i),ref+':'+((r.desde||o.suben+1)+i-1)],r))}
+ if(rg.cerrada){o.cerrada=1;o.bajan=0;o.suben=0;delete o.subenPorGrupo;delete o.faseAscenso;o.playoffs=[]}
  return o}
 const subenDe=(rg,c)=>rg.subenPorGrupo&&rg.subenPorGrupo[c]!=null?rg.subenPorGrupo[c]:(rg.suben||0);
 /* núcleo común: decide quién sube y quién baja en una regla. H (ganchos que da quien lo usa):
@@ -216,11 +266,11 @@ function aplicarRegla(rg,H){rg=normRegla(rg);const up=[],down=[];let lig=null;
    Devuelve {mov:[[club,de,a,motivo]], nuevas:{código:[clubes]}, llaves:[...]}. Si una regla queda despareja, avisa. */
 function ascensos(tablasFin,reglas,opts){opts=opts||{};const sim=opts.sim||simDefault(opts),R=rng(hash('asc|'+(opts.semilla||'')));
  const mem={};for(const k in tablasFin)mem[k]=tablasFin[k].slice();const mov=[],llaves=[];
- const tb=c=>tablasFin[c]||[];
+ const tb=c=>tablasFin[c]||[],pos=(t,p)=>(+p<0?t[t.length+ +p]:t[+p-1])||null;
  const H={tabla:tb,elig:tb,esDe:(n,c)=>tb(c).includes(n),puedeSubir:()=>true,llave:x=>llaves.push(x),
   sembrar:(x,lig)=>{const [c,p]=String(x).split(':');if(c==='LIG')return lig?lig[+p-1]||null:null;
-   if(c.endsWith('*')){const pre=c.slice(0,-1);const cs=Object.keys(tablasFin).filter(k=>k.startsWith(pre));return cs.map(k=>tb(k)[+p-1]).filter(Boolean)[0]||null}
-   return tb(c)[+p-1]||null},
+   if(c.endsWith('*')){const pre=c.slice(0,-1);const cs=Object.keys(tablasFin).filter(k=>k.startsWith(pre));return cs.map(k=>pos(tb(k),p)).filter(Boolean)[0]||null}
+   return pos(tb(c),p)},
   liguilla:teams=>{const S=crear({tipo:'liga',ruedas:1},teams,'lig|'+(opts.semilla||''));simularTodo(S,{sim});return tablas(S)[0].grupos[0].map(r=>r.name)},
   jugarLlave:(po,sl,parts)=>{const d=po.datos||po;const pp=d.partidos||(po.partidosPorRonda&&po.partidosPorRonda[0])||2;
    const S=crear({tipo:'ko',ko:{partidos:pp,final:d.final||po.final||pp,alargue:!!po.alargue,penales:true,neutralFinal:!!po.neutral}},parts,'po|'+(opts.semilla||'')+'|'+po.nombre);
@@ -293,11 +343,11 @@ function catalogo(){const out={ligas:{},copas:{},reglas:[]};const g=G();const DR
  for(const k in COPAS)out.copas[k]=normalizar(COPAS[k]);return out}
 function describir(d){d=normalizar(d);const R=d.ruedas===1?'una rueda':d.ruedas===2?'ida y vuelta':d.ruedas+' ruedas';
  const ko=x=>`${x.partidos===1?'a un partido':'ida y vuelta'}${x.final!==x.partidos?(x.final===1?' (final a un partido)':' (final ida y vuelta)'):''}${x.alargue?', alargue':''}${x.penales!==false?' y penales':''}`;
- if(d.tipo==='liga')return `Liga, ${R}${d.torneosCortos?' (Apertura y Clausura)':''}${d.segundaFase?', con segunda fase dividida':''}.`;
+ if(d.tipo==='liga')return `Liga, ${d.cortos?(d.cortos.ruedas===1?'una rueda':d.cortos.ruedas+' ruedas')+' por torneo':R}${d.torneosCortos||d.cortos?' (Apertura y Clausura'+(d.cortos&&d.cortos.final?' con final':'')+')':''}${d.segundaFase||d.fases2?', con segunda fase dividida':''}.`;
  if(d.tipo==='liga-playoff')return `Liga (${R}) + playoff de ${d.playoff.equipos} ${ko(d.playoff)}.`;
  if(d.tipo==='grupos-ko')return d.grupos.suizo?`Fase liga (${d.grupos.fechas} fechas) + eliminación ${ko(d.playoff)}.`:`${d.grupos.cantidad} grupos (${R}), clasifican ${d.grupos.clasifican} por grupo + eliminación ${ko(d.playoff)}.`;
  return `Eliminación directa ${ko(d.ko)}.`}
 
-window.MCFormatos={version:1,normalizar,validar,tabla,roundRobin,bracketOrder,crear,avanzar,simularTodo,tablas,proximaFecha,partidosProximos,resolverCruce,
+window.MCFormatos={version:1,normalizar,validar,tabla,tablaAnual,tablaFinal,promedios,ordenDescenso,roundRobin,bracketOrder,crear,avanzar,simularTodo,tablas,proximaFecha,partidosProximos,resolverCruce,
  ascensos,aplicarRegla,normRegla,deDivision,clasificacion,CLASIFICACION,deLiga,aFmtLiga,copa,fechasCopa,catalogo,describir,COPAS,LIGA_MITAD,LIGA_PO_UNICO,_rng:rng,_hash:hash,_penales:penales,_alargue:alargue,koNombre:KO_NOMBRE};
 })();
