@@ -32,11 +32,20 @@ const LG = [['Argentina', 'ARGENTINA', 'Liga Profesional', 'a'], ['España', 'ES
   ['Alemania', 'ALEMANIA', 'Bundesliga', 'e'], ['Francia', 'FRANCIA', 'Ligue 1', 'f'], ['Brasil', 'BRASIL', 'Brasileirão', 'g'], ['Portugal', 'PORTUGAL', 'Liga Portugal', 'f'], ['Países Bajos', 'PAÍSES BAJOS', 'Eredivisie', 'b'], ['México', 'MÉXICO', 'Liga MX', 'g']];
 
 /* ---------- acciones de cada modo ---------- */
+/* Modo Federación: sus archivos se cargan recién al abrir el modo (no pesan en el arranque; el service worker los
+   guarda igual para usarlos sin internet). MCFedCargar() devuelve una promesa. */
+window.MCFedCargar = function () { if (window.MCFed && window.MCFedUI) return Promise.resolve(); if (window.__fedP) return window.__fedP;
+  const v = (document.querySelector('script[src*="js/inicio/inicio.js"]') || {}).src, q = v && /\?v=([^&]+)/.test(v) ? '?v=' + RegExp.$1 : '';
+  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'css/federacion.css' + q; css.setAttribute('data-tema', 'fijo'); document.head.appendChild(css);
+  const js = src => new Promise((ok, mal) => { const e = document.createElement('script'); e.src = src + q; e.onload = ok; e.onerror = () => mal(new Error(src)); document.body.appendChild(e) });
+  return (window.__fedP = js('js/federacion/nucleo.js').then(() => js('js/federacion/federacion.js')).catch(e => { window.__fedP = null; throw e })) };
+function fed(fn) { MCFedCargar().then(fn).catch(() => pronto()) }
+
 const ACC = {
   carrera: { cargar: () => go('saves'), nueva: () => go('newcareer') },
   torneos: { cargar: () => window.MCTorneos ? MCTorneos.abrir() : toast('Torneos no disponible'), nueva: () => window.MCTorneos ? MCTorneos.abrir({ nuevo: true }) : toast('Torneos no disponible') },
   online: { cargar: () => window.MCLigas ? MCLigas.abrir() : toast('El online no está disponible'), nueva: () => window.MCLigas ? MCLigas.abrir('crear') : toast('El online no está disponible') },
-  federacion: { cargar: () => window.MCFedUI ? MCFedUI.abrir() : pronto(), nueva: () => window.MCFedUI ? MCFedUI.abrir('asis') : pronto() }
+  federacion: { cargar: () => fed(v => MCFedUI.abrir()), nueva: () => fed(v => MCFedUI.abrir('asis')) }
 };
 function pronto() { toast('Modo Federación no disponible') ; const h = document.querySelector('#miH .hero'); if (h) { h.classList.remove('vibra'); void h.offsetWidth; h.classList.add('vibra') } }
 

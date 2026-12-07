@@ -30,6 +30,7 @@ async function nueva(vp, modo) {
   await ctx.route(u => !u.href.startsWith(ORIGEN), r => r.abort());
   await page.addInitScript(m => { window.MC_SORTEO_MS = 0; window.MC_VIDEO_MS = 0; try { if (!sessionStorage.getItem('fd_ini')) { sessionStorage.setItem('fd_ini', '1'); localStorage.clear(); if (m === 'claro') localStorage.setItem('mc_ajustes_v1', JSON.stringify({ modo: 'claro' })) } } catch (e) { } }, modo);
   await page.goto(URL, { waitUntil: 'load' }); await page.waitForTimeout(1500);
+  await page.evaluate(() => MCFedCargar());   /* el modo se carga al abrirlo (como al tocar FEDERACIÓN en el inicio) */
   return { ctx, page };
 }
 /* chequeo de una temporada cerrada: tamaños, duplicados, ascensos = descensos */
