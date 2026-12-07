@@ -21,6 +21,7 @@ const rng = seed => { let a = seed >>> 0; return function () { a |= 0; a = a + 0
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const r1 = v => Math.round(v * 10) / 10;
 const DR = () => window.MC_DIVR || null;
+const LG = () => window.MCFedLigas;
 const LGS = () => typeof LEAGUES !== 'undefined' ? LEAGUES : (window.LEAGUES || {});
 const CLS = () => typeof CLUBS !== 'undefined' ? CLUBS : (window.CLUBS || {});
 const ORD = () => typeof LEAGUE_ORDER !== 'undefined' ? LEAGUE_ORDER : (window.LEAGUE_ORDER || []);
@@ -105,10 +106,10 @@ function nombre(F, R, usados) { const N = nombres(F.pais); for (let i = 0; i < 3
 const POS = ['POR', 'DEF', 'DEF', 'DEF', 'MED', 'MED', 'MED', 'DEL', 'DEL'];
 /* plantel generado de un club nuevo (siempre igual: semilla = nombre del club) */
 function plantelNuevo(F, n) { const x = F.nuevos[n]; if (!x) return null; const R = rng(hash('club|' + n + '|' + F.id)), us = new Set(), out = [], cupo = { POR: 3, DEF: 8, MED: 8, DEL: 6 };
-  for (const pos in cupo) for (let i = 0; i < cupo[pos]; i++) { const age = 18 + Math.floor(R() * 16); out.push({ name: nombre(F, R, us), pos, rating: Math.round(clamp(x.f - 4 + R() * 9 - (age < 21 ? 3 : 0), 40, 90)), age }) }
+  for (const pos in cupo) for (let i = 0; i < cupo[pos]; i++) { const age = 18 + Math.floor(R() * 16); out.push({ name: nombre(F, R, us), pos, rating: Math.round(clamp(x.f - 4 + R() * 9 - (age < 21 ? 3 : 0), 40, 90)), age, nat: F.pais }) }
   return out.sort((a, b) => b.rating - a.rating) }
 function plantel(F, n) { const p = plantelNuevo(F, n); if (p) return p; let r = []; try { r = window.rosterFor ? rosterFor(n) : [] } catch (e) { }
-  return (r || []).map(x => ({ name: x[0], pos: x[1], rating: x[2], age: x[3] })).sort((a, b) => b.rating - a.rating) }
+  return (r || []).map(x => ({ name: x[0], pos: x[1], rating: x[2], age: x[3], nat: x[4] || F.pais })).sort((a, b) => b.rating - a.rating) }
 
 /* ---------- juveniles ---------- */
 const PLAN = { bajo: { n: 'Bajo', c: 2, k: 0, q: 0 }, medio: { n: 'Medio', c: 5, k: 2, q: 2 }, alto: { n: 'Alto', c: 9, k: 4, q: 4 } };
@@ -162,10 +163,11 @@ async function crear(o) {
     mundo: {}, inbox: [], obj: [], hist: [], rk: [], ntVisto: 0, _g: 0
   };
   if (!N.divs.length) throw new Error('Ese país no tiene liga en el juego');
+  LG().inicial(N);
   mov(N, 'Presupuesto inicial', 0);
   const rk = ranking(N); N.rk.push([BASE, rk.pos, rk.pts]); N.rep = clamp(Math.round(100 - (rk.pos - 1) * 1.1) * .6 + clamp((nivelMedio(N, 1) - 55) * 2.2, 0, 100) * .4, 5, 99) | 0;
   N.juv.lista = camada(N, rng(hash(N.id + '|juv0')));
-  objetivosTemporada(N, true);
+  objetivosTemporada(N, true); LG().iniciar(N);
   aviso(N, `Bienvenido a la ${N.nombre}. Temporada ${BASE}/${String(BASE + 1).slice(2)}.`);
   F = N; guardar(N); return N }
 function idx() { try { return JSON.parse(LS.getItem(KI) || '[]') || [] } catch (e) { return [] } }
@@ -176,7 +178,7 @@ function guardar(X) { X = X || F; if (!X || !LS) return false; X._g = (X._g || 0
   programarNube(X); return true }
 function migrar(X) { if (!X || typeof X !== 'object') return null; X.v = X.v || 1; X.bon = Object.assign({ all: 0, l1: 0, l2: 0, l3: 0, l4: 0, l5: 0 }, X.bon || {}); X.ext = X.ext || { tv: 0, pat: 0 }; X.bonClub = X.bonClub || {}; X.libres = X.libres || []; X.nuevos = X.nuevos || {};
   X.comp = X.comp || { copa: 1, super: 1, torneos: [] }; X.comp1 = X.comp1 || {}; X.pol = X.pol || { cal: 'equilibrado', tv: 'merito', ces: 1 }; X.mundo = X.mundo || {}; X.inbox = X.inbox || []; X.obj = X.obj || []; X.hist = X.hist || []; X.rk = X.rk || [];
-  X.sel = X.sel || { nat: X.pais }; X.sel.juv = X.sel.juv || { u23: null, u20: null, u17: null }; return X }
+  X.sel = X.sel || { nat: X.pais }; X.sel.juv = X.sel.juv || { u23: null, u20: null, u17: null }; if (LG()) LG().migrar(X); return X }
 function abrir(id) { if (!LS) return null; let X = null; try { X = JSON.parse(LS.getItem(KP + id) || 'null') } catch (e) { } X = migrar(X); if (X) { F = X; try { LS.setItem(KU, X.id) } catch (e) { } } return X }
 function borrar(id) { try { LS.removeItem(KP + id); LS.setItem(KI, JSON.stringify(idx().filter(x => x.id !== id))) } catch (e) { } if (F && F.id === id) F = null }
 function ultima() { try { const u = LS.getItem(KU); if (u && LS.getItem(KP + u)) return u } catch (e) { } const l = idx(); return l.length ? l[0].id : null }
@@ -198,7 +200,7 @@ async function bajarNube(id) { const r = await MCNube.rest('federaciones', 'sele
 const pendiente = X => conCar(X || F, () => window.MCInter ? MCInter.pendiente() : null);
 function avanzarFecha(X) { X = X || F; if (X.fin) return { error: 'La partida terminó' }; if (pendiente(X)) return { error: 'Jugá o simulá el partido pendiente de la selección' };
   if (X.slot >= SL.length) return { cierre: true }; const sl = SL[X.slot];
-  conCar(X, c => { c.round = X.slot; if (sl === 'jun') MCInter.finTemporada(c); else MCInter.tick(c, FR[sl]) });
+  conCar(X, c => { c.round = X.slot; if (sl === 'jun') MCInter.finTemporada(c); else MCInter.tick(c, FR[sl]) }); if (sl !== 'jun') LG().avanzar(X, sl);
   X.slot++; const p = pendiente(X); guardar(X); return { fecha: MES[sl], pend: p } }
 /* simular el partido pendiente (el ranking se actualiza una sola vez, al poner el resultado) */
 function simularPendiente(X) { X = X || F; return conCar(X, () => { const p = MCInter.pendiente(); if (!p) return null; const st = mcNTState(), a0 = st.pts[p.a], b0 = st.pts[p.b];
@@ -252,34 +254,17 @@ function crearClub(X, o) { X = X || F; o = o || {}; const e = validarNombre(X, o
   const ref = X.divs.filter(x => x.lv === lv).flatMap(x => x.eq), f = ref.length ? ref.reduce((a, m) => a + fuerzaBase(X, m), 0) / ref.length - 2 : 58;
   const col = [/^#[0-9a-f]{6}$/i.test(o.c1) ? o.c1 : '#1f4e9a', /^#[0-9a-f]{6}$/i.test(o.c2) ? o.c2 : '#ffffff'];
   X.nuevos[n] = { f: r1(clamp(+o.f || f, 40, 85)), col, est: String(o.est || ('Estadio ' + n)).slice(0, 50), cap: clamp(Math.round(+o.cap || 8000), 500, 120000), ciudad: String(o.ciudad || '').slice(0, 40), s: X.season };
-  if (d) d.eq.push(n); else X.libres.push(n); setSat(X, n, 70); aviso(X, `Se fundó ${n}${d ? ' en ' + d.n : ''}.`); guardar(X); return { ok: true, n } }
-function quitarEquipo(X, n) { X = X || F; const d = divDe(X, n); if (!d) return 'Ese club no juega en ninguna división'; d.eq = d.eq.filter(x => x !== n); if (!X.libres.includes(n)) X.libres.push(n); setSat(X, n, sat(X, n) - 25); guardar(X); return null }
-function agregarEquipo(X, n, divId) { X = X || F; const d = X.divs.find(x => x.id === divId); if (!d) return 'Elegí una división'; if (d.eq.includes(n)) return 'Ya está en esa división';
-  const de = divDe(X, n); if (de) { de.eq = de.eq.filter(x => x !== n); setSat(X, n, sat(X, n) + (d.lv < de.lv ? 15 : -20)) } else setSat(X, n, sat(X, n) + 10);
-  X.libres = X.libres.filter(x => x !== n); d.eq.push(n); guardar(X); return null }
+  if (o.amateur) X.nuevos[n].gen = 1; X.libres.push(n); setSat(X, n, 70); if (d) LG().proponer(X, 'club+', { n, div: d.id });
+  if (!o.amateur) aviso(X, `Se fundó ${n}${d ? '. Juega en ' + d.n + ' desde la temporada que viene' : ''}.`); guardar(X); return { ok: true, n } }
+/* cambios de estructura: quedan pendientes (se confirman y se aplican al cerrar la temporada) */
+function quitarEquipo(X, n) { X = X || F; if (!divDe(X, n)) return 'Ese club no juega en ninguna división'; LG().proponer(X, 'club-', { n }); return null }
+function agregarEquipo(X, n, divId) { X = X || F; const d = X.divs.find(x => x.id === divId); if (!d) return 'Elegí una división'; if (d.eq.includes(n)) return 'Ya está en esa división'; LG().proponer(X, 'mover', { n, div: divId }); return null }
 const moverEquipo = agregarEquipo;
 function crearDivision(X, o) { X = X || F; o = o || {}; const n = String(o.n || '').trim(); if (n.length < 3 || n.length > 50 || /[<>"]/.test(n)) return { error: 'Nombre de división no válido' };
-  const lv = clamp(Math.round(+o.lv || (Math.max(...niveles(X)) + 1)), 1, 9); const id = 'd' + (Math.max(-1, ...X.divs.map(d => +String(d.id).slice(1) || 0)) + 1);
-  const eq = (o.eq || []).filter(m => X.libres.includes(m)); X.libres = X.libres.filter(m => !eq.includes(m));
-  X.divs.push({ id, n, lv, key: null, eq, fmt: { tipo: 'liga', ruedas: 2, n: Math.max(eq.length, +o.equipos || eq.length || 10), bajan: 0, poAsc: false, playoff: 4 }, prox: null, ult: null, nueva: X.season });
-  /* la división de arriba ahora tiene a quién mandar descensos */
-  const sup = X.divs.filter(d => d.lv === lv - 1); sup.forEach(d => { if (!d.fmt.bajan) (d.prox = d.prox || Object.assign({}, d.fmt)).bajan = 2 });
-  X.divs.sort((a, b) => a.lv - b.lv); guardar(X); return { ok: true, id } }
-function borrarDivision(X, id) { X = X || F; const d = X.divs.find(x => x.id === id); if (!d) return 'No existe esa división'; if (X.divs.length <= 1) return 'Tiene que quedar al menos una división';
-  X.libres.push(...d.eq.filter(n => !X.libres.includes(n))); X.divs = X.divs.filter(x => x !== d);
-  /* se compactan los niveles (sin huecos) */
-  niveles(X).forEach((lv, i) => X.divs.filter(x => x.lv === lv).forEach(x => x.lv = i + 1)); const ul = Math.max(...niveles(X)); X.divs.filter(x => x.lv === ul).forEach(x => { x.fmt.bajan = 0; if (x.prox) x.prox.bajan = 0 });
-  guardar(X); return null }
-function renombrarDivision(X, id, n) { X = X || F; const d = X.divs.find(x => x.id === id); n = String(n || '').trim(); if (!d || n.length < 3 || n.length > 50 || /[<>"]/.test(n)) return 'Nombre no válido'; d.n = n; guardar(X); return null }
-/* formato para la temporada siguiente: tipo (liga / liga + playoff), ruedas, equipos, ascensos/descensos, playoff de ascenso */
-function descDe(fmt) { const d = { tipo: fmt.tipo === 'liga-playoff' ? 'liga-playoff' : 'liga', ruedas: clamp(+fmt.ruedas || 2, 1, 4) }; if (d.tipo === 'liga-playoff') d.playoff = { equipos: clamp(+fmt.playoff || 4, 2, 16), partidos: 2, final: 1 }; return d }
-function cambiarFormato(X, id, f) { X = X || F; const d = X.divs.find(x => x.id === id); if (!d) return 'No existe esa división'; const nv = Object.assign({}, d.prox || d.fmt, f || {});
-  nv.n = clamp(Math.round(+nv.n || d.eq.length), 2, 40); nv.ruedas = clamp(Math.round(+nv.ruedas || 2), 1, 4); nv.bajan = clamp(Math.round(+nv.bajan || 0), 0, Math.floor(nv.n / 2)); nv.playoff = clamp(Math.round(+nv.playoff || 4), 2, Math.min(16, nv.n)); nv.poAsc = !!nv.poAsc; nv.tipo = nv.tipo === 'liga-playoff' ? 'liga-playoff' : 'liga';
-  const ult = d.lv === Math.max(...niveles(X)); if (ult) nv.bajan = 0;
-  const err = window.MCFormatos ? MCFormatos.validar(descDe(nv), nv.n) : []; if (err.length) return err.join(' ');
-  if (nv.n < d.eq.length) satNivel(X, l => l === d.lv, -3);
-  d.prox = nv; guardar(X); return null }
-
+  const max = Math.max(...niveles(X)), lv = clamp(Math.round(+o.lv || (max + 1)), 1, max + 1), zona = !!o.zona && lv <= max; const id = LG().nuevoId(X, 'd');
+  const p = LG().proponer(X, 'div+', { id, n, lv, zona, equipos: clamp(Math.round(+o.equipos || 10), 2, 40) }); return { ok: true, id, p: p.id } }
+function borrarDivision(X, id) { X = X || F; if (!X.divs.find(x => x.id === id)) return 'No existe esa división'; if (X.divs.length <= 1) return 'Tiene que quedar al menos una división'; LG().proponer(X, 'div-', { div: id }); return null }
+function renombrarDivision(X, id, n) { X = X || F; return LG().identidad(X, 'div', id, { n }) }
 /* ---------- infraestructura, juveniles, clubes, competiciones ---------- */
 const costo = (X, c) => r1(c * ({ principiante: .8, normal: 1, experto: 1.2, leyenda: 1.4 })[X.dif]);
 function iniciarProyecto(X, id) { X = X || F; const P = INFRA[id]; if (!P) return 'Proyecto desconocido'; if (X.infra.hechos.some(h => h[0] === id) || X.infra.act.some(a => a.id === id)) return 'Ese proyecto ya se hizo o está en marcha';
@@ -290,54 +275,7 @@ function planJuvenil(X, p) { X = X || F; if (!PLAN[p]) return 'Plan desconocido'
 function politica(X, k, v) { X = X || F; if (k === 'cal' && CAL[v]) X.pol.cal = v; else if (k === 'tv' && TV[v]) X.pol.tv = v; else if (k === 'ces') X.pol.ces = v ? 1 : 0; else return 'Opción desconocida'; guardar(X); return null }
 function financiar(X, id) { X = X || F; const P = COMPARTIDOS[id]; if (!P) return 'Proyecto desconocido'; X.comp1[X.season] = X.comp1[X.season] || []; if (X.comp1[X.season].includes(id)) return 'Ya se financió esta temporada';
   const c = costo(X, P.c); if (X.pres < c) return 'No alcanza el presupuesto (' + c + ' M€)'; mov(X, P.n, -c); P.fx(X); X.comp1[X.season].push(id); guardar(X); return null }
-function crearTorneo(X, o) { X = X || F; o = o || {}; const n = String(o.n || '').trim(); if (n.length < 3 || n.length > 50 || /[<>"]/.test(n)) return { error: 'Nombre no válido' };
-  const eq = [...new Set((o.eq || []).filter(m => todos(X).includes(m)))]; const desc = { tipo: ['liga', 'ko', 'grupos-ko'].includes(o.tipo) ? o.tipo : 'ko', ruedas: o.tipo === 'liga' ? 1 : 1 };
-  if (desc.tipo === 'grupos-ko') desc.grupos = { cantidad: Math.max(2, Math.floor(eq.length / 4)), clasifican: 2 }; if (desc.tipo === 'ko') desc.ko = { partidos: 1, final: 1 };
-  const err = MCFormatos.validar(desc, eq.length); if (err.length) return { error: err.join(' ') };
-  const t = { id: 't' + Date.now().toString(36), n, desc, eq, activo: 1, campeones: [] }; X.comp.torneos.push(t); guardar(X); return { ok: true, id: t.id } }
-function editarTorneo(X, id, o) { X = X || F; const t = X.comp.torneos.find(x => x.id === id); if (!t) return 'No existe ese torneo'; if (o.n != null) { const n = String(o.n).trim(); if (n.length < 3 || n.length > 50 || /[<>"]/.test(n)) return 'Nombre no válido'; t.n = n }
-  if (o.activo != null) t.activo = o.activo ? 1 : 0; if (o.borrar) X.comp.torneos = X.comp.torneos.filter(x => x !== t); guardar(X); return null }
-
 /* ---------- cierre de temporada ---------- */
-function interleave(lists) { const out = [], m = Math.max(0, ...lists.map(l => l.length)); for (let i = 0; i < m; i++) lists.forEach(l => { if (l[i] != null) out.push(l[i]) }); return out }
-function jugarLigas(X, R) { const fz = n => fuerza(X, n), res = {};
-  X.divs.forEach(d => { if (d.eq.length < 2) { d.ult = null; res[d.id] = d.eq.slice(); return } let S;
-    try { S = MCFormatos.crear(descDe(d.fmt), d.eq, X.id + '|' + X.season + '|' + d.id) } catch (e) { S = MCFormatos.crear({ tipo: 'liga', ruedas: 2 }, d.eq, X.id + '|' + X.season + '|' + d.id) }
-    MCFormatos.simularTodo(S, { fuerza: fz }); const tb = MCFormatos.tablas(S)[0].grupos[0];
-    d.ult = { s: X.season, campeon: S.campeon, sub: S.subcampeon, t: tb.map(r => [r.name, r.pj, r.g, r.e, r.p, r.gf, r.gc, r.pts]), po: d.fmt.tipo === 'liga-playoff' };
-    res[d.id] = tb.map(r => r.name) });
-  return res }
-/* ascensos y descensos (de arriba hacia abajo): bajan los últimos de cada división; suben los mejores de la de abajo
-   (intercalando grupos) los que hagan falta para llegar a la cantidad de equipos de la temporada siguiente. */
-function ascensos(X, orden, R) { const lvs = niveles(X), listas = lvs.map(lv => { const ds = X.divs.filter(d => d.lv === lv); return interleave(ds.map(d => orden[d.id] || d.eq.slice())) });
-  const T = lvs.map(lv => X.divs.filter(d => d.lv === lv).reduce((a, d) => a + ((d.prox || d.fmt).n || d.eq.length), 0));
-  const B = lvs.map(lv => X.divs.filter(d => d.lv === lv).reduce((a, d) => a + (d.fmt.bajan || 0), 0));
-  const llaves = [];
-  /* playoff de ascenso: el último cupo de ascenso lo define una llave de 4 entre los que siguen en la tabla */
-  for (let i = 1; i < lvs.length; i++) { const k = Math.max(0, T[i - 1] - (listas[i - 1].length - B[i - 1])); const usa = X.divs.some(d => d.lv === lvs[i] && d.fmt.poAsc);
-    if (usa && k >= 1 && listas[i].length >= k + 3) { const cand = listas[i].slice(k - 1, k + 3); try { const S = MCFormatos.crear({ tipo: 'ko', ko: { partidos: 2, final: 1 } }, cand, X.id + '|po|' + X.season + '|' + i); MCFormatos.simularTodo(S, { fuerza: n => fuerza(X, n) });
-        const g = S.campeon; listas[i].splice(k - 1, 4, g, ...cand.filter(x => x !== g)); llaves.push({ lv: lvs[i], equipos: cand, ganador: g }) } catch (e) { } } }
-  const nuevo = [], movs = []; let entran = [];
-  for (let i = 0; i < lvs.length; i++) { const propio = listas[i], ult = i === lvs.length - 1;
-    if (ult) { nuevo[i] = entran.concat(propio); break }
-    let quedan = propio.slice(0, Math.max(0, propio.length - B[i])), bajan = propio.slice(Math.max(0, propio.length - B[i]));
-    let lista = entran.concat(quedan);
-    if (lista.length > T[i]) { const extra = Math.min(lista.length - T[i], quedan.length); bajan = quedan.splice(quedan.length - extra, extra).concat(bajan); lista = entran.concat(quedan) }
-    const falta = Math.max(0, T[i] - lista.length), suben = listas[i + 1].slice(0, falta); listas[i + 1] = listas[i + 1].slice(suben.length);
-    suben.forEach(n => movs.push([n, lvs[i + 1], lvs[i]])); bajan.forEach(n => movs.push([n, lvs[i], lvs[i + 1]]));
-    nuevo[i] = lista.concat(suben); entran = bajan }
-  /* reparto en las divisiones de cada nivel: cada club se queda en su grupo; los nuevos van a donde faltan */
-  lvs.forEach((lv, i) => { const ds = X.divs.filter(d => d.lv === lv), set = nuevo[i] || [], tgt = ds.map(d => (d.prox || d.fmt).n || d.eq.length);
-    const nuevaEq = ds.map(d => d.eq.filter(n => set.includes(n))); const llegan = set.filter(n => !ds.some(d => d.eq.includes(n)));
-    llegan.forEach(n => { let j = 0, best = -1e9; nuevaEq.forEach((l, k) => { const def = tgt[k] - l.length; if (def > best) { best = def; j = k } }); nuevaEq[j].push(n) });
-    ds.forEach((d, k) => d.eq = nuevaEq[k]) });
-  movs.forEach(([n, de, a]) => setSat(X, n, sat(X, n) + (a < de ? 6 : -6)));
-  return { movs, llaves } }
-function copaNacional(X) { const t = X.divs.filter(d => d.lv <= 2).sort((a, b) => a.lv - b.lv).flatMap(d => d.ult ? d.ult.t.map(r => r[0]) : d.eq); if (t.length < 4) return null;
-  let n = 2; while (n * 2 <= Math.min(64, t.length)) n *= 2; const eq = t.slice(0, n); const S = MCFormatos.crear({ tipo: 'ko', ko: { partidos: 1, final: 1, sorteo: true } }, eq, X.id + '|copa|' + X.season);
-  MCFormatos.simularTodo(S, { fuerza: m => fuerza(X, m) }); return { campeon: S.campeon, sub: S.subcampeon, n } }
-function supercopa(X, liga, copa) { if (!liga) return null; const b = copa && copa.campeon !== liga.campeon ? copa.campeon : liga.sub; if (!b) return null;
-  const S = MCFormatos.crear({ tipo: 'ko', ko: { partidos: 1, final: 1 } }, [liga.campeon, b], X.id + '|super|' + X.season); MCFormatos.simularTodo(S, { fuerza: m => fuerza(X, m) }); return { campeon: S.campeon, sub: S.subcampeon } }
 function torneosJuveniles(X, R) { const y = X.season + 1, out = []; const cats = []; if (y % 2 === 1) cats.push(['u20', 'Mundial Sub-20 ' + y], ['u17', 'Mundial Sub-17 ' + y]); if (y % 4 === 0) cats.push(['u23', 'Torneo olímpico Sub-23 ' + y]);
   if (!cats.length) return out; const rk = conCar(X, () => window.mcNTRanking ? mcNTRanking(null) : []).filter(n => n !== X.pais).slice(0, 15);
   cats.forEach(([cat, nom]) => { const mio = fuerzaJuv(X, cat) + (X.pol.ces ? 1 : -1); const riv = rk.map((n, i) => [n, 68 - i * .6 - (cat === 'u17' ? 8 : cat === 'u20' ? 5 : 2) + R() * 4]);
@@ -347,21 +285,14 @@ function torneosJuveniles(X, R) { const y = X.season + 1, out = []; const cats =
   return out }
 function cerrarTemporada(X) { X = X || F; if (X.fin) return { error: 'La partida terminó' }; if (X.slot < SL.length) return { error: 'Faltan fechas FIFA por jugar' }; if (pendiente(X)) return { error: 'Jugá o simulá el partido pendiente' };
   const s = X.season, R = rng(hash(X.id + '|cierre|' + s)), H = { s, camp: [], movs: [], llaves: [], copa: null, super: null, torneos: [], juv: [], sel: null, nt: [], obj: [], pres: 0, rk: 0, rep: 0, junta: 0, dev: 0, nivel1: nivelMedio(X, 1) };
-  /* 1) ligas, copa, supercopa, torneos de la federación */
-  const orden = jugarLigas(X, R); X.divs.forEach(d => { if (d.ult) H.camp.push([d.n, d.ult.campeon, d.lv]) });
-  const d1 = X.divs.filter(d => d.lv === 1 && d.ult)[0], liga = d1 ? { campeon: d1.ult.campeon, sub: d1.ult.sub } : null;
-  if (X.comp.copa) H.copa = copaNacional(X); if (X.comp.super) H.super = supercopa(X, liga, H.copa);
-  X.comp.torneos.filter(t => t.activo).forEach(t => { const eq = t.eq.filter(n => todos(X).includes(n)); if (MCFormatos.validar(t.desc, eq.length).length) return; const S = MCFormatos.crear(t.desc, eq, X.id + '|' + t.id + '|' + s); MCFormatos.simularTodo(S, { fuerza: n => fuerza(X, n) });
-    t.campeones.unshift([s, S.campeon]); H.torneos.push([t.n, S.campeon]) });
+  /* 1) ligas, copas, ligas de reserva y juveniles, cupos y economía de las ligas (js/federacion/ligas.js) */
+  LG().cerrarA(X, H); const d1 = X.divs.filter(d => d.lv === 1 && d.ult)[0], liga = d1 ? { campeon: d1.ult.campeon, sub: d1.ult.sub } : null;
   /* 2) selecciones: títulos y premios */
   const nh = X.mundo.ntHist || [], nuevos = nh.slice(0, Math.max(0, nh.length - (X.ntVisto || 0))); X.ntVisto = nh.length; let premio = 0;
   nuevos.forEach(r => { if (!r || !(r.teams || []).includes(X.pais)) return; const wc = /Mundial/i.test(r.name); premio += wc ? 9 : 4; if (r.champ === X.pais) { premio += wc ? 30 : 12; H.nt.push(['Campeón', r.name]) } else if (r.runner === X.pais) { premio += wc ? 14 : 6; H.nt.push(['Subcampeón', r.name]) } else H.nt.push(['Participó', r.name]) });
   H.sel = { pj: X.sel.pj || 0, g: X.sel.g || 0, e: X.sel.e || 0 }; H.juv = torneosJuveniles(X, R); H.juv.forEach(j => { if (j.yo === 'Campeón') premio += 3 });
   /* 3) ascensos y descensos + formatos nuevos */
-  const A = ascensos(X, orden, R); H.movs = A.movs; H.llaves = A.llaves; X.divs.forEach(d => { if (d.prox) { d.fmt = d.prox; d.prox = null } });
-  const ul = Math.max(...niveles(X)); X.divs.forEach(d => { if (d.lv === ul) d.fmt.bajan = 0;
-    /* si una división quedó con otra cantidad (la última absorbe lo que sobra cuando se achican las de arriba), el formato pasa a la cantidad real */
-    if (d.eq.length !== d.fmt.n && d.eq.length >= 2) { aviso(X, `${d.n} pasa a tener ${d.eq.length} equipos por los ascensos y descensos.`); d.fmt.n = d.eq.length } });
+  LG().ascensos(X, H); LG().historia(X, H); LG().aplicarPend(X, H); LG().tamanos(X, H);
   /* 4) infraestructura */
   const listos = []; X.infra.act = X.infra.act.filter(a => { const P = INFRA[a.id]; if (X.congelado) { a.fin++; return true } if (a.pag < P.d) { const cu = r1(a.c / P.d); mov(X, P.n + ` (cuota ${a.pag + 1} de ${P.d})`, -cu); a.pag++ }
     if (s >= a.fin) { P.fx(X); X.infra.hechos.push([a.id, s]); X.dev = clamp(X.dev + 6, 0, 100); listos.push(P.n); return false } return true });
@@ -369,12 +300,12 @@ function cerrarTemporada(X) { X = X || F; if (X.fin) return { error: 'La partida
   /* 5) juveniles */
   crecer(X); const cam = camada(X, R); X.juv.lista = X.juv.lista.concat(cam); H.juvNuevos = cam.length; mov(X, 'Plan juvenil ' + PLAN[X.juv.plan].n.toLowerCase(), -PLAN[X.juv.plan].c); mov(X, 'Academias (nivel ' + X.juv.acad + ')', -r1(X.juv.acad * 2.5));
   /* 6) clubes: calendario y reparto de TV */
-  satTodos(X, X.pol.cal === 'clubes' ? 4 : X.pol.cal === 'seleccion' ? -4 : 0); if (X.pol.tv === 'igualitario') { satNivel(X, l => l === 1, -3); satNivel(X, l => l >= 2, 5) } else { satNivel(X, l => l === 1, 3); satNivel(X, l => l >= 2, -2) }
+  satTodos(X, X.pol.cal === 'clubes' ? 4 : X.pol.cal === 'seleccion' ? -4 : 0); if (!X.cal.libres) satTodos(X, -2); if (X.cal.semana) satTodos(X, -1);
   if (!X.pol.ces) satTodos(X, 1); const sp = satProm(X);
   /* 7) presupuesto */
   const rk = ranking(X), lv1 = nivelMedio(X, 1), B0 = X.base;
-  const pat = r1(B0 * .22 * (.6 + X.rep / 100) * (1 + X.ext.pat)), tv = r1(B0 * .25 * (1 + (lv1 - 65) / 40) + X.ext.tv), cuotas = r1(B0 * .08 * (sp / 60)), sue = r1(B0 * .5);
-  mov(X, 'Patrocinios', pat); mov(X, 'Derechos de TV', tv); mov(X, 'Cuotas de los clubes', cuotas); if (premio) mov(X, 'Premios de las selecciones', premio); mov(X, 'Sueldos y estructura', -sue);
+  const pat = r1(B0 * .22 * (.6 + X.rep / 100) * (1 + X.ext.pat)), tv = r1(B0 * .12 * (1 + (lv1 - 65) / 40) + X.ext.tv), cuotas = r1(B0 * .08 * (sp / 60)), sue = r1(B0 * .5);
+  mov(X, 'Patrocinios', pat); mov(X, 'Derechos de TV de la selección', tv); mov(X, 'Cuotas de los clubes', cuotas); if (premio) mov(X, 'Premios de las selecciones', premio); mov(X, 'Sueldos y estructura', -sue);
   /* 8) ranking, reputación y desarrollo */
   X.rk.push([s + 1, rk.pos, rk.pts]); const tit = H.nt.filter(x => x[0] === 'Campeón').length;
   const meta = clamp(100 - (rk.pos - 1) * 1.1, 5, 100) * .6 + clamp((lv1 - 55) * 2.2, 0, 100) * .3 + tit * 6 + (X.pol.cal === 'seleccion' ? 2 : 0);
@@ -388,6 +319,7 @@ function cerrarTemporada(X) { X = X || F; if (X.fin) return { error: 'La partida
   /* 10) fin o temporada nueva */
   X.t++; if (X.junta <= 8 || X.rojo >= DIF[X.dif].rojo) X.fin = 'despido'; else if (X.dur && X.t >= X.dur) X.fin = 'cumplido';
   conCar(X, c => { try { MCInter.antesDeNueva(c) } catch (e) { } }); X.season = s + 1; X.slot = 0; X.sel.pj = 0; X.sel.g = 0; X.sel.e = 0;
+  Object.values(X.club).forEach(c => { c.sanc = c.sanc.filter(x => x.s >= X.season) }); LG().iniciar(X);
   if (!X.fin) objetivosTemporada(X, false); X.obj = X.obj.filter(o => o.ok == null || o.hasta >= X.season - 6);
   guardar(X); return { ok: true, hist: H } }
 /* toda la temporada de una (los partidos de la selección se simulan) */
@@ -403,8 +335,8 @@ window.MCFed = {
   subirNube, listaNube, bajarNube, enCuenta,
   fuerza, fuerzaBase, nivelMedio, nivelDe, divDe, niveles, todos, sat, satProm, plantel, devLabel, ranking, tablero, avance, costo,
   pendiente, avanzarFecha, simularPendiente, simularPendientes, jugarPendiente, calendario, competiciones, vistaComp, convocados, onceDe, pool, convocar, titular, juvenilSel, convocarJuv, fuerzaJuv,
-  crearClub, quitarEquipo, agregarEquipo, moverEquipo, crearDivision, borrarDivision, renombrarDivision, cambiarFormato, descDe,
-  iniciarProyecto, mejorarAcademia, planJuvenil, politica, financiar, crearTorneo, editarTorneo,
-  cerrarTemporada, simularTemporada, conCar, _ascensos: ascensos
+  crearClub, quitarEquipo, agregarEquipo, moverEquipo, crearDivision, borrarDivision, renombrarDivision,
+  iniciarProyecto, mejorarAcademia, planJuvenil, politica, financiar,
+  cerrarTemporada, simularTemporada, conCar, temp: s => s + '/' + String(s + 1).slice(2), _int: { setSat, mov, aviso, satTodos }
 };
 })();

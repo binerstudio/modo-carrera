@@ -50,7 +50,7 @@ const seg = (l, cur, fn) => `<div class="fdSeg" role="group">${l.map(([v, n]) =>
 const barra = (p, cls) => `<span class="fdBar ${cls || ''}" role="progressbar" aria-valuenow="${Math.round(p)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.max(0, Math.min(100, p))}%"></i></span>`;
 const estrellas = n => `<span class="fdStars" aria-label="${num(n)} de 5">${[1, 2, 3, 4, 5].map(i => `<i class="${n >= i ? 'on' : n >= i - .5 ? 'mid' : ''}">${IC.estrella}</i>`).join('')}</span>`;
 const bandera = p => `<span class="fdFlag">${esc(M().flag(p))}</span>`;
-function escudo(n, size) { size = size || 28; const X = F(), x = X && X.nuevos[n];
+function escudo(n, size) { size = size || 28; const X = F(), x0 = X && X.nuevos[n], cr = X && X.colores && X.colores[n], x = x0 || (cr ? { col: cr } : null);
   if (x) { const ini = String(n).split(/\s+/).filter(w => w.length > 2 || /^[A-Z]/.test(w)).map(w => w[0]).join('').slice(0, 3).toUpperCase() || n.slice(0, 2).toUpperCase();
     const lum = h => { const v = parseInt(h.slice(1), 16); return ((v >> 16) * .3 + ((v >> 8) & 255) * .59 + (v & 255) * .11) / 255 };
     return `<svg class="fdEsc" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 L57 12 V30 C57 45 46 55 32 60 C18 55 7 45 7 30 V12 Z" fill="${x.col[0]}" stroke="${x.col[1]}" stroke-width="4"/><text x="32" y="39" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="${ini.length > 2 ? 15 : 19}" fill="${lum(x.col[0]) > .6 ? '#10203a' : '#ffffff'}">${esc(ini)}</text></svg>` }
@@ -92,8 +92,9 @@ function vAsis() { const f = V.f, p = V.paso, D = M();
 function listaPaises(l) { const f = V.f; return l.length ? l.map(x => `<button type="button" class="fdRow${f.pais === x ? ' on' : ''}" aria-pressed="${f.pais === x}" onclick="MCFedUI.pais(${ref(x)})"><span class="iz">${bandera(x)}</span><span class="tx"><b>${esc(x)}</b><small>${esc((LEAGUES[x] || {}).nombre || '')}</small></span><span class="de">${f.pais === x ? IC.check : IC.der}</span></button>`).join('') : vacio('No hay países con ese nombre.') }
 
 /* ---------- 3) pantalla principal ---------- */
+const LIGV = ['div', 'club', 'nuevoClub', 'nuevaDiv', 'libres'];
 const NAV = [['main', 'casa', 'Inicio'], ['sel', 'camiseta', 'Selección'], ['ligas', 'copa', 'Ligas'], ['obj', 'diana', 'Proyectos'], ['hist', 'barras', 'Historial']];
-const nav = () => `<nav class="fdNav" aria-label="Federación">${NAV.map(([v, i, n]) => `<button type="button" class="${V.v === v || (v === 'ligas' && ['div', 'club', 'nuevoClub', 'nuevaDiv', 'libres'].includes(V.v)) ? 'on' : ''}" aria-current="${V.v === v ? 'page' : 'false'}" onclick="MCFedUI.ir('${v}')">${IC[i]}<span>${n}</span></button>`).join('')}</nav>`;
+const nav = () => `<nav class="fdNav" aria-label="Federación">${NAV.map(([v, i, n]) => `<button type="button" class="${V.v === v || (v === 'ligas' && LIGV.includes(V.v)) ? 'on' : ''}" aria-current="${V.v === v ? 'page' : 'false'}" onclick="MCFedUI.ir('${v}')">${IC[i]}<span>${n}</span></button>`).join('')}</nav>`;
 function agenda(X, tb) {
   if (X.fin) return `<div class="fdCard fdAgenda fin"><div><small>${X.fin === 'despido' ? 'Fin del proyecto' : 'Proyecto terminado'}</small><b>${X.fin === 'despido' ? 'La junta te despidió' : 'Cumpliste las ' + X.dur + ' temporadas'}</b><p>Confianza de la junta: ${X.junta} %. Mirá el balance en el historial.</p></div><div class="fdBtns"><button type="button" class="pri" data-pri onclick="MCFedUI.ir('hist')">${IC.barras}<span>Ver historial</span></button><button type="button" class="sec" onclick="MCFedUI.nueva()">${IC.mas}<span>Nueva federación</span></button></div></div>`;
   const p = tb.pend; if (p) { const yo = X.pais, riv = p.a === yo ? p.b : p.a;
@@ -151,53 +152,6 @@ function vSel() { const X = F(), t = V.tab.sel || 'conv';
   return `${hd(T.sel)}${tabs('sel', [['conv', 'Convocatoria'], ['once', 'Alineación'], ['part', 'Partidos'], ['juv', 'Juveniles'], ['tor', 'Torneos']])}<div class="fdBody">${b}</div>` }
 
 /* ---------- ligas del país ---------- */
-function fmtTxt(f) { return `${f.tipo === 'liga-playoff' ? 'Liga + playoff de ' + f.playoff : 'Liga'} · ${f.ruedas === 1 ? 'una rueda' : f.ruedas === 2 ? 'ida y vuelta' : f.ruedas + ' ruedas'} · ${f.n} equipos${f.bajan ? ' · descienden ' + f.bajan : ''}${f.poAsc ? ' · playoff de ascenso' : ''}` }
-function vLigas() { const X = F(), lv = M().niveles(X);
-  return `${hd(T.ligas)}<div class="fdBody"><div class="fdAcc fila"><button type="button" class="sec" onclick="MCFedUI.ir('nuevoClub')">${IC.mas}<span>Nuevo club</span></button><button type="button" class="sec" onclick="MCFedUI.ir('nuevaDiv')">${IC.mas}<span>Nueva división</span></button><button type="button" class="sec" onclick="MCFedUI.ir('libres')">${IC.grupo}<span>Sin división (${X.libres.length})</span></button></div>
-  ${lv.map(l => `<h2>Nivel ${l}</h2><div class="fdList">${X.divs.filter(d => d.lv === l).map(d => fila(`<span class="fdNum">${l}</span>`, `<b>${esc(d.n)}</b><small>${d.eq.length} equipos · ${esc(fmtTxt(d.fmt))}${d.prox ? ' · cambio para ' + temp(X.season + 1) : ''}</small>`, d.ult ? `<small class="fdCamp">${IC.copa}${esc(d.ult.campeon)}</small>` : IC.der, `MCFedUI.div('${d.id}')`)).join('')}</div>`).join('')}
-  <p class="fdSub">Las ligas se juegan al cerrar cada temporada. Los cambios de formato rigen desde la temporada siguiente; los equipos que agregás, sacás o movés juegan donde los pongas.</p></div>` }
-function vDiv() { const X = F(), d = X.divs.find(x => x.id === V.div); if (!d) { V.v = 'ligas'; return vLigas() } const t = V.tab.div || 'tabla', fz = n => M().fuerza(X, n);
-  let b = '';
-  if (t === 'tabla') { if (d.ult) b = `<p class="fdSub">Temporada ${temp(d.ult.s)} · campeón ${esc(d.ult.campeon)}${d.ult.po ? ' (playoff)' : ''}</p><div class="tw"><table class="ebT fdT"><thead><tr><th>#</th><th class="cl">Club</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>DG</th><th>Pts</th></tr></thead><tbody>${d.ult.t.map((r, i) => `<tr><td>${i + 1}</td><td class="cl"><button type="button" class="fdLinkC" onclick="MCFedUI.club(${ref(r[0])})">${escudo(r[0], 20)}<span>${esc(r[0])}</span></button></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5] - r[6] > 0 ? '+' : ''}${r[5] - r[6]}</td><td><b>${r[7]}</b></td></tr>`).join('')}</tbody></table></div>`;
-    else b = `<p class="fdSub">Se juega al cerrar la temporada ${temp(X.season)}. Equipos por nivel:</p><div class="fdList">${d.eq.slice().sort((a, b) => fz(b) - fz(a)).map((n, i) => fila(`<span class="fdNum">${i + 1}</span>`, `${escudo(n, 22)}<b>${esc(n)}</b>`, `<b class="fdGrl">${num(fz(n))}</b>`, `MCFedUI.club(${ref(n)})`)).join('') || vacio('La división no tiene equipos.')}</div>` }
-  else if (t === 'eq') { const otras = X.divs.filter(x => x !== d);
-    b = `<div class="fdAcc fila"><button type="button" class="sec" onclick="MCFedUI.nuevoClubEn('${d.id}')">${IC.mas}<span>Nuevo club acá</span></button></div>
-      ${X.libres.length ? `<div class="fdCard fdForm"><label>Agregar un club sin división<select id="fdAgr">${X.libres.map(n => `<option value="${ref(n)}">${esc(n)}</option>`).join('')}</select></label><button type="button" class="sec" onclick="MCFedUI.agregar('${d.id}')">${IC.mas}<span>Agregar</span></button></div>` : ''}
-      <div class="fdList">${d.eq.map(n => `<div class="fdRow"><span class="iz">${escudo(n, 26)}</span><span class="tx"><button type="button" class="fdLinkC" onclick="MCFedUI.club(${ref(n)})"><b>${esc(n)}</b></button><small>Nivel ${num(fz(n))} · satisfacción ${M().sat(X, n)} %</small></span><span class="de fdBtns"><select aria-label="Mover ${esc(n)}" onchange="MCFedUI.mover(${ref(n)},this.value)"><option value="">Mover a…</option>${otras.map(o => `<option value="${o.id}">${esc(o.n)}</option>`).join('')}<option value="-">Sacar de la liga</option></select></span></div>`).join('') || vacio('La división no tiene equipos.')}</div>` }
-  else { const f = d.prox || d.fmt, ult = d.lv === Math.max(...M().niveles(X));
-    b = `<p class="fdSub">Ahora: ${esc(fmtTxt(d.fmt))}.${d.prox ? ` Desde ${temp(X.season + 1)}: ${esc(fmtTxt(d.prox))}.` : ''}</p>
-      <div class="fdCard fdForm"><label>Nombre<input id="fdDn" value="${esc(d.n)}" maxlength="50"></label><button type="button" class="sec" onclick="MCFedUI.renombrar('${d.id}')">${IC.lapiz}<span>Renombrar</span></button></div>
-      <div class="fdCard fdForm col"><b>Formato desde ${temp(X.season + 1)}</b>
-        <label>Tipo${seg([['liga', 'Liga'], ['liga-playoff', 'Liga + playoff']], f.tipo, "MCFedUI.fmt('" + d.id + "','tipo',")}</label>
-        <label>Ruedas${seg([['1', 'Una'], ['2', 'Ida y vuelta'], ['3', 'Tres'], ['4', 'Cuatro']], f.ruedas, "MCFedUI.fmt('" + d.id + "','ruedas',")}</label>
-        <label>Cantidad de equipos<span class="fdStep"><button type="button" aria-label="Menos" onclick="MCFedUI.fmt('${d.id}','n',${f.n - 1})">−</button><b>${f.n}</b><button type="button" aria-label="Más" onclick="MCFedUI.fmt('${d.id}','n',${f.n + 1})">+</button></span></label>
-        ${f.tipo === 'liga-playoff' ? `<label>Equipos en el playoff<span class="fdStep"><button type="button" aria-label="Menos" onclick="MCFedUI.fmt('${d.id}','playoff',${f.playoff - 1})">−</button><b>${f.playoff}</b><button type="button" aria-label="Más" onclick="MCFedUI.fmt('${d.id}','playoff',${f.playoff + 1})">+</button></span></label>` : ''}
-        ${ult ? '<small>Última división: no tiene descensos.</small>' : `<label>Descensos (y ascensos de la división de abajo)<span class="fdStep"><button type="button" aria-label="Menos" onclick="MCFedUI.fmt('${d.id}','bajan',${f.bajan - 1})">−</button><b>${f.bajan}</b><button type="button" aria-label="Más" onclick="MCFedUI.fmt('${d.id}','bajan',${f.bajan + 1})">+</button></span></label>`}
-        ${d.lv > 1 ? `<label class="fdSw"><span>Playoff por el último ascenso</span><button type="button" role="switch" aria-checked="${!!f.poAsc}" class="${f.poAsc ? 'on' : ''}" onclick="MCFedUI.fmt('${d.id}','poAsc',${f.poAsc ? 0 : 1})"><i></i></button></label>` : ''}
-      </div>
-      <button type="button" class="sec fdAncho peligro" onclick="MCFedUI.borrarDiv('${d.id}')">${IC.basura}<span>Borrar división</span></button>` }
-  return `${hd(d.n, "MCFedUI.ir('ligas')")}${tabs('div', [['tabla', 'Tabla'], ['eq', 'Equipos'], ['fmt', 'Formato']])}<div class="fdBody">${b}</div>` }
-function vClub() { const X = F(), n = V.club, d = M().divDe(X, n), x = X.nuevos[n], R = window.MC_DIVR, info = R && R.club && R.club.get ? R.club.get(n) || {} : {}, pl = M().plantel(X, n);
-  return `${hd(n)}<div class="fdBody"><section class="fdClub">${escudo(n, 64)}<div><h2>${esc(n)}</h2><small>${d ? esc(d.n) : 'Sin división'}${x ? ' · fundado en ' + temp(x.s) : ''}</small></div></section>
-  <div class="fdStats tres"><div class="fdStat">${IC.barras}<span><small>Nivel</small><b>${num(M().fuerza(X, n))}</b></span></div><div class="fdStat">${IC.manos}<span><small>Satisfacción</small><b>${M().sat(X, n)} %</b></span></div><div class="fdStat">${IC.estadio}<span><small>Estadio</small><b>${esc(x ? x.est : info.estadio || '—')}</b></span></div></div>
-  ${(x && x.cap) || info.cap ? `<p class="fdSub">${(x ? x.cap : info.cap).toLocaleString('es-AR')} espectadores${(x && x.ciudad) || info.ciudad ? ' · ' + esc(x ? x.ciudad : info.ciudad) : ''}</p>` : ''}
-  <h2>Plantel${x ? ' (generado)' : ''}</h2><div class="fdList">${pl.slice(0, 30).map(p => fila(`<span class="fdPos ${p.pos}">${p.pos}</span>`, `<b>${esc(p.name)}</b><small>${p.age} años</small>`, `<b class="fdGrl">${p.rating}</b>`)).join('') || vacio('Sin plantel cargado.')}</div></div>` }
-function vNuevoClub() { const X = F();
-  return `${hd(T.nuevoClub)}<div class="fdBody"><div class="fdCard fdForm col"><label>Nombre<input id="fdCn" maxlength="40" placeholder="Nombre del club"></label><label>Ciudad<input id="fdCc" maxlength="40" placeholder="Ciudad"></label>
-    <label>Estadio<input id="fdCe" maxlength="50" placeholder="Nombre del estadio"></label><label>Capacidad<input id="fdCk" type="number" min="500" max="120000" step="500" value="8000"></label>
-    <div class="fdColores"><label>Color principal<input id="fdC1" type="color" value="#1f4e9a" oninput="MCFedUI.prevEsc()"></label><label>Color secundario<input id="fdC2" type="color" value="#ffffff" oninput="MCFedUI.prevEsc()"></label><span id="fdPrev" class="fdPrev"></span></div>
-    <label>División<select id="fdCd">${X.divs.map(d => `<option value="${d.id}" ${d.id === V.div ? 'selected' : ''}>${esc(d.n)}</option>`).join('')}<option value="">Sin división</option></select></label>
-    <small>El plantel se genera con jugadores ficticios del nivel de la división.</small></div>
-    <div class="fdAcc"><button type="button" class="pri" data-pri onclick="MCFedUI.crearClub()">${IC.check}<span>Crear club</span></button></div></div>` }
-function vNuevaDiv() { const X = F(), lv = M().niveles(X), max = Math.max(...lv);
-  return `${hd(T.nuevaDiv)}<div class="fdBody"><div class="fdCard fdForm col"><label>Nombre<input id="fdDvn" maxlength="50" placeholder="Nombre de la división"></label>
-    <label>Nivel<select id="fdDvl">${lv.map(l => `<option value="${l}">Nivel ${l} (al lado de ${esc(X.divs.find(d => d.lv === l).n)})</option>`).join('')}<option value="${max + 1}" selected>Nivel ${max + 1} (nueva, abajo de todo)</option></select></label>
-    <label>Cantidad de equipos<input id="fdDvk" type="number" min="2" max="40" value="10"></label>
-    ${X.libres.length ? `<b>Clubes sin división</b><div class="fdList">${X.libres.map(n => `<label class="fdRow fdChkL"><input type="checkbox" class="fdDvEq" value="${ref(n)}"><span class="tx"><b>${esc(n)}</b></span></label>`).join('')}</div>` : '<small>Podés sumar equipos después: creá clubes o mové equipos de otras divisiones.</small>'}</div>
-    <div class="fdAcc"><button type="button" class="pri" data-pri onclick="MCFedUI.crearDiv()">${IC.check}<span>Crear división</span></button></div></div>` }
-function vLibres() { const X = F();
-  return `${hd(T.libres, "MCFedUI.ir('ligas')")}<div class="fdBody"><p class="fdSub">Clubes que sacaste de la liga o que fundaste sin división. Elegí dónde juegan.</p><div class="fdList">${X.libres.map(n => `<div class="fdRow"><span class="iz">${escudo(n, 26)}</span><span class="tx"><b>${esc(n)}</b></span><span class="de"><select aria-label="División para ${esc(n)}" onchange="MCFedUI.mover(${ref(n)},this.value)"><option value="">Agregar a…</option>${X.divs.map(o => `<option value="${o.id}">${esc(o.n)}</option>`).join('')}</select></span></div>`).join('') || vacio('Todos los clubes juegan en alguna división.')}</div></div>` }
-
 /* ---------- juvenil, infraestructura, competiciones, clubes ---------- */
 function vJuv() { const X = F(), J = X.juv, P = M().PLAN, l = J.lista.slice().sort((a, b) => b.r - a.r), c = M().costo(X, 8 * J.acad);
   return `${hd(T.juv)}<div class="fdBody"><div class="fdStats tres"><div class="fdStat">${IC.grupo}<span><small>Juveniles</small><b>${l.length}</b></span></div><div class="fdStat">${IC.estrella}<span><small>Con 70 o más</small><b>${l.filter(j => j.r >= 70).length}</b></span></div><div class="fdStat">${IC.sube}<span><small>Desarrollo</small><b>${esc(M().devLabel(X.dev))}</b></span></div></div>
@@ -209,24 +163,12 @@ function vInfra() { const X = F(), I = M().INFRA;
   return `${hd(T.infra)}<div class="fdBody">${X.congelado ? '<p class="fdAlerta">Por los números rojos, los proyectos no avanzan esta temporada.</p>' : ''}<div class="fdList">${Object.entries(I).map(([k, p]) => { const a = X.infra.act.find(x => x.id === k), h = X.infra.hechos.find(x => x[0] === k), c = M().costo(X, p.c);
     return `<div class="fdProy"><div class="t"><b>${esc(p.n)}</b><small>${esc(p.ef)}</small><small>${plata(c)} en ${p.d} ${p.d === 1 ? 'temporada' : 'temporadas'}</small></div>${h ? `<span class="fdTag ok">Terminado ${temp(h[1])}</span>` : a ? `<span class="fdTag">En marcha · termina ${temp(a.fin)}</span>` : `<button type="button" class="sec" onclick="MCFedUI.proyecto('${k}')">${IC.mas}<span>Iniciar</span></button>`}</div>` }).join('')}</div>
   <p class="fdSub">Como mucho 3 proyectos a la vez. Se paga una cuota por temporada; el efecto empieza al terminar.</p></div>` }
-function vComp() { const X = F(), h = X.hist[0];
-  return `${hd(T.comp)}<div class="fdBody"><h2>Copas nacionales</h2><div class="fdList">
-    <div class="fdRow"><span class="iz">${IC.copa}</span><span class="tx"><b>Copa nacional</b><small>Eliminación directa con los clubes de 1ª y 2ª.${h && h.copa ? ' Último campeón: ' + esc(h.copa.campeon) : ''}</small></span><span class="de"><button type="button" role="switch" aria-checked="${!!X.comp.copa}" aria-label="Copa nacional" class="fdSwB${X.comp.copa ? ' on' : ''}" onclick="MCFedUI.copa('copa')"><i></i></button></span></div>
-    <div class="fdRow"><span class="iz">${IC.copa}</span><span class="tx"><b>Supercopa</b><small>Campeón de liga contra campeón de copa.${h && h.super ? ' Último campeón: ' + esc(h.super.campeon) : ''}</small></span><span class="de"><button type="button" role="switch" aria-checked="${!!X.comp.super}" aria-label="Supercopa" class="fdSwB${X.comp.super ? ' on' : ''}" onclick="MCFedUI.copa('super')"><i></i></button></span></div></div>
-    <h2>Torneos de la federación</h2><div class="fdList">${X.comp.torneos.map(t => fila(IC.calendario, `<b>${esc(t.n)}</b><small>${t.eq.length} equipos · ${t.desc.tipo === 'liga' ? 'liga' : t.desc.tipo === 'ko' ? 'eliminación directa' : 'grupos y eliminación'}${t.campeones[0] ? ' · campeón ' + esc(t.campeones[0][1]) : ''}${t.activo ? '' : ' · pausado'}</small>`, IC.der, `MCFedUI.torneo('${t.id}')`)).join('') || vacio('Creá torneos propios con los clubes del país.')}</div>
-    <div class="fdCard fdForm col"><b>Nuevo torneo</b><label>Nombre<input id="fdTn" maxlength="50" placeholder="Nombre del torneo"></label><label>Formato<select id="fdTt"><option value="ko">Eliminación directa</option><option value="liga">Liga (una rueda)</option><option value="grupos-ko">Grupos y eliminación</option></select></label>
-      <b>Equipos</b><div class="fdList">${X.divs.map(d => `<label class="fdRow fdChkL"><input type="checkbox" class="fdTd" value="${d.id}"><span class="tx"><b>${esc(d.n)}</b><small>${d.eq.length} equipos</small></span></label>`).join('')}</div><button type="button" class="sec" onclick="MCFedUI.crearTorneo()">${IC.mas}<span>Crear torneo</span></button></div>
-    <h2>Torneos de selecciones</h2>${fila(IC.globo, '<b>Eliminatorias, copas continentales y Mundial</b><small>Se juegan en las fechas FIFA.</small>', IC.der, "MCFedUI.tab('sel','tor');MCFedUI.ir('sel')")}</div>` }
-function vTorneo() { const X = F(), t = X.comp.torneos.find(x => x.id === V.tor); if (!t) { V.v = 'comp'; return vComp() }
-  return `${hd(t.n, "MCFedUI.ir('comp')")}<div class="fdBody"><p class="fdSub">${t.eq.length} equipos · se juega al cerrar cada temporada.</p><div class="fdCard fdForm"><label>Nombre<input id="fdTn2" value="${esc(t.n)}" maxlength="50"></label><button type="button" class="sec" onclick="MCFedUI.editTor('n')">${IC.lapiz}<span>Renombrar</span></button></div>
-  <div class="fdAcc fila"><button type="button" class="sec" onclick="MCFedUI.editTor('activo')">${t.activo ? 'Pausar' : 'Reanudar'}</button><button type="button" class="sec peligro" onclick="MCFedUI.editTor('borrar')">${IC.basura}<span>Borrar</span></button></div>
-  <h2>Campeones</h2><div class="fdList">${t.campeones.map(c => fila(IC.copa, `<b>${esc(c[1])}</b>`, temp(c[0]))).join('') || vacio('Todavía no se jugó.')}</div><h2>Equipos</h2><p class="fdSub">${t.eq.map(esc).join(', ')}</p></div>` }
 function vClubes() { const X = F(), D = M(), lv = D.niveles(X), C = D.COMPARTIDOS, hechos = X.comp1[X.season] || [];
   const peor = D.todos(X).map(n => [n, D.sat(X, n)]).sort((a, b) => a[1] - b[1]).slice(0, 5);
   return `${hd(T.clubes)}<div class="fdBody"><div class="fdCard fdSat"><span><small>Satisfacción de los clubes</small><b>${D.satProm(X)} %</b></span>${barra(D.satProm(X))}</div>
   <div class="fdList">${lv.map(l => { const eq = X.divs.filter(d => d.lv === l).flatMap(d => d.eq), s = eq.length ? Math.round(eq.reduce((a, n) => a + D.sat(X, n), 0) / eq.length) : 0; return `<div class="fdRow"><span class="tx"><b>Nivel ${l}</b><small>${eq.length} clubes</small></span><span class="de fdMini">${barra(s)}<b>${s} %</b></span></div>` }).join('')}</div>
   <h2>Calendario</h2>${seg(Object.entries(D.CAL), X.pol.cal, 'MCFedUI.cal')}<p class="fdSub">Priorizar a los clubes sube su satisfacción; priorizar la selección suma reputación y la baja.</p>
-  <h2>Reparto de la TV</h2>${seg(Object.entries(D.TV), X.pol.tv, 'MCFedUI.tv')}
+  <h2>Reparto de la TV</h2><div class="fdList">${X.divs.slice(0, 6).map(d => fila(IC.monedas, `<b>${esc(d.n)}</b><small>${plata(d.eco.tv)} por temporada · ${esc(window.MCFedLigas.REPARTO[d.eco.rep].toLowerCase())}</small>`, IC.der, `MCFedUI.tab('div','eco');MCFedUI.div('${d.id}')`)).join('')}</div>
   <h2>Cesiones a las juveniles</h2><div class="fdRow"><span class="tx"><b>Los clubes ceden juveniles a las selecciones Sub</b><small>Mejora a las juveniles; a los clubes no les gusta.</small></span><span class="de"><button type="button" role="switch" aria-checked="${!!X.pol.ces}" aria-label="Cesiones" class="fdSwB${X.pol.ces ? ' on' : ''}" onclick="MCFedUI.ces()"><i></i></button></span></div>
   <h2>Proyectos compartidos ${temp(X.season)}</h2><div class="fdList">${Object.entries(C).map(([k, p]) => `<div class="fdProy"><div class="t"><b>${esc(p.n)}</b><small>${esc(p.ef)}</small><small>${plata(D.costo(X, p.c))}</small></div>${hechos.includes(k) ? '<span class="fdTag ok">Financiado</span>' : `<button type="button" class="sec" onclick="MCFedUI.financiar('${k}')">${IC.monedas}<span>Financiar</span></button>`}</div>`).join('')}</div>
   <h2>Clubes menos conformes</h2><div class="fdList">${peor.map(([n, s]) => fila(escudo(n, 22), `<b>${esc(n)}</b>`, `${s} %`, `MCFedUI.club(${ref(n)})`)).join('')}</div></div>` }
@@ -263,15 +205,15 @@ function vResumen() { const X = F(), h = X.hist[0]; if (!h) { V.v = 'main'; retu
   <div class="fdAcc"><button type="button" class="pri" data-pri onclick="MCFedUI.ir('main')">${IC.der}<span>Seguir a ${temp(X.season)}</span></button></div></div>` }
 
 /* ---------- pintar ---------- */
-const VISTAS = { pres: vPres, asis: vAsis, main: vMain, sel: vSel, ligas: vLigas, div: vDiv, club: vClub, nuevoClub: vNuevoClub, nuevaDiv: vNuevaDiv, libres: vLibres, juv: vJuv, infra: vInfra, comp: vComp, torneo: vTorneo, clubes: vClubes, obj: vObj, rank: vRank, presu: vPresu, hist: vHist, resumen: vResumen };
+const VISTAS = { pres: vPres, asis: vAsis, main: vMain, sel: vSel, juv: vJuv, infra: vInfra, clubes: vClubes, obj: vObj, rank: vRank, presu: vPresu, hist: vHist, resumen: vResumen };
 let ultV = '';
 function pintar() { if (!M()) return; REF = []; if (!['pres', 'asis'].includes(V.v) && !F()) V.v = 'pres';
   let el = document.getElementById('mcFed'); const y = el && ultV === V.v + (V.tab[V.v] || '') ? el.scrollTop : 0;
   if (!el) { el = document.createElement('div'); el.id = 'mcFed'; el.className = 'ebPan fdPan'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Modo Federación'); document.body.appendChild(el) }
   let html = ''; try { html = (VISTAS[V.v] || vPres)() } catch (e) { console.error('Federación', e); html = hd('Modo Federación', 'MCFedUI.ir("main")') + vacio('No se pudo mostrar esta pantalla.') }
-  const conNav = !['pres', 'asis', 'nuevoClub', 'nuevaDiv'].includes(V.v) && F();
+  const conNav = !['pres', 'asis', 'nuevoClub', 'nuevaDiv', 'nuevaCopa'].includes(V.v) && F();
   el.className = 'ebPan fdPan' + (conNav ? ' conNav' : '') + ' v-' + V.v; el.innerHTML = `<div class="ebIn fdIn">${html}</div>${conNav ? nav() : ''}`; el.scrollTop = y; ultV = V.v + (V.tab[V.v] || '');
-  if (V.v === 'nuevoClub') prevEsc() }
+  if (V.v === 'nuevoClub' || V.v === 'club') prevEsc() }
 function prevEsc() { const p = document.getElementById('fdPrev'); if (!p) return; const a = (document.getElementById('fdC1') || {}).value || '#1f4e9a', b = (document.getElementById('fdC2') || {}).value || '#ffffff';
   p.innerHTML = `<svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 L57 12 V30 C57 45 46 55 32 60 C18 55 7 45 7 30 V12 Z" fill="${a}" stroke="${b}" stroke-width="4"/></svg>` }
 function ir(v) { if (v === 'main' || NAV.some(n => n[0] === v)) V.previo = []; else if (V.v !== v) V.previo.push(V.v); V.v = v; if (v !== 'sel') { V.cmp = null } pintar(); const el = document.getElementById('mcFed'); if (el) el.scrollTop = 0 }
@@ -306,27 +248,11 @@ window.MCFedUI = {
   filtro(k, v) { V.filtro[k] = v; V.filtro.n = 60; pintar() }, filtroPos(v) { this.filtro('pos', v) }, filtroOrg(v) { this.filtro('org', v) }, mas() { V.filtro.n += 60; pintar() },
   cat(c) { V.cat = c; pintar() }, convJuv(i) { res(M().convocarJuv(F(), V.cat, REF[i])) },
   verComp(id) { V.cmp = id; V.fase = null; pintar() }, fase(i) { V.fase = i; pintar() },
-  /* ligas */
-  div(id) { V.div = id; V.tab.div = V.tab.div || 'tabla'; ir('div') }, club(i) { V.club = REF[i]; ir('club') },
-  mover(i, d) { const n = REF[i]; if (!d) return; res(d === '-' ? M().quitarEquipo(F(), n) : M().agregarEquipo(F(), n, d)) },
-  agregar(divId) { const s = document.getElementById('fdAgr'); if (!s) return; res(M().agregarEquipo(F(), REF[+s.value], divId)) },
-  nuevoClubEn(id) { V.div = id; ir('nuevoClub') }, prevEsc,
-  crearClub() { const g = id => (document.getElementById(id) || {}).value; const r = M().crearClub(F(), { n: g('fdCn'), ciudad: g('fdCc'), est: g('fdCe'), cap: g('fdCk'), c1: g('fdC1'), c2: g('fdC2'), div: g('fdCd') });
-    if (r.error) return aviso(r.error); aviso('Club creado: ' + r.n); V.club = r.n; V.previo = ['ligas']; V.v = 'club'; pintar() },
-  crearDiv() { const g = id => (document.getElementById(id) || {}).value; const eq = [...document.querySelectorAll('.fdDvEq:checked')].map(x => REF[+x.value]);
-    const r = M().crearDivision(F(), { n: g('fdDvn'), lv: g('fdDvl'), equipos: g('fdDvk'), eq }); if (r.error) return aviso(r.error); aviso('División creada'); V.div = r.id; V.tab.div = 'eq'; V.previo = ['ligas']; V.v = 'div'; pintar() },
-  renombrar(id) { res(M().renombrarDivision(F(), id, (document.getElementById('fdDn') || {}).value)) },
-  borrarDiv(id) { if (!confirm('¿Borrar esta división? Sus equipos quedan sin división.')) return; const e = M().borrarDivision(F(), id); if (e) return aviso(e); V.v = 'ligas'; pintar() },
-  fmt(id, k, v) { const o = {}; o[k] = k === 'tipo' ? v : +v; const e = M().cambiarFormato(F(), id, o); if (!e) aviso('Rige desde la temporada ' + temp(F().season + 1)); res(e) },
   /* juvenil, infraestructura, competiciones, clubes */
   academia() { res(M().mejorarAcademia(F())) }, plan(p) { res(M().planJuvenil(F(), p)) }, proyecto(id) { const e = M().iniciarProyecto(F(), id); if (!e) aviso('Proyecto en marcha'); res(e) },
-  copa(k) { const X = F(); X.comp[k] = X.comp[k] ? 0 : 1; M().guardar(X); pintar() },
-  crearTorneo() { const X = F(), ds = [...document.querySelectorAll('.fdTd:checked')].map(x => x.value), eq = X.divs.filter(d => ds.includes(d.id)).flatMap(d => d.eq);
-    const r = M().crearTorneo(X, { n: (document.getElementById('fdTn') || {}).value, tipo: (document.getElementById('fdTt') || {}).value, eq }); if (r.error) return aviso(r.error); aviso('Torneo creado'); pintar() },
-  torneo(id) { V.tor = id; ir('torneo') },
-  editTor(k) { const X = F(), t = X.comp.torneos.find(x => x.id === V.tor); if (!t) return; if (k === 'borrar' && !confirm('¿Borrar este torneo?')) return;
-    const e = M().editarTorneo(X, V.tor, k === 'n' ? { n: (document.getElementById('fdTn2') || {}).value } : k === 'activo' ? { activo: !t.activo } : { borrar: 1 }); if (e) return aviso(e); if (k === 'borrar') { V.v = 'comp' } pintar() },
-  cal(v) { res(M().politica(F(), 'cal', v)) }, tv(v) { res(M().politica(F(), 'tv', v)) }, ces() { res(M().politica(F(), 'ces', !F().pol.ces)) }, financiar(k) { const e = M().financiar(F(), k); if (!e) aviso('Proyecto financiado'); res(e) },
-  _V: V
+  cal(v) { res(M().politica(F(), 'cal', v)) }, ces() { res(M().politica(F(), 'ces', !F().pol.ces)) }, financiar(k) { const e = M().financiar(F(), k); if (!e) aviso('Proyecto financiado'); res(e) },
+  prevEsc, _V: V,
+  /* para js/federacion/editor.js (Ligas del País): sus pantallas y acciones se suman acá */
+  _ext: { V, VISTAS, T, LIGV, hd, tabs, seg, barra, escudo, fila, vacio, IC, esc, num, plata, temp, ref, deRef: i => REF[i], aviso, res, pintar, ir, F, M, fold }
 };
 })();

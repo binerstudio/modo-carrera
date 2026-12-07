@@ -222,3 +222,51 @@ button.fdStat{cursor:pointer}
   .fdNav button.on{background:var(--eb-s2)}
   #mcFed.v-sel .fdList,#mcFed.v-juv .fdList,#mcFed.v-hist .fdTempo .fdList{grid-template-columns:1fr 1fr}
 }
+/* ===== Ligas del País (editor) ===== */
+.fdPendB{display:flex;align-items:center;gap:12px;width:100%;margin:6px 0 12px;padding:12px 14px;border-radius:var(--eb-r);border:1px solid var(--eb-line);background:var(--eb-s1);color:var(--eb-tx);text-align:left;cursor:pointer;font-family:inherit}
+.fdPendB>span{flex:1;display:flex;flex-direction:column;gap:2px}.fdPendB b{font-size:16px}.fdPendB small{font-size:13px}
+.fdPendB.hay{border-color:var(--eb-tx2)}
+#mcFed .fdPendB svg{width:20px;height:20px;flex:none;color:var(--eb-tx2)}
+.fdPir{display:flex;flex-direction:column;gap:0}
+.fdNivel h3{margin:14px 0 8px!important;font-size:15px!important;text-transform:uppercase;letter-spacing:.05em;color:var(--eb-tx2)!important}
+.fdZonas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.fdZona{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:var(--eb-r);border:1px solid var(--eb-line);background:var(--eb-s1);color:var(--eb-tx);text-align:left;cursor:pointer;font-family:inherit;min-width:0}
+.fdZona .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.fdZona b{font-size:16px;line-height:1.2}.fdZona b em{font-style:normal;font-weight:500;color:var(--eb-tx2)}
+.fdZona small{font-size:13px;line-height:1.3}
+.fdZona .fdBar{margin-top:4px}
+.fdLg{flex:none;display:block}
+.fdFr{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0 0;padding:10px 14px;border-radius:var(--eb-r);border:1px dashed var(--eb-line);background:transparent;color:var(--eb-tx);text-align:left;cursor:pointer;font-family:inherit}
+.fdFr>span{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.fdFr b{font-size:14px}.fdFr small{font-size:13px;line-height:1.35}
+#mcFed .fdFr svg{width:20px;height:20px;flex:none;color:var(--eb-tx2)}
+.fdCampo{display:flex!important;flex-direction:column;gap:6px;padding:10px 0;border-bottom:1px solid var(--eb-line)}
+.fdCampo:last-child{border-bottom:0}
+.fdCampo{min-width:0}.fdCampo>*{min-width:0;max-width:100%}.fdCampo>.et{display:flex;flex-direction:column;gap:2px}.fdCampo b{color:var(--eb-tx);font-size:15px;font-weight:600}.fdCampo small{font-size:13px;line-height:1.35}
+.fdCampo .fdSeg{margin:2px 0 0}
+.fdStep button:disabled{opacity:.35;cursor:default}
+.fdSwR{padding:10px 0!important;background:none!important;border:0!important;border-bottom:1px solid var(--eb-line)!important;border-radius:0!important}
+.fdNota{display:flex;gap:8px;align-items:flex-start;margin:8px 0 12px;padding:10px 12px;border-radius:var(--eb-r);border:1px solid var(--eb-line);background:var(--eb-s2);font-size:14px;line-height:1.4;color:var(--eb-tx)}
+#mcFed .fdNota svg{width:18px;height:18px;flex:none;color:var(--eb-tx2);margin-top:1px}
+.fdFxNav{display:flex;align-items:center;gap:10px;margin:8px 0}
+.fdFxNav>span{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center}.fdFxNav small{font-size:13px}
+#mcFed .ic:disabled{opacity:.35;cursor:default}
+.fdIdePrev{display:flex;gap:14px;align-items:center;margin-bottom:6px}.fdIdePrev>span{display:flex;flex-direction:column}.fdIdePrev b{font-size:18px;color:var(--eb-tx)}
+.fdHdLg{display:flex;align-items:center;justify-content:flex-end;min-width:36px}
+.fdHist .h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}.fdHist .h span{display:flex;gap:6px;align-items:center;font-weight:600;color:var(--eb-tx)}
+#mcFed .fdHist .h svg{width:16px;height:16px}
+.fdHist small{display:block;font-size:13px;line-height:1.4}
+.fdPend{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:start}
+.fdPend .t{display:flex;flex-direction:column;gap:3px;min-width:0}.fdPend .t b{font-size:15px;line-height:1.3}.fdPend .t small{font-size:13px}
+.fdPend .fdBtns{grid-column:1/-1}
+.fdCupo .fdForm{margin:0 0 8px}.fdCupo .fdBtns{align-items:center}.fdCupo small{font-size:13px;margin-right:auto}
+.fdChks{display:flex;flex-wrap:wrap;gap:8px 16px;padding:4px 0}.fdChks label{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;min-width:0!important;flex:none!important;color:var(--eb-tx)!important}
+#mcFed .fdForm textarea{width:100%;min-height:88px;border-radius:10px;border:1px solid var(--eb-line);background:var(--eb-s2);color:var(--eb-tx);font:400 13px/1.4 ui-monospace,Menlo,monospace;padding:8px 10px;resize:vertical;box-sizing:border-box}
+#mcFed .fdForm input[type=file]{height:auto;padding:8px 10px}
+.fdT tr.fdZb td:first-child{box-shadow:inset 3px 0 0 var(--eb-bad)}
+.fdT tr.fdZa td:first-child{box-shadow:inset 3px 0 0 var(--eb-ok)}
+.fdFx b small{font-size:12px;font-weight:500}
+.fdForm.col>*{min-width:0;max-width:100%}
+.fdColores label{flex:1 1 90px!important;min-width:0!important}
+.fdColores input:not([type=color]){width:100%;box-sizing:border-box}
+.fdStat>span{min-width:0}.fdStat small{white-space:normal;overflow-wrap:anywhere}
+.fdFx .nm{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}

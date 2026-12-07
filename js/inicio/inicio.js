@@ -38,7 +38,7 @@ window.MCFedCargar = function () { if (window.MCFed && window.MCFedUI) return Pr
   const v = (document.querySelector('script[src*="js/inicio/inicio.js"]') || {}).src, q = v && /\?v=([^&]+)/.test(v) ? '?v=' + RegExp.$1 : '';
   const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'css/federacion.css' + q; css.setAttribute('data-tema', 'fijo'); document.head.appendChild(css);
   const js = src => new Promise((ok, mal) => { const e = document.createElement('script'); e.src = src + q; e.onload = ok; e.onerror = () => mal(new Error(src)); document.body.appendChild(e) });
-  return (window.__fedP = js('js/federacion/nucleo.js').then(() => js('js/federacion/federacion.js')).catch(e => { window.__fedP = null; throw e })) };
+  return (window.__fedP = js('js/federacion/nucleo.js').then(() => js('js/federacion/ligas.js')).then(() => js('js/federacion/federacion.js')).then(() => js('js/federacion/editor.js')).catch(e => { window.__fedP = null; throw e })) };
 function fed(fn) { MCFedCargar().then(fn).catch(() => pronto()) }
 
 const ACC = {
