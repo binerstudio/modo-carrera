@@ -51,7 +51,7 @@ const sigla = n => String(n).split(/\s+/).filter(w => w.length > 2 || /\d/.test(
 /* valor de mercado de la TV de una división (M€ por temporada) */
 function mercado(X, d) { let nv = 60; try { nv = M().nivelMedio(X, d.lv) } catch (e) { } const base = X.base * .12 * Math.pow(.42, d.lv - 1) * Math.max(.35, 1 + (nv - 62) / 30);
   const zs = zonas(X, d.lv).length || 1; return r1(Math.max(.3, base / zs * (1 + (X.rep || 50) / 250) * (d.reg && d.reg.var ? 1.03 : 1) * (X.cal && X.cal.clasico ? 1.04 : 1))) }
-function eco0(X, d) { const m = mercado(X, d); return { tv: r1(m * .85), rep: X.pol && X.pol.tv === 'igualitario' ? 'igualitario' : 'merito', premio: r1(Math.max(.2, m * .12)), asc: r1(Math.max(.1, m * .05)), desc: r1(Math.max(0, m * .03)), spon: '', sponM: r1(Math.max(.1, m * .1)) } }
+function eco0(X, d) { const m = mercado(X, d); return { tv: r1(m * .7), rep: X.pol && X.pol.tv === 'igualitario' ? 'igualitario' : 'merito', premio: r1(Math.max(.2, m * .12)), asc: r1(Math.max(.1, m * .05)), desc: r1(Math.max(0, m * .03)), spon: '', sponM: r1(Math.max(.1, m * .1)) } }
 
 /* ---------- migración / estado inicial ---------- */
 /* reglas reales del país (MC_DIVS.reglas) → fronteras de la federación */
@@ -207,13 +207,13 @@ function fixture(X, d) { const S = d.S; if (!S) return []; const out = []; S.fas
   return out }
 function goleadores(d, k) { return Object.entries(d.gol || {}).map(([key, g]) => { const i = key.lastIndexOf('|'); return [key.slice(0, i), key.slice(i + 1), g] }).sort((a, b) => b[2] - a[2] || a[0].localeCompare(b[0])).slice(0, k || 10) }
 function promediosDiv(X, d) { const fr = X.fr[d.lv - 0] || null, N = fr ? +fr.promN || 3 : 3; const extra = d.S ? FM().tablaAnual(d.S).map(r => [X.season, d.lv, r.name, r.pts, r.pj]) : [];
-  return FM().promedios(X.reg.filter(x => x[1] === d.lv).map(x => [x[0], x[2], x[3], x[4]]).concat(extra.map(x => [x[0], x[2], x[3], x[4]])), N, X.season, d.eq) }
+  return FM().promedios(X.reg.filter(x => x[1] === d.lv && !(d.S && x[0] === X.season)).map(x => [x[0], x[2], x[3], x[4]]).concat(extra.map(x => [x[0], x[2], x[3], x[4]])), N, X.season, d.eq) }
 
 /* ---------- cierre: ligas, copas, reservas, cupos, economía, ascensos, cambios ---------- */
 function cerrarA(X, H) { const s = X.season;
   X.divs.forEach(d => { if (!d.S) { d.ult = null; return } correr(X, d.S, ctxDe(X, d), 1e9); const S = d.S, an = FM().tablaAnual(S), fin = FM().tablaFinal(S), byN = new Map(an.map(r => [r.name, r]));
     const g = goleadores(d, 5), po = S.desc.tipo !== 'liga' || !!S.desc.cortos;
-    d.ult = { s, campeon: S.campeon, sub: S.subcampeon, cc: S.campeones || null, fin, t: fin.map(n => { const r = byN.get(n) || {}; return [n, r.pj || 0, r.g || 0, r.e || 0, r.p || 0, r.gf || 0, r.gc || 0, r.pts || 0] }), gol: g, po, rec: d.rec, clasicos: (S.fases.find(f => f.clasicos) || {}).clasicos || [] };
+    d.ult = { s, campeon: S.campeon, sub: S.subcampeon, cc: S.campeones || null, fases: S.fases.map(f => f.nombre), fin, t: fin.map(n => { const r = byN.get(n) || {}; return [n, r.pj || 0, r.g || 0, r.e || 0, r.p || 0, r.gf || 0, r.gc || 0, r.pts || 0] }), gol: g, po, rec: d.rec, clasicos: (S.fases.find(f => f.clasicos) || {}).clasicos || [] };
     an.forEach(r => X.reg.push([s, d.lv, r.name, r.pts, r.pj]));
     H.camp.push([d.n, S.campeon, d.lv]); if (S.campeones) { H.cortos = H.cortos || []; H.cortos.push([d.n, S.campeones.apertura, S.campeones.clausura]) } });
   X.reg = X.reg.filter(x => x[0] > s - 6);

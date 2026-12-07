@@ -304,7 +304,7 @@ function cerrarTemporada(X) { X = X || F; if (X.fin) return { error: 'La partida
   if (!X.pol.ces) satTodos(X, 1); const sp = satProm(X);
   /* 7) presupuesto */
   const rk = ranking(X), lv1 = nivelMedio(X, 1), B0 = X.base;
-  const pat = r1(B0 * .22 * (.6 + X.rep / 100) * (1 + X.ext.pat)), tv = r1(B0 * .12 * (1 + (lv1 - 65) / 40) + X.ext.tv), cuotas = r1(B0 * .08 * (sp / 60)), sue = r1(B0 * .5);
+  const pat = r1(B0 * .22 * (.6 + X.rep / 100) * (1 + X.ext.pat)), tv = r1(B0 * .22 * (1 + (lv1 - 65) / 40) + X.ext.tv), cuotas = r1(B0 * .08 * (sp / 60)), sue = r1(B0 * .5);
   mov(X, 'Patrocinios', pat); mov(X, 'Derechos de TV de la selección', tv); mov(X, 'Cuotas de los clubes', cuotas); if (premio) mov(X, 'Premios de las selecciones', premio); mov(X, 'Sueldos y estructura', -sue);
   /* 8) ranking, reputación y desarrollo */
   X.rk.push([s + 1, rk.pos, rk.pts]); const tit = H.nt.filter(x => x[0] === 'Campeón').length;

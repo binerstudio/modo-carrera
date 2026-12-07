@@ -240,7 +240,7 @@ function normRegla(rg){if(rg&&rg.playoffs&&rg._f6)return rg;const o={_f6:1,sup:r
     se juegan un ascenso más) y promoción (el k-ésimo de abajo para arriba de la división superior contra el que sigue abajo).
     ref: código de la tabla de abajo que se usa (por defecto la primera zona). */
  const PO=(nombre,cruces,x)=>({nombre,cruces,partidosPorRonda:null,final:+x.partidos===1?1:2,partidos:+x.partidos===1?1:2,neutral:!!x.neutral,alargue:true});
- if(rg.finalZonas&&o.inf.length>1)o.playoffs.push(PO(rg.finalZonas.nombre||'Final por el ascenso',o.inf.map(c=>c+':1'),rg.finalZonas));
+ if(rg.finalZonas&&o.inf.length>1)o.playoffs.push(PO(rg.finalZonas.nombre||'Final por el ascenso',o.inf.map(c=>c+':'+(subenDe(o,c)+1)),rg.finalZonas));
  if(rg.reducido&&rg.reducido.hasta>rg.reducido.desde){const r=rg.reducido,ref=r.ref||o.inf[0],c=[];for(let p=r.desde;p<=r.hasta;p++)c.push(ref+':'+p);o.playoffs.push(PO(r.nombre||'Reducido',c,r))}
  if(rg.promocion&&rg.promocion.series>0){const r=rg.promocion,ref=r.ref||o.inf[0];for(let i=1;i<=r.series;i++)o.playoffs.push(PO((r.nombre||'Promoción')+(r.series>1?' '+i:''),[o.sup[0]+':-'+(o.bajan+i),ref+':'+((r.desde||o.suben+1)+i-1)],r))}
  if(rg.cerrada){o.cerrada=1;o.bajan=0;o.suben=0;delete o.subenPorGrupo;delete o.faseAscenso;o.playoffs=[]}

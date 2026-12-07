@@ -82,7 +82,7 @@ jobs:
         run: node tests/etapa-c.mjs http://localhost:8080/index.html
       - name: Etapa D (noticias en 2 temporadas, pack de imágenes, exportar lista, cambiar foto, conferencia, celebración, gemas; pantallas con capturas)
         run: node tests/etapa-d.mjs http://localhost:8080/index.html
-      - name: Modo Federación (4 federaciones × 5 temporadas, despido, modo dios con club y división nuevos y formato que rige la temporada siguiente, partido de la selección con el v3, Eliminatorias y Mundial 2030, proyectos que suben el nivel, guardar y cargar sin tocar las carreras, ningún panel de la carrera, ningún botón muerto; 28 pantallas × 5 anchos × oscuro y claro con capturas)
+      - name: Modo Federación (4 federaciones × 5 temporadas, despido; editor de ligas — club y división nuevos, zonas, Apertura/Clausura con final, promedios, promoción, liga cerrada, playoffs, copa de todas las divisiones, cupos, extranjeros y cambios, TV, plantillas, votación rechazada — que rige la temporada siguiente; partido de la selección con el v3, Mundial 2030, proyectos, guardar/cargar y migración, ningún panel de la carrera ni botón muerto; 40 pantallas × 5 anchos × oscuro y claro con capturas)
         run: node tests/federacion.mjs http://localhost:8080/index.html
       - name: Etapa A · la táctica cambia los resultados del motor v3 (500 partidos por serie)
         run: node tests/tactica-resultados.mjs 500
