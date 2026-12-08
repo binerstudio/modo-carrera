@@ -133,6 +133,8 @@ S.noticias=()=>topCarrera+tabs(TC,'OFICINA')+`<nav class="sub"><a>Finanzas</a><a
  <div class="ft"><span>${I('msg')}113</span><span>${I('rep')}51</span><span>${I('heart')}1,2 mil</span><em>Red social</em></div></div>
 </div></main>`+help+bnav(NC,'Oficina');
 
+</script><script src="pantallas2.js"></script><script>
 const s=new URLSearchParams(location.search).get('s')||'inicio';
-document.body.classList.add('s-'+s);document.getElementById('app').innerHTML=S[s]();
+document.body.classList.add('s-'+s);if(['previa','alineaciones','menu','final','nuevacarrera'].includes(s))document.body.classList.add('nonav');
+document.getElementById('app').innerHTML=S[s]();
 </script></body></html>

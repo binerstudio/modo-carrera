@@ -9,8 +9,8 @@ Esta guía reemplaza el aspecto de la 13.0. La estructura de la 13.0 se mantiene
 | Carpeta | Qué es |
 |---|---|
 | `assets/ui/` | Las imágenes de la interfaz, en WebP. `nombre.webp` (1672 px de ancho) y `nombre-m.webp` (836 px). Las que terminan en `-v` son verticales. |
-| `diseno/objetivo/` | Las 10 pantallas objetivo: inicio, central, plantel, previa y noticias, en horizontal (1280×720) y vertical (390×844, guardadas al doble). |
-| `diseno/maqueta.html` + `maqueta.css` | La maqueta con la que se hicieron las pantallas objetivo. Se abre con `?s=inicio`, `central`, `plantel`, `previa` o `noticias`. **Los valores exactos (colores, tamaños, degradados, máscaras) están en `maqueta.css`: copialos de ahí.** |
+| `diseno/objetivo/` | 38 capturas: las 19 pantallas objetivo en horizontal (1280×720) y en vertical (390×844, guardadas al doble). |
+| `diseno/maqueta.html` + `maqueta.css` + `pantallas2.js` | La maqueta con la que se hicieron las pantallas objetivo. Se abre con `?s=` y el nombre de la pantalla: `inicio`, `central`, `plantel`, `previa`, `noticias`, `alineaciones`, `tacticas`, `fichajes`, `negociacion`, `finanzas`, `temporada`, `copas`, `jugar`, `nuevacarrera`, `torneos`, `cuenta`, `federacion`, `menu`, `final`. **Los valores exactos (colores, tamaños, degradados, máscaras) están en `maqueta.css`: copialos de ahí.** |
 | `diseno/GUIA.md` | Este archivo. |
 
 `diseno/` es material de trabajo: no se enlaza desde la app ni se precarga.
@@ -110,7 +110,9 @@ Usá `-m` en celular y en mosaicos chicos. Cargá las de la carrera recién al e
 
 ## Pantallas objetivo
 
-Cada una tiene su imagen en `diseno/objetivo/`. Los nombres, clubes y números de las maquetas son de ejemplo: en el juego van los datos reales de la partida.
+Cada una tiene su imagen en `diseno/objetivo/`, con el nombre de la pantalla y `-h` o `-v`.
+
+**Los datos de las maquetas son de ejemplo.** En el juego van los datos reales de la partida. Si un bloque de la maqueta muestra un dato que el juego hoy no calcula (por ejemplo la probabilidad de que acepten una oferta, el interés del jugador, los objetivos de la directiva o «lo que cambió» después del partido), **ese bloque no se muestra**: no se inventa lógica nueva en este trabajo. Anotá en el informe qué bloques quedaron afuera por eso.
 
 ### 1. Inicio — `inicio-h.jpg`, `inicio-v.jpg`
 
@@ -158,9 +160,84 @@ Cada una tiene su imagen en `diseno/objetivo/`. Los nombres, clubes y números d
 - Las tarjetas de resultado con franjas de colores de la 13.0 se eliminan.
 - **Vertical**: fecha, Avanzar, el posteo destacado y debajo las notas en lista, con la foto a la izquierda.
 
+### 6. Alineaciones — `alineaciones`
+
+- La misma previa, con las figuras a los costados.
+- En el centro, dos paneles enfrentados. Cada uno: escudo, nombre, local o visitante y formación; después los 11 titulares con la posición en color (arquero naranja, defensa azul, medio verde, ataque rojo), el nombre y la media.
+- Los 5 botones redondos siguen abajo.
+- **Vertical**: los dos paneles lado a lado, sin figuras; ¡A JUGAR! y los otros 4 botones debajo.
+
+### 7. Tácticas — `tacticas`
+
+- **Horizontal**: la cancha a la izquierda, con el selector de formación y «Con balón / Sin balón». A la derecha, el plan de juego: cabecera chica con `tacticas`, estilo de juego con flechas, mentalidad en 3 opciones, 4 deslizadores con su valor, instrucciones como etiquetas (las activas en amarillo) y los botones Restablecer y Guardar táctica.
+- **Vertical**: la cancha arriba y el plan de juego debajo, deslizable.
+
+### 8. Fichajes · Mercado — `fichajes`
+
+- **Horizontal**: cabecera con `fichajes`, presupuesto y salarios libres. Fila de búsqueda y filtros. Lista con favorito, foto, jugador, club, posición, edad, media, potencial, valor y el botón Fichar.
+- **Vertical**: búsqueda y Filtros. Cada fila con foto, nombre, «posición · edad · club», media y valor.
+
+### 9. Negociación — `negociacion`
+
+- **Horizontal**: a la izquierda, el jugador: foto, media en rombo, valor, salario y contrato; interés en venir, otros clubes interesados, informe del ojeador e historial. A la derecha, la oferta: tipo de operación, monto, bono, contrato y salario con − / +; probabilidad de que acepten el club y el jugador; resumen de lo que se paga y lo que queda; Cancelar y Enviar oferta.
+- **Vertical**: la ficha corta arriba y la oferta completa debajo.
+
+### 10. Oficina · Finanzas — `finanzas`
+
+- **Horizontal**: cabecera con `finanzas` y tres datos (caja, salarios por año, confianza). Tres paneles: balance del mes con verde y rojo, salarios por línea con barras, y objetivos de la directiva con su estado. Abajo, Estadio y Academia con foto, nivel y botón Mejorar.
+- **Vertical**: cabecera con los tres datos, balance, y Estadio y Academia apilados.
+
+### 11. Temporada · Tabla — `temporada`
+
+- **Horizontal**: tabla completa con las zonas marcadas con una barra de color a la izquierda, la fila del equipo resaltada y la forma en puntos (verde, gris, rojo). A la derecha, Próximo partido con `calendario` y Goleadores.
+- **Vertical**: tabla con posición, club, PJ, DG y PTS.
+
+### 12. Copas — `copas`
+
+- **Horizontal**: a la izquierda, una tarjeta con foto por competición; la elegida con barra amarilla. A la derecha, el cuadro por rondas; los cruces del equipo del usuario llevan barra amarilla.
+- **Vertical**: dos tarjetas arriba y el cuadro como lista, ronda por ronda.
+
+### 13. Jugar — `jugar`
+
+- **Horizontal**: Modo carrera y Torneo arriba. Debajo, la grilla de ligas en 7 columnas, con el logo sobre un fondo claro para que se lea. Al final, la franja Mis títulos.
+- **Vertical**: los dos mosaicos apilados y las ligas en 3 columnas.
+
+### 14. Nueva carrera — `nuevacarrera`
+
+- **Horizontal**: cabecera con `modo-carrera`, búsqueda y filtros. Grilla de escudos en 6 columnas; el elegido con borde amarillo. A la derecha, el club elegido con sus datos y el botón Empezar carrera.
+- **Vertical**: grilla en 3 columnas y una barra fija abajo con el club elegido y Empezar.
+
+### 15. Torneos — `torneos`
+
+- **Horizontal**: cabecera con `torneo` y el botón Crear torneo. Mis torneos en tarjetas: nombre, formato, instancia, escudos, avance y Continuar; una tarjeta punteada para crear otro. Abajo, los formatos rápidos.
+- **Vertical**: las tarjetas apiladas.
+
+### 16. Cuenta — `cuenta`
+
+- **Horizontal**: a la izquierda, la foto `cuenta` con «Jugá online» y las ventajas. A la derecha, el formulario: Iniciar sesión / Crear cuenta, correo, contraseña, Recordarme, botón amarillo, y Google y Apple marcados «Próximamente».
+- **Vertical**: la foto arriba y el formulario debajo.
+
+### 17. Federación — `federacion`
+
+- Pestañas propias del modo: Inicio, Selección, Ligas, Proyectos, Historial.
+- **Horizontal**: cabecera con `federacion` y los datos Suben / Bajan. A la izquierda, las opciones en filas: interruptores, − / + y opciones segmentadas con la elegida en amarillo. A la derecha, el Resumen con el aviso de cambio de tamaño y la Pirámide, con Deshacer y Guardar cambios.
+- **Vertical**: cabecera con Suben / Bajan y las opciones en lista. La barra inferior muestra las 5 secciones de Federación.
+- Todas las pantallas del editor de Federación usan estas mismas filas de opciones.
+
+### 18. Menú del partido — `menu`
+
+- **Horizontal**: ventana centrada sobre la previa oscurecida y desenfocada. Tres opciones; la elegida con barra amarilla y fondo amarillo suave. Partido completo lleva el deslizador de duración; Mejores jugadas, sus casillas. Cancelar y Jugar.
+- **Vertical**: la misma ventana como hoja que sube desde abajo.
+
+### 19. Final del partido — `final`
+
+- Fondo `victoria` si ganó, `derrota` si perdió y el fondo general si empató. El título cambia: VICTORIA en amarillo, EMPATE en blanco, DERROTA en rojo.
+- **Horizontal**: resultado grande con los escudos y los goles. Tres paneles: estadísticas con una barra de dos colores por fila, figura del partido con foto y nota, y lo que cambió. Ver resumen y Continuar.
+- **Vertical**: resultado, estadísticas y figura; los botones fijos abajo.
+
 ## El resto de la app
 
-Todas las demás pantallas se arman solo con estos componentes: cabecera de sección con su foto, paneles, sub-pestañas, tablas, cartas y botones. Sin estilos propios por pantalla.
+Las pantallas que no tienen objetivo propio (lista del plantel, entrenamiento, estadísticas, resultados, calendario, mundo y selecciones, ligas online por dentro, asistente de torneos, cargar partida, personalizar, ajustes, tienda de gemas y el resto del editor de Federación) se arman solo con estos componentes: cabecera de sección con su foto, paneles, sub-pestañas, tablas, listas, filas de opciones, cartas y botones. Sin estilos propios por pantalla.
 
 | Pantalla | Cabecera |
 |---|---|
@@ -183,7 +260,6 @@ Todas las demás pantallas se arman solo con estos componentes: cabecera de secc
 | Final del partido | `victoria` o `derrota`; en empate, el fondo general |
 | Pantalla de carga | `partido-rapido` en horizontal, `partido-rapido-v` en vertical, con el logo |
 
-Torneos, Online y Cuenta quedaron con el estilo anterior en la 13.0 (título centrado y dibujos): pasalos a cabecera de sección y paneles.
 
 ## Qué se elimina de la 13.0
 
@@ -197,7 +273,7 @@ Torneos, Online y Cuenta quedaron con el estilo anterior en la 13.0 (título cen
 ## Método de trabajo
 
 1. Pasá los valores de `diseno/maqueta.css` a los componentes reales de la app. La maqueta es la referencia, no se publica como pantalla.
-2. Por cada pantalla objetivo, sacá una captura a 1280×720 y otra a 390×844 con los mismos datos de ejemplo cuando se pueda, y armá una comparación lado a lado con `diseno/objetivo/`. Corregí hasta que coincidan en estructura, colores, tamaños y fotos.
+2. Por cada una de las 19 pantallas objetivo, sacá una captura a 1280×720 y otra a 390×844 con los mismos datos de ejemplo cuando se pueda, y armá una comparación lado a lado con `diseno/objetivo/`. Corregí hasta que coincidan en estructura, colores, tamaños y fotos.
 3. Después llevá el resto de la app a los mismos componentes.
 4. Actualizá las pruebas de diseño que hoy exigen lo contrario (fondo verde, mosaicos sin foto, barra con B / X / Y). Las pruebas de comportamiento no se tocan.
 5. Entregá todo junto: comparaciones y capturas de todas las pantallas en `capturas-ci`, CI en verde y el link de la rama. No publiques en `main`.
