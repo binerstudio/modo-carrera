@@ -121,7 +121,7 @@ async function recorrido(w, h, modo) {
   /* 1) inicio */
   out.inicio = await page.evaluate(() => { go('home'); const hero = document.querySelector('#miH .hero');
     return { h1: (hero.querySelector('h1') || {}).textContent, p: (hero.querySelector('p') || {}).textContent || '', botones: hero.querySelectorAll('.bts button').length,
-      grandes: [...document.querySelectorAll('#miH svg, #miH img')].filter(e => e.getBoundingClientRect().width > 48 && !e.closest('.lc')).length, arte: document.querySelectorAll('#miH .arte, #miH .hero img').length,
+      grandes: [...document.querySelectorAll('#miH svg, #miH img')].filter(e => { const b = e.getBoundingClientRect(); return !e.closest('.lc') && (b.height > 48 || (b.width > 48 && !e.closest('.mc-nom'))) }).length,   /* el nombre MODO CARRERA (12.24.3) es un SVG de una línea de texto: cuenta solo si es alto */ arte: document.querySelectorAll('#miH .arte, #miH .hero img').length,
       intl: !!document.querySelector('#miH .intl'), tit: (document.querySelector('#miH .tit') || {}).textContent || '', curvas: document.querySelectorAll('#miH path[stroke*="#f"], #miH .curva, #miH .onda').length } });
   ok(out.inicio.h1 && out.inicio.p.length <= 60 && out.inicio.botones === 2, '1: la portada no es título + texto corto + 2 botones: ' + JSON.stringify(out.inicio));
   ok(!out.inicio.grandes && !out.inicio.arte, '1: la portada tiene logos o íconos grandes: ' + JSON.stringify(out.inicio));
