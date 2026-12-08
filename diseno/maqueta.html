@@ -1,7 +1,8 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050807">
 <title>MODO CARRERA · pantallas objetivo</title>
-<link rel="stylesheet" href="maqueta.css"></head><body>
+<link rel="stylesheet" href="maqueta.css"><link rel="stylesheet" href="movimiento.css"></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l-2 6 5 12 5-12-2-6"/></symbol>
 <symbol id="bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></symbol>
@@ -51,6 +52,7 @@ const help=`<footer class="help"><span>${I('back')}Volver</span><span>${I('save'
 const TI=['INICIO','JUGAR','ONLINE','FEDERACIÓN','PERSONALIZAR'], NI=[['Inicio','home'],['Jugar','play'],['Online','globe'],['Federación','bank'],['Personalizar','brush']];
 const TC=['CENTRAL','PLANTEL','FICHAJES','OFICINA','TEMPORADA'], NC=[['Central','home'],['Plantel','team'],['Fichajes','swap'],['Oficina','desk'],['Temporada','cup']];
 const dots='<div class="dots"><i class="on"></i><i></i><i></i></div>';
+const dock=`<nav class="dock"><a>${I('shirt')}Camiseta</a><a>${I('stad')}Estadio</a><a class="go"><span>${I('whis')}</span>¡A jugar!</a><a>${I('board')}Plan de juego</a><a>${I('gear')}Ajustes</a></nav>`;
 const S={};
 
 S.inicio=()=>topInicio+tabs(TI,'INICIO')+`<main>
@@ -118,7 +120,7 @@ S.previa=()=>`<div class="band"><b>River Plate</b><i class="x"></i><b>Boca Junio
 <div class="pv">${V?'':fig('l','#D0142C','#D0142C',0,'Ríos')}
  <div class="mid"><div class="cr"><img src="${E('river-plate')}"><span>V</span><img src="${E('boca-juniors')}"></div><h3>Liga Profesional · Fecha 5</h3><p>Estadio Monumental · 21:00<br>Despejado · Césped en buen estado</p></div>
  ${V?`<div class="figs">${fig('l','#D0142C','#D0142C',0,'Ríos')}${fig('r','#1E4FA3','#F2C230',0,'Méndez')}</div>`:fig('r','#1E4FA3','#F2C230',0,'Méndez')}</div>
-<div class="rb"><a><span>${I('shirt')}</span>Camiseta</a><a><span>${I('stad')}</span>Estadio</a><a class="go"><span>${I('whis')}</span>¡A jugar!</a><a><span>${I('board')}</span>Plan de juego</a><a><span>${I('gear')}</span>Ajustes</a></div></main>`+(V?'':`<footer class="help"><span>${I('back')}Volver</span><span class="ver">MODO CARRERA 13</span></footer>`);
+<div class="rb"><a><span>${I('shirt')}</span>Camiseta</a><a><span>${I('stad')}</span>Estadio</a><a class="go"><span>${I('whis')}</span>¡A jugar!</a><a><span>${I('board')}</span>Plan de juego</a><a><span>${I('gear')}</span>Ajustes</a></div></main>`+dock+(V?'':`<footer class="help"><span>${I('back')}Volver</span><span class="ver">MODO CARRERA 13</span></footer>`);
 
 const nc=(img,tag,cls,h,s)=>`<div class="p nc">${ph(img)}<div class="tx"><span class="tag ${cls}">${tag}</span><h4>${h}</h4><small>${s}</small></div></div>`;
 S.noticias=()=>topCarrera+tabs(TC,'OFICINA')+`<nav class="sub"><a>Finanzas</a><a class="on">Noticias</a><a>Infraestructura</a><a>Ajustes</a></nav><main>
@@ -133,8 +135,4 @@ S.noticias=()=>topCarrera+tabs(TC,'OFICINA')+`<nav class="sub"><a>Finanzas</a><a
  <div class="ft"><span>${I('msg')}113</span><span>${I('rep')}51</span><span>${I('heart')}1,2 mil</span><em>Red social</em></div></div>
 </div></main>`+help+bnav(NC,'Oficina');
 
-</script><script src="pantallas2.js"></script><script>
-const s=new URLSearchParams(location.search).get('s')||'inicio';
-document.body.classList.add('s-'+s);if(['previa','alineaciones','menu','final','nuevacarrera'].includes(s))document.body.classList.add('nonav');
-document.getElementById('app').innerHTML=S[s]();
-</script></body></html>
+</script><script src="pantallas2.js"></script><script src="movimiento.js"></script></body></html>

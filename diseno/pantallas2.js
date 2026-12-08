@@ -14,7 +14,11 @@ const L1=[['POR','Ledesma',84],['LD','Paz',79],['DFC','Funes',80],['DFC','Rojas'
 const L2=[['POR','Méndez',83],['LD','Arce',77],['DFC','Quiroga',80],['DFC','Ibáñez',79],['LI','Coria',78],['MC','Salas',81],['MCD','Ojeda',80],['MC','Bustos',79],['ED','Leiva',80],['DC','Farías',84],['EI','Toledo',81]];
 const pc=p=>p=='POR'?'#F0A03C':/^(LD|LI|DFC)$/.test(p)?'#4DA3FF':/^M/.test(p)?'#3ECF6E':'#E5484D';
 const lin=(cr,nm,rol,l)=>`<div class="p lu"><div class="luh"><img src="${E(cr)}"><div><b>${nm}</b><small>${rol} · 4-3-3</small></div></div>${l.map(p=>`<div class="lur"><i style="background:${pc(p[0])}"></i><em>${p[0]}</em><span>${p[1]}</span><b>${p[2]}</b></div>`).join('')}</div>`;
-S.alineaciones=()=>band+ptabs('ALINEACIONES')+`<main><div class="pv al">${V?'':figL()}<div class="lus">${lin('river-plate','River Plate','Local',L1)}${lin('boca-juniors','Boca Juniors','Visitante',L2)}</div>${V?'':figR()}</div>${rb}</main>`+helpP;
+const stt=(l,a,b,v)=>`<div class="stt"><span>${a}</span><div><small>${l}</small><i><u style="--v:${v}%"></u></i></div><span>${b}</span></div>`;
+S.alineaciones=()=>band+ptabs('ALINEACIONES')+`<main><div class="pv al">${V?'':figL()}<div class="lus">${lin('river-plate','River Plate','Local',L1)}${lin('boca-juniors','Boca Juniors','Visitante',L2)}</div>${V?'':figR()}</div>
+<div class="vo cmpw"><div class="p cmp"><div class="hd">Comparación</div>${stt('MEDIA',82,80,51)}${stt('ATAQUE',83,82,50)}${stt('MEDIOCAMPO',82,80,51)}${stt('DEFENSA',80,79,50)}</div>
+ <div class="inf4"><div class="kpi"><small>CLIMA</small><b>Despejado</b></div><div class="kpi"><small>CÉSPED</small><b>Bueno</b></div><div class="kpi"><small>ÁRBITRO</small><b>Estricto</b></div><div class="kpi"><small>QUÍMICA</small><b class="g">82 %</b></div></div></div>
+${rb}</main>`+dock+helpP;
 
 /* 7 · TÁCTICAS */
 const sld=(l,v)=>`<div class="sl"><span>${l}</span><i><u style="--v:${v}%"></u></i><b>${v}</b></div>`;
@@ -75,7 +79,7 @@ ${sh('finanzas','Directiva y finanzas','Objetivo de la temporada: clasificar a l
 /* 11 · TEMPORADA · TABLA */
 const TB=[['boca-juniors','Boca Juniors',3,1,0,7,2,'GGEG'],['river-plate','River Plate',3,0,1,8,3,'GPGG',1],['racing-club','Racing Club',2,2,0,6,3,'EGEG'],['velez-sarsfield','Vélez Sarsfield',2,1,1,5,4,'GEPG'],['talleres','Talleres',2,1,1,4,3,'PGEG'],['lanus','Lanús',2,0,2,5,5,'GPGP'],['independiente','Independiente',2,0,2,4,5,'GGPP'],['huracan','Huracán',1,2,1,3,3,'EPEG'],['san-lorenzo','San Lorenzo',1,2,1,4,5,'EGPE'],['estudiantes-de-la-plata','Estudiantes',1,1,2,3,4,'PEGP'],['rosario-central','Rosario Central',1,1,2,2,4,'PGEP'],['belgrano','Belgrano',1,0,3,3,6,'PPGP'],['newells-old-boys',"Newell's",0,2,2,2,5,'EPEP']];
 const zc=i=>i<3?'z1':i<6?'z2':i>10?'z3':'';
-S.temporada=()=>topCarrera+tabs(TC,'TEMPORADA')+sub(V?SUBT.slice(0,5):SUBT,'Tabla')+`<main><div class="g2c tp">
+S.temporada=()=>topCarrera+tabs(TC,'TEMPORADA')+sub(SUBT,'Tabla')+`<main><div class="g2c tp">
 <div class="p"><div class="hd" style="display:flex;justify-content:space-between;align-items:baseline">Liga Profesional<small style="font:700 11px 'BSC';color:var(--mut);letter-spacing:.1em">FECHA 4 DE 27</small></div>
  <table class="tb full"><tr><th></th><th>CLUB</th><th>PJ</th>${V?'':'<th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th>'}<th>DG</th><th>PTS</th>${V?'':'<th>FORMA</th>'}</tr>
  ${TB.map((t,i)=>{const dg=t[5]-t[6];return `<tr class="${t[8]?'yo':''}"><td class="${zc(i)}">${i+1}</td><td><img src="${E(t[0])}">${t[1]}</td><td>4</td>${V?'':`<td>${t[2]}</td><td>${t[3]}</td><td>${t[4]}</td><td>${t[5]}</td><td>${t[6]}</td>`}<td>${dg>0?'+':''}${dg}</td><td class="pts">${t[2]*3+t[3]}</td>${V?'':`<td><span class="fm">${[...t[7]].map(c=>`<i class="${c}"></i>`).join('')}</span></td>`}</tr>`}).join('')}</table>
@@ -85,35 +89,47 @@ S.temporada=()=>topCarrera+tabs(TC,'TEMPORADA')+sub(V?SUBT.slice(0,5):SUBT,'Tabl
 </div></main>`+help+bnav(NC,'Temporada');
 
 /* 12 · COPAS */
-const bm=(a,b,sa,sb,yo,nota)=>`<div class="bm ${yo?'yo':''}"><div class="${sa>sb||sa==='w'?'w':''}">${a[0]?`<img src="${E(a[0])}">`:''}${a[1]}<b>${sa==='w'||sa===''?'':sa}</b></div><div class="${sb>sa?'w':''}">${b[0]?`<img src="${E(b[0])}">`:''}${b[1]}<b>${sb===''?'':sb}</b></div>${nota?`<small>${nota}</small>`:''}</div>`;
-const R=['river-plate','River Plate'],B=['boca-juniors','Boca Juniors'],H=['huracan','Huracán'],RA=['racing-club','Racing Club'],PD=['','Por definir'];
-const oct=bm(R,['belgrano','Belgrano'],2,0,1)+bm(H,['lanus','Lanús'],'w','',0,'1-1 · 4-3 en penales')+bm(B,['tigre','Tigre'],3,1)+bm(['talleres','Talleres'],RA,0,1);
-const cua=bm(R,H,'','',1,'Mié 26 de agosto · 21:30')+bm(B,RA,'','',0,'Jue 27 de agosto · 19:00');
-S.copas=()=>topCarrera+tabs(TC,'TEMPORADA')+sub(V?['Tabla','Resultados','Calendario','Copas','Mundo']:SUBT,'Copas')+`<main><div class="g2c cp">
-<div class="col ctr"><div class="p tile ct on">${ph('torneo',0,'right 30%')}<div class="tt">Copa Argentina</div><div class="ts">Cuartos de final</div></div><div class="p tile ct">${ph('victoria')}<div class="tt">Copa continental</div><div class="ts">Grupos · Fecha 2</div></div><div class="p tile ct hx">${ph('selecciones')}<div class="tt">Selecciones</div><div class="ts">Eliminatorias · Fecha 7</div></div></div>
-<div class="p" style="display:flex;flex-direction:column"><div class="hd" style="padding-bottom:16px">Copa Argentina · Cuadro</div>
- ${V?`<div class="rnd"><div class="kick">Cuartos de final</div>${cua}<div class="kick">Octavos de final</div>${oct}</div>`
- :`<div class="bk"><div class="bc"><small>OCTAVOS</small>${oct}</div><div class="bc"><small>CUARTOS</small>${cua}</div><div class="bc"><small>SEMIFINAL</small>${bm(PD,PD,'','')}</div><div class="bc bfin"><small>FINAL</small>${I('cup')}<b>12 DE OCTUBRE</b></div></div>`}</div>
-</div></main>`+help+bnav(NC,'Temporada');
+const TM={R:['river-plate','River Plate','River'],B:['boca-juniors','Boca Juniors','Boca'],H:['huracan','Huracán','Huracán'],RA:['racing-club','Racing Club','Racing'],IN:['independiente','Independiente','Indep.'],VE:['velez-sarsfield','Vélez Sarsfield','Vélez'],ES:['estudiantes-de-la-plata','Estudiantes','Estud.'],RC:['rosario-central','Rosario Central','Central'],BE:['belgrano','Belgrano'],LA:['lanus','Lanús'],TI:['tigre','Tigre'],TA:['talleres','Talleres'],BA:['banfield','Banfield'],SL:['san-lorenzo','San Lorenzo'],PL:['platense','Platense'],NO:['newells-old-boys',"Newell's"]};
+const tr=(t,s,w,pn)=>`<div class="${w?'w':''}">${t?`<img src="${E(TM[t][0])}"><span>${V&&TM[t][2]||TM[t][1]}</span>`:'<span class="pd">Por definir</span>'}${s!==undefined?`<b>${s}${pn!==undefined?`<sup>${pn}</sup>`:''}</b>`:''}</div>`;
+const mx=(a,b,o={})=>`<div class="bm2 ${o.yo?'yo':''} ${o.pos||''}">${o.in?'<i class="ln"></i>':''}${tr(a,o.sa,o.wa,o.pa)}${tr(b,o.sb,o.wb,o.pb)}${o.nota?`<small>${o.nota}</small>`:''}</div>`;
+const OCT=mx('R','BE',{sa:2,sb:0,wa:1,yo:1,pos:'t'})+mx('H','LA',{sa:1,sb:1,pa:4,pb:3,wa:1,pos:'b'})+mx('B','TI',{sa:3,sb:1,wa:1,pos:'t'})+mx('TA','RA',{sa:0,sb:1,wb:1,pos:'b'})+mx('IN','BA',{sa:2,sb:1,wa:1,pos:'t'})+mx('SL','VE',{sa:0,sb:0,pa:2,pb:4,wb:1,pos:'b'})+mx('ES','PL',{sa:1,sb:0,wa:1,pos:'t'})+mx('RC','NO',{sa:2,sb:2,pa:5,pb:4,wa:1,pos:'b'});
+const CUA=mx('R','H',{in:1,yo:1,pos:'t',nota:'Mié 26 ago · 21:30'})+mx('B','RA',{in:1,pos:'b',nota:'Jue 27 ago · 19:00'})+mx('IN','VE',{in:1,pos:'t',nota:'Mié 26 ago · 19:00'})+mx('ES','RC',{in:1,pos:'b',nota:'Jue 27 ago · 21:30'});
+const SEM=mx(0,0,{in:1,pos:'t',nota:'16 de septiembre'})+mx(0,0,{in:1,pos:'b',nota:'17 de septiembre'});
+const FIN=`<div class="bfin2"><i class="ln"></i>${I('cup')}<b>Final</b><small>12 de octubre</small></div>`;
+const stg=`<div class="stg"><span class="ok">32avos</span><span class="ok">16avos</span><span class="ok">Octavos</span><span class="now">Cuartos</span><span>Semis</span><span>Final</span></div>`;
+const cruce=`<div class="p nx"><div class="kick ho" style="margin-bottom:6px">Tu camino</div><div class="cam ho"><div><em>16AVOS</em><img src="${E('platense')}">Platense<b>3 - 0</b></div><div><em>OCTAVOS</em><img src="${E('belgrano')}">Belgrano<b>2 - 0</b></div></div><div class="kick">Tu próximo cruce · Cuartos de final</div><div class="nxr"><img src="${E('river-plate')}"><span>VS</span><img src="${E('huracan')}"><div><b>River Plate – Huracán</b><small>Mié 26 de agosto · 21:30 · Partido único</small></div></div><a class="btn y">Ver previa</a></div>`;
+S.copas=()=>topCarrera+tabs(TC,'TEMPORADA')+sub(SUBT,'Copas')+`<main>${V?`
+<div class="sg" style="flex:none"><a class="on">Copa Argentina</a><a>Continental</a><a>Selecciones</a></div>
+<div class="p sh cph">${ph('torneo',0,'right 30%')}<div class="tt">Copa Argentina</div><div class="ts">Cuartos de final · quedan 8 equipos</div>${stg}</div>
+${cruce}
+<div class="p" style="display:flex;flex-direction:column;flex:none"><div class="hd">Cuadro</div><div class="bk2"><div class="bc2" style="--n:4"><small class="rn">CUARTOS</small>${CUA}</div><div class="bc2" style="--n:2"><small class="rn">SEMIFINAL</small>${SEM}</div><div class="bc2 nof"><small class="rn">FINAL</small>${FIN}</div></div><a class="btn vb">${I('back')}Ver octavos de final</a></div>`
+:`<div class="g2c cp"><div class="col"><div class="p tile ct on">${ph('torneo',0,'right 30%')}<div class="tt">Copa Argentina</div><div class="ts">Cuartos de final</div></div><div class="p tile ct">${ph('victoria')}<div class="tt">Copa continental</div><div class="ts">Grupos · Fecha 2</div></div><div class="p tile ct">${ph('selecciones')}<div class="tt">Selecciones</div><div class="ts">Eliminatorias · Fecha 7</div></div>${cruce}</div>
+<div class="p" style="display:flex;flex-direction:column"><div class="hd cph2"><span>Copa Argentina · Cuadro</span>${stg}</div>
+ <div class="bk2"><div class="bc2" style="--n:8"><small class="rn">OCTAVOS DE FINAL</small>${OCT}</div><div class="bc2" style="--n:4"><small class="rn">CUARTOS DE FINAL</small>${CUA}</div><div class="bc2" style="--n:2"><small class="rn">SEMIFINAL</small>${SEM}</div><div class="bc2 nof"><small class="rn">FINAL</small>${FIN}</div></div></div></div>`}</main>`+help+bnav(NC,'Temporada');
 
 /* 13 · JUGAR */
 const LG=[['argentina','Argentina'],['espana','España'],['inglaterra','Inglaterra'],['italia','Italia'],['alemania','Alemania'],['francia','Francia'],['brasil','Brasil'],['portugal','Portugal'],['paises-bajos','Países Bajos'],['mexico','México'],['uruguay','Uruguay'],['estados-unidos','Estados Unidos'],['colombia','Colombia'],['chile','Chile']];
+const lgChips=`<div class="chips"><span class="on">Todas</span><span>Europa</span><span>América</span><span>Resto del mundo</span></div>`;
 S.jugar=()=>topInicio+tabs(TI,'JUGAR')+`<main>
-<div class="j1"><div class="p tile">${ph('modo-carrera')}<div class="tt">Modo carrera</div><div class="stat" style="margin-top:8px"><img src="${E('river-plate')}">River Plate · Fecha 4</div><div class="row" style="margin-top:auto"><a class="btn y">Continuar</a><a class="btn">Nueva partida</a></div></div>
+<div class="j1 ho"><div class="p tile">${ph('modo-carrera')}<div class="tt">Modo carrera</div><div class="stat" style="margin-top:8px"><img src="${E('river-plate')}">River Plate · Fecha 4</div><div class="row" style="margin-top:auto"><a class="btn y">Continuar</a><a class="btn">Nueva partida</a></div></div>
  <div class="p tile">${ph('torneo',0,'right 30%')}<div class="tt">Torneo</div><div class="ts">Armá tu torneo: clubes, formato y reglas.</div><div class="stat" style="margin-top:auto">Copa de Verano · Semifinal</div></div></div>
-<div class="lbl"><span>Ligas</span><a>Ver todas ›</a></div>
-<div class="lgs">${(V?LG.slice(0,9):LG).map(l=>`<div class="p lg"><img src="../assets/ligas/top-${l[0]}.webp"><div><b>${l[1]}</b><small>Primera división</small></div></div>`).join('')}</div>
+<div class="p hero1 jh vo">${ph('modo-carrera')}<div class="jcl"><img src="${E('river-plate')}"><div><div class="kick">Tu carrera</div><div class="tt">River Plate</div></div></div><div class="ts">Temporada 2026/27 · Fecha 4 de 27 · 2.º en la tabla</div><div class="mt" style="flex:none;margin:0 0 12px"><u style="--v:15%;--c:var(--y)"></u></div><div class="row"><a class="btn y">Continuar</a><a class="btn">Nueva partida</a></div></div>
+<div class="j2 vo gr"><div class="p sq">${ph('torneo',1)}<div class="tt">Torneo</div><div class="ts">Copa de Verano · Semifinal</div></div><div class="p sq">${ph('titulos',0,'70% center')}<div class="tt">Mis títulos</div><div class="ts">3 títulos</div></div></div>
+<div class="lbl lb2"><span>Ligas</span><div class="ho">${lgChips}</div><div class="fld ho" style="flex:0 0 230px;height:30px;font-size:13px">${I('user')}Buscar liga o país…</div><a>Ver todas ›</a></div>
+<div class="fld vo" style="flex:none">${I('user')}Buscar liga o país…</div><div class="vo">${lgChips}</div>
+<div class="lgs">${(V?LG.slice(0,6):LG).map(l=>`<div class="p lg"><img src="../assets/ligas/top-${l[0]}.webp"><div><b>${l[1]}</b><small>Primera división</small></div></div>`).join('')}</div>
 <div class="p tile strip">${ph('titulos',0,'right 34%')}${I('cup')}<div class="tt">Mis títulos</div><div class="ts">3 títulos · vitrina de carrera y online</div><span class="go">${I('back').replace('class="i"','class="i" style="transform:scaleX(-1)"')}</span></div>
 </main>`+help+bnav(NI,'Jugar');
 
 /* 14 · NUEVA CARRERA */
-const CK=['river-plate|River Plate','boca-juniors|Boca Juniors','racing-club|Racing Club','independiente|Independiente','san-lorenzo|San Lorenzo','velez-sarsfield|Vélez Sarsfield','estudiantes-de-la-plata|Estudiantes','talleres|Talleres','lanus|Lanús','huracan|Huracán','rosario-central|Rosario Central','newells-old-boys|Newell\'s','belgrano|Belgrano','argentinos-juniors|Argentinos','banfield|Banfield','tigre|Tigre','platense|Platense','union|Unión'].map(x=>x.split('|'));
+const CK=['river-plate|River Plate|82','boca-juniors|Boca Juniors|82','racing-club|Racing Club|80','independiente|Independiente|78','san-lorenzo|San Lorenzo|77','velez-sarsfield|Vélez Sarsfield|79','estudiantes-de-la-plata|Estudiantes|78','talleres|Talleres|79','lanus|Lanús|77','huracan|Huracán|76','rosario-central|Rosario Central|77','newells-old-boys|Newell\'s|75','belgrano|Belgrano|74','argentinos-juniors|Argentinos|76','banfield|Banfield|73','tigre|Tigre|74','platense|Platense|73','union|Unión|73'].map(x=>x.split('|'));
 S.nuevacarrera=()=>topInicio+`<main>
-${sh('modo-carrera','Nueva carrera','Elegí tu equipo.')}
-<div class="frow"><div class="fld" style="flex:2">${I('user')}Buscar equipo…</div><div class="fld">Sudamérica ${I('chev')}</div><div class="fld">Argentina · Liga Profesional ${I('chev')}</div></div>
-<div class="g2c nc2"><div class="cks">${(V?CK.slice(0,12):CK).map((c,i)=>`<div class="p ck ${i==0?'on':''}"><img src="${E(c[0])}"><b>${c[1]}</b></div>`).join('')}</div>
+${sh('modo-carrera','Nueva carrera','Elegí país, liga y equipo.')}
+<div class="frow"><div class="fld" style="flex:2">${I('user')}Buscar equipo, liga o país…</div><div class="fld">Sudamérica ${I('chev')}</div><div class="fld">Argentina ${I('chev')}</div></div>
+<div class="lrow"><div class="chips"><span class="on"><img src="../assets/ligas/top-argentina.webp">Liga Profesional</span><span>Primera Nacional</span><span>Federal A</span><span class="ho">Primera B</span></div><div class="ord"><b>28 equipos</b> · Ordenar: Media ${I('chev')}</div></div>
+<div class="g2c nc2"><div class="cks">${(V?CK.slice(0,12):CK).map((c,i)=>`<div class="p ck ${i==0?'on':''}"><img src="${E(c[0])}"><b>${c[1]}</b><small>${c[2]} GRL</small></div>`).join('')}</div>
  <div class="p clb hx"><img src="${E('river-plate')}"><h2>River Plate</h2><small>Liga Profesional · Argentina</small><div class="kv"><div>Plantel<b>82 GRL</b></div><div>Presupuesto<b>$154M</b></div><div>Objetivo<b>Pelear el título</b></div><div>Dificultad<b class="stars">★★<i>★★★</i></b></div></div><a class="btn y">Empezar carrera</a></div></div>
-<div class="selb"><img src="${E('river-plate')}"><div><b>River Plate</b><small>82 GRL · $154M</small></div><a class="btn y">Empezar</a></div>
+<div class="selb"><img src="${E('river-plate')}"><div><b>River Plate</b><small>82 GRL · $154M · Pelear el título</small></div><a class="btn y">Empezar</a></div>
 </main>`+(V?'':`<footer class="help"><span>${I('back')}Volver</span><span class="ver">MODO CARRERA 13</span></footer>`);
 
 /* 15 · TORNEOS */
@@ -149,17 +165,18 @@ ${sh('federacion','Ascensos y descensos','Entre Liga Profesional y Primera Nacio
 </div></main>`+help+bnav(NF,'Ligas');
 
 /* 18 · MENÚ DEL PARTIDO */
-S.menu=()=>S.previa()+`<div class="dim"></div><div class="p mod"><h3>¿Cómo querés ver el partido?</h3>
+const menuOv=()=>`<div class="dim"></div><div class="p mod"><i class="grab"></i><h3>¿Cómo querés ver el partido?</h3>
 <div class="mo on"><i></i><div><h5>Partido completo</h5><p>Se ve en vivo, de principio a fin.</p></div><div class="ex"><div class="sl"><span>Duración</span><i><u style="--v:20%"></u></i><b>5 min</b></div></div></div>
 <div class="mo"><i></i><div><h5>Mejores jugadas</h5><p>Se simula entero y ves solo lo que marcás.</p></div><div class="ex cks2"><span><i class="on">✓</i>Goles</span><span><i class="on">✓</i>Ocasiones</span><span><i></i>Tarjetas</span><span><i></i>Lesiones</span></div></div>
 <div class="mo"><i></i><div><h5>Simular partido</h5><p>Directo al resultado, con todas las estadísticas.</p></div></div>
 <div class="acts2"><a class="btn">Cancelar</a><a class="btn y">Jugar</a></div></div>`;
+S.menu=()=>S.previa()+menuOv();
 
 /* 19 · FINAL DEL PARTIDO */
-const stt=(l,a,b,v)=>`<div class="stt"><span>${a}</span><div><small>${l}</small><i><u style="--v:${v}%"></u></i></div><span>${b}</span></div>`;
 S.final=()=>`<main><div class="fin"><div class="kick">Final del partido · Liga Profesional · Fecha 5</div><h1>Victoria</h1>
-<div class="sco"><img src="${E('river-plate')}"><b>2 - 0</b><img src="${E('boca-juniors')}"></div><div class="gls">Ríos 23′ y 67′</div>
-<div class="f3"><div class="p"><div class="hd">Estadísticas</div>${stt('POSESIÓN','56 %','44 %',56)}${stt('TIROS',14,8,64)}${stt('AL ARCO',6,2,75)}${stt('PASES','87 %','81 %',52)}${stt('FALTAS',9,13,41)}</div>
+<div class="sco"><img src="${E('river-plate')}"><b>2 - 0</b><img src="${E('boca-juniors')}"></div><div class="gls"><span>${I('ball')}Ríos 23′</span><span>${I('ball')}Ríos 67′</span></div>
+<div class="sg vo ftab"><a class="on">Resumen</a><a>Estadísticas</a><a>Puntajes</a></div>
+<div class="f3"><div class="p ho"><div class="hd">Estadísticas</div>${stt('POSESIÓN','56 %','44 %',56)}${stt('TIROS',14,8,64)}${stt('AL ARCO',6,2,75)}${stt('PASES','87 %','81 %',52)}${stt('FALTAS',9,13,41)}</div>
  <div class="p mvp"><div class="ph" style="background-image:url(../assets/ui/jugador-busto${V?'-m':''}.webp)"></div><div class="kick">Figura del partido</div><h4>Ríos</h4><p>2 goles · 4 tiros · 31 pases</p><div class="dia"><b>9.0</b></div></div>
- <div class="p chgp"><div class="hd">Lo que cambió</div><div class="chg"><div>Tabla<small>Pasaste a Boca</small></div><b class="g">2.º → 1.º</b></div><div class="chg"><div>Moral del plantel<small>Ganar un clásico suma</small></div><b class="g">▲ Muy alta</b></div><div class="chg"><div>Confianza de la directiva</div><b class="g">82 → 85 %</b></div><div class="chg"><div>Caja<small>Entradas y premio</small></div><b class="g">+$0,4M</b></div></div></div>
+ <div class="p chgp"><div class="hd">Lo que cambió</div><div class="chg"><div>Tabla<small>Pasaste a Boca</small></div><b class="g">2.º → 1.º</b></div><div class="chg"><div>Moral del plantel<small>Ganar un clásico suma</small></div><b class="g">▲ Muy alta</b></div><div class="chg ho"><div>Confianza de la directiva</div><b class="g">82 → 85 %</b></div><div class="chg"><div>Caja<small>Entradas y premio</small></div><b class="g">+$0,4M</b></div></div></div>
 <div class="fbt"><a class="btn">Ver resumen</a><a class="btn y">Continuar</a></div></div></main>`;

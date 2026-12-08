@@ -11,6 +11,10 @@ Esta guía reemplaza el aspecto de la 13.0. La estructura de la 13.0 se mantiene
 | `assets/ui/` | Las imágenes de la interfaz, en WebP. `nombre.webp` (1672 px de ancho) y `nombre-m.webp` (836 px). Las que terminan en `-v` son verticales. |
 | `diseno/objetivo/` | 38 capturas: las 19 pantallas objetivo en horizontal (1280×720) y en vertical (390×844, guardadas al doble). |
 | `diseno/maqueta.html` + `maqueta.css` + `pantallas2.js` | La maqueta con la que se hicieron las pantallas objetivo. Se abre con `?s=` y el nombre de la pantalla: `inicio`, `central`, `plantel`, `previa`, `noticias`, `alineaciones`, `tacticas`, `fichajes`, `negociacion`, `finanzas`, `temporada`, `copas`, `jugar`, `nuevacarrera`, `torneos`, `cuenta`, `federacion`, `menu`, `final`. **Los valores exactos (colores, tamaños, degradados, máscaras) están en `maqueta.css`: copialos de ahí.** |
+| `diseno/index.html` | La misma maqueta, lista para abrir y **navegar**: las pestañas, los botones y los mosaicos llevan de una pantalla a otra, con el movimiento puesto. |
+| `diseno/movimiento.css` + `movimiento.js` | El movimiento de la maqueta. Con `?estatico` en la dirección se apaga, para sacar capturas quietas. |
+| `diseno/MOVIMIENTO.md` | Qué se mueve en la app, cómo y cuánto. **Se construye junto con el rediseño.** |
+| `.claude/skills/` | Las skills de Emil Kowalski (licencia MIT) para animación e interfaz. Usalas mientras trabajás. |
 | `diseno/GUIA.md` | Este archivo. |
 
 `diseno/` es material de trabajo: no se enlaza desde la app ni se precarga.
@@ -69,7 +73,7 @@ Barlow Semi Condensed, la que ya está en `assets/fuentes`.
 ### Navegación
 
 - **Horizontal**: pestañas arriba. Barra inferior con acciones reales que se pueden tocar: Volver, Guardar, Bandeja de entrada. **Sin letras de joystick (B / X / Y).**
-- **Vertical**: sin pestañas arriba. Barra fija abajo con las 5 secciones, cada una con ícono y nombre; la activa en amarillo. Las sub-pestañas quedan arriba, en una fila.
+- **Vertical**: sin pestañas arriba. Barra fija abajo con las 5 secciones, cada una con ícono y nombre; la activa en amarillo. Las sub-pestañas quedan arriba, en una fila que se desliza hacia los costados; la activa siempre queda a la vista.
 
 ## Imágenes
 
@@ -150,7 +154,7 @@ Cada una tiene su imagen en `diseno/objetivo/`, con el nombre de la pantalla y `
 - Una figura por equipo con `jugador-brazos-v` (la del visitante espejada), fundida con una máscara radial y teñida con el color del club: una capa del color con `mix-blend-mode: color` y opacidad .62. Si hay foto del pack, va la foto sin teñir.
 - En el centro, los escudos de 128 px, la competición, el estadio, la hora y el clima.
 - Abajo, 5 botones redondos. ¡A JUGAR! es el del medio, de 92 px, amarillo y con resplandor; los otros miden 56 px.
-- **Vertical**: escudos arriba, las dos figuras lado a lado, ¡A JUGAR! grande en su propia fila y los otros 4 debajo. Sin barra de navegación.
+- **Vertical**: escudos arriba y las dos figuras lado a lado. Abajo, una barra fija con Camiseta, Estadio, Plan de juego y Ajustes, y ¡A JUGAR! en el centro, más grande y levantado sobre la barra.
 - Alineaciones mantiene sus dos columnas, con este mismo fondo y estas figuras.
 
 ### 5. Noticias — `noticias-h.jpg`, `noticias-v.jpg`
@@ -164,8 +168,8 @@ Cada una tiene su imagen en `diseno/objetivo/`, con el nombre de la pantalla y `
 
 - La misma previa, con las figuras a los costados.
 - En el centro, dos paneles enfrentados. Cada uno: escudo, nombre, local o visitante y formación; después los 11 titulares con la posición en color (arquero naranja, defensa azul, medio verde, ataque rojo), el nombre y la media.
-- Los 5 botones redondos siguen abajo.
-- **Vertical**: los dos paneles lado a lado, sin figuras; ¡A JUGAR! y los otros 4 botones debajo.
+- **Horizontal**: los 5 botones redondos siguen abajo.
+- **Vertical**: los dos paneles lado a lado, sin figuras. Debajo, un panel Comparación (media, ataque, mediocampo y defensa, con una barra de dos colores por fila) y cuatro datos del partido: clima, césped, árbitro y química. Abajo, la misma barra fija de la previa, con ¡A JUGAR! en el centro.
 
 ### 7. Tácticas — `tacticas`
 
@@ -194,18 +198,23 @@ Cada una tiene su imagen en `diseno/objetivo/`, con el nombre de la pantalla y `
 
 ### 12. Copas — `copas`
 
-- **Horizontal**: a la izquierda, una tarjeta con foto por competición; la elegida con barra amarilla. A la derecha, el cuadro por rondas; los cruces del equipo del usuario llevan barra amarilla.
-- **Vertical**: dos tarjetas arriba y el cuadro como lista, ronda por ronda.
+- **Horizontal**: a la izquierda, una tarjeta con foto por competición (la elegida con barra amarilla) y el panel «Tu camino»: las rondas ya jugadas con su resultado, el próximo cruce con escudos, fecha y hora, y el botón Ver previa.
+- A la derecha, el cuadro completo: octavos, cuartos, semifinal y final, cada ronda en su columna y **unidas con líneas**. Cada cruce muestra escudo, nombre y goles; el que pasó va en blanco, el eliminado en gris y los penales como número chico al lado del resultado. Los cruces que faltan muestran la fecha.
+- Arriba del cuadro, la línea de rondas: las jugadas en amarillo, la actual con un aro y las que faltan en gris.
+- El camino del equipo del usuario va resaltado: fondo y barra amarilla en sus cruces y líneas amarillas entre ellos.
+- **Vertical**: arriba, un selector de competición. Después la cabecera con la línea de rondas, el próximo cruce con Ver previa, y el cuadro desde cuartos hasta la final con sus líneas. Un botón lleva a los octavos.
 
 ### 13. Jugar — `jugar`
 
-- **Horizontal**: Modo carrera y Torneo arriba. Debajo, la grilla de ligas en 7 columnas, con el logo sobre un fondo claro para que se lea. Al final, la franja Mis títulos.
-- **Vertical**: los dos mosaicos apilados y las ligas en 3 columnas.
+- **Horizontal**: Modo carrera y Torneo arriba. Debajo, el título Ligas con los filtros por región y un buscador; después la grilla de ligas en 7 columnas, con el logo sobre un fondo claro para que se lea. Al final, la franja Mis títulos.
+- **Vertical**: arriba, una tarjeta grande de la carrera: foto de fondo, escudo, nombre del club, temporada, fecha y posición, una barra con el avance de la temporada y los botones Continuar y Nueva partida. Debajo, dos mosaicos cuadrados: Torneo y Mis títulos. Después Ligas: buscador, filtros por región y la grilla en 3 columnas, que ocupa el resto de la pantalla.
 
 ### 14. Nueva carrera — `nuevacarrera`
 
-- **Horizontal**: cabecera con `modo-carrera`, búsqueda y filtros. Grilla de escudos en 6 columnas; el elegido con borde amarillo. A la derecha, el club elegido con sus datos y el botón Empezar carrera.
-- **Vertical**: grilla en 3 columnas y una barra fija abajo con el club elegido y Empezar.
+- Opciones para elegir, en este orden: buscador («Buscar equipo, liga o país…»), región, país, y la división como etiquetas (la primera con el logo de la liga). Debajo, la cantidad de equipos y el orden (por media, por nombre).
+- Cada escudo muestra el nombre y la media del plantel.
+- **Horizontal**: grilla de escudos en 6 columnas; el elegido con borde amarillo. A la derecha, el club elegido con sus datos y el botón Empezar carrera.
+- **Vertical**: buscador a todo el ancho, región y país lado a lado, las divisiones en una fila, y la grilla en 3 columnas. Abajo, una barra fija con el club elegido y Empezar.
 
 ### 15. Torneos — `torneos`
 
@@ -232,8 +241,9 @@ Cada una tiene su imagen en `diseno/objetivo/`, con el nombre de la pantalla y `
 ### 19. Final del partido — `final`
 
 - Fondo `victoria` si ganó, `derrota` si perdió y el fondo general si empató. El título cambia: VICTORIA en amarillo, EMPATE en blanco, DERROTA en rojo.
-- **Horizontal**: resultado grande con los escudos y los goles. Tres paneles: estadísticas con una barra de dos colores por fila, figura del partido con foto y nota, y lo que cambió. Ver resumen y Continuar.
-- **Vertical**: resultado, estadísticas y figura; los botones fijos abajo.
+- Los goles van como etiquetas chicas debajo del resultado, una por gol.
+- **Horizontal**: resultado grande con los escudos. Tres paneles: estadísticas con una barra de dos colores por fila, figura del partido con foto y nota, y lo que cambió. Ver resumen y Continuar.
+- **Vertical**: con aire entre los bloques. Resultado y goles; después tres pestañas (Resumen, Estadísticas, Puntajes). En Resumen van la figura del partido, con la foto a la derecha y el texto a la izquierda, y «Lo que cambió». Las estadísticas quedan en su pestaña. Los botones, fijos abajo.
 
 ## El resto de la app
 
@@ -273,7 +283,8 @@ Las pantallas que no tienen objetivo propio (lista del plantel, entrenamiento, e
 ## Método de trabajo
 
 1. Pasá los valores de `diseno/maqueta.css` a los componentes reales de la app. La maqueta es la referencia, no se publica como pantalla.
-2. Por cada una de las 19 pantallas objetivo, sacá una captura a 1280×720 y otra a 390×844 con los mismos datos de ejemplo cuando se pueda, y armá una comparación lado a lado con `diseno/objetivo/`. Corregí hasta que coincidan en estructura, colores, tamaños y fotos.
+2. Por cada una de las 19 pantallas objetivo, sacá una captura a 1280×720 y otra a 390×844 con el movimiento apagado con los mismos datos de ejemplo cuando se pueda, y armá una comparación lado a lado con `diseno/objetivo/`. Corregí hasta que coincidan en estructura, colores, tamaños y fotos.
 3. Después llevá el resto de la app a los mismos componentes.
-4. Actualizá las pruebas de diseño que hoy exigen lo contrario (fondo verde, mosaicos sin foto, barra con B / X / Y). Las pruebas de comportamiento no se tocan.
-5. Entregá todo junto: comparaciones y capturas de todas las pantallas en `capturas-ci`, CI en verde y el link de la rama. No publiques en `main`.
+4. Sumá el movimiento según `diseno/MOVIMIENTO.md`, con las skills de `.claude/skills/`.
+5. Actualizá las pruebas de diseño que hoy exigen lo contrario (fondo verde, mosaicos sin foto, barra con B / X / Y). Las pruebas de comportamiento no se tocan.
+6. Entregá todo junto: comparaciones y capturas de todas las pantallas en `capturas-ci`, CI en verde y el link de la rama. No publiques en `main`.

@@ -1,0 +1,70 @@
+/* MODO CARRERA · movimiento
+   Reglas tomadas de las skills de Emil Kowalski (.claude/skills): emil-design-eng, animate, choreograph, mobile-native.
+   Solo se animan transform, scale y opacity. Nada de `transition: all`. */
+:root{
+ --ease-out:cubic-bezier(.23,1,.32,1);       /* entradas, salidas y respuesta al toque */
+ --ease-in-out:cubic-bezier(.77,0,.175,1);   /* cosas que se mueven dentro de la pantalla */
+ --ease-drawer:cubic-bezier(.32,.72,0,1);    /* hojas que suben desde abajo */
+ --t-press:160ms;--t-fast:180ms;--t-base:240ms;--t-sheet:480ms
+}
+
+/* ---------- base de celular ---------- */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+html,body{height:100dvh}
+a,.tile,.sq,.hero1,.prox,.card,.ck,.lg,.chip,.day,.tg,.mo,.ct,.tc,.nc,.av,.chips span,.lr,.opt,.bm2{touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}
+@media(max-width:600px){
+ main{overflow-y:auto!important;scrollbar-width:none}main::-webkit-scrollbar{display:none}
+ .bnav{height:calc(62px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
+ .dock{height:calc(84px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
+ .selb,.fbt{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+}
+
+/* ---------- 1. respuesta al toque: todo lo que se aprieta se achica un poco ---------- */
+.btn,.chip,.stp a,.cats a,.chips span,.tabs a,.sub a,.bnav a,.dock a,.rb a,.sg a,.ptabs a,.day,.leer,
+.tile,.sq,.hero1,.prox,.ck,.lg,.tc,.ct,.nc,.card,.av,.mo,.kpi,.lr .st{transition:scale var(--t-press) var(--ease-out),color var(--t-fast) ease,background-color var(--t-fast) ease,border-color var(--t-fast) ease}
+.btn:active,.chip:active,.stp a:active,.cats a:active,.chips span:active,.tabs a:active,.sub a:active,.bnav a:active,.dock a:active,.rb a:active,.sg a:active,.ptabs a:active,.day:active,.leer:active{scale:.97}
+.tile:active,.sq:active,.hero1:active,.prox:active,.ck:active,.lg:active,.tc:active,.ct:active,.nc:active,.card:active,.mo:active{scale:.98}
+.av:active{scale:.99}
+
+/* ---------- 2. hover: solo con mouse ---------- */
+@media (hover:hover) and (pointer:fine){
+ .tile .ph,.sq .ph,.hero1 .ph,.nc .ph,.ct .ph,.sh .ph{transition:scale 240ms var(--ease-out),filter 200ms ease}
+ .tile:hover .ph,.sq:hover .ph,.hero1:hover .ph,.nc:hover .ph,.ct:hover .ph{scale:1.03;filter:brightness(1.12)}
+ .btn:hover{filter:brightness(1.1)}
+ .lr,.opt,.bm2,.ck,.lg{transition:background-color 160ms ease,scale var(--t-press) var(--ease-out)}
+ .lr:hover,.opt:hover{background-color:rgba(255,255,255,.04)}.ck:hover,.lg:hover{background-color:rgba(30,38,35,.9)}
+ .tabs a:not(.on):hover,.sub a:not(.on):hover,.bnav a:not(.on):hover{color:#fff}
+}
+
+/* ---------- 3. el marcador amarillo se desliza entre pestañas ---------- */
+.tabs.has-ind,.ptabs.has-ind,.sg.has-ind,.cats.has-ind,.days.has-ind{position:relative;z-index:0}
+.has-ind>.on{background:transparent!important;box-shadow:none!important}
+.ind{position:absolute;left:0;top:0;width:100px;transform-origin:0 0;z-index:-1;border-radius:2px;pointer-events:none;background:var(--y);transition:transform var(--t-base) var(--ease-in-out)}
+.tabs>.ind{box-shadow:0 0 22px rgba(242,194,48,.35)}
+.days>.ind{background:#16130a}
+
+/* ---------- 4. controles ---------- */
+.tg{transition:background-color var(--t-fast) ease,scale var(--t-press) var(--ease-out)}
+.tg::after{transition:transform var(--t-fast) var(--ease-out)}
+.tg.on::after{left:3px;transform:translateX(20px)}
+.tg:active{scale:.95}
+.mo{transition:background-color var(--t-fast) ease,border-color var(--t-fast) ease,scale var(--t-press) var(--ease-out)}
+.card{transition:scale var(--t-press) var(--ease-out),box-shadow var(--t-fast) ease,border-color var(--t-fast) ease}
+
+/* ---------- 5. ¡A JUGAR!: un aro que invita, cada tanto ---------- */
+.rb a.go span,.dock a.go span{position:relative}
+.rb a.go span::after,.dock a.go span::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--y);opacity:0;animation:aro 6s 2.5s infinite var(--ease-out)}
+@keyframes aro{0%{opacity:.7;scale:1}16%{opacity:0;scale:1.45}100%{opacity:0;scale:1.45}}
+
+/* ---------- hoja del celular ---------- */
+.grab{display:none}
+@media(max-width:600px){.grab{display:block;width:38px;height:4px;border-radius:2px;background:rgba(255,255,255,.28);margin:8px auto -6px}.mod{touch-action:none}}
+
+/* ---------- movimiento reducido: quedan los fundidos, se va el desplazamiento ---------- */
+@media (prefers-reduced-motion:reduce){
+ .ind{transition:none}
+ .rb a.go span::after,.dock a.go span::after{animation:none}
+ .btn:active,.chip:active,.tile:active,.sq:active,.hero1:active,.card:active,.ck:active,.lg:active,.av:active,.tabs a:active,.bnav a:active,.dock a:active,.rb a:active{scale:1}
+}
+/* capturas de referencia: ?estatico */
+.estatico *,.estatico *::before,.estatico *::after{animation:none!important;transition:none!important}
