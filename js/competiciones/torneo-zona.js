@@ -186,7 +186,7 @@ function marcador(p){if(!p||p.gh==null)return null;let s=`${p.gh+(p.eh||0)} - ${
    PANTALLAS
    ================================================================================================= */
 function barra(){const z=Z();const sinMenu=z.ed||z.previa||z.res;
- return `<div class="zbar"><button class="zatr" onclick="MCTorneos._atras()" aria-label="Atrás">${IC.atras}</button><a class="zlg" onclick="MCTorneos.cerrar();go('home')"><span class="cr mc-cr">${window.MCMarca?MCMarca.simbolo({px:32}):''}</span><b>MODO CARRERA</b></a>${sinMenu&&!z.res?'<span></span>':`<button class="zdots" onclick="MCTorneos._z('menu')" aria-label="Más opciones">${IC.puntos}</button>`}</div>`}
+ return `<div class="zbar"><button class="zatr" onclick="MCTorneos._atras()" aria-label="Atrás">${IC.atras}</button><a class="zlg" onclick="MCTorneos.cerrar();go('home')"><span class="cr mc-cr">${window.MCMarca?MCMarca.simbolo({px:32}):''}</span>${window.MCMarca?MCMarca.nombre({alto:13}):'<b>MODO CARRERA</b>'}</a>${sinMenu&&!z.res?'<span></span>':`<button class="zdots" onclick="MCTorneos._z('menu')" aria-label="Más opciones">${IC.puntos}</button>`}</div>`}
 function logoT(T,cls){return `<button class="zlogo ${cls||''}" onclick="MCTorneos._z('imagen')" aria-label="Cambiar imagen del torneo">${T.logo?`<img src="${esc(T.logo)}" alt="">`:IC.copaOro}</button>`}
 function encabezado(T,conResumen){const S=T.estado,d=S.desc,temp=T.temporada?`${T.temporada}/${+T.temporada+1}`:'2026/2027';
  let seg2;if(d.tipo==='grupos-ko')seg2=d.grupos.suizo?['1','Fase liga']:[d.grupos.cantidad,d.grupos.cantidad===1?'Grupo':'Grupos'];

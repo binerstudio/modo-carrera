@@ -195,7 +195,7 @@ function render() {
   const P = { principal, unirse, crear: asistente, creada, liga, gestionar, historial, elegir: elegirClub, previa }[V.p] || principal;
   el.className = 'lv-' + V.p;
   el.innerHTML = `<div class="lbg"><i class="lz l1"></i><i class="lz l2"></i><i class="lf f1"></i><i class="lf f2"></i></div>
-  <div class="lbar"><button class="lat" onclick="MCLigas._atras()" aria-label="Atrás">${IC.atras}</button><span class="llg"><i class="mc-cr">${window.MCMarca?MCMarca.simbolo({px:28}):''}</i><b>MODO CARRERA</b></span><button class="ldt" onclick="MCLigas._hoja('menu')" aria-label="Más opciones">${IC.puntos}</button></div>
+  <div class="lbar"><button class="lat" onclick="MCLigas._atras()" aria-label="Atrás">${IC.atras}</button><span class="llg"><i class="mc-cr">${window.MCMarca?MCMarca.simbolo({px:28}):''}</i>${window.MCMarca?MCMarca.nombre({alto:12}):'<b>MODO CARRERA</b>'}</span><button class="ldt" onclick="MCLigas._hoja('menu')" aria-label="Más opciones">${IC.puntos}</button></div>
   <div class="lw">${V.err ? `<div class="lerr">${esc(V.err)} <button onclick="MCLigas._reintentar()">Reintentar</button></div>` : ''}${P()}</div>${V.hoja ? hoja() : ''}${V.cargando ? `<div class="lcarga"><div><i></i>${esc(V.cargando)}</div></div>` : ''}`;
   if (V.mantener !== false) el.scrollTop = y; V.mantener = true;
 }

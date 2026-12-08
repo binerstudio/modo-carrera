@@ -82,7 +82,7 @@ function build() {
   box.innerHTML = `<div class="w">
   <div class="top">
    <button class="usr${ses ? ' on' : ''}" onclick="MCInicio.cuenta()" aria-label="Cuenta" title="Cuenta">${IL.persona}</button>
-   <a class="logo mc-mk" onclick="go('home')" aria-label="Modo Carrera">${window.MCMarca?MCMarca.simbolo({px:26}):''}<b>Modo Carrera</b></a>
+   <a class="logo mc-mk" onclick="go('home')" aria-label="Modo Carrera">${window.MCMarca?MCMarca.simbolo({px:26}):''}${window.MCMarca?MCMarca.nombre({alto:14}):'<b>Modo Carrera</b>'}</a>
    <button class="cfg" onclick="MCInicio.ajustes()" aria-label="Ajustes" title="Ajustes">${IL.ajustes}</button>
   </div>
   <div class="hero ${modo}">

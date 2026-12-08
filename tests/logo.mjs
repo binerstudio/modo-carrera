@@ -1,26 +1,39 @@
-/* MODO CARRERA · logo nuevo (12.24.2): símbolo MC (anillo abierto, M blanca y C amarilla) sobre verde #0E3B2E.
-   1) Archivos de marca: SVG del símbolo (normal, chico, blanco, negro), logos horizontal y apilado (color, oscuro,
+/* MODO CARRERA · logo nuevo (12.24.3): CALCO de la hoja de marca (tools/marca/referencia/hoja-de-marca.jpg).
+   0) Calco: para el panel grande, el logo horizontal, el logo apilado y el ícono de app, captura de la referencia,
+      la versión vectorial en el mismo lugar y las dos superpuestas al 50 % (tests/out/logo/calco-*.png), y medida
+      de coincidencia (tinta en común / tinta en alguna de las dos, y píxeles del mismo color).
+   1) Archivos de marca: SVG del símbolo (color, verde, blanco, negro), logos horizontal y apilado (color, oscuro,
       blanco, negro), íconos PNG de todos los tamaños (PWA, Android, iOS), favicon.ico/16/32 y manifest que los usa.
    2) Íconos: capturas del ícono a 16, 32 y 1024 px (tal cual se ven y ampliados para mirar los píxeles); se
       comprueba que a 16 y 32 px se distinguen el anillo blanco, la M y la C amarilla sobre el verde.
    3) Pestaña del navegador: título "MODO CARRERA", favicon SVG/PNG/ICO y apple-touch-icon enlazados y existentes.
    4) Pantallas: inicio, encabezado de la carrera, pantalla de carga, Cuenta, Acerca de, torneos (lista y torneo),
-      ligas online y selector de equipo; en celular y compu, oscuro y claro: el símbolo nuevo está, la corona de
-      marca no aparece, 0 errores de JS y nada se sale del ancho. En el modo claro el anillo y la M van en verde.
+      y ligas online; en celular y compu, oscuro y claro: el símbolo y el nombre calcados están, la corona de marca
+      no aparece, 0 errores de JS y nada se sale del ancho. En el modo claro el anillo, la M y el nombre van en verde.
    5) Los colores del resto de la app no cambian (fondo y acento de la app iguales que antes).
    Capturas en tests/out/logo/ (el CI las sube a la rama capturas-ci).
    Uso: node tests/logo.mjs <url>                                                                                   */
 import { chromium } from 'playwright';
-import { mkdirSync, writeFileSync, existsSync, readFileSync, statSync } from 'node:fs';
+import { mkdirSync, writeFileSync, existsSync, readFileSync, readdirSync } from 'node:fs';
 import { crearServidor, SUPA } from './ligas-simulado.mjs';
+import { calco } from './logo-calco.mjs';
 const URL0 = process.argv[2] || 'http://localhost:8080/index.html';
 const DIR = 'tests/out/logo/'; mkdirSync(DIR, { recursive: true });
 const fallas = [], res = [], errores = [];
 const ok = (c, m) => { res.push((c ? 'OK   ' : 'FALLA') + ' ' + m); if (!c) fallas.push(m); return !!c };
 const browser = await chromium.launch();
 
+/* ---------- 0) calco de la referencia ---------- */
+for (const c of await calco(browser, DIR)) {
+  const min = c.n === 'panel-grande' ? .97 : c.n === 'icono-de-app' ? .93 : .85;   // el panel grande es el original calcado; los otros paneles de la hoja están dibujados más chicos
+  ok(c.iou >= min && c.igual >= .95, `0) calco · ${c.n}: tinta en común ${(100 * c.iou).toFixed(1)} % (mínimo ${100 * min} %), píxeles del mismo color ${(100 * c.igual).toFixed(1)} % (capturas calco-${c.n}.png)`) }
+{ const T = JSON.parse(readFileSync('tools/marca/trazos.json', 'utf8')); const svgs = readdirSync('assets/marca').map(f => readFileSync('assets/marca/' + f, 'utf8'));
+  ok(!svgs.some(t => /<image|data:image|\.jpe?g/i.test(t)), '0) los SVG no llevan la imagen de referencia de fondo (solo trazos)');
+  ok(svgs.every(t => !/#[0-9a-f]{6}/i.test(t.replace(/#(0E3B2E|F5F5F0|F2C230|FFFFFF|000000)/gi, ''))), '0) colores exactos: solo #0E3B2E, #F5F5F0 y #F2C230 (y blanco/negro en las versiones a un color)');
+  ok(T.titulo.length === 11 && T.sub.length === 15 && T.sub.some(g => g.tilde), `0) nombre calcado letra por letra: MODO CARRERA ${T.titulo.length} letras, MANAGER DE FÚTBOL ${T.sub.length} letras con la tilde de la Ú`) }
+
 /* ---------- 1) archivos ---------- */
-const MARCA = ['simbolo', 'simbolo-chico', 'simbolo-blanco', 'simbolo-negro', 'icono', 'icono-redondeado', 'icono-maskable', 'icono-chico', 'favicon', 'favicon-16',
+const MARCA = ['simbolo', 'simbolo-verde', 'simbolo-blanco', 'simbolo-negro', 'icono', 'icono-redondeado', 'icono-maskable', 'favicon',
   'logo-horizontal', 'logo-horizontal-oscuro', 'logo-horizontal-blanco', 'logo-horizontal-negro', 'logo-apilado', 'logo-apilado-oscuro', 'logo-apilado-blanco', 'logo-apilado-negro', 'logo-apilado-sobre-oscuro'];
 const faltan = MARCA.filter(n => !existsSync(`assets/marca/${n}.svg`));
 ok(!faltan.length, `1) los ${MARCA.length} SVG de marca existen${faltan.length ? ' (faltan ' + faltan + ')' : ''}`);
@@ -84,9 +97,10 @@ async function pagina(vp, modo, usuario) {
 const revisar = (pg, raiz) => pg.evaluate(raiz => {
   const R = raiz ? document.querySelector(raiz) : document.body; const vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > .05 && r.bottom > 0 && r.top < innerHeight };
   const sims = R ? [...R.querySelectorAll('svg.mc-sim')].filter(vis) : [];
-  const s = sims[0]; const col = s ? { anillo: getComputedStyle(s.querySelector('path')).stroke, c: getComputedStyle(s.querySelectorAll('path')[2]).fill, px: Math.round(s.getBoundingClientRect().width) } : null;
+  const s = sims[0]; const nom = R ? [...R.querySelectorAll('.mc-nom svg.mc-tit')].filter(vis)[0] : null;
+  const col = s ? { anillo: getComputedStyle(s.querySelectorAll('path')[0]).fill, c: getComputedStyle(s.querySelectorAll('path')[1]).fill, px: Math.round(s.getBoundingClientRect().width), nombre: nom ? getComputedStyle(nom.querySelector('path')).fill : null } : null;
   // corona de marca: el dibujo viejo (camino "M2 8l8 7 10-13" / "M3 9l8 7 9-13" / "M3 8l4.5 4L12 5") dentro de un logo
-  const corona = R ? [...R.querySelectorAll('.m12-logo svg,.m12-lg2 svg,.lg1 svg,.clogo svg,.ccor svg,#mcTor .lg svg,.zlg svg,.llg svg,#m12H .lg svg,#miH .logo svg')].filter(x => !x.classList.contains('mc-sim') && vis(x)).length : 0;
+  const corona = R ? [...R.querySelectorAll('.m12-logo svg,.m12-lg2 svg,.lg1 svg,.clogo svg,.ccor svg,#mcTor .lg svg,.zlg svg,.llg svg,#m12H .lg svg,#miH .logo svg')].filter(x => !x.classList.contains('mc-sim') && !x.closest('.mc-nom') && vis(x)).length : 0;
   const fuera = []; if (R) R.querySelectorAll('*').forEach(e => { if (!vis(e) || e.closest('svg,[aria-hidden="true"]')) return; let sc = e.parentElement; while (sc && sc !== R && !/(auto|scroll|hidden)/.test(getComputedStyle(sc).overflowX)) sc = sc.parentElement; if (sc && sc !== R) return; const r = e.getBoundingClientRect(); if (r.right > innerWidth + 2 || r.left < -2) fuera.push((e.className || e.tagName) + ':' + Math.round(r.left) + '-' + Math.round(r.right)) });
   return { n: sims.length, col, corona, fuera: fuera.slice(0, 4), scrollX: document.documentElement.scrollWidth > innerWidth + 1, claro: document.documentElement.classList.contains('mc-claro'), bg: getComputedStyle(document.body).backgroundColor };
 }, raiz);
@@ -96,8 +110,9 @@ async function pantalla(pg, nombre, vp, modo, abrir, raiz, conLogo = true) {
   await pg.evaluate(() => document.querySelectorAll('.ctoast,.mcLogroToast,.x-toast,.toast').forEach(x => x.remove()));
   const r = await revisar(pg, raiz); await pg.screenshot({ path: `${DIR}${vp[0] < 700 ? 'celular' : 'compu'}-${modo}-${nombre}.png` });
   const esperado = modo === 'claro' ? VERDE : BLANCO;
-  ok((!conLogo || (r.n >= 1 && r.col && r.col.anillo === esperado && r.col.c === AMARILLO)) && !r.corona && !r.fuera.length && !r.scrollX,
-    `4) ${vp[0] < 700 ? 'celular' : 'compu'} ${modo} · ${nombre}: ${conLogo ? `símbolo ${r.n ? `sí (${r.col.px} px, anillo ${r.col.anillo === VERDE ? 'verde' : r.col.anillo === BLANCO ? 'blanco' : r.col.anillo}, C ${r.col.c === AMARILLO ? 'amarilla' : r.col.c})` : 'NO'}, ` : ''}corona ${r.corona ? 'SÍ' : 'no'}, desborde ${r.fuera.length || r.scrollX ? JSON.stringify(r.fuera) : 'no'}`);
+  const cn = c => c === VERDE ? 'verde' : c === BLANCO ? 'blanco' : c === AMARILLO ? 'amarilla' : String(c);
+  ok((!conLogo || (r.n >= 1 && r.col && r.col.anillo === esperado && r.col.c === AMARILLO && r.col.nombre === esperado)) && !r.corona && !r.fuera.length && !r.scrollX,
+    `4) ${vp[0] < 700 ? 'celular' : 'compu'} ${modo} · ${nombre}: ${conLogo ? `símbolo ${r.n ? `sí (${r.col.px} px, anillo y M ${cn(r.col.anillo)}, C ${cn(r.col.c)}), nombre calcado ${r.col.nombre ? cn(r.col.nombre) : 'NO'}, ` : 'NO, '}` : ''}corona ${r.corona ? 'SÍ' : 'no'}, desborde ${r.fuera.length || r.scrollX ? JSON.stringify(r.fuera) : 'no'}`);
   return r }
 const crear = pg => pg.evaluate(() => { go('newcareer'); const c = document.getElementById('country'); c.value = 'España'; fillClubs(); document.getElementById('clubChoice').value = 'Real Madrid'; createCareer(); try { MCSorteoVer.cerrar() } catch (e) { } });
 const fondos = {};
@@ -142,7 +157,9 @@ for (const [vp, modo] of [[[390, 844], 'oscuro'], [[390, 844], 'claro'], [[1366,
   await ctx.close() }
 
 /* ---------- 5) colores de la app sin cambios ---------- */
-ok(fondos['390/oscuro'] && fondos['390/claro'] && fondos['390/oscuro'] !== fondos['390/claro'], `5) el fondo de la app sigue igual en cada modo (oscuro ${fondos['390/oscuro']}, claro ${fondos['390/claro']}); solo cambió la marca`);
+// los fondos de la app de antes del logo nuevo (12.24.1): oscuro rgb(14, 17, 22), claro rgb(243, 245, 248)
+ok(fondos['390/oscuro'] === 'rgb(14, 17, 22)' && fondos['390/claro'] === 'rgb(243, 245, 248)' && fondos['1366/oscuro'] === 'rgb(14, 17, 22)' && fondos['1366/claro'] === 'rgb(243, 245, 248)',
+  `5) el fondo de la app es el mismo que antes del logo (oscuro ${fondos['390/oscuro']}, claro ${fondos['390/claro']}); solo cambió la marca`);
 { const css = readFileSync('css/marca.css', 'utf8'); const vars = [...css.matchAll(/--([\w-]+)\s*:/g)].map(m => m[1]).filter(v => !/^mc-(sim|c|px)$/.test(v));
   ok(!vars.length, `5) css/marca.css solo define variables de la marca (--mc-sim, --mc-c)${vars.length ? ': también ' + vars : ''}`) }
 ok(!errores.length, `0 errores de JS${errores.length ? ': ' + errores.slice(0, 4).join(' | ') : ''}`);

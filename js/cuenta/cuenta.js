@@ -59,7 +59,7 @@ const LAUREL = (id) => `<svg viewBox="0 0 30 60" aria-hidden="true">${ORO(id)}<p
 const laureles = (id, cont) => `<div class="clau"><span class="l">${LAUREL(id + 'L')}</span>${cont}<span class="l r">${LAUREL(id + 'R')}</span></div>`;
 const CORONA = id => `<svg viewBox="0 0 40 26" aria-hidden="true">${ORO(id)}<path d="M3 9l8 7 9-13 9 13 8-7-3 15H6z" fill="url(#${id})"/><circle cx="20" cy="3" r="2.4" fill="url(#${id})"/><circle cx="3" cy="8.5" r="2" fill="url(#${id})"/><circle cx="37" cy="8.5" r="2" fill="url(#${id})"/></svg>`;
 /* logo "MODO CARRERA": símbolo MC (js/marca.js) y nombre */
-const LOGO = () => `<div class="clogo" aria-label="Modo Carrera"><span class="cr mc-cr">${window.MCMarca?MCMarca.simbolo({px:40}):''}</span><b>MODO</b><b>CARRERA</b><small>MANAGER DE FÚTBOL</small></div>`;
+const LOGO = () => `<div class="clogo" aria-label="Modo Carrera"><span class="cr mc-cr">${window.MCMarca?MCMarca.simbolo({px:40}):''}</span>${window.MCMarca?MCMarca.nombre({alto:18,sub:1}):'<b>MODO</b><b>CARRERA</b><small>MANAGER DE FÚTBOL</small>'}</div>`;
 /* escudos de logros (SVG): forma según categoría, dorado si está desbloqueado */
 const ESC_COL = { carrera: ['#ffe9a3', '#e7b43c', '#8a5a06'], online: ['#cfe3ff', '#5b8fd8', '#183a78'], especiales: ['#ffd2b0', '#d9773a', '#6e2d0b'], trayectoria: ['#e9eef8', '#9aa7bc', '#3a4458'] };
 const SIMB = {
@@ -114,7 +114,7 @@ function render() {
   if (V.mantener) el.scrollTop = y; V.mantener = false;
 }
 const volver = () => `<button class="cat" onclick="MCCuenta._atras()" aria-label="Atrás">${IC.atras}</button>`;
-const tituloCorona = (t) => `<div class="ctop">${volver()}<div class="ccor"><span class="cr mc-cr">${window.MCMarca?MCMarca.simbolo({px:40}):''}</span><h1>${esc(t)}</h1><small>MODO CARRERA</small></div></div>`;
+const tituloCorona = (t) => `<div class="ctop">${volver()}<div class="ccor"><span class="cr mc-cr">${window.MCMarca?MCMarca.simbolo({px:40}):''}</span><h1>${esc(t)}</h1>${window.MCMarca?MCMarca.nombre({alto:11}):'<small>MODO CARRERA</small>'}</div></div>`;
 const cabeza = (ic, t, sub, laurel) => `<div class="ctop">${volver()}${LOGO()}</div>${laurel !== false ? laureles('h' + V.p, `<h1 class="ch">${ic ? `<span class="hi">${ic}</span>` : ''}${esc(t)}</h1>`) : `<h1 class="ch">${esc(t)}</h1>`}${sub ? `<p class="csub">${esc(sub)}</p>` : ''}`;
 const avatar = (p, ed) => { const url = p && p.avatar && N() ? N().urlAvatar(p.avatar) : ''; return `<div class="cav${ed ? ' ed' : ''}">${url ? `<img src="${esc(url)}" alt="Tu foto">` : `<span class="vac">${IC.persona}</span>`}${ed ? `<button class="lap" onclick="MCCuenta._foto()" aria-label="Cambiar foto">${IC.lapiz}</button>` : ''}</div>` };
 const nombre = () => (perfil && perfil.usuario) || (ses() && ses().user && (ses().user.usuario || (ses().user.email || '').split('@')[0])) || 'Manager';

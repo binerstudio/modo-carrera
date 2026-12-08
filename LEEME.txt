@@ -1,3 +1,16 @@
+MODO CARRERA 12.24.3 · LOGO CALCADO DE LA HOJA DE MARCA (sin reinterpretar)
+==========================================================================
+- El símbolo (anillo, M, C amarilla y rayitas) y las letras de "MODO CARRERA" / "MANAGER DE FÚTBOL" se vectorizaron
+  directamente de la imagen de referencia (tools/marca/referencia/hoja-de-marca.jpg): máscara por color, contornos,
+  rectas ajustadas sobre los bordes y el anillo como elipse ajustada (mismas formas, grosores, separaciones y
+  posiciones). Solo se limpió el ruido del JPEG; los colores quedan exactos: #0E3B2E, #F5F5F0 y #F2C230.
+- Las letras son los contornos calcados de la referencia (no se usa una fuente). El ícono de app se calcó de su propio
+  panel de la hoja; el favicon es ese mismo ícono recortado (sin simplificar).
+- Los SVG finales no contienen la imagen de referencia. Se regeneran con:
+  python3 tools/marca/calcar.py && python3 tools/marca/generar.py && node tools/marca/png.mjs && python3 tools/marca/ico.py
+- Verificación: node tests/logo.mjs genera en tests/out/logo/calco-*.png la referencia y la versión nueva lado a lado
+  y superpuestas al 50 % (panel grande, logo horizontal, logo apilado e ícono) y exige coincidencia mínima.
+
 MODO CARRERA 12.24.2 · LOGO NUEVO (solo la marca; los colores del resto de la app no cambian)
 ======================================================================================
 - Símbolo nuevo: anillo blanco abierto a la derecha, M geométrica blanca y la C amarilla encajada en la abertura

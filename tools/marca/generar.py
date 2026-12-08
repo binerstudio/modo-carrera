@@ -1,152 +1,152 @@
-"""Genera los SVG de la marca MODO CARRERA (assets/marca/).
-   El texto se convierte a trazos con la Barlow Semi Condensed que trae el juego (licencia SIL OFL 1.1),
-   así los SVG y los PNG se ven igual sin fuentes instaladas.
-   Uso: python3 tools/marca/generar.py   (requiere fonttools y brotli)"""
-import os, math, json
-from fontTools.ttLib import TTFont
-from fontTools.pens.svgPathPen import SVGPathPen
-from fontTools.pens.transformPen import TransformPen
+"""Genera los SVG de la marca MODO CARRERA (assets/marca/) y js/marca.js a partir del CALCO de la referencia.
+   Los trazos salen de tools/marca/calcar.py (tools/marca/trazos.json): símbolo, "MODO CARRERA" y "MANAGER DE
+   FÚTBOL" calcados del panel grande de la hoja de marca, en coordenadas de la hoja (px). Acá no se dibuja ninguna
+   forma: solo se ubican esos trazos donde los pone la referencia en cada versión (horizontal, apilado, ícono)
+   y se pintan con los colores exactos (#0E3B2E, #F5F5F0, #F2C230).
+   Uso: python3 tools/marca/calcar.py && python3 tools/marca/generar.py"""
+import os, json, statistics
 
-R = os.path.dirname(os.path.abspath(__file__)) + '/../../'
-OUT = R + 'assets/marca/'
+R = os.path.dirname(os.path.abspath(__file__)) + '/'
+OUT = R + '../../assets/marca/'
 VERDE, BLANCO, AMARILLO = '#0E3B2E', '#F5F5F0', '#F2C230'
-_fonts = {}
-def fuente(n):
-    if n not in _fonts: _fonts[n] = TTFont(R + 'assets/fuentes/' + n)
-    return _fonts[n]
+T = json.load(open(R + 'trazos.json'))
+D = T['disposicion']
+AX0, AY0, AX1, AY1 = T['caja_anillo']; AH = AY1 - AY0          # anillo calcado (px de la hoja)
+SX0, SY0, SX1, SY1 = T['caja_simbolo']                          # símbolo entero (el anillo + la C que asoma)
+CX, CY = T['geo']['afuera']['centro']                           # centro del anillo
+def r(v): return round(v, 3)
 
-def texto(s, archivo, alto, x0=0, y0=0, espacio=0.0):
-    """trazo de un texto: alto = alto de las mayúsculas (px); y0 = línea de base; espacio = em extra entre letras"""
-    f = fuente(archivo); gs = f.getGlyphSet(); cmap = f.getBestCmap(); upm = f['head'].unitsPerEm
-    cap = f['OS/2'].sCapHeight or upm * .7; k = alto / cap; pen = SVGPathPen(gs); x = 0.0; partes = []
-    for i, ch in enumerate(s):
-        g = cmap.get(ord(ch))
-        if g is None: raise SystemExit('falta el carácter ' + ch)
-        tp = TransformPen(pen, (k, 0, 0, -k, x0 + x * k, y0)); gs[g].draw(tp)
-        x += gs[g].width + (espacio * upm if i < len(s) - 1 else 0)
-    return pen.getCommands(), x * k
+def simbolo(bl=BLANCO, am=AMARILLO):
+    """el símbolo calcado (coordenadas de la hoja)"""
+    return f'<path d="{T["blanco"]}" fill="{bl}" fill-rule="evenodd"/><path d="{T["amarillo"]}" fill="{am}" fill-rule="evenodd"/>'
 
-def ancho(s, archivo, alto, espacio=0.0): return texto(s, archivo, alto, espacio=espacio)[1]
+# cuadro del símbolo suelto: cuadrado centrado en el símbolo, con un margen chico
+LADO = round(max(SX1 - SX0, SY1 - SY0) * 1.04, 2)
+VB_SIM = (round((SX0 + SX1) / 2 - LADO / 2, 2), round((SY0 + SY1) / 2 - LADO / 2, 2), LADO, LADO)
 
-def r(v): return round(v, 2)
-def arco(cx, cy, rr, a0, a1):
-    """arco por fuera (a0 → a1 en grados, sentido horario en pantalla)"""
-    p0 = (cx + rr * math.cos(math.radians(a0)), cy + rr * math.sin(math.radians(a0)))
-    p1 = (cx + rr * math.cos(math.radians(a1)), cy + rr * math.sin(math.radians(a1)))
-    big = 1 if (a1 - a0) % 360 > 180 else 0
-    return f'M{r(p0[0])} {r(p0[1])}A{rr} {rr} 0 {big} 1 {r(p1[0])} {r(p1[1])}'
+def svg(vb, cuerpo, ancho, fondo=None, radio=0):
+    x, y, w, h = vb; alto = r(ancho * h / w)
+    f = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{radio}" fill="{fondo}"/>' if fondo else ''
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x} {y} {w} {h}" width="{ancho}" height="{alto}">{f}{cuerpo}</svg>\n'
 
-def simbolo(chico=False, uno=None):
-    """símbolo en un cuadro de 100×100 (centro 50,50), sin id internos (se puede repetir en una página).
-       chico: trazos más gruesos, letras más grandes y sin las rayitas, para 24-48 px. uno: color único."""
-    w = 11 if chico else 9            # grosor del anillo, de las patas de la M y de la C
-    Rc = 39 if chico else 38          # radio de la línea media del anillo
-    ab = 44 if chico else 38          # media abertura a la derecha (grados): deja aire arriba y abajo de la C
-    ext = Rc + w / 2
-    bl, am = (uno or BLANCO), (uno or AMARILLO)
-    # anillo abierto a la derecha; a la izquierda, dos cortes finos y simétricos (las rayitas del brazalete)
-    if chico: tramos = [(ab, 360 - ab)]
-    else:
-        g, d = 1.8, 4.2
-        t1, t2 = math.degrees(math.asin((d - g / 2) / Rc)), math.degrees(math.asin((d + g / 2) / Rc))
-        tramos = [(ab, 180 - t2), (180 - t1, 180 + t1), (180 + t2, 360 - ab)]
-    anillo = f'<path d="{"".join(arco(50, 50, Rc, a, b) for a, b in tramos)}" fill="none" stroke="{bl}" stroke-width="{w}"/>'
-    # M geométrica (patas del mismo grosor que el anillo)
-    if chico: x0, x1, yt, yb, t, cl = 21, 56, 31, 69, 10.5, 60.5
-    else: x0, x1, yt, yb, t, cl = 24, 57, 34, 66, 8.5, 62
-    mx = (x0 + x1) / 2; vb = yt + (yb - yt) * .58; vi = yt + (yb - yt) * .40
-    M = (f'<path d="M{x0} {yb}V{yt}H{r(x0 + t + 1.2)}L{r(mx)} {r(vi)}L{r(x1 - t - 1.2)} {yt}H{x1}V{yb}H{r(x1 - t)}V{r(yt + (yb - yt) * .42)}'
-         f'L{r(mx + t * .35)} {r(vb + t * .55)}H{r(mx - t * .35)}L{r(x0 + t)} {r(yt + (yb - yt) * .42)}V{yb}z" fill="{bl}"/>')
-    # C del mismo trazo, encajada en la abertura: sus brazos terminan justo en el borde de afuera del anillo
-    xc = lambda y: 50 + math.sqrt(ext * ext - (y - 50) ** 2)
-    ro, ri = w * 1.25, w * .25        # radio de las esquinas de afuera y de adentro
-    yi1, yi2 = yt + w, yb - w; xl, xi = cl, cl + w
-    C = (f'<path d="M{r(xc(yt))} {yt}H{r(xl + ro)}A{r(ro)} {r(ro)} 0 0 0 {xl} {r(yt + ro)}V{r(yb - ro)}A{r(ro)} {r(ro)} 0 0 0 {r(xl + ro)} {yb}'
-         f'H{r(xc(yb))}A{r(ext)} {r(ext)} 0 0 0 {r(xc(yi2))} {r(yi2)}H{r(xi + ri)}A{r(ri)} {r(ri)} 0 0 1 {r(xi)} {r(yi2 - ri)}V{r(yi1 + ri)}'
-         f'A{r(ri)} {r(ri)} 0 0 1 {r(xi + ri)} {r(yi1)}H{r(xc(yi1))}A{r(ext)} {r(ext)} 0 0 0 {r(xc(yt))} {yt}z" fill="{am}"/>')
-    return f'{anillo}{M}{C}'
+def ubicar_sim(x_anillo, y_anillo, alto_anillo, cuerpo):
+    """el símbolo con su anillo en la caja medida en la referencia (izquierda, arriba y alto del anillo)"""
+    s = alto_anillo / AH
+    return f'<g transform="translate({r(x_anillo - s * AX0)} {r(y_anillo - s * AY0)}) scale({r(s)})">{cuerpo}</g>', s
 
-def svg(vb_w, vb_h, cuerpo, fondo=None, radio=0):
-    f = f'<rect width="{vb_w}" height="{vb_h}" rx="{radio}" fill="{fondo}"/>' if fondo else ''
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {vb_w} {vb_h}" width="{vb_w}" height="{vb_h}">{f}{cuerpo}</svg>\n'
+def ubicar_letras(glifos, cajas, color):
+    """cada letra calcada a la posición de su letra en la referencia (centro horizontal y línea de base); todas con la
+       misma escala (la mediana de alto referencia / alto calcado), así ninguna letra se deforma"""
+    s = statistics.median((c[3] - c[1]) / (g['caja'][3] - g['caja'][1]) for g, c in zip(glifos, cajas))
+    out = []
+    for g, c in zip(glifos, cajas):
+        gx = (g['caja'][0] + g['caja'][2]) / 2; tx = (c[0] + c[2]) / 2 - s * gx; ty = c[3] - s * g['caja'][3]
+        out.append(f'<path transform="translate({r(tx)} {r(ty)}) scale({r(s)})" d="{g["d"]}"/>')
+    return f'<g fill="{color}" fill-rule="evenodd">{"".join(out)}</g>'
 
-def grupo(cuerpo, x, y, esc): return f'<g transform="translate({r(x)} {r(y)}) scale({r(esc)})">{cuerpo}</g>'
+def palabras_grande(color, sub=True):
+    """"MODO CARRERA" y "MANAGER DE FÚTBOL" tal cual están en el panel grande"""
+    t = ''.join(f'<path d="{g["d"]}"/>' for g in T['titulo']); s = ''.join(f'<path d="{g["d"]}"/>' for g in T['sub']) if sub else ''
+    return f'<g fill="{color}" fill-rule="evenodd">{t}{s}</g>'
 
-TIT, SUB = 'barlow-sc-800i-latin.woff2', 'barlow-sc-600-latin.woff2'
-def palabras(color, sub_color, alto_t, x, y_base):
-    """MODO CARRERA (condensada bold) y MANAGER DE FÚTBOL espaciado debajo, centrados en x; el subtítulo ocupa el ancho del título"""
-    wt = ancho('MODO CARRERA', TIT, alto_t); alto_s = alto_t * .26; lo, hi = 0.0, 2.0
-    for _ in range(40):
-        m = (lo + hi) / 2
-        if ancho('MANAGER DE FÚTBOL', SUB, alto_s, m) < wt * .97: lo = m
-        else: hi = m
-    ws = ancho('MANAGER DE FÚTBOL', SUB, alto_s, lo)
-    t, _ = texto('MODO CARRERA', TIT, alto_t, x - wt / 2, y_base)
-    s, _ = texto('MANAGER DE FÚTBOL', SUB, alto_s, x - ws / 2, y_base + alto_t * .58, lo)
-    return f'<path d="{t}" fill="{color}"/><path d="{s}" fill="{sub_color}"/>', wt, alto_t * .58 + alto_s
+def caja_de(*cajas):
+    return [min(c[0] for c in cajas), min(c[1] for c in cajas), max(c[2] for c in cajas), max(c[3] for c in cajas)]
+
+def con_margen(c, m):
+    return (round(c[0] - m, 2), round(c[1] - m, 2), round(c[2] - c[0] + 2 * m, 2), round(c[3] - c[1] + 2 * m, 2))
+
+def apilado(col, sub, bl, am, fondo=None):
+    """LOGO APILADO de la hoja: símbolo arriba, MODO CARRERA y MANAGER DE FÚTBOL abajo, en las posiciones medidas"""
+    P = D['apilado']; a = P['anillo']; g, s = ubicar_sim(a[0], a[1], a[3] - a[1], simbolo(bl, am))
+    sim_caja = [a[0], a[1], a[0] + (SX1 - AX0) * s, a[3]]
+    caja = caja_de(sim_caja, *P['titulo'], *P['sub']); m = (caja[3] - caja[1]) * .1
+    cuerpo = g + ubicar_letras(T['titulo'], P['titulo'], col) + ubicar_letras(T['sub'], P['sub'], sub)
+    return svg(con_margen(caja, m), cuerpo, 1200, fondo, round(m * 1.2, 2) if fondo else 0)
+
+def horizontal(col, sub, bl, am, sep, fondo=None):
+    """LOGO HORIZONTAL de la hoja: símbolo, línea vertical y el nombre a la derecha"""
+    P = D['horizontal']; a = P['anillo']; g, s = ubicar_sim(a[0], a[1], a[3] - a[1], simbolo(bl, am))
+    sim_caja = [a[0], a[1], a[0] + (SX1 - AX0) * s, a[3]]; L = P['separador']
+    caja = caja_de(sim_caja, L, *P['titulo'], *P['sub']); m = (caja[3] - caja[1]) * .14
+    cuerpo = (g + f'<rect x="{L[0]}" y="{L[1]}" width="{L[2] - L[0]}" height="{L[3] - L[1]}" fill="{sep}"/>'
+              + ubicar_letras(T['titulo'], P['titulo'], col) + ubicar_letras(T['sub'], P['sub'], sub))
+    return svg(con_margen(caja, m), cuerpo, 1600, fondo, round(m * 1.2, 2) if fondo else 0)
+
+def grande(col, fondo=None):
+    """el panel grande tal cual (símbolo y nombre sobre verde): pantalla de carga"""
+    caja = caja_de([SX0, SY0, SX1, SY1], *[g['caja'] for g in T['titulo']], *[g['caja'] for g in T['sub']], *[g['tilde'] for g in T['sub'] if 'tilde' in g])
+    m = (caja[3] - caja[1]) * .06
+    return svg(con_margen(caja, m), simbolo() + palabras_grande(col), 1200, fondo, round(m * 2, 2) if fondo else 0)
+
+def icono(lado=1024, maskable=False, redondeado=False):
+    """ÍCONO DE APP calcado de su panel de la hoja: cuadro verde (redondeado: la forma calcada de la hoja; si no,
+       cuadrado entero porque las plataformas recortan las puntas), anillo, M y C del ícono.
+       maskable: el mismo dibujo achicado para que el símbolo entero quede en la zona segura (círculo del 80 %)."""
+    I = T['icono']; x0, y0, x1, y1 = I['caja']; w = x1 - x0
+    cuerpo = f'<path d="{I["blanco"]}" fill="{BLANCO}" fill-rule="evenodd"/><path d="{I["amarillo"]}" fill="{AMARILLO}" fill-rule="evenodd"/>'
+    if maskable:
+        cx, cy = I['geo']['afuera']['centro']; rmax = T['radio_max'] * I['geo']['afuera']['ejes'][1] / T['geo']['afuera']['ejes'][1]
+        L = rmax / (.4 * .97)
+        vb = (round(cx - L / 2, 2), round(cy - L / 2, 2), round(L, 2), round(L, 2))   # L = lado: el radio de la zona segura es el 40 % del lado
+        return svg(vb, cuerpo, lado, VERDE)
+    if redondeado: return svg((x0, y0, w, y1 - y0), f'<path d="{I["cuadro"]}" fill="{VERDE}"/>' + cuerpo, lado)
+    return svg((x0, y0, w, y1 - y0), cuerpo, lado, VERDE)
 
 def main():
     os.makedirs(OUT, exist_ok=True)
+    for f in os.listdir(OUT):
+        if f.endswith('.svg'): os.remove(OUT + f)
     escribir = lambda n, s: open(OUT + n, 'w').write(s)
-    # símbolo solo (fondo transparente) y simplificado
-    escribir('simbolo.svg', svg(100, 100, simbolo()))
-    escribir('simbolo-chico.svg', svg(100, 100, simbolo(True)))
-    # ícono de app: cuadrado verde (las plataformas redondean las puntas) · maskable con margen de zona segura
-    escribir('icono.svg', svg(1024, 1024, grupo(simbolo(), 152, 152, 7.2), VERDE))
-    escribir('icono-redondeado.svg', svg(1024, 1024, grupo(simbolo(), 152, 152, 7.2), VERDE, 224))
-    escribir('icono-maskable.svg', svg(1024, 1024, grupo(simbolo(), 236, 236, 5.52), VERDE))
-    escribir('icono-chico.svg', svg(100, 100, grupo(simbolo(True), 2, 2, .96), VERDE, 14))
-    # 16 px: dibujado sobre la grilla de píxeles (anillo de 1,5 px, M y C de 1 px, nítidos)
-    M16 = ''.join(f'<rect x="{x}" y="{y}" width="1" height="1"/>' for x, y in
-                  [(4, y) for y in range(5, 11)] + [(8, y) for y in range(5, 11)] + [(5, 6), (6, 7), (7, 6)])
-    C16 = ''.join(f'<rect x="{x}" y="{y}" width="1" height="1"/>' for x, y in
-                  [(10, 5), (11, 5), (12, 5), (10, 10), (11, 10), (12, 10)] + [(10, y) for y in range(6, 10)])
-    escribir('favicon-16.svg', f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges">'
-             f'<rect width="16" height="16" rx="3" fill="{VERDE}"/><path d="{arco(8, 8, 6.25, 42, 318)}" fill="none" stroke="{BLANCO}" stroke-width="1.5" shape-rendering="geometricPrecision"/>'
-             f'<g fill="{BLANCO}">{M16}</g><g fill="{AMARILLO}">{C16}</g></svg>\n')
-    escribir('favicon.svg', svg(100, 100, grupo(simbolo(True), 2, 2, .96), VERDE, 18))
-    # logo apilado: símbolo arriba, palabras abajo
-    def apilado(col, sub, sim, fondo=None):
-        wt = ancho('MODO CARRERA', TIT, 64); W = r(wt + 72); base = 20 + 196 + 26 + 64
-        p, w, h = palabras(col, sub, 64, W / 2, base)
-        return svg(W, r(base + 64 * .58 + 32), grupo(sim, W / 2 - 98, 20, 1.96) + p, fondo, 28 if fondo else 0)
-    def horizontal(col, sub, sim, sep, fondo=None):
-        A = 72; wt = ancho('MODO CARRERA', TIT, A); base = r(100 - (A + A * .58 + A * .26) / 2 + A)
-        p, w, h = palabras(col, sub, A, 226 + wt / 2, base)
-        return svg(r(226 + wt + 26), 200, grupo(sim, 20, 20, 1.6) + f'<rect x="200" y="46" width="2.5" height="108" rx="1.2" fill="{sep}"/>' + p, fondo, 24 if fondo else 0)
-    escribir('logo-apilado.svg', apilado(VERDE, VERDE, simbolo_verde()))
-    escribir('logo-apilado-oscuro.svg', apilado(BLANCO, BLANCO, simbolo(), VERDE))
-    escribir('logo-horizontal.svg', horizontal(VERDE, VERDE, simbolo_verde(), VERDE))
-    escribir('logo-horizontal-oscuro.svg', horizontal(BLANCO, BLANCO, simbolo(), BLANCO, VERDE))
-    # un color: blanco (sobre fondos oscuros) y negro (sobre fondos claros)
-    escribir('logo-apilado-blanco.svg', apilado('#FFFFFF', '#FFFFFF', simbolo(uno='#FFFFFF')))
-    escribir('logo-apilado-negro.svg', apilado('#000000', '#000000', simbolo(uno='#000000')))
-    escribir('logo-horizontal-blanco.svg', horizontal('#FFFFFF', '#FFFFFF', simbolo(uno='#FFFFFF'), '#FFFFFF'))
-    escribir('logo-horizontal-negro.svg', horizontal('#000000', '#000000', simbolo(uno='#000000'), '#000000'))
-    escribir('simbolo-blanco.svg', svg(100, 100, simbolo(uno='#FFFFFF')))
-    escribir('simbolo-negro.svg', svg(100, 100, simbolo(uno='#000000')))
-    # sobre fondo oscuro sin recuadro (pantalla de carga)
-    escribir('logo-apilado-sobre-oscuro.svg', apilado(BLANCO, BLANCO, simbolo()))
-    # dentro del juego: js/marca.js con el símbolo (anillo y M toman --mc-sim: blanco en oscuro, verde en el modo claro)
-    def juego(chico):
-        # estilos en línea: ganan a las reglas viejas del juego que pintan los svg de los encabezados (stroke/fill)
-        w = 11 if chico else 9
-        t = simbolo(chico).replace(f'fill="none" stroke="{BLANCO}" stroke-width="{w}"', f'style="fill:none;stroke:var(--mc-sim,#F5F5F0);stroke-width:{w}px"')
-        t = t.replace(f'fill="{BLANCO}"', 'style="fill:var(--mc-sim,#F5F5F0);stroke:none"')
-        return t.replace(f'fill="{AMARILLO}"', 'style="fill:var(--mc-c,#F2C230);stroke:none"')
-    js = ('/* MODO CARRERA · marca (lo genera tools/marca/generar.py; no editar a mano).\n'
-          '   MCMarca.simbolo({px, chico, clase}) → SVG del símbolo; MCMarca.logo({px, sub, clase}) → símbolo + MODO CARRERA (+ MANAGER DE FÚTBOL).\n'
-          '   Colores: --mc-sim (anillo y M; verde en el modo claro) y --mc-c (la C). */\n'
-          '(function () { const T = ' + json.dumps({'n': juego(False), 'c': juego(True)}) + ';\n'
-          '  function simbolo(o) { o = o || {}; const px = o.px || 32, t = o.chico || px <= 24 ? T.c : T.n;\n'
-          '    return \'<svg class="mc-sim \' + (o.clase || \'\') + \'" viewBox="0 0 100 100" width="\' + px + \'" height="\' + px + \'" style="width:\' + px + \'px;height:\' + px + \'px" aria-hidden="true" focusable="false">\' + t + \'</svg>\' }\n'
-          '  function logo(o) { o = o || {}; return \'<span class="mc-logo \' + (o.clase || \'\') + \'" style="--mc-px:\' + (o.px || 30) + \'px">\' + simbolo({ px: o.px || 30 }) + \'<span class="mc-pal"><b>MODO CARRERA</b>\' + (o.sub ? \'<small>MANAGER DE FÚTBOL</small>\' : \'\') + \'</span></span>\' }\n'
-          '  window.MCMarca = { simbolo, logo, VERDE: \'#0E3B2E\', BLANCO: \'#F5F5F0\', AMARILLO: \'#F2C230\' };\n})();\n')
-    open(R + 'js/marca.js', 'w').write(js)
-
-def simbolo_verde():
-    """sobre fondo claro: anillo y M en verde, C amarilla"""
-    return simbolo().replace(f'stroke="{BLANCO}"', f'stroke="{VERDE}"').replace(f'fill="{BLANCO}"', f'fill="{VERDE}"')
+    # símbolo suelto (fondo transparente): calco, a un color blanco y negro
+    escribir('simbolo.svg', svg(VB_SIM, simbolo(), 512))
+    escribir('simbolo-verde.svg', svg(VB_SIM, simbolo(VERDE, AMARILLO), 512))
+    escribir('simbolo-blanco.svg', svg(VB_SIM, simbolo('#FFFFFF', '#FFFFFF'), 512))
+    escribir('simbolo-negro.svg', svg(VB_SIM, simbolo('#000000', '#000000'), 512))
+    # ícono de app (cuadrado: las plataformas redondean las puntas), redondeado como en la hoja y maskable
+    escribir('icono.svg', icono())
+    escribir('icono-redondeado.svg', icono(redondeado=True))
+    escribir('icono-maskable.svg', icono(maskable=True))
+    # favicon: el mismo calco del ícono, sin simplificar; solo se achica el margen verde para que a 16 y 32 px el
+    # símbolo ocupe casi todo el cuadrito
+    I = T['icono']
+    q = I['caja_simbolo']; mx, my = (q[0] + q[2]) / 2, (q[1] + q[3]) / 2                    # el símbolo entero del ícono (anillo + C)
+    L = round(max(q[2] - q[0], q[3] - q[1]) * 1.1, 2); vb = (round(mx - L / 2, 2), round(my - L / 2, 2), L, L)
+    escribir('favicon.svg', svg(vb, f'<path d="{I["blanco"]}" fill="{BLANCO}" fill-rule="evenodd"/><path d="{I["amarillo"]}" fill="{AMARILLO}" fill-rule="evenodd"/>', 64, VERDE, round(L * .2, 2)))
+    # logos
+    escribir('logo-apilado.svg', apilado(VERDE, VERDE, VERDE, AMARILLO))
+    escribir('logo-apilado-oscuro.svg', grande(BLANCO, VERDE))
+    escribir('logo-apilado-sobre-oscuro.svg', grande(BLANCO))
+    escribir('logo-apilado-blanco.svg', apilado('#FFFFFF', '#FFFFFF', '#FFFFFF', '#FFFFFF'))
+    escribir('logo-apilado-negro.svg', apilado('#000000', '#000000', '#000000', '#000000'))
+    escribir('logo-horizontal.svg', horizontal(VERDE, VERDE, VERDE, AMARILLO, VERDE))
+    escribir('logo-horizontal-oscuro.svg', horizontal(BLANCO, BLANCO, BLANCO, AMARILLO, BLANCO, VERDE))
+    escribir('logo-horizontal-blanco.svg', horizontal('#FFFFFF', '#FFFFFF', '#FFFFFF', '#FFFFFF', '#FFFFFF'))
+    escribir('logo-horizontal-negro.svg', horizontal('#000000', '#000000', '#000000', '#000000', '#000000'))
+    # dentro del juego: js/marca.js con el símbolo y el nombre calcados. El anillo, la M y el nombre toman --mc-sim
+    # (blanco en oscuro, verde en el modo claro) y la C --mc-c. Estilos en línea: ganan a las reglas viejas del juego.
+    sim = (f'<path d="{T["blanco"]}" style="fill:var(--mc-sim,#F5F5F0);fill-rule:evenodd;stroke:none"/>'
+           f'<path d="{T["amarillo"]}" style="fill:var(--mc-c,#F2C230);fill-rule:evenodd;stroke:none"/>')
+    tc = caja_de(*[g['caja'] for g in T['titulo']]); vb_t = f'{r(tc[0])} {r(tc[1])} {r(tc[2] - tc[0])} {r(tc[3] - tc[1])}'
+    tit = ''.join(g['d'] for g in T['titulo'])
+    sc = caja_de(*[g['caja'] for g in T['sub']], *[g['tilde'] for g in T['sub'] if 'tilde' in g]); vb_s = f'{r(sc[0])} {r(sc[1])} {r(sc[2] - sc[0])} {r(sc[3] - sc[1])}'
+    sub = ''.join(g['d'] for g in T['sub'])
+    js = ('/* MODO CARRERA · marca calcada de la hoja de referencia (lo genera tools/marca/generar.py; no editar a mano).\n'
+          '   MCMarca.simbolo({px, clase}) → SVG del símbolo; MCMarca.nombre({alto, sub}) → "MODO CARRERA" (+ "MANAGER DE FÚTBOL");\n'
+          '   MCMarca.logo({px, sub, clase}) → símbolo + nombre. Colores: --mc-sim (anillo, M y nombre; verde en el modo claro) y --mc-c (la C). */\n'
+          '(function () { const S = ' + json.dumps(sim) + ', VS = ' + json.dumps(' '.join(map(str, VB_SIM))) + ',\n'
+          '  TI = ' + json.dumps(tit) + ', VT = ' + json.dumps(vb_t) + ', SU = ' + json.dumps(sub) + ', VU = ' + json.dumps(vb_s) + ';\n'
+          '  const caja = (vb, alto) => { const p = vb.split(\' \'); return Math.round(alto * p[2] / p[3] * 10) / 10 };\n'
+          '  function simbolo(o) { o = o || {}; const px = o.px || 32;\n'
+          '    return \'<svg class="mc-sim \' + (o.clase || \'\') + \'" viewBox="\' + VS + \'" width="\' + px + \'" height="\' + px + \'" style="width:\' + px + \'px;height:\' + px + \'px" aria-hidden="true" focusable="false">\' + S + \'</svg>\' }\n'
+          '  function linea(d, vb, alto, cl) { const w = caja(vb, alto);\n'
+          '    return \'<svg class="\' + cl + \'" viewBox="\' + vb + \'" width="\' + w + \'" height="\' + alto + \'" style="width:\' + w + \'px;height:\' + alto + \'px" aria-hidden="true" focusable="false"><path d="\' + d + \'" style="fill:var(--mc-sim,#F5F5F0);fill-rule:evenodd;stroke:none"/></svg>\' }\n'
+          '  function nombre(o) { o = o || {}; const a = o.alto || 16;\n'
+          '    return \'<span class="mc-nom" role="img" aria-label="MODO CARRERA">\' + linea(TI, VT, a, \'mc-tit\') + (o.sub ? linea(SU, VU, Math.max(4, Math.round(a * ' + str(round((sc[3] - sc[1]) / (tc[3] - tc[1]), 4)) + ' * 10) / 10), \'mc-sub\') : \'\') + \'</span>\' }\n'
+          '  function logo(o) { o = o || {}; const px = o.px || 30;\n'
+          '    return \'<span class="mc-logo \' + (o.clase || \'\') + \'" style="--mc-px:\' + px + \'px">\' + simbolo({ px }) + nombre({ alto: Math.round(px * .5), sub: o.sub }) + \'</span>\' }\n'
+          '  window.MCMarca = { simbolo, nombre, logo, VERDE: \'#0E3B2E\', BLANCO: \'#F5F5F0\', AMARILLO: \'#F2C230\' };\n})();\n')
+    open(R + '../../js/marca.js', 'w').write(js)
+    print('listo:', sorted(os.listdir(OUT)), 'js/marca.js', len(js), 'bytes')
 
 if __name__ == '__main__':
-    main(); print('listo:', sorted(os.listdir(OUT)))
+    main()
