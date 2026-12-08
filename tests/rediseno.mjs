@@ -227,7 +227,7 @@ for (const w of [390, 430]) { const E = await nueva({ width: w, height: Math.rou
     await E.page.screenshot({ path: `tests/out/rediseno-inicio-${w}-${md}.png` }); (capsModo[md] = capsModo[md] || {})[w] = `rediseno-inicio-${w}-${md}.png`;
     const m = await E.page.evaluate(() => { const r = s => { const e = document.querySelector(s); if (!e) return null; const b = e.getBoundingClientRect(); return { t: b.top, b: b.bottom, w: b.width, h: b.height } }; const fs = s => parseFloat(getComputedStyle(document.querySelector(s)).fontSize);
       const lcs = [...document.querySelectorAll('#miH .lc')].map(e => e.getBoundingClientRect()), vis = lcs.reduce((s, b) => s + Math.max(0, Math.min(b.right, innerWidth) - Math.max(b.left, 0)) / b.width, 0);
-      const grandes = [...document.querySelectorAll('#miH svg, #miH img')].filter(e => { const b = e.getBoundingClientRect(); return b.width > 48 && !e.closest('.lc') }).length;
+      const grandes = [...document.querySelectorAll('#miH svg, #miH img')].filter(e => { const b = e.getBoundingClientRect(); return !e.closest('.lc') && (b.height > 48 || (b.width > 48 && !e.closest('.mc-nom'))) }).length;   /* el nombre MODO CARRERA del encabezado (12.24.3) es un SVG de una línea de texto: cuenta solo si es alto */
       return { hero: r('#miH .hero'), h1: fs('#miH h1'), p: fs('#miH .txt p'), b1: r('#miH .bts .b1'), b2: r('#miH .bts .b2'), mds: [...document.querySelectorAll('#miH .md')].map(e => e.getBoundingClientRect().bottom), tit: r('#miH .tit'), nav: r('nav.nav'), ligasVis: vis, grandes,
         fotos: document.querySelectorAll('#miH .hero img').length, fondo: getComputedStyle(document.querySelector('#miH .hero')).backgroundImage } });
     const mal = [];

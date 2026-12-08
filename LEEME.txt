@@ -1,3 +1,22 @@
+MODO CARRERA 12.24.4 · FEDERACIÓN: ASCENSOS DIRECTOS INDEPENDIENTES DE LOS DESCENSOS
+==================================================================================
+- En cada frontera de niveles (Ligas del País → "Entre nivel 1 y 2" → pantalla "Nivel 1 ↔ 2") hay un control
+  "Ascensos directos" con − / +, arriba de "Descensos" e independiente de él.
+- El reducido, la final entre los ganadores de zona y la promoción se suman a los ascensos directos. Resumen en la
+  tarjeta "Así queda" y en la pirámide: "Suben: 2 directos + 1 reducido + 1 final = 4 | Bajan: 4". La promoción es un
+  cruce (si gana el de abajo, sube él y baja el de arriba) y se suma a los dos lados.
+- Si suben y bajan cantidades distintas, la misma tarjeta avisa cómo cambia cada nivel ("Nivel 1 pasa de 30 a 32
+  equipos"). Al cerrar la temporada se aplica de verdad: cambia la cantidad de equipos del formato de cada división
+  (repartida pareja entre las zonas) y la temporada nueva arma sola el fixture, la tabla y el formato.
+- Límites: ningún nivel con menos de 4 equipos por zona ni con más de 40 (el máximo del formato). El editor no deja
+  guardar una regla que los rompe; y si con los años una regla llega al límite, ese cierre se recorta solo (los
+  descensos o los ascensos, lo que lo rompa) y se avisa en la bandeja.
+- Partidas guardadas: las fronteras que ya existían no tienen "suben" y siguen como antes (los ascensos directos
+  completan los descensos); nada cambia hasta que se edita una frontera.
+- Prueba: node tests/ascensos.mjs (3 temporadas con ascensos ≠ descensos en España y Argentina, límites en Uruguay
+  y Chile, editor en 390 y 1280 px oscuro y claro; capturas en tests/out/ascensos/, el CI las sube a capturas-ci).
+- Además: js/marca.js con caminos más livianos (32 KB → 17 KB, mismo dibujo) para respetar el límite de carga.
+
 MODO CARRERA 12.24.3 · LOGO CALCADO DE LA HOJA DE MARCA (sin reinterpretar)
 ==========================================================================
 - El símbolo (anillo, M, C amarilla y rayitas) y las letras de "MODO CARRERA" / "MANAGER DE FÚTBOL" se vectorizaron

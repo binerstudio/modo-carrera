@@ -16,6 +16,38 @@ SX0, SY0, SX1, SY1 = T['caja_simbolo']                          # símbolo enter
 CX, CY = T['geo']['afuera']['centro']                           # centro del anillo
 def r(v): return round(v, 3)
 
+def compacto(d, dec=1):
+    """Camino más liviano para js/marca.js: coordenadas relativas con 1 decimal (a los tamaños del juego es invisible)."""
+    import re
+    tk = re.findall(r'[MLQAZmlqaz]|-?\d*\.?\d+(?:e-?\d+)?', d)
+    out, i, cx, cy, sx, sy, cmd = [], 0, 0.0, 0.0, 0.0, 0.0, None
+    q = lambda v: round(v, dec)
+    def n(v):
+        v = q(v); t = (f'{v:.{dec}f}').rstrip('0').rstrip('.')
+        t = t.replace('0.', '.', 1) if t.startswith('0.') else t.replace('-0.', '-.', 1) if t.startswith('-0.') else t
+        return '0' if t in ('', '-0', '-') else t
+    def nums(vs):
+        o = ''
+        for t in vs: o += (t if (not o or t.startswith('-') or (t.startswith('.') and '.' in o.split(' ')[-1].split('-')[-1])) else ' ' + t)
+        return o
+    while i < len(tk):
+        t = tk[i]
+        if t.isalpha(): cmd = t; i += 1
+        if cmd in 'Zz': out.append('z'); cx, cy = sx, sy; continue
+        k = {'M': 2, 'L': 2, 'Q': 4, 'A': 7}[cmd.upper()]
+        v = [float(x) for x in tk[i:i + k]]; i += k
+        if cmd.islower(): raise ValueError('se esperaban comandos absolutos')
+        if cmd == 'A':
+            ex, ey = q(v[5]), q(v[6])
+            vals = [n(v[0]), n(v[1]), n(v[2]), str(int(v[3])), str(int(v[4])), n(ex - cx), n(ey - cy)]
+            out.append('a' + nums(vals)); cx, cy = ex, ey; continue
+        pts = [(q(v[j]), q(v[j + 1])) for j in range(0, k, 2)]
+        vals = [n(c) for (x, y) in pts for c in (x - cx, y - cy)]
+        if not out: vals = [n(c) for (x, y) in pts for c in (x, y)]
+        out.append((cmd if not out else cmd.lower()) + nums(vals)); cx, cy = pts[-1]
+        if cmd == 'M': sx, sy = cx, cy; cmd = 'L'
+    return ''.join(out)
+
 def simbolo(bl=BLANCO, am=AMARILLO):
     """el símbolo calcado (coordenadas de la hoja)"""
     return f'<path d="{T["blanco"]}" fill="{bl}" fill-rule="evenodd"/><path d="{T["amarillo"]}" fill="{am}" fill-rule="evenodd"/>'
@@ -124,12 +156,12 @@ def main():
     escribir('logo-horizontal-negro.svg', horizontal('#000000', '#000000', '#000000', '#000000', '#000000'))
     # dentro del juego: js/marca.js con el símbolo y el nombre calcados. El anillo, la M y el nombre toman --mc-sim
     # (blanco en oscuro, verde en el modo claro) y la C --mc-c. Estilos en línea: ganan a las reglas viejas del juego.
-    sim = (f'<path d="{T["blanco"]}" style="fill:var(--mc-sim,#F5F5F0);fill-rule:evenodd;stroke:none"/>'
-           f'<path d="{T["amarillo"]}" style="fill:var(--mc-c,#F2C230);fill-rule:evenodd;stroke:none"/>')
+    sim = (f'<path d="{compacto(T["blanco"])}" style="fill:var(--mc-sim,#F5F5F0);fill-rule:evenodd;stroke:none"/>'
+           f'<path d="{compacto(T["amarillo"])}" style="fill:var(--mc-c,#F2C230);fill-rule:evenodd;stroke:none"/>')
     tc = caja_de(*[g['caja'] for g in T['titulo']]); vb_t = f'{r(tc[0])} {r(tc[1])} {r(tc[2] - tc[0])} {r(tc[3] - tc[1])}'
-    tit = ''.join(g['d'] for g in T['titulo'])
+    tit = ''.join(compacto(g['d']) for g in T['titulo'])
     sc = caja_de(*[g['caja'] for g in T['sub']], *[g['tilde'] for g in T['sub'] if 'tilde' in g]); vb_s = f'{r(sc[0])} {r(sc[1])} {r(sc[2] - sc[0])} {r(sc[3] - sc[1])}'
-    sub = ''.join(g['d'] for g in T['sub'])
+    sub = ''.join(compacto(g['d']) for g in T['sub'])
     js = ('/* MODO CARRERA · marca calcada de la hoja de referencia (lo genera tools/marca/generar.py; no editar a mano).\n'
           '   MCMarca.simbolo({px, clase}) → SVG del símbolo; MCMarca.nombre({alto, sub}) → "MODO CARRERA" (+ "MANAGER DE FÚTBOL");\n'
           '   MCMarca.logo({px, sub, clase}) → símbolo + nombre. Colores: --mc-sim (anillo, M y nombre; verde en el modo claro) y --mc-c (la C). */\n'

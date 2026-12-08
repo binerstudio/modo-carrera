@@ -36,15 +36,18 @@ const chipPend = (X, clave) => { const p = pendDe(X, clave); return p ? `<p clas
 function draft(k) { if (V.ed[k]) return V.ed[k]; const X = F(), [t, id] = k.split(':'), d = X.divs.find(x => x.id === id), p = pendDe(X, k === 'cal' ? 'cal|' : k === 'cupos' ? 'cupos|' : t + '|' + id);
   let v = null; if (t === 'fmt') v = Object.assign(cl(d.fmt), p ? p.d.fmt : {}), v.n = (pendDe(X, 'tam|' + id) || { d: { n: d.fmt.n } }).d.n;
   else if (t === 'reg') v = cl(p ? p.d.reg : d.reg); else if (t === 'eco') v = Object.assign(cl(d.eco), p ? p.d.eco : {}, { rep: (pendDe(X, 'reparto|' + id) || { d: { rep: d.eco.rep } }).d.rep });
-  else if (t === 'fr') v = cl(p ? p.d.fr : X.fr[id]); else if (t === 'cal') v = cl(p ? p.d.cal : X.cal); else if (t === 'cupos') v = cl(p ? p.d.cupos : X.cupos);
+  else if (t === 'fr') { v = cl(p ? p.d.fr : X.fr[id]); if (v.suben == null) v.suben = L().cuentaFr(X, +id, v).dir } else if (t === 'cal') v = cl(p ? p.d.cal : X.cal); else if (t === 'cupos') v = cl(p ? p.d.cupos : X.cupos);
   else if (t === 'copa') { const c = X.copas.find(x => x.id === id); v = cl(p && p.d.copa ? p.d.copa : c ? { n: c.n, tipo: c.tipo, niveles: c.niveles, eq: c.eq, fmt: c.fmt, premio: c.premio, ide: c.ide, activo: c.activo } : { n: '', tipo: 'copa', niveles: 'todas', fmt: { tipo: 'ko', partidos: 1, final: 1, sede: 'final' }, premio: 1, ide: { c1: '#0b5c73', c2: '#f0f0f0', forma: 'circulo', sigla: '' }, activo: 1 }) }
   return V.ed[k] = v }
 const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 /* ---------- Ligas del País: pirámide, copas, cupos, calendario, plantillas ---------- */
-function frTxt(X, lv) { const f = X.fr[lv]; if (!f) return ''; if (f.cerrada) return 'Liga cerrada: no hay ascensos ni descensos';
-  const zs = L().zonas(X, lv).length, inf = L().zonas(X, lv + 1).length, tot = f.bajan * zs, finZ = f.finZ && inf > 1 ? 1 : 0, red = f.red >= 2 ? 1 : 0, dir = Math.max(0, tot - finZ - red);
-  return [`Bajan ${tot}${zs > 1 ? ` (${f.bajan} por zona)` : ''}${f.por === 'promedios' ? ` por promedio de ${f.promN} temporadas` : ''}`, `suben ${dir} directo`, finZ ? '1 por la final entre zonas' : '', red ? `1 por el reducido de ${f.red}` : '', f.promo ? `${f.promo} ${f.promo > 1 ? 'promociones' : 'promoción'}` : ''].filter(Boolean).join(' · ') }
+/* resumen: "Suben: 2 directos + 1 reducido + 1 final = 4 | Bajan: 4" (la promoción se suma a los dos lados: es un cruce) */
+function resumenFr(X, lv, f) { f = f || X.fr[lv]; if (!f) return ''; if (f.cerrada) return 'Liga cerrada: no hay ascensos ni descensos';
+  const c = L().cuentaFr(X, lv, f), zs = L().zonas(X, lv).length, pr = c.promo ? ` + ${c.promo} ${c.promo > 1 ? 'promociones' : 'promoción'}` : '';
+  const su = [`${c.dir} directo${c.dir === 1 ? '' : 's'}`, c.red ? `${c.red} reducido` : '', c.finZ ? `${c.finZ} final` : ''].filter(Boolean).join(' + ') + pr;
+  return `Suben: ${su} = ${c.suben + c.promo} | Bajan: ${c.bajan}${zs > 1 ? ` (${f.bajan} por zona)` : ''}${f.por === 'promedios' ? ` por promedio de ${f.promN} temporadas` : ''}${pr}${pr ? ' = ' + (c.bajan + c.promo) : ''}` }
+const frTxt = (X, lv) => resumenFr(X, lv);
 function zonaCard(X, d) { const S = d.S, prog = S && S.est ? Math.min(100, Math.round(S.jugadas / S.est * 100)) : 0;
   return `<button type="button" class="fdZona" onclick="MCFedUI.div('${d.id}')">${logo(d.ide, 36)}<span class="tx"><b>${esc(d.n)}${d.ide && d.ide.spon ? ` <em>${esc(d.ide.spon)}</em>` : ''}</b><small>${d.eq.length} equipos · ${esc(L().TIPOS[d.fmt.tipo])}${d.fmt.tipo === 'cortos' && d.fmt.final ? ' con final' : ''}</small>
     <small>${S && S.campeon ? 'Campeón ' + esc(S.campeon) : d.ult ? 'Último campeón: ' + esc(d.ult.campeon) : 'Temporada ' + tempL(X, X.season)}</small>${barra(prog)}</span></button>` }
@@ -96,18 +99,24 @@ function vPlant(X) { return `<h2>Exportar</h2><p class="fdSub">La estructura (di
 
 /* ---------- frontera entre dos niveles ---------- */
 function vFr() { const X = F(), lv = V.lv, k = 'fr:' + lv; if (!X.fr[lv]) { V.v = 'ligas'; return vLigas() } const f = draft(k), zs = L().zonas(X, lv), inf = L().zonas(X, lv + 1), nInf = inf.reduce((a, d) => a + d.eq.length, 0);
-  const tot = f.bajan * zs.length, finZ = f.finZ && inf.length > 1 ? 1 : 0, red = f.red >= 2 ? 1 : 0, dir = Math.max(0, tot - finZ - red), mal = tot < finZ + red;
+  const c = L().cuentaFr(X, lv, f), st = Object.assign({}, X.fr[lv], { suben: X.fr[lv].suben == null ? L().cuentaFr(X, lv).dir : X.fr[lv].suben });
+  const pj = L().proyeccion(X, { [lv]: f }), cambia = pj.filter(o => o.despues !== o.antes), mal = pj.filter(o => o.mal).map(o => o.mal), sinRed = f.red > nInf - c.dir - c.finZ;
+  const nv = o => `Nivel ${o.lv}${o.zonas > 1 ? ' (' + o.zonas + ' zonas)' : ''}`, s1 = tempL(X, X.season + 1), s2 = tempL(X, X.season + 2);
   return `${hd('Nivel ' + lv + ' ↔ ' + (lv + 1), "MCFedUI.ir('ligas')")}<div class="fdBody"><p class="fdSub">${zs.map(d => esc(d.n)).join(' · ')} ↔ ${inf.map(d => esc(d.n)).join(' · ')}</p>${chipPend(X, 'fr|' + lv)}
   <div class="fdCard fdForm col">${sw('Liga cerrada', k, 'cerrada', f.cerrada, 'Sin ascensos ni descensos entre estos niveles.')}
-  ${f.cerrada ? '' : `${lab('Descensos' + (zs.length > 1 ? ' por zona' : ''), step(k, 'bajan', +f.bajan, 1, 6, 1))}
+  ${f.cerrada ? '' : `${lab('Ascensos directos' + (inf.length > 1 ? ' (entre todas las zonas)' : ''), step(k, 'suben', c.dir, 0, Math.min(12, Math.max(0, nInf - 1)), 1), 'Los primeros de abajo suben sin jugar nada más. El reducido, la final y la promoción se suman.')}
+    ${lab('Descensos' + (zs.length > 1 ? ' por zona' : ''), step(k, 'bajan', +f.bajan, 0, 6, 1))}
     ${lab('Cómo se decide quién baja', sg(k, 'por', [['tabla', 'Por la tabla'], ['promedios', 'Por promedios']], f.por))}
     ${f.por === 'promedios' ? lab('Temporadas del promedio', step(k, 'promN', +f.promN, 2, 5, 1), 'Puntos por partido de las últimas temporadas en la división (la actual incluida).') : ''}
     ${lab('Reducido por un ascenso', sg(k, 'red', [['0', 'No'], ['2', '2'], ['4', '4'], ['6', '6'], ['8', '8']], f.red), 'Los que siguen a los ascensos directos juegan una llave; el ganador sube.')}
-    ${inf.length > 1 ? sw('Final entre los ganadores de zona', k, 'finZ', f.finZ, 'El ganador sube; el resto de los ascensos sale de las tablas.') : ''}
+    ${inf.length > 1 ? sw('Final entre los ganadores de zona', k, 'finZ', f.finZ, 'El ganador sube, además de los ascensos directos.') : ''}
     ${lab('Promoción', step(k, 'promo', +f.promo, 0, 3, 1, f.promo ? f.promo + (f.promo > 1 ? ' series' : ' serie') : 'No'), 'El que está justo arriba de los descensos juega contra el mejor de abajo que no subió.')}`}</div>
-  <div class="fdCard"><b>Así queda</b><p class="fdSub">${esc(frTxt(Object.assign({}, X, { fr: Object.assign({}, X.fr, { [lv]: f }) }), lv))}.</p>${mal ? '<p class="fdAlerta">Con estos descensos no alcanza para el reducido y la final: subí los descensos.</p>' : ''}${f.red > nInf - tot ? '<p class="fdAlerta">No hay equipos suficientes abajo para ese reducido.</p>' : ''}</div>
+  <div class="fdCard fdResFr"><b>Así queda</b><p class="fdResumen" data-resumen>${esc(resumenFr(X, lv, f))}</p>
+    ${!f.cerrada && c.promo ? '<p class="fdSub">La promoción es un cruce: si gana el de abajo, sube él y baja el de arriba; si no, nadie cambia de división.</p>' : ''}
+    ${!f.cerrada && c.suben !== c.bajan ? `<div class="fdNota fdTam" data-tamanos>${IC.info}<span><b>Suben ${c.suben} y bajan ${c.bajan}: cambia la cantidad de equipos.</b>${cambia.map(o => `<br>${nv(o)} pasa de ${o.antes} a ${o.despues} equipos`).join('')}<br><small>Con la regla nueva (rige desde ${s1}), al terminar esa temporada los tamaños quedan así para ${s2}; el fixture, la tabla y el formato se arman solos con la cantidad nueva. Mientras la regla siga igual, se repite cada temporada (entre ${L().MINZ} y ${L().MAXZ} equipos por zona).</small></span></div>` : ''}
+    ${mal.length ? `<p class="fdAlerta" data-limite>${mal.map(esc).join('<br>')}</p>` : ''}${sinRed && !f.cerrada ? '<p class="fdAlerta">No hay equipos suficientes abajo para ese reducido.</p>' : ''}</div>
   <p class="fdSub">Es un cambio grande: los clubes lo votan al confirmarlo.</p>
-  <div class="fdAcc"><button type="button" class="pri" data-pri ${igual(f, X.fr[lv]) || mal ? 'disabled' : ''} onclick="MCFedUI.proponer('${k}')">${IC.check}<span>Guardar para ${tempL(X, X.season + 1)}</span></button></div></div>` }
+  <div class="fdAcc"><button type="button" class="pri" data-pri ${igual(f, st) || mal.length || (sinRed && !f.cerrada) ? 'disabled' : ''} onclick="MCFedUI.proponer('${k}')">${IC.check}<span>Guardar para ${s1}</span></button></div></div>` }
 
 /* ---------- división ---------- */
 function tablaHTML(X, filas, extra) { return `<div class="tw"><table class="ebT fdT"><thead><tr><th>#</th><th class="cl">Club</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>DG</th><th>Pts</th></tr></thead><tbody>${filas.map((r, i) => `<tr${extra && extra(r, i) ? ` class="${extra(r, i)}"` : ''}><td>${i + 1}</td><td class="cl"><button type="button" class="fdLinkC" onclick="MCFedUI.club(${ref(r.name)})">${escudo(r.name, 20)}<span>${esc(r.name)}</span></button></td><td>${r.pj}</td><td>${r.g}</td><td>${r.e}</td><td>${r.p}</td><td>${r.dg > 0 ? '+' : ''}${r.dg}</td><td><b>${r.pts}</b>${r.aj ? `<small class="fdNeg"> (${r.aj})</small>` : ''}</td></tr>`).join('')}</tbody></table></div>` }

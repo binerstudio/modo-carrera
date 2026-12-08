@@ -30,7 +30,9 @@ const SANC = { puntos: 'Quita de puntos', admin: 'Descenso administrativo', publ
 const FORMAS = { escudo: 'Escudo', circulo: 'Círculo', hex: 'Hexágono', banda: 'Banda' };
 const FMT0 = n => ({ n, tipo: 'largo', ruedas: 2, final: 1, po: 4, grupos: 2, clas: 2, camp: 6, arrastre: 'todo', pts: '3-1-0', des: ['pts', 'dg', 'gf', 'dir', 'nombre'] });
 const REG0 = () => ({ extP: 6, extC: 5, cambios: 5, plantel: 30, juv: 0, tope: 'no', var: 1, inv: 1, amar: 5, reserva: 0, juvenil: 0 });
-const FR0 = () => ({ bajan: 2, por: 'tabla', promN: 3, promo: 0, red: 0, finZ: 0, cerrada: 0 });
+const FR0 = () => ({ bajan: 2, suben: null, por: 'tabla', promN: 3, promo: 0, red: 0, finZ: 0, cerrada: 0 });
+/* límites de equipos por zona cuando los ascensos no coinciden con los descensos (el máximo es el del editor de formato) */
+const MINZ = 4, MAXZ = 40;
 const CAL0 = () => ({ tipo: 'europeo', libres: 1, semana: 0, clasico: 0 });
 const PAL = [['#1f4e9a', '#ffffff'], ['#0f6b3a', '#f3c84b'], ['#8a1c1c', '#ffffff'], ['#2b2b2b', '#e0e0e0'], ['#5a2d82', '#ffffff'], ['#0b5c73', '#f0f0f0']];
 /* avance de las ligas en cada fecha FIFA (europeo: agosto a mayo; año calendario: febrero a diciembre) */
@@ -42,6 +44,18 @@ const niveles = X => [...new Set(X.divs.map(d => d.lv))].sort((a, b) => a - b);
 const zonas = (X, lv) => X.divs.filter(d => d.lv === lv);
 const divDe = (X, n) => X.divs.find(d => d.eq.includes(n)) || null;
 const todos = X => X.divs.flatMap(d => d.eq);
+/* cuántos suben y bajan en una frontera. suben = directos + reducido + final entre zonas; la promoción es un cruce
+   (si gana el de abajo, sube él y baja el de arriba), así que no cambia los tamaños. suben null = automático:
+   los directos completan los descensos (como antes de 12.24.4, así las partidas guardadas siguen igual). */
+function cuentaFr(X, lv, fr) { fr = fr || X.fr[lv]; const lvs = niveles(X), i = lvs.indexOf(lv), zsN = zonas(X, lv).length, infN = i >= 0 && i < lvs.length - 1 ? zonas(X, lvs[i + 1]).length : 0;
+  if (!fr || fr.cerrada || !infN) return { bajan: 0, dir: 0, finZ: 0, red: 0, promo: 0, suben: 0, auto: 1 };
+  const bajan = (+fr.bajan || 0) * zsN, finZ = fr.finZ && infN > 1 ? 1 : 0, red = +fr.red >= 2 ? 1 : 0, auto = fr.suben == null || fr.suben === '';
+  const dir = auto ? Math.max(0, bajan - finZ - red) : Math.max(0, Math.round(+fr.suben) || 0);
+  return { bajan, dir, finZ, red, promo: +fr.promo || 0, suben: dir + finZ + red, auto: auto ? 1 : 0 } }
+/* tamaño de cada nivel la temporada siguiente con las reglas actuales (o con cambio = {lv: frontera} para el editor) */
+function proyeccion(X, cambio) { const lvs = niveles(X), out = lvs.map(lv => { const zs = zonas(X, lv), antes = zs.reduce((a, d) => a + d.eq.length, 0); return { lv, zonas: zs.length, antes, despues: antes, min: MINZ * zs.length, max: MAXZ * zs.length } });
+  lvs.slice(0, -1).forEach((lv, i) => { const c = cuentaFr(X, lv, cambio && cambio[lv] ? cambio[lv] : X.fr[lv]), dl = c.suben - c.bajan; out[i].despues += dl; out[i + 1].despues -= dl });
+  out.forEach(o => { const z = o.zonas > 1 ? ` (${o.zonas} zonas: entre ${o.min} y ${o.max})` : ''; o.mal = o.despues < o.min ? `El nivel ${o.lv} quedaría con ${o.despues} equipos: el mínimo es ${MINZ} por zona${z}.` : o.despues > o.max ? `El nivel ${o.lv} quedaría con ${o.despues} equipos: el formato admite hasta ${MAXZ} por zona${z}.` : '' }); return out }
 const club = (X, n) => X.club[n] || (X.club[n] = { fin: finInicial(X, n), sanc: [] });
 function finInicial(X, n) { let f = 60; try { f = M().fuerzaBase(X, n) } catch (e) { } return r1(clamp(1.5 + (f - 55) * .35, .5, 25)) }
 function nuevoId(X, pre) { const ids = [].concat(X.divs.map(d => d.id), (X.copas || []).map(c => c.id), (X.pend || []).map(p => p.d && p.d.id).filter(Boolean)); let i = 0; while (ids.includes(pre + i)) i++; return pre + i }
@@ -265,30 +279,48 @@ function economia(X, H) { H.tv = []; let ingTV = 0, gasTV = 0;
     if (tope === 'fairplay' && c.fin < 0) { c.sanc.push({ t: 'puntos', v: 3, s: X.season + 1, por: 'Fair play financiero' }); I().setSat(X, n, M().sat(X, n) - 5); I().aviso(X, `${n} incumplió el fair play financiero: arranca la temporada que viene con 3 puntos menos.`) }
     c.ing = 0; c.prev = antes }) }
 /* ascensos y descensos con MCFormatos.ascensos (una regla por frontera) */
-function reglas(X) { const out = [], lvs = niveles(X); const tab = {};
+function reglas(X, avisar) { const out = [], lvs = niveles(X); const tab = {}, cnt = {}; lvs.forEach(lv => cnt[lv] = zonas(X, lv).reduce((a, d) => a + d.eq.length, 0));
   lvs.forEach((lv, i) => { const zs = zonas(X, lv); zs.forEach(d => { tab[d.id] = d.ult ? d.ult.fin.filter(n => d.eq.includes(n)) : d.eq.slice() });
     /* descenso administrativo: al fondo de la tabla (cuenta dentro de los que bajan) */
     zs.forEach(d => { const adm = tab[d.id].filter(n => sancionado(X, n, 'admin')); if (adm.length) tab[d.id] = tab[d.id].filter(n => !adm.includes(n)).concat(adm) }) });
   lvs.forEach((lv, i) => { const zs = zonas(X, lv), fr = X.fr[lv], inf = i < lvs.length - 1 ? zonas(X, lvs[i + 1]) : []; if (!fr || !inf.length) return;
     /* promedios: los peores promedios bajan (el orden de la tabla se respeta para el resto) */
     if (fr.por === 'promedios' && !fr.cerrada) zs.forEach(d => { const adm = tab[d.id].filter(n => sancionado(X, n, 'admin')); const pr = promediosDiv(X, d).filter(r => !adm.includes(r.name)); const sin = tab[d.id].filter(n => !adm.includes(n)); tab[d.id] = FM().ordenDescenso(sin, pr, Math.max(0, fr.bajan - adm.length)).concat(adm) });
-    const tot = fr.cerrada ? 0 : fr.bajan * zs.length, finZ = fr.finZ && inf.length > 1 ? 1 : 0, red = fr.red >= 2 ? 1 : 0, dir = Math.max(0, tot - finZ - red);
+    const c = cuentaFr(X, lv, fr), finZ = c.finZ, red = c.red, lo = lvs[i + 1], zu = zs.length; let dir = c.dir, bz = fr.cerrada ? 0 : +fr.bajan || 0, tot = bz * zu;
+    /* ascensos distintos de los descensos: ningún nivel por debajo de 4 equipos por zona ni por encima de 40.
+       Si no entra, se recorta lo que lo rompe: los descensos si arriba se queda sin equipos (o abajo se pasa del
+       máximo), los ascensos directos si arriba se pasa del máximo (o abajo se queda sin equipos). */
+    if (!c.auto && c.suben !== tot) { const zl = inf.length, dMin = Math.max(MINZ * zu - cnt[lv], cnt[lo] - MAXZ * zl), dMax = Math.min(MAXZ * zu - cnt[lv], cnt[lo] - MINZ * zl), b0 = bz, d0 = dir;
+      if (dir + finZ + red - tot < dMin) { bz = Math.max(0, Math.floor((dir + finZ + red - dMin) / zu)); tot = bz * zu; if (dir + finZ + red - tot < dMin) dir = Math.max(0, dMin + tot - finZ - red) }
+      if (dir + finZ + red - tot > dMax) { dir = Math.max(0, dMax + tot - finZ - red); if (dir + finZ + red - tot > dMax) { bz = Math.ceil((dir + finZ + red - dMax) / zu); tot = bz * zu } }
+      if (avisar && (bz !== b0 || dir !== d0)) I().aviso(X, `Entre el nivel ${lv} y el ${lo} ${bz !== b0 ? `bajan ${tot}${zu > 1 ? ' (' + bz + ' por zona)' : ''} en vez de ${b0 * zu}` : ''}${bz !== b0 && dir !== d0 ? ' y ' : ''}${dir !== d0 ? `suben ${dir} directo${dir === 1 ? '' : 's'} en vez de ${d0}` : ''}: así ningún nivel queda con menos de ${MINZ} ni más de ${MAXZ} equipos por zona.`) }
+    const net = fr.cerrada ? 0 : dir + finZ + red - tot; cnt[lv] += net; cnt[lo] -= net;
     const sub = {}; inf.forEach((d, k) => sub[d.id] = Math.floor(dir / inf.length) + (k < dir % inf.length ? 1 : 0));
     /* candidatos del reducido y de la promoción: los que siguen, intercalando las zonas */
     const lis = inf.map(d => tab[d.id].slice(sub[d.id] + finZ)), ord = []; for (let j = 0; j < Math.max(0, ...lis.map(l => l.length)); j++) lis.forEach(l => { if (l[j]) ord.push(l[j]) });
     tab['R' + lv] = ord.slice(0, red ? fr.red : 0); tab['P' + lv] = ord.slice(red ? fr.red : 0);
-    const rg = { sup: zs.map(d => d.id), inf: inf.map(d => d.id), bajan: fr.cerrada ? 0 : fr.bajan, suben: 0, subenPorGrupo: sub, pais: X.pais, cerrada: fr.cerrada ? 1 : 0 };
+    const rg = { sup: zs.map(d => d.id), inf: inf.map(d => d.id), bajan: bz, suben: 0, subenPorGrupo: sub, pais: X.pais, cerrada: fr.cerrada ? 1 : 0 };
+    if (net) rg.libre = 1;
     if (finZ) rg.finalZonas = { partidos: 2, nombre: 'Final por el ascenso' };
     if (red) rg.reducido = { desde: 1, hasta: fr.red, ref: 'R' + lv, partidos: 2, nombre: 'Reducido' };
     if (fr.promo && !fr.cerrada) rg.promocion = { series: clamp(+fr.promo, 1, 3), desde: 1, ref: 'P' + lv, partidos: 2, nombre: 'Promoción' };
     out.push(rg) });
   return { reglas: out, tab } }
-function ascensos(X, H) { const { reglas: rs, tab } = reglas(X), movs = [], llaves = []; const lvDe = id => (D(X, id) || {}).lv;
+function ascensos(X, H) { const { reglas: rs, tab } = reglas(X, 1), movs = [], llaves = []; const lvDe = id => (D(X, id) || {}).lv;
+  const len0 = {}; X.divs.forEach(d => len0[d.id] = d.eq.length); const antes = {}; niveles(X).forEach(lv => antes[lv] = zonas(X, lv).reduce((a, d) => a + d.eq.length, 0));
   /* todas las fronteras juntas: cada una decide con las tablas de la temporada (un club que baja no vuelve a bajar) */
   const op = () => ({ sim: sim(X, { rec: REC0() }), semilla: X.id + '|' + X.season });
   let ok = rs.slice(); for (const rg of rs) { try { FM().ascensos(tab, [rg], op()) } catch (e) { ok = ok.filter(x => x !== rg); I().aviso(X, 'No se aplicaron los ascensos entre ' + rg.sup.map(id => D(X, id).n).join(' y ') + ' y la división de abajo: ' + e.message) } }
   if (ok.length) { const r = FM().ascensos(tab, ok, op()); X.divs.forEach(d => { if (r.nuevas[d.id]) d.eq = r.nuevas[d.id].slice() });
     r.mov.forEach(([n, de, a, mot]) => movs.push([n, lvDe(de), lvDe(a), mot])); llaves.push(...r.llaves) }
+  /* si subieron más (o menos) de los que bajaron, el tamaño de las divisiones cambia de verdad: el formato, el fixture
+     y la tabla de la temporada nueva se arman con la cantidad nueva */
+  H.tam = []; niveles(X).forEach(lv => { const zs = zonas(X, lv), ahora = zs.reduce((a, d) => a + d.eq.length, 0); if (ahora === antes[lv]) return;
+    /* el cambio se reparte parejo entre las zonas del nivel (tamanos() mueve los clubes para que queden así) */
+    let dl = ahora - antes[lv]; const n = zs.map(d => d.fmt.n);
+    while (dl) { const j = dl > 0 ? n.indexOf(Math.min(...n)) : n.indexOf(Math.max(...n)); n[j] += dl > 0 ? 1 : -1; dl += dl > 0 ? -1 : 1 }
+    zs.forEach((d, j) => d.fmt.n = clamp(n[j], 2, MAXZ));
+    H.tam.push([lv, antes[lv], ahora]); I().aviso(X, `El nivel ${lv} pasa de ${antes[lv]} a ${ahora} equipos para la temporada que viene.`) });
   movs.forEach(([n, de, a]) => { I().setSat(X, n, M().sat(X, n) + (a < de ? 6 : -6)); const d = divDe(X, n); if (a < de) { club(X, n).fin += d ? d.eco.asc : 0; if (d) I().mov(X, 'Premio por ascenso: ' + n, -d.eco.asc) } else { const dd = X.divs.find(x => x.lv === de); club(X, n).fin -= dd ? dd.eco.desc : 0 } });
   H.movs = movs; H.llaves = llaves; return movs }
 /* historia de cada división (campeón, goleador, quién subió y quién bajó) */
@@ -312,7 +344,7 @@ function tamanos(X, H) { const lvs = niveles(X), extra = [];
 const GRANDES = ['div+', 'div-', 'fusion', 'dividir', 'orden', 'fr', 'plantilla', 'real', 'tam', 'reparto'];
 function textoDe(X, t, d) { const dv = id => (D(X, id) || {}).n || 'división';
   return t === 'fmt' ? `Formato de ${dv(d.div)}: ${TIPOS[d.fmt.tipo]}` : t === 'tam' ? `${dv(d.div)} pasa a ${d.n} equipos` : t === 'reg' ? `Reglamento de ${dv(d.div)}` : t === 'eco' ? `Economía de ${dv(d.div)}` : t === 'reparto' ? `Reparto de TV de ${dv(d.div)}: ${REPARTO[d.rep].toLowerCase()}`
-    : t === 'fr' ? `Ascensos y descensos debajo del nivel ${d.lv}${d.fr.cerrada ? ': liga cerrada' : d.fr.por === 'promedios' ? ': descenso por promedios' : ''}` : t === 'div+' ? `Nueva división: ${d.n} (nivel ${d.lv})` : t === 'div-' ? `Eliminar ${dv(d.div)}`
+    : t === 'fr' ? `Ascensos y descensos debajo del nivel ${d.lv}${d.fr.cerrada ? ': liga cerrada' : (() => { const c = cuentaFr(X, d.lv, d.fr); return `: suben ${c.suben}${c.promo ? ' (+' + c.promo + ' por promoción)' : ''} y bajan ${c.bajan}${d.fr.por === 'promedios' ? ' por promedios' : ''}` })()}` : t === 'div+' ? `Nueva división: ${d.n} (nivel ${d.lv})` : t === 'div-' ? `Eliminar ${dv(d.div)}`
     : t === 'fusion' ? `Fusionar ${dv(d.a)} con ${dv(d.b)}` : t === 'dividir' ? `Dividir ${dv(d.div)} en ${d.zonas} zonas` : t === 'orden' ? `${dv(d.div)} ${d.dir < 0 ? 'sube' : 'baja'} un nivel`
     : t === 'club+' ? `${d.n} se suma a ${dv(d.div)}` : t === 'club-' ? `Desafiliar a ${d.n}` : t === 'clubFus' ? `Fusión de ${d.a} y ${d.b}` : t === 'refundar' ? `Refundación de ${d.n}` : t === 'mover' ? `${d.n} pasa a ${dv(d.div)}` : t === 'renClub' ? `${d.n} pasa a llamarse ${d.nuevo}`
     : t === 'copa' ? (d.borrar ? `Eliminar la ${(X.copas.find(c => c.id === d.id) || {}).n || 'copa'}` : `${d.nueva ? 'Nueva copa' : 'Cambios en'}: ${d.copa.n}`) : t === 'cupos' ? 'Cupos a las copas' : t === 'cal' ? 'Calendario' : t === 'plantilla' ? `Aplicar la plantilla «${d.tpl.nombre || 'sin nombre'}»` : t === 'real' ? 'Volver al formato real del país' : t }
@@ -322,7 +354,7 @@ function proponer(X, t, d) { if (!X.pend) X.pend = []; /* un cambio del mismo ti
   X.pend.push(p); M().guardar(X); return p }
 /* interés de cada club en un cambio (−50 a +50) */
 function interes(X, p, n) { const d = divDe(X, n), lv = d ? d.lv : 9, q = p.d, big = (() => { const zs = d ? d.eq.slice().sort((a, b) => M().fuerzaBase(X, b) - M().fuerzaBase(X, a)) : []; return zs.indexOf(n) < zs.length / 3 })();
-  switch (p.t) { case 'fr': if (q.fr.cerrada) return lv <= q.lv ? 30 : -45; if (q.fr.por === 'promedios') return lv === q.lv ? (big ? 20 : -15) : 0; return lv === q.lv + 1 ? (q.fr.bajan > (X.fr[q.lv] || {}).bajan ? 20 : -10) : lv === q.lv ? (q.fr.bajan > (X.fr[q.lv] || {}).bajan ? -20 : 10) : 0;
+  switch (p.t) { case 'fr': if (q.fr.cerrada) return lv <= q.lv ? 30 : -45; if (q.fr.por === 'promedios') return lv === q.lv ? (big ? 20 : -15) : 0; { const mas = q.fr.bajan > (X.fr[q.lv] || {}).bajan || cuentaFr(X, q.lv, q.fr).suben > cuentaFr(X, q.lv).suben; return lv === q.lv + 1 ? (mas ? 20 : -10) : lv === q.lv ? (mas ? -20 : 10) : 0 }
     case 'tam': { const dd = D(X, q.div); if (!dd) return 0; return q.n > dd.fmt.n ? (lv === dd.lv + 1 ? 25 : lv === dd.lv ? -6 : 0) : (lv === dd.lv ? -25 : lv === dd.lv - 1 ? 5 : 0) }
     case 'reparto': { const dd = D(X, q.div); if (!dd || d !== dd) return 0; return q.rep === 'igualitario' ? (big ? -30 : 25) : q.rep === 'merito' ? (big ? 25 : -25) : 5 }
     case 'div-': return d && d.id === q.div ? -45 : 0; case 'fusion': return d && (d.id === q.a || d.id === q.b) ? -12 : 0; case 'dividir': return d && d.id === q.div ? 12 : 0;
@@ -435,13 +467,14 @@ function editarClub(X, n, o) { const x = X.nuevos[n]; if (!x) { /* de los clubes
 
 /* ---------- validación de la estructura (para el editor) ---------- */
 function revisar(X) { const out = [], lvs = niveles(X);
-  lvs.slice(0, -1).forEach((lv, i) => { const fr = X.fr[lv]; if (!fr || fr.cerrada) return; const zs = zonas(X, lv), inf = zonas(X, lvs[i + 1]), tot = fr.bajan * zs.length, finZ = fr.finZ && inf.length > 1 ? 1 : 0, red = fr.red >= 2 ? 1 : 0;
-    if (tot < finZ + red) out.push(`Nivel ${lv}: bajan ${tot} pero el reducido y la final entre zonas dan ${finZ + red} ascensos. Subí los descensos.`);
-    if (fr.red && fr.red > inf.reduce((a, d) => a + d.eq.length, 0) - tot) out.push(`Nivel ${lv + 1}: no hay equipos suficientes para el reducido.`) });
+  lvs.slice(0, -1).forEach((lv, i) => { const fr = X.fr[lv]; if (!fr || fr.cerrada) return; const inf = zonas(X, lvs[i + 1]), c = cuentaFr(X, lv, fr), tot = c.bajan, finZ = c.finZ, red = c.red;
+    if (c.auto && tot < finZ + red) out.push(`Nivel ${lv}: bajan ${tot} pero el reducido y la final entre zonas dan ${finZ + red} ascensos. Subí los descensos.`);
+    if (fr.red && fr.red > inf.reduce((a, d) => a + d.eq.length, 0) - c.dir - finZ) out.push(`Nivel ${lv + 1}: no hay equipos suficientes para el reducido.`) });
+  proyeccion(X).forEach(o => { if (o.mal) out.push(o.mal) });
   X.divs.forEach(d => { const e = FM().validar(descDiv(X, d), d.eq.length); if (e.length) out.push(d.n + ': ' + e.join(' ')) }); return out }
 
 window.MCFedLigas = { TIPOS, PTS, DESEMP, TOPE, REPARTO, SANC, FORMAS, REG0, FR0, CAL0, FMT0, RITMO,
-  migrar, inicial, iniciar, avanzar, cerrarA, ascensos, historia, tamanos, aplicarPend, reglas, mercado, eco0, descDiv, descCopa, participantes, tablasDiv, fixture, goleadores, promediosDiv,
+  migrar, inicial, iniciar, avanzar, cerrarA, ascensos, cuentaFr, proyeccion, MINZ, MAXZ, historia, tamanos, aplicarPend, reglas, mercado, eco0, descDiv, descCopa, participantes, tablasDiv, fixture, goleadores, promediosDiv,
   proponer, votar, forzar, retirar, confirmarTodo, aplicar, textoDe, interes, plantilla, exportar, importar, validarPlantilla, plantillaReal, identidad, sancionar, quitarSancion, editarClub, revisar,
   inscriptos, once, pesos, niveles, zonas, divDe, todos, club, nuevoId, _cache: CACHE };
 })();

@@ -230,7 +230,7 @@ function proximaFecha(S){if(S.campeon)return null;const F=S.fases[S.fi];
     grupos) | 'LIG:pos' (puesto en la fase de ascenso)], partidosPorRonda:[...], final (1 o 2), neutral, alargue}]}
    El ganador de cada playoff juega arriba; los de arriba que lo pierden bajan.
    normRegla acepta también la forma corta de los archivos de datos (po:[{n,s,legs,final2,neutral}], subenG, liguilla). */
-function normRegla(rg){if(rg&&rg.playoffs&&rg._f6)return rg;const o={_f6:1,sup:rg.sup.slice(),inf:rg.inf.slice(),bajan:rg.bajan||0,suben:rg.suben||0,pais:rg.pais||''};
+function normRegla(rg){if(rg&&rg.playoffs&&rg._f6)return rg;const o={_f6:1,sup:rg.sup.slice(),inf:rg.inf.slice(),bajan:rg.bajan||0,suben:rg.suben||0,pais:rg.pais||''};if(rg.libre)o.libre=1;
  if(rg.subenPorGrupo||rg.subenG)o.subenPorGrupo=Object.assign({},rg.subenPorGrupo||rg.subenG);
  if(rg.faseAscenso)o.faseAscenso=Object.assign({},rg.faseAscenso);
  else if(rg.liguilla)o.faseAscenso={equipos:rg.liguilla,suben:rg.suben||0,nombre:rg.nombreLig||'Fase de ascenso'};
@@ -277,9 +277,15 @@ function ascensos(tablasFin,reglas,opts){opts=opts||{};const sim=opts.sim||simDe
    simularTodo(S,{sim});llaves.push({nombre:po.nombre,parts,ganador:S.campeon});return S.campeon},
   aplicar:(up,down,rg)=>{
    /* los que suben ocupan las vacantes de los que bajan; si la regla queda despareja se avisa (no se inventan cupos) */
-   if(up.length!==down.length)throw new Error(`Regla despareja (${rg.sup.join(',')}↔${rg.inf.join(',')}): suben ${up.length} y bajan ${down.length}`);
-   up.forEach(([n,de],i)=>{const [m,deSup]=down[i];const aInf=rg.inf.length===1?rg.inf[0]:de;
-    mem[de]=mem[de].filter(x=>x!==n);mem[deSup]=mem[deSup].filter(x=>x!==m);mem[deSup].push(n);mem[aInf].push(m);mov.push([n,de,deSup,up[i][2]]);mov.push([m,deSup,aInf,down[i][2]])})}};
+   if(up.length!==down.length&&!rg.libre)throw new Error(`Regla despareja (${rg.sup.join(',')}↔${rg.inf.join(',')}): suben ${up.length} y bajan ${down.length}`);
+   const k=Math.min(up.length,down.length);
+   up.slice(0,k).forEach(([n,de],i)=>{const [m,deSup]=down[i];const aInf=rg.inf.length===1?rg.inf[0]:de;
+    mem[de]=mem[de].filter(x=>x!==n);mem[deSup]=mem[deSup].filter(x=>x!==m);mem[deSup].push(n);mem[aInf].push(m);mov.push([n,de,deSup,up[i][2]]);mov.push([m,deSup,aInf,down[i][2]])});
+   /* regla libre (modo Federación: ascensos distintos de los descensos): los que sobran van a la zona con menos equipos
+      y las divisiones cambian de tamaño */
+   const menor=cs=>cs.reduce((b,c)=>(mem[c]||[]).length<(mem[b]||[]).length?c:b,cs[0]);
+   up.slice(k).forEach(([n,de,mot])=>{const a=menor(rg.sup);mem[de]=mem[de].filter(x=>x!==n);mem[a].push(n);mov.push([n,de,a,mot])});
+   down.slice(k).forEach(([m,de,mot])=>{const a=menor(rg.inf);mem[de]=mem[de].filter(x=>x!==m);mem[a].push(m);mov.push([m,de,a,mot])})}};
  reglas.forEach(rg=>aplicarRegla(rg,H));
  return{mov,nuevas:mem,llaves}}
 /* descriptor de una división de ascenso (datos de las etapas de datos: data/divisiones.js y data/mundo/*.js) */
