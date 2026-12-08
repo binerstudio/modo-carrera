@@ -123,7 +123,7 @@ body.fx nav.nav>[data-go]:hover{background:rgba(245,245,240,.08)!important}
 body.fx nav.nav>[data-go].fx-on{background:var(--fx-y)!important;color:var(--fx-yt)!important}
 body.fx nav.nav>[data-go].active:not(.fx-on){color:var(--fx-w)!important;background:transparent!important}
 body.fx nav.nav .fx-bd{display:none}
-body.fx.home-mode>header,body.fx.home-mode nav.nav,body.fx.fx-sinbarra>header,body.fx.fx-sinbarra nav.nav{display:none!important}
+body.fx.home-mode>header,body.fx.home-mode nav.nav,body.fx.fx-sinbarra>header,body.fx.fx-sinbarra nav.nav,body.fx.mc-en-partido nav.nav{display:none!important}
 body.fx.home-mode main,body.fx.fx-sinbarra main{padding-top:0!important}
 /* sub-secciones de cada pestaña (una fila corta debajo, solo texto) */
 #fxSub{display:flex;gap:4px;margin:0 0 var(--fx-gap);overflow-x:auto;scrollbar-width:none}
