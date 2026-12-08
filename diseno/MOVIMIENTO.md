@@ -54,9 +54,10 @@ El movimiento tiene que servir para algo: responder al toque, mostrar de dónde 
 
 | Qué | Cómo |
 |---|---|
-| Pestañas principales y barra inferior | El marcador amarillo se desliza hasta la pestaña nueva: 240 ms, `--ease-in-out`. El contenido solo hace un fundido de 150 ms |
-| Previa ↔ Alineaciones | Igual: marcador que se desliza y fundido corto |
-| Entrar a otra sección (del inicio a la carrera, a un torneo, a Federación) | Los bloques de la pantalla suben 8 px con fundido, 260 ms, escalonados en 0, 45, 80, 105, 125 y 140 ms |
+| Pestañas principales, barra inferior y sub-pestañas | El marcador amarillo se desliza hasta la pestaña nueva: 240 ms, `--ease-in-out`. El contenido nuevo entra desde el lado de la pestaña elegida (18 px, 240 ms) mientras el viejo sale hacia el otro lado (170 ms) |
+| Previa ↔ Alineaciones | Igual |
+| Cualquier cambio de pantalla | Es un fundido cruzado: la vista vieja queda encima y se desvanece mientras entra la nueva. Nunca se ve la pantalla vacía |
+| Entrar a otra sección (del inicio a la carrera, a un torneo, a Federación) | Los bloques de la pantalla suben 12 px con fundido, 300 ms, escalonados en 0, 45, 80, 105, 125 y 140 ms |
 | Volver | Mismo movimiento, sin escalonado |
 
 ### Controles
@@ -97,7 +98,7 @@ Solo en estos momentos se permite el rebote (`cubic-bezier(.34, 1.56, .64, 1)`) 
 
 ### Lo que no se anima
 
-- El contenido de una pestaña, más allá del fundido corto.
+- El contenido de una pestaña no se escalona: entra todo junto.
 - Las filas de tablas y listas al cargar o al ordenar.
 - Nada que se dispare con el teclado.
 - El texto mientras se escribe.
@@ -110,7 +111,10 @@ Solo en estos momentos se permite el rebote (`cubic-bezier(.34, 1.56, .64, 1)`) 
 - `100dvh` para la pantalla completa, no `100vh`.
 - `viewport-fit=cover` y `env(safe-area-inset-bottom)` en las barras de abajo.
 - Los campos de texto, con letra de 16 px o más para que el celular no haga zoom.
-- La respuesta al toque va en `:active`, no en `click`.
+- La respuesta al toque va en `:active`, no en `click`. **En iPhone, `:active` solo se dispara si el documento tiene un listener de `touchstart`** (alcanza con uno vacío y pasivo). Sin eso, nada responde al dedo.
+- Nada de `backdrop-filter` ni `filter: blur()` en vivo sobre capas grandes: el desenfoque va en la imagen.
+- Las fotos se precargan apenas abre la app, así no aparecen de golpe en medio de una entrada.
+- Probalo en un celular de verdad, no solo en el emulador.
 
 ## Cómo llevarlo a la app
 

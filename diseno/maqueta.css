@@ -8,7 +8,7 @@
 html,body{height:100%}
 body{font-family:'BSC','Arial Narrow',sans-serif;color:var(--w);background:#050807;overflow:hidden;-webkit-font-smoothing:antialiased}
 svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.bg{position:fixed;inset:-24px;background:url(../assets/ui/fondo-horizontal.webp) center/cover;filter:blur(5px) brightness(.5) saturate(.85)}
+.bg{position:fixed;inset:0;background:url(../assets/ui/fondo-horizontal-suave.webp) center/cover} /* el desenfoque va horneado en la imagen: sin filter */
 .vig{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 38%,transparent 30%,rgba(0,0,0,.72) 100%)}
 .app{position:relative;height:100%;display:flex;flex-direction:column;padding:0 44px}
 /* barra superior */
@@ -133,7 +133,7 @@ table.tb{width:100%;border-collapse:collapse;font:600 13.5px/1 'BSC'}
 .fi .acts{margin-top:auto;padding:10px 14px 14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}.fi .acts .btn{justify-content:center}
 .l5{padding:2px 14px 0}.l5 .kick{margin-bottom:7px}.l5 .rw{display:flex;gap:6px}.l5 .rw span{flex:1;background:var(--pan2);border-radius:2px;padding:7px 0;text-align:center;font:800 14px/1 'BSC'}.l5 .rw span small{display:block;font:700 9px/1.6 'BSC';color:var(--mut);letter-spacing:.06em}
 /* PREVIA */
-body.s-previa .bg{filter:blur(2px) brightness(.55) saturate(.9)}
+body.s-previa .bg,body.s-alineaciones .bg,body.s-menu .bg{background-image:url(../assets/ui/fondo-horizontal-previa.webp)}
 .band{height:46px;display:flex;align-items:center;justify-content:center;gap:26px;flex:none;margin:10px -44px 0;background:linear-gradient(90deg,transparent,rgba(10,14,12,.86) 18%,rgba(10,14,12,.86) 82%,transparent);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .band b{font:800 19px/1 'BSC';text-transform:uppercase;letter-spacing:.06em}.band .x{width:28px;height:46px;background:linear-gradient(to top right,transparent 46%,var(--y) 46% 54%,transparent 54%),linear-gradient(to top left,transparent 46%,var(--y) 46% 54%,transparent 54%)}
 .ptabs{display:flex;justify-content:center;gap:4px;margin-top:10px;flex:none}.ptabs a{padding:6px 14px;font:800 12px/1 'BSC';letter-spacing:.08em}.ptabs a.on{background:var(--y);color:#141414}
@@ -173,7 +173,7 @@ body.s-previa .bg{filter:blur(2px) brightness(.55) saturate(.9)}
 
 /* ============ VERTICAL ============ */
 @media(max-width:600px){
- .bg{background-image:url(../assets/ui/fondo-vertical.webp)}
+ .bg{background-image:url(../assets/ui/fondo-vertical-suave.webp)}
  .app{padding:0 10px}
  .top{height:50px;gap:6px}.top .logo{display:none}.top .sim{display:block}
  .chip{height:32px;padding:0 9px;font-size:14px}.chip.lvl,.chip.temp,.chip.club div,.chip.usr{display:none}.chip.ico{width:32px}
@@ -258,7 +258,7 @@ body.s-previa .bg{filter:blur(2px) brightness(.55) saturate(.9)}
 .mt{height:6px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden;flex:1}.mt u{display:block;height:100%;width:var(--v);background:var(--c,var(--ok))}
 .pad{padding:0 16px 14px}.col{display:flex;flex-direction:column;gap:var(--gap);min-height:0}.fill{flex:1;min-height:0}
 .g2c{flex:1;min-height:0;display:grid;gap:var(--gap)}
-body.s-alineaciones .bg,body.s-menu .bg{filter:blur(2px) brightness(.55) saturate(.9)}
+
 /* alineaciones */
 .pv.al{grid-template-columns:.78fr 1.7fr .78fr}
 .lus{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-self:center}
@@ -346,7 +346,7 @@ body.s-alineaciones .bg,body.s-menu .bg{filter:blur(2px) brightness(.55) saturat
 .pyr{padding:0 16px 6px}.pyr div{display:flex;align-items:center;gap:10px;padding:5px 12px;background:var(--pan2);border-radius:2px;font:700 13.5px/1.1 'BSC'}.pyr div small{display:block;font:600 11px/1.4 'BSC';color:var(--mut)}.pyr div b{margin-left:auto;font:800 15px/1 'BSC'}.pyr div em{font:800 12px/1 'BSC';font-style:normal;color:var(--y);width:54px}
 .pyr p{text-align:center;font:800 11px/1 'BSC';padding:4px 0;color:var(--mut);letter-spacing:.06em}.pyr p .g{margin-right:14px}
 /* menú del partido */
-.dim{position:fixed;inset:0;background:rgba(4,7,6,.72);backdrop-filter:blur(6px);z-index:8}
+.dim{position:fixed;inset:0;background:rgba(4,7,6,.84);z-index:8}
 .mod{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:580px;z-index:9;background:rgba(16,22,20,.96);box-shadow:0 30px 80px rgba(0,0,0,.7)}
 .mod h3{font:800 24px/1 'BSC';text-transform:uppercase;padding:20px 20px 14px}
 .mo{margin:0 16px 8px;padding:13px 14px;background:var(--pan2);border-radius:2px;border-left:3px solid transparent;display:grid;grid-template-columns:20px 1fr;gap:4px 12px}
@@ -355,7 +355,7 @@ body.s-alineaciones .bg,body.s-menu .bg{filter:blur(2px) brightness(.55) saturat
 .cks2{display:flex;gap:14px;margin-top:8px;font:600 12.5px/1 'BSC';color:#C9CFCB}.cks2 span{display:flex;gap:6px;align-items:center}.cks2 i{width:14px;height:14px;border:1px solid rgba(255,255,255,.35);border-radius:2px;display:grid;place-items:center;font:800 10px/1 'BSC';font-style:normal}.cks2 i.on{background:var(--y);border-color:var(--y);color:#141414}
 .mod .acts2{padding:8px 16px 16px}
 /* final del partido */
-body.s-final .bg{background-image:url(../assets/ui/victoria.webp);filter:blur(1px) brightness(.62)}
+body.s-final .bg{background-image:url(../assets/ui/victoria-fondo.webp)}
 .fin{flex:1;display:flex;flex-direction:column;align-items:center;min-height:0;padding-top:18px}
 .fin .kick{letter-spacing:.16em}.fin h1{font:800 68px/1 'BSC';text-transform:uppercase;color:var(--y);letter-spacing:.04em;margin-top:6px;text-shadow:0 0 40px rgba(242,194,48,.45)}
 .sco{display:flex;align-items:center;gap:30px;margin-top:6px}.sco img{width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.7))}.sco b{font:800 76px/1 'BSC'}
@@ -488,3 +488,22 @@ body.s-final .bg{background-image:url(../assets/ui/victoria.webp);filter:blur(1p
  .f3{margin-top:14px;gap:14px}.mvp{height:168px;padding:16px}.mvp .ph{inset:0 0 0 38%;background-position:center 10%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 55%);mask-image:linear-gradient(90deg,transparent 0,#000 55%)}
  .f3 .chgp{display:block}.chgp .hd{padding:16px 16px 10px}.chg{padding:13px 16px}
 }
+
+
+/* ================= TAMAÑOS REALES =================
+   En un celular la pantalla visible es más baja que 844 (cerca de 660 con las barras del navegador).
+   Nada se achica para entrar: los bloques conservan su alto y la pantalla se desliza. */
+@media(max-width:600px){
+ body.s-previa .bg,body.s-alineaciones .bg,body.s-menu .bg{background-image:url(../assets/ui/fondo-vertical-previa.webp)}
+ main>*,.vgrid>*,.pl>*,.plL>*,.g2c>*,.g3c>*,.col>*,.f3>*,.nt>*,.ntL>*,.cmpw>*,.pv>*,.fin>*,.tac>*,.fi>*{flex-shrink:0}
+ .vgrid{flex:1 0 auto}.g22{flex:1 0 auto;grid-template-rows:none;grid-auto-rows:minmax(128px,1fr)}
+ .s-jugar .lgs{flex:1 0 auto;grid-auto-rows:minmax(102px,1fr)}
+ .pl,.plL{flex:none}
+ .s-nuevacarrera .nc2{flex:1 0 auto}.s-nuevacarrera .cks{grid-auto-rows:minmax(100px,1fr)}
+ .pv{flex:1 0 auto}.figs{flex:1 0 auto;min-height:250px}
+ .fin{flex:1 0 auto;padding-bottom:84px}
+ .post{height:auto}.post .pic{flex:none;height:210px}
+ .tcs,.fq{flex:none}
+}
+/* celular acostado: la composición horizontal entra escalada (movimiento.js); sin barra de ayuda */
+.acostado .help{display:none}.acostado .app{padding:0 84px}.acostado .band{margin:10px -84px 0}

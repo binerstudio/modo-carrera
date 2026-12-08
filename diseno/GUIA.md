@@ -39,10 +39,19 @@ Las imágenes las generó el dueño del proyecto para este juego. No tienen cara
 
 ### Fondo
 
-- Foto fija detrás de toda la app: `fondo-horizontal.webp` cuando el ancho supera 600 px, `fondo-vertical.webp` en celular parado.
-- Con `filter: blur(5px) brightness(.5) saturate(.85)` y una viñeta radial oscura encima.
-- En la previa del partido el estadio se ve más: `blur(2px) brightness(.55)`.
+- Foto fija detrás de toda la app: `fondo-horizontal-suave.webp` cuando el ancho supera 600 px, `fondo-vertical-suave.webp` en celular parado, con una viñeta radial oscura encima.
+- **El desenfoque y el oscurecido ya vienen en la imagen.** No se usa `filter: blur()` ni `backdrop-filter` en vivo: en el celular traban.
+- En la previa, las alineaciones y el menú del partido el estadio se ve más: `fondo-horizontal-previa.webp` y `fondo-vertical-previa.webp`.
+- En el final del partido: `victoria-fondo.webp` o `derrota-fondo.webp`.
 - Se elimina `assets/fifa/estadio.svg`.
+
+### Tamaños reales
+
+Las pantallas objetivo están en 1280×720 y 390×844, pero la app tiene que andar bien en los tamaños que se usan de verdad:
+
+- **Celular parado.** Con las barras del navegador, la pantalla visible mide cerca de 390×660, y 375×550 en los más chicos. **Nada se achica para entrar:** los bloques conservan su alto y la pantalla se desliza. Las barras de abajo quedan fijas. Probá cada pantalla en 390×664 y en 375×550.
+- **Celular acostado** (ancho mayor a 600 y alto menor a 620). La composición horizontal completa se escala para entrar, sin la barra de ayuda, como hace `encajar()` en `diseno/movimiento.js`.
+- **Compu.** La composición horizontal ocupa toda la ventana.
 
 ### Tipografía
 
@@ -81,7 +90,10 @@ Usá `-m` en celular y en mosaicos chicos. Cargá las de la carrera recién al e
 
 | Archivo | Dónde va |
 |---|---|
-| `fondo-horizontal`, `fondo-vertical` | Fondo fijo de toda la app |
+| `fondo-horizontal-suave`, `fondo-vertical-suave` | Fondo fijo de toda la app, ya desenfocado y oscurecido |
+| `fondo-horizontal-previa`, `fondo-vertical-previa` | Fondo de la previa, las alineaciones y el menú del partido |
+| `victoria-fondo`, `derrota-fondo` | Fondo del final del partido |
+| `fondo-horizontal`, `fondo-vertical` | Los originales, sin desenfocar. No se usan como fondo |
 | `modo-carrera` | Mosaico Modo carrera; nueva carrera; cargar partida |
 | `proximo-partido` (+ `-v`) | Mosaico Próximo partido |
 | `partido-rapido` (+ `-v`) | Mosaico Partido rápido; `-v` es la pantalla de carga en celular |
