@@ -72,30 +72,73 @@ const CORTO = {
 };
 const TILE = { carrera: 'Carrera', torneos: 'Torneos', online: 'Online', federacion: 'Federación' };
 
-/* ---------- armar la pantalla (12.21: portada limpia: título, texto corto y botones) ---------- */
+/* ---------- armar la pantalla (13.0: estilo estadio, base FIFA 15 "JUGAR" + FIFA 14) ----------
+   Arriba: logo (va al inicio) y los íconos de estado: gemas, nivel, notificaciones, persona (cuenta), engranaje
+   (ajustes) y el escudo del club. Pestañas INICIO / JUGAR / ONLINE / FEDERACIÓN / PERSONALIZAR (la activa en amarillo).
+   INICIO: mosaicos 2x3 · Partido rápido (racha del equipo), Modo carrera, Torneo, Online, Federación y Próximo partido.
+   El mosaico del modo elegido es la portada (.hero): título, una línea y CARGAR PARTIDA / NUEVA PARTIDA de ese modo. */
+const KT = 'mc_inicio_tab';
+let tab = (() => { try { return localStorage.getItem(KT) || 'inicio' } catch (e) { return 'inicio' } })();
+const TABS = [['inicio', 'Inicio'], ['jugar', 'Jugar'], ['online', 'Online'], ['federacion', 'Federación'], ['personalizar', 'Personalizar']];
+const FXo = () => window.FX || { ART: {}, camiseta: () => '', figura: () => '', IC: {} };
+function racha(c) { try { return (window.MC12 && MC12.userFixtures ? MC12.userFixtures() : []).filter(f => f.played).slice(-5).map(f => f.res) } catch (e) { return [] } }
+function proximo(c) { try { const cur = window.MC12 && MC12.current ? MC12.current() : null; if (!cur || !cur.home) return null; return cur } catch (e) { return null } }
+const DOTS = (n, on) => `<span class="fx-dots">${Array.from({ length: n }, (_, i) => `<i class="${i === (on || 0) ? 'on' : ''}"></i>`).join('')}</span>`;
+function tileModo(x, art, desc) {
+  const sel = x === modo, k = CORTO[x], F = FXo();
+  if (sel) return `<div class="fx-panel fx-tile md ${x} sel hero" role="group" aria-label="${esc(k[0])}" onclick="if(event.target===this||event.target.closest('.fx-art'))MCInicio.modo('${x}')">
+   <div class="fx-tx txt"><h1>${esc(k[0])}</h1><p>${esc(k[1])}</p></div>${art ? `<div class="fx-art">${art}</div>` : ''}
+   <div class="bts"><button class="b1" onclick="MCInicio.cargar()">${IL.carpeta}<span>Cargar partida</span></button><button class="b2" onclick="MCInicio.nueva()">${IL.mas}<span>Nueva partida</span></button>${x === 'carrera' && CAR() ? `<a class="cont" onclick="go('dashboard')">Continuar con ${esc(CAR().club)} ›</a>` : ''}</div>${DOTS(3)}</div>`;
+  return `<button class="fx-panel fx-tile md ${x}" onclick="MCInicio.modo('${x}')" aria-pressed="false"><div class="fx-tx"><h2>${esc(TILE2[x])}</h2><p>${esc(desc || k[1])}</p></div>${art ? `<div class="fx-art">${art}</div>` : ''}</button>`;
+}
+const TILE2 = { carrera: 'Modo carrera', torneos: 'Torneo', online: 'Online', federacion: 'Federación' };
 function build() {
   const s = $('home'); if (!s) return; const old = $('m12H'); if (old) old.remove();
   let box = $('miH'); if (!box) { box = document.createElement('div'); box.id = 'miH'; s.insertBefore(box, s.firstChild) }
-  const c = CAR(), m = MODOS[modo] || MODOS.carrera, ses = window.MCNube && MCNube.sesion(), k = CORTO[modo] || CORTO.carrera;
+  const c = CAR(), ses = window.MCNube && MCNube.sesion(), F = FXo(), A = F.ART || {};
   const logo = lg => { const lo = (window.MC_LOGOS_TOP || {})[lg]; return lo ? `<img src="assets/ligas/${lo}.webp" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'sinlogo',textContent:'${esc(lg.slice(0, 3).toUpperCase())}'}))">` : `<span class="sinlogo">${esc(lg.slice(0, 3).toUpperCase())}</span>` };
   let nt = 0; try { nt = window.MCTitulos ? MCTitulos.total() : 0 } catch (e) { nt = 0 }
+  const nv = F.nivel ? F.nivel() : { n: 1, g: 0, t: 1 }, gm = F.gemas ? F.gemas() : 0, nl = F.sinLeer ? F.sinLeer() : 0;
+  /* mosaicos fijos */
+  const R = c ? racha(c) : [], P = c ? proximo(c) : null;
+  const rapido = c ? `<button class="fx-panel fx-tile rap" onclick="openMatch()"><div class="fx-tx"><h2>Partido rápido</h2><p>Racha del equipo</p>
+     <div class="racha">${badge(c.club, 30)}${R.length ? R.map(r => `<i class="${r}">${{ W: 'G', D: 'E', L: 'P' }[r]}</i>`).join('') : '<small>Sin partidos todavía</small>'}<b>${(() => { try { const li = MC12.leagueInfo(); return li && li.pos >= 0 ? (li.pos + 1) + 'º' : '' } catch (e) { return '' } })()}</b></div></div><div class="fx-art">${A.pelota || ''}</div></button>`
+    : `<button class="fx-panel fx-tile rap" onclick="MCInicio.sinCarrera()"><div class="fx-tx"><h2>Partido rápido</h2><p>Jugá el próximo partido de tu carrera al instante.</p></div><div class="fx-art">${A.pelota || ''}</div></button>`;
+  const prox = c && P ? `<button class="fx-panel fx-tile prx" onclick="go('dashboard')"><div class="fx-tx"><h2>Próximo partido</h2><p>${esc(String(P.label || 'Liga').replace(/·/g, '-'))}</p>
+     <div class="vs">${badge(P.home, 46)}<span class="x">VS</span>${badge(P.away, 46)}</div><p>${esc(P.home)} – ${esc(P.away)}</p></div><div class="fx-art">${F.camiseta ? F.camiseta(c.club, { num: 10 }) : ''}</div>${DOTS(3)}</button>`
+    : `<button class="fx-panel fx-tile prx" onclick="${c ? "go('dashboard')" : "go('saves')"}"><div class="fx-tx"><h2>Próximo partido</h2><p>${c ? 'Temporada terminada: empezá la próxima desde tu carrera.' : 'Cargá o creá una partida para ver tu próximo rival.'}</p></div><div class="fx-art">${A.calendario || ''}</div></button>`;
+  const tit = `<button class="tit" onclick="MCInicio.titulos()"><span class="ic">${IL.copa}</span><span class="tx"><b>Mis títulos</b><small>${nt ? nt + (nt === 1 ? ' título' : ' títulos') + ' en carrera y online' : 'Tu vitrina de carrera y online'}</small></span><span class="ch">${IL.der}</span></button>`;
+  const ligas = `<div class="ligas"><div class="lh"><b>Ligas</b><a onclick="MCInicio.verTodas()">Ver todas <span>›</span></a></div>
+   <div class="lr">${LG.filter(l => !window.CLUBS || !CLUBS || (CLUBS[l[0]] || []).length).map(l => `<button class="lc" onclick="MCInicio.liga('${esc(l[0])}')"><span class="lo">${logo(l[0])}</span><b>${esc(l[0])}</b><small>${esc(l[2])}</small></button>`).join('')}</div></div>`;
+  let cuerpo = '';
+  if (tab === 'inicio') cuerpo = `<div class="grid">${rapido}${tileModo('carrera', A.pizarra)}${tileModo('torneos', A.copa)}${tileModo('online', A.red)}${tileModo('federacion', A.fed)}${prox}</div>`;
+  else if (tab === 'jugar') cuerpo = `<div class="grid">${tileModo('carrera', A.pizarra)}${tileModo('torneos', A.copa)}</div><div style="height:var(--fx-gap)"></div>${ligas}${tit}`;
+  else if (tab === 'online') cuerpo = `<div class="tab2">${tileModo('online', A.red, 'Ligas y torneos online con amigos.')}<button class="fx-panel fx-tile" onclick="MCInicio.cuenta()"><div class="fx-tx"><h2>${ses ? 'Mi cuenta' : 'Iniciar sesión'}</h2><p>${ses ? 'Perfil, nube, amigos y logros.' : 'Entrá para jugar online y guardar en la nube.'}</p></div><div class="fx-art">${A.escudo || ''}</div></button></div>${tit}`;
+  else if (tab === 'federacion') cuerpo = `<div class="tab2">${tileModo('federacion', A.fed, 'Gestioná ligas, clubes y divisiones.')}<button class="fx-panel fx-tile" onclick="MCInicio.verTodas()"><div class="fx-tx"><h2>Ligas del mundo</h2><p>Todas las ligas y sus divisiones.</p></div><div class="fx-art">${A.mundo || ''}</div></button></div>`;
+  else cuerpo = `<div class="opc">
+   <button class="fx-panel fx-tile" onclick="MCInicio.ajustes()"><div class="fx-tx"><h2>Ajustes</h2><p>Idioma, sonido, tema claro u oscuro.</p></div><div class="fx-art">${A.ajustes || ''}</div></button>
+   <button class="fx-panel fx-tile" onclick="window.MCPack?MCPack.abrir():MCInicio.ajustes()"><div class="fx-tx"><h2>Pack de imágenes</h2><p>Fotos de jugadores e imágenes de clubes.</p></div><div class="fx-art">${F.camiseta ? F.camiseta(c ? c.club : 'Modo Carrera', { num: 9 }) : ''}</div></button>
+   <button class="fx-panel fx-tile" onclick="MCInicio.cuenta()"><div class="fx-tx"><h2>Cuenta</h2><p>Perfil, nube y amigos.</p></div><div class="fx-art">${A.escudo || ''}</div></button>
+   <button class="fx-panel fx-tile" onclick="go('backup')"><div class="fx-tx"><h2>Copia de seguridad</h2><p>Exportá e importá tus partidas.</p></div><div class="fx-art">${A.diario || ''}</div></button>
+   <button class="fx-panel fx-tile" onclick="go('players')"><div class="fx-tx"><h2>Editor de jugadores</h2><p>Base de jugadores del juego.</p></div><div class="fx-art">${A.cantera || ''}</div></button>
+   <button class="fx-panel fx-tile" onclick="go('more')"><div class="fx-tx"><h2>Más opciones</h2><p>Todo lo demás del juego.</p></div><div class="fx-art">${A.pizarra || ''}</div></button></div>`;
   box.innerHTML = `<div class="w">
   <div class="top">
-   <button class="usr${ses ? ' on' : ''}" onclick="MCInicio.cuenta()" aria-label="Cuenta" title="Cuenta">${IL.persona}</button>
-   <a class="logo mc-mk" onclick="go('home')" aria-label="Modo Carrera">${window.MCMarca?MCMarca.simbolo({px:26}):''}${window.MCMarca?MCMarca.nombre({alto:14}):'<b>Modo Carrera</b>'}</a>
-   <button class="cfg" onclick="MCInicio.ajustes()" aria-label="Ajustes" title="Ajustes">${IL.ajustes}</button>
+   <a class="logo mc-mk" onclick="go('home')" aria-label="Modo Carrera">${window.MCMarca ? MCMarca.simbolo({ px: 30 }) : ''}${window.MCMarca ? MCMarca.nombre({ alto: 15 }) : '<b>Modo Carrera</b>'}</a>
+   <div class="st">
+    <button class="gm" onclick="window.MCGemas?MCGemas.abrir():0" aria-label="Gemas" title="Gemas">${(F.IC || {}).gema || ''}<span>${gm}</span></button>
+    <div class="nv" title="Nivel: logros obtenidos"><b>${nv.n}</b><span>${nv.g}/${nv.t} LOGROS<i><em style="width:${Math.round(nv.g / nv.t * 100)}%"></em></i></span></div>
+    <button class="nt" onclick="FX.bandeja()" aria-label="Notificaciones" title="Notificaciones">${(F.IC || {}).campana || ''}${nl ? `<span class="fx-glob">${nl}</span>` : ''}</button>
+    <button class="usr${ses ? ' on' : ''}" onclick="MCInicio.cuenta()" aria-label="Cuenta" title="Cuenta">${IL.persona}</button>
+    <button class="cfg" onclick="MCInicio.ajustes()" aria-label="Ajustes" title="Ajustes">${IL.ajustes}</button>
+    ${c ? `<button class="esc" onclick="go('dashboard')" aria-label="${esc(c.club)}" title="${esc(c.club)}">${badge(c.club, 24)}</button>` : `<button class="esc vacio" onclick="go('newcareer')" aria-label="Elegí tu club" title="Elegí tu club"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/></svg></button>`}
+   </div>
   </div>
-  <div class="hero ${modo}">
-   <div class="txt"><h1>${esc(k[0])}</h1><p>${esc(k[1])}</p>${m.pronto ? '<span class="pronto">Próximamente</span>' : ''}</div>
-   <div class="bts"><button class="b1" onclick="MCInicio.cargar()">${IL.carpeta}<span>Cargar partida</span></button><button class="b2" onclick="MCInicio.nueva()">${IL.mas}<span>Nueva partida</span></button></div>
-   ${modo === 'carrera' && c ? `<a class="cont" onclick="go('dashboard')">Continuar con ${esc(c.club)} <span>›</span></a>` : ''}
-  </div>
-  <div class="modos" role="tablist">${ORDEN.map(x => `<button class="md ${x}${x === modo ? ' sel' : ''}" onclick="MCInicio.modo('${x}')" aria-pressed="${x === modo}">${IL[MODOS[x].ico]}<span>${TILE[x]}</span>${MODOS[x].pronto ? '<small>Pronto</small>' : ''}</button>`).join('')}</div>
-  <div class="ligas"><div class="lh"><b>Ligas</b><a onclick="MCInicio.verTodas()">Ver todas <span>›</span></a></div>
-   <div class="lr">${LG.filter(l => !window.CLUBS || !CLUBS || (CLUBS[l[0]] || []).length).map(l => `<button class="lc" onclick="MCInicio.liga('${esc(l[0])}')"><span class="lo">${logo(l[0])}</span><b>${esc(l[0])}</b><small>${esc(l[2])}</small></button>`).join('')}</div></div>
-  <button class="tit" onclick="MCInicio.titulos()"><span class="ic">${IL.copa}</span><span class="tx"><b>Mis títulos</b><small>${nt ? nt + (nt === 1 ? ' título' : ' títulos') + ' en carrera y online' : 'Tu vitrina de carrera y online'}</small></span><span class="ch">${IL.der}</span></button>
+  <div class="hd2"><div class="fx-tabs" role="tablist">${TABS.map(([k, l]) => `<button role="tab" class="${k === tab ? 'on' : ''}" aria-selected="${k === tab}" onclick="MCInicio.tab('${k}')">${l}</button>`).join('')}</div></div>
+  ${cuerpo}
   </div>`;
 }
+const badge = (n, z) => { try { return window.clubBadge ? clubBadge(n, z) : '' } catch (e) { return '' } };
 
 const COPAS_INT = [['ucl', 'UEFA Champions League', 'UEFA', 'swiss', 36], ['uel', 'UEFA Europa League', 'UEFA', 'swiss', 36], ['uecl', 'UEFA Conference League', 'UEFA', 'swiss', 36],
   ['lib', 'Copa Libertadores', 'CONMEBOL', 'g32', 32], ['sud', 'Copa Sudamericana', 'CONMEBOL', 'g32', 32], ['acle', 'AFC Champions League Elite', 'AFC', 'swiss8', 24], ['acl2', 'AFC Champions League Two', 'AFC', 'g32', 32],
@@ -129,7 +172,12 @@ const API = window.MCInicio = {
   build, internacionales, sinCarrera, navFix,
   titulos() { if (window.MCTitulos) MCTitulos.abrir(); else toast('Mis títulos no está disponible') },
   modoActual: () => modo,
-  modo(k) { if (!MODOS[k]) return; modo = k; try { localStorage.setItem(KM, k) } catch (e) { } build() },
+  modo(k) { if (!MODOS[k]) return; modo = k; try { localStorage.setItem(KM, k) } catch (e) { }
+    /* el modo elegido se ve en la pestaña donde está su mosaico */
+    if ((k === 'online' && tab !== 'online' && tab !== 'inicio') || (k === 'federacion' && tab !== 'federacion' && tab !== 'inicio') || ((k === 'carrera' || k === 'torneos') && tab !== 'jugar' && tab !== 'inicio')) tab = 'inicio';
+    build() },
+  tabActual: () => tab,
+  tab(k) { if (!TABS.some(t => t[0] === k)) return; tab = k; try { localStorage.setItem(KT, k) } catch (e) { } if (k === 'online' || k === 'federacion') { modo = k; try { localStorage.setItem(KM, k) } catch (e) { } } build() },
   cargar() { (ACC[modo] || ACC.carrera).cargar() },
   nueva() { (ACC[modo] || ACC.carrera).nueva() },
   /* 12.17: persona → Iniciar sesión (sin sesión) o Mi cuenta; engranaje → Ajustes (js/cuenta/cuenta.js) */

@@ -174,6 +174,9 @@ const revisar = pg => pg.evaluate(() => {
   const W = document.documentElement.clientWidth, vis = e => { const r = e.getBoundingClientRect(); if (!r.width || !r.height) return false; const c = getComputedStyle(e); return c.visibility !== 'hidden' && c.display !== 'none' && +c.opacity > .05 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < W };
   const rgb = s => { const m = String(s).match(/rgba?\(([^)]+)\)/); if (!m) return null; const v = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return { r: v[0] / 255, g: v[1] / 255, b: v[2] / 255, a: v.length > 3 ? v[3] : 1 } };
   const oro = s => { const c = rgb(s); if (!c || c.a < .5) return false; const mx = Math.max(c.r, c.g, c.b), mn = Math.min(c.r, c.g, c.b), k = mx - mn, l = (mx + mn) / 2; if (k < .3 || l < .32 || l > .9) return false; let h = mx === c.r ? ((c.g - c.b) / k) % 6 : mx === c.g ? (c.b - c.r) / k + 2 : (c.r - c.g) / k + 4; h *= 60; if (h < 0) h += 360; return h >= 30 && h <= 56 };
+  /* 13.0 (estadio): el amarillo #F2C230 es el acento único (pestaña activa, AVANZAR, puntos del carrusel, estado elegido);
+     lo que no puede haber es otro dorado (degradés de oro, ocres) fuera de la acción principal */
+  const acento = s => { const c = rgb(s); return !!c && Math.abs(c.r * 255 - 242) <= 8 && Math.abs(c.g * 255 - 194) <= 8 && Math.abs(c.b * 255 - 48) <= 10 }, oroOtro = s => oro(s) && !acento(s);
   const raiz = [...document.querySelectorAll('.ecHoja,.ebPan')].filter(vis).pop() || document.querySelector('.page.active') || document.body;
   const todos = [...raiz.querySelectorAll('*')].filter(vis);
   const scrollX = e => { for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) { const o = getComputedStyle(p).overflowX; if (o === 'auto' || o === 'scroll' || o === 'hidden') return true } return false };
@@ -181,7 +184,7 @@ const revisar = pg => pg.evaluate(() => {
   const filas = todos.filter(e => e.getAttribute('role') === 'tablist'); const anid = filas.filter(f => !filas.some(g => g !== f && g.contains(f)));
   const PRI = '[data-pri], .eb-pri, .m12-cta, .pp, .gold, .btn.primary';
   const dorados = todos.filter(e => { const c = getComputedStyle(e); if (e.closest(PRI)) return false; if (e.closest('canvas,svg,.badge-wrap,.club-badge,.m12-av,.flag,img,.ecFlag')) return false;
-    return oro(c.backgroundColor) || /gradient/.test(c.backgroundImage) && (c.backgroundImage.match(/rgba?\([^)]+\)/g) || []).some(oro) }).map(e => e.tagName + '.' + (typeof e.className === 'string' ? e.className.split(' ').slice(0, 2).join('.') : ''));
+    return oroOtro(c.backgroundColor) || /gradient/.test(c.backgroundImage) && (c.backgroundImage.match(/rgba?\([^)]+\)/g) || []).some(oroOtro) }).map(e => e.tagName + '.' + (typeof e.className === 'string' ? e.className.split(' ').slice(0, 2).join('.') : ''));
   const rayas = todos.filter(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); if (e.closest(PRI)) return false; const fina = (r.height <= 4 && r.width >= 24) || (r.width <= 4 && r.height >= 24); if (fina && oro(c.backgroundColor)) return true;
     return ['Top', 'Bottom', 'Left', 'Right'].some(s => parseFloat(c['border' + s + 'Width']) >= 1 && oro(c['border' + s + 'Color'])) && !e.matches('button,a,input,select,[role=tab]') }).map(e => e.tagName + '.' + (typeof e.className === 'string' ? e.className.split(' ')[0] : ''));
   return { fuera: fuera.slice(0, 6), nFuera: fuera.length, ancho: document.documentElement.scrollWidth > W + 1, filas: anid.length, dorados: dorados.slice(0, 8), nDorados: dorados.length, rayas: rayas.slice(0, 6) } });

@@ -4,8 +4,8 @@
    - ningún SVG gigante: ninguno pasa de 420 px de lado (salvo la cancha del partido, que es un canvas);
    - nada diminuto: los textos visibles miden al menos 10 px (en la compu, el texto base de los botones y menús 13 px o más);
    - nada se sale: sin scroll horizontal y ningún elemento por fuera de la pantalla;
-   - en la compu (1280 o más): el contenido del inicio centrado con ancho máximo de ~1100 px, los 4 modos en una fila y
-     el ícono de la portada a la derecha del texto.
+   - en la compu (1280 o más): el contenido del inicio centrado con ancho máximo de ~1480 px y los mosaicos en 2
+     columnas (13.0: grilla 2×3 como FIFA 15), título grande y botones de 36 px o más.
    Capturas: tests/out/pantalla-<ancho>-<nombre>.png.   Uso: node tests/escritorio.mjs <url>                        */
 import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -55,7 +55,9 @@ for (const vp of ANCHOS) { const [w] = vp, R = out.pantallas[w] = {};
     for (const m of ['carrera', 'torneos', 'online', 'federacion']) { await pg.evaluate(m => { MCInicio.modo(m); window.scrollTo(0, 0) }, m); await pg.waitForTimeout(250); R['inicio-' + m] = await revisar(pg, w, '#miH'); await cap(pg, w, 'inicio-' + m) }
     if (w >= 1280) R.inicioEscritorio = await pg.evaluate(() => { const w = document.querySelector('#miH .w').getBoundingClientRect(), md = [...document.querySelectorAll('#miH .md')].map(x => x.getBoundingClientRect()), arte = document.querySelectorAll('#miH .hero .arte, #miH .hero img').length,   // Etapa B: portada sin arte
       txt = document.querySelector('#miH .txt').getBoundingClientRect(), h1 = parseFloat(getComputedStyle(document.querySelector('#miH .txt h1')).fontSize), bt = document.querySelector('#miH .bts button').getBoundingClientRect();
-      return { ancho: Math.round(w.width), modosEnFila: new Set(md.map(r => Math.round(r.top))).size === 1, sinArte: arte === 0, h1, alturaBoton: Math.round(bt.height) } });
+      /* 13.0 (estadio): mosaicos de 2 columnas × 3 filas que llenan la pantalla (como FIFA 15), centrados */
+      const cols = new Set([...document.querySelectorAll('#miH .grid>.fx-tile')].map(r => Math.round(r.getBoundingClientRect().left))).size, centro = Math.abs((w.left + w.right) / 2 - innerWidth / 2);
+      return { ancho: Math.round(w.width), cols, centro: Math.round(centro), sinArte: arte === 0, h1, alturaBoton: Math.round(bt.height) } });
     /* cuenta (sin sesión: iniciar sesión) y torneos personalizados */
     await pg.evaluate(() => MCCuenta.abrir('login')); await pg.waitForTimeout(300); R.cuenta = await revisar(pg, w, '#mcCta'); await cap(pg, w, 'cuenta'); await pg.evaluate(() => MCCuenta.cerrar());
     await pg.evaluate(() => { MCInicio.modo('torneos'); MCInicio.cargar() }); await pg.waitForTimeout(400); R.torneos = await revisar(pg, w, '#mcTor'); await cap(pg, w, 'torneos');
@@ -82,7 +84,7 @@ for (const vp of ANCHOS) { const [w] = vp, R = out.pantallas[w] = {};
     ok(!r.gig.length, `${w} px · ${n}: SVG gigantes ${r.gig.join(', ')}`);
     ok(!r.chico.length, `${w} px · ${n}: texto diminuto (${r.nChico}) ${r.chico.join(', ')}`);
     ok(!r.fuera.length && !r.scrollX, `${w} px · ${n}: se sale de la pantalla ${r.fuera.join(', ')}${r.scrollX ? ' (scroll horizontal)' : ''}`) }
-  if (R.inicioEscritorio) { const e = R.inicioEscritorio; ok(e.ancho <= 1110 && e.modosEnFila && e.sinArte && e.h1 >= 28 && e.alturaBoton >= 48, `${w} px · inicio de escritorio: ${JSON.stringify(e)}`) }
+  if (R.inicioEscritorio) { const e = R.inicioEscritorio; ok(e.ancho <= 1480 && e.cols === 2 && e.centro <= 2 && e.sinArte && e.h1 >= 28 && e.alturaBoton >= 36, `${w} px · inicio de escritorio: ${JSON.stringify(e)}`) }
   ok(R.partido && R.partido.entra, `${w} px · la cancha del partido no entra en la pantalla: ${JSON.stringify(R.partido)}`)
 }
 await browser.close();

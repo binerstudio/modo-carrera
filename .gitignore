@@ -46,3 +46,5 @@ tests/out/federacion.json
 tests/out/logo/
 tests/out/resultado.json
 tests/out/ascensos/
+tests/out/fifa/
+tests/out/fifa.json

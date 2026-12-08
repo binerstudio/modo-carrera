@@ -39,7 +39,7 @@ const A = out.A = { modos: {}, ligas: {}, nav: {} };
 const TIT = { carrera: /Modo Carrera/i, torneos: /Torneos personalizados/i, online: /Carrera online/i, federacion: /Modo Federación/i };   // Etapa B: portada limpia, títulos cortos
 for (const k of ['carrera', 'torneos', 'online', 'federacion']) {
   await casa(); await page.click(`#miH .md.${k}`); marca('.md.' + k); await page.waitForTimeout(200);
-  const h = await page.evaluate(() => ({ cls: document.querySelector('#miH .hero').className, h1: document.querySelector('#miH h1').textContent, sel: document.querySelector('#miH .md.sel').className, arte: document.querySelectorAll('#miH .hero .arte, #miH .hero img, #miH .hero svg linearGradient').length }));   // Etapa B: sin logos ni íconos grandes en la portada
+  const h = await page.evaluate(() => ({ cls: document.querySelector('#miH .hero').className, h1: document.querySelector('#miH h1').textContent, sel: document.querySelector('#miH .md.sel').className, arte: document.querySelectorAll('#miH .hero img').length }));   // Etapa B: sin logos ni íconos grandes en la portada
   const r = A.modos[k] = { portada: h.cls.includes(k) && TIT[k].test(h.h1) && h.sel.includes(k) && h.arte === 0 };
   ok(r.portada, `A: el modo ${k} no cambió la portada: ${JSON.stringify(h)}`);
   for (const b of ['b1', 'b2']) {
@@ -67,27 +67,41 @@ await page.screenshot({ path: 'tests/out/rediseno-cel-inicio-carrera.png' });
 await page.click('#miH .cfg'); marca('.cfg'); A.engranaje = await page.evaluate(() => (document.getElementById('mcCta') || {}).className || ''); ok(A.engranaje === 'cv-ajustes', 'A: el engranaje no abrió Ajustes: ' + A.engranaje); await page.evaluate(() => MCCuenta.cerrar()); await casa();
 await page.click('#miH .logo'); marca('.logo'); A.logo = await activa(); ok(A.logo === 'home', 'A: el logo no lleva al inicio');
 /* ligas */
-const ligas = await page.$$eval('#miH .lc', L => L.length); A.ligas.n = ligas;
-for (let i = 0; i < ligas; i++) { await casa(); const nom = await page.$eval(`#miH .lc >> nth=${i}`, b => b.querySelector('b').textContent); await page.click(`#miH .lc >> nth=${i}`); marca('.lc');
+/* 13.0 (estadio): ligas, "Ver todas" y "Mis títulos" están en la pestaña JUGAR del inicio */
+await casa(); await page.evaluate(() => MCInicio.tab('jugar')); const ligas = await page.$$eval('#miH .lc', L => L.length); A.ligas.n = ligas; ok(ligas >= 7, 'A: la pestaña JUGAR no muestra las ligas: ' + ligas);
+for (let i = 0; i < ligas; i++) { await casa(); await page.evaluate(() => MCInicio.tab('jugar')); const nom = await page.$eval(`#miH .lc >> nth=${i}`, b => b.querySelector('b').textContent); await page.click(`#miH .lc >> nth=${i}`); marca('.lc');
   const r = await page.evaluate(() => ({ p: (document.querySelector('.page.active') || {}).id, c: (document.getElementById('country') || {}).value, clubes: (document.getElementById('clubChoice') || {}).options ? document.getElementById('clubChoice').options.length : 0 }));
   A.ligas[nom] = r; ok(r.p === 'newcareer' && r.c && r.clubes > 3, `A: la liga ${nom} no abrió sus equipos: ${JSON.stringify(r)}`) }
-await casa(); await page.click('#miH .lh a'); marca('.lh a'); A.verTodas = await page.evaluate(() => ({ p: (document.querySelector('.page.active') || {}).id, buscador: !!document.getElementById('mc10Q') }));
+await casa(); await page.evaluate(() => MCInicio.tab('jugar')); await page.click('#miH .lh a'); marca('.lh a'); A.verTodas = await page.evaluate(() => ({ p: (document.querySelector('.page.active') || {}).id, buscador: !!document.getElementById('mc10Q') }));
 ok(A.verTodas.p === 'newcareer' && A.verTodas.buscador, 'A: "Ver todas" no abrió la lista con buscador');
 /* Etapa B: "Mis títulos" reemplaza a Competiciones internacionales y abre la vitrina */
-await casa(); await page.click('#miH .tit'); marca('.tit'); await page.waitForTimeout(200);
+await casa(); await page.evaluate(() => MCInicio.tab('jugar')); await page.click('#miH .tit'); marca('.tit'); await page.waitForTimeout(200);
 A.titulos = await page.evaluate(() => ({ abierta: !!document.getElementById('ebTit'), txt: (document.getElementById('ebTit') || {}).textContent || '' }));
 ok(A.titulos.abierta && /Mis títulos/.test(A.titulos.txt), 'A: "Mis títulos" no abrió la vitrina: ' + JSON.stringify(A.titulos).slice(0, 200));
 await page.click('#ebTit .ebHd button'); ok(!(await page.$('#ebTit')), 'A: la vitrina de títulos no cierra');
 /* barra de abajo sin carrera */
-for (const k of ['dashboard', 'm12cal', 'squad', 'market', 'm12comp']) { await casa(); await page.click(`nav.nav button[data-go="${k}"]`); await page.waitForTimeout(150); const t = await toast(), p = await activa();
+/* 13.0 (estadio): en el inicio la barra de pestañas de la carrera está oculta (se ve dentro de la carrera); se toca su botón igual */
+await page.evaluate(() => MCInicio.tab('inicio'));
+for (const k of ['dashboard', 'm12cal', 'squad', 'market', 'm12comp']) { await casa(); await page.evaluate(k => document.querySelector(`nav.nav [data-go="${k}"]`).click(), k); await page.waitForTimeout(150); const t = await toast(), p = await activa();
   A.nav[k] = { aviso: /Cargá o creá una partida/.test(t), pagina: p }; ok(A.nav[k].aviso && p === 'home', `A: el botón ${k} de abajo sin carrera no avisó: ${JSON.stringify(A.nav[k])}`) }
+/* 13.0 (estadio): botones nuevos del inicio — pestañas, gemas, notificaciones, escudo, Partido rápido y Próximo partido */
+await casa(); A.nuevos = {};
+for (const [i, k] of ['inicio', 'jugar', 'online', 'federacion', 'personalizar'].entries()) { await page.click(`#miH .fx-tabs button >> nth=${i}`); A.nuevos['tab-' + k] = await page.evaluate(() => MCInicio.tabActual()) === k; ok(A.nuevos['tab-' + k], `A: la pestaña ${k} del inicio no cambia`) }
+await page.evaluate(() => MCInicio.tab('personalizar')); A.nuevos.opciones = await page.$$eval('#miH .opc button', L => L.length); ok(A.nuevos.opciones >= 5, 'A: PERSONALIZAR sin opciones: ' + A.nuevos.opciones);
+await page.evaluate(() => MCInicio.tab('inicio'));
+await casa(); await page.click('#miH .st .gm'); marca('gm'); A.nuevos.gemas = await page.evaluate(() => !!document.getElementById('mdGemas')); ok(A.nuevos.gemas, 'A: las gemas no abren la tienda'); await page.evaluate(() => document.getElementById('mdGemas')?.remove());
+await casa(); await page.click('#miH .st .nt'); marca('nt'); A.nuevos.noti = { aviso: /Cargá o creá una partida/.test(await toast()), pagina: await activa() }; ok(A.nuevos.noti.aviso && A.nuevos.noti.pagina === 'home', 'A: notificaciones sin carrera no avisó: ' + JSON.stringify(A.nuevos.noti));
+await casa(); await page.click('#miH .st .esc'); marca('esc'); A.nuevos.escudo = await activa(); ok(A.nuevos.escudo === 'newcareer', 'A: el escudo sin club no lleva a elegir equipo: ' + A.nuevos.escudo);
+await casa(); await page.click('#miH .rap'); marca('rap'); A.nuevos.rapido = { aviso: /Cargá o creá una partida/.test(await toast()), pagina: await activa() }; ok(A.nuevos.rapido.aviso && A.nuevos.rapido.pagina === 'home', 'A: Partido rápido sin carrera no avisó: ' + JSON.stringify(A.nuevos.rapido));
+await casa(); await page.click('#miH .prx'); marca('prx'); A.nuevos.proximo = await activa(); ok(A.nuevos.proximo === 'saves', 'A: Próximo partido sin carrera no abre Cargar partida: ' + A.nuevos.proximo);
+await casa();
 /* ningún botón del inicio sin probar */
 const todos = await page.$$eval('#miH button, #miH a', L => L.map(b => b.className || b.tagName));
-const sinProbar = todos.filter(c => !['usr', 'cfg', 'logo', 'b1', 'b2', 'lc', 'tit', 'md'].some(x => c.split(' ').includes(x)) && c !== 'A');
+const sinProbar = todos.filter(c => !['usr', 'cfg', 'logo', 'b1', 'b2', 'lc', 'tit', 'md', 'gm', 'nt', 'esc', 'rap', 'prx', 'on'].some(x => c.split(' ').includes(x)) && c !== 'A' && c !== 'BUTTON');   /* 13.0: las pestañas (sin clase / 'on') se prueban arriba */
 A.botones = todos.length; ok(!sinProbar.length, 'A: botones del inicio sin probar: ' + sinProbar.join(','));
 /* con carrera la barra navega */
 await page.evaluate(() => { go('newcareer'); const c = document.getElementById('country'); c.value = 'Argentina'; fillClubs(); document.getElementById('clubChoice').value = 'River Plate'; document.getElementById('manager').value = 'Rediseño'; createCareer() });
-for (const [k, p] of [['dashboard', 'dashboard'], ['squad', 'squad'], ['market', 'market'], ['m12cal', 'league'], ['m12comp', 'league']]) { await casa(); await page.click(`nav.nav button[data-go="${k}"]`); await page.waitForTimeout(200);
+for (const [k, p] of [['dashboard', 'dashboard'], ['squad', 'squad'], ['market', 'market'], ['m12cal', 'league'], ['m12comp', 'league']]) { await casa(); await page.evaluate(k => document.querySelector(`nav.nav [data-go="${k}"]`).click(), k); await page.waitForTimeout(200);
   const a = await activa(); A.nav[k + 'ConCarrera'] = a; ok(a === p, `A: con carrera, ${k} no abrió ${p} (abrió ${a})`) }
 await casa(); await page.click('#miH .md.carrera'); A.continuar = await page.evaluate(() => !!document.querySelector('#miH .cont')); ok(A.continuar, 'A: con carrera no aparece "Continuar con ..."');
 await page.click('#miH .cont'); ok(await activa() === 'dashboard', 'A: "Continuar con..." no abre Mi Carrera');
@@ -216,34 +230,37 @@ await Q.ctx.close();
 const W = await nueva({ width: 1366, height: 900 });
 for (const k of ['carrera', 'torneos', 'online', 'federacion']) { await W.page.evaluate(k => MCInicio.modo(k), k); await W.page.waitForTimeout(250); await W.page.screenshot({ path: `tests/out/rediseno-pc-inicio-${k}.png` }) }
 await W.page.evaluate(() => MCTorneos.abrir({ nuevo: true })); await W.page.screenshot({ path: 'tests/out/rediseno-pc-asistente.png' });
-/* Etapa B: portada limpia (reemplaza la escala de la referencia 12.16.2). En un iPhone (390 × 664 visibles) se ven sin
-   scroll la portada con título, texto corto y botones, los 4 modos y las ligas; nada de logos grandes ni fotos; título
-   sobrio; botones con alto táctil; "Mis títulos" se alcanza con scroll sin quedar tapado por la barra. */
+/* 13.0 (estadio; reemplaza la escala de la Etapa B). En un iPhone (390 × 664 visibles): el mosaico del modo elegido se ve
+   entero sin scroll, con título sobrio y botones con alto táctil; sin fotos; mosaicos en 1 columna; el final no queda
+   tapado por la barra de ayuda. */
 out.escala = {}; const capsModo = {};
 for (const w of [390, 430]) { const E = await nueva({ width: w, height: Math.round(w * 664 / 390) }); const pedidos = [];
   E.page.on('request', r => pedidos.push(r.url()));
   for (const md of ['carrera', 'torneos', 'online', 'federacion']) {
     await E.page.evaluate(md => { MCInicio.modo(md); window.scrollTo(0, 0) }, md); await E.page.waitForTimeout(200);
     await E.page.screenshot({ path: `tests/out/rediseno-inicio-${w}-${md}.png` }); (capsModo[md] = capsModo[md] || {})[w] = `rediseno-inicio-${w}-${md}.png`;
+    /* 13.0 (estadio): mosaicos en 1 columna; el del modo elegido (más alto) se ve entero sin scroll, con título sobrio y
+       botones de alto táctil; nada de fotos; las ligas y "Mis títulos" están en la pestaña JUGAR */
     const m = await E.page.evaluate(() => { const r = s => { const e = document.querySelector(s); if (!e) return null; const b = e.getBoundingClientRect(); return { t: b.top, b: b.bottom, w: b.width, h: b.height } }; const fs = s => parseFloat(getComputedStyle(document.querySelector(s)).fontSize);
-      const lcs = [...document.querySelectorAll('#miH .lc')].map(e => e.getBoundingClientRect()), vis = lcs.reduce((s, b) => s + Math.max(0, Math.min(b.right, innerWidth) - Math.max(b.left, 0)) / b.width, 0);
-      const grandes = [...document.querySelectorAll('#miH svg, #miH img')].filter(e => { const b = e.getBoundingClientRect(); return !e.closest('.lc') && (b.height > 48 || (b.width > 48 && !e.closest('.mc-nom'))) }).length;   /* el nombre MODO CARRERA del encabezado (12.24.3) es un SVG de una línea de texto: cuenta solo si es alto */
-      return { hero: r('#miH .hero'), h1: fs('#miH h1'), p: fs('#miH .txt p'), b1: r('#miH .bts .b1'), b2: r('#miH .bts .b2'), mds: [...document.querySelectorAll('#miH .md')].map(e => e.getBoundingClientRect().bottom), tit: r('#miH .tit'), nav: r('nav.nav'), ligasVis: vis, grandes,
-        fotos: document.querySelectorAll('#miH .hero img').length, fondo: getComputedStyle(document.querySelector('#miH .hero')).backgroundImage } });
+      const tiles = [...document.querySelectorAll('#miH .grid>.fx-tile')].map(e => Math.round(e.getBoundingClientRect().height));
+      const res = { hero: r('#miH .hero'), h1: fs('#miH h1'), b1: r('#miH .bts .b1'), b2: r('#miH .bts .b2'), ayuda: r('#fxHelp'), alto: innerHeight, tiles, cols: new Set([...document.querySelectorAll('#miH .grid>.fx-tile')].map(e => Math.round(e.getBoundingClientRect().left))).size,
+        fotos: document.querySelectorAll('#miH .fx-tile img').length, fondo: getComputedStyle(document.querySelector('#miH .hero')).backgroundImage };
+      MCInicio.tab('jugar'); res.ligas = document.querySelectorAll('#miH .lc').length; res.tit = !!document.querySelector('#miH .tit'); MCInicio.tab('inicio'); window.scrollTo(0, 0); return res });
     const mal = [];
-    if (m.fotos || /url\(/.test(m.fondo)) mal.push('la portada tiene fotos');
-    if (m.grandes) mal.push(m.grandes + ' íconos o logos grandes');
+    if (m.fotos || /url\(/.test(m.fondo)) mal.push('el mosaico tiene fotos');
+    if (m.cols !== 1) mal.push('los mosaicos no van en 1 columna');
+    if (m.hero.h < Math.max(...m.tiles)) mal.push('el mosaico elegido no es el más alto');
+    if (m.hero.t < 0 || m.hero.b > (m.ayuda ? m.ayuda.t : m.alto)) mal.push('el mosaico elegido no se ve entero sin scroll');
     if (m.h1 < 20 || m.h1 > 34) mal.push('título de ' + m.h1 + ' px');
     if (m.b1.h < 44 || m.b2.h < 44) mal.push('botones bajos: ' + Math.round(m.b1.h) + '/' + Math.round(m.b2.h));
-    if (Math.max(...m.mds) > m.nav.t) mal.push('los 4 modos no se ven sin scroll');
-    if (m.ligasVis < 3) mal.push('se ven ' + m.ligasVis.toFixed(1) + ' ligas');
+    if (m.ligas < 7) mal.push('JUGAR muestra ' + m.ligas + ' ligas');
     if (!m.tit) mal.push('falta "Mis títulos"');
-    (out.escala[w] = out.escala[w] || {})[md] = { mal, hero: Math.round(m.hero.h), h1: m.h1, ligas: +m.ligasVis.toFixed(1), barra: Math.round(m.nav.t) };
+    (out.escala[w] = out.escala[w] || {})[md] = { mal, hero: Math.round(m.hero.h), h1: m.h1, ligas: m.ligas };
     ok(!mal.length, `D: inicio ${md} en ${w} px: ${mal.join(' · ')}`) }
-  /* el contenido no queda tapado por la barra */
+  /* el final del inicio no queda tapado por la barra de ayuda de abajo */
   await E.page.mouse.wheel(0, 5000); await E.page.waitForTimeout(300);
-  const tapa = await E.page.evaluate(() => Math.round(document.querySelector('nav.nav').getBoundingClientRect().top - document.querySelector('#miH .tit').getBoundingClientRect().bottom));
-  ok(tapa >= 6, `D: en ${w} px la barra tapa el final del inicio (${tapa})`); out.escala[w].tapa = tapa;
+  const tapa = await E.page.evaluate(() => { const t = [...document.querySelectorAll('#miH .grid>.fx-tile')].pop(); return Math.round(document.getElementById('fxHelp').getBoundingClientRect().top - t.getBoundingClientRect().bottom) });
+  ok(tapa >= 6, `D: en ${w} px la barra de ayuda tapa el final del inicio (${tapa})`); out.escala[w].tapa = tapa;
   const recortes = pedidos.filter(u => /assets\/inicio\/(carrera|torneos|online|federacion|internacionales|torlista|asistente|tarjeta)\.webp/.test(u)); ok(!recortes.length, 'D: se siguen pidiendo recortes de las capturas: ' + recortes.join(' '));
   await E.ctx.close() }
 { const cp = await (await browser.newContext({ viewport: { width: 1260, height: 760 } })).newPage(); const ref = { carrera: '01-inicio-carrera.jpg', torneos: '02-inicio-torneos.jpg', online: '03-inicio-online.jpg', federacion: '04-inicio-federacion.jpg' };
@@ -251,7 +268,7 @@ for (const w of [390, 430]) { const E = await nueva({ width: w, height: Math.rou
     await cp.setContent(`<body style="margin:0;background:#111;display:flex;gap:10px;padding:10px;font:14px sans-serif;color:#fff;align-items:flex-start"><div><div>Referencia · ${ref[md]}</div><img src="data:image/jpeg;base64,${a}" style="width:393px"></div><div><div>Juego · 390 px</div><img src="data:image/png;base64,${b}" style="width:390px"></div><div><div>Juego · 430 px</div><img src="data:image/png;base64,${c}" style="width:430px"></div></body>`);
     await cp.waitForTimeout(150); await cp.screenshot({ path: `tests/out/comparar-inicio-${md}-390-430.png`, fullPage: true }) } }
 /* ancho: en el celular nada se sale de la pantalla */
-out.desborde = await page.evaluate(() => { go('home'); const w = document.documentElement.clientWidth; return [...document.querySelectorAll('#miH *')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.right > w + 1 && !e.closest('.lr') && !e.closest('.hero .fondo, .hero .arte') }).length + (document.documentElement.scrollWidth > w + 1 ? 1000 : 0) });   // las luces y el brillo de la portada salen del borde pero la portada los recorta (overflow hidden); +1000 si hubiera scroll horizontal
+out.desborde = await page.evaluate(() => { go('home'); const w = document.documentElement.clientWidth; return [...document.querySelectorAll('#miH *')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.right > w + 1 && !e.closest('.lr, .fx-tabs') && !e.closest('.hero .fondo, .hero .arte') }).length + (document.documentElement.scrollWidth > w + 1 ? 1000 : 0) });   // las luces y el brillo de la portada salen del borde pero la portada los recorta (overflow hidden); 13.0: las pestañas del inicio son una fila deslizable (scroll propio); +1000 si hubiera scroll horizontal
 ok(!out.desborde, `D: hay ${out.desborde} elementos del inicio que se salen del ancho del celular`);
 /* comparación lado a lado: referencia | juego */
 const ref = readdirSync('tests/referencias').filter(n => /^\d\d-.*\.jpg$/.test(n)).sort();

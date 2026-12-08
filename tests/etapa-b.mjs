@@ -1,5 +1,5 @@
 /* MODO CARRERA · ETAPA B (12.21) · diseño profesional y minimalista
-   1) Inicio limpio: título, texto corto y botones; sin logos ni íconos grandes ni fotos; "Mis títulos" en lugar de
+   1) Inicio (13.0: mosaicos con su dibujo, sin fotos ni curvas): título, texto corto y botones; "Mis títulos" en lugar de
       Competiciones internacionales.
    2) Mis títulos: con una temporada jugada de verdad, la vitrina muestra exactamente los títulos guardados en la carrera
       (copa, temporada, club y cantidad), más los de torneos personalizados y los online guardados.
@@ -12,7 +12,7 @@
    8) Modo claro propio (sin invertir colores): fondo claro, tarjetas blancas, texto oscuro; el partido 2D se ve en
       los dos modos.
    + En todas las pantallas (celular y compu, oscuro y claro): 0 errores de JS, nada se sale del ancho, una sola fila
-     de pestañas, dorado solo en la acción principal y sin rayas amarillas decorativas. Capturas en
+     de pestañas, ningún dorado que no sea el acento #F2C230 fuera de la acción principal y sin rayas amarillas decorativas. Capturas en
      tests/out/etapa-b/ (el CI las sube a la rama capturas-ci).
    + Carrera guardada antes de la 12.21 (sin datos de seguimiento) se abre y sus pantallas nuevas funcionan.
    Uso: node tests/etapa-b.mjs <url>                                                                              */
@@ -39,6 +39,9 @@ const revisar = pg => pg.evaluate(() => {
   const W = document.documentElement.clientWidth, vis = e => { const r = e.getBoundingClientRect(); if (!r.width || !r.height) return false; const c = getComputedStyle(e); return c.visibility !== 'hidden' && c.display !== 'none' && +c.opacity > .05 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < W };
   const rgb = s => { const m = String(s).match(/rgba?\(([^)]+)\)/); if (!m) return null; const v = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return { r: v[0] / 255, g: v[1] / 255, b: v[2] / 255, a: v.length > 3 ? v[3] : 1 } };
   const oro = s => { const c = rgb(s); if (!c || c.a < .5) return false; const mx = Math.max(c.r, c.g, c.b), mn = Math.min(c.r, c.g, c.b), k = mx - mn, l = (mx + mn) / 2; if (k < .3 || l < .32 || l > .9) return false; let h = mx === c.r ? ((c.g - c.b) / k) % 6 : mx === c.g ? (c.b - c.r) / k + 2 : (c.r - c.g) / k + 4; h *= 60; if (h < 0) h += 360; return h >= 30 && h <= 56 };
+  /* 13.0 (estadio): el amarillo #F2C230 es el acento único (pestaña activa, AVANZAR, puntos del carrusel, estado elegido);
+     lo que no puede haber es otro dorado (degradés de oro, ocres) fuera de la acción principal */
+  const acento = s => { const c = rgb(s); return !!c && Math.abs(c.r * 255 - 242) <= 8 && Math.abs(c.g * 255 - 194) <= 8 && Math.abs(c.b * 255 - 48) <= 10 }, oroOtro = s => oro(s) && !acento(s);
   const raiz = [...document.querySelectorAll('.ebPan,#mcCta,#mcTor,#mcOn,#miPanel')].filter(vis).pop() || document.querySelector('.page.active') || document.body;
   const todos = [...raiz.querySelectorAll('*')].filter(vis);
   /* desborde horizontal (los carruseles con scroll propio no cuentan) */
@@ -53,7 +56,7 @@ const revisar = pg => pg.evaluate(() => {
   /* dorado: elementos con fondo o borde dorado (no la acción principal) */
   const PRI = '#miH .bts .b2, .eb-pri, #m12N .send, .ng, .m12-cta, #m12NC .go1, .x-actions .gold, #mcCta .cpri, .gold, .btn.primary, #mcTor .sig, #mcTor .pri, [data-pri]';
   const dorados = todos.filter(e => { const c = getComputedStyle(e); if (e.closest(PRI)) return false; if (e.closest('canvas,svg,.badge-wrap,.club-badge,.m12-av,.flag,img')) return false;
-    return oro(c.backgroundColor) || /gradient/.test(c.backgroundImage) && (c.backgroundImage.match(/rgba?\([^)]+\)/g) || []).some(oro) }).map(e => e.tagName + '.' + (typeof e.className === 'string' ? e.className.split(' ').slice(0, 2).join('.') : ''));
+    return oroOtro(c.backgroundColor) || /gradient/.test(c.backgroundImage) && (c.backgroundImage.match(/rgba?\([^)]+\)/g) || []).some(oroOtro) }).map(e => e.tagName + '.' + (typeof e.className === 'string' ? e.className.split(' ').slice(0, 2).join('.') : ''));
   const rayas = todos.filter(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); if (e.closest(PRI)) return false;
     const fina = (r.height <= 4 && r.width >= 24) || (r.width <= 4 && r.height >= 24); if (fina && oro(c.backgroundColor)) return true;
     return ['Top', 'Bottom', 'Left', 'Right'].some(s => parseFloat(c['border' + s + 'Width']) >= 1 && oro(c['border' + s + 'Color'])) && !e.matches('button,a,input,select,[role=tab]') }).map(e => e.tagName + '.' + (typeof e.className === 'string' ? e.className.split(' ')[0] : ''));
@@ -107,7 +110,7 @@ async function recorrido(w, h, modo) {
   }
   /* modo claro propio: fondo claro, tarjetas blancas, texto oscuro; modo oscuro: fondo oscuro */
   const col = await page.evaluate(() => { const lum = s => { const m = String(s).match(/rgba?\(([^)]+)\)/); if (!m) return null; const v = m[1].split(/[ ,]+/).map(Number); return (0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]) / 255 };
-    MCCuenta.cerrar && MCCuenta.cerrar(); go('dashboard'); const card = document.querySelector('#m12Club .pn') || document.querySelector('.page.active .pn');
+    MCCuenta.cerrar && MCCuenta.cerrar(); go('dashboard'); const card = document.querySelector('#fxHub .fx-panel.mail') || document.querySelector('#m12Club .pn') || document.querySelector('.page.active .pn');   /* 13.0: la central es #fxHub */
     return { claro: document.documentElement.classList.contains('mc-claro'), fondo: lum(getComputedStyle(document.body).backgroundColor), tarjeta: card ? lum(getComputedStyle(card).backgroundColor) : null, texto: lum(getComputedStyle(document.querySelector('#m12Club h1') || document.body).color), tema: (document.querySelector('meta[name=theme-color]') || {}).content } });
   r.colores = col;
   if (modo === 'claro') ok(col.claro && col.fondo > .85 && col.tarjeta > .9 && col.texto < .35, `${w}/claro: la paleta clara no está bien (${JSON.stringify(col)})`);
@@ -119,12 +122,17 @@ async function recorrido(w, h, modo) {
 {
   const { ctx, page } = await nueva({ width: 390, height: 844 }, 'oscuro');
   /* 1) inicio */
-  out.inicio = await page.evaluate(() => { go('home'); const hero = document.querySelector('#miH .hero');
-    return { h1: (hero.querySelector('h1') || {}).textContent, p: (hero.querySelector('p') || {}).textContent || '', botones: hero.querySelectorAll('.bts button').length,
-      grandes: [...document.querySelectorAll('#miH svg, #miH img')].filter(e => { const b = e.getBoundingClientRect(); return !e.closest('.lc') && (b.height > 48 || (b.width > 48 && !e.closest('.mc-nom'))) }).length,   /* el nombre MODO CARRERA (12.24.3) es un SVG de una línea de texto: cuenta solo si es alto */ arte: document.querySelectorAll('#miH .arte, #miH .hero img').length,
-      intl: !!document.querySelector('#miH .intl'), tit: (document.querySelector('#miH .tit') || {}).textContent || '', curvas: document.querySelectorAll('#miH path[stroke*="#f"], #miH .curva, #miH .onda').length } });
-  ok(out.inicio.h1 && out.inicio.p.length <= 60 && out.inicio.botones === 2, '1: la portada no es título + texto corto + 2 botones: ' + JSON.stringify(out.inicio));
-  ok(!out.inicio.grandes && !out.inicio.arte, '1: la portada tiene logos o íconos grandes: ' + JSON.stringify(out.inicio));
+  /* 13.0 (estadio): el inicio es la grilla de mosaicos de FIFA 15 (pestañas INICIO/JUGAR/...): cada mosaico lleva su
+     dibujo del juego a la derecha (SVG propio: trofeo, pizarra, camiseta...); lo que sigue prohibido son las fotos y las
+     curvas decorativas. "Mis títulos" (en lugar de Competiciones internacionales) está en la pestaña JUGAR. */
+  out.inicio = await page.evaluate(() => { go('home'); MCInicio.tab('inicio'); const hero = document.querySelector('#miH .hero');
+    const r = { h1: (hero.querySelector('h1') || {}).textContent, p: (hero.querySelector('p') || {}).textContent || '', botones: hero.querySelectorAll('.bts button').length,
+      mosaicos: document.querySelectorAll('#miH .fx-tile').length, conDibujo: document.querySelectorAll('#miH .fx-tile .fx-art svg').length,
+      fotos: [...document.querySelectorAll('#miH img')].filter(e => !e.closest('.lc,.badge-wrap,.club-badge,.esc,.flag')).length,
+      curvas: [...document.querySelectorAll('#miH path[stroke*="#f"], #miH .curva, #miH .onda')].filter(e => !e.closest('.fx-art,.logo,.mc-sim,.mc-nom')).length };
+    MCInicio.tab('jugar'); r.intl = !!document.querySelector('#miH .intl'); r.tit = (document.querySelector('#miH .tit') || {}).textContent || ''; MCInicio.tab('inicio'); return r });
+  ok(out.inicio.h1 && out.inicio.p.length <= 60 && out.inicio.botones === 2, '1: el mosaico elegido no es título + texto corto + 2 botones: ' + JSON.stringify(out.inicio));
+  ok(out.inicio.mosaicos === 6 && out.inicio.conDibujo >= 5 && !out.inicio.fotos && !out.inicio.curvas, '1: los mosaicos del inicio no tienen su dibujo, o hay fotos o curvas decorativas: ' + JSON.stringify(out.inicio));
   ok(!out.inicio.intl && /Mis títulos/.test(out.inicio.tit), '1: "Mis títulos" no reemplazó a Competiciones internacionales');
 
   /* 3) elegir equipo: buscador y filtros */
@@ -229,7 +237,7 @@ ok(!errores.length, 'Errores de JS: ' + errores.slice(0, 5).join(' | '));
 writeFileSync('tests/out/etapa-b.json', JSON.stringify({ fallas, ...out }, null, 1));
 await browser.close();
 console.log(fallas.length ? 'ETAPA B · FALLAS:\n- ' + fallas.join('\n- ') : 'ETAPA B · OK');
-console.log(`1) inicio "${out.inicio.h1}" · 2 botones · sin arte · Mis títulos ✓`);
+console.log(`1) inicio "${out.inicio.h1}" · 2 botones · ${out.inicio.mosaicos} mosaicos con dibujo · sin fotos · Mis títulos ✓`);
 console.log(`2) títulos: vitrina ${out.titulos.total} = carrera ${out.titulos.esperados} (temporada ${out.titulos.temporada}, liga: ${out.titulos.liga}) · torneos ${out.titulosOtros.copa ? '✓' : '✗'} · online ${out.titulosOtros.online ? '✓' : '✗'}`);
 console.log(`3) elegir: "boca" → ${out.elegir.busca} · ${out.elegir.ligaElegida} → ${out.elegir.enLiga} equipos · región ${out.elegir.regionElegida} → ${out.elegir.ligasRegion} ligas`);
 console.log(`4) ficha: ${out.ficha.tabs.join(' / ')}`);

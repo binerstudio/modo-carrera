@@ -56,12 +56,19 @@ function oscuro(c, rol, ctx) {
     /* fondo dorado: una raya decorativa desaparece; un tinte queda como tinte neutro; un estado elegido, neutro claro */
     if (ctx.raya) return out(0, 0, 0, 0);
     if (a < .4) return out(255, 255, 255, Math.min(.1, a * .6));
-    return out(NEUTRO_SEL[0], NEUTRO_SEL[1], NEUTRO_SEL[2], a);
+    /* 13.0 (estadio): el estado elegido va en el amarillo de acento, como la pestaña activa */
+    return out(242, 194, 48, a);
   }
   /* velos azules semitransparentes (paneles teñidos) → velo neutro */
   if (h >= 195 && h <= 245 && k > .2 && a < .5 && !ctx.pri) { if (rol === 'bg') return out(255, 255, 255, Math.min(.05, a * .18)); if (rol === 'brd') return out(255, 255, 255, Math.min(.1, a * .25 + .03)) }
-  /* azul marino → pizarra (menos saturado), tanto fondos como bordes oscuros */
-  if (l < .34 && k > .06 && (rol === 'bg' || rol === 'brd' || rol === 'var')) return fromHsl(h, s * .38, l * .96, a);
+  /* 13.0 (estadio): bordes azules (selectores, recuadros) → línea clara neutra: el único acento es el amarillo */
+  if (rol === 'brd' && h >= 195 && h <= 245 && k > .2 && !ctx.pri) return out(245, 245, 240, Math.min(.24, a * .3 + .08));
+  /* 13.0 (estadio): azul marino, pizarra y grises oscuros → verde muy oscuro; los paneles opacos quedan
+     semitransparentes (dejan ver el estadio de fondo, como los paneles de css/fifa.css) */
+  if (l < .34 && (rol === 'bg' || rol === 'brd' || rol === 'var')) {
+    if (rol === 'brd') return fromHsl(158, .32, Math.min(.4, l * .9 + .08), a);
+    return fromHsl(160, .55, Math.min(.3, .065 + l * .62), a > .9 && rol === 'bg' && !ctx.fijo ? .86 : a);
+  }
   return null;
 }
 /* ---------- claro ---------- */
@@ -129,6 +136,19 @@ function tipografia(st) {
   /* "font: italic 900 … var(--f)": con var() el navegador no separa las partes, se corrige el texto del atajo */
   const f = st.getPropertyValue('font'); if (f && /var\(/.test(f) && /\b(italic|oblique|800|900)\b/.test(f)) st.setProperty('font', f.replace(/\b(italic|oblique)\s+/g, '').replace(/\b(800|900)\b/, '700'), st.getPropertyPriority('font'));
 }
+/* 13.0 (estadio): esquinas casi rectas en toda la app (2-4 px). Los círculos (50%) y lo muy chico quedan igual. */
+const RAD = ['border-radius', 'border-top-left-radius', 'border-top-right-radius', 'border-bottom-left-radius', 'border-bottom-right-radius'];
+const HECHO_R = new WeakSet();
+function esquinas(st) {
+  if (HECHO_R.has(st)) return; HECHO_R.add(st);
+  /* un cuadrado con radio de la mitad o más es un círculo (avatar, punto, botón redondo): queda igual */
+  const w = parseFloat(st.getPropertyValue('width')), h = parseFloat(st.getPropertyValue('height')), r0 = parseFloat(st.getPropertyValue('border-radius'));
+  if (w && h && Math.abs(w - h) < 1 && r0 >= w / 2 - 1) return;
+  RAD.forEach(n => { const v = st.getPropertyValue(n); if (!v || /%/.test(v)) return;
+    const r = v.replace(/(\d*\.?\d+)(px|em|rem)/g, (m, x, u) => { const px = parseFloat(x) * (u === 'px' ? 1 : 16); return px > 4 ? '3px' : m });
+    if (r !== v) st.setProperty(n, r, st.getPropertyPriority(n)) });
+}
+function esquinasHoja(list) { for (const r of list) { try { if (r.style && r.selectorText != null && !/fx-|#fxHub|#fxPrev|#fxAli|#fxNews|\.m2d|canvas/.test(r.selectorText)) esquinas(r.style); if (r.cssRules && r.cssRules.length) esquinasHoja(r.cssRules) } catch (e) { } } }
 /* atajos con var() (background, border…): sus partes quedan vacías, así que se mapea el atajo entero */
 const ATAJOS = { background: 'background-image', border: 'border-top-color', 'border-top': 'border-top-color', 'border-right': 'border-right-color', 'border-bottom': 'border-bottom-color', 'border-left': 'border-left-color', 'border-color': 'border-top-color', outline: 'outline-color' };
 /* ---------- reglas (en su lugar) ---------- */
@@ -157,7 +177,7 @@ function reglas(list) { for (const r of list) { try {
   else if (r.style && r.keyText != null) estilo(r.style, '');
   if (r.cssRules && r.cssRules.length) reglas(r.cssRules) } catch (e) { } } }
 const propia = sh => { const n = sh.ownerNode; return n && n.dataset && n.dataset.tema === 'fijo' };
-function hojas() { for (const sh of document.styleSheets) { if (propia(sh)) continue; try { reglas(sh.cssRules); HECHO.add(sh) } catch (e) { } } }
+function hojas() { for (const sh of document.styleSheets) { try { esquinasHoja(sh.cssRules) } catch (e) { } if (propia(sh)) continue; try { reglas(sh.cssRules); HECHO.add(sh) } catch (e) { } } }
 
 /* ---------- estilos en línea ---------- */
 const ULT = new WeakMap(); let ocupado = false;
@@ -178,7 +198,7 @@ function todosEnLinea(raiz) { if (raiz.nodeType !== 1) return; if (raiz.hasAttri
 function aplicar() {
   const m = H.classList.contains('mc-claro') ? 'c' : 'o'; const cambio = m !== MODO; MODO = m;
   ocupado = true; try { hojas(); todosEnLinea(document.body || H) } finally { try { OBS.takeRecords() } catch (e) { } ocupado = false }
-  try { const mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.setAttribute('content', m === 'c' ? '#f3f5f8' : '#0e1116') } catch (e) { }
+  try { const mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.setAttribute('content', m === 'c' ? '#e8f0eb' : '#0A1F18') } catch (e) { }
   H.style.colorScheme = m === 'c' ? 'light' : 'dark';
   return cambio;
 }

@@ -142,8 +142,8 @@ for (const [vp, modo] of [[[390, 844], 'oscuro'], [[390, 844], 'claro'], [[1366,
   await pg.evaluate(() => { try { MCLigas.cerrar() } catch (e) { } });
   await crear(pg); await pg.waitForTimeout(800);
   for (let i = 0; i < 6; i++) { await pg.evaluate(() => { try { MCSorteoVer.cerrar() } catch (e) { } }); await pg.waitForTimeout(250) }   // el sorteo de la copa se abre solo al crear la carrera
-  // encabezado de la carrera: en la compu el logo va arriba del menú lateral; en el celular la barra superior es la del club
-  await pantalla(pg, 'carrera', vp, modo, () => go('dashboard'), vp[0] < 1024 ? 'body' : 'nav', vp[0] >= 1024);
+  // encabezado de la carrera: en la compu el logo va arriba a la izquierda de la barra de estado (13.0: estadio); en el celular la barra superior es la del club
+  await pantalla(pg, 'carrera', vp, modo, () => go('dashboard'), vp[0] < 1024 ? 'body' : 'body>header', vp[0] >= 1024);
   ctx.close().catch(() => null);
 }
 /* torneo abierto (encabezado del torneo) */
@@ -158,8 +158,9 @@ for (const [vp, modo] of [[[390, 844], 'oscuro'], [[390, 844], 'claro'], [[1366,
 
 /* ---------- 5) colores de la app sin cambios ---------- */
 // los fondos de la app de antes del logo nuevo (12.24.1): oscuro rgb(14, 17, 22), claro rgb(243, 245, 248)
-ok(fondos['390/oscuro'] === 'rgb(14, 17, 22)' && fondos['390/claro'] === 'rgb(243, 245, 248)' && fondos['1366/oscuro'] === 'rgb(14, 17, 22)' && fondos['1366/claro'] === 'rgb(243, 245, 248)',
-  `5) el fondo de la app es el mismo que antes del logo (oscuro ${fondos['390/oscuro']}, claro ${fondos['390/claro']}); solo cambió la marca`);
+/* 13.0 (estadio): el fondo base pasó al verde de la marca (#0A1F18 en oscuro, #E8F0EB en claro), con el estadio encima */
+ok(fondos['390/oscuro'] === 'rgb(10, 31, 24)' && fondos['390/claro'] === 'rgb(232, 240, 235)' && fondos['1366/oscuro'] === 'rgb(10, 31, 24)' && fondos['1366/claro'] === 'rgb(232, 240, 235)',
+  `5) el fondo base de la app es el verde de la marca (oscuro ${fondos['390/oscuro']}, claro ${fondos['390/claro']})`);
 { const css = readFileSync('css/marca.css', 'utf8'); const vars = [...css.matchAll(/--([\w-]+)\s*:/g)].map(m => m[1]).filter(v => !/^mc-(sim|c|px)$/.test(v));
   ok(!vars.length, `5) css/marca.css solo define variables de la marca (--mc-sim, --mc-c)${vars.length ? ': también ' + vars : ''}`) }
 ok(!errores.length, `0 errores de JS${errores.length ? ': ' + errores.slice(0, 4).join(' | ') : ''}`);

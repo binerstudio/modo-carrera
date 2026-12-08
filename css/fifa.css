@@ -1,0 +1,294 @@
+/* ===== MODO CARRERA 13.0 · DISEÑO "ESTADIO" (base FIFA 15) · SISTEMA DE DISEÑO =====
+   Una sola hoja con las variables y los componentes de toda la app (data-tema="fijo": js/etapa-b/tema.js no la toca).
+   Componentes (y nada más):
+     .fx-panel   rectángulo verde muy oscuro semitransparente con desenfoque, esquinas de 3 px
+     .fx-tile    mosaico: título arriba a la izquierda, una línea de texto, imagen a la derecha fundida al panel,
+                 puntitos de carrusel abajo a la derecha
+     .fx-tabs    pestañas en MAYÚSCULA; la activa en amarillo con texto oscuro
+     .fx-tbl     tabla compacta (fila de tu equipo resaltada)
+     .fx-card    carta de jugador (media arriba a la derecha, barra de forma/cansancio abajo)
+     .fx-btn     botón (el principal, amarillo)
+     #fxHelp     barra inferior de ayuda (Volver / Guardar / Bandeja)
+   Colores: verde #0E3B2E, blanco #F5F5F0 y amarillo #F2C230 como único acento; rojo solo para alertas.
+   El modo claro usa los mismos componentes con paneles claros (como FIFA 16). */
+:root{
+ --fx-g:#0E3B2E;--fx-g2:#0A1F18;--fx-g3:#13503e;
+ --fx-pan:rgba(10,31,24,.86);--fx-pan2:rgba(14,59,46,.86);--fx-pan-h:rgba(20,74,58,.92);
+ --fx-w:#F5F5F0;--fx-tx2:rgba(245,245,240,.64);--fx-tx3:rgba(245,245,240,.42);
+ --fx-y:#F2C230;--fx-yt:#14140c;--fx-red:#E5484D;--fx-ok:#58c48a;--fx-mid:#e9a23b;
+ --fx-line:rgba(245,245,240,.10);--fx-line2:rgba(245,245,240,.18);
+ --fx-r:3px;--fx-gap:7px;
+ --fx-f:'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif;
+ --fx-top:56px;--fx-tabs:46px;--fx-help:40px;
+ /* las variables de la etapa B (casi todas las pantallas nuevas) pasan a la paleta del estadio */
+ --eb-bg:transparent;--eb-s1:var(--fx-pan);--eb-s2:rgba(20,74,58,.7);--eb-line:var(--fx-line);--eb-tx:var(--fx-w);--eb-tx2:var(--fx-tx2);--eb-acc:var(--fx-y);--eb-ok:var(--fx-ok);--eb-bad:var(--fx-red);--eb-r:3px;
+ --gold:var(--fx-y);--muted:var(--fx-tx2);--white:var(--fx-w)}
+html.mc-claro{
+ --fx-pan:rgba(246,248,245,.90);--fx-pan2:rgba(255,255,255,.92);--fx-pan-h:rgba(255,255,255,.98);
+ --fx-w:#10261f;--fx-tx2:rgba(16,38,31,.66);--fx-tx3:rgba(16,38,31,.45);--fx-line:rgba(14,59,46,.12);--fx-line2:rgba(14,59,46,.22);
+ --eb-bg:transparent;--eb-s1:var(--fx-pan);--eb-s2:rgba(14,59,46,.06);--eb-tx:#10261f;--eb-tx2:rgba(16,38,31,.66);--eb-line:var(--fx-line)}
+
+/* ---------- fondo fijo: estadio vacío desenfocado y oscurecido ---------- */
+html{background:#0A1F18}
+html.mc-claro{background:#cfe0d6}
+body.fx{background:#0A1F18!important;isolation:isolate}
+html.mc-claro body.fx{background:#e8f0eb!important}
+body.fx:before{content:"";position:fixed;inset:-2%;z-index:-2;pointer-events:none;background:url(../assets/fifa/estadio.svg) 50% 50%/cover no-repeat;filter:blur(3px) saturate(.9)}
+body.fx:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(6,18,14,.55) 0,rgba(6,18,14,.35) 40%,rgba(6,18,14,.62) 100%)}
+html.mc-claro body.fx:before{filter:blur(3px) saturate(.6) brightness(1.9)}
+html.mc-claro body.fx:after{background:linear-gradient(180deg,rgba(232,240,235,.70),rgba(232,240,235,.55) 45%,rgba(232,240,235,.78))}
+body.fx .x-bg,body.fx .m12-bg{display:none!important}
+body.fx main,body.fx .page,body.fx #home,body.fx #miH,body.fx #home>#miH{background:transparent!important}
+body.fx,body.fx main,body.fx .page{font-family:var(--fx-f)}
+
+/* ---------- componentes ---------- */
+.fx-panel{position:relative;background:var(--fx-pan);border:1px solid var(--fx-line);border-radius:var(--fx-r);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--fx-w);overflow:hidden}
+.fx-h{margin:0;font:700 26px/1 var(--fx-f);text-transform:uppercase;letter-spacing:.01em;color:var(--fx-w)}
+.fx-h2{margin:0;font:700 19px/1.05 var(--fx-f);text-transform:uppercase;color:var(--fx-w)}
+.fx-sub{margin:6px 0 0;font:500 13px/1.3 var(--fx-f);color:var(--fx-tx2)}
+.fx-mini{font:600 11px/1.2 var(--fx-f);letter-spacing:.06em;text-transform:uppercase;color:var(--fx-tx2)}
+.fx-dots{position:absolute;right:12px;bottom:10px;display:flex;gap:6px;z-index:2}
+.fx-dots i{width:7px;height:7px;border-radius:50%;background:var(--fx-tx3)}
+.fx-dots i.on{background:var(--fx-y)}
+.fx-tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;width:100%;text-align:left;cursor:pointer;padding:16px 18px;min-height:120px;font-family:var(--fx-f);color:var(--fx-w);transition:background .15s,box-shadow .15s}
+.fx-tile:hover,.fx-tile:focus-visible{background:var(--fx-pan-h);outline:0}
+.fx-tile .fx-art{position:absolute;right:0;top:0;bottom:0;width:52%;display:flex;align-items:center;justify-content:flex-end;padding-right:6%;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
+.fx-tile .fx-art>svg,.fx-tile .fx-art>img,#miH .fx-tile .fx-art>svg{height:80%!important;width:auto!important;max-width:100%;max-height:200px;object-fit:contain;flex:none}
+.fx-tile .fx-tx{position:relative;z-index:1;max-width:62%}
+.fx-tile.sel{box-shadow:inset 0 0 0 2px var(--fx-w)}
+.fx-tabs{display:flex;align-items:stretch;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.fx-tabs::-webkit-scrollbar{display:none}
+.fx-tabs>button,.fx-tabs>a{flex:none;display:flex;align-items:center;justify-content:center;padding:0 22px;height:34px;border:0;border-radius:var(--fx-r);background:transparent;color:var(--fx-w);font:600 18px/1 var(--fx-f);letter-spacing:.02em;text-transform:uppercase;cursor:pointer;white-space:nowrap;position:relative}
+.fx-tabs>button:hover{background:rgba(245,245,240,.08)}
+.fx-tabs>.on,.fx-tabs>[aria-selected=true]{background:var(--fx-y)!important;color:var(--fx-yt)!important}
+.fx-tabs .bd{position:absolute;top:-6px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--fx-red);color:#fff;font:700 11px/18px var(--fx-f);text-align:center}
+.fx-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:var(--fx-r);border:1px solid var(--fx-line2);background:rgba(245,245,240,.06);color:var(--fx-w);font:700 15px/1 var(--fx-f);text-transform:uppercase;letter-spacing:.03em;cursor:pointer}
+.fx-btn:hover{background:rgba(245,245,240,.12)}
+.fx-btn.pri{background:var(--fx-y);border-color:var(--fx-y);color:var(--fx-yt)}
+.fx-btn svg{width:18px;height:18px}
+.fx-key{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--fx-w);color:var(--fx-g2);font:700 12px/1 var(--fx-f);flex:none}
+.fx-tbl{width:100%;border-collapse:collapse;font:500 14px/1 var(--fx-f);color:var(--fx-w)}
+.fx-tbl th{font:600 12px/1 var(--fx-f);letter-spacing:.05em;color:var(--fx-tx2);text-align:right;padding:6px 8px;text-transform:uppercase}
+.fx-tbl td{padding:0 8px;height:31px;text-align:right;border-top:1px solid var(--fx-line)}
+.fx-tbl td.c,.fx-tbl th.c{text-align:left}
+.fx-tbl td.n{width:26px;text-align:center;color:var(--fx-tx2)}
+.fx-tbl tr.yo td{background:rgba(245,245,240,.16);font-weight:700}
+.fx-tbl .cl{display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+.fx-tbl .cl>span:first-child,.fx-tbl .cl .badge-wrap{flex:none}
+/* carta de jugador */
+.fx-card{position:relative;display:flex;flex-direction:column;align-items:center;width:64px;cursor:pointer;font-family:var(--fx-f);color:var(--fx-w);background:linear-gradient(180deg,rgba(245,245,240,.16),rgba(245,245,240,.05));border:1px solid var(--fx-line2);border-radius:var(--fx-r);padding:3px 3px 4px}
+.fx-card .ph{width:46px;height:46px;display:grid;place-items:center;overflow:hidden}
+.fx-card .ph img{width:100%;height:100%;object-fit:cover}
+.fx-card .ph svg{width:40px;height:40px}
+.fx-card .ov{position:absolute;top:2px;right:3px;font:700 14px/1 var(--fx-f);color:var(--fx-w)}
+.fx-card .po{position:absolute;top:2px;left:3px;font:600 9px/1 var(--fx-f);color:var(--fx-tx2)}
+.fx-card .nm{width:100%;margin-top:2px;font:700 10.5px/1.1 var(--fx-f);text-transform:uppercase;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx-card .br{width:86%;height:3px;margin-top:3px;border-radius:2px;background:rgba(245,245,240,.15);overflow:hidden}
+.fx-card .br i{display:block;height:100%;background:var(--fx-ok)}
+.fx-card .br i.m{background:var(--fx-mid)}.fx-card .br i.b{background:var(--fx-red)}
+.fx-card.on{box-shadow:0 0 0 2px var(--fx-y);background:linear-gradient(180deg,rgba(242,194,48,.32),rgba(242,194,48,.08))}
+.fx-card .inj{position:absolute;top:16px;right:2px;width:12px;height:12px;border-radius:50%;background:var(--fx-red);color:#fff;font:700 9px/12px var(--fx-f);text-align:center}
+.fx-stars{color:var(--fx-y);letter-spacing:1px;font-size:13px}
+.fx-stars .o{color:var(--fx-tx3)}
+
+/* ---------- barra superior (estado) y pestañas de la carrera ---------- */
+body.fx>header{position:fixed!important;top:0;left:0;right:0;z-index:40;height:calc(var(--fx-top) + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left))!important;margin:0!important;display:flex!important;align-items:center;gap:8px;background:linear-gradient(180deg,rgba(6,18,14,.82),rgba(6,18,14,.35))!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;max-width:none!important;width:auto!important;transform:none!important}
+body.fx>header{flex-wrap:nowrap!important;overflow:hidden}
+body.fx>header>*{position:static!important;transform:none!important;top:auto!important;left:auto!important;inset:auto!important}
+body.fx>header .m12-logo{margin-right:auto!important;order:-5;display:inline-flex!important;flex:0 0 auto!important;width:auto!important;height:auto!important}
+body.fx>header #fxNot{position:relative!important}
+body.fx>header .x-chip,body.fx>header .m12-season,body.fx>header .x-gear,body.fx>header .mdGem{height:34px!important;min-height:0!important;border-radius:var(--fx-r)!important;background:var(--fx-pan)!important;border:1px solid var(--fx-line)!important;box-shadow:none!important;color:var(--fx-w)!important;font:600 14px/1 var(--fx-f)!important;padding:0 10px!important;display:flex!important;align-items:center;gap:6px;margin:0!important;flex:none}
+body.fx>header .x-chip.x-club{order:5;padding:0 10px 0 4px!important;max-width:230px}
+body.fx>header .x-chip.x-club b{font:700 14px/1 var(--fx-f)!important;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+body.fx>header .x-chip.x-club small{font:500 11px/1.2 var(--fx-f)!important;color:var(--fx-tx2)!important}
+body.fx>header .x-chip.x-club .av{width:28px!important;height:28px!important;flex:none}
+body.fx>header .x-xp{display:none!important}
+body.fx>header .x-gem#xRep{display:none!important}
+body.fx>header .x-gear{width:34px;padding:0!important;justify-content:center}
+body.fx>header .m12-season span{white-space:nowrap}
+body.fx>header svg{width:18px;height:18px}
+body.fx>header #fxNot{order:4}
+body.fx main{padding-top:calc(var(--fx-top) + var(--fx-tabs) + 10px + env(safe-area-inset-top))!important;padding-bottom:calc(var(--fx-help) + 18px + env(safe-area-inset-bottom))!important;margin-left:auto!important;margin-right:auto!important;max-width:1240px!important;padding-left:max(14px,env(safe-area-inset-left))!important;padding-right:max(14px,env(safe-area-inset-right))!important;width:100%!important}
+body.fx{padding:0!important}
+/* nav.nav = pestañas de la carrera: CENTRAL / PLANTEL / FICHAJES / OFICINA / TEMPORADA */
+body.fx nav.nav{position:fixed!important;top:calc(var(--fx-top) + env(safe-area-inset-top))!important;left:0!important;right:0!important;bottom:auto!important;width:auto!important;max-width:none!important;height:var(--fx-tabs)!important;transform:none!important;z-index:39;display:flex!important;flex-direction:row!important;align-items:center;justify-content:center;gap:6px;padding:0 max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left))!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body.fx nav.nav::-webkit-scrollbar{display:none}
+body.fx nav.nav:before{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:4px;width:min(1210px,calc(100% - 28px));height:1px;background:var(--fx-line2)}
+body.fx nav.nav>*{display:none!important}
+body.fx nav.nav>[data-go=dashboard],body.fx nav.nav>[data-go=squad],body.fx nav.nav>[data-go=market],body.fx nav.nav>[data-go=board],body.fx nav.nav>[data-go=m12cal]{display:flex!important;flex:none!important;width:auto!important;height:34px!important;margin:0!important;padding:0 24px!important;align-items:center;justify-content:center;border:0!important;border-radius:var(--fx-r)!important;background:transparent!important;box-shadow:none!important;font-size:0!important;color:var(--fx-w)!important;cursor:pointer;font-style:normal!important}
+body.fx nav.nav>[data-go]>i,body.fx nav.nav>[data-go]:before{display:none!important}
+body.fx nav.nav>[data-go]:after{content:attr(data-fx);position:static!important;display:block!important;width:auto!important;height:auto!important;background:none!important;box-shadow:none!important;font:600 18px/1 var(--fx-f);letter-spacing:.02em;text-transform:uppercase;color:inherit}
+body.fx nav.nav>[data-go=dashboard]{order:1!important}body.fx nav.nav>[data-go=squad]{order:2!important}body.fx nav.nav>[data-go=market]{order:3!important}body.fx nav.nav>[data-go=board]{order:4!important}body.fx nav.nav>[data-go=m12cal]{order:5!important}
+body.fx nav.nav>[data-go]:hover{background:rgba(245,245,240,.08)!important}
+body.fx nav.nav>[data-go].fx-on{background:var(--fx-y)!important;color:var(--fx-yt)!important}
+body.fx nav.nav>[data-go].active:not(.fx-on){color:var(--fx-w)!important;background:transparent!important}
+body.fx nav.nav .fx-bd{display:none}
+body.fx.home-mode>header,body.fx.home-mode nav.nav,body.fx.fx-sinbarra>header,body.fx.fx-sinbarra nav.nav{display:none!important}
+body.fx.home-mode main,body.fx.fx-sinbarra main{padding-top:0!important}
+/* sub-secciones de cada pestaña (una fila corta debajo, solo texto) */
+#fxSub{display:flex;gap:4px;margin:0 0 var(--fx-gap);overflow-x:auto;scrollbar-width:none}
+#fxSub::-webkit-scrollbar{display:none}
+#fxSub button{flex:none;height:30px;padding:0 14px;border:1px solid var(--fx-line);border-radius:var(--fx-r);background:var(--fx-pan);color:var(--fx-tx2);font:600 14px/1 var(--fx-f);text-transform:uppercase;letter-spacing:.03em;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#fxSub button.on{color:var(--fx-yt);background:var(--fx-y);border-color:var(--fx-y)}
+
+/* ---------- barra inferior de ayuda ---------- */
+#fxHelp{position:fixed;left:0;right:0;bottom:0;z-index:38;height:calc(var(--fx-help) + env(safe-area-inset-bottom));padding:0 max(14px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(14px,env(safe-area-inset-left));display:flex;align-items:center;gap:22px;background:linear-gradient(0deg,rgba(6,18,14,.85),rgba(6,18,14,.25));font-family:var(--fx-f)}
+#fxHelp .in{width:100%;max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:24px}
+#fxHelp button{display:flex;align-items:center;gap:8px;border:0;background:none;color:var(--fx-w);font:500 16px/1 var(--fx-f);padding:4px 0;cursor:pointer}
+#fxHelp button:hover{color:#fff}
+#fxHelp .sp{flex:1}
+#fxHelp .vr{font:500 12px/1 var(--fx-f);color:var(--fx-tx3)}
+html.mc-claro #fxHelp{background:linear-gradient(0deg,rgba(230,238,233,.95),rgba(230,238,233,.4))}
+html.mc-claro body.fx>header{background:linear-gradient(180deg,rgba(230,238,233,.95),rgba(230,238,233,.5))!important}
+body.match-mode #fxHelp,body.fx-sinayuda #fxHelp{display:none}
+
+/* ---------- INICIO ---------- */
+#miH{min-height:100vh;padding:0 0 calc(var(--fx-help) + 18px + env(safe-area-inset-bottom))!important;font-family:var(--fx-f)!important;color:var(--fx-w)!important}
+#miH .w{max-width:1240px!important;margin:0 auto;padding:0 max(14px,env(safe-area-inset-left))!important}
+#miH .top{display:flex;align-items:center;gap:8px;height:calc(var(--fx-top) + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
+#miH .top .logo{margin-right:auto;display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:var(--fx-w)}
+#miH .st{display:flex;align-items:center;gap:6px}
+#miH .st>*{height:34px;border-radius:var(--fx-r);background:var(--fx-pan);border:1px solid var(--fx-line);color:var(--fx-w);display:flex;align-items:center;gap:6px;padding:0 10px;font:600 14px/1 var(--fx-f);position:relative;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#miH .st>button{cursor:pointer;width:auto}
+#miH .st svg{width:18px;height:18px}
+#miH .st .usr,#miH .st .cfg{width:34px!important;height:34px!important;padding:0!important;justify-content:center;border-radius:var(--fx-r)!important}
+#miH .st .usr.on:after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--fx-ok);right:3px;bottom:3px;border:0}
+#miH .st .nv{padding:0;overflow:hidden;gap:0}
+#miH .st .nv b{display:grid;place-items:center;height:100%;padding:0 9px;background:var(--fx-y);color:var(--fx-yt);font:700 14px/1 var(--fx-f)}
+#miH .st .nv span{padding:0 10px;display:flex;flex-direction:column;gap:3px;font:600 12px/1 var(--fx-f);color:var(--fx-tx2)}
+#miH .st .nv span i{display:block;width:90px;height:3px;background:rgba(245,245,240,.15);border-radius:2px;overflow:hidden}
+#miH .st .nv span i em{display:block;height:100%;background:var(--fx-w)}
+.fx-glob{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--fx-red);color:#fff;font:700 10.5px/17px var(--fx-f);text-align:center}
+#miH .hd2{display:flex;align-items:center;margin:4px 0 10px;border-bottom:1px solid var(--fx-line2);padding-bottom:6px}
+#miH .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(150px,calc((100vh - var(--fx-top) - 130px - var(--fx-help)) / 3));gap:var(--fx-gap)}
+#miH .grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+#miH .fx-tile{height:100%;min-height:0;border-radius:var(--fx-r);display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;text-align:left!important;gap:0!important;padding:16px 18px!important}
+#miH .fx-tile h1,#miH .fx-tile h2{margin:0;font:700 clamp(22px,2.4vw,32px)/1 var(--fx-f);text-transform:uppercase;letter-spacing:.005em;color:var(--fx-w)}
+#miH .fx-tile p{margin:8px 0 0;font:500 14px/1.3 var(--fx-f);color:var(--fx-tx2)}
+#miH .fx-tile.hero{cursor:default}
+#miH .bts{display:flex;gap:8px;margin-top:auto;padding-top:14px;max-width:none;grid-template-columns:none}
+#miH .bts button{height:38px;padding:0 16px;border-radius:var(--fx-r);font:700 14px/1 var(--fx-f);text-transform:uppercase;letter-spacing:.03em;display:flex;align-items:center;gap:7px;cursor:pointer}
+#miH .bts svg{width:17px;height:17px}
+#miH .bts .b1{background:rgba(245,245,240,.08);border:1px solid var(--fx-line2);color:var(--fx-w)}
+#miH .bts .b2{background:var(--fx-y);border:1px solid var(--fx-y);color:var(--fx-yt)}
+#miH .cont{display:inline-flex;align-self:center;margin:0 0 0 6px;font:600 14px/1 var(--fx-f);color:var(--fx-w);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#miH .vs{display:flex;align-items:center;gap:14px;margin-top:14px}
+#miH .vs .x{font:700 22px/1 var(--fx-f);color:var(--fx-tx2)}
+#miH .racha{display:flex;gap:6px;margin-top:12px;align-items:center}
+#miH .racha i{width:24px;height:24px;border-radius:var(--fx-r);display:grid;place-items:center;font:700 13px/1 var(--fx-f);font-style:normal;color:#0A1F18}
+#miH .racha i.W{background:var(--fx-ok)}#miH .racha i.D{background:rgba(245,245,240,.6)}#miH .racha i.L{background:var(--fx-red);color:#fff}
+#miH .racha b{font:700 26px/1 var(--fx-f);margin-left:12px}
+#miH .racha small{font:500 13px/1 var(--fx-f);color:var(--fx-tx2)}
+#miH .ligas{margin:0}
+#miH .lh{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}
+#miH .lh b{font:700 19px/1 var(--fx-f);text-transform:uppercase}
+#miH .lh a{font:600 14px/1 var(--fx-f);color:var(--fx-w);cursor:pointer;text-transform:uppercase}
+#miH .lr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--fx-gap)}
+#miH .lc{height:118px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:2px;padding:12px;text-align:left;border-radius:var(--fx-r);background:var(--fx-pan);border:1px solid var(--fx-line);color:var(--fx-w);cursor:pointer;position:relative;overflow:hidden;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#miH .lc:hover{background:var(--fx-pan-h)}
+#miH .lc .lo{position:absolute;right:10px;top:10px;width:46px;height:46px;border-radius:var(--fx-r);background:#fff;display:grid;place-items:center;overflow:hidden}
+#miH .lc .lo img{width:40px;height:40px;object-fit:contain}
+#miH .lc b{font:700 18px/1 var(--fx-f);text-transform:uppercase}
+#miH .lc small{font:500 12px/1.2 var(--fx-f);color:var(--fx-tx2)}
+#miH .tit{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;margin-top:var(--fx-gap);padding:12px 16px;border-radius:var(--fx-r);background:var(--fx-pan);border:1px solid var(--fx-line);color:var(--fx-w);cursor:pointer;text-align:left;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#miH .tit .ic svg{width:30px;height:30px;color:var(--fx-w)}
+#miH .tit .tx{flex:1;display:flex;flex-direction:column;gap:4px}
+#miH .tit b{font:700 19px/1 var(--fx-f);text-transform:uppercase}
+#miH .tit small{font:500 13px/1.2 var(--fx-f);color:var(--fx-tx2)}
+#miH .tab2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--fx-gap)}
+#miH .tab2>.fx-tile{min-height:210px}
+#miH .opc{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--fx-gap)}
+#miH .opc .fx-tile{min-height:132px}
+#miH .md{border:1px solid var(--fx-line)}
+#miH .md.sel{border-color:var(--fx-line)}
+#miH .pronto{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:var(--fx-r);border:1px solid var(--fx-line2);font:600 12px var(--fx-f);color:var(--fx-tx2)}
+
+/* ---------- pantallas de siempre con los mismos componentes ---------- */
+body.fx .card,body.fx .m12-panel,body.fx .x-panel,body.fx .ebCard,body.fx .pn,body.fx .ecCard{border-radius:var(--fx-r)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+body.fx .page h1{font-family:var(--fx-f);text-transform:uppercase;letter-spacing:.01em}
+body.fx .page h2{font-family:var(--fx-f);text-transform:uppercase;letter-spacing:.02em}
+body.fx .btn{border-radius:var(--fx-r)!important;font-family:var(--fx-f);text-transform:uppercase;letter-spacing:.03em}
+body.fx .tabs button,body.fx .ecTabs button,body.fx [role=tablist]>button,body.fx [role=tablist]>[role=tab]{border-radius:var(--fx-r)!important;text-transform:uppercase;font-family:var(--fx-f)}
+body.fx .tabs button.active,body.fx .ecTabs button.on,body.fx [role=tablist]>button.on,body.fx [role=tablist]>button.active,body.fx [role=tablist]>[aria-selected=true]{background:var(--fx-y)!important;border-color:var(--fx-y)!important;color:var(--fx-yt)!important}
+body.fx table tr.you td,body.fx table tr.me td{background:rgba(245,245,240,.16)!important}
+body.fx .ebPan{background:transparent!important}
+body.fx .ebPan:before{content:"";position:fixed;inset:0;z-index:-1;background:rgba(6,18,14,.55)}
+html.mc-claro body.fx .ebPan:before{background:rgba(232,240,235,.6)}
+body.fx .ebHd{background:rgba(6,18,14,.75)!important;border-bottom:1px solid var(--fx-line2)!important}
+html.mc-claro body.fx .ebHd{background:rgba(240,245,242,.9)!important}
+body.fx .ebHd h1{text-transform:uppercase;font:700 20px/1 var(--fx-f)!important}
+body.fx .ebHd .bk{border-radius:var(--fx-r)!important}
+
+/* ---------- vertical (celular parado) ---------- */
+@media (max-width:760px),(orientation:portrait) and (max-width:900px){
+ :root{--fx-top:52px;--fx-tabs:44px;--fx-help:40px}
+ body.fx>header{gap:6px}
+ body.fx>header .m12-logo .mc-nom{display:none!important}
+ body.fx>header .m12-season{display:none!important}
+ body.fx>header .x-chip.x-club{max-width:150px}
+ body.fx>header .x-chip.x-club small{display:none}
+ body.fx>header .x-coin{display:none!important}
+ body.fx>header .x-chip.x-club b{max-width:90px}
+ #miH .bts{flex-wrap:wrap;position:relative;z-index:1}
+ #miH .bts .b1,#miH .bts .b2{height:44px;padding:0 11px;font-size:13px;gap:5px;flex:1 1 0;justify-content:center;max-width:170px}
+ #miH .grid>.fx-tile.hero .fx-art{opacity:.35}
+ body.fx nav.nav{justify-content:flex-start}
+ body.fx nav.nav>[data-go=dashboard],body.fx nav.nav>[data-go=squad],body.fx nav.nav>[data-go=market],body.fx nav.nav>[data-go=board],body.fx nav.nav>[data-go=m12cal]{padding:0 14px!important}
+ body.fx nav.nav>[data-go]:after{font-size:16px}
+ #miH .top .logo .mc-nom{display:block}#miH .top .logo .mc-nom svg{height:11px!important;width:auto!important}#miH .top .logo{gap:5px}
+ #miH .st .nv span{display:none}
+ #miH .st .gm{padding:0 8px}
+ #miH .fx-tabs>button{font-size:16px;padding:0 14px}
+ #miH .grid,#miH .grid.c3,#miH .tab2{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
+ #miH .grid>.fx-tile{min-height:116px}
+ #miH .grid>.fx-tile.hero{min-height:200px}
+ #miH .fx-tile .fx-art{width:46%}
+ #miH .fx-tile .fx-tx{max-width:68%}
+ #miH .fx-tile h1,#miH .fx-tile h2{font-size:24px}
+ #miH .lr{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #fxHelp .in{gap:16px}
+ #fxHelp button{font-size:14px}
+ #fxHelp .vr{display:none}
+}
+@media (min-width:1600px){
+ body.fx main,#miH .w,#fxHelp .in{max-width:1480px!important}
+}
+
+/* avisos: abajo, sobre la barra de ayuda, sin tapar las pestañas */
+body.fx .x-toast,body.fx .mcLogroToast,body.fx .ctoast{top:auto!important;bottom:calc(var(--fx-help) + 12px + env(safe-area-inset-bottom))!important;background:var(--fx-pan)!important;border:1px solid var(--fx-y)!important;border-radius:var(--fx-r)!important;box-shadow:0 8px 24px rgba(0,0,0,.5)!important;font:600 14px/1.3 var(--fx-f)!important;color:var(--fx-w)!important;backdrop-filter:blur(8px)}
+body.fx .ndAviso{top:auto!important;bottom:calc(var(--fx-help) + 12px + env(safe-area-inset-bottom))!important;left:auto!important;right:16px!important;transform:translate(0,12px);border-radius:var(--fx-r)!important;background:var(--fx-pan)!important;border:1px solid var(--fx-line2)!important;border-left:3px solid var(--fx-y)!important;backdrop-filter:blur(8px)}
+body.fx .ndAviso.in{transform:translate(0,0)!important}
+body.fx .ndAviso .ndK{color:var(--fx-y);text-transform:uppercase;font:700 11px/1 var(--fx-f);letter-spacing:.08em}
+@media (max-width:760px),(orientation:portrait) and (max-width:900px){body.fx .ndAviso{right:12px!important;width:calc(100vw - 24px)!important}}
+body.fx .mcLogroToast,body.fx .ctoast{position:fixed!important;left:auto!important;right:16px!important;transform:none!important;max-width:min(460px,calc(100vw - 24px));padding:10px 14px!important;z-index:2147483300}
+body.fx .mcLogroToast.fuera{opacity:0!important;transition:opacity .4s}
+/* encabezados viejos dentro de las pantallas: el logo y las pestañas ya están arriba */
+body.fx main .m12x>.w>.tb1{display:none!important}
+body.fx .m12-std:before{background:url(../assets/fifa/estadio.svg) center 40%/cover!important;filter:blur(2px) brightness(.8)}
+body.fx .m12-std:after{background:linear-gradient(90deg,rgba(10,31,24,.92),rgba(10,31,24,.35) 70%,rgba(10,31,24,.6))!important}
+body.fx .m12-std b{font:700 24px/1.05 var(--fx-f)!important;font-style:normal!important}
+body.fx .m12-std small{color:var(--fx-y)!important}
+/* torneos: la portada es un mosaico (título arriba a la izquierda, arte a la derecha fundido) */
+body.fx #mcTor .portada{background:var(--fx-pan);border:1px solid var(--fx-line);border-radius:var(--fx-r);padding:18px 20px!important;justify-content:flex-start;overflow:hidden;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);min-height:220px}
+body.fx #mcTor .portada:before,body.fx #mcTor .portada .arte .brillo{display:none!important}
+body.fx #mcTor .portada .arte{right:0;top:0;bottom:0;height:100%;width:min(42%,300px);aspect-ratio:auto;-webkit-mask:linear-gradient(90deg,transparent,#000 45%);mask:linear-gradient(90deg,transparent,#000 45%);display:grid;place-items:center}
+body.fx #mcTor .portada .arte svg{width:76%;height:76%}
+body.fx #mcTor .portada .ic{border-radius:var(--fx-r);border-color:var(--fx-y);color:var(--fx-y);background:transparent}
+body.fx #mcTor h1{font-family:var(--fx-f)!important;font-style:normal!important;text-transform:uppercase}
+/* pantallas a pantalla completa (torneos, ligas online, cuenta, online, federación): mismo estadio de fondo */
+body.fx #mcTor,body.fx #mcLig,body.fx #mcCta,body.fx #mcOn,body.fx #mcFed{background:linear-gradient(180deg,rgba(6,18,14,.55),rgba(6,18,14,.78)),url(../assets/fifa/estadio.svg) center 35%/cover fixed!important}
+@media (max-width:760px),(orientation:portrait) and (max-width:900px){body.fx #mcTor .portada .arte{opacity:.35;width:46%}}
+#miH .st .esc.vacio{color:var(--fx-tx2)}#miH .st .esc.vacio svg{width:20px;height:20px}
+/* sub-pestañas de las pantallas viejas = mismo componente que #fxSub */
+body.fx .m12x .tabs1,body.fx .m12x .tt{display:flex!important;gap:4px!important;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-bottom:var(--fx-gap)!important}
+body.fx .m12x .tabs1 button,body.fx .m12x .tt button{flex:none!important;height:30px!important;min-height:0!important;padding:0 14px!important;border:1px solid var(--fx-line)!important;border-radius:var(--fx-r)!important;background:var(--fx-pan)!important;color:var(--fx-tx2)!important;font:600 14px/1 var(--fx-f)!important;text-transform:uppercase;letter-spacing:.03em;box-shadow:none!important}
+body.fx .m12x .tabs1 button svg,body.fx .m12x .tt button svg{display:none}
+body.fx .m12x .tabs1 button.on,body.fx .m12x .tt button.on,body.fx .m12x .tt button.active{background:var(--fx-y)!important;border-color:var(--fx-y)!important;color:var(--fx-yt)!important}
+/* las bandas de estadio de las pantallas viejas usan el mismo estadio dibujado (sin fotos) */
+body.fx #m12H .hero .bg,body.fx #m12H .sb{background:none!important}
+body.fx #m12Club .stb,body.fx #m12Club .th{background:url(../assets/fifa/estadio.svg) center 40%/cover!important}
+body.fx #m12Club .vs:before,body.fx #m12L .cb2:before{background:linear-gradient(90deg,rgba(10,31,24,.92),rgba(10,31,24,.45) 55%,rgba(10,31,24,.75)),url(../assets/fifa/estadio.svg) center 40%/cover!important}
+body.fx #m12M .sbg,body.fx #m12NC .hd1:before{background:linear-gradient(180deg,rgba(10,31,24,.35),rgba(10,31,24,.9)),url(../assets/fifa/estadio.svg) center 40%/cover!important}
+@media (max-width:430px){#miH .st{gap:3px!important}#miH .st>*{height:30px!important}#miH .st .usr,#miH .st .cfg,#miH .st .nt,#miH .st .esc,#miH .st .gm,#miH .st .nv{height:30px!important}#miH .st .usr,#miH .st .cfg,#miH .st .nt,#miH .st .esc{width:30px!important;min-width:30px!important;padding:0!important}#miH .st .gm{padding:0 6px!important;gap:3px!important}#miH .st .nv b{padding:0 7px}#miH .top .logo .mc-sim{width:26px!important;height:26px!important}}
+/* vertical: el mosaico del modo elegido va primero (el principal, más alto, arriba) */
+@media (max-width:760px),(orientation:portrait) and (max-width:900px){#miH .grid>.fx-tile.hero{order:-1}}

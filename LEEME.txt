@@ -1,3 +1,34 @@
+MODO CARRERA 13.0.0 · «ESTADIO»: REDISEÑO TOTAL CON EL LENGUAJE DE LOS JUEGOS DE FÚTBOL DE CONSOLA (solo diseño)
+=================================================================================================================
+Detalle: INFORME_ESTADIO.md
+- Sistema de diseño (css/fifa.css + js/fifa/fifa.js): fondo de estadio vacío dibujado en SVG (assets/fifa/estadio.svg,
+  sin fotos, sin personas, sin texto), fijo, desenfocado y oscurecido; paneles verde muy oscuro (#0A1F18 al 86 %) con
+  desenfoque y esquinas de 3 px separados 7 px; pestañas arriba en MAYÚSCULA con la activa en amarillo #F2C230 y texto
+  oscuro; íconos de estado arriba a la derecha (gemas, nivel, notificaciones con globito rojo, escudo); barra de ayuda
+  abajo (Volver / Guardar / Bandeja de entrada); mosaicos con título arriba a la izquierda, una línea de texto, el
+  dibujo a la derecha fundido con degradado y puntitos de carrusel. Colores: verde #0E3B2E, blanco #F5F5F0 y
+  amarillo como único acento; rojo solo para alertas. Las pantallas viejas se recolorean solas al verde y se les
+  enderezan las esquinas (js/etapa-b/tema.js).
+- INICIO: INICIO / JUGAR / ONLINE / FEDERACIÓN / PERSONALIZAR; mosaicos 2×3 (Partido rápido con la racha, Modo
+  carrera, Torneo, Online, Federación y Próximo partido con escudo VS escudo, fecha y competición).
+- CENTRAL (carrera): CENTRAL / PLANTEL / FICHAJES / OFICINA / TEMPORADA; barra del último correo con LEER; AVANZAR
+  amarillo con el mes y 5 días con el ícono de su evento; Para seguir de cerca; Red mundial de fichajes con mapa;
+  Noticias; Tablas con tu equipo resaltado.
+- PLANTEL: cancha en perspectiva con cartas (media arriba a la derecha, barra de forma abajo, camiseta del club o la
+  foto del pack), suplentes abajo y la ficha del elegido a la derecha (posiciones, media/potencial, forma, moral,
+  estado físico, atributos con +/−, edad, pie, pie malo en estrellas, perfil). En el celular, hoja que sube.
+- PREVIA del partido: barra LOCAL ╳ VISITANTE, figura de cada equipo (pack o camiseta), escudo V escudo y 5 botones
+  redondos (CAMISETA, ESTADIO, ¡A JUGAR! más grande, PLAN DE JUEGO, AJUSTES). ALINEACIONES: dos columnas de titulares
+  con la posición en color, competición y escudo arriba.
+- NOTICIAS: fecha grande ("JUEVES 20 DE AGOSTO"), Avanzar, último correo y la nota como posteo de red social (cuenta,
+  hace cuánto, texto, imagen, escudos, comentarios / compartidos / me gusta).
+- El resto (fichajes, negociaciones, oficina, temporada, tácticas, mundo, ajustes, torneos, ligas online, cuenta,
+  federación, cargar partida, nueva carrera, avisos) con los mismos componentes. Vertical: pestañas en fila
+  deslizable, mosaicos en 1 columna (el principal más alto), paneles laterales como hoja desde abajo.
+- La lógica no cambió: mismos botones, mismas funciones; ¡A JUGAR! abre el mismo menú del partido.
+- Prueba: node tests/fifa.mjs (24 pantallas × compu 1280x720 y celular 390x844; capturas en tests/out/fifa/, el CI
+  las sube a capturas-ci).
+
 MODO CARRERA 12.24.4 · FEDERACIÓN: ASCENSOS DIRECTOS INDEPENDIENTES DE LOS DESCENSOS
 ==================================================================================
 - En cada frontera de niveles (Ligas del País → "Entre nivel 1 y 2" → pantalla "Nivel 1 ↔ 2") hay un control

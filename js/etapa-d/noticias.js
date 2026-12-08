@@ -173,16 +173,40 @@ function destacadas(n) { return todas().filter(v => v.imp >= 1).slice(0, n || 3)
 const P = { tab: 'todo' };
 const TABS = [['todo', 'Portada'], ['res', 'Mi club'], ['mer', 'Mercado'], ['liga', 'Competiciones'], ['mun', 'Mundo']];
 const cuando = v => `${temp(v.s)}${v.r ? ' · fecha ' + v.r : ''}`;
+/* 13.0 (estadio, concepto FC 27): a la izquierda la fecha grande del día, el botón Avanzar, el último correo y la lista
+   de titulares (con las pestañas de siempre); a la derecha el posteo de red social de la noticia elegida (cuenta, hace
+   cuánto, texto, imagen, escudos de los clubes involucrados, comentarios, compartidos y me gusta). Mismos datos. */
+const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'], MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+function hoy() { try { const P = window.FX && FX.proximo ? FX.proximo() : null; const c = CAR(); const d = P && P.nx ? new Date(P.nx.d) : new Date(c.season, 7, 1); d.setDate(d.getDate() - 3); return d } catch (e) { return new Date() } }
+function hace(v) { const c = CAR() || {}; const dr = Math.max(0, (c.round || 0) - (v.r || 0)); if (v.s !== c.season) return 'temp. ' + temp(v.s); if (dr >= 1) return dr === 1 ? 'hace 1 sem' : `hace ${dr} sem`; return (1 + hash(v.id) % 11) + ' h' }
+function clubesDe(v) { const g = v.g || {}; return [...new Set([g.a, g.b, g.club, v.club].filter(Boolean))].slice(0, 3) }
+const num = n => n >= 1000 ? (Math.round(n / 100) / 10).toLocaleString('es-AR') + ' mil' : String(n);
+function posteo(v) {
+  const h = hash(v.id), imp = (v.imp || 0) + 1, cs = clubesDe(v);
+  return `<article class="ndPost" onclick="MCNoticias.ver('${v.id}')" role="button" tabindex="0">
+   <header class="ndPh"><span class="ndAv">${window.MCMarca ? MCMarca.simbolo({ px: 26 }) : ''}</span><span class="ndCu"><b>Diario de la Carrera <i aria-label="cuenta verificada">✔</i></b><small>@DiarioCarrera · ${esc(v.kick)}</small></span><span class="ndHace">${esc(hace(v))}</span></header>
+   <div class="ndTx"><span class="ndK">${esc(v.kick)}</span><h2>${esc(v.tit)}</h2><p>${esc(v.txt)}</p></div>
+   <div class="ndImg">${grafico(v, true)}<span class="ndEsc">${cs.map(x => badge(x, 34)).join('')}</span></div>
+   <footer class="ndPf"><span>${L('<path d="M4 5h16v11H9l-5 4z"/>')}${num(12 * imp + h % 90)}</span><span>${L('<path d="M4 8h13l-3-3M20 16H7l3 3"/>')}${num(8 * imp + h % 40)}</span><span>${L('<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/>')}${num(60 * imp * imp + h % 900)}</span><span class="ndRed">Red social</span></footer></article>`;
+}
 function render() {
   const sec = document.getElementById('news'); if (!sec) return; const c = CAR(); if (!c) return;
   const V = todas(), sel = P.tab === 'todo' ? V : V.filter(v => v.cat === P.tab);
-  const lead = P.tab === 'todo' ? (sel.find(v => v.imp >= 2) || sel[0]) : sel[0], resto = sel.filter(v => v !== lead), cards = resto.slice(0, 4), fil = resto.slice(4, 40);
-  const card = v => `<article class="ndCard" onclick="MCNoticias.ver('${v.id}')" role="button" tabindex="0">${grafico(v)}<div class="ndTx"><span class="ndK">${esc(v.kick)}</span><b>${esc(v.tit)}</b><small>${cuando(v)}</small></div></article>`;
-  sec.innerHTML = `<div class="ndPortal"><header class="ndMast"><h1>Diario de la Carrera</h1><small>Temporada ${temp(c.season)} · fecha ${c.round || 0} · ${esc(c.club)}</small></header>
-   <div class="ecTabs ndTabs" role="tablist">${TABS.map(t => `<button role="tab" class="${P.tab === t[0] ? 'on' : ''}" onclick="MCNoticias.tab('${t[0]}')">${t[1]}</button>`).join('')}</div>
-   ${lead ? `<article class="ndLead" onclick="MCNoticias.ver('${lead.id}')" role="button" tabindex="0">${grafico(lead, true)}<div class="ndTx"><span class="ndK">${esc(lead.kick)}</span><h2>${esc(lead.tit)}</h2><p>${esc(lead.txt)}</p><small>${cuando(lead)}</small></div></article>` : '<p class="ndVacio">Todavía no hay noticias en esta sección. Se llena sola a medida que avanza la temporada.</p>'}
-   ${cards.length ? `<div class="ndGrid">${cards.map(card).join('')}</div>` : ''}
-   ${fil.length ? `<div class="ndLista">${fil.map(v => `<div class="ndFila" onclick="MCNoticias.ver('${v.id}')" role="button" tabindex="0">${grafico(v)}<div class="ndTx"><span class="ndK">${esc(v.kick)}</span><b>${esc(v.tit)}</b></div></div>`).join('')}</div>` : ''}</div>`;
+  const lead = (P.sel && sel.find(v => v.id === P.sel)) || (P.tab === 'todo' ? (sel.find(v => v.imp >= 2) || sel[0]) : sel[0]);
+  const resto = sel.filter(v => v !== lead), cards = resto.slice(0, 4), fil = resto.slice(4, 40), d = hoy();
+  const i = lead ? sel.indexOf(lead) : -1, msg = (c.inbox || [])[0];
+  const card = v => `<article class="ndCard" onclick="MCNoticias.elegir('${v.id}')" role="button" tabindex="0">${grafico(v)}<div class="ndTx"><span class="ndK">${esc(v.kick)}</span><b>${esc(v.tit)}</b><small>${cuando(v)}</small></div></article>`;
+  sec.innerHTML = `<div class="ndPortal ndFc">
+   <div class="ndIzq">
+    <header class="ndMast"><h1>${esc(DIAS[d.getDay()])} ${d.getDate()} de ${esc(MESES[d.getMonth()])}</h1><small>Temporada ${temp(c.season)} · fecha ${c.round || 0} · ${esc(c.club)}</small></header>
+    <button class="ndAvz" onclick="window.FX?FX.avanzar():openMatch()">Avanzar</button>
+    ${msg ? `<button class="ndMail" onclick="go('board')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><span>${esc(String(msg).replace(/^[^\wÁÉÍÓÚáéíóúÑñ¡¿]+/, ''))}</span></button>` : ''}
+    <div class="ecTabs ndTabs" role="tablist">${TABS.map(t => `<button role="tab" class="${P.tab === t[0] ? 'on' : ''}" onclick="MCNoticias.tab('${t[0]}')">${t[1]}</button>`).join('')}</div>
+    ${cards.length ? `<div class="ndGrid">${cards.map(card).join('')}</div>` : ''}
+    ${fil.length ? `<div class="ndLista">${fil.map(v => `<div class="ndFila" onclick="MCNoticias.elegir('${v.id}')" role="button" tabindex="0">${grafico(v)}<div class="ndTx"><span class="ndK">${esc(v.kick)}</span><b>${esc(v.tit)}</b></div></div>`).join('')}</div>` : ''}
+   </div>
+   <div class="ndDer">${lead ? `<div class="ndLead">${posteo(lead)}${sel.length > 1 ? `<button class="ndSig" onclick="MCNoticias.elegir('${sel[(i + 1) % sel.length].id}')" aria-label="Siguiente">›</button><div class="fx-dots">${sel.slice(0, 5).map((v, k) => `<i class="${k === Math.min(i, 4) ? 'on' : ''}"></i>`).join('')}</div>` : ''}</div>`
+     : '<p class="ndVacio">Todavía no hay noticias en esta sección. Se llena sola a medida que avanza la temporada.</p>'}</div></div>`;
   try { window.MCPack && MCPack.aplicarCaras && MCPack.aplicarCaras(sec) } catch (e) { } }
 function ver(id) {
   const v = todas().find(x => x.id === id); if (!v) return; cerrarVer();
@@ -234,5 +258,5 @@ const oNew = window.mcNewSeason; if (typeof oNew === 'function') window.mcNewSea
 const oGo = window.go; window.go = function (id) { const r = oGo.apply(this, arguments); try { if (id === 'news') render(); if (id === 'dashboard') { revisarSiHaceFalta(); inicio() } if (id !== 'match') setTimeout(avisar, 400); cerrarVer() } catch (e) { console.warn('MC noticias', e) } return r };
 const oCreate = window.createCareer; if (typeof oCreate === 'function') window.createCareer = function () { const r = oCreate.apply(this, arguments); try { const d = D(); if (d) { d.p.h = (CAR().history || []).length; d.p.t = (CAR().transferHistory || []).length } } catch (e) { } return r };
 if (window.MC12) { MC12.renderNews = render }
-window.MCNoticias = { revisar, todas, destacadas, vista, grafico, render, ver, cerrarVer, inicio, agregar: (t, imp, datos, key) => { const it = poner(t, imp, datos, key); avisar(); return it }, tab(t) { P.tab = t; render() }, _cola: cola };
+window.MCNoticias = { revisar, todas, destacadas, vista, grafico, render, ver, cerrarVer, inicio, agregar: (t, imp, datos, key) => { const it = poner(t, imp, datos, key); avisar(); return it }, tab(t) { P.tab = t; P.sel = null; render() }, elegir(id) { P.sel = id; render() }, _cola: cola };
 })();
