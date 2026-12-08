@@ -1,0 +1,18 @@
+{
+ "inicial": "MODO CARRERA",
+ "A": {
+  "titulo": "MODO CARRERA prueba 1",
+  "recargo": true,
+  "cache": [
+   "mc-prueba-1"
+  ]
+ },
+ "B": {
+  "aviso": "Hay una versión nueva del juegoACTUALIZAR",
+  "sigue": true,
+  "titulo": "MODO CARRERA prueba 2"
+ },
+ "guardado": "carrera-intacta",
+ "fallas": [],
+ "ok": true
+}

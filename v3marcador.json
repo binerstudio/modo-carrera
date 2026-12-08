@@ -1,0 +1,65 @@
+{
+ "ok": true,
+ "casos": [
+  {
+   "nombre": "liga de local",
+   "venue": "h",
+   "local": "River Plate",
+   "visita": "Platense",
+   "comp": "LIGA · FECHA 1",
+   "muestras": 139,
+   "malos": 0,
+   "velocidadVistaMax": 8.25,
+   "adelantoEncabezado": 0,
+   "adelantoReloj": 0,
+   "finCon2D": 95
+  },
+  {
+   "nombre": "liga de visitante",
+   "venue": "a",
+   "local": "Rosario Central",
+   "visita": "River Plate",
+   "comp": "LIGA · FECHA 2",
+   "muestras": 121,
+   "malos": 0,
+   "velocidadVistaMax": 7.77,
+   "adelantoEncabezado": 0,
+   "adelantoReloj": -1,
+   "finCon2D": 94
+  },
+  {
+   "nombre": "copa (de visitante)",
+   "venue": "a",
+   "local": "Platense",
+   "visita": "River Plate",
+   "comp": "COPA DE PRUEBA · OCTAVOS",
+   "muestras": 165,
+   "malos": 0,
+   "velocidadVistaMax": 7.36,
+   "adelantoEncabezado": 0,
+   "adelantoReloj": -1,
+   "finCon2D": 96
+  },
+  {
+   "nombre": "cancha neutral",
+   "venue": "n",
+   "local": "River Plate",
+   "visita": "Cerro Porteño",
+   "comp": "Copa Libertadores · Fase de grupos · fecha 1",
+   "muestras": 117,
+   "malos": 0,
+   "velocidadVistaMax": 7.66,
+   "adelantoEncabezado": 0,
+   "adelantoReloj": 0,
+   "finCon2D": 98
+  }
+ ],
+ "simular": {
+  "done": true,
+  "ms": 673,
+  "h": 0,
+  "a": 2
+ },
+ "errores": [],
+ "fallas": []
+}

@@ -1,0 +1,22 @@
+[
+ {
+  "n": "panel-grande",
+  "iou": 0.9823,
+  "igual": 0.9956
+ },
+ {
+  "n": "logo-horizontal",
+  "iou": 0.8766,
+  "igual": 0.9611
+ },
+ {
+  "n": "logo-apilado",
+  "iou": 0.8859,
+  "igual": 0.963
+ },
+ {
+  "n": "icono-de-app",
+  "iou": 0.9477,
+  "igual": 0.9794
+ }
+]

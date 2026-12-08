@@ -1,0 +1,46 @@
+{
+ "ok": true,
+ "base": 54968,
+ "porPosicion": {
+  "POR": 6634,
+  "DEF": 18207,
+  "MED": 16716,
+  "DEL": 13411
+ },
+ "fichasArmadas": 54968,
+ "sinEstilo": 14607,
+ "estilos": {
+  "Reflejos": 2759,
+  "Quite limpio": 7497,
+  "Juego aéreo": 6487,
+  "Inteligencia táctica": 1245,
+  "Lector del juego": 2759,
+  "Pulmón": 3136,
+  "Primer control": 5029,
+  "Pase preciso": 5333,
+  "Visionario": 3380,
+  "Centrador": 2805,
+  "Veloz": 6897,
+  "Explosivo": 6929,
+  "Pase largo": 2364,
+  "Gambeta": 6119,
+  "Definidor": 9095,
+  "Fuerte": 2447,
+  "Cañonero": 3143,
+  "Arquero con pies": 409,
+  "Estirada larga": 930,
+  "Marcador": 7059,
+  "Bien ubicado": 496,
+  "Manos seguras": 204
+ },
+ "plantelPropio": 25,
+ "otrosClubes": "407/407",
+ "clubes": "65/65",
+ "presupuesto": {
+  "min": 0,
+  "mediana": 3.65,
+  "max": 67.01
+ },
+ "errores": [],
+ "fallas": []
+}

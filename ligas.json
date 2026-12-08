@@ -1,0 +1,561 @@
+{
+ "fallas": [],
+ "out": {
+  "A": {
+   "login": "cv-login",
+   "sinLiga": true,
+   "vuelve": {
+    "p": "principal",
+    "tab": "resumen",
+    "err": "",
+    "id": null
+   },
+   "sinCta": true
+  },
+  "H": {
+   "principal (vacía)": {
+    "total": 5,
+    "tocados": 3,
+    "muertos": [],
+    "etiquetas": 5
+   },
+   "asistente paso 3": {
+    "total": 19,
+    "tocados": 11,
+    "muertos": [],
+    "etiquetas": 19
+   },
+   "asistente paso 4": {
+    "total": 21,
+    "tocados": 11,
+    "muertos": [],
+    "etiquetas": 21
+   },
+   "liga creada": {
+    "total": 12,
+    "tocados": 11,
+    "muertos": [],
+    "etiquetas": 12
+   },
+   "participantes": {
+    "total": 2,
+    "tocados": 1,
+    "muertos": [],
+    "etiquetas": 2
+   },
+   "calendario": {
+    "total": 50,
+    "tocados": 48,
+    "muertos": [],
+    "etiquetas": 50
+   },
+   "tabla": {
+    "total": 2,
+    "tocados": 1,
+    "muertos": [],
+    "etiquetas": 2
+   },
+   "estadísticas": {
+    "total": 6,
+    "tocados": 4,
+    "muertos": [],
+    "etiquetas": 6
+   },
+   "plantilla": {
+    "total": 85,
+    "tocados": 81,
+    "muertos": [],
+    "etiquetas": 85
+   },
+   "resumen": {
+    "total": 20,
+    "tocados": 18,
+    "muertos": [],
+    "etiquetas": 20
+   },
+   "gestionar": {
+    "total": 7,
+    "tocados": 5,
+    "muertos": [],
+    "etiquetas": 7
+   },
+   "principal": {
+    "total": 6,
+    "tocados": 4,
+    "muertos": [],
+    "etiquetas": 6
+   }
+  },
+  "B": {
+   "paso1": {
+    "p": "crear",
+    "paso": 1,
+    "tab": "resumen",
+    "err": "",
+    "id": null
+   },
+   "sinNombre": "Poné un nombre para la liga.",
+   "contador": "34/200",
+   "logoInicial": true,
+   "paso2": 2,
+   "sinEquipos": "Elegiste 0 equipos de 20.",
+   "n": 20,
+   "busca": [
+    "",
+    "Arsenal (Sarandí)",
+    "",
+    "Arsenal",
+    "",
+    "Marseille",
+    "",
+    "Arsenal Tivat",
+    "",
+    "Arsenal Dzerzhinsk"
+   ],
+   "club": "Liverpool",
+   "paso3": 3,
+   "anterior": {
+    "paso": 2,
+    "n": 20,
+    "club": "Liverpool",
+    "nom": "Premier Online"
+   },
+   "paso4": 4,
+   "equiv": "Equivale a: 17:00 (ARG) · 15:00 (EST) · 21:00 (ESP)",
+   "equiv18": "Equivale a: 15:00 (ARG) · 13:00 (EST) · 19:00 (ESP)",
+   "faltas": "estrictas",
+   "paso5": 5,
+   "lapiz": 2,
+   "resumen": "\n  \n  \n Crear Liga OnlineConfigurá tu liga paso a paso y jugá con tus amigos.\n  GeneralEquiposFormatoReglas5Confirmar\n  Confirmación de la ligaRevisá toda la configuración antes de crear tu liga online.\n  Datos generalesNombre, temporada y privacidadPremier OnlineTemporada 2026/27 · Privada\n  EquiposLiga y clubes seleccionadosPremier League20 equipos · tu club: Liverpool\n  FormatoTipo de competencia y sistemaLigaTodos contra todos (ida y vuelta)\n  Reglas principalesHorarios, frecuencia y mercadoHora de los partidos: Fijo (UTC)Horario: 20:00 (UTC)Frecuencia: Cada 24 hVentana de fichajes: Activada (según calendario)Presupuesto inicial: Estándar (120 M)\n  ResumenSe creará una liga online de 20 equipos, formato Liga, con jornadas cada 24 horas y mercado de fichajes activado. Liga, ida y vuelta..\n  Crear liga onlineAnterior: Reglas",
+   "creada": "creada",
+   "codigo": "XK8WQTL",
+   "logo": "liga:Inglaterra",
+   "logoSubido": [],
+   "datos": {
+    "equipos": 20,
+    "publica": false,
+    "reglas": {
+     "horario": "fijo",
+     "hora": 20,
+     "frecuencia": 24,
+     "ventana": "calendario",
+     "presupuesto": "estandar",
+     "clausulas": true,
+     "compras": true,
+     "prestamos": true,
+     "libres": true,
+     "limite": null,
+     "temporadas": 1,
+     "faltas": "normal",
+     "calendario": true,
+     "inactividad": "simular"
+    },
+    "jugadores": 580,
+    "libres": 36,
+    "club": "Liverpool"
+   },
+   "copiado": "XK8WQTL",
+   "compartido": {
+    "title": "Premier Online",
+    "text": "¡Sumate a mi liga \"Premier Online\" en MODO CARRERA! Código: XK8WQTL",
+    "url": "http://localhost:8080/index.html?unirse=XK8WQTL"
+   }
+  },
+  "C": {
+   "link": {
+    "p": "unirse",
+    "cod": "XK8WQTL",
+    "nom": "Premier Online",
+    "url": ""
+   },
+   "liverpoolTomado": true,
+   "b": {
+    "competencia": "e63d463f-b296-4735-a239-8c0cf47dd79d",
+    "usuario": "0a256c1c-4ea1-45f7-9537-1fef58957101",
+    "club": "Arsenal",
+    "presupuesto": 112.33,
+    "listo": false,
+    "unido": "2026-12-08T16:14:23.516Z",
+    "voto": false
+   },
+   "repetido": "ese club ya lo eligió otro",
+   "logoArchivo": true,
+   "elegirOff": false,
+   "l2": {
+    "publica": true,
+    "elegir": false,
+    "formato": "ko",
+    "club": "Chelsea"
+   },
+   "logo": "logos/70686cbd-1bca-4bd5-aae0-aadd94dfa229/logo-mxewge1r.webp",
+   "subido": [
+    "70686cbd-1bca-4bd5-aae0-aadd94dfa229/logo-mxewge1r.webp"
+   ],
+   "logoSeVe": true,
+   "lista": [
+    "Copa Pública"
+   ],
+   "c": "Manchester City",
+   "a2": "Chelsea",
+   "aviso": true,
+   "elegir": "elegir",
+   "deshab": "Arsenal,Liverpool",
+   "cClub": "Chelsea"
+  },
+  "D": {
+   "inicio": "en_juego",
+   "plazo": "2026-12-09T20:00:00.000Z",
+   "rtB": {
+    "rt": {
+     "unido": true,
+     "eventos": 6,
+     "cerrado": false
+    },
+    "estado": "en_juego"
+   },
+   "j1": [
+    "Manchester City-Arsenal",
+    "Chelsea-Hull City",
+    "Liverpool-Coventry City"
+   ],
+   "previa": "previa",
+   "aJugo": {
+    "partido": true,
+    "forzado": true,
+    "cancha": true,
+    "puntitos": false,
+    "min": 95,
+    "verificado": true,
+    "hoja": "partido",
+    "career": null
+   },
+   "reSim": [
+    4,
+    0,
+    4,
+    0
+   ],
+   "fecha": 1,
+   "partidosJ1": 10,
+   "usuariosV3": [
+    "v3",
+    "v3",
+    "v3"
+   ],
+   "actividad": [
+    "creada",
+    "union",
+    "club",
+    "union",
+    "club",
+    "union",
+    "club",
+    "inicio",
+    "resultado",
+    "resultado",
+    "resultado",
+    "jornada"
+   ],
+   "jornadas": [
+    {
+     "fecha": 2,
+     "jugaron": [
+      "A:jugado en la cancha",
+      "B:jugado",
+      "C:jugado en la cancha"
+     ],
+     "fechaServidor": 2,
+     "partidos": 10,
+     "usuariosV3": true,
+     "vista": [
+      {
+       "n": "A",
+       "fecha": 2,
+       "pjMiClub": 2,
+       "totalPJ": 40,
+       "hoja": "jornada"
+      },
+      {
+       "n": "B",
+       "fecha": 2,
+       "pjMiClub": 2,
+       "totalPJ": 40,
+       "hoja": "jornada"
+      },
+      {
+       "n": "C",
+       "fecha": 2,
+       "pjMiClub": 2,
+       "totalPJ": 40,
+       "hoja": null
+      }
+     ]
+    },
+    {
+     "fecha": 3,
+     "jugaron": [
+      "A:jugado en la cancha",
+      "B:jugado en la cancha",
+      "C:jugado en la cancha"
+     ],
+     "fechaServidor": 3,
+     "partidos": 10,
+     "usuariosV3": true,
+     "vista": [
+      {
+       "n": "A",
+       "fecha": 3,
+       "pjMiClub": 3,
+       "totalPJ": 60,
+       "hoja": "jornada"
+      },
+      {
+       "n": "B",
+       "fecha": 3,
+       "pjMiClub": 3,
+       "totalPJ": 60,
+       "hoja": "jornada"
+      },
+      {
+       "n": "C",
+       "fecha": 3,
+       "pjMiClub": 3,
+       "totalPJ": 60,
+       "hoja": null
+      }
+     ]
+    }
+   ],
+   "resumenJornada": {
+    "hoja": "jornada",
+    "txt": "Jornada 3 terminadaLiverpool 0 - 1 Mancheste U.Tottenham 2 - 4 ArsenalMancheste C. 3 - 1 ChelseaNewcastle 2 - 4 Ipswich TownBrighton 2 - 1 Hull CityCoventry City 0 - 1 BrentfordFulham 2 - 1 Aston VillaEverton 0 - 3 BournemouthLeeds United 0 - 2 Crystal P.Sunderland 1 - 1 Nottingha F.\n     Tabla · vas 9º#EquipoPts1Mancheste C.72Nottingha F.73Sunderland74Mancheste U.75Liverpool66Brighton67Bournemouth68Hull City6\n     Ver tabla completaVer todos los resultadosCerrar"
+   },
+   "tick": {
+    "revisadas": 1,
+    "resultados": [
+     {
+      "id": "e63d463f-b296-4735-a239-8c0cf47dd79d",
+      "avanzo": true,
+      "fecha": 4,
+      "campeon": null,
+      "porPlazo": true,
+      "forzado": false
+     }
+    ]
+   },
+   "fecha2": 4,
+   "porPlazo": true,
+   "j2": [
+    "v2",
+    "v2",
+    "v2",
+    "v2",
+    "v2",
+    "v2",
+    "v2",
+    "v2",
+    "v2",
+    "v2"
+   ],
+   "rtA": 4
+  },
+  "E": {
+   "pendientes": 2,
+   "j1": "Arsenal",
+   "j2": "Liverpool",
+   "estados": [
+    "aceptada",
+    "rechazada"
+   ],
+   "plata": [
+    0.5,
+    0.5
+   ],
+   "prestamoRondas": [
+    "contraoferta",
+    "acepto contra:aceptada"
+   ],
+   "prestamo": "aceptada",
+   "libre": "aceptada",
+   "prestado": "Everton",
+   "vePrestamo": true,
+   "historial": 4,
+   "contraUsuarios": {
+    "turno": "comprador",
+    "monto": 1.2,
+    "ronda": 2,
+    "final": "aceptada",
+    "club": "Arsenal"
+   },
+   "ia": {
+    "ofertas": [
+     "Hull City",
+     "Tottenham",
+     "Nottingham Forest"
+    ],
+    "club": "Hull City",
+    "cobro": 19.45,
+    "monto": 19.45
+   },
+   "mundo": [
+    {
+     "liga": "España",
+     "club": "Villarreal",
+     "jugador": "Péter Gulácsi",
+     "rondas": [
+      "aceptada"
+     ],
+     "enPlantel": true
+    },
+    {
+     "liga": "Brasil",
+     "club": "Fluminense",
+     "jugador": "Thiago Silva",
+     "rondas": [
+      "aceptada"
+     ],
+     "enPlantel": true
+    }
+   ],
+   "selPais": [
+    "ok",
+    "ok"
+   ],
+   "filas": [
+    {
+     "n": 80,
+     "pais": "España",
+     "fu": "mundo",
+     "txt": "<button class=\"ljg\" onclick=\"MCLigas._mundoHoja('1vxkusxk20ys1')\"><span class=\"ps POR\">POR</span><b>Péter Gulácsi</b><small><span class=\"badge-wrap\" style=\"width:14px;height:14px\"><img class=\"club-badge\" src=\"assets/escudos/top/villarreal.webp\" alt=\"Escudo Villarreal\" loading=\"lazy\" decoding=\"async\" width=\"14\" height=\"14\" onerror=\"this.onerror=null;this.src='data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%203%20L58%2011%20V30%20C58%2046%2046%2056%2032%2061%20C18%2056%206%2046%206%2030%20V11%20Z%22%20fill%3D%22%231b3a8a%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22M32%208%20V57%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22%20opacity%3D%22.35%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2219%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%3EV%3C%2Ftext%3E%3C%2Fsvg%3E'\"></span>Villarreal · LaLiga EA Sports (España) · 36 años · 1.0 M</small><em>82</em></button>"
+    },
+    {
+     "n": 80,
+     "pais": "Brasil",
+     "fu": "mundo",
+     "txt": "<button class=\"ljg\" onclick=\"MCLigas._mundoHoja('zpyvv61kc3n5s')\"><span class=\"ps DEF\">DEF</span><b>Thiago Silva</b><small><span class=\"badge-wrap\" style=\"width:14px;height:14px\"><img class=\"club-badge\" src=\"assets/escudos/top/fluminense.webp\" alt=\"Escudo Fluminense\" loading=\"lazy\" decoding=\"async\" width=\"14\" height=\"14\" onerror=\"this.onerror=null;this.src='data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%203%20L58%2011%20V30%20C58%2046%2046%2056%2032%2061%20C18%2056%206%2046%206%2030%20V11%20Z%22%20fill%3D%22%231b3a8a%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22M32%208%20V57%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22%20opacity%3D%22.35%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2219%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%3EF%3C%2Ftext%3E%3C%2Fsvg%3E'\"></span>Fluminense · Brasileirão Série A (Brasil) · 42 años · 0.5 M</small><em>82</em></button>"
+    }
+   ],
+   "mundoTrampa": "ese jugador no existe en el juego",
+   "cien": {
+    "acepta": 34,
+    "contra": 43,
+    "rechaza": 23
+   }
+  },
+  "F": {
+   "editarAjena": "solo el administrador puede editar la liga",
+   "resultadoDirecto": "permission denied for table comp_partidos",
+   "jugadorDirecto": "permission denied for table comp_jugadores",
+   "responderAjena": "solo el dueño del club puede responder",
+   "borrarAjena": "solo el administrador puede borrar la liga",
+   "ajenaNoSeVe": 0,
+   "gestionarB": true
+  },
+  "goleadores": 15,
+  "plantilla": {
+   "cambio": true,
+   "distinto": true
+  },
+  "G": {
+   "nombre": "Premier Online 2",
+   "frec": 48,
+   "formato": true,
+   "pausada": true,
+   "jugarPausada": "la liga está pausada",
+   "reanudada": true,
+   "expulsado": true,
+   "cNoVe": 0,
+   "admin": true,
+   "aNoAdmin": true,
+   "sinConfirmar": true,
+   "borrada": true,
+   "bVuelve": "principal"
+  },
+  "historial": {
+   "estado": "terminada",
+   "campeon": "Real Madrid",
+   "reglas": "anfitrion",
+   "txt": "\n  \n  \n HistorialTus ligas terminadas, con el campeón y tu puesto.\n  LaLiga AmigosCampeón: Real Madrid | Tu puesto: 🏆 Campeón (Real Madrid)Finalizada"
+  },
+  "principal": [
+   "Premier Online 23 jugadores | Temporada 2026/2027 En curso"
+  ],
+  "medidas": {
+   "390": {
+    "principal": [],
+    "crear1": [],
+    "crear2": [],
+    "crear3": [],
+    "crear4": [],
+    "crear5": [],
+    "liga": [],
+    "creada": [],
+    "tabla": [],
+    "calendario": [],
+    "mercado": [],
+    "estadisticas": [],
+    "participantes": [],
+    "plantilla": []
+   },
+   "430": {
+    "principal": [],
+    "crear1": [],
+    "crear2": [],
+    "crear3": [],
+    "crear4": [],
+    "crear5": [],
+    "liga": [],
+    "creada": [],
+    "tabla": [],
+    "calendario": [],
+    "mercado": [],
+    "estadisticas": [],
+    "participantes": [],
+    "plantilla": []
+   }
+  },
+  "I": {
+   "01": [
+    "ligas-01-unirse-publicas.png",
+    "ligas-01-historial.png",
+    "ligas-01-principal.png"
+   ],
+   "02": [
+    "ligas-02-general.png"
+   ],
+   "03": [
+    "ligas-03-equipos.png"
+   ],
+   "04": [
+    "ligas-04-formato.png"
+   ],
+   "05": [
+    "ligas-05-reglas.png"
+   ],
+   "06": [
+    "ligas-06-confirmar.png"
+   ],
+   "07": [
+    "ligas-07-creada.png"
+   ],
+   "08": [
+    "ligas-08-mercado.png",
+    "ligas-08-mis-ofertas.png",
+    "ligas-08-contraoferta.png",
+    "ligas-08-vender-ia.png",
+    "ligas-08-mercado-mundo.png",
+    "ligas-08-participantes.png",
+    "ligas-08-calendario.png",
+    "ligas-08-tabla.png",
+    "ligas-08-estadisticas.png",
+    "ligas-08-gestionar.png"
+   ],
+   "09": [
+    "ligas-09-resumen-sin-club.png",
+    "ligas-09-resumen.png",
+    "ligas-09-plantilla.png"
+   ]
+  },
+  "pedidosWS": 21
+ }
+}

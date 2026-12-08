@@ -1,0 +1,155 @@
+{
+ "partidos": [
+  {
+   "semilla": "rev0",
+   "res": "2-0",
+   "cuadros": 29780,
+   "saltos": 0,
+   "pelotaSalta": 0,
+   "superpos": 0,
+   "pieLejos": 0,
+   "arqueroLejos": 0,
+   "festejos": [
+    {
+     "min": 17,
+     "segundosHastaSaque": 18,
+     "cuadrosConAlguienFuera": 0
+    },
+    {
+     "min": 56,
+     "segundosHastaSaque": 10.2,
+     "cuadrosConAlguienFuera": 0
+    }
+   ],
+   "entretiempo": 47
+  },
+  {
+   "semilla": "rev1",
+   "res": "1-2",
+   "cuadros": 29780,
+   "saltos": 0,
+   "pelotaSalta": 0,
+   "superpos": 0,
+   "pieLejos": 0,
+   "arqueroLejos": 0,
+   "festejos": [
+    {
+     "min": 22,
+     "segundosHastaSaque": 39.4,
+     "cuadrosConAlguienFuera": 0
+    },
+    {
+     "min": 44,
+     "segundosHastaSaque": 10.2,
+     "cuadrosConAlguienFuera": 0
+    },
+    {
+     "min": 63,
+     "segundosHastaSaque": 10.2,
+     "cuadrosConAlguienFuera": 0
+    }
+   ],
+   "entretiempo": 48
+  },
+  {
+   "semilla": "rev2",
+   "res": "2-2",
+   "cuadros": 29780,
+   "saltos": 0,
+   "pelotaSalta": 0,
+   "superpos": 0,
+   "pieLejos": 0,
+   "arqueroLejos": 0,
+   "festejos": [
+    {
+     "min": 35,
+     "segundosHastaSaque": 10.2,
+     "cuadrosConAlguienFuera": 0
+    },
+    {
+     "min": 72,
+     "segundosHastaSaque": null,
+     "cuadrosConAlguienFuera": 0
+    },
+    {
+     "min": 84,
+     "segundosHastaSaque": null,
+     "cuadrosConAlguienFuera": 0
+    },
+    {
+     "min": 90,
+     "segundosHastaSaque": null,
+     "cuadrosConAlguienFuera": 0
+    }
+   ],
+   "entretiempo": 47
+  },
+  {
+   "semilla": "rev3",
+   "res": "1-1",
+   "cuadros": 30380,
+   "saltos": 0,
+   "pelotaSalta": 0,
+   "superpos": 0,
+   "pieLejos": 0,
+   "arqueroLejos": 0,
+   "festejos": [
+    {
+     "min": 43,
+     "segundosHastaSaque": 10.2,
+     "cuadrosConAlguienFuera": 0
+    },
+    {
+     "min": 56,
+     "segundosHastaSaque": 10.2,
+     "cuadrosConAlguienFuera": 0
+    }
+   ],
+   "entretiempo": 49
+  },
+  {
+   "semilla": "rev4",
+   "res": "0-2",
+   "cuadros": 29780,
+   "saltos": 0,
+   "pelotaSalta": 0,
+   "superpos": 0,
+   "pieLejos": 0,
+   "arqueroLejos": 0,
+   "festejos": [
+    {
+     "min": 16,
+     "segundosHastaSaque": 13.2,
+     "cuadrosConAlguienFuera": 0
+    },
+    {
+     "min": 54,
+     "segundosHastaSaque": 10.2,
+     "cuadrosConAlguienFuera": 0
+    }
+   ],
+   "entretiempo": 47
+  },
+  {
+   "semilla": "rev5",
+   "res": "0-0",
+   "cuadros": 29180,
+   "saltos": 0,
+   "pelotaSalta": 0,
+   "superpos": 0,
+   "pieLejos": 0,
+   "arqueroLejos": 0,
+   "festejos": [],
+   "entretiempo": 49
+  }
+ ],
+ "total": {
+  "saltos": 0,
+  "pelotaSalta": 0,
+  "superpos": 0,
+  "pieLejos": 0,
+  "arqueroLejos": 0,
+  "cuadros": 178680
+ },
+ "ejemplos": {}
+}

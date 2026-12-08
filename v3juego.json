@@ -1,0 +1,138 @@
+{
+ "ok": true,
+ "carrera": {
+  "motor": "v2",
+  "v3": true,
+  "opcionMotor": false,
+  "filaMotor": false,
+  "esV3": true,
+  "version": "3.0.0-e6"
+ },
+ "previo": {
+  "v3": true,
+  "v2": true,
+  "previa": true,
+  "aviso": true
+ },
+ "vivo": {
+  "minuto": 11,
+  "fase": "first",
+  "h": 0,
+  "a": 2,
+  "tiros": [
+   2,
+   2
+  ],
+  "pos": 55
+ },
+ "cambio": {
+  "hecho": true,
+  "entra": "Santiago Beltrán",
+  "clave": "o12"
+ },
+ "fin": {
+  "done": true,
+  "h": 3,
+  "a": 3,
+  "golesRelato": [
+   3,
+   3
+  ],
+  "tiros": [
+   19,
+   5
+  ],
+  "alArco": [
+   9,
+   3
+  ],
+  "pos": 57,
+  "ratings": 15,
+  "historial": 1,
+  "ultimo": {
+   "result": "D",
+   "h": 3,
+   "a": 3,
+   "opp": "Rosario Central",
+   "venue": "a",
+   "season": 2026,
+   "round": 1,
+   "shots": [
+    19,
+    5
+   ],
+   "pos": 57
+  },
+  "minuto": 97,
+  "tiposGol": [
+   "rebote",
+   "en_contra",
+   "area",
+   "individual",
+   "pen",
+   "corner"
+  ],
+  "entroCambio": true,
+  "eventos": 40
+ },
+ "fechas": {
+  "res": [
+   [
+    "River Plate",
+    "Estudiantes de La Plata",
+    1,
+    1
+   ],
+   [
+    "River Plate",
+    "Lanús",
+    3,
+    1
+   ],
+   [
+    "River Plate",
+    "Talleres",
+    2,
+    1
+   ],
+   [
+    "River Plate",
+    "Deportivo Riestra",
+    0,
+    1
+   ],
+   [
+    "River Plate",
+    "Tigre",
+    1,
+    0
+   ]
+  ],
+  "v3": 5,
+  "round": 6,
+  "jugados": 90,
+  "porFecha": 15,
+  "id": "cmxevfxr9v23j",
+  "points": 11
+ },
+ "recarga": {
+  "id": "cmxevfxr9v23j",
+  "round": 6,
+  "points": 11,
+  "v3": true,
+  "motor": "v2"
+ },
+ "vuelta": {
+  "partidoV3": false,
+  "v2": true,
+  "aviso": true,
+  "con2D": false,
+  "termino": true,
+  "marcadorOk": true,
+  "siguienteV3": true,
+  "v3career": true,
+  "motor": "v2"
+ },
+ "errores": [],
+ "fallas": []
+}

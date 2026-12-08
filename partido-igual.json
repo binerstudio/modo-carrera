@@ -1,0 +1,272 @@
+{
+ "out": {
+  "carrera": {
+   "menu": [
+    "▶ Partido completo",
+    "⭐ Mejores jugadas",
+    "⏭ Simular partido"
+   ],
+   "reloj": [
+    0,
+    0,
+    47,
+    54,
+    55,
+    58,
+    61,
+    67,
+    67,
+    95,
+    95
+   ],
+   "pantalla": {
+    "pagina": "match",
+    "m12M": true,
+    "host": true,
+    "lienzo": {
+     "w": 365,
+     "h": 174
+    },
+    "camaras": [
+     "tv",
+     "cen",
+     "seg",
+     "tac"
+    ],
+    "pantallaCompleta": true,
+    "velocidades": [
+     "x1",
+     "x2",
+     "x4",
+     "x1",
+     "x2",
+     "x4"
+    ],
+    "pestanas": [
+     "ESTADÍSTICAS",
+     "FORMACIONES",
+     "TÁCTICAS",
+     "EVENTOS"
+    ],
+    "v3": true,
+    "puntitos": false,
+    "visorViejo": false
+   },
+   "cam_tv": true,
+   "cam_seg": true,
+   "cam_cen": true,
+   "cam_tac": true,
+   "fin": {
+    "min": 95,
+    "lbl": "90+5",
+    "fase": "done",
+    "fin": true,
+    "h": 0,
+    "a": 1
+   }
+  },
+  "torneo": {
+   "par": [
+    "Stuttgart",
+    "Chelsea"
+   ],
+   "previaSinModos": true,
+   "estado": {
+    "club": "Stuttgart",
+    "rival": "Chelsea",
+    "propio": "local",
+    "res": null,
+    "forzado": false
+   },
+   "titulo": "Copa de Prueba",
+   "menu": [
+    "▶ Partido completo",
+    "⭐ Mejores jugadas",
+    "⏭ Simular partido"
+   ],
+   "reloj": [
+    0,
+    0,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    24,
+    24,
+    35,
+    35,
+    45,
+    65,
+    69,
+    94,
+    94
+   ],
+   "pantalla": {
+    "pagina": "match",
+    "m12M": true,
+    "host": true,
+    "lienzo": {
+     "w": 365,
+     "h": 174
+    },
+    "camaras": [
+     "tv",
+     "cen",
+     "seg",
+     "tac"
+    ],
+    "pantallaCompleta": true,
+    "velocidades": [
+     "x1",
+     "x2",
+     "x4",
+     "x1",
+     "x2",
+     "x4"
+    ],
+    "pestanas": [
+     "ESTADÍSTICAS",
+     "FORMACIONES",
+     "TÁCTICAS",
+     "EVENTOS"
+    ],
+    "v3": true,
+    "puntitos": false,
+    "visorViejo": false
+   },
+   "cam_tv": true,
+   "cam_seg": true,
+   "cam_cen": true,
+   "cam_tac": true,
+   "fin": {
+    "min": 94,
+    "lbl": "90+4",
+    "fase": "done",
+    "fin": true,
+    "h": 4,
+    "a": 1
+   },
+   "res": {
+    "gl": 4,
+    "gv": 1,
+    "minuto": 94,
+    "v3": [
+     4,
+     1
+    ]
+   },
+   "guardado": {
+    "m": "v3",
+    "gh": 4,
+    "ga": 1,
+    "vivo": 1
+   },
+   "vuelta": {
+    "torneo": true,
+    "resumen": true,
+    "career": null,
+    "match": null,
+    "barra": false
+   },
+   "clavesNuevas": [
+    "mc_torneos_v1"
+   ]
+  },
+  "online": {
+   "srv": {
+    "gl": 2,
+    "gv": 1
+   },
+   "estado": {
+    "club": "Betis",
+    "rival": "Sevilla",
+    "propio": "local",
+    "res": null,
+    "forzado": true
+   },
+   "menu": [
+    "▶ Partido completo",
+    "⭐ Mejores jugadas",
+    "⏭ Simular partido"
+   ],
+   "reloj": [
+    0,
+    0,
+    45,
+    53,
+    54,
+    58,
+    58,
+    64,
+    64,
+    73,
+    76,
+    93,
+    99,
+    99
+   ],
+   "pantalla": {
+    "pagina": "match",
+    "m12M": true,
+    "host": true,
+    "lienzo": {
+     "w": 365,
+     "h": 174
+    },
+    "camaras": [
+     "tv",
+     "cen",
+     "seg",
+     "tac"
+    ],
+    "pantallaCompleta": true,
+    "velocidades": [
+     "x1",
+     "x2",
+     "x4",
+     "x1",
+     "x2",
+     "x4"
+    ],
+    "pestanas": [
+     "ESTADÍSTICAS",
+     "FORMACIONES",
+     "TÁCTICAS",
+     "EVENTOS"
+    ],
+    "v3": true,
+    "puntitos": false,
+    "visorViejo": false
+   },
+   "cam_tv": true,
+   "cam_seg": true,
+   "cam_cen": true,
+   "cam_tac": true,
+   "fin": {
+    "min": 99,
+    "lbl": "90+9",
+    "fase": "done",
+    "fin": true,
+    "h": 2,
+    "a": 1
+   },
+   "vivo": {
+    "gl": 2,
+    "gv": 1
+   },
+   "vuelta": {
+    "verificado": true,
+    "hoja": "partido",
+    "career": null
+   }
+  }
+ },
+ "fallas": [],
+ "errores": []
+}

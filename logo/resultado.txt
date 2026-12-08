@@ -1,0 +1,50 @@
+OK    0) calco · panel-grande: tinta en común 98.2 % (mínimo 97 %), píxeles del mismo color 99.6 % (capturas calco-panel-grande.png)
+OK    0) calco · logo-horizontal: tinta en común 87.7 % (mínimo 85 %), píxeles del mismo color 96.1 % (capturas calco-logo-horizontal.png)
+OK    0) calco · logo-apilado: tinta en común 88.6 % (mínimo 85 %), píxeles del mismo color 96.3 % (capturas calco-logo-apilado.png)
+OK    0) calco · icono-de-app: tinta en común 94.8 % (mínimo 93 %), píxeles del mismo color 97.9 % (capturas calco-icono-de-app.png)
+OK    0) los SVG no llevan la imagen de referencia de fondo (solo trazos)
+OK    0) colores exactos: solo #0E3B2E, #F5F5F0 y #F2C230 (y blanco/negro en las versiones a un color)
+OK    0) nombre calcado letra por letra: MODO CARRERA 11 letras, MANAGER DE FÚTBOL 15 letras con la tilde de la Ú
+OK    1) los 17 SVG de marca existen
+OK    1) los 20 PNG de íconos existen con su tamaño exacto
+OK    1) favicon.ico con 16, 32 y 48 px
+OK    1) manifest: 14 íconos (192, 512, 1024 y maskable) y todos existen
+OK    1) el manifest no usa íconos viejos
+OK    2) ícono 16 px: verde 41%, blanco (anillo y M) 19%, amarillo (C) 3%
+OK    2) ícono 32 px: verde 52%, blanco (anillo y M) 24%, amarillo (C) 4%
+OK    2) ícono 1024 px: verde 77%, blanco (anillo y M) 20%, amarillo (C) 3%
+OK    3) título de la pestaña: "MODO CARRERA"
+OK    3) favicon (svg, 32, 16, ico) y apple-touch-icon enlazados: 9 enlaces, todos existen: true
+OK    4) pantalla de carga: logo apilado nuevo sobre el fondo de carga
+OK    4) celular oscuro · inicio: símbolo sí (26 px, anillo y M blanco, C amarilla), nombre calcado blanco, corona no, desborde no
+OK    4) celular oscuro · cuenta: corona no, desborde no
+OK    4) celular oscuro · acerca-de: corona no, desborde no
+OK    4) 390/oscuro Acerca de: el ícono de la app es el nuevo (icono-redondeado.svg)
+OK    4) celular oscuro · torneos: símbolo sí (32 px, anillo y M blanco, C amarilla), nombre calcado blanco, corona no, desborde no
+OK    4) celular oscuro · ligas-online: símbolo sí (28 px, anillo y M blanco, C amarilla), nombre calcado blanco, corona no, desborde no
+OK    4) celular oscuro · carrera: corona no, desborde no
+OK    4) celular claro · inicio: símbolo sí (26 px, anillo y M verde, C amarilla), nombre calcado verde, corona no, desborde no
+OK    4) celular claro · cuenta: corona no, desborde no
+OK    4) celular claro · acerca-de: corona no, desborde no
+OK    4) 390/claro Acerca de: el ícono de la app es el nuevo (icono-redondeado.svg)
+OK    4) celular claro · torneos: símbolo sí (32 px, anillo y M verde, C amarilla), nombre calcado verde, corona no, desborde no
+OK    4) celular claro · ligas-online: símbolo sí (28 px, anillo y M verde, C amarilla), nombre calcado verde, corona no, desborde no
+OK    4) celular claro · carrera: corona no, desborde no
+OK    4) compu oscuro · inicio: símbolo sí (30 px, anillo y M blanco, C amarilla), nombre calcado blanco, corona no, desborde no
+OK    4) compu oscuro · cuenta: corona no, desborde no
+OK    4) compu oscuro · acerca-de: corona no, desborde no
+OK    4) 1366/oscuro Acerca de: el ícono de la app es el nuevo (icono-redondeado.svg)
+OK    4) compu oscuro · torneos: símbolo sí (32 px, anillo y M blanco, C amarilla), nombre calcado blanco, corona no, desborde no
+OK    4) compu oscuro · ligas-online: símbolo sí (28 px, anillo y M blanco, C amarilla), nombre calcado blanco, corona no, desborde no
+OK    4) compu oscuro · carrera: símbolo sí (26 px, anillo y M blanco, C amarilla), nombre calcado blanco, corona no, desborde no
+OK    4) compu claro · inicio: símbolo sí (30 px, anillo y M verde, C amarilla), nombre calcado verde, corona no, desborde no
+OK    4) compu claro · cuenta: corona no, desborde no
+OK    4) compu claro · acerca-de: corona no, desborde no
+OK    4) 1366/claro Acerca de: el ícono de la app es el nuevo (icono-redondeado.svg)
+OK    4) compu claro · torneos: símbolo sí (32 px, anillo y M verde, C amarilla), nombre calcado verde, corona no, desborde no
+OK    4) compu claro · ligas-online: símbolo sí (28 px, anillo y M verde, C amarilla), nombre calcado verde, corona no, desborde no
+OK    4) compu claro · carrera: símbolo sí (26 px, anillo y M verde, C amarilla), nombre calcado verde, corona no, desborde no
+OK    4) celular oscuro · torneo: símbolo sí (32 px, anillo y M blanco, C amarilla), nombre calcado blanco, corona no, desborde no
+OK    5) el fondo base de la app es el verde de la marca (oscuro rgb(10, 31, 24), claro rgb(232, 240, 235))
+OK    5) css/marca.css solo define variables de la marca (--mc-sim, --mc-c)
+OK    0 errores de JS

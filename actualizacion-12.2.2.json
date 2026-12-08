@@ -1,0 +1,72 @@
+{
+ "modo": "12.2.2",
+ "ok": true,
+ "antes": {
+  "title": "MODO CARRERA 12.2",
+  "carreras": [
+   {
+    "elegido": "v1 (único)",
+    "id": "cmxey49yg7g1w",
+    "motor": null,
+    "v3": null,
+    "round": 4,
+    "points": 10,
+    "gf": 6,
+    "ga": 1,
+    "squad": "25 jugadores",
+    "budget": 74,
+    "transfers": 0
+   }
+  ]
+ },
+ "boot": {
+  "title": "MODO CARRERA",
+  "version": "13.0.0",
+  "snapshot": [
+   "Antes de actualizar a la versión 13.0.0 (venía de 12.2)"
+  ],
+  "respaldo": "copiada",
+  "activa": "cmxey49yg7g1w",
+  "motorEnAjustes": false
+ },
+ "despues": [
+  {
+   "elegido": "v1 (único)",
+   "antes": {
+    "motor": null,
+    "v3": null
+   },
+   "abre": true,
+   "id": "cmxey49yg7g1w",
+   "motor": "v2",
+   "v3": true,
+   "motorAnterior": "v1",
+   "schema": 3,
+   "round": 4,
+   "points": 10,
+   "gf": 6,
+   "ga": 1,
+   "squad": "25 jugadores",
+   "budget": 74,
+   "transfers": 0,
+   "rotacion": false,
+   "fijos": 0,
+   "fichaAtributos": 30,
+   "fichaEstimado": true,
+   "fichaClub": true,
+   "partidoV3": true,
+   "aviso2": false,
+   "termino": true,
+   "marcadorOk": true,
+   "avanzo": true,
+   "guardadoV3": true,
+   "e5AlAbrir": false,
+   "panelE5": true,
+   "fichajeE5": "firmado",
+   "firmo": true,
+   "camposDistintos": []
+  }
+ ],
+ "errores": [],
+ "fallas": []
+}

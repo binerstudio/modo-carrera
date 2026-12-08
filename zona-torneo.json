@@ -1,0 +1,499 @@
+{
+ "A": {
+  "id": "tmxewa0ih3qp",
+  "equipos": 32,
+  "tipo": "grupos-ko",
+  "grupos": 8,
+  "clasifican": 2,
+  "motor": "v2",
+  "club": "Tottenham",
+  "vista": "ver"
+ },
+ "B": {
+  "club": "Tottenham",
+  "entra": "Andrew Robertson",
+  "sale": "Sávio",
+  "penales": "Andrew Robertson",
+  "guardado": {
+   "form": "4-4-2",
+   "estilo": "Contraataque",
+   "mentalidad": 80,
+   "presion": 50,
+   "ancho": 50,
+   "profundidad": 50,
+   "ritmo": 50,
+   "capitan": "Pedro Porro",
+   "penales": "Andrew Robertson",
+   "libres": "",
+   "corners": "",
+   "xi": [
+    "Pedro Porro",
+    "Jan Paul van Hecke",
+    "Marcos Senesi",
+    "Micky van de Ven",
+    "Sandro Tonali",
+    "James Maddison",
+    "Xavi Simons",
+    "Dejan Kulusevski",
+    "Omar Marmoush",
+    "Mohammed Kudus",
+    "Andrew Robertson"
+   ]
+  },
+  "otro": "4-3-3",
+  "v2": {
+   "k": "0|Tottenham|Leeds United",
+   "motor": "v2",
+   "form": "4-4-2",
+   "xi": [
+    "Pedro Porro",
+    "Jan Paul van Hecke",
+    "Marcos Senesi",
+    "Micky van de Ven",
+    "Sandro Tonali",
+    "James Maddison",
+    "Xavi Simons",
+    "Dejan Kulusevski",
+    "Omar Marmoush",
+    "Mohammed Kudus",
+    "Andrew Robertson"
+   ]
+  },
+  "equipoV3": {
+   "form": "4-4-2",
+   "estilo": "Contraataque",
+   "mentalidad": 80,
+   "pen": "Andrew Robertson"
+  }
+ },
+ "C": {
+  "jugadosV3": [
+   {
+    "par": [
+     "Leeds United",
+     "Borussia Mönchengladbach"
+    ],
+    "modo": "completo",
+    "r": {
+     "m": "v3",
+     "gh": 0,
+     "ga": 1,
+     "vivo": 1,
+     "form": [
+      "4-3-3",
+      "4-3-3"
+     ]
+    }
+   },
+   {
+    "par": [
+     "Newcastle",
+     "América"
+    ],
+    "modo": "mejores",
+    "r": {
+     "m": "v3",
+     "gh": 0,
+     "ga": 0,
+     "vivo": 1,
+     "form": [
+      "4-3-3",
+      "4-3-3"
+     ]
+    }
+   },
+   {
+    "par": [
+     "Brentford",
+     "Austin FC"
+    ],
+    "modo": "simular",
+    "r": {
+     "m": "v3",
+     "gh": 4,
+     "ga": 0,
+     "vivo": 1,
+     "form": [
+      "4-3-3",
+      "4-3-3"
+     ]
+    }
+   },
+   {
+    "par": [
+     "Chelsea",
+     "AC Milan"
+    ],
+    "modo": "simular",
+    "r": {
+     "m": "v3",
+     "gh": 0,
+     "ga": 1,
+     "vivo": 1,
+     "form": [
+      "4-3-3",
+      "4-3-3"
+     ]
+    }
+   },
+   {
+    "par": [
+     "AC Milan",
+     "Tottenham"
+    ],
+    "modo": "simular",
+    "r": {
+     "m": "v3",
+     "gh": 3,
+     "ga": 0,
+     "vivo": 1,
+     "form": [
+      "4-3-3",
+      "4-4-2"
+     ]
+    }
+   },
+   {
+    "par": [
+     "AC Milan",
+     "Liverpool"
+    ],
+    "modo": "simular",
+    "r": {
+     "m": "v3",
+     "gh": 1,
+     "ga": 4,
+     "vivo": 1,
+     "form": [
+      "4-3-3",
+      "4-3-3"
+     ]
+    }
+   },
+   {
+    "par": [
+     "Liverpool",
+     "Barcelona"
+    ],
+    "modo": "simular",
+    "r": {
+     "m": "v3",
+     "gh": 4,
+     "ga": 0,
+     "vivo": 1,
+     "form": [
+      "4-3-3",
+      "4-3-3"
+     ]
+    }
+   }
+  ],
+  "fechas": 6,
+  "ultimo": {
+   "titulares": [
+    [
+     0,
+     "Alisson"
+    ],
+    [
+     0,
+     "Virgil van Dijk"
+    ],
+    [
+     0,
+     "Milos Kerkez"
+    ],
+    [
+     0,
+     "Jeremie Frimpong"
+    ],
+    [
+     0,
+     "Dominik Szoboszlai"
+    ],
+    [
+     0,
+     "Florian Wirtz"
+    ],
+    [
+     0,
+     "Ryan Gravenberch"
+    ],
+    [
+     0,
+     "Alexander Isak"
+    ],
+    [
+     0,
+     "Bradley Barcola"
+    ],
+    [
+     0,
+     "Hugo Ekitiké"
+    ],
+    [
+     1,
+     "Joan García"
+    ],
+    [
+     1,
+     "Pau Cubarsí"
+    ],
+    [
+     1,
+     "João Cancelo"
+    ],
+    [
+     1,
+     "Rodri"
+    ],
+    [
+     1,
+     "Pedri"
+    ],
+    [
+     1,
+     "Frenkie de Jong"
+    ],
+    [
+     1,
+     "Raphinha"
+    ],
+    [
+     1,
+     "Karim Adeyemi"
+    ],
+    [
+     1,
+     "Lamine Yamal"
+    ],
+    [
+     0,
+     "Ronald Araújo"
+    ],
+    [
+     1,
+     "Eric García"
+    ],
+    [
+     1,
+     "Jules Koundé"
+    ]
+   ],
+   "estado": "Liverpool"
+  },
+  "v3Club": {
+   "m": "v3",
+   "form": "4-4-2",
+   "xi": [
+    "Pedro Porro",
+    "Jan Paul van Hecke",
+    "Marcos Senesi",
+    "Micky van de Ven",
+    "Sandro Tonali",
+    "James Maddison",
+    "Xavi Simons",
+    "Dejan Kulusevski",
+    "Omar Marmoush",
+    "Mohammed Kudus",
+    "Andrew Robertson"
+   ],
+   "pen": "Andrew Robertson",
+   "estilo": "Contraataque",
+   "jugo": [
+    "Pedro Porro",
+    "Jan Paul van Hecke",
+    "Marcos Senesi",
+    "Micky van de Ven",
+    "James Maddison",
+    "Xavi Simons",
+    "Dejan Kulusevski",
+    "Mohammed Kudus",
+    "Andrew Robertson",
+    "Omar Marmoush",
+    "Sandro Tonali"
+   ]
+  },
+  "partido_completo": {
+   "min": 12,
+   "v3": true,
+   "cv": true
+  },
+  "preAntes": 4,
+  "consumidos": {
+   "pre": 0,
+   "v3": 4
+  },
+  "tabEstadísticas": true,
+  "tabAlineaciones": true,
+  "tabEventos": true,
+  "tabComentarios": true,
+  "tabResumen": true,
+  "cinta": {
+   "rt": "coment",
+   "puntitos": false,
+   "visorViejo": false
+  },
+  "capElim": 1,
+  "campeon": "Liverpool",
+  "jugadas": 7,
+  "campeonEnPantalla": true,
+  "totales": {
+   "partidos": 63,
+   "v3": 8,
+   "v2": 55,
+   "conGoles": 60,
+   "conStats": 63,
+   "conDest": 63
+  }
+ },
+ "D": {
+  "pantallas": {
+   "1 Partidos": {
+    "botones": 30,
+    "vivos": 29,
+    "activos": 1,
+    "deshab": 0
+   },
+   "Previa": {
+    "botones": 6,
+    "vivos": 6,
+    "activos": 0,
+    "deshab": 0
+   },
+   "2 Tabla": {
+    "botones": 15,
+    "vivos": 13,
+    "activos": 2,
+    "deshab": 0
+   },
+   "3 Calendario": {
+    "botones": 14,
+    "vivos": 12,
+    "activos": 2,
+    "deshab": 0
+   },
+   "4 Equipos": {
+    "botones": 21,
+    "vivos": 19,
+    "activos": 1,
+    "deshab": 1
+   },
+   "5 Editar equipo": {
+    "botones": 7,
+    "vivos": 7,
+    "activos": 0,
+    "deshab": 0
+   },
+   "5a Alineación": {
+    "botones": 28,
+    "vivos": 27,
+    "activos": 1,
+    "deshab": 0
+   },
+   "5b Plantilla": {
+    "botones": 3,
+    "vivos": 3,
+    "activos": 0,
+    "deshab": 0
+   },
+   "5c Tácticas": {
+    "botones": 16,
+    "vivos": 14,
+    "activos": 2,
+    "deshab": 0
+   },
+   "5d Capitán y roles": {
+    "botones": 3,
+    "vivos": 3,
+    "activos": 0,
+    "deshab": 0
+   },
+   "6 Ajustes": {
+    "botones": 15,
+    "vivos": 14,
+    "activos": 1,
+    "deshab": 0
+   },
+   "6 Gestionar equipos": {
+    "botones": 69,
+    "vivos": 69,
+    "activos": 0,
+    "deshab": 0
+   },
+   "6 Hoja Editar nombre": {
+    "botones": 2,
+    "vivos": 2,
+    "activos": 0,
+    "deshab": 0
+   },
+   "6 Hoja Editar temporada": {
+    "botones": 4,
+    "vivos": 4,
+    "activos": 0,
+    "deshab": 0
+   },
+   "6 Hoja Reglas de simulación": {
+    "botones": 12,
+    "vivos": 6,
+    "activos": 6,
+    "deshab": 0
+   },
+   "6 Hoja Eliminar torneo": {
+    "botones": 2,
+    "vivos": 2,
+    "activos": 0,
+    "deshab": 0
+   },
+   "7 Eliminatorias": {
+    "botones": 17,
+    "vivos": 14,
+    "activos": 3,
+    "deshab": 0
+   },
+   "8 Resumen del partido": {
+    "botones": 13,
+    "vivos": 11,
+    "activos": 1,
+    "deshab": 1
+   },
+   "9 Cuadro": {
+    "botones": 4,
+    "vivos": 4,
+    "activos": 0,
+    "deshab": 0
+   },
+   "10 Menú ⋮": {
+    "botones": 5,
+    "vivos": 5,
+    "activos": 0,
+    "deshab": 0
+   },
+   "10 Compartir": {
+    "botones": 4,
+    "vivos": 4,
+    "activos": 0,
+    "deshab": 0
+   },
+   "Partidos (terminado)": {
+    "botones": 13,
+    "vivos": 11,
+    "activos": 1,
+    "deshab": 1
+   }
+  },
+  "muertos": [],
+  "selGrupo": true,
+  "puntoGrupo": true,
+  "porRonda": true,
+  "total": 303,
+  "vivos": 279
+ },
+ "E": {
+  "desborde": 0,
+  "comparadas": 10,
+  "peso": 125343
+ },
+ "fallas": [],
+ "ok": true
+}

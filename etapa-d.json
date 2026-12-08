@@ -1,0 +1,723 @@
+{
+ "prensa": {
+  "partido": [
+   "River Plate",
+   "Boca Juniors",
+   "Copa Argentina · Octavos de final · CLÁSICO"
+  ],
+  "importante": true,
+  "clasico": "Superderby",
+  "aparece": true,
+  "moralAjustada": false,
+  "antes": {
+   "moral": 84,
+   "dir": 82,
+   "afi": 60
+  },
+  "despues": {
+   "moral": 93,
+   "dir": 82,
+   "afi": 69,
+   "hist": [
+    2026,
+    9,
+    "pre",
+    "cdc",
+    9,
+    0,
+    9
+   ],
+   "noticia": [
+    "\"Vamos a ganar\": el DT de River Plate se tiene fe ante Boca Juniors"
+   ],
+   "promesa": true
+  },
+  "motor": 85,
+  "saltear": {
+   "r": [
+    0,
+    0,
+    0
+   ],
+   "igual": true
+  }
+ },
+ "segundos2T": 50,
+ "noticias": {
+  "total": 220,
+  "tipos": {
+   "I": 47,
+   "O": 2,
+   "N": 4,
+   "L": 2,
+   "X": 24,
+   "M": 4,
+   "S": 8,
+   "R": 68,
+   "K": 7,
+   "C": 30,
+   "G": 17,
+   "F": 6,
+   "P": 1
+  },
+  "problemas": [],
+  "nProblemas": 0,
+  "kb": 9.2,
+  "temporadas": [
+   2027,
+   2026,
+   2028
+  ]
+ },
+ "inicio": 3,
+ "celeb": {
+  "reales": [],
+  "celebradas": [],
+  "lista": []
+ },
+ "final": {
+  "forzada": true,
+  "campeon": "River Plate",
+  "aparece": true,
+  "txt": " Campeón · 2028/29 · números de la temporadaCopa ArgentinaRiver Plate 33Partidos7-12-14G-E-P23-29Goles GoleadorTobías Andrada7 golesFiguraTobías Andrada8 goles + asistencias Mis títulosContinuar",
+  "nuevas": 1,
+  "confeti": true
+ },
+ "misTitulos": "CelebracionesCopa ArgentinaRiver Plate · 2028/29 · 33 partidos, 23 golesVer",
+ "kb": 558,
+ "pack": {
+  "r": {
+   "clubes": 2,
+   "jugadores": 3,
+   "imagenes": 6
+  },
+  "estado": "Listo: 6 imágenes (2 clubes, 3 jugadores).",
+  "med": [
+   [
+    "c|boca-juniors|1",
+    800,
+    600,
+    "image/webp"
+   ],
+   [
+    "c|river-plate|1",
+    800,
+    500,
+    "image/webp"
+   ],
+   [
+    "c|river-plate|2",
+    800,
+    600,
+    "image/webp"
+   ],
+   [
+    "j|ezequiel-centurion",
+    256,
+    256,
+    "image/webp"
+   ],
+   [
+    "j|lucas-martinez-quarta",
+    256,
+    256,
+    "image/webp"
+   ],
+   [
+    "j|nicolas-otamendi",
+    256,
+    256,
+    "image/webp"
+   ]
+  ]
+ },
+ "export": {
+  "filas": 59262,
+  "cabecera": "tipo,id,nombre,club,posicion",
+  "clubes": 4292,
+  "jugadores": 54970,
+  "ejemplo": "jugador,ezequiel-centurion,Ezequiel Centurión,River Plate,POR",
+  "river": "club,river-plate,River Plate,,",
+  "archivo": "modo-carrera-lista-pack.csv"
+ },
+ "vistas": {
+  "plantel": 6,
+  "ficha": true,
+  "botonFoto": true,
+  "noticias": 1,
+  "grafico": true,
+  "mercado": 1,
+  "resumen": true,
+  "resumenCaras": 5
+ },
+ "foto": {
+  "jugador": "Marcos Acuña",
+  "cara": true,
+  "enFicha": true,
+  "quitar": true
+ },
+ "persiste": {
+  "resumen": {
+   "clubes": 2,
+   "jugadores": 4,
+   "imagenes": 7
+  },
+  "cara": true
+ },
+ "borrar": {
+  "clubes": 0,
+  "jugadores": 1,
+  "imagenes": 1
+ },
+ "otrosModos": {
+  "jugo": true,
+  "previa": {
+   "prensa": false,
+   "cel": false,
+   "pagina": "match"
+  },
+  "fin": {
+   "prensa": false,
+   "cel": false,
+   "aviso": false,
+   "flash": false
+  },
+  "volver": true,
+  "antes": {
+   "hechas": 0,
+   "h": 0,
+   "celeb": 0,
+   "club": "River Plate"
+  },
+  "despues": {
+   "res": true,
+   "hechas": 0,
+   "h": 0,
+   "celeb": 0,
+   "club": "River Plate",
+   "aparte": false,
+   "activo": false
+  }
+ },
+ "gemas": {
+  "inicial": 50,
+  "compra": {
+   "saldo": 0,
+   "jugador": "Santiago Beltrán",
+   "mejora": true,
+   "grl": [
+    70,
+    71
+   ]
+  },
+  "historial": [
+   [
+    -50,
+    "entreno_especial"
+   ],
+   [
+    50,
+    "inicial"
+   ]
+  ],
+  "sinSaldo": {
+   "ok": false,
+   "saldo": 0
+  },
+  "trasEditarLS": 0,
+  "trasEditarCareer": 0,
+  "servidor": {
+   "insertar": 401,
+   "actualizar": 401,
+   "actualizadas": 0,
+   "rpcSinSesion": 401
+  },
+  "tienda": "Gemas 0En este dispositivo TiendaGratisUsosHistorial100 gemasUSD 0,99Próximamente550 gemasUSD 4,99Próximamente1.200 gemasUSD 9,99Próximamente2.500 gemasUSD 19,99Próximamente Quitar anunciosPago único · USD 2,99Próximamente Todavía no hay compras con dinero real. Las gemas se consiguen gratis con videos y logros."
+ },
+ "pantallas": {
+  "390-oscuro": {
+   "01-inicio-destacadas": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "02-diario": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "03-diario-mercado": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "04-noticia": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "05-conferencia": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "06-celebracion": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "07-animacion-corta": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "08-gemas-tienda": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "09-gemas-gratis": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "10-gemas-historial": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "11-configuracion-imagenes": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "12-pack": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "13-mis-titulos": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   }
+  },
+  "390-claro": {
+   "01-inicio-destacadas": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "02-diario": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "03-diario-mercado": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "04-noticia": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "05-conferencia": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "06-celebracion": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "07-animacion-corta": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "08-gemas-tienda": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "09-gemas-gratis": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "10-gemas-historial": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "11-configuracion-imagenes": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "12-pack": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "13-mis-titulos": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   }
+  },
+  "1280-oscuro": {
+   "01-inicio-destacadas": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "02-diario": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "03-diario-mercado": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "04-noticia": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "05-conferencia": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "06-celebracion": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "07-animacion-corta": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "08-gemas-tienda": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "09-gemas-gratis": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "10-gemas-historial": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "11-configuracion-imagenes": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "12-pack": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "13-mis-titulos": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   }
+  },
+  "1280-claro": {
+   "01-inicio-destacadas": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "02-diario": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "03-diario-mercado": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "04-noticia": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "05-conferencia": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "06-celebracion": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "07-animacion-corta": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "08-gemas-tienda": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "09-gemas-gratis": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "10-gemas-historial": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "11-configuracion-imagenes": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "12-pack": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "13-mis-titulos": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   }
+  }
+ },
+ "sinAnim": {
+  "off": true,
+  "animacion": "none",
+  "vuelve": true
+ },
+ "fallas": [],
+ "errores": [],
+ "ok": true
+}

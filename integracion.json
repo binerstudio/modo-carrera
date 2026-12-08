@@ -1,0 +1,81 @@
+{
+ "A": {
+  "paises": 77,
+  "casos": 468,
+  "movs": 2412,
+  "llaves": 372,
+  "liguillas": 6,
+  "dif": []
+ },
+ "B": {
+  "divisiones": 137,
+  "malas": [],
+  "nMalas": 0,
+  "sinAsc": [],
+  "nSinAsc": 0,
+  "reglas": 91,
+  "perdidas": 0,
+  "okMov": true,
+  "sinReglaEnDatos": [
+   "México · Liga de Expansión MX"
+  ]
+ },
+ "C": {
+  "res": [
+   {
+    "tipo": "liga",
+    "equipos": 8,
+    "campeon": "Vegalta Sendai",
+    "ok": true
+   },
+   {
+    "tipo": "liga-playoff",
+    "equipos": 8,
+    "campeon": "Bradford City",
+    "ok": true
+   },
+   {
+    "tipo": "grupos-ko",
+    "equipos": 16,
+    "campeon": "Albirex Niigata",
+    "ok": true
+   },
+   {
+    "tipo": "ko",
+    "equipos": 16,
+    "campeon": "AFC Wimbledon",
+    "ok": true
+   }
+  ],
+  "carreraIntacta": true,
+  "pool": 32,
+  "buscador": {
+   "club": "Vegalta Sendai",
+   "encontrado": true
+  }
+ },
+ "D": {
+  "r1": {
+   "club": "Birmingham City",
+   "arqueros": 3,
+   "lesEnOnce": 0,
+   "por": 1,
+   "emergencia": [
+    "Ben Mitchell"
+   ],
+   "original": "DEL"
+  },
+  "sim": [
+   0,
+   1
+  ],
+  "r2": {
+   "sanos": 9,
+   "lesEnOnce": 2,
+   "por": 1,
+   "once": 11
+  }
+ },
+ "fallas": [],
+ "ok": true
+}

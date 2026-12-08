@@ -1,0 +1,946 @@
+{
+ "fallas": [],
+ "out": {
+  "pantallas": {
+   "390": {
+    "inicio-carrera": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "inicio-torneos": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "inicio-online": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "inicio-federacion": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "cuenta": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "torneos": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "torneoNuevo": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "partido": {
+     "top": 218,
+     "bottom": 391,
+     "alto": 844,
+     "entra": true
+    },
+    "online-principal": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-unirse": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-crear-1": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-crear-2": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-crear-3": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-crear-4": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-crear-5": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-creada": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-resumen": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-tabla": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-calendario": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-plantilla": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-mercado": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-estadisticas": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-participantes": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-mercado-vender": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-mercado-mundo": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-gestionar": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    }
+   },
+   "430": {
+    "inicio-carrera": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "inicio-torneos": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "inicio-online": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "inicio-federacion": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "cuenta": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "torneos": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "torneoNuevo": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "partido": {
+     "top": 225,
+     "bottom": 416,
+     "alto": 932,
+     "entra": true
+    },
+    "online-principal": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-unirse": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-crear-1": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-crear-2": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-crear-3": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-crear-4": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-crear-5": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-creada": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-resumen": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-tabla": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-calendario": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-plantilla": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-mercado": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-estadisticas": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-participantes": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-mercado-vender": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-mercado-mundo": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-gestionar": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    }
+   },
+   "1280": {
+    "inicio-carrera": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "inicio-torneos": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "inicio-online": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "inicio-federacion": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "inicioEscritorio": {
+     "ancho": 1212,
+     "cols": 2,
+     "centro": 0,
+     "sinArte": true,
+     "h1": 30.72,
+     "alturaBoton": 38
+    },
+    "cuenta": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "torneos": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "torneoNuevo": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "partido": {
+     "top": 287,
+     "bottom": 767,
+     "alto": 800,
+     "entra": true
+    },
+    "online-principal": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-unirse": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-crear-1": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-crear-2": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-crear-3": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-crear-4": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-crear-5": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-creada": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-resumen": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-tabla": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-calendario": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-plantilla": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-mercado": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-estadisticas": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-participantes": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-mercado-vender": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-mercado-mundo": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-gestionar": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    }
+   },
+   "1440": {
+    "inicio-carrera": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "inicio-torneos": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "inicio-online": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "inicio-federacion": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "inicioEscritorio": {
+     "ancho": 1212,
+     "cols": 2,
+     "centro": 0,
+     "sinArte": true,
+     "h1": 32,
+     "alturaBoton": 38
+    },
+    "cuenta": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "torneos": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "torneoNuevo": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "partido": {
+     "top": 287,
+     "bottom": 829,
+     "alto": 900,
+     "entra": true
+    },
+    "online-principal": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-unirse": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-crear-1": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-crear-2": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-crear-3": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-crear-4": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-crear-5": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-creada": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-resumen": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-tabla": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-calendario": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-plantilla": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-mercado": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-estadisticas": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-participantes": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-mercado-vender": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-mercado-mundo": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-gestionar": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    }
+   },
+   "1920": {
+    "inicio-carrera": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "inicio-torneos": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "inicio-online": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "inicio-federacion": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "inicioEscritorio": {
+     "ancho": 1452,
+     "cols": 2,
+     "centro": 0,
+     "sinArte": true,
+     "h1": 32,
+     "alturaBoton": 38
+    },
+    "cuenta": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "torneos": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "torneoNuevo": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "partido": {
+     "top": 287,
+     "bottom": 940,
+     "alto": 1080,
+     "entra": true
+    },
+    "online-principal": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-unirse": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-crear-1": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-crear-2": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-crear-3": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-crear-4": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-crear-5": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-creada": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-resumen": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-tabla": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-calendario": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-plantilla": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-mercado": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-estadisticas": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-liga-participantes": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-mercado-vender": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-mercado-mundo": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    },
+    "online-gestionar": {
+     "gig": [],
+     "chico": [],
+     "nChico": 0,
+     "fuera": [],
+     "scrollX": false
+    }
+   }
+  }
+ }
+}

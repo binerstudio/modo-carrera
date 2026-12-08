@@ -1,0 +1,256 @@
+{
+ "A": {
+  "persona": "cv-login",
+  "login": true,
+  "engranaje": "cv-ajustes",
+  "pedidosSinCuenta": []
+ },
+ "B": {
+  "antes": [],
+  "historia": [
+   [
+    "L",
+    0,
+    2
+   ]
+  ],
+  "cartel": "🏆 Logro desbloqueado: Debut",
+  "despues": [
+   "primer_partido"
+  ]
+ },
+ "C": {
+  "registro": "✅ Cuenta creada. Te mandamos un mail a manager@modocarrera.com para confirmarla: después iniciá sesión acá.",
+  "usuarioCreado": [
+   "manager"
+  ],
+  "repetido": "Ese nombre de usuario ya está en uso.",
+  "sinConfirmar": "Todavía no confirmaste tu email: buscá el mail que te mandamos.",
+  "ojo": "text",
+  "entro": "cv-cuenta",
+  "nombre": "manager",
+  "perfilCreado": true,
+  "logrosSubidos": [
+   "cuenta"
+  ],
+  "confirma": true,
+  "salio": "cv-login",
+  "sinSesion": true,
+  "recuperar": [
+   "manager@modocarrera.com"
+  ],
+  "prox": [
+   "Próximamente",
+   "Próximamente"
+  ],
+  "provToast": "✅ Entraste a tu cuenta,Cerraste sesión,Google: próximamente",
+  "recordar": true
+ },
+ "D": {
+  "perfil": "cv-perfil",
+  "archivos": [
+   "uc615ca91-0000-4000-8000-daac9c432ce3/foto-mxewedr0.webp"
+  ],
+  "avatar": "avatares/uc615ca91-0000-4000-8000-daac9c432ce3/foto-mxewedr0.webp",
+  "img": "https://jeccovucmdjnyokhhpzb.supabase.co/storage/v1/object/public/avatares/uc615ca91-0000-4000-8000-daac9c432ce3/foto-mxewedr0.webp",
+  "pais": "Uruguay",
+  "usuario": "manager_10",
+  "email": [
+   [
+    "uc615ca91-0000-4000-8000-daac9c432ce3",
+    "nuevo@modocarrera.com"
+   ]
+  ]
+ },
+ "E": {
+  "carrera": "cmxeweevn1yul",
+  "auto0": true,
+  "auto1": false,
+  "subida": [
+   "cmxeweevn1yul"
+  ],
+  "lista": 1,
+  "logroNube": true,
+  "renombre": "Mi River",
+  "bajada": {
+   "partidos": 3,
+   "indice": true
+  },
+  "conflicto": "☁️ Hay dos versiones de esta carreraCambio local\n  En este dispositivoTemporada 2026 · fecha 2En la nube (Linux · Chrome)Temporada 2026 · fecha 28/12/26, 4:13 p. m.\n  La seguiste en este dispositivo y también en otro. ¿Cuál querés conservar? La otra queda guardada como respaldo en este dispositivo.\n  Quedarme con la de este dispositivoUsar la de la nubeDecidir después",
+  "borrada": true
+ },
+ "F": {
+  "pantalla": {
+   "w": 5,
+   "d": 2,
+   "l": 2,
+   "ef": 63,
+   "pj": 9,
+   "temps": 1,
+   "ligas": 1,
+   "copas": 1,
+   "mayor": "5 - 0",
+   "racha": 2,
+   "grafico": true
+  },
+  "esperado": {
+   "pj": 9,
+   "w": 5,
+   "d": 2,
+   "l": 2,
+   "ef": 63,
+   "ligas": 1,
+   "copas": 1,
+   "temps": 1,
+   "mayor": "5 - 0",
+   "racha": 2
+  },
+  "tabLogros": true
+ },
+ "G": {
+  "obtenidos": [
+   "cuenta",
+   "primer_partido",
+   "primera_victoria",
+   "nube",
+   "goleada",
+   "podio",
+   "campeon_liga",
+   "copa_nacional",
+   "dos_carreras",
+   "temporada_1"
+  ],
+  "enCuenta": [
+   "cuenta",
+   "primer_partido",
+   "primera_victoria",
+   "nube",
+   "goleada",
+   "podio",
+   "campeon_liga",
+   "copa_nacional",
+   "dos_carreras",
+   "temporada_1"
+  ],
+  "lista": 14,
+  "progreso": "10 / 30 logros"
+ },
+ "H": {
+  "dif": [
+   "Difícil",
+   "Difícil"
+  ],
+  "vel": 4,
+  "estilo": "mejores",
+  "tema": [
+   "grafito",
+   "#b9c2d0"
+  ],
+  "claro": [
+   true,
+   "none",
+   0.9330909803921569
+  ],
+  "texto": [
+   "grande",
+   "1.1"
+  ],
+  "musica": false,
+  "efectos": false,
+  "idioma": "en",
+  "idioma2": "es",
+  "region": "Chile",
+  "partido": 4,
+  "enCuenta": {
+   "dificultad": "Difícil",
+   "velocidad": 4,
+   "estilo": "mejores",
+   "tema": "dorado",
+   "modo": "oscuro",
+   "texto": "medio",
+   "musica": false,
+   "efectos": false,
+   "idioma": "es",
+   "region": "Chile"
+  },
+  "persisten": {
+   "tema": "dorado",
+   "region": "Chile",
+   "sesion": true
+  }
+ },
+ "K": {
+  "comparadas": 8
+ },
+ "I": {
+  "pantallas": {
+   "Mi cuenta": {
+    "botones": 9,
+    "vivos": 9
+   },
+   "Mi perfil": {
+    "botones": 11,
+    "vivos": 11
+   },
+   "Nube": {
+    "botones": 4,
+    "vivos": 4
+   },
+   "Estadísticas": {
+    "botones": 4,
+    "vivos": 4
+   },
+   "Logros": {
+    "botones": 8,
+    "vivos": 8
+   },
+   "Ajustes": {
+    "botones": 18,
+    "vivos": 18
+   },
+   "Acerca de": {
+    "botones": 7,
+    "vivos": 7
+   },
+   "Privacidad": {
+    "botones": 5,
+    "vivos": 5
+   },
+   "Texto novedades": {
+    "botones": 0,
+    "vivos": 0
+   },
+   "Texto manual": {
+    "botones": 0,
+    "vivos": 0
+   },
+   "Texto faq": {
+    "botones": 0,
+    "vivos": 0
+   },
+   "Texto contacto": {
+    "botones": 0,
+    "vivos": 0
+   },
+   "Texto terminos": {
+    "botones": 0,
+    "vivos": 0
+   },
+   "Texto privacidad": {
+    "botones": 0,
+    "vivos": 0
+   }
+  },
+  "muertos": [],
+  "total": 66
+ },
+ "J": {
+  "clave": "nueva456",
+  "borrada": true,
+  "pantalla": "cv-login",
+  "sinSesion": true,
+  "carrerasLocales": 2
+ },
+ "fallas": [],
+ "ok": true
+}

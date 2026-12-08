@@ -1,0 +1,674 @@
+{
+ "fallas": [],
+ "pantallas": {
+  "inicio": {
+   "compu": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 6,
+    "radioMax": 3,
+    "fondos": [
+     "rgba(10, 31, 24, 0.86)",
+     "rgba(20, 74, 58, 0.7)"
+    ],
+    "estadio": true
+   },
+   "celular": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 6,
+    "radioMax": 3,
+    "fondos": [
+     "rgba(10, 31, 24, 0.86)",
+     "rgba(20, 74, 58, 0.7)"
+    ],
+    "estadio": true
+   }
+  },
+  "inicio-jugar": {
+   "compu": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 2,
+    "radioMax": 3,
+    "fondos": [
+     "rgba(20, 74, 58, 0.7)",
+     "rgba(10, 31, 24, 0.86)"
+    ],
+    "estadio": true
+   },
+   "celular": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 2,
+    "radioMax": 3,
+    "fondos": [
+     "rgba(20, 74, 58, 0.7)",
+     "rgba(10, 31, 24, 0.86)"
+    ],
+    "estadio": true
+   }
+  },
+  "inicio-online": {
+   "compu": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 2,
+    "radioMax": 3,
+    "fondos": [
+     "rgba(20, 74, 58, 0.7)",
+     "rgba(10, 31, 24, 0.86)"
+    ],
+    "estadio": true
+   },
+   "celular": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 2,
+    "radioMax": 3,
+    "fondos": [
+     "rgba(20, 74, 58, 0.7)",
+     "rgba(10, 31, 24, 0.86)"
+    ],
+    "estadio": true
+   }
+  },
+  "inicio-federacion": {
+   "compu": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 2,
+    "radioMax": 3,
+    "fondos": [
+     "rgba(20, 74, 58, 0.7)",
+     "rgba(10, 31, 24, 0.86)"
+    ],
+    "estadio": true
+   },
+   "celular": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 2,
+    "radioMax": 3,
+    "fondos": [
+     "rgba(20, 74, 58, 0.7)",
+     "rgba(10, 31, 24, 0.86)"
+    ],
+    "estadio": true
+   }
+  },
+  "inicio-personalizar": {
+   "compu": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 6,
+    "radioMax": 3,
+    "fondos": [
+     "rgba(10, 31, 24, 0.86)"
+    ],
+    "estadio": true
+   },
+   "celular": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 6,
+    "radioMax": 3,
+    "fondos": [
+     "rgba(10, 31, 24, 0.86)"
+    ],
+    "estadio": true
+   }
+  },
+  "torneos": {
+   "compu": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   },
+   "celular": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   }
+  },
+  "ligas-online": {
+   "compu": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 6,
+    "radioMax": 3,
+    "fondos": [
+     "rgba(10, 31, 24, 0.86)",
+     "rgba(20, 74, 58, 0.7)"
+    ],
+    "estadio": true
+   },
+   "celular": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 6,
+    "radioMax": 3,
+    "fondos": [
+     "rgba(10, 31, 24, 0.86)",
+     "rgba(20, 74, 58, 0.7)"
+    ],
+    "estadio": true
+   }
+  },
+  "cuenta": {
+   "compu": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   },
+   "celular": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   }
+  },
+  "ajustes": {
+   "compu": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   },
+   "celular": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   }
+  },
+  "cargar-partida": {
+   "compu": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   },
+   "celular": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   }
+  },
+  "nueva-carrera": {
+   "compu": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   },
+   "celular": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   }
+  },
+  "central": {
+   "compu": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 10,
+    "radioMax": 3,
+    "fondos": [
+     "rgba(10, 31, 24, 0.86)",
+     "rgb(242, 194, 48)"
+    ],
+    "estadio": true
+   },
+   "celular": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 5,
+    "radioMax": 3,
+    "fondos": [
+     "rgba(10, 31, 24, 0.86)",
+     "rgb(242, 194, 48)"
+    ],
+    "estadio": true
+   }
+  },
+  "plantel": {
+   "compu": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   },
+   "celular": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   }
+  },
+  "previa": {
+   "compu": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   },
+   "celular": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   }
+  },
+  "alineaciones": {
+   "compu": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   },
+   "celular": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   }
+  },
+  "noticias": {
+   "compu": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   },
+   "celular": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   }
+  },
+  "fichajes": {
+   "compu": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   },
+   "celular": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   }
+  },
+  "negociaciones": {
+   "compu": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   },
+   "celular": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   }
+  },
+  "oficina": {
+   "compu": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   },
+   "celular": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   }
+  },
+  "ajustes-carrera": {
+   "compu": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   },
+   "celular": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   }
+  },
+  "temporada": {
+   "compu": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   },
+   "celular": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   }
+  },
+  "tacticas": {
+   "compu": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   },
+   "celular": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   }
+  },
+  "mundo": {
+   "compu": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   },
+   "celular": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   }
+  },
+  "jugadores": {
+   "compu": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   },
+   "celular": {
+    "fuera": [],
+    "scrollX": false,
+    "paneles": 0,
+    "radioMax": 0,
+    "fondos": [],
+    "estadio": true
+   }
+  }
+ },
+ "inicio": {
+  "tabs": [
+   "INICIO",
+   "JUGAR",
+   "ONLINE",
+   "FEDERACIÓN",
+   "PERSONALIZAR"
+  ],
+  "tiles": [
+   {
+    "sel": false,
+    "t": "Partido rápido",
+    "x": 28,
+    "y": 314,
+    "h": 116,
+    "art": true
+   },
+   {
+    "sel": true,
+    "t": "Modo Carrera",
+    "x": 28,
+    "y": 107,
+    "h": 200,
+    "art": true
+   },
+   {
+    "sel": false,
+    "t": "Torneo",
+    "x": 28,
+    "y": 437,
+    "h": 116,
+    "art": true
+   },
+   {
+    "sel": false,
+    "t": "Online",
+    "x": 28,
+    "y": 560,
+    "h": 116,
+    "art": true
+   },
+   {
+    "sel": false,
+    "t": "Federación",
+    "x": 28,
+    "y": 683,
+    "h": 116,
+    "art": true
+   },
+   {
+    "sel": false,
+    "t": "Próximo partido",
+    "x": 28,
+    "y": 806,
+    "h": 116,
+    "art": true
+   }
+  ],
+  "estado": {
+   "gemas": true,
+   "nivel": true,
+   "noti": true,
+   "escudo": true,
+   "derecha": true
+  },
+  "logo": {
+   "x": 28,
+   "y": 13
+  },
+  "on": {
+   "txt": "INICIO",
+   "bg": "rgb(242, 194, 48)",
+   "color": "rgb(20, 20, 12)",
+   "tt": "uppercase"
+  }
+ },
+ "central": {
+  "mail": true,
+  "avanzar": {
+   "bg": "rgb(242, 194, 48)",
+   "dias": 5,
+   "mes": "AAvanzarAGO 2026"
+  },
+  "seguir": true,
+  "red": true,
+  "noticias": 3,
+  "tabla": 8,
+  "yo": true,
+  "nav": [
+   "CENTRAL",
+   "PLANTEL",
+   "FICHAJES",
+   "OFICINA",
+   "TEMPORADA"
+  ],
+  "help": [
+   "BVolver",
+   "XGuardar",
+   "YBandeja de entrada"
+  ],
+  "navOn": {
+   "txt": "CENTRAL",
+   "bg": "rgb(242, 194, 48)",
+   "color": "rgb(20, 20, 12)",
+   "tt": "none"
+  }
+ },
+ "ficha": {
+  "ext": true,
+  "datos": [
+   "Posiciones",
+   "Potencial",
+   "Forma",
+   "Moral",
+   "físico",
+   "Edad",
+   "Pie",
+   "Perfil"
+  ],
+  "estrellas": true,
+  "x": 0,
+  "y": 186,
+  "h": 658,
+  "hoja": true
+ },
+ "previa": {
+  "bar": [
+   "Atalanta",
+   "Real Madrid"
+  ],
+  "x": true,
+  "figuras": 2,
+  "escudos": 2,
+  "v": "V",
+  "bts": [
+   {
+    "t": "CAMISETA",
+    "w": 67,
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "t": "ESTADIO",
+    "w": 66,
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "t": "¡A JUGAR!",
+    "w": 374,
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "t": "PLAN DE JUEGO",
+    "w": 98,
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "t": "AJUSTES",
+    "w": 66,
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  ]
+ },
+ "alineaciones": [
+  {
+   "filas": 11,
+   "escudo": true,
+   "comp": true,
+   "colores": 4,
+   "bordes": 4
+  },
+  {
+   "filas": 11,
+   "escudo": true,
+   "comp": true,
+   "colores": 4,
+   "bordes": 4
+  }
+ ],
+ "noticias": {
+  "fecha": "jueves 20 de agosto",
+  "mayus": "uppercase",
+  "avanzar": true,
+  "post": {
+   "cuenta": true,
+   "hace": "7 h",
+   "img": true,
+   "escudos": 3,
+   "red": [
+    "48",
+    "36",
+    "912",
+    "Red social"
+   ],
+   "likes": 3
+  }
+ },
+ "errores": []
+}

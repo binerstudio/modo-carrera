@@ -1,0 +1,362 @@
+{
+ "presupuesto": [
+  {
+   "club": "Real Madrid",
+   "pais": "España",
+   "dificultad": "Normal",
+   "grl": 87,
+   "presupuesto": 150
+  },
+  {
+   "club": "Málaga",
+   "pais": "España",
+   "dificultad": "Normal",
+   "grl": 74,
+   "presupuesto": 16
+  },
+  {
+   "club": "Arsenal",
+   "pais": "Inglaterra",
+   "dificultad": "Normal",
+   "grl": 86,
+   "presupuesto": 159
+  },
+  {
+   "club": "River Plate",
+   "pais": "Argentina",
+   "dificultad": "Normal",
+   "grl": 77,
+   "presupuesto": 15
+  },
+  {
+   "club": "Platense",
+   "pais": "Argentina",
+   "dificultad": "Normal",
+   "grl": 72,
+   "presupuesto": 5.8
+  },
+  {
+   "club": "Flamengo",
+   "pais": "Brasil",
+   "dificultad": "Normal",
+   "grl": 82,
+   "presupuesto": 36
+  },
+  {
+   "club": "Real Madrid",
+   "pais": "España",
+   "dificultad": "Experto",
+   "grl": 87,
+   "presupuesto": 75
+  }
+ ],
+ "calendarios": [
+  {
+   "primeras5": [
+    "V Real Sociedad",
+    "L Valencia",
+    "V Barcelona",
+    "L Alavés",
+    "V Elche"
+   ],
+   "fechas": 38,
+   "clubesConTresSeguidosIguales": 0,
+   "crucesMal": 0
+  },
+  {
+   "primeras5": [
+    "V Osasuna",
+    "L Elche",
+    "V Celta",
+    "L Villarreal",
+    "V Levante"
+   ],
+   "fechas": 38,
+   "clubesConTresSeguidosIguales": 0,
+   "crucesMal": 0
+  },
+  {
+   "primeras5": [
+    "L Alavés",
+    "V Valencia",
+    "L Racing de Santander",
+    "V Espanyol",
+    "L Rayo Vallecano"
+   ],
+   "fechas": 38,
+   "clubesConTresSeguidosIguales": 0,
+   "crucesMal": 0
+  }
+ ],
+ "animacion": {
+  "visible": true,
+  "titulo": "Copa del Rey",
+  "ubicadosAlSaltar": 0,
+  "cerrado": true
+ },
+ "sorteoChampions": {
+  "equipos": 36,
+  "partidos": 144,
+  "malos": [],
+  "totalMalos": 0,
+  "bombo1": [
+   "Real Madrid",
+   "Paris Saint-Germain",
+   "Barcelona",
+   "Arsenal",
+   "Bayern München",
+   "Manchester City",
+   "Liverpool",
+   "Inter",
+   "Manchester United"
+  ],
+  "bombo1MasFuerteQueBombo4": true
+ },
+ "sorteoCopa": {
+  "nombre": "Copa del Rey",
+  "equipos": 20,
+  "rondaPrevia": true,
+  "cruces": 4,
+  "entreCabezas": 0,
+  "cabezaDeSerieLocal": 0,
+  "directos": 12
+ },
+ "sorteoGrupos": {
+  "lib": {
+   "grupos": 8,
+   "cabezasPorGrupo": "11111111",
+   "gruposConDosDelMismoPais": 0,
+   "partidos": 96
+  },
+  "sud": {
+   "grupos": 8,
+   "cabezasPorGrupo": "11111111",
+   "gruposConDosDelMismoPais": 0,
+   "partidos": 96
+  },
+  "crucesOctavos": {
+   "sorteos": 30,
+   "mal": 0
+  }
+ },
+ "tablas": {
+  "champions": {
+   "titulo": "UEFA Champions League",
+   "tablas": 1,
+   "filas": 36,
+   "zonas": [
+    "oct",
+    "po",
+    "out"
+   ],
+   "cuadro": true,
+   "sinFaseKO": false
+  },
+  "libertadores": {
+   "titulo": "Copa Libertadores",
+   "tablas": 8,
+   "filas": 32,
+   "cuadro": true,
+   "sinFaseKO": false
+  },
+  "zonasArgentina": [
+   "lib",
+   "sud",
+   "rel"
+  ],
+  "ligaEspaña": {
+   "zonas": [
+    "ucl",
+    "uel",
+    "uecl",
+    "rel"
+   ],
+   "referencias": "Referencias · Puntero · Champions League · Europa League · Conference League · Descenso o playoff de permanencia · Tu club",
+   "cabecera": "LaLiga EA Sports",
+   "nombreLiga": "LaLiga EA Sports"
+  }
+ },
+ "camisetas": [
+  {
+   "club": "Real Madrid",
+   "kit": "#ffffff/#febe10 liso",
+   "arqueroDistinto": true,
+   "camisetaDelClub": true,
+   "bandaRiver": false
+  },
+  {
+   "club": "Boca Juniors",
+   "kit": "#003a8c/#fcbf00 franja",
+   "arqueroDistinto": true,
+   "camisetaDelClub": true,
+   "bandaRiver": false
+  },
+  {
+   "club": "Inter",
+   "kit": "#0068a8/#000000 rayas",
+   "arqueroDistinto": true,
+   "camisetaDelClub": true,
+   "bandaRiver": false
+  }
+ ],
+ "partido": {
+  "enJuego": {
+   "fase": "first",
+   "pantallas": [
+    "match",
+    "match",
+    "match",
+    "match",
+    "match",
+    "match"
+   ],
+   "clickBarra": "match",
+   "avisoAlCerrar": true,
+   "barraOculta": true,
+   "botonTacticas": true,
+   "panelAbiertoAlPedirTacticas": true
+  },
+  "panel": {
+   "pausadoAlAbrir": true,
+   "sigueEnElPartido": true,
+   "formacion": "3-4-3",
+   "presion": 80,
+   "botonCambios": true,
+   "reanuda": true
+  },
+  "despues": {
+   "terminado": true,
+   "pantalla": "squad",
+   "barraVisible": true,
+   "botonera": false
+  }
+ },
+ "entrenamiento": {
+  "fichaBotones": [
+   "Entrenamiento"
+  ],
+  "fichaSinBotonesViejos": true,
+  "contadoresAgotados": {
+   "entrenar": "0/3",
+   "recuperar": "0/3"
+  },
+  "entrenarCuatro": [
+   true,
+   true,
+   true,
+   false
+  ],
+  "recuperarCuatro": [
+   true,
+   true,
+   true,
+   false
+  ],
+  "mismoJugadorDosVeces": false,
+  "contadoresNuevaFecha": {
+   "entrenar": "3/3",
+   "recuperar": "3/3"
+  },
+  "tieneSeccionRecuperar": true,
+  "especialEnergia": [
+   true,
+   100
+  ],
+  "especialLesion": [
+   true,
+   "Desgarro",
+   3
+  ],
+  "videoRepetido": false,
+  "entrenarMasivo": {
+   "fechas": 400,
+   "sesiones": 201,
+   "especiales": 52,
+   "sesionesPorFechaMax": 3,
+   "jugadoresQuePasaronSuPotencial": 0,
+   "grlMaximo": 90,
+   "con99": 0,
+   "potencialMaximo": 90,
+   "llegaronAlPotencial": 25,
+   "plantel": 25
+  },
+  "sesionesPromedioPorFecha": 0.5,
+  "mejoraPorSesion": {
+   "juvenil": 0.315,
+   "veterano": 0.021
+  }
+ },
+ "escudos": {
+  "clubes": 96,
+  "sinEscudo": [],
+  "noCargan": [],
+  "genericoEsEscudo": true,
+  "iniciales": "RS"
+ },
+ "migracion": {
+  "migrada": true,
+  "valoresIguales": true,
+  "anclados": true,
+  "presupuestoIgual": true,
+  "gemas": 10,
+  "jugadores": 26
+ },
+ "valorMercado": {
+  "temporadas": 5,
+  "cambios": {
+   "sube": 46,
+   "baja": 90,
+   "igual": 5
+  },
+  "subeGRL": "16/17 con +2 de GRL (hasta 27 años) subieron de valor",
+  "veteranos": "45/45 de 31+ años sin mejorar bajaron de valor",
+  "absurdos": 0,
+  "alSubirGRL": {
+   "jugador": "Viljami Sinisalo",
+   "grl": "74 → 75",
+   "valor": "1.3 → 1.8",
+   "ok": true
+  },
+  "ejemplos": {
+   "sube": [
+    "Colby Donovan (2027): GRL 66→68, 20→21 años, 1→1.6 M",
+    "Camilo Durán (2027): GRL 73→74, 24→25 años, 4→4.3 M",
+    "Haissem Hassan (2027): GRL 75→76, 24→25 años, 5→5.7 M",
+    "Jota (2027): GRL 81→81, 27→28 años, 12→12.7 M"
+   ],
+   "baja": [
+    "Sam Johnstone (2027): GRL 78→76, 33→34 años, 4→1.6 M",
+    "Alistair Johnston (2027): GRL 79→78, 28→29 años, 8→5.8 M",
+    "Liam Scales (2027): GRL 75→74, 28→29 años, 4→2.5 M",
+    "Anthony Ralston (2027): GRL 71→71, 27→28 años, 1.5→1.2 M"
+   ]
+  },
+  "trayectoria": [
+   "2026: GRL 79, 28 años, 8 M",
+   "2027: GRL 78, 29 años, 5.8 M",
+   "2028: GRL 77, 30 años, 3.3 M",
+   "2029: GRL 75, 31 años, 1.3 M",
+   "2030: GRL 73, 32 años, 0.71 M",
+   "2031: GRL 72, 33 años, 0.35 M"
+  ]
+ },
+ "erroresJS": [],
+ "segundos": 238,
+ "ok": {
+  "presupuesto": true,
+  "calendarios": true,
+  "animacion": true,
+  "sorteoChampions": true,
+  "sorteoCopa": true,
+  "sorteoGrupos": true,
+  "tablas": true,
+  "camisetas": true,
+  "partido": true,
+  "entrenamiento": true,
+  "escudos": true,
+  "migracion": true,
+  "valorMercado": true,
+  "sinErrores": true
+ },
+ "fallas": []
+}

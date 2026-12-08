@@ -1,0 +1,140 @@
+{
+ "partidosPorSerie": 500,
+ "hilos": 4,
+ "equipo": "Real Madrid",
+ "rival": "Barcelona",
+ "segundos": 528,
+ "series": {
+  "f343": {
+   "partidos": 500,
+   "golesFavor": 3.984,
+   "golesContra": 3.106,
+   "puntos": 1.922,
+   "tiros": 18.05,
+   "tirosRival": 14.1,
+   "victorias": 297,
+   "empates": 70,
+   "derrotas": 133
+  },
+  "f532": {
+   "partidos": 500,
+   "golesFavor": 3.088,
+   "golesContra": 3.306,
+   "puntos": 1.288,
+   "tiros": 17.17,
+   "tirosRival": 17.02,
+   "victorias": 184,
+   "empates": 92,
+   "derrotas": 224
+  },
+  "ofensivo": {
+   "partidos": 500,
+   "golesFavor": 3.276,
+   "golesContra": 3.368,
+   "puntos": 1.352,
+   "tiros": 21.7,
+   "tirosRival": 14.58,
+   "victorias": 194,
+   "empates": 94,
+   "derrotas": 212
+  },
+  "defensivo": {
+   "partidos": 500,
+   "golesFavor": 3.68,
+   "golesContra": 3.44,
+   "puntos": 1.626,
+   "tiros": 13.89,
+   "tirosRival": 17.62,
+   "victorias": 243,
+   "empates": 84,
+   "derrotas": 173
+  },
+  "presion": {
+   "partidos": 500,
+   "golesFavor": 3.992,
+   "golesContra": 2.86,
+   "puntos": 2.054,
+   "tiros": 18.23,
+   "tirosRival": 13.59,
+   "victorias": 323,
+   "empates": 58,
+   "derrotas": 119
+  },
+  "bloqueBajo": {
+   "partidos": 500,
+   "golesFavor": 3.092,
+   "golesContra": 3.69,
+   "puntos": 1.106,
+   "tiros": 16.06,
+   "tirosRival": 19.17,
+   "victorias": 157,
+   "empates": 82,
+   "derrotas": 261
+  }
+ },
+ "pruebas": [
+  {
+   "prueba": "Formación 3-4-3 contra 5-3-2: más goles a favor",
+   "f343": 3.984,
+   "f532": 3.088,
+   "z": 8.1,
+   "ok": true
+  },
+  {
+   "prueba": "Formación 3-4-3 contra 5-3-2: más puntos",
+   "f343": 1.922,
+   "f532": 1.288,
+   "z": 7.43,
+   "ok": true
+  },
+  {
+   "prueba": "Ofensivo (muy ofensiva) contra Defensivo (muy defensiva): más tiros propios",
+   "ofensivo": 21.7,
+   "defensivo": 13.89,
+   "z": 24.4,
+   "ok": true
+  },
+  {
+   "prueba": "Presión alta + línea adelantada contra bloque bajo: más goles a favor",
+   "presion": 3.992,
+   "bloqueBajo": 3.092,
+   "z": 8.57,
+   "ok": true
+  },
+  {
+   "prueba": "Presión alta + línea adelantada contra bloque bajo: más puntos",
+   "presion": 2.054,
+   "bloqueBajo": 1.106,
+   "z": 11.36,
+   "ok": true
+  },
+  {
+   "prueba": "Formación: cambia el resultado (golesFavor)",
+   "z": 8.1,
+   "ok": true,
+   "decision": "Formación",
+   "k": "golesFavor",
+   "f343": 3.984,
+   "f532": 3.088
+  },
+  {
+   "prueba": "Estilo y mentalidad: cambia el resultado (golesFavor)",
+   "z": 3.97,
+   "ok": true,
+   "decision": "Estilo y mentalidad",
+   "k": "golesFavor",
+   "ofensivo": 3.276,
+   "defensivo": 3.68
+  },
+  {
+   "prueba": "Instrucciones: cambia el resultado (puntos)",
+   "z": 11.36,
+   "ok": true,
+   "decision": "Instrucciones",
+   "k": "puntos",
+   "presion": 2.054,
+   "bloqueBajo": 1.106
+  }
+ ],
+ "fallas": []
+}
