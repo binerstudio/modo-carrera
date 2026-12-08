@@ -84,6 +84,8 @@ jobs:
         run: node tests/etapa-d.mjs http://localhost:8080/index.html
       - name: Modo Federación (4 federaciones × 5 temporadas, despido; editor de ligas — club y división nuevos, zonas, Apertura/Clausura con final, promedios, promoción, liga cerrada, playoffs, copa de todas las divisiones, cupos, extranjeros y cambios, TV, plantillas, votación rechazada — que rige la temporada siguiente; partido de la selección con el v3, Mundial 2030, proyectos, guardar/cargar y migración, ningún panel de la carrera ni botón muerto; 40 pantallas × 5 anchos × oscuro y claro con capturas)
         run: node tests/federacion.mjs http://localhost:8080/index.html
+      - name: Logo nuevo (archivos de marca, íconos PWA/Android/iOS, favicon y pestaña, símbolo en inicio, encabezados, carga, Acerca de, torneos y ligas online; celular y compu × oscuro y claro, con capturas del ícono a 16, 32 y 1024 px)
+        run: node tests/logo.mjs http://localhost:8080/index.html
       - name: Etapa A · la táctica cambia los resultados del motor v3 (500 partidos por serie)
         run: node tests/tactica-resultados.mjs 500
       - name: Carrera guardada con la 12.2.2 se abre con esta versión y pasa al v3
@@ -135,6 +137,7 @@ jobs:
           cp -r tests/out/etapa-c /tmp/cap/ 2>/dev/null || true
           cp -r tests/out/etapa-d /tmp/cap/ 2>/dev/null || true
           cp -r tests/out/federacion /tmp/cap/ 2>/dev/null || true
+          cp -r tests/out/logo /tmp/cap/ 2>/dev/null || true
           cd /tmp/cap && git init -q && git checkout -q -b capturas-ci
           git -c user.name=ci -c user.email=ci@local add -A && git -c user.name=ci -c user.email=ci@local commit -q -m "capturas ${{ github.ref_name }} ${{ github.sha }}" || exit 0
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" capturas-ci

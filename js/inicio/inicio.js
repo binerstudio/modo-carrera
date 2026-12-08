@@ -1,5 +1,5 @@
 /* ===== MODO CARRERA · REDISEÑO DE LA PANTALLA DE INICIO (según las 4 imágenes de referencia) =====
-   - Arriba: persona (abre el panel de Cuenta: sesión, nube, amigos), logo con corona y engranaje (Configuración).
+   - Arriba: persona (abre el panel de Cuenta: sesión, nube, amigos), logo (símbolo MC y nombre) y engranaje (Configuración).
    - Portada que cambia según el modo elegido abajo, con CARGAR PARTIDA y NUEVA PARTIDA para ese modo.
    - Modos: Modo Carrera, Torneos personalizados, Modo Carrera Online y Modo Federación (js/federacion/).
    - Ligas disponibles (carrusel; "Ver todas" abre el buscador; cada liga abre sus equipos) y Competiciones internacionales.
@@ -82,7 +82,7 @@ function build() {
   box.innerHTML = `<div class="w">
   <div class="top">
    <button class="usr${ses ? ' on' : ''}" onclick="MCInicio.cuenta()" aria-label="Cuenta" title="Cuenta">${IL.persona}</button>
-   <a class="logo" onclick="go('home')" aria-label="Modo Carrera">Modo Carrera</a>
+   <a class="logo mc-mk" onclick="go('home')" aria-label="Modo Carrera">${window.MCMarca?MCMarca.simbolo({px:26}):''}<b>Modo Carrera</b></a>
    <button class="cfg" onclick="MCInicio.ajustes()" aria-label="Ajustes" title="Ajustes">${IL.ajustes}</button>
   </div>
   <div class="hero ${modo}">

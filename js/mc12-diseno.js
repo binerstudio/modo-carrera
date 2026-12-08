@@ -70,7 +70,7 @@ function av(p,size,cls){p=p||{};const c=POSC[p.pos]||['#7f93bd','#33415f'];let p
 
 /* ---------- marca ---------- */
 const CROWN='<svg viewBox="0 0 40 24"><path d="M2 8l8 7 10-13 10 13 8-7-3 14H5z" fill="currentColor"/><circle cx="20" cy="2.500" r="2.200" fill="currentColor"/><circle cx="2.500" cy="7.500" r="1.900" fill="currentColor"/><circle cx="37.500" cy="7.500" r="1.900" fill="currentColor"/></svg>';
-const logo=sub=>`<a class="m12-logo" onclick="go('home')" role="button" title="MODO CARRERA · Inicio"><b>Modo Carrera</b></a>`;
+const logo=sub=>`<a class="m12-logo mc-mk" onclick="go('home')" role="button" title="MODO CARRERA · Inicio">${window.MCMarca?MCMarca.simbolo({px:26}):''}<b>Modo Carrera</b></a>`;
 
 /* ---------- utilidades de liga (solo lectura) ---------- */
 function leagueInfo(){const c=C();if(!c||!c.league||!window.MC10L)return null;try{const L=c.league;const t=MC10L.table(L);const ui=L.teams.indexOf(c.club);const pos=t.findIndex(r=>r.name===c.club);return{L,t,ui,pos,row:t[pos]||null}}catch(e){return null}}
@@ -480,7 +480,7 @@ function build(){const s=$('home');if(!s)return;const c=C();let box=$('m12H');
  box.innerHTML=`<div class="w">
  <div class="hero"><div class="bg"></div>
   <div class="top"><button class="usr" onclick="${need("go('dashboard')")}"><span class="ua"><i data-i="user"></i></span><span><small>Bienvenido</small><b>${esc(mgr)}</b></span></button>
-   <a class="lg" onclick="go('home')"><span class="arc"></span><b>Modo Carrera</b><small>MANAGER DE FÚTBOL</small></a>
+   <a class="lg mc-mk mc-ap" onclick="go('home')">${window.MCMarca?MCMarca.simbolo({px:48}):''}<b>Modo Carrera</b><small>MANAGER DE FÚTBOL</small></a>
    <button class="gr" onclick="go('more')" title="Configuración"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.7 7.7 0 000-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 00-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 00-1.7 1l-2.5-1-2 3.5L6.6 11a7.7 7.7 0 000 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z" transform="translate(-1 0)"/></svg></button></div>
   <div class="cp">${c?`<h1>CONTINÚA TU<br>CARRERA</h1><p>${esc(c.club)} te espera.<br>Temporada ${M.seasonTxt(c)}.</p><button class="ng" onclick="go('dashboard')"><span class="pl"></span>CONTINUAR</button><a class="sm" onclick="go('newcareer')">o empezá una nueva partida ›</a>`
    :`<h1>INICIA TU<br>CARRERA</h1><p>Elige un club, define tu proyecto<br>y conviértete en leyenda.</p><button class="ng" onclick="go('newcareer')"><span class="pl"></span>NUEVA PARTIDA</button>`}</div></div>
@@ -526,7 +526,7 @@ const tier=M.tier;
 const pct=(a,b)=>{const t=(+a||0)+(+b||0);return t?Math.round((+a||0)/t*100):50};
 const curMatch=()=>{try{return typeof match!=='undefined'?match:null}catch(e){return null}};
 const CROWN='<svg viewBox="0 0 40 24"><path d="M2 8l8 7 10-13 10 13 8-7-3 14H5z" fill="currentColor"/><circle cx="20" cy="2.5" r="2.2" fill="currentColor"/><circle cx="2.5" cy="7.5" r="1.9" fill="currentColor"/><circle cx="37.5" cy="7.5" r="1.9" fill="currentColor"/></svg>';
-const LOGO=`<a class="m12-lg2" onclick="go('home')"><b>Modo Carrera</b></a>`;
+const LOGO=`<a class="m12-lg2 mc-mk" onclick="go('home')">${window.MCMarca?MCMarca.simbolo({px:26}):''}<b>Modo Carrera</b></a>`;
 const S={ /* iconos rellenos al estilo de las referencias */
  trophy:'<path d="M6 3h12v2h3v3a5 5 0 01-4.6 5A6 6 0 0113 16.9V19h3v2H8v-2h3v-2.1A6 6 0 017.6 13 5 5 0 013 8V5h3zM5 7v1a3 3 0 002.1 2.9A9 9 0 016 7zm14 0h-1a9 9 0 01-1.1 3.9A3 3 0 0019 8z"/>',
  podium:'<path d="M9 8h6v13H9zM2 13h6v8H2zM16 11h6v10h-6z"/>',
@@ -808,7 +808,7 @@ const SV={
 };
 const sv=(k,c)=>`<svg class="${c||'si'}" viewBox="0 0 24 24" aria-hidden="true">${SV[k]||''}</svg>`;
 const CROWN='<svg viewBox="0 0 40 24"><path d="M2 8l8 7 10-13 10 13 8-7-3 14H5z" fill="currentColor"/><circle cx="20" cy="2.5" r="2.2" fill="currentColor"/><circle cx="2.5" cy="7.5" r="1.9" fill="currentColor"/><circle cx="37.5" cy="7.5" r="1.9" fill="currentColor"/></svg>';
-const LOGO=`<a class="m12-lg2" onclick="go('home')"><b>Modo Carrera</b></a>`;
+const LOGO=`<a class="m12-lg2 mc-mk" onclick="go('home')">${window.MCMarca?MCMarca.simbolo({px:26}):''}<b>Modo Carrera</b></a>`;
 const sh=n=>{n=String(nm(n)||'').trim().split(/\s+/);return n.length>1?n[0][0]+'. '+n.slice(1).join(' '):n[0]};
 const fullM=v=>'$'+Math.round((+v||0)*1e6).toLocaleString('es-AR');
 function keep(el,host,id){if(!el||!host)return;let k=$(id);if(!k){k=document.createElement('div');k.id=id;k.style.display='none';host.appendChild(k)}if(el.parentNode!==k)k.appendChild(el)}
@@ -993,7 +993,7 @@ const SV={
 };
 const sv=(k,c)=>`<svg class="${c||'si'}" viewBox="0 0 24 24" aria-hidden="true">${SV[k]||''}</svg>`;
 const CROWN='<svg viewBox="0 0 40 24"><path d="M2 8l8 7 10-13 10 13 8-7-3 14H5z" fill="currentColor"/><circle cx="20" cy="2.5" r="2.2" fill="currentColor"/><circle cx="2.5" cy="7.5" r="1.9" fill="currentColor"/><circle cx="37.5" cy="7.5" r="1.9" fill="currentColor"/></svg>';
-const LOGO=`<a class="m12-lg2" onclick="go('home')"><b>Modo Carrera</b></a>`;
+const LOGO=`<a class="m12-lg2 mc-mk" onclick="go('home')">${window.MCMarca?MCMarca.simbolo({px:26}):''}<b>Modo Carrera</b></a>`;
 const FORMS=['4-3-3','4-2-3-1','4-4-2','4-1-4-1','3-5-2','3-4-3','5-3-2'];
 const STY=[['Equilibrado','Equipo ordenado que alterna ataque y defensa según el momento del partido.','#2a4f9a'],['Ofensivo','Equipo agresivo, con muchos jugadores en ataque y búsqueda constante del gol.','#8a1c25'],['Defensivo','Bloque compacto que prioriza no recibir goles y salir con criterio.','#24527a'],['Posesión','Toque corto, paciencia y control del balón para desgastar al rival.','#1f6a45'],['Contraataque','Espera ordenado y lanza transiciones rápidas al recuperar la pelota.','#6b4a10'],['Presión alta','Asfixia al rival en su campo para recuperar la pelota cerca del arco.','#5a2a8a']];
 const sur=n=>{n=String(nm(n)||'').trim();const p=n.split(/\s+/);if(p.length<2)return n;const pre=/^(de|da|del|di|van|von|la|le|dos|el)$/i;return p.length>2&&pre.test(p[p.length-2])?p.slice(-2).join(' '):p[p.length-1]};
@@ -1148,7 +1148,7 @@ const SV={
 };
 const sv=(k,c)=>`<svg class="${c||'si'}" viewBox="0 0 24 24" aria-hidden="true">${SV[k]||''}</svg>`;
 const CROWN='<svg viewBox="0 0 40 24"><path d="M2 8l8 7 10-13 10 13 8-7-3 14H5z" fill="currentColor"/><circle cx="20" cy="2.5" r="2.2" fill="currentColor"/><circle cx="2.5" cy="7.5" r="1.9" fill="currentColor"/><circle cx="37.5" cy="7.5" r="1.9" fill="currentColor"/></svg>';
-const LOGO1=`<a class="lg1" onclick="go('home')"><b>Modo Carrera</b></a>`;
+const LOGO1=`<a class="lg1 mc-mk" onclick="go('home')">${window.MCMarca?MCMarca.simbolo({px:26}):''}<b>Modo Carrera</b></a>`;
 const full=v=>'$'+Math.round((+v||0)*1e6).toLocaleString('es-AR');
 const segKey=()=>{const c=C();return 'mc12_seguimiento_'+(c?(c.saveName||c.club||'x'):'x')};
 const segGet=()=>{try{return JSON.parse(localStorage.getItem(segKey())||'[]')}catch(e){return[]}};

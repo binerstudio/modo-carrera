@@ -4,7 +4,7 @@
    - Imágenes: primero la copia guardada (rápido); si no está, la red.
    NO toca las partidas: viven en localStorage/IndexedDB, no en esta caché.
    Al publicar una versión nueva, cambiar VERSION para renovar la caché. */
-const VERSION='mc-12.24.1';
+const VERSION='mc-12.24.2';
 const CORE=[
   './',
   'index.html',
@@ -66,6 +66,13 @@ const CORE=[
   'assets/inicio/estadio_banda.jpg',
   'assets/estadio/tribuna.jpg',
   'assets/icons/icono-192.png',
+  'assets/icons/favicon-32.png',
+  'assets/marca/favicon.svg',
+  'assets/marca/logo-apilado-sobre-oscuro.svg',
+  'assets/marca/icono-redondeado.svg',
+  'favicon.ico',
+  'js/marca.js',
+  'css/marca.css',
   'js/core/01-base-v4.js',
   'js/core/02-modo-51-page-mode-sync.js',
   'js/core/03-market-engine-51.js',

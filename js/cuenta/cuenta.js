@@ -58,8 +58,8 @@ const IC = {
 const LAUREL = (id) => `<svg viewBox="0 0 30 60" aria-hidden="true">${ORO(id)}<path d="M24 58C10 50 4 34 9 6" fill="none" stroke="url(#${id})" stroke-width="2.2" stroke-linecap="round"/>${[0, 1, 2, 3, 4, 5].map(i => { const y = 52 - i * 8.6, x = 13 - i * .4 + (i > 3 ? 1.5 : 0); return `<ellipse cx="${x - 3.5}" cy="${y}" rx="3.4" ry="6.5" transform="rotate(${-38 + i * 6} ${x - 3.5} ${y})" fill="url(#${id})"/><ellipse cx="${x + 4.5}" cy="${y - 3}" rx="3" ry="6" transform="rotate(${42 - i * 5} ${x + 4.5} ${y - 3})" fill="url(#${id})"/>` }).join('')}</svg>`;
 const laureles = (id, cont) => `<div class="clau"><span class="l">${LAUREL(id + 'L')}</span>${cont}<span class="l r">${LAUREL(id + 'R')}</span></div>`;
 const CORONA = id => `<svg viewBox="0 0 40 26" aria-hidden="true">${ORO(id)}<path d="M3 9l8 7 9-13 9 13 8-7-3 15H6z" fill="url(#${id})"/><circle cx="20" cy="3" r="2.4" fill="url(#${id})"/><circle cx="3" cy="8.5" r="2" fill="url(#${id})"/><circle cx="37" cy="8.5" r="2" fill="url(#${id})"/></svg>`;
-/* logo "MODO CARRERA" con corona y curva dorada */
-const LOGO = () => `<div class="clogo" aria-label="Modo Carrera"><span class="cr">${CORONA('cLg')}</span><b>MODO</b><b>CARRERA</b><i class="sw"></i><small>MANAGER DE FÚTBOL</small></div>`;
+/* logo "MODO CARRERA": símbolo MC (js/marca.js) y nombre */
+const LOGO = () => `<div class="clogo" aria-label="Modo Carrera"><span class="cr mc-cr">${window.MCMarca?MCMarca.simbolo({px:40}):''}</span><b>MODO</b><b>CARRERA</b><small>MANAGER DE FÚTBOL</small></div>`;
 /* escudos de logros (SVG): forma según categoría, dorado si está desbloqueado */
 const ESC_COL = { carrera: ['#ffe9a3', '#e7b43c', '#8a5a06'], online: ['#cfe3ff', '#5b8fd8', '#183a78'], especiales: ['#ffd2b0', '#d9773a', '#6e2d0b'], trayectoria: ['#e9eef8', '#9aa7bc', '#3a4458'] };
 const SIMB = {
@@ -114,7 +114,7 @@ function render() {
   if (V.mantener) el.scrollTop = y; V.mantener = false;
 }
 const volver = () => `<button class="cat" onclick="MCCuenta._atras()" aria-label="Atrás">${IC.atras}</button>`;
-const tituloCorona = (t) => `<div class="ctop">${volver()}<div class="ccor"><span class="cr">${CORONA('cT' + t.length)}</span><h1>${esc(t)}</h1><small>MODO CARRERA</small></div></div>`;
+const tituloCorona = (t) => `<div class="ctop">${volver()}<div class="ccor"><span class="cr mc-cr">${window.MCMarca?MCMarca.simbolo({px:40}):''}</span><h1>${esc(t)}</h1><small>MODO CARRERA</small></div></div>`;
 const cabeza = (ic, t, sub, laurel) => `<div class="ctop">${volver()}${LOGO()}</div>${laurel !== false ? laureles('h' + V.p, `<h1 class="ch">${ic ? `<span class="hi">${ic}</span>` : ''}${esc(t)}</h1>`) : `<h1 class="ch">${esc(t)}</h1>`}${sub ? `<p class="csub">${esc(sub)}</p>` : ''}`;
 const avatar = (p, ed) => { const url = p && p.avatar && N() ? N().urlAvatar(p.avatar) : ''; return `<div class="cav${ed ? ' ed' : ''}">${url ? `<img src="${esc(url)}" alt="Tu foto">` : `<span class="vac">${IC.persona}</span>`}${ed ? `<button class="lap" onclick="MCCuenta._foto()" aria-label="Cambiar foto">${IC.lapiz}</button>` : ''}</div>` };
 const nombre = () => (perfil && perfil.usuario) || (ses() && ses().user && (ses().user.usuario || (ses().user.email || '').split('@')[0])) || 'Manager';
@@ -330,8 +330,7 @@ const TEXTOS = {
    <h3>Tus derechos</h3><p>Podés cambiar tus datos en Mi perfil y borrar tu cuenta con todos sus datos desde Ajustes → Privacidad y seguridad.</p>`]
 };
 function acerca() {
-  const MC = `<svg viewBox="0 0 90 90" aria-hidden="true">${ORO('cMc')}<rect x="2" y="2" width="86" height="86" rx="18" fill="#0b1426" stroke="#2c3d5f" stroke-width="2"/><g transform="translate(30 10) scale(.75)">${CORONA('cMc2').replace(/<svg[^>]*>|<\/svg>/g, '')}</g>
-   <text x="45" y="62" text-anchor="middle" font-family="'Barlow Semi Condensed',Arial" font-style="italic" font-weight="900" font-size="34" fill="#fff">MC</text><path d="M14 70c18 8 44 6 62-10" fill="none" stroke="url(#cMc)" stroke-width="3.5" stroke-linecap="round"/></svg>`;
+  const MC = `<img class="mc-app" src="assets/marca/icono-redondeado.svg" width="88" height="88" alt="">`;
   const it = [['estrella', 'Novedades de esta versión', 'novedades'], ['libro', 'Manual del juego', 'manual'], ['pregunta', 'Preguntas frecuentes (FAQ)', 'faq'], ['mail', 'Contacto y soporte', 'contacto'], ['doc', 'Términos y condiciones', 'terminos'], ['escudo', 'Política de privacidad', 'privacidad']];
   return `<div class="ctop">${volver()}${LOGO()}</div>${laureles('ac', `<span class="cinfo">${IC.info}</span>`)}<h1 class="ch">Acerca de</h1><p class="csub">Información del juego, versión y créditos.</p>
   <div class="ccard cap"><div class="ap">${MC}<div><b>MODO CARRERA</b><small>Manager de Fútbol</small><span class="cver">Versión ${esc(version() || '—')}</span></div></div>

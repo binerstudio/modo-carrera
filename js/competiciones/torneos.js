@@ -151,7 +151,7 @@ function render(){const el=document.getElementById('mcTor');if(!el)return;const 
  const Zn=V.vista==='ver'&&window.MCTorneos._zona;
  el.classList.toggle('zona',!!Zn);
  el.innerHTML=Zn?`<div class="tbg"></div>${Zn.barra()}<div class="w zw">${ver()}</div>${V.menu?menuHTML():''}${V.modal||''}`
- :`<div class="tbg"></div><div class="w"><div class="hdr"><button class="atr" onclick="MCTorneos._atras()" aria-label="Atrás">${IC.atras}</button><a class="lg" onclick="MCTorneos.cerrar();go('home')"><span class="cr">${IC.corona}</span><b>MODO</b><b>CARRERA</b></a></div>
+ :`<div class="tbg"></div><div class="w"><div class="hdr"><button class="atr" onclick="MCTorneos._atras()" aria-label="Atrás">${IC.atras}</button><a class="lg" onclick="MCTorneos.cerrar();go('home')"><span class="cr mc-cr">${window.MCMarca?MCMarca.simbolo({px:32}):''}</span><b>MODO</b><b>CARRERA</b></a></div>
  ${V.vista==='lista'?lista():V.vista==='nuevo'?asistente():ver()}</div>${V.menu?menuHTML():''}${V.modal||''}`;
  if(Zn&&Zn.despues)Zn.despues();
  if(V.mantenerScroll)el.scrollTop=y;V.mantenerScroll=false;

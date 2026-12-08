@@ -1,3 +1,18 @@
+MODO CARRERA 12.24.2 · LOGO NUEVO (solo la marca; los colores del resto de la app no cambian)
+======================================================================================
+- Símbolo nuevo: anillo blanco abierto a la derecha, M geométrica blanca y la C amarilla encajada en la abertura
+  (mismo grosor que el anillo), con dos cortes finos y simétricos a la izquierda; fondo verde #0E3B2E. Versión
+  simplificada (trazos más gruesos, sin cortes) para 24-48 px y un favicon de 16 px dibujado sobre la grilla de píxeles.
+- Archivos en assets/marca/ (SVG): símbolo (normal, chico, blanco, negro), ícono de app (cuadrado, redondeado,
+  maskable), logo horizontal y apilado con "MODO CARRERA" en Barlow Semi Condensed bold itálica y "MANAGER DE FÚTBOL"
+  espaciado debajo (sobre claro, sobre verde, a un color blanco y a un color negro).
+- Íconos PNG en assets/icons/: 1024, 512, 384, 256, 192, 152, 144, 128, 96, 72 y 48 (PWA y Android), maskable 192 y
+  512, apple-touch-icon 180, 167, 152 y 120 (iOS), favicon 16, 32 y 48 y favicon.ico. El manifest de la PWA los usa.
+- En el juego: inicio, encabezados (carrera, menú lateral, torneos, torneo, ligas online), pantalla de carga, Acerca
+  de y pestaña del navegador (título "MODO CARRERA" y favicon). En el modo claro el anillo y la M van en verde.
+- Se regeneran con: python3 tools/marca/generar.py && node tools/marca/png.mjs && python3 tools/marca/ico.py
+- Prueba: node tests/logo.mjs (capturas en tests/out/logo/, el CI las sube a capturas-ci).
+
 MODO CARRERA 12.24.1 · MODO FEDERACIÓN (nuevo modo de juego; todo lo anterior se conserva)
 ======================================================================================
 Detalle: INFORME_FEDERACION.md

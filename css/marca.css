@@ -1,0 +1,19 @@
+/* MODO CARRERA · marca: símbolo (anillo, M y C) y logo con el nombre (js/marca.js).
+   Solo el logo: los colores del resto de la app no cambian. En el modo claro, el anillo y la M van en el verde de la marca. */
+:root{--mc-sim:#F5F5F0;--mc-c:#F2C230}
+html.mc-claro{--mc-sim:#0E3B2E}
+.mc-sim{display:block;flex:none}
+.mc-logo{display:inline-flex;align-items:center;gap:calc(var(--mc-px,30px)*.3);color:inherit;text-decoration:none;line-height:1;vertical-align:middle}
+.mc-pal{display:inline-flex;flex-direction:column;align-items:stretch;min-width:0}
+.mc-pal b{font:italic 800 calc(var(--mc-px,30px)*.6)/.95 'Barlow Semi Condensed',system-ui,sans-serif;letter-spacing:.01em;white-space:nowrap;color:inherit}
+.mc-pal small{display:block;margin-top:.45em;font:600 max(10px,calc(var(--mc-px,30px)*.2))/1 'Barlow Semi Condensed',system-ui,sans-serif;letter-spacing:.34em;white-space:nowrap;opacity:.8;color:inherit}
+/* el logo en los encabezados del juego: símbolo + nombre (solo cambia la marca; los colores de la app quedan igual) */
+a.mc-mk{display:inline-flex;flex-direction:row;align-items:center;gap:7px;filter:none!important;cursor:pointer;text-decoration:none}
+a.mc-mk:before,a.mc-mk:after{display:none!important}
+a.mc-mk b{font:italic 800 17px/1 'Barlow Semi Condensed',system-ui,sans-serif!important;letter-spacing:.01em!important;text-transform:uppercase!important;white-space:nowrap}
+#m12H a.mc-ap{flex-direction:column;gap:4px}
+#m12H a.mc-ap b{font-size:calc(34 * var(--p))!important}
+.mc-cr{width:auto!important;height:auto!important;margin:0 0 4px!important;filter:none!important;display:flex;justify-content:center}
+#mcTor .lg .mc-cr,#mcTor .zlg .mc-cr{margin:0 0 2px!important}
+#mcLig .llg i.mc-cr{margin:0 0 3px!important}
+.mc-app{display:block;width:88px;height:88px;border-radius:20px}
