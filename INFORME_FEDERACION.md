@@ -4,7 +4,7 @@ Un modo de juego aparte del modo carrera: dirigís la federación de fútbol de 
 Se trabajó en la rama `modo-federacion`. Nada pasó a `main`.
 
 - **Vista previa:** https://modo-federacion.carreramod0.pages.dev
-- **CI:** CI_LINK
+- **CI:** https://github.com/binerstudio/modo-carrera/actions/runs/47937657460 · **verde** (commit `bc66cff`)
 - **Capturas** (40 pantallas × 390/430/1280/1440/1920 px × oscuro y claro = 400): rama `capturas-ci`, carpeta `federacion/`.
 
 ## Parte 1 · Presentación, asistente y pantalla principal
@@ -54,7 +54,42 @@ un club real. Se usa "Ranking mundial", no "Ranking FIFA".
 
 ## Pruebas (`tests/federacion.mjs`)
 
-RESULTADOS
+Resultados de la corrida del CI (commit `bc66cff`, 655 s). Cada corrida crea partidas nuevas, así que los
+campeones y los clubes cambian de una corrida a otra; lo que se verifica es siempre lo mismo.
+
+| # | Prueba | Resultado |
+|---|---|---|
+| 1 | 5 temporadas simuladas sin errores: Argentina normal/medio, Uruguay principiante/bajo, España experto/alto y Paraguay leyenda/medio. Cada temporada se verifica: nadie repetido ni perdido, cada división con los equipos de su formato y los descensos de cada frontera cumplidos | OK · 0 problemas · ascensos+descensos por temporada: Argentina 32, España 34, Uruguay 6, Paraguay 4 · 79-334 KB por partida |
+| 1 | Consecuencias: Bolivia en leyenda/bajo sin hacer nada | OK · despedida tras 4 temporadas (junta 45→34→22→10→0); después no deja seguir |
+| 1 | La dificultad y el desarrollo cambian presupuesto, nivel y exigencia | OK · Argentina 112/107/73,7 M€, nivel 68,2/71,2/73,7, junta 75/65/45 % |
+| 2 | Crear un club (Argentina): colores, estadio y plantel ficticio de 25 con los 4 puestos; queda pendiente y entra en la 1ª recién la temporada siguiente. No deja usar el nombre de un club real | OK |
+| 2 | Crear una división (nivel 5, 8 clubes: los sin división y amateurs nuevos) | OK · jugó con 8 y tuvo 8 ascensos y descensos con el nivel de arriba |
+| 2 | Dividir la 1ª en zonas | OK · Zona A 15 y Zona B 15, 14 PJ cada una, campeón por zona |
+| 2 | Desafiliar un club | OK · sale al cerrar la temporada y queda en el registro |
+| 2 | Votación que rechaza un cambio: liga cerrada en la 1ª | OK · rechazada 60 a 123 (la 1ª vota a favor y vale doble; abajo en contra); no se aplicó y sigue como rechazada |
+| 2 | Forzar el cambio rechazado | OK · relación media 60→48,4, junta 65→62 |
+| 2 | Fixture y tablas de la temporada siguiente (Argentina y Uruguay) | OK · cada división tiene temporada y fixture con todos sus clubes; cada fecha del Apertura tiene a los 16 una sola vez (15 fechas) |
+| 2 | Apertura y Clausura con final (Uruguay) | OK · Apertura Nacional, Clausura Peñarol → final → campeón Peñarol |
+| 2 | Descenso por promedios (3 temporadas) | OK · bajaron justo los 2 peores promedios (Cerrito, La Luz) y subieron 2 |
+| 2 | Promoción | OK · se jugó (ganó Huracán de Montevideo) |
+| 2 | Liga cerrada entre la 2ª y la 3ª | OK · 0 ascensos y descensos entre esos niveles; entre 1ª y 2ª siguieron |
+| 2 | Playoffs en la 2ª | OK · Liga → Playoffs, campeón Progreso |
+| 2 | Cupos de la temporada siguiente | OK · Libertadores Peñarol, Montevideo Wanderers y Nacional; Sudamericana (copa) Cerro; Sudamericana Defensor Sporting y Boston River (no repite clubes ya clasificados) |
+| 2 | Copa con todas las divisiones en cancha neutral | OK · 40 clubes de los 3 niveles, sede neutral, campeón Cerro |
+| 2 | Cupo de extranjeros y cambios (1ª: 3 extranjeros y 3 cambios) | OK · máximo 3 extranjeros y 3 cambios en la 1ª; la 2ª, con 5, usó 5; 0 violaciones |
+| 2 | Quita de 6 puntos | OK · la tabla pasa de 0 a −6 al momento |
+| 2 | Reparto de TV que cambia las finanzas (Chile, misma partida duplicada) | OK · por mérito: 1º 1,15 M€ y último 0,07 M€; igualitario: 0,61 cada uno; caja del último 2,5 vs 3 M€ |
+| 2 | Exportar e importar una plantilla | OK · 2,9 KB; un archivo inválido se rechaza; importada en otra partida, pasa por votación y rige la temporada siguiente: la 1ª se llama Liga Austral, con fase regular → segunda fase y 3 descensos |
+| 3 | Desde el inicio: asistente → Uruguay → partido de la selección con el v3 (MCPartido, el mismo del modo carrera) | OK · Uruguay 4-0 Jamaica (Copa América 2028), Elo 1668→1674, vuelve a la federación |
+| 4 | Brasil: Eliminatorias y Mundial 2030 | OK · 12 partidos de Eliminatorias; Mundial de 48 selecciones, Brasil jugó 8 partidos |
+| 5 | Proyectos (con y sin, misma partida) | OK · nivel de la 1ª 72,4 vs 69,9; juveniles top 5 62 vs 59,5; cuestan plata |
+| 6 | Guardar y cargar (se recarga la página) | OK · la federación vuelve igual; presentación con Continuar y Nueva |
+| 6 | Nube (servidor simulado con las reglas de la tabla) | OK · 25 KB comprimida, vuelve igual |
+| 6 | Partida guardada con la versión anterior del modo (archivo real en `tests/referencias/federacion-v1.json`) | OK · se migra con los mismos clubes y juega 2 temporadas más |
+| 6 | La carrera guardada (River Plate) no cambia | OK |
+| 7 | Ningún panel del modo carrera (conferencias, celebraciones, avisos, sorteos) | OK |
+| 7 | Ningún botón muerto: cada botón de 34 pantallas y pestañas, incluidas todas las del editor | OK · 570 botones, 0 muertos |
+| 8 | 40 pantallas × 5 anchos × oscuro y claro: nada se sale, una fila de pestañas, dorado solo en la acción principal, sin texto diminuto, 0 errores de JavaScript | OK · 400 capturas en `capturas-ci/federacion/` |
 
 ## Arreglos que salieron de las pruebas
 
@@ -70,4 +105,12 @@ RESULTADOS
 
 ## CI (todas las pruebas)
 
-CI_RESUMEN
+Corrida https://github.com/binerstudio/modo-carrera/actions/runs/47937657460: **36 pasos en verde**, entre ellos los del
+modo carrera (motor v3, divisiones, etapas 4-7 y A-D), los del motor de formatos (etapa 6, integración, núcleo
+online), la carga en el celular, la actualización automática, el Modo Federación y las carreras guardadas con la
+**12.2.2** y la 12.6.0. Los 8 pasos que figuran como saltados son los que solo se corren a mano (Supabase real, 2D
+largo, etc.).
+
+En el primer intento falló "Motor v3 en el juego": el partido en vivo llegó al minuto 2 en 6 segundos y la prueba
+pide 3. Es un tema de velocidad de la máquina del CI. Acá la misma prueba llega al minuto 15, y ese partido no usa
+nada del modo Federación. Se relanzó el trabajo sin cambiar nada y pasó todo.
