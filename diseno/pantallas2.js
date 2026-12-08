@@ -103,7 +103,7 @@ S.jugar=()=>topInicio+tabs(TI,'JUGAR')+`<main>
  <div class="p tile">${ph('torneo',0,'right 30%')}<div class="tt">Torneo</div><div class="ts">Armá tu torneo: clubes, formato y reglas.</div><div class="stat" style="margin-top:auto">Copa de Verano · Semifinal</div></div></div>
 <div class="lbl"><span>Ligas</span><a>Ver todas ›</a></div>
 <div class="lgs">${(V?LG.slice(0,9):LG).map(l=>`<div class="p lg"><img src="../assets/ligas/top-${l[0]}.webp"><div><b>${l[1]}</b><small>Primera división</small></div></div>`).join('')}</div>
-<div class="p tile strip">${ph('torneo',0,'right 30%')}${I('cup')}<div class="tt">Mis títulos</div><div class="ts">3 títulos · vitrina de carrera y online</div><span class="go">${I('back').replace('class="i"','class="i" style="transform:scaleX(-1)"')}</span></div>
+<div class="p tile strip">${ph('titulos',0,'right 34%')}${I('cup')}<div class="tt">Mis títulos</div><div class="ts">3 títulos · vitrina de carrera y online</div><span class="go">${I('back').replace('class="i"','class="i" style="transform:scaleX(-1)"')}</span></div>
 </main>`+help+bnav(NI,'Jugar');
 
 /* 14 · NUEVA CARRERA */

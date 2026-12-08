@@ -104,7 +104,7 @@ Usá `-m` en celular y en mosaicos chicos. Cargá las de la carrera recién al e
 | `gemas` | Tienda de gemas |
 | `victoria` | Final de partido ganado; campeón; ascenso |
 | `derrota` | Final de partido perdido; descenso; despido |
-| `titulos` | **Pendiente**, todavía no está en la rama. Mis títulos, logros e historial. Mientras tanto usá `torneo` |
+| `titulos` | Mis títulos, logros e historial |
 
 **Jugadores:** si el usuario cargó el pack, la foto del pack reemplaza a `jugador-busto`, `jugador-silueta-v` y `jugador-brazos-v`. No descargues fotos de jugadores.
 
