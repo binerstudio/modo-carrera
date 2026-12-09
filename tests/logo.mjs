@@ -159,8 +159,9 @@ for (const [vp, modo] of [[[390, 844], 'oscuro'], [[390, 844], 'claro'], [[1366,
 /* ---------- 5) colores de la app sin cambios ---------- */
 // los fondos de la app de antes del logo nuevo (12.24.1): oscuro rgb(14, 17, 22), claro rgb(243, 245, 248)
 /* 13.0 (estadio): el fondo base pasó al verde de la marca (#0A1F18 en oscuro, #E8F0EB en claro), con el estadio encima */
-ok(fondos['390/oscuro'] === 'rgb(10, 31, 24)' && fondos['390/claro'] === 'rgb(232, 240, 235)' && fondos['1366/oscuro'] === 'rgb(10, 31, 24)' && fondos['1366/claro'] === 'rgb(232, 240, 235)',
-  `5) el fondo base de la app es el verde de la marca (oscuro ${fondos['390/oscuro']}, claro ${fondos['390/claro']})`);
+/* «Estadio de noche» (diseno/GUIA.md): el fondo base oscuro es #050807, con la foto del estadio encima; el claro no cambió */
+ok(fondos['390/oscuro'] === 'rgb(5, 8, 7)' && fondos['390/claro'] === 'rgb(232, 240, 235)' && fondos['1366/oscuro'] === 'rgb(5, 8, 7)' && fondos['1366/claro'] === 'rgb(232, 240, 235)',
+  `5) el fondo base de la app es el de la guía de diseño (oscuro ${fondos['390/oscuro']}, claro ${fondos['390/claro']})`);
 { const css = readFileSync('css/marca.css', 'utf8'); const vars = [...css.matchAll(/--([\w-]+)\s*:/g)].map(m => m[1]).filter(v => !/^mc-(sim|c|px)$/.test(v));
   ok(!vars.length, `5) css/marca.css solo define variables de la marca (--mc-sim, --mc-c)${vars.length ? ': también ' + vars : ''}`) }
 ok(!errores.length, `0 errores de JS${errores.length ? ': ' + errores.slice(0, 4).join(' | ') : ''}`);

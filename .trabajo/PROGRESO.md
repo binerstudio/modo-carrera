@@ -1,0 +1,53 @@
+# Rediseño «Estadio de noche» · tablero del orquestador
+
+Rama `claude/diseno-movimiento-13-dlzabt` · commits WIP con `[skip ci]` · nada en `main` · sin PR.
+Ultracode quedó APAGADO (aviso del sistema, 9-dic ~15:00 UTC): no usar la herramienta Workflow; se sigue con agentes
+individuales (Agent, general-purpose, en segundo plano, de a 2) y la revisión visual la hace el orquestador.
+Límite de uso de 5 horas: ~700-900 k tokens de subagentes por ventana. Hay un aviso programado (send_later) para retomar solo.
+
+## Fases
+1. [x] Base: color, armazón, arnés `tests/noche.mjs`, módulo de movimiento (commit 0982e6a).
+2. [ ] 19 pantallas objetivo (encargos en `scratchpad/encargos/<área>-<tanda>.md`; se generan con `herramientas/encargos.mjs`)
+   - [x] central (revisada por el orquestador; en vertical se sacó la franja «Para seguir de cerca»: GUIA §2)
+   - [x] plantel (revisada por el orquestador: coincide en h y v)
+   - [ ] tacticas (área plantel)
+   - [ ] previa + alineaciones + menu (área partido) — agente lanzado 9-dic 15:22 UTC
+   - [ ] final (área partido) — después del anterior
+   - [ ] inicio + jugar — agente lanzado 9-dic 15:22 UTC
+   - [ ] fichajes · [ ] negociacion
+   - [ ] temporada · [ ] copas
+   - [ ] finanzas (oficina)
+   - [ ] noticias
+   - [ ] nuevacarrera
+   - [ ] torneos · [ ] cuenta · [ ] federacion
+3. [ ] Resto de la app a los mismos componentes (inventario: `tests/noche/resto.mjs`, 22 pantallas; GUIA «pantallas sin objetivo propio» + tabla de cabeceras)
+4. [ ] Movimiento fino con las skills (emil-design-eng, animate, choreograph, mobile-native) + `review-animations` → tabla al informe
+5. [ ] Carga: `tests/carga-movil.mjs` ≤ 5350 KB SIN subir el límite (la guía lo pide). Hoy 5354. Plan:
+   a. `js/fifa/<área>.js` de la carrera fuera del arranque: `FX.js(área)` (se piden al entrar a newcareer / con partida guardada / en reposo;
+      stub que repinta al llegar; `.page.active` oculta mientras falta, para que no se vea el diseño viejo).
+   b. borrar CSS muerto: bloque «HEREDADO 13.0» de css/fifa.css (~28 KB), css/inicio.css (8,5 KB) si el inicio nuevo no lo usa.
+   c. si hace falta: css de capas (torneo-zona 38, cuenta 26, torneos 20 KB) a demanda + precarga en reposo.
+   d. momentos y papelitos del movimiento (5 KB) perezosos.
+6. [ ] Pruebas de diseño viejas a actualizar: tests/rediseno.mjs parte D (inicio 390/430), tests/etapa-b.mjs «mosaicos… dibujo»,
+   tests/logo.mjs :162 (fondo rgb(5,8,7)) y «nombre calcado» en celular, tests/escritorio.mjs:87 (inicio a 1920). Las de comportamiento NO.
+7. [ ] Verificación final adversaria (funciones perdidas, datos inventados, lógica intacta: `git diff b56a6de --stat` solo dibujo), suite completa local.
+8. [ ] INFORME (bloques afuera con su búsqueda, decisiones, tabla review-animations), borrar `.trabajo/`, sw.js CORE al día,
+   push SIN `[skip ci]`, CI en verde, capturas en `capturas-ci`, link.
+
+## Decisiones y cosas para el informe (se van sumando)
+- Central · AVANZAR: solo el partido es dato real; los otros días muestran el plan fijo que ya dibujaba la 13.0 (ícono + nombre).
+- Central · vertical: sin «Para seguir de cerca» ni red de fichajes (GUIA §2).
+- Central · afuera: contador «negociaciones abiertas»; posición detallada (solo POR/DEF/MED/DEL).
+- Chip de caja «$21M» (armazón, como la 13.0) vs mcMoney «€21 M» en el resto: formato del juego, no se tocó.
+- Plantel · afuera: «C» de capitán, atributo Regate, «Últimos 5 partidos» (la nota por partido no se guarda).
+- Plantel · enlace «RESERVAS (n) ›» en la cabecera de suplentes (función que existía).
+- Fotos de jugadores: la guía pide foto del pack o las fotos de la guía; las 752 fotos de assets/jugadores (MC_FOTOS) que la 12.x
+  muestra en la lista NO se usan en cartas / ficha nuevas. Es una línea en FX.cara si el dueño las quiere. → preguntar en el informe.
+- «+» amarillo del chip de caja: no va (sin acción).
+- Modo claro: se conserva funcionando (sin objetivo).
+
+## Pedidos a la base pendientes (de las notas de las áreas)
+- plantel: `MCMov.hoja` deja `transition` en línea al soltar (resuelto en su hoja con !important) → revisar en la fase de movimiento.
+- arnés: `resto-plantel-lista [h]` falla panelesRectos (#m12Q div.kv 6.7px) → fase 3.
+- movimiento: `tests/movimiento.mjs` «celular · nueva carrera … animaciones finitas: color@en-day» (central) → fase de movimiento.
+- central: FX.diaLargo ya no lo usa nadie (limpiar cabecera de fifa.js).
