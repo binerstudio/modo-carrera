@@ -1,0 +1,33 @@
+/* MODO CARRERA · «Estadio de noche» · cuenta (data-tema="fijo"; lo carga FX.css('cuenta')). */
+/* >>> PORTADO:INICIO (generado por herramientas/repartir.mjs a partir de diseno/maqueta.css; no editar a mano: los ajustes van DESPUÉS de PORTADO:FIN) */
+/* ================= SEGUNDA TANDA ================= */
+/* cuenta */
+.en-cu{grid-template-columns:1.15fr 1fr}
+.en-cuh{padding:28px;display:flex;flex-direction:column;justify-content:flex-end}
+.en-cuh .en-ph{inset:0;-webkit-mask-image:linear-gradient(0deg,rgba(0,0,0,.25) 0,#000 70%);mask-image:linear-gradient(0deg,rgba(0,0,0,.25) 0,#000 70%);background-position:70% center}
+.en-cuh>*:not(.en-ph){position:relative}
+.en-cuh .en-tt{font-size:46px}
+.en-cuh ul{list-style:none;margin-top:14px}
+.en-cuh li{font:600 15px/1.2 'Barlow Semi Condensed';padding:5px 0;display:flex;gap:10px;align-items:center}
+.en-cuh li::before{content:"✓";color:var(--en-yx);font-weight:800}
+.en-fm2{padding:26px 28px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.en-fm2 .en-fld{flex:none;height:44px}
+.en-fm2 .en-btn{height:46px;justify-content:center;font-size:16px}
+.en-fm2 .en-rw2{display:flex;justify-content:space-between;font:600 13px/1 'Barlow Semi Condensed';color:var(--en-tx2)}
+.en-fm2 .en-rw2 a{color:var(--en-yx)}
+.en-fm2 .en-rw2 span{display:flex;gap:8px;align-items:center}
+.en-ckb{width:16px;height:16px;background:var(--en-y);border-radius:2px;display:grid;place-items:center;color:#141414;font:800 11px/1 'Barlow Semi Condensed'}
+.en-or{display:flex;align-items:center;gap:12px;font:600 12px/1 'Barlow Semi Condensed';color:var(--en-mut)}
+.en-or::before,.en-or::after{content:"";flex:1;border-top:1px solid var(--en-line)}
+.en-soc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.en-soc .en-btn{height:42px;font-size:14px;position:relative;color:var(--en-mut)}
+.en-soc em{position:absolute;top:-7px;right:8px;font:800 9px/1 'Barlow Semi Condensed';font-style:normal;letter-spacing:.06em;background:#2a322f;color:#C3CAC6;padding:3px 5px;border-radius:2px}
+@media(max-width:600px){
+ /* cuenta */
+ .en-cuh{height:176px;padding:16px;flex:none}
+ .en-cuh .en-tt{font-size:32px}
+ .en-cuh ul{margin-top:6px}
+ .en-cuh li{font-size:13px;padding:3px 0}
+ .en-fm2{padding:16px}
+}
+/* <<< PORTADO:FIN */

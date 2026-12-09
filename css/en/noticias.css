@@ -1,0 +1,118 @@
+/* MODO CARRERA · «Estadio de noche» · noticias (data-tema="fijo"; lo carga FX.css('noticias')). */
+/* >>> PORTADO:INICIO (generado por herramientas/repartir.mjs a partir de diseno/maqueta.css; no editar a mano: los ajustes van DESPUÉS de PORTADO:FIN) */
+/* NOTICIAS */
+.en-nt{flex:1;min-height:0;display:grid;grid-template-columns:1.5fr 1fr;gap:var(--en-gap)}
+.en-ntL{display:flex;flex-direction:column;min-height:0;gap:var(--en-gap)}
+.en-date{display:flex;align-items:flex-end;gap:16px;flex:none}
+.en-date h1{font:800 44px/.95 'Barlow Semi Condensed';text-transform:uppercase}
+.en-date p{font:600 13px/1.4 'Barlow Semi Condensed';color:var(--en-mut);margin-bottom:4px}
+.en-date .en-btn{margin-left:auto;height:42px;font-size:16px;padding:0 26px}
+.en-cats{display:flex;gap:2px;flex:none}
+.en-cats a{padding:7px 13px;font:700 12.5px/1 'Barlow Semi Condensed';letter-spacing:.07em;color:var(--en-tx2)}
+.en-cats a.en-on{background:var(--en-y);color:#141414}
+.en-ng{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:var(--en-gap)}
+.en-nc{display:flex;flex-direction:column;justify-content:flex-end;padding:12px 14px}
+.en-nc .en-ph{inset:0;-webkit-mask-image:linear-gradient(0deg,rgba(0,0,0,.25) 0,#000 62%);mask-image:linear-gradient(0deg,rgba(0,0,0,.25) 0,#000 62%);background-position:right center}
+.en-nc>*:not(.en-ph){position:relative}
+.en-nc h4{font:800 18px/1.1 'Barlow Semi Condensed';text-shadow:0 2px 6px rgba(0,0,0,.8)}
+.en-nc small{font:600 11px/1.6 'Barlow Semi Condensed';color:var(--en-t7)}
+.en-post{display:flex;flex-direction:column;min-height:0}
+.en-post .en-hd2{display:flex;align-items:center;gap:10px;padding:12px 14px 10px}
+.en-post .en-av2{width:36px;height:36px;border-radius:50%;background:var(--en-g);display:grid;place-items:center;border:1px solid rgb(var(--en-v) / .2)}
+.en-post .en-av2 img{width:24px;height:24px}
+.en-post .en-hd2 b{font:800 15px/1.1 'Barlow Semi Condensed';display:flex;align-items:center;gap:5px}
+.en-post .en-hd2 b i{width:13px;height:13px;border-radius:50%;background:#3B9CF5;display:grid;place-items:center;font:800 9px/1 'Barlow Semi Condensed';font-style:normal}
+.en-post .en-hd2 small{font:600 11.5px/1.3 'Barlow Semi Condensed';color:var(--en-mut);display:block}
+.en-post .en-hd2 time{margin-left:auto;font:600 12px/1 'Barlow Semi Condensed';color:var(--en-mut)}
+.en-post p{padding:0 14px 10px;font:600 15px/1.3 'Barlow Semi Condensed'}
+.en-post p b{font-weight:800}
+.en-post .en-pic{flex:1;min-height:0;margin:0 14px;border-radius:3px;background-size:cover;background-position:center;position:relative}
+.en-post .en-pic .en-cs{position:absolute;left:10px;bottom:10px;display:flex;gap:8px;align-items:center;background:rgb(var(--en-k) / .72);padding:6px 10px;border-radius:3px;font:800 20px/1 'Barlow Semi Condensed'}
+.en-post .en-pic .en-cs img{width:30px;height:30px;object-fit:contain}
+.en-post .en-ft{display:flex;gap:20px;padding:10px 14px 12px;font:700 12.5px/1 'Barlow Semi Condensed';color:var(--en-tx2)}
+.en-post .en-ft span{display:flex;align-items:center;gap:6px}
+.en-post .en-ft .en-i{width:15px;height:15px}
+.en-post .en-ft em{margin-left:auto;font-style:normal;color:var(--en-mut)}
+
+/* ============ VERTICAL ============ */
+@media(max-width:600px){
+ /* noticias */
+ .en-nt{display:flex;flex-direction:column}
+ .en-date{flex-wrap:wrap;gap:6px 10px}
+ .en-date h1{font-size:32px;flex-basis:100%}
+ .en-date p{flex:1;margin:0}
+ .en-date .en-btn{height:38px;font-size:14px;padding:0 20px}
+ .en-cats{display:none}
+ .en-post{order:1;flex:none;height:372px}
+ .en-ntL{display:contents}
+ .en-ng{order:2;display:flex;flex-direction:column;flex:none}
+ .en-nc{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:0 12px 0 0;height:76px}
+ .en-nc .en-ph{position:relative;inset:auto;width:104px;height:100%;flex:none;-webkit-mask-image:none;mask-image:none;background-position:78% center}
+ .en-nc .en-tx{display:flex;flex-direction:column}
+ .en-nc .en-tag{margin-bottom:5px}
+ .en-nc h4{font-size:15px}
+}
+
+/* ================= TAMAÑOS REALES =================
+   En un celular la pantalla visible es más baja que 844 (cerca de 660 con las barras del navegador).
+   Nada se achica para entrar: los bloques conservan su alto y la pantalla se desliza. */
+@media(max-width:600px){
+ .en-nt>*,.en-ntL>*{flex-shrink:0}
+ .en-post{height:auto}
+ .en-post .en-pic{flex:none;height:210px}
+}
+/* <<< PORTADO:FIN */
+
+/* ===== HEREDADO 13.0 · las Noticias de la 13.0 (#news .ndFc) =====
+   Venía de css/fifa-carrera.css (ya no existe). Sigue haciendo falta hasta que esta área tenga su render «de noche»:
+   cuando lo tenga, se borra desde acá hasta el final. Ya está en gris carbón y sin desenfoques. */
+/* ---------- NOTICIAS (concepto FC 27) ---------- */
+body.fx #news .ndPortal.ndFc{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:var(--fx-gap);max-width:none!important;padding:0!important;background:none!important;font-family:var(--fx-f)}
+#news .ndFc .ndIzq{display:flex;flex-direction:column;gap:10px;min-width:0}
+#news .ndFc .ndMast{background:none!important;border:0!important;padding:10px 0 12px!important;margin:0!important;border-bottom:1px solid var(--fx-line2)!important;text-align:left!important}
+#news .ndFc .ndMast h1{margin:0!important;font:700 clamp(28px,3.4vw,44px)/1 var(--fx-f)!important;text-transform:uppercase!important;letter-spacing:.01em!important;color:var(--fx-w)!important;font-style:normal!important}
+#news .ndFc .ndMast small{display:block;margin-top:6px;font:500 14px var(--fx-f)!important;color:var(--fx-tx2)!important}
+#news .ndFc .ndAvz{align-self:flex-start;height:40px;padding:0 26px;border-radius:var(--fx-r);border:2px solid var(--fx-w);background:rgba(245,245,240,.06);color:var(--fx-w);font:600 17px/1 var(--fx-f);cursor:pointer}
+#news .ndFc .ndAvz:hover{background:var(--fx-y);border-color:var(--fx-y);color:var(--fx-yt)}
+#news .ndFc .ndMail{display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--fx-w);font:500 15px/1.2 var(--fx-f);text-align:left;cursor:pointer;padding:2px 0}
+#news .ndFc .ndMail svg{width:22px;height:22px;flex:none}
+#news .ndFc .ndMail span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#news .ndFc .ndTabs{margin:4px 0 0!important}
+#news .ndFc .ndGrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:var(--fx-gap)!important}
+#news .ndFc .ndCard,#news .ndFc .ndFila{background:var(--fx-pan)!important;border:1px solid var(--fx-line)!important;border-radius:var(--fx-r)!important;}
+#news .ndFc .ndLista{display:flex;flex-direction:column;gap:4px}
+#news .ndFc .ndDer{position:relative;min-width:0}
+#news .ndFc .ndLead{position:sticky;top:calc(var(--fx-top) + var(--fx-tabs) + 12px);background:none!important;border:0!important;padding:0!important;display:block!important}
+#news .ndPost{display:flex;flex-direction:column;gap:10px;padding:14px;background:rgba(14,19,17,.94);border:1px solid var(--fx-line2);border-radius:var(--fx-r);color:var(--fx-w);cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+html.mc-claro #news .ndPost{background:rgba(255,255,255,.96)}
+#news .ndPost .ndPh{display:flex;align-items:center;gap:10px}
+#news .ndPost .ndAv{width:40px;height:40px;border-radius:50%;background:var(--fx-g);display:grid;place-items:center;flex:none}
+#news .ndPost .ndCu{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#news .ndPost .ndCu b{font:700 15px/1.1 var(--fx-f)}
+#news .ndPost .ndCu b i{font-style:normal;color:#4f8ff0;font-size:12px}
+#news .ndPost .ndCu small,#news .ndPost .ndHace{font:500 13px/1 var(--fx-f);color:var(--fx-tx2)}
+#news .ndPost .ndTx{padding:0!important}
+#news .ndPost .ndTx .ndK{display:none}
+#news .ndPost h2{margin:0!important;font:700 18px/1.2 var(--fx-f)!important;text-transform:none!important;color:var(--fx-w)!important}
+#news .ndPost p{margin:6px 0 0!important;font:500 14px/1.35 var(--fx-f)!important;color:var(--fx-tx2)!important}
+#news .ndPost .ndImg{position:relative;border-radius:var(--fx-r);overflow:hidden;aspect-ratio:16/10}
+#news .ndPost .ndImg>*:first-child{width:100%!important;height:100%!important;border-radius:0!important;margin:0!important}
+#news .ndPost .ndEsc{position:absolute;left:10px;bottom:10px;display:flex;gap:6px}
+#news .ndPost .ndEsc .badge-wrap{background:rgba(255,255,255,.92);border-radius:50%;padding:3px;box-sizing:content-box}
+#news .ndPost .ndPf{display:flex;align-items:center;gap:18px;font:600 14px/1 var(--fx-f);color:var(--fx-tx2)}
+#news .ndPost .ndPf span{display:flex;align-items:center;gap:6px}
+#news .ndPost .ndPf svg{width:18px;height:18px}
+#news .ndPost .ndRed{margin-left:auto;color:var(--fx-w)}
+#news .ndFc .ndSig{position:absolute;right:-12px;top:45%;width:34px;height:34px;border-radius:50%;border:1px solid var(--fx-line2);background:rgba(14,19,17,.9);color:var(--fx-w);font:700 22px/1 var(--fx-f);cursor:pointer;z-index:2}
+#news .ndFc .fx-dots{position:static;justify-content:center;margin-top:10px}
+@media (max-width:760px),(orientation:portrait) and (max-width:900px){
+ body.fx #news .ndPortal.ndFc{grid-template-columns:minmax(0,1fr)}
+ #news .ndFc .ndDer{order:-1}
+ #news .ndFc .ndIzq{display:contents}
+ #news .ndFc .ndMast{order:-3}#news .ndFc .ndAvz{order:-2}#news .ndFc .ndMail{order:-2}
+ #news .ndFc .ndLead{position:static}
+ #news .ndFc .ndSig{right:6px}
+ #news .ndFc .ndGrid{grid-template-columns:minmax(0,1fr)!important}
+}
+#news .ndFc .ndCard>:first-child{aspect-ratio:16/6.5!important;height:auto!important}
+#news .ndFc .ndFila>:first-child{width:72px!important;height:46px!important;flex:none}

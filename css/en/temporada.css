@@ -1,0 +1,122 @@
+/* MODO CARRERA · «Estadio de noche» · temporada (data-tema="fijo"; lo carga FX.css('temporada')). */
+/* >>> PORTADO:INICIO (generado por herramientas/repartir.mjs a partir de diseno/maqueta.css; no editar a mano: los ajustes van DESPUÉS de PORTADO:FIN) */
+/* ================= SEGUNDA TANDA ================= */
+/* temporada */
+.en-tp{grid-template-columns:1.75fr 1fr}
+.en-fm{display:inline-flex;gap:3px}
+.en-fm i{width:7px;height:7px;border-radius:50%;background:var(--en-mut)}
+.en-fm i.en-G{background:var(--en-ok)}
+.en-fm i.en-P{background:var(--en-red)}
+.en-leg{display:flex;gap:16px;padding:8px 14px;font:600 11px/1 'Barlow Semi Condensed';color:var(--en-mut)}
+.en-leg i{display:inline-block;width:8px;height:8px;border-radius:1px;margin-right:6px}
+.en-npx{height:150px;flex:none}
+.en-npx .en-vs img{width:52px;height:52px}
+.en-gl .en-lr{grid-template-columns:36px 1fr 24px 30px;height:42px}
+.en-gl .en-lr b{font:800 17px/1 'Barlow Semi Condensed';text-align:right}
+/* copas */
+.en-cp{grid-template-columns:.9fr 2fr}
+.en-ct{height:92px;flex:none;padding:14px 16px;justify-content:center}
+.en-ct .en-tt{font-size:20px}
+.en-ct .en-ts{font-size:12.5px;max-width:62%;margin-top:4px}
+.en-ct.en-on{box-shadow:inset 3px 0 0 var(--en-y),var(--en-sombra)}
+.en-bk{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding:4px 16px 16px;min-height:0}
+.en-bc{display:flex;flex-direction:column;justify-content:space-around;position:relative}
+.en-bc>small{position:absolute;top:-2px;left:0;font:700 10px/1 'Barlow Semi Condensed';letter-spacing:.1em;color:var(--en-mut)}
+.en-bm{background:var(--en-pan2);border-radius:2px;position:relative;border-left:3px solid transparent}
+.en-bm.en-yo{border-left-color:var(--en-y)}
+.en-bm div{display:flex;align-items:center;gap:7px;padding:6px 9px;font:700 13px/1 'Barlow Semi Condensed';color:var(--en-tx2)}
+.en-bm div+div{border-top:1px solid rgb(var(--en-v) / .07)}
+.en-bm img{width:18px;height:18px;object-fit:contain}
+.en-bm b{margin-left:auto;font-weight:800}
+.en-bm .en-w{color:var(--en-b)}
+.en-bm small{display:block;padding:0 9px 6px;font:600 10.5px/1 'Barlow Semi Condensed';color:var(--en-mut)}
+.en-bc:not(:last-child) .en-bm::after{content:"";position:absolute;right:-23px;top:50%;width:22px;border-top:1px solid rgb(var(--en-v) / .22)}
+.en-bfin{align-items:center;justify-content:center;gap:10px}
+.en-bfin .en-i{width:44px;height:44px;color:var(--en-yx)}
+.en-bfin b{font:800 15px/1 'Barlow Semi Condensed';letter-spacing:.1em}
+@media(max-width:600px){
+ /* copas */
+ .en-ctr{display:flex;gap:var(--en-gap);flex:none}
+ .en-ct{flex:1;height:76px;padding:10px 12px}
+ .en-ct .en-tt{font-size:16px}
+ .en-ct .en-ts{font-size:11.5px;max-width:none}
+ .en-rnd{padding:0 14px 12px}
+ .en-rnd .en-kick{margin:4px 0 8px}
+ .en-rnd .en-bm{margin-bottom:8px}
+ .en-rnd .en-bm::after{display:none}
+}
+@media(min-width:601px){
+ .en-rnd{display:none!important}
+}
+
+/* ================= TERCERA TANDA: ajustes pedidos ================= */
+/* copas: cuadro */
+.en-cp{grid-template-columns:.86fr 2.2fr}
+.en-cp .en-ct{height:78px}
+.en-cph2{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-bottom:6px}
+.en-cph2 .en-stg{width:380px;margin:0}
+.en-stg{display:flex;margin-top:12px}
+.en-stg span{flex:1;text-align:center;position:relative;padding-top:15px;font:700 9.5px/1 'Barlow Semi Condensed';letter-spacing:.08em;text-transform:uppercase;color:var(--en-mut)}
+.en-stg span::before{content:"";position:absolute;top:0;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#3a433f;z-index:1}
+.en-stg span::after{content:"";position:absolute;top:3.5px;left:50%;width:100%;height:2px;background:#3a433f}
+.en-stg span:last-child::after{display:none}
+.en-stg .en-ok{color:var(--en-t4)}
+.en-stg .en-ok::before,.en-stg .en-ok::after{background:var(--en-y)}
+.en-stg .en-now{color:var(--en-b)}
+.en-stg .en-now::before{background:rgb(var(--en-kv));box-shadow:0 0 0 2px var(--en-y),0 0 12px rgba(242,194,48,.7)}
+.en-nx{padding:14px 16px;flex:1;display:flex;flex-direction:column;justify-content:center;box-shadow:inset 3px 0 0 var(--en-y),var(--en-sombra);background:linear-gradient(90deg,rgba(242,194,48,.10),var(--en-pan) 60%)}
+.en-nxr{display:flex;align-items:center;gap:10px;margin:10px 0 12px}
+.en-nxr img{width:40px;height:40px;object-fit:contain}
+.en-nxr span{font:800 13px/1 'Barlow Semi Condensed';color:var(--en-mut)}
+.en-cam{margin-bottom:12px}
+.en-cam div{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid rgb(var(--en-v) / .07);font:600 12.5px/1 'Barlow Semi Condensed';color:var(--en-tx2)}
+.en-cam div:first-child{border-top:0}
+.en-cam img{width:16px;height:16px;object-fit:contain}
+.en-cam b{margin-left:auto;font-weight:800;color:var(--en-okx)}
+.en-cam em{font:700 10px/1 'Barlow Semi Condensed';font-style:normal;letter-spacing:.08em;color:var(--en-mut);width:56px}
+.en-nxr div{margin-left:6px}
+.en-nxr b{display:block;font:800 16px/1.1 'Barlow Semi Condensed'}
+.en-nxr small{display:block;font:600 12px/1.4 'Barlow Semi Condensed';color:var(--en-tx2)}
+.en-nx .en-btn{justify-content:center;height:34px;font-size:13px}
+.en-bk2{--bh:404px;--en-g:28px;display:grid;grid-template-columns:1.12fr 1.12fr 1fr .7fr;gap:0 var(--en-g);height:var(--bh);padding:0 16px;margin:24px 0 14px;flex:none}
+.en-bc2{display:flex;flex-direction:column;justify-content:space-around;position:relative}
+.en-rn{position:absolute;top:-19px;left:0;font:700 10px/1 'Barlow Semi Condensed';letter-spacing:.1em;color:var(--en-mut);white-space:nowrap}
+.en-bm2{position:relative;background:var(--en-pan2);border-radius:2px;border-left:3px solid transparent}
+.en-bm2.en-yo{border-left-color:var(--en-y);background:rgba(242,194,48,.11)}
+.en-bm2>div{display:flex;align-items:center;gap:7px;height:21px;padding:0 8px;font:600 12.5px/1 'Barlow Semi Condensed';color:var(--en-t9)}
+.en-bm2>div+div{border-top:1px solid rgb(var(--en-v) / .06)}
+.en-bm2 img{width:15px;height:15px;object-fit:contain}
+.en-bm2 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.en-bm2 b{margin-left:auto;font:800 13px/1 'Barlow Semi Condensed'}
+.en-bm2 .en-w{color:var(--en-b);font-weight:800}
+.en-bm2 sup{font:700 9px/1 'Barlow Semi Condensed';color:var(--en-mut);margin-left:2px;vertical-align:top}
+.en-bm2 small{display:block;padding:4px 8px 5px;font:600 10.5px/1 'Barlow Semi Condensed';color:var(--en-mut);border-top:1px solid rgb(var(--en-v) / .06)}
+.en-bm2 .en-pd{color:var(--en-mut)}
+.en-bm2::after{content:"";position:absolute;left:100%;top:50%;width:calc(var(--en-g)/2);border-top:1px solid rgb(var(--en-v) / .3)}
+.en-bm2.en-t::before,.en-bm2.en-b::before{content:"";position:absolute;left:calc(100% + var(--en-g)/2);border-left:1px solid rgb(var(--en-v) / .3);height:calc(var(--bh)/var(--n)/2)}
+.en-bm2.en-t::before{top:50%}
+.en-bm2.en-b::before{bottom:50%}
+.en-ln{position:absolute;right:100%;top:50%;width:calc(var(--en-g)/2 + 1px);border-top:1px solid rgb(var(--en-v) / .3)}
+.en-bm2.en-yo::after,.en-bm2.en-yo::before,.en-bm2.en-yo .en-ln{border-color:var(--en-y)}
+.en-bfin2{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;background:radial-gradient(circle at 50% 30%,rgba(242,194,48,.18),transparent 70%);border:1px solid rgba(242,194,48,.35);border-radius:2px}
+.en-bfin2 .en-i{width:38px;height:38px;color:var(--en-yx)}
+.en-bfin2 b{font:800 15px/1 'Barlow Semi Condensed';letter-spacing:.12em;text-transform:uppercase}
+.en-bfin2 small{font:600 11px/1 'Barlow Semi Condensed';color:var(--en-tx2)}
+@media(max-width:600px){
+ /* copas */
+ .en-cph{min-height:0;padding:14px 14px 12px}
+ .en-cph .en-stg{margin-top:14px}
+ .en-nx{flex:none;padding:12px 14px}
+ .en-nxr{margin:8px 0 10px}
+ .en-nxr img{width:34px;height:34px}
+ .en-nxr b{font-size:15px}
+ .en-bk2{--bh:262px;--en-g:18px;grid-template-columns:1.3fr 1.12fr .66fr;padding:0 12px;margin:22px 0 10px}
+ .en-bm2>div{padding:0 6px;gap:5px;font-size:12px}
+ .en-bm2 small{padding:3px 6px 4px;font-size:10px}
+ .en-bfin2{padding:10px 2px}
+ .en-bfin2 .en-i{width:30px;height:30px}
+ .en-bfin2 b{font-size:12px}
+ .en-bfin2 small{font-size:10px}
+ .en-vb{margin:0 12px 12px;justify-content:center;height:34px;font-size:12px}
+}
+/* <<< PORTADO:FIN */

@@ -63,11 +63,12 @@ function oscuro(c, rol, ctx) {
   if (h >= 195 && h <= 245 && k > .2 && a < .5 && !ctx.pri) { if (rol === 'bg') return out(255, 255, 255, Math.min(.05, a * .18)); if (rol === 'brd') return out(255, 255, 255, Math.min(.1, a * .25 + .03)) }
   /* 13.0 (estadio): bordes azules (selectores, recuadros) → línea clara neutra: el único acento es el amarillo */
   if (rol === 'brd' && h >= 195 && h <= 245 && k > .2 && !ctx.pri) return out(245, 245, 240, Math.min(.24, a * .3 + .08));
-  /* 13.0 (estadio): azul marino, pizarra y grises oscuros → verde muy oscuro; los paneles opacos quedan
-     semitransparentes (dejan ver el estadio de fondo, como los paneles de css/fifa.css) */
+  /* «Estadio de noche»: azul marino, pizarra y grises oscuros → gris carbón de la guía (panel rgb(14,19,17), panel
+     interior rgb(28,36,33): matiz 156, saturación 15 %); los bordes oscuros → la línea de la guía; los paneles opacos
+     quedan al 80 % (dejan ver el estadio de fondo, como los paneles de css/fifa.css) */
   if (l < .34 && (rol === 'bg' || rol === 'brd' || rol === 'var')) {
-    if (rol === 'brd') return fromHsl(158, .32, Math.min(.4, l * .9 + .08), a);
-    return fromHsl(160, .55, Math.min(.3, .065 + l * .62), a > .9 && rol === 'bg' && !ctx.fijo ? .86 : a);
+    if (rol === 'brd') return out(245, 245, 240, a >= .5 ? .1 : .07);
+    return fromHsl(156, .15, Math.min(.3, .065 + l * .62), a > .9 && rol === 'bg' && !ctx.fijo ? .8 : a);
   }
   return null;
 }
@@ -137,6 +138,7 @@ function tipografia(st) {
   const f = st.getPropertyValue('font'); if (f && /var\(/.test(f) && /\b(italic|oblique|800|900)\b/.test(f)) st.setProperty('font', f.replace(/\b(italic|oblique)\s+/g, '').replace(/\b(800|900)\b/, '700'), st.getPropertyPriority('font'));
 }
 /* 13.0 (estadio): esquinas casi rectas en toda la app (2-4 px). Los círculos (50%) y lo muy chico quedan igual. */
+/* Los componentes «Estadio de noche» (clases .en-) traen sus radios de la maqueta (interruptor, globo, hoja): no se tocan. */
 const RAD = ['border-radius', 'border-top-left-radius', 'border-top-right-radius', 'border-bottom-left-radius', 'border-bottom-right-radius'];
 const HECHO_R = new WeakSet();
 function esquinas(st) {
@@ -148,7 +150,7 @@ function esquinas(st) {
     const r = v.replace(/(\d*\.?\d+)(px|em|rem)/g, (m, x, u) => { const px = parseFloat(x) * (u === 'px' ? 1 : 16); return px > 4 ? '3px' : m });
     if (r !== v) st.setProperty(n, r, st.getPropertyPriority(n)) });
 }
-function esquinasHoja(list) { for (const r of list) { try { if (r.style && r.selectorText != null && !/fx-|#fxHub|#fxPrev|#fxAli|#fxNews|\.m2d|canvas/.test(r.selectorText)) esquinas(r.style); if (r.cssRules && r.cssRules.length) esquinasHoja(r.cssRules) } catch (e) { } } }
+function esquinasHoja(list) { for (const r of list) { try { if (r.style && r.selectorText != null && !/fx-|\.en-|#fxHub|#fxPrev|#fxAli|#fxNews|\.m2d|canvas/.test(r.selectorText)) esquinas(r.style); if (r.cssRules && r.cssRules.length) esquinasHoja(r.cssRules) } catch (e) { } } }
 /* atajos con var() (background, border…): sus partes quedan vacías, así que se mapea el atajo entero */
 const ATAJOS = { background: 'background-image', border: 'border-top-color', 'border-top': 'border-top-color', 'border-right': 'border-right-color', 'border-bottom': 'border-bottom-color', 'border-left': 'border-left-color', 'border-color': 'border-top-color', outline: 'outline-color' };
 /* ---------- reglas (en su lugar) ---------- */
@@ -198,7 +200,7 @@ function todosEnLinea(raiz) { if (raiz.nodeType !== 1) return; if (raiz.hasAttri
 function aplicar() {
   const m = H.classList.contains('mc-claro') ? 'c' : 'o'; const cambio = m !== MODO; MODO = m;
   ocupado = true; try { hojas(); todosEnLinea(document.body || H) } finally { try { OBS.takeRecords() } catch (e) { } ocupado = false }
-  try { const mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.setAttribute('content', m === 'c' ? '#e8f0eb' : '#0A1F18') } catch (e) { }
+  try { const mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.setAttribute('content', m === 'c' ? '#e8f0eb' : '#050807') } catch (e) { }
   H.style.colorScheme = m === 'c' ? 'light' : 'dark';
   return cambio;
 }

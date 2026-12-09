@@ -1,0 +1,18 @@
+/* MODO CARRERA · «Estadio de noche» · fichajes (data-tema="fijo"; lo carga FX.css('fichajes')). */
+/* >>> PORTADO:INICIO (generado por herramientas/repartir.mjs a partir de diseno/maqueta.css; no editar a mano: los ajustes van DESPUÉS de PORTADO:FIN) */
+/* ================= SEGUNDA TANDA ================= */
+/* listas */
+.en-mk .en-lh,.en-mk .en-lr{grid-template-columns:18px 36px 1.5fr 1.1fr 46px 40px 36px 36px 84px 92px}
+/* negociación */
+.en-ng2{grid-template-columns:1fr 1.25fr}
+.en-rowm{display:flex;align-items:center;gap:10px;font:700 13px/1 'Barlow Semi Condensed'}
+.en-rowm span{width:74px;color:var(--en-t5)}
+.en-rowm b{width:74px;text-align:right;font-weight:800}
+.en-sum{display:flex;gap:22px;padding:10px 16px;border-top:1px solid var(--en-line);font:600 13px/1 'Barlow Semi Condensed';color:var(--en-mut)}
+.en-sum b{display:block;font:800 18px/1 'Barlow Semi Condensed';color:var(--en-b);margin-top:5px}
+@media(max-width:600px){
+ /* fichajes */
+ .en-mk .en-lh{display:none}
+ .en-mk .en-lr{grid-template-columns:36px 1fr 36px 70px;height:52px}
+}
+/* <<< PORTADO:FIN */

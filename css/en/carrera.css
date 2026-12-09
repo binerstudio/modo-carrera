@@ -1,0 +1,96 @@
+/* MODO CARRERA · «Estadio de noche» · lo común a varias pantallas de la carrera (data-tema="fijo"; lo carga FX.css('carrera') al entrar a la carrera). */
+/* >>> PORTADO:INICIO (generado por herramientas/repartir.mjs a partir de diseno/maqueta.css; no editar a mano: los ajustes van DESPUÉS de PORTADO:FIN) */
+/* CENTRAL */
+.en-c3{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--en-gap);height:84px;flex:none}
+.en-c3 .en-tile{padding:12px 14px;justify-content:center}
+.en-c3 .en-tt{font-size:20px}
+.en-c3 .en-ts{font-size:12px;margin-top:3px;max-width:60%}
+.en-c3 .en-ph{inset:0 0 0 38%}
+/* PLANTEL */
+.en-pitch{flex:1;min-height:0;position:relative;perspective:900px;perspective-origin:50% 0}
+.en-grass{position:absolute;left:7%;right:7%;top:0;bottom:6px;transform:rotateX(34deg);transform-origin:50% 100%;background:url(../../assets/ui/cesped-v.webp) center/cover;border:2px solid rgba(255,255,255,.8);box-shadow:0 24px 40px rgba(0,0,0,.55);filter:saturate(.8) brightness(.82)}
+.en-grass i{position:absolute;border:2px solid rgba(255,255,255,.8)}
+.en-grass .en-mid{left:0;right:0;top:50%;border-width:2px 0 0}
+.en-grass .en-cir{left:50%;top:50%;width:19%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%)}
+.en-grass .en-b1{left:27%;right:27%;top:-2px;height:17%}
+.en-grass .en-b2{left:39%;right:39%;top:-2px;height:7%}
+.en-grass .en-b3{left:27%;right:27%;bottom:-2px;height:17%}
+.en-grass .en-b4{left:39%;right:39%;bottom:-2px;height:7%}
+.en-cards{position:absolute;inset:0}
+.en-card{position:absolute;width:62px;transform:translate(-50%,-50%);border-radius:3px;overflow:hidden;box-shadow:0 6px 14px rgba(0,0,0,.6);background:#0c100f;border:1px solid rgb(var(--en-v) / .14)}
+.en-card .en-f{height:56px;background:url(../../assets/ui/jugador-busto-m.webp) center 6%/122%;position:relative}
+.en-card .en-f::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--k,#C8102E) 0,transparent 38%);opacity:.6}
+.en-card .en-ov{position:absolute;left:4px;top:3px;font:800 17px/1 'Barlow Semi Condensed';z-index:1;text-shadow:0 1px 3px #000}
+.en-card .en-po{position:absolute;right:4px;top:5px;font:800 9px/1 'Barlow Semi Condensed';color:var(--en-yx);z-index:1;letter-spacing:.04em}
+.en-card .en-nm{font:700 10.5px/1 'Barlow Semi Condensed';text-transform:uppercase;text-align:center;padding:4px 2px 3px;letter-spacing:.03em;white-space:nowrap;overflow:hidden}
+.en-card .en-fb{height:3px;background:linear-gradient(90deg,var(--en-ok) var(--v,80%),rgb(var(--en-v) / .14) var(--v,80%))}
+.en-card.en-on{border-color:var(--en-y);box-shadow:0 0 0 2px var(--en-y),0 8px 18px rgba(0,0,0,.6)}
+.en-card .en-cap{position:absolute;left:3px;bottom:3px;z-index:1;background:var(--en-y);color:#141414;font:800 9px/13px 'Barlow Semi Condensed';width:13px;height:13px;text-align:center;border-radius:2px}
+/* ficha */
+.en-fi{display:flex;flex-direction:column;min-height:0}
+.en-fi .en-hero{height:168px;position:relative;padding:16px;flex:none}
+.en-fi .en-hero .en-ph{inset:0 0 0 30%;background-position:center 10%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 60%),linear-gradient(0deg,transparent 0,#000 40%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.en-fi .en-hero>*:not(.en-ph){position:relative}
+.en-fi .en-hero h2{font:800 38px/1 'Barlow Semi Condensed';text-transform:uppercase;margin-top:8px}
+.en-fi .en-hero .en-meta{display:flex;align-items:center;gap:8px;font:700 13px/1 'Barlow Semi Condensed';color:var(--en-t4);margin-top:8px}
+.en-fi .en-hero .en-meta img{width:20px;height:20px;object-fit:contain}
+.en-dia{position:absolute!important;right:18px;top:18px;width:50px;height:50px;transform:rotate(45deg);border:2px solid var(--en-y);background:rgb(var(--en-k) / .7);display:grid;place-items:center}
+.en-dia b{transform:rotate(-45deg);font:800 24px/1 'Barlow Semi Condensed'}
+.en-st3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 14px}
+.en-st3 div{background:var(--en-pan2);padding:8px 10px;border-radius:2px}
+.en-st3 small{display:block;font:700 10px/1 'Barlow Semi Condensed';color:var(--en-mut);letter-spacing:.1em}
+.en-st3 b{display:block;font:800 15px/1 'Barlow Semi Condensed';margin-top:6px}
+.en-at{padding:12px 14px 4px;display:grid;grid-template-columns:1fr 1fr;gap:7px 18px}
+.en-at div{display:grid;grid-template-columns:54px 1fr 24px 22px;align-items:center;gap:6px;font:600 12px/1 'Barlow Semi Condensed';color:var(--en-t5)}
+.en-at i{height:4px;background:rgb(var(--en-v) / .12);border-radius:2px;overflow:hidden;display:block}
+.en-at i u{display:block;height:100%;background:var(--en-ok);width:var(--v)}
+.en-at b{font:800 13px/1 'Barlow Semi Condensed';color:var(--en-w);text-align:right}
+.en-at em{font:700 10px/1 'Barlow Semi Condensed';font-style:normal}
+.en-fi .en-acts{margin-top:auto;padding:10px 14px 14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.en-fi .en-acts .en-btn{justify-content:center}
+.en-l5{padding:2px 14px 0}
+.en-l5 .en-kick{margin-bottom:7px}
+.en-l5 .en-rw{display:flex;gap:6px}
+.en-l5 .en-rw span{flex:1;background:var(--en-pan2);border-radius:2px;padding:7px 0;text-align:center;font:800 14px/1 'Barlow Semi Condensed'}
+.en-l5 .en-rw span small{display:block;font:700 9px/1.6 'Barlow Semi Condensed';color:var(--en-mut);letter-spacing:.06em}
+/* PREVIA */
+.en-mid{text-align:center}
+
+/* ============ VERTICAL ============ */
+@media(max-width:600px){
+ /* central */
+ .en-c3{order:4}
+ .en-c3{grid-template-columns:1fr 1fr;height:auto;grid-auto-rows:66px}
+ .en-c3 .en-tt{font-size:18px}
+ .en-c3 .en-ts{display:none}
+ /* plantel */
+ .en-pitch{perspective:1100px;min-height:430px}
+ .en-grass{left:4%;right:4%;transform:rotateX(24deg)}
+ .en-card{width:54px}
+ .en-card .en-f{height:46px}
+ .en-card .en-ov{font-size:15px}
+ .en-card .en-nm{font-size:9.5px}
+}
+
+/* ================= SEGUNDA TANDA ================= */
+/* tácticas */
+.en-blk{padding:8px 16px 2px}
+.en-blk .en-kick{margin-bottom:7px}
+@media(max-width:600px){
+ /* negociación */
+ .en-fi .en-hero{height:128px}
+ .en-fi .en-hero h2{font-size:30px}
+}
+
+/* ================= TAMAÑOS REALES =================
+   En un celular la pantalla visible es más baja que 844 (cerca de 660 con las barras del navegador).
+   Nada se achica para entrar: los bloques conservan su alto y la pantalla se desliza. */
+@media(max-width:600px){
+ .en-fi>*{flex-shrink:0}
+}
+/* <<< PORTADO:FIN */
+/* >>> AJUSTES:INICIO · desde acá el dibujo se aparta a propósito de la maqueta (la comprobación de cascada no carga este tramo) */
+/* auditoría «etapa B»: el rombo de la media y la carta elegida llevan el amarillo sin `border` (sombra interior / contorno) */
+.en-dia{border:0;box-shadow:inset 0 0 0 2px var(--en-y)}
+.en-card.en-on{border-color:transparent;outline:1px solid var(--en-y);outline-offset:-1px}
+/* <<< AJUSTES:FIN */

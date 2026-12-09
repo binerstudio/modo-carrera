@@ -1,0 +1,35 @@
+/* MODO CARRERA · «Estadio de noche» · torneos (data-tema="fijo"; lo carga FX.css('torneos')). */
+/* >>> PORTADO:INICIO (generado por herramientas/repartir.mjs a partir de diseno/maqueta.css; no editar a mano: los ajustes van DESPUÉS de PORTADO:FIN) */
+/* ================= SEGUNDA TANDA ================= */
+/* torneos */
+.en-tcs{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--en-gap);flex:1;min-height:0}
+.en-tc{padding:16px;display:flex;flex-direction:column}
+.en-tc h4{font:800 22px/1 'Barlow Semi Condensed';text-transform:uppercase}
+.en-tc>small{font:600 12.5px/1.6 'Barlow Semi Condensed';color:var(--en-mut)}
+.en-tc .en-tag{margin:10px 0 12px}
+.en-tc .en-crs{margin-bottom:12px}
+.en-tc .en-mt{flex:none;margin-bottom:6px}
+.en-tc .en-btn{margin-top:auto;justify-content:center}
+.en-tc.en-new{border:1px dashed rgb(var(--en-v) / .25);background:rgb(var(--en-pc) / .45);align-items:center;justify-content:center;gap:8px;color:var(--en-tx2);box-shadow:none}
+.en-tc.en-new b{font:800 34px/1 'Barlow Semi Condensed';color:var(--en-yx)}
+.en-tc.en-new span{font:700 13px/1 'Barlow Semi Condensed';letter-spacing:.08em;text-transform:uppercase}
+.en-fq{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--en-gap);height:62px;flex:none}
+.en-fq .en-p{display:flex;align-items:center;gap:12px;padding:0 14px;font:800 15px/1.1 'Barlow Semi Condensed';text-transform:uppercase}
+.en-fq small{display:block;font:600 11px/1.4 'Barlow Semi Condensed';color:var(--en-mut);text-transform:none}
+.en-fq .en-i{width:22px;height:22px;color:var(--en-yx)}
+@media(max-width:600px){
+ /* torneos */
+ .en-tcs{grid-template-columns:1fr;flex:none}
+ .en-tc{padding:14px}
+ .en-tc .en-btn{margin-top:10px}
+ .en-tc.en-new{height:74px;flex-direction:row}
+ .en-fq{grid-template-columns:1fr 1fr;height:auto;grid-auto-rows:54px}
+}
+
+/* ================= TAMAÑOS REALES =================
+   En un celular la pantalla visible es más baja que 844 (cerca de 660 con las barras del navegador).
+   Nada se achica para entrar: los bloques conservan su alto y la pantalla se desliza. */
+@media(max-width:600px){
+ .en-tcs,.en-fq{flex:none}
+}
+/* <<< PORTADO:FIN */

@@ -27,7 +27,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 
 /* ---------- fondo cinematográfico: tribuna, reflectores y césped ---------- */
 .x-bg{background:#03060f;overflow:hidden}
-.x-bg:before{content:"";position:absolute;inset:-12px;background:url(../assets/estadio/tribuna.jpg) center top/cover no-repeat;filter:blur(5px) saturate(.75) brightness(.5);opacity:.75}
+.x-bg:before{content:"";position:absolute;inset:-12px;background:url(../assets/estadio/tribuna.jpg) center top/cover no-repeat;opacity:.3}
 .x-bg:after{content:"";position:absolute;inset:0;background:
  radial-gradient(ellipse 34% 20% at 12% 0%,rgba(190,220,255,.38),transparent 70%),
  radial-gradient(ellipse 34% 20% at 88% 0%,rgba(190,220,255,.38),transparent 70%),
@@ -35,9 +35,9 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
  linear-gradient(180deg,rgba(3,6,15,.25) 0,rgba(3,6,15,.78) 20%,#03060f 44%,#03060f 80%,#04130b 100%)}
 
 /* ---------- barra superior ---------- */
-header{gap:8px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;background:rgba(3,6,15,.86);-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);border-bottom:1px solid rgba(112,152,232,.16);flex-wrap:wrap;z-index:35}
+header{gap:8px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;background:rgba(3,6,15,.94);border-bottom:1px solid rgba(112,152,232,.16);flex-wrap:wrap;z-index:35}
 body[data-page=home] header{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:transparent}
-body[data-page=home].m12-scrolled header{background:rgba(3,6,15,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+body[data-page=home].m12-scrolled header{background:rgba(3,6,15,.94)}
 .m12-logo{display:inline-flex;flex-direction:column;align-items:center;line-height:.86;font-style:italic;font-weight:900;text-transform:uppercase;cursor:pointer;user-select:none;position:relative;text-decoration:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.7))}
 .m12-logo b{display:block;font-size:var(--ls,22px);letter-spacing:.5px;background:linear-gradient(180deg,#fff 0%,#eaf1ff 38%,#93a6c9 60%,#f1f5ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding:0 .14em}
 .m12-logo b+b{margin-top:-.02em}
@@ -200,7 +200,7 @@ input[type=range]{min-height:0}
 details summary{cursor:pointer;padding:8px 0}
 
 /* ---------- ventanas emergentes y avisos ---------- */
-.modal{background:rgba(2,4,10,.72);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.modal{background:rgba(2,4,10,.84)}
 .modal .sheet,.sheet{border-color:var(--m-goldline);box-shadow:0 24px 70px rgba(0,0,0,.75),0 0 30px rgba(243,197,82,.12);padding:18px;animation:m12pop .22s var(--m-ease)}
 @keyframes m12pop{from{opacity:0;transform:translateY(-10px) scale(.98)}to{opacity:1;transform:none}}
 .sheet h2{font-style:italic;font-size:21px}
@@ -367,7 +367,7 @@ body.m12-on #dashboard .card>.grid2.m12-old{display:none}
 /* ---------- E. FICHA DEL JUGADOR ---------- */
 #player>.eyebrow{display:none}
 .m12-pcard{position:relative;isolation:isolate;overflow:hidden;margin:0 -13px 12px;padding:18px 14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;border-bottom:1px solid var(--m-goldline)}
-.m12-pcard:before{content:"";position:absolute;inset:0;z-index:-2;background:url(../assets/estadio/tribuna.jpg) center 10%/cover;filter:brightness(.55) blur(1px)}
+.m12-pcard:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),url(../assets/estadio/tribuna.jpg) center 10%/cover}
 .m12-pcard:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 50% 90% at 0 100%,rgba(243,197,82,.16),transparent 70%),linear-gradient(90deg,rgba(3,6,15,.9),rgba(3,6,15,.55)),linear-gradient(180deg,transparent 50%,#03060f)}
 .m12-pcard .m12-av{--s:104px;border-radius:18px;border-color:var(--m-goldline);box-shadow:0 10px 26px rgba(0,0,0,.65),0 0 22px rgba(243,197,82,.16)}
 .m12-pcard .num{font:italic 900 15px var(--f);color:var(--gold);letter-spacing:1px}

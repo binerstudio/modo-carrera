@@ -1,0 +1,18 @@
+/* MODO CARRERA · «Estadio de noche» · federacion (data-tema="fijo"; lo carga FX.css('federacion')). */
+/* >>> PORTADO:INICIO (generado por herramientas/repartir.mjs a partir de diseno/maqueta.css; no editar a mano: los ajustes van DESPUÉS de PORTADO:FIN) */
+/* ================= SEGUNDA TANDA ================= */
+/* federación */
+.en-fe{grid-template-columns:1.45fr 1fr}
+.en-warn{margin:4px 16px 12px;padding:10px 12px;border:1px solid rgba(242,194,48,.55);background:rgba(242,194,48,.08);border-radius:2px;font:700 13px/1.3 'Barlow Semi Condensed';color:#F6D873}
+.en-pyr{padding:0 16px 6px}
+.en-pyr div{display:flex;align-items:center;gap:10px;padding:5px 12px;background:var(--en-pan2);border-radius:2px;font:700 13.5px/1.1 'Barlow Semi Condensed'}
+.en-pyr div small{display:block;font:600 11px/1.4 'Barlow Semi Condensed';color:var(--en-mut)}
+.en-pyr div b{margin-left:auto;font:800 15px/1 'Barlow Semi Condensed'}
+.en-pyr div em{font:800 12px/1 'Barlow Semi Condensed';font-style:normal;color:var(--en-yx);width:54px}
+.en-pyr p{text-align:center;font:800 11px/1 'Barlow Semi Condensed';padding:4px 0;color:var(--en-mut);letter-spacing:.06em}
+.en-pyr p .en-g{margin-right:14px}
+@media(max-width:600px){
+ /* federación */
+ .en-fe .en-col{display:none}
+}
+/* <<< PORTADO:FIN */

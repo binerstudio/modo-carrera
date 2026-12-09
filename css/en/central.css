@@ -1,0 +1,144 @@
+/* MODO CARRERA · «Estadio de noche» · central (data-tema="fijo"; lo carga FX.css('central')). */
+/* >>> PORTADO:INICIO (generado por herramientas/repartir.mjs a partir de diseno/maqueta.css; no editar a mano: los ajustes van DESPUÉS de PORTADO:FIN) */
+/* CENTRAL */
+.en-mail{height:42px;display:flex;align-items:center;gap:12px;padding:0 14px;flex:none}
+.en-mail b{font:800 14px/1 'Barlow Semi Condensed';text-transform:uppercase;letter-spacing:.04em}
+.en-mail span{font:500 13px/1 'Barlow Semi Condensed';color:var(--en-t6);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.en-mail .en-leer{font:800 13px/1 'Barlow Semi Condensed';letter-spacing:.08em;color:var(--en-yx)}
+.en-c1{display:grid;grid-template-columns:1.38fr 1fr;gap:var(--en-gap);height:176px;flex:none}
+.en-av{background:linear-gradient(180deg,#F6CC45,#EDBA22);color:#16130a;border-top:1px solid rgba(255,255,255,.5);padding:12px 14px;display:flex;flex-direction:column;box-shadow:0 0 34px rgba(242,194,48,.22)}
+.en-av .en-h{display:flex;align-items:center;justify-content:space-between;font:800 30px/1 'Barlow Semi Condensed';text-transform:uppercase}
+.en-av .en-h small{font:800 22px/1 'Barlow Semi Condensed'}
+.en-days{flex:1;display:grid;grid-template-columns:1.25fr repeat(4,1fr);gap:6px;margin-top:10px}
+.en-day{background:rgba(22,19,10,.16);border-radius:2px;padding:7px 8px;display:flex;flex-direction:column;position:relative}
+.en-day b{font:800 15px/1 'Barlow Semi Condensed'}
+.en-day small{font:600 11px/1.4 'Barlow Semi Condensed';opacity:.7}
+.en-day .en-ev{margin-top:auto;display:flex;align-items:center;gap:6px;font:700 11px/1 'Barlow Semi Condensed';text-transform:uppercase}
+.en-day .en-ev .en-i{width:22px;height:22px;padding:4px;background:rgba(22,19,10,.8);color:var(--en-yx);border-radius:2px}
+.en-day .en-ev img{width:22px;height:22px;object-fit:contain}
+.en-day.en-on{background:#16130a;color:var(--en-w)}
+.en-day.en-on .en-ev .en-i{background:var(--en-y);color:#16130a}
+.en-seg{padding:14px 16px}
+.en-seg .en-nm{font:800 26px/1 'Barlow Semi Condensed';text-transform:uppercase;margin-top:6px}
+.en-seg .en-cl{font:600 13px/1.3 'Barlow Semi Condensed';color:var(--en-tx2)}
+.en-nums{display:flex;gap:18px;margin-top:14px}
+.en-nums div b{display:block;font:800 26px/1 'Barlow Semi Condensed'}
+.en-nums div small{font:700 10px/1.5 'Barlow Semi Condensed';color:var(--en-mut);letter-spacing:.1em}
+.en-seg .en-ph{inset:0 0 0 46%;background-position:center 18%}
+.en-c2{display:grid;grid-template-columns:1.38fr .82fr .9fr;gap:var(--en-gap);flex:1;min-height:0}
+.en-fx .en-ph{inset:0 0 0 52%;opacity:.85}
+.en-badges{display:flex;gap:16px;padding:0 16px;font:700 13px/1 'Barlow Semi Condensed'}
+.en-badges span{display:flex;align-items:center;gap:6px}
+.en-badges i{width:9px;height:9px;transform:rotate(45deg);background:var(--en-ok)}
+.en-badges i.en-b{background:#4DA3FF}
+.en-mv{padding:12px 16px 0;display:flex;flex-direction:column;gap:8px;max-width:56%}
+.en-mv div{display:flex;align-items:center;gap:10px;font:600 13px/1.2 'Barlow Semi Condensed';color:var(--en-t4)}
+.en-mv img{width:22px;height:22px;object-fit:contain}
+.en-mv b{font-weight:800;color:var(--en-w)}
+.en-mv em{font-style:normal;color:var(--en-yx);font-weight:800;margin-left:auto}
+.en-nw{display:flex;flex-direction:column}
+.en-nw a{display:block;padding:9px 14px 9px 13px;margin:0 16px 8px 16px;border-left:3px solid rgb(var(--en-v) / .28);font:600 13.5px/1.25 'Barlow Semi Condensed';color:var(--en-t1)}
+.en-nw a small{display:block;font:700 10px/1.6 'Barlow Semi Condensed';color:var(--en-mut);letter-spacing:.08em;text-transform:uppercase}
+.en-nw a:first-child{border-color:var(--en-y)}
+
+/* ============ VERTICAL ============ */
+@media(max-width:600px){
+ /* central */
+ .en-c1{display:block;height:auto;order:1}
+ .en-c1 .en-seg{display:none}
+ .en-mail{order:2}
+ .en-c2{order:3}
+ .en-av{padding:11px 12px 12px}
+ .en-av .en-h{font-size:26px}
+ .en-av .en-h small{font-size:18px}
+ .en-days{grid-template-columns:1.2fr repeat(4,1fr);gap:5px;height:84px}
+ .en-day{padding:6px}
+ .en-day b{font-size:13px}
+ .en-day .en-ev span{display:none}
+ .en-c2{display:flex;flex-direction:column;flex:none}
+ .en-c2 .en-fx{display:none}
+ .en-nw a{margin:0 14px 7px}
+ .en-nw a:nth-child(3){display:none}
+}
+/* <<< PORTADO:FIN */
+
+/* ===== HEREDADO 13.0 · la Central de la 13.0 (#fxHub) =====
+   Venía de css/fifa-carrera.css (ya no existe). Sigue haciendo falta hasta que esta área tenga su render «de noche»:
+   cuando lo tenga, se borra desde acá hasta el final. Ya está en gris carbón y sin desenfoques. */
+/* ---------- CENTRAL (centro del modo carrera) ---------- */
+body.fx #dashboard>#m12Club,body.fx #dashboard>:not(#fxHub):not(#fxSub){display:none!important}
+body.fx #dashboard>#fxHub{display:grid!important}
+body.fx #dashboard>#fxSub{display:flex!important}
+#fxHub{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--fx-gap);font-family:var(--fx-f)}
+#fxHub .mail{grid-column:1/-1;display:flex;align-items:center;gap:14px;min-height:54px;padding:0 16px;cursor:pointer}
+#fxHub svg{width:20px;height:20px;flex:none}
+#fxHub .mail>svg{width:30px;height:30px}
+#fxHub .fx-art>svg{width:auto!important;height:80%!important}
+#fxHub .red svg.mapa{width:66%;height:auto}
+#fxHub .jr .ph svg{width:36px;height:36px}
+#fxHub .mail .t{flex:1;min-width:0}
+#fxHub .mail .t b{display:block;font:600 17px/1.1 var(--fx-f);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fxHub .mail .t small{display:block;font:500 13px/1.2 var(--fx-f);color:var(--fx-tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fxHub .mail .ler{display:flex;align-items:center;gap:8px;font:600 17px/1 var(--fx-f);text-transform:uppercase}
+#fxHub .av{grid-column:1/8;min-height:190px;background:var(--fx-y);border-color:var(--fx-y);color:var(--fx-yt);padding:14px 16px;display:flex;flex-direction:column;cursor:pointer;border:0;text-align:left;align-items:stretch!important;justify-content:flex-start!important}
+#fxHub .av:hover{filter:brightness(1.05)}
+#fxHub .av .hd{display:flex;align-items:center;gap:10px;width:100%}
+#fxHub .av .dias{width:100%}
+#fxHub .av .hd .fx-key{background:var(--fx-yt);color:var(--fx-y)}
+#fxHub .av .hd b{font:700 32px/1 var(--fx-f);text-transform:uppercase}
+#fxHub .av .hd span{margin-left:auto;font:700 26px/1 var(--fx-f);text-transform:uppercase}
+#fxHub .av .dias{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:auto;padding-top:12px}
+#fxHub .av .dia{height:92px;border-radius:var(--fx-r);background:rgba(20,20,12,.12);padding:6px 8px;display:flex;flex-direction:column;gap:2px;position:relative}
+#fxHub .av .dia:first-child{background:rgba(20,20,12,.85);color:var(--fx-w);height:104px;margin-top:-12px}
+#fxHub .av .dia b{font:600 18px/1 var(--fx-f);text-transform:uppercase}
+#fxHub .av .dia small{font:600 13px/1 var(--fx-f);opacity:.75}
+#fxHub .av .dia .ev{margin-top:auto;width:30px;height:30px;border-radius:var(--fx-r);background:rgba(20,20,12,.2);display:grid;place-items:center}
+#fxHub .av .dia:first-child .ev{background:rgba(245,245,240,.18)}
+#fxHub .av .dia .ev svg{width:20px;height:20px}
+#fxHub .av .dia .ev.p{background:var(--fx-g);color:var(--fx-w)}
+#fxHub .ojo{grid-column:8/-1;min-height:190px;padding:14px 16px;display:flex;flex-direction:column;cursor:pointer}
+#fxHub .ojo h2{max-width:64%}
+#fxHub .ojo .fx-art{width:40%}
+#fxHub .ojo .dt{margin-top:auto;font:500 14px/1 var(--fx-f);color:var(--fx-tx2);position:relative;z-index:1}
+#fxHub .ojo .sts{display:flex;gap:16px;margin-top:10px;position:relative;z-index:1}
+#fxHub .ojo .sts b{display:block;font:700 24px/1 var(--fx-f)}
+#fxHub .ojo .sts small{font:600 11px/1 var(--fx-f);color:var(--fx-tx2);text-transform:uppercase}
+#fxHub .red,#fxHub .not,#fxHub .tab{height:max(260px,calc(100vh - var(--fx-top) - var(--fx-tabs) - var(--fx-help) - 54px - 190px - 52px))}
+#fxHub .red{grid-column:1/6;padding:14px 16px;cursor:pointer}
+#fxHub .red .mapa{position:absolute;right:-4%;bottom:-6%;width:62%;opacity:.4;pointer-events:none}
+#fxHub .red .mapa .pt{fill:var(--fx-w)}
+#fxHub .red .lst{position:relative;z-index:1;margin-top:14px;display:flex;flex-direction:column;gap:8px}
+#fxHub .red .cnt{position:relative;z-index:1;display:flex;gap:16px;margin-top:12px;font:600 16px/1 var(--fx-f)}
+#fxHub .red .cnt i{display:inline-block;width:12px;height:12px;transform:rotate(45deg);background:var(--fx-ok);margin-right:6px}
+#fxHub .red .cnt i.b{background:#6fa8ff}
+#fxHub .jr{display:flex;align-items:center;gap:10px}
+#fxHub .jr .ph{width:44px;height:44px;flex:none;display:grid;place-items:center;overflow:hidden;background:rgba(245,245,240,.08);border-radius:var(--fx-r)}
+#fxHub .jr .ph img{width:100%;height:100%;object-fit:cover}
+#fxHub .jr .ph svg{width:36px;height:36px}
+#fxHub .jr b{display:block;font:700 18px/1 var(--fx-f)}
+#fxHub .jr small{display:flex;align-items:center;gap:6px;font:600 13px/1 var(--fx-f);color:var(--fx-tx2);margin-top:3px}
+#fxHub .jr small i{width:3px;height:13px;background:var(--fx-ok)}
+#fxHub .not{grid-column:6/9;padding:14px 0 0}
+#fxHub .not h2,#fxHub .tab h2{padding:0 16px}
+#fxHub .not .it{display:flex;gap:10px;padding:10px 16px;border-top:1px solid var(--fx-line);cursor:pointer;font:500 15px/1.25 var(--fx-f)}
+#fxHub .not .it:before{content:"";width:3px;flex:none;background:var(--fx-tx3);border-radius:2px}
+#fxHub .not .it:hover{background:rgba(245,245,240,.05)}
+#fxHub .tab{grid-column:9/-1;padding:14px 0 26px;cursor:pointer}
+#fxHub .tab .fx-tbl{margin-top:8px}
+#fxHub .q{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--fx-gap)}
+#fxHub .q .fx-tile{min-height:96px}
+#fxHub .q .fx-tile h2{font-size:20px}
+/* vertical: central en 1 columna */
+@media (max-width:760px),(orientation:portrait) and (max-width:900px){
+ #fxHub{grid-template-columns:minmax(0,1fr)}
+ #fxHub>*{grid-column:1/-1!important}
+ #fxHub .av{min-height:170px}
+ #fxHub .av .hd b{font-size:26px}#fxHub .av .hd span{font-size:20px}
+ #fxHub .av .dia{height:70px;padding:5px}
+ #fxHub .av .dia:first-child{height:80px;margin-top:-10px}
+ #fxHub .av .dia b{font-size:15px}
+ #fxHub .av .dia .ev{width:24px;height:24px}
+ #fxHub .q{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #fxHub .red,#fxHub .not,#fxHub .tab,#fxHub .ojo{min-height:0;height:auto!important}
+ #fxHub .red{min-height:200px}
+}

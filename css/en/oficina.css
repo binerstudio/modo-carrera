@@ -1,0 +1,24 @@
+/* MODO CARRERA · «Estadio de noche» · oficina (data-tema="fijo"; lo carga FX.css('oficina')). */
+/* >>> PORTADO:INICIO (generado por herramientas/repartir.mjs a partir de diseno/maqueta.css; no editar a mano: los ajustes van DESPUÉS de PORTADO:FIN) */
+/* ================= SEGUNDA TANDA ================= */
+/* finanzas */
+.en-br.en-tot{border-top:1px solid rgb(var(--en-v) / .2);margin-top:4px;padding-top:10px;font-weight:800;color:var(--en-b)}
+.en-bars{padding:2px 16px 0}
+.en-bars div{margin-bottom:11px;font:600 13px/1 'Barlow Semi Condensed';color:var(--en-t4)}
+.en-bars div span{display:flex;justify-content:space-between;margin-bottom:6px}
+.en-bars b{font-weight:800}
+.en-ob{display:flex;gap:10px;padding:8px 16px;border-top:1px solid rgb(var(--en-v) / .06);align-items:center}
+.en-ob i{width:18px;height:18px;border-radius:50%;border:2px solid rgb(var(--en-v) / .3);flex:none;display:grid;place-items:center;font:800 11px/1 'Barlow Semi Condensed';font-style:normal}
+.en-ob.en-ok i{background:var(--en-ok);border-color:var(--en-ok);color:#06200f}
+.en-ob.en-go i{border-color:var(--en-y)}
+.en-ob div{flex:1;font:700 13.5px/1.2 'Barlow Semi Condensed'}
+.en-ob small{display:block;font:600 11.5px/1.3 'Barlow Semi Condensed';color:var(--en-mut)}
+.en-c3.en-two{grid-template-columns:1fr 1fr}
+.en-c3.en-two .en-tile{flex-direction:row;align-items:center;justify-content:space-between}
+.en-c3.en-two .en-btn{height:32px;font-size:12px;background:rgb(var(--en-k) / .8)}
+.en-c3.en-two .en-ts{max-width:none;white-space:nowrap}
+@media(max-width:600px){
+ /* finanzas */
+ .en-c3.en-two{grid-template-columns:1fr;grid-auto-rows:62px}
+}
+/* <<< PORTADO:FIN */

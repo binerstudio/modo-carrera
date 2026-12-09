@@ -1,0 +1,59 @@
+/* MODO CARRERA · «Estadio de noche» · nuevacarrera (data-tema="fijo"; lo carga FX.css('nuevacarrera')). */
+/* >>> PORTADO:INICIO (generado por herramientas/repartir.mjs a partir de diseno/maqueta.css; no editar a mano: los ajustes van DESPUÉS de PORTADO:FIN) */
+/* ================= SEGUNDA TANDA ================= */
+/* nueva carrera */
+.en-nc2{grid-template-columns:1fr 300px}
+.en-cks{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:1fr;gap:var(--en-gap);min-height:0}
+.en-ck{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px 6px;text-align:center}
+.en-ck img{width:46px;height:46px;object-fit:contain}
+.en-ck b{font:700 12.5px/1.1 'Barlow Semi Condensed'}
+.en-ck.en-on{box-shadow:inset 0 0 0 2px var(--en-y),0 0 26px rgba(242,194,48,.25);background:rgba(242,194,48,.10)}
+.en-clb{display:flex;flex-direction:column;align-items:center;padding:20px 16px 16px;text-align:center}
+.en-clb>img{width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.6))}
+.en-clb h2{font:800 28px/1 'Barlow Semi Condensed';text-transform:uppercase;margin-top:12px}
+.en-clb>small{font:600 12.5px/1.6 'Barlow Semi Condensed';color:var(--en-mut)}
+.en-clb .en-kv{width:100%;grid-template-columns:1fr;padding:12px 0 0}
+.en-clb .en-btn{width:100%;justify-content:center;height:44px;font-size:16px;margin-top:auto}
+@media(max-width:600px){
+ /* nueva carrera */
+ .en-cks{grid-template-columns:repeat(3,1fr);grid-auto-rows:92px}
+ .en-ck img{width:42px;height:42px}
+ .en-selb{position:fixed;left:0;right:0;bottom:0;height:70px;z-index:5;background:rgb(var(--en-kb) / .96);border-top:1px solid var(--en-line);display:flex;align-items:center;gap:12px;padding:0 12px}
+ .en-selb img{width:44px;height:44px;object-fit:contain}
+ .en-selb b{font:800 17px/1 'Barlow Semi Condensed';text-transform:uppercase}
+ .en-selb small{display:block;font:600 11.5px/1.5 'Barlow Semi Condensed';color:var(--en-mut)}
+ .en-selb .en-btn{margin-left:auto;height:44px;font-size:15px;padding:0 22px}
+ .en-s-nuevacarrera.en-main,.en-s-nuevacarrera .en-main{padding-bottom:78px}
+}
+@media(min-width:601px){
+ .en-selb{display:none!important}
+}
+
+/* ================= TERCERA TANDA: ajustes pedidos ================= */
+/* nueva carrera */
+.en-lrow{display:flex;align-items:center;gap:14px;flex:none}
+.en-ord{margin-left:auto;font:600 12.5px/1 'Barlow Semi Condensed';color:var(--en-mut);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.en-ord b{color:var(--en-t4)}
+.en-ord .en-i{width:14px;height:14px}
+.en-ck small{font:700 10.5px/1 'Barlow Semi Condensed';color:var(--en-mut);letter-spacing:.06em;margin-top:-3px}
+@media(max-width:600px){
+ /* nueva carrera */
+ .en-s-nuevacarrera .en-frow{flex-wrap:wrap}
+ .en-s-nuevacarrera .en-frow .en-fld{display:flex!important;flex:1 1 40%}
+ .en-s-nuevacarrera .en-frow .en-fld:first-child{flex:1 1 100%!important}
+ .en-lrow{flex-wrap:wrap;gap:8px}
+ .en-lrow .en-chips{flex-wrap:nowrap;overflow:hidden;width:100%}
+ .en-lrow .en-ord{margin-left:0;width:100%;justify-content:space-between}
+ .en-s-nuevacarrera .en-cks{grid-auto-rows:1fr;flex:1}
+ .en-s-nuevacarrera .en-nc2{flex:1;min-height:0}
+ .en-s-nuevacarrera .en-sh{min-height:74px;padding:10px 14px}
+}
+
+/* ================= TAMAÑOS REALES =================
+   En un celular la pantalla visible es más baja que 844 (cerca de 660 con las barras del navegador).
+   Nada se achica para entrar: los bloques conservan su alto y la pantalla se desliza. */
+@media(max-width:600px){
+ .en-s-nuevacarrera .en-nc2{flex:1 0 auto}
+ .en-s-nuevacarrera .en-cks{grid-auto-rows:minmax(100px,1fr)}
+}
+/* <<< PORTADO:FIN */

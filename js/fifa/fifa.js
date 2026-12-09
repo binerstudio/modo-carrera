@@ -205,15 +205,40 @@ function avanzar() { try { if (window.MC12 && MC12.current && !MC12.current()) {
 function verJugador(n) { try { if (window.mcFichaJugador && mcFichaJugador(n)) return } catch (e) { } go('market') }
 
 /* ---------- enganches ---------- */
-/* las pantallas de la carrera (css/fifa-carrera.css) se cargan al salir del inicio: el inicio abre más liviano */
-function cssCarrera() {
-  if (document.getElementById('mc-fifa-carrera')) return;
+/* ---------- CSS por área y fondo («Estadio de noche») ----------
+   El inicio abre solo con css/fifa.css. Lo de cada área está en css/en/<área>.css y se pide con FX.css('<área>'):
+   agrega la hoja una sola vez, con data-tema="fijo" y la misma versión que css/fifa.css, siempre en el mismo orden
+   (después de css/fifa.css y antes de css/movimiento.css), así no cambia qué regla gana según por dónde se entró. */
+const AREAS = ['carrera', 'central', 'plantel', 'partido', 'noticias', 'fichajes', 'oficina', 'temporada', 'nuevacarrera', 'torneos', 'cuenta', 'federacion'];
+const DE_CARRERA = AREAS.slice(0, 8);
+function css(area) {
+  area = String(area || '').toLowerCase(); if (!/^[a-z0-9-]+$/.test(area) || area === 'inicio') return null;   /* el inicio va en css/fifa.css */
+  let l = document.getElementById('en-css-' + area); if (l) return l;
   const base = document.querySelector('link[href*="css/fifa.css"]'), v = base ? (base.getAttribute('href').split('?')[1] || '') : '';
-  const l = document.createElement('link'); l.id = 'mc-fifa-carrera'; l.rel = 'stylesheet'; l.setAttribute('data-tema', 'fijo'); l.href = 'css/fifa-carrera.css' + (v ? '?' + v : '');
-  (base && base.parentNode ? base.parentNode : document.head).appendChild(l);
+  l = document.createElement('link'); l.id = 'en-css-' + area; l.rel = 'stylesheet'; l.setAttribute('data-tema', 'fijo'); l.href = 'css/en/' + area + '.css' + (v ? '?' + v : '');
+  let ant = base; const n = AREAS.indexOf(area);
+  AREAS.forEach((a, i) => { if (n < 0 || i < n) { const x = document.getElementById('en-css-' + a); if (x) ant = x } });
+  if (ant && ant.parentNode) ant.parentNode.insertBefore(l, ant.nextSibling); else document.head.appendChild(l);
+  return l;
+}
+/* al salir del inicio entra todo lo de la carrera de una vez (lo común de la carrera + sus 7 áreas) */
+function cssCarrera() { DE_CARRERA.forEach(css) }
+/* con el juego ya a la vista y quieto se adelantan todas las hojas, de a una, para que entrar a un área no espere a la red */
+function cssReposo() {
+  const cola = AREAS.slice(), ocio = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 4000 }) : f => setTimeout(f, 600);
+  const paso = () => { let a; while ((a = cola.shift()) && document.getElementById('en-css-' + a)); if (!a) return; css(a); setTimeout(() => ocio(paso), 250) };
+  const visto = () => { if (document.documentElement.classList.contains('mc-cargando')) return setTimeout(visto, 500); setTimeout(() => ocio(paso), 5000) };
+  if (document.readyState === 'complete') visto(); else window.addEventListener('load', visto, { once: true });
+}
+/* fondo de la pantalla: FX.fondo('previa' | 'victoria' | 'derrota') cambia la foto de body.fx::before; FX.fondo() vuelve al general */
+function fondo(nombre) {
+  const b = document.body; if (!b) return;
+  if (nombre === 'previa' || nombre === 'victoria' || nombre === 'derrota') b.setAttribute('data-en-fondo', nombre); else b.removeAttribute('data-en-fondo');
 }
 function despues(id) {
   if (id && id !== 'home') cssCarrera();
+  if (id === 'newcareer') css('nuevacarrera');
+  if (id !== 'match' && document.body.hasAttribute('data-en-fondo')) fondo();   /* los fondos especiales son del partido: al salir vuelve el general */
   try { if (!hist.length || hist[hist.length - 1] !== id) hist.push(id); if (hist.length > 30) hist.shift() } catch (e) { }
   document.body.classList.toggle('fx-sinbarra', !CAR() && id !== 'home');
   try { tabs() } catch (e) { console.warn('FX tabs', e) }
@@ -224,7 +249,7 @@ const oGo = window.go;
 if (typeof oGo === 'function' && !oGo.__fx) { const w = function (id) { const r = oGo.apply(this, arguments); try { despues(activa() || id) } catch (e) { } return r }; w.__fx = 1; window.go = w }
 if (window.MC12 && MC12.leagueTab && !MC12.leagueTab.__fx) { const o = MC12.leagueTab; MC12.leagueTab = function (t) { MC12._lgTab = t === 'calendar' ? 'cal' : t; const r = o.apply(this, arguments); try { tabs() } catch (e) { } return r }; MC12.leagueTab.__fx = 1 }
 
-window.FX = { cssCarrera, IC, ART, camiseta, figura, cara, badge, esc, gemas, nivel, sinLeer, bandeja, leidas, volver, guardar, avanzar, verJugador, hub, tabs, subir, pintarEstado, diaLargo, proximo };
-const listo = () => { ayuda(); try { despues(activa()) } catch (e) { } };
+window.FX = { css, cssCarrera, fondo, IC, ART, camiseta, figura, cara, badge, esc, gemas, nivel, sinLeer, bandeja, leidas, volver, guardar, avanzar, verJugador, hub, tabs, subir, pintarEstado, diaLargo, proximo };
+const listo = () => { ayuda(); try { despues(activa()) } catch (e) { } try { cssReposo() } catch (e) { } };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(listo, 0)); else setTimeout(listo, 0);
 })();
