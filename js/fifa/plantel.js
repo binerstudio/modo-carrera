@@ -1,10 +1,19 @@
-/* MODO CARRERA · «Estadio de noche» · PLANTEL y TÁCTICAS
-   PLANTEL: decora la pantalla del plantel de la 12.x (#m12Q): cancha en perspectiva con cartas, suplentes y ficha del
-   jugador elegido (posiciones, media / potencial, forma, moral, estado físico, atributos con ± contra el promedio del
-   plantel, edad, pie hábil…). En vertical la ficha sube desde abajo como una hoja (body.fx-hoja).
-   Solo presentación, con los datos que el juego ya tiene. Se carga después de js/fifa/fifa.js y se cuelga de window.FXP:
-   FXP.plantel() (la llama FX.revisar() cada vez que el juego redibuja algo dentro de main).
-   (Mudanza desde js/fifa/pantallas.js sin rediseño: el marcado nuevo de la maqueta lo pone el agente del área.) */
+/* MODO CARRERA · «Estadio de noche» · PLANTEL (equipo titular) y TÁCTICAS
+   PLANTEL — diseno/objetivo/plantel-h.jpg y plantel-v.jpg (maqueta: S.plantel en diseno/index.html).
+   Render nuevo (#enPl, hijo directo de #squad) con el marcado de la maqueta y los datos de la carrera:
+     barra (formación, Alinear mejor once, GRL del equipo) · cancha en perspectiva con las 11 cartas · suplentes / reservas ·
+     ficha del elegido (foto, posiciones, media en el rombo, forma / moral / estado físico, atributos con barra y diferencia
+     contra el promedio del plantel, datos, Cambiar y Detalles). En el celular la ficha es una hoja que sube al tocar una carta
+     (body.fx-hoja), con velo, tirador y ✕.
+   El #m12Q de la 12.x queda vivo y oculto mientras se ve el equipo titular: de él se lee quién está elegido (.pnq.sel .ob),
+   si la tira muestra suplentes o reservas (.bt2 .on) y las formaciones que ofrece (.fsel select). En la vista «Plantel»
+   (lista: MC12.sqView('list')) #enPl se esconde y se ve #m12Q como siempre.
+   Solo presentación. Cada control llama a lo que ya existía: setFormation, autoLineup + MC12.sqView('xi'), MC12.q2Sel,
+   MC12.q2Bt, mcPlayerMenu (Cambiar; también con doble clic en una carta) y openPlayer (Detalles).
+   Lo que la objetivo muestra y el juego no calcula no se dibuja: capitán, Regate, últimos 5 partidos del jugador.
+   Se carga después de js/fifa/fifa.js y se cuelga de window.FXP: FXP.plantel() (la llama FX.revisar() después de cada go()
+   y cada vez que el juego redibuja algo dentro de main: por eso cada parte se repinta solo si su HTML cambió).
+   TÁCTICAS — todavía sin render propio acá: sigue la pantalla de la 12.x (#m12T) con el estilo de css/en/plantel.css. */
 (function () {
 'use strict';
 const $ = id => document.getElementById(id);
@@ -12,57 +21,106 @@ const F = () => window.FX;
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const CAR = () => { try { return typeof career !== 'undefined' ? career : null } catch (e) { return null } };
 const vert = () => F().vert();
+const seguro = (f, d) => { try { const r = f(); return r == null ? d : r } catch (e) { return d } };
+const m12 = (f, a, d) => seguro(() => window.MC12[f](a), d);
 
-const PROM = ['pace', 'shooting', 'passing', 'defending', 'stamina', 'strength'];
-const ATN = { Ritmo: 'pace', Tiro: 'shooting', Pase: 'passing', Defensa: 'defending', Resistencia: 'stamina', Físico: 'strength' };
-function prom(c) { const o = {}; PROM.forEach(k => { const v = c.players.map(p => +p[k] || 0).filter(Boolean); o[k] = v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0 }); return o }
-const estrellas = n => { n = Math.max(0, Math.min(5, +n || 0)); return `<span class="fx-stars">${'★'.repeat(n)}<span class="o">${'★'.repeat(5 - n)}</span></span>` };
-const moral = m => m >= 80 ? ['Muy feliz', 'b'] : m >= 65 ? ['Contento', 'b'] : m >= 45 ? ['Normal', 'm'] : ['Disconforme', 'r'];
-const fisico = f => f >= 90 ? ['Óptimo', 'b'] : f >= 75 ? ['Bien', 'b'] : f >= 60 ? ['Cansado', 'm'] : ['Agotado', 'r'];
-function forma(c) { let R = []; try { R = (MC12.userFixtures() || []).filter(f => f.played).slice(-5).map(f => f.res) } catch (e) { } if (!R.length) return ['Sin partidos', 'm']; const p = R.reduce((a, r) => a + (r === 'W' ? 3 : r === 'D' ? 1 : 0), 0) / R.length; return p >= 2 ? ['Muy buena', 'b'] : p >= 1.2 ? ['Buena', 'b'] : p >= .7 ? ['Regular', 'm'] : ['Mala', 'r'] }
-function idxDe(btn) { const m = String(btn.getAttribute('onclick') || '').match(/q2Sel\((\d+)\)/); return m ? +m[1] : -1 }
-function plantel() {
-  const sec = $('squad'), c = CAR(); if (!sec || !c || !sec.classList.contains('active')) return; const Q = $('m12Q'); if (!Q) return;
-  Q.classList.add('fx-sq');
-  /* cancha en perspectiva: las cartas se acercan al centro arriba y se achican con la distancia */
-  const fld = Q.querySelector('.fld');
-  if (fld) {
-    if (!fld.querySelector('.fx-pitch')) fld.insertAdjacentHTML('afterbegin', `<svg class="fx-pitch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-      <defs><linearGradient id="fxPg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d5a39"/><stop offset="1" stop-color="#2a7a4b"/></linearGradient></defs>
-      <path d="M14 0H86L100 100H0Z" fill="url(#fxPg)"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].filter(i => i % 2).map(i => { const y0 = i * 10, y1 = y0 + 10, a = 14 - 14 * y0 / 100, b = 14 - 14 * y1 / 100; return `<path d="M${a} ${y0}H${100 - a}L${100 - b} ${y1}H${b}Z" fill="#fff" opacity=".04"/>` }).join('')}
-      <g fill="none" stroke="#f5f5f0" stroke-opacity=".55" stroke-width=".35" vector-effect="non-scaling-stroke"><path d="M14 0H86L100 100H0Z"/><path d="M7 50H93"/><ellipse cx="50" cy="50" rx="11" ry="8"/><path d="M33.5 0L31.8 16H68.2L66.5 0"/><path d="M27 100L29.3 82H70.7L73 100"/></g></svg>`);
-    fld.querySelectorAll('.pcd').forEach(b => {
-      const st = b.style, L = parseFloat(b.dataset.fxl || st.left), T = parseFloat(b.dataset.fxt || st.top); if (isNaN(L) || isNaN(T)) return;
-      b.dataset.fxl = L; b.dataset.fxt = T; const k = .74 + .26 * T / 100; st.left = (50 + (L - 50) * k).toFixed(2) + '%'; st.setProperty('--fxs', (.82 + .18 * T / 100).toFixed(3));
-    });
-  }
-  /* cartas: la foto del pack o, si no hay, la del busto de la guía */
-  Q.querySelectorAll('.pcd').forEach(b => { const i = idxDe(b), p = c.players[i]; const fo = b.querySelector('.fo'); if (!fo || !p) return;
-    if (!fo.querySelector('img')) fo.innerHTML = F().figura(p.name, c.club);
-    if (p.injury && !b.querySelector('.fx-inj')) b.insertAdjacentHTML('beforeend', '<span class="fx-inj" title="Lesionado">+</span>') });
-  /* ficha del jugador elegido */
-  const sel = Q.querySelector('.pnq.sel'); if (sel) {
-    const ob = sel.querySelector('.ob'); const m = ob && String(ob.getAttribute('onclick') || '').match(/\((\d+)\)/); const i = m ? +m[1] : -1, p = c.players[i];
-    if (p && sel.dataset.fxi !== String(i) + ':' + p.rating + ':' + p.fitness + ':' + p.morale) {
-      sel.dataset.fxi = String(i) + ':' + p.rating + ':' + p.fitness + ':' + p.morale;
-      sel.querySelectorAll('.fx-ext,.fx-x').forEach(x => x.remove());
-      const av = sel.querySelector('.sh .m12-av'); if (av && !av.querySelector('img')) av.outerHTML = `<span class="m12-av fx-av">${F().figura(p.name, c.club)}</span>`;
-      const P = prom(c), rol = (sel.querySelector('.sn span') || {}).textContent || '';
-      const fo = forma(c), mo = moral(+p.morale || 0), fi = fisico(+p.fitness || 0), ini = +(String(p.vFir || '').split('|')[0]) || p.rating, dg = p.rating - ini;
-      sel.querySelectorAll('.ats .at').forEach(a => { const k = ATN[(a.querySelector('span') || {}).textContent]; const b = a.querySelector('b'); if (!k || !b || a.querySelector('.fx-d')) return; const d = Math.round((+p[k] || 0) - P[k]); b.insertAdjacentHTML('afterend', `<small class="fx-d ${d >= 0 ? 'b' : 'r'}" title="Contra el promedio del plantel">${d >= 0 ? '+' : '−'}${Math.abs(d)}</small>`) });
-      sel.querySelector('.sh').insertAdjacentHTML('afterend', `<div class="fx-ext">
-        <div class="pos"><span class="fx-mini">Posiciones</span><b>${esc(String(rol).replace(/[^A-ZÁÉÍÓÚ ]/g, '').trim() || p.pos)}${String(rol).indexOf(p.pos) < 0 ? ' · ' + esc(p.pos) : ''}</b></div>
-        <div class="mp"><div><span class="fx-mini">Media</span><b>${p.rating}${dg ? `<small class="${dg > 0 ? 'b' : 'r'}">${dg > 0 ? '+' : '−'}${Math.abs(dg)}</small>` : ''}</b></div><div><span class="fx-mini">Potencial</span><b>${p.potential || p.rating}</b></div></div>
-        <div class="est"><div><span class="fx-mini">Forma</span><b class="${fo[1]}">${fo[0]}</b></div><div><span class="fx-mini">Moral</span><b class="${mo[1]}">${mo[0]}</b></div><div><span class="fx-mini">Estado físico</span><b class="${fi[1]}">${fi[0]} · ${Math.round(+p.fitness || 0)}%</b></div></div>
-        <div class="dt"><div><span>Edad</span><b>${p.age}</b></div><div><span>Pie hábil</span><b>${esc(p.foot || '—')}</b></div><div><span>Pie malo</span><b>${estrellas(p.weakFoot)}</b></div><div><span>Perfil</span><b>${esc(p.personality || '—')}</b></div><div><span>Contrato</span><b>${p.contract != null ? p.contract + (p.contract === 1 ? ' año' : ' años') : '—'}</b></div><div><span>Valor</span><b>${esc(window.mcMoney ? mcMoney(p.value) : '$' + p.value + 'M')}</b></div></div>
-        ${p.injury ? `<div class="les">Lesionado${p.injury.weeks || p.injury.rounds ? ' · ' + (p.injury.weeks || p.injury.rounds) + ' fechas' : ''}</div>` : ''}</div>`);
-      sel.insertAdjacentHTML('afterbegin', '<button class="fx-x" onclick="document.body.classList.remove(\'fx-hoja\')" aria-label="Cerrar">✕</button>');
-    }
-  }
+/* los 6 atributos que tiene un jugador de la carrera (los mismos de la 12.x, con su valor por defecto) */
+const ATR = [['pace', 'Ritmo', 60], ['shooting', 'Tiro', 60], ['passing', 'Pase', 60], ['defending', 'Defensa', 60], ['stamina', 'Resistencia', 70], ['strength', 'Físico', 65]];
+function prom(c) { const o = {}; ATR.forEach(([k]) => { const v = c.players.map(p => +p[k] || 0).filter(Boolean); o[k] = v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0 }); return o }
+const moral = m => m >= 80 ? ['Muy feliz', 'g'] : m >= 65 ? ['Contento', 'g'] : m >= 45 ? ['Normal', 'o'] : ['Disconforme', 'rd'];
+const fisico = f => f >= 90 ? ['Óptimo', 'g'] : f >= 75 ? ['Bien', 'g'] : f >= 60 ? ['Cansado', 'o'] : ['Agotado', 'rd'];
+function forma() { const R = seguro(() => (MC12.userFixtures() || []).filter(f => f.played).slice(-5).map(f => f.res), []); if (!R.length) return ['Sin partidos', '']; const p = R.reduce((a, r) => a + (r === 'W' ? 3 : r === 'D' ? 1 : 0), 0) / R.length; return p >= 2 ? ['Muy buena', 'g'] : p >= 1.2 ? ['Buena', 'g'] : p >= .7 ? ['Regular', 'o'] : ['Mala', 'rd'] }
+const estrellas = n => { n = Math.max(0, Math.min(5, +n || 0)); return `<span class="en-est">${'★'.repeat(n)}<i>${'★'.repeat(5 - n)}</i></span>` };
+/* el color del club para el degradado de la carta: el primero de sus dos colores que no sea casi blanco ni casi negro */
+function colorClub(club) {
+  const L = seguro(() => MCEscudo.colores(club), []) || [];
+  const luz = h => { const m = /^#?([0-9a-f]{6})$/i.exec(String(h).trim()); if (!m) return -1; const n = parseInt(m[1], 16); return (.299 * (n >> 16 & 255) + .587 * (n >> 8 & 255) + .114 * (n & 255)) / 255 };
+  return L.find(h => { const l = luz(h); return l > .12 && l < .82 }) || '';
 }
+
+/* dónde va cada carta: positions() del juego llevado a la cancha de la maqueta (más angosta arriba). Si dos cartas se pisan
+   (el arquero con el central del medio en las líneas de 3 y de 5, el volante con los centrales), sube la línea entera */
+function lugares(co, v) {
+  const cw = v ? 15.2 : 9, ch = v ? 16.4 : 21.4;   /* ancho y alto de una carta en % de la cancha, en el tamaño más apretado */
+  const X = o => Math.max(cw / 2, Math.min(100 - cw / 2, 50 + (o.x - 50) * Math.max(.66, Math.min(1.12, v ? .88 + .0037 * o.t : .59 + .0058 * o.t))));
+  const L = co.map((q, i) => ({ i, x: +q[0], y: +q[1], t: v ? q[1] * 1.055 - 2.8 : q[1] * 1.014 + 1.8 })), ord = L.slice().sort((a, b) => b.y - a.y), ya = [];
+  for (let k = 0; k < ord.length;) {
+    let n = k + 1; while (n < ord.length && ord[n - 1].y - ord[n].y <= 6) n++;   /* una línea: cartas a la misma altura (±6) */
+    const lin = ord.slice(k, n); let sube = 0;
+    lin.forEach(a => ya.forEach(b => { if (Math.abs(X(a) - X(b)) < cw && b.t - a.t < ch) sube = Math.max(sube, ch - (b.t - a.t)) }));
+    lin.forEach(a => { a.t -= sube; ya.push(a) }); k = n;
+  }
+  return L.map(o => [X(o), Math.max(ch / 2 - 4, o.t)]);
+}
+
+/* la carta de la maqueta; `en-nl` = apellido de 10 letras o más (va un punto más chico para que entre) */
+function carta(p, i, lab, r, estilo, doble) {
+  const fit = Math.max(0, Math.min(100, +p.fitness || 0)), u = F().cara(p.name), nom = String(m12('short', p.name, p.name));
+  return `<button type="button" class="en-card${fit < 60 ? ' en-flo' : fit < 80 ? ' en-fmd' : ''}${nom.length >= 10 ? ' en-nl' : ''}" data-i="${i}" style="${estilo || ''}--v:${fit}%" onclick="MC12.q2Sel(${i})"${doble ? ` ondblclick="mcPlayerMenu(${i})"` : ''} title="${esc(m12('nm', p.name, p.name))}">`
+    + `<span class="en-f">${u ? `<img src="${esc(u)}" alt="">` : ''}<span class="en-ov">${esc(r)}</span><span class="en-po">${esc(lab)}</span>${p.injury ? '<span class="en-cap en-les" title="Lesionado">+</span>' : p.suspended ? '<span class="en-cap en-sus" title="Suspendido"></span>' : ''}</span>`
+    + `<span class="en-nm">${esc(nom)}</span><span class="en-fb"></span></button>`;
+}
+
+function ficha(c, i, lab, er) {
+  const p = c.players[i], I = F().I, u = F().cara(p.name), P = prom(c);
+  const fo = forma(), mo = moral(+p.morale || 0), fi = fisico(+p.fitness || 0), cls = k => k ? ` class="en-${k}"` : '';
+  const ini = +(String(p.vFir || '').split('|')[0]) || p.rating, dg = p.rating - ini;   /* cuánto cambió su media desde que llegó (13.0) */
+  const band = m12('flag', p.nat, ''), baja = p.injury ? ['Lesión', String(p.injury)] : p.suspended ? ['Suspendido', (+p.suspended || 1) + (+p.suspended === 1 ? ' partido' : ' partidos')] : null;
+  return `<i class="en-grab" aria-hidden="true"></i><button type="button" class="en-fix" aria-label="Cerrar" onclick="FXP.cerrarFicha()">✕</button>
+ <div class="en-hero">${u ? `<div class="en-ph en-cara"><img src="${esc(u)}" alt=""></div>` : F().foto('jugador-busto')}<div class="en-kick">${esc(lab)}${lab !== p.pos ? ' · ' + esc(p.pos) : ''}</div><h2>${esc(m12('sur', p.name, p.name))}</h2>
+  <div class="en-meta">${p.nat && p.nat !== '—' ? `${band ? `<span class="en-bd">${band}</span>` : ''}${esc(p.nat)}` : ''}${F().badge(c.club, 20)}${esc(c.club)}</div>${baja ? `<div class="en-baja"><span class="en-tag en-r">${baja[0]}</span>${esc(baja[1])}</div>` : ''}<div class="en-dia"><b>${esc(er)}</b></div></div>
+ <div class="en-st3"><div><small>FORMA</small><b${cls(fo[1])}>${fo[0]}</b></div><div><small>MORAL</small><b${cls(mo[1])}>${mo[0]}</b></div><div><small>ESTADO FÍSICO</small><b${cls(fi[1])}>${fi[0]} · ${Math.round(+p.fitness || 0)}%</b></div></div>
+ <div class="en-at">${ATR.map(([k, n, def]) => { const v = +p[k] || def, d = Math.round(v - P[k]); return `<div><span>${n}</span><i><u data-en-barra style="--v:${Math.max(0, Math.min(100, v))}%"></u></i><b>${v}</b><em class="${d > 0 ? 'en-g' : d < 0 ? 'en-rd' : ''}" title="Contra el promedio del plantel">${d ? (d > 0 ? '+' : '−') + Math.abs(d) : ''}</em></div>` }).join('')}</div>
+ <div class="en-kv"><div>Edad<b>${esc(p.age)}</b></div><div>Pie hábil<b>${esc(p.foot || '—')}</b></div><div>Media<b>${esc(p.rating)}${dg ? `<small class="${dg > 0 ? 'en-g' : 'en-rd'}">${dg > 0 ? '+' : '−'}${Math.abs(dg)}</small>` : ''}</b></div><div>Potencial<b>${esc(p.potential || p.rating)}</b></div>
+  <div>Contrato<b>${p.contract != null ? esc(p.contract) + (+p.contract === 1 ? ' año' : ' años') : '—'}</b></div><div>Valor<b>${esc(seguro(() => mcMoney(p.value), '$' + p.value + 'M'))}</b></div><div>Pie malo<b>${estrellas(p.weakFoot)}</b></div><div>Perfil<b>${esc(p.personality || '—')}</b></div></div>
+ <div class="en-acts"><button type="button" class="en-btn" onclick="mcPlayerMenu(${i})">${I('swap')}Cambiar</button><button type="button" class="en-btn en-y" onclick="openPlayer(${i})">Detalles</button></div>`;
+}
+
+const pinta = (el, html) => { if (el && el.__h !== html) { el.__h = html; el.innerHTML = html; return true } return false };
+function cerrarFicha() { document.body.classList.remove('fx-hoja') }
+
+function plantel() {
+  const sec = $('squad'), c = CAR(); if (!sec || !c || !sec.classList.contains('active')) return;
+  const Q = $('m12Q'); let R = $('enPl');
+  const ob = Q && seguro(() => MC12.sqMode(), 'xi') !== 'list' && Q.querySelector('.pnq.sel .ob'), m = ob && /\((\d+)\)/.exec(ob.getAttribute('onclick') || '');
+  const P = c.players || [], sel = m ? +m[1] : -1;
+  if (!m || !P[sel]) {   /* vista «Plantel» (lista) o sin equipo titular dibujado: se ve el #m12Q de siempre */
+    if (R && !R.hidden) R.hidden = true; if (sec.classList.contains('en-xi')) sec.classList.remove('en-xi'); cerrarFicha(); return;
+  }
+  if (!R) {
+    R = document.createElement('div'); R.id = 'enPl'; R.className = 'en-r en-main en-s-plantel'; R.setAttribute('data-tema', 'fijo');
+    R.innerHTML = `<div class="en-pl"><div class="en-plL"><div class="en-p en-pbar"></div>
+ <div class="en-pitch"><div class="en-grass"><i class="en-mid"></i><i class="en-cir"></i><i class="en-b1"></i><i class="en-b2"></i><i class="en-b3"></i><i class="en-b4"></i></div><div class="en-cards"></div></div>
+ <div class="en-p en-subs"></div></div><button type="button" class="en-fiv" aria-label="Cerrar la ficha" onclick="FXP.cerrarFicha()"></button><div class="en-p en-fi"></div></div>`;
+    sec.insertBefore(R, Q.nextSibling);
+    if (window.MCMov) try { MCMov.hoja(R.querySelector('.en-fi'), { cerrar: cerrarFicha }) } catch (e) { }
+  }
+  if (R.hidden) R.hidden = false; if (!sec.classList.contains('en-xi')) sec.classList.add('en-xi');
+  const v = vert(), I = F().I, q = s => R.querySelector(s), k = colorClub(c.club); if (R.__k !== k) { R.__k = k; if (k) R.style.setProperty('--k', k); else R.style.removeProperty('--k') }
+  const co = seguro(() => positions(c.formation || '4-3-3'), []), G = seguro(() => slotGroups(c.formation), []);
+  const rol = i => i < 11 ? seguro(() => slotLabel(i), P[i].pos) : P[i].pos, med = i => i < 11 ? seguro(() => effRating(P[i], G[i]), P[i].rating) : P[i].rating;
+  const zona = i => seguro(() => zoneOf(i), i < 11 ? 'xi' : 'bench');
+  /* barra: formación (las que ofrece el selector de la 12.x), alinear mejor once, GRL del equipo */
+  const ops = [...Q.querySelectorAll('.fsel select option')], act = ops.find(o => o.selected) || ops[0];
+  pinta(q('.en-pbar'), `<label class="en-sel"><span>${esc(act ? act.textContent : (c.formation || '') + ' ' + (c.style || ''))}</span>${I('chev')}<select aria-label="Formación" onchange="setFormation(this.value)">${ops.map(o => `<option value="${esc(o.value)}"${o === act ? ' selected' : ''}>${esc(o.textContent)}</option>`).join('')}</select></label>
+ <button type="button" class="en-btn" onclick="autoLineup();MC12.sqView('xi')">Alinear mejor once</button><div class="en-grl">GRL DEL EQUIPO <b>${esc(seguro(() => avgRating(), 0))}</b></div>`);
+  /* cancha: los 11 titulares */
+  const lg = lugares(P.slice(0, 11).map((p, i) => co[i] || [50, 50]), v);
+  pinta(q('.en-cards'), P.slice(0, 11).map((p, i) => carta(p, i, rol(i), med(i), `left:${lg[i][0].toFixed(1)}%;top:${lg[i][1].toFixed(1)}%;`, true)).join(''));
+  /* tira: suplentes o reservas */
+  const res = !!Q.querySelector('.bns .bt2 button.on[onclick*="res"]'), tira = P.map((p, i) => i).filter(i => res ? zona(i) !== 'bench' && zona(i) !== 'xi' : zona(i) === 'bench'), otra = P.length - 11 - tira.length;
+  pinta(q('.en-subs'), `<div class="en-subh"><div class="en-kick">${res ? 'Reservas' : 'Suplentes'}</div><button type="button" class="en-lk" onclick="MC12.q2Bt('${res ? 'bench' : 'res'}')">${res ? 'Suplentes' : 'Reservas'} (${Math.max(0, otra)})${I('der')}</button></div>
+ <div class="en-rw">${tira.map(i => carta(P[i], i, P[i].pos, P[i].rating)).join('') || '<p class="en-vac">No hay jugadores acá.</p>'}</div>`);
+  /* la carta elegida (sin repintar las demás) y su ficha */
+  R.querySelectorAll('.en-card[data-i]').forEach(b => { const on = +b.dataset.i === sel; if (b.classList.contains('en-on') !== on) b.classList.toggle('en-on', on) });
+  const fi = q('.en-fi'); if (pinta(fi, ficha(c, sel, rol(sel), med(sel))) && window.MCMov) try { MCMov.barras(fi) } catch (e) { }
+}
+/* en el celular, tocar una carta sube la ficha como hoja */
 if (window.MC12 && MC12.q2Sel && !MC12.q2Sel.__fx) { const o = MC12.q2Sel; MC12.q2Sel = function () { const r = o.apply(this, arguments); try { if (vert()) document.body.classList.add('fx-hoja') } catch (e) { } return r }; MC12.q2Sel.__fx = 1 }
+/* la cancha cambia de proporción entre parado y acostado / compu: al cruzar el corte se recolocan las cartas */
+try { window.matchMedia('(max-width:600px)').addEventListener('change', () => { cerrarFicha(); try { plantel() } catch (e) { } }) } catch (e) { }
 
 const FXP = window.FXP = window.FXP || {};
-FXP.plantel = plantel;
+FXP.plantel = plantel; FXP.cerrarFicha = cerrarFicha;
 try { plantel() } catch (e) { }
 })();

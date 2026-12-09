@@ -56,90 +56,107 @@
 }
 /* <<< PORTADO:FIN */
 
-/* ===== HEREDADO 13.0 · el Plantel de la 13.0 (#m12Q.fx-sq) y la barra de estado físico =====
-   Venía de css/fifa-carrera.css (ya no existe). Sigue haciendo falta hasta que esta área tenga su render «de noche»:
-   cuando lo tenga, se borra desde acá hasta el final. Ya está en gris carbón y sin desenfoques. */
-/* ---------- PLANTEL (FC 26 + FIFA 15 Squad) ---------- */
-#m12Q.fx-sq .tb1,#m12Q.fx-sq .cr1,#m12Q.fx-sq .hint{display:none!important}
-#m12Q.fx-sq .w{display:grid!important;grid-template-columns:minmax(0,1fr) 340px;grid-auto-flow:row dense;gap:var(--fx-gap);max-width:none!important;padding:0!important}
-#m12Q.fx-sq .w>*{grid-column:1/-1}
-#m12Q.fx-sq .g2q{display:contents!important}
-#m12Q.fx-sq .pnq{background:var(--fx-pan)!important;border:1px solid var(--fx-line)!important;border-radius:var(--fx-r)!important;box-shadow:none!important}
-#m12Q.fx-sq .pnq.pit{grid-column:1;grid-row:span 1}
-#m12Q.fx-sq .pnq.sel{grid-column:2;grid-row:span 2;align-self:start;position:sticky;top:calc(var(--fx-top) + var(--fx-tabs) + 12px)}
-#m12Q.fx-sq .pnq.bns{grid-column:1}
-#m12Q.fx-sq .fld{position:relative;background:none!important;border:0!important;box-shadow:none!important;aspect-ratio:16/8.6;min-height:0!important;height:auto!important;overflow:visible}
-#m12Q.fx-sq .fld .grs{display:none!important}
-#m12Q.fx-sq .fld .fx-pitch{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-#m12Q.fx-sq .pcd{z-index:1;width:74px!important;min-height:0!important;height:auto!important;padding:3px 3px 5px!important;border-radius:var(--fx-r)!important;background:linear-gradient(180deg,rgba(28,36,33,.95),rgba(14,19,17,.95))!important;border:1px solid var(--fx-line2)!important;box-shadow:0 4px 10px rgba(0,0,0,.35)!important;display:flex!important;flex-direction:column;align-items:center;transform:translate(-50%,-50%) scale(var(--fxs,1))!important;font-family:var(--fx-f)!important}
-#m12Q.fx-sq .pcd .gl{position:absolute!important;inset:3px 4px auto 4px;display:flex!important;flex-direction:row-reverse;justify-content:space-between;align-items:flex-start;background:none!important;padding:0!important;width:auto!important;height:auto!important}
-#m12Q.fx-sq .pcd .gl b{font:700 15px/1 var(--fx-f)!important;color:var(--fx-w)!important;background:none!important;padding:0!important;border:0!important;width:auto!important;height:auto!important}
-#m12Q.fx-sq .pcd .gl small{font:600 9.5px/1 var(--fx-f)!important;color:var(--fx-tx2)!important}
-#m12Q.fx-sq .pcd .gl .fg{display:none!important}
-#m12Q.fx-sq .pcd .fo{position:static!important;width:48px!important;height:48px!important;margin-top:12px;display:grid;place-items:center;background:none!important;border:0!important}
-#m12Q.fx-sq .pcd .fo svg{width:44px!important;height:44px!important}
-#m12Q.fx-sq .pcd .fo img{width:48px;height:48px;object-fit:cover;border-radius:2px}
-#m12Q.fx-sq .pcd .nm{font:700 11px/1.1 var(--fx-f)!important;text-transform:uppercase;color:var(--fx-w)!important;max-width:68px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;background:none!important;position:static!important}
-#m12Q.fx-sq .pcd .ft{position:static!important;display:block!important;width:80%!important;height:3px!important;margin-top:4px;background:rgba(245,245,240,.16)!important;border-radius:2px;overflow:hidden}
-#m12Q.fx-sq .pcd .ft em{display:block;height:100%;background:var(--fx-ok)!important}
-#m12Q.fx-sq .pcd.on{border-color:var(--fx-y)!important;box-shadow:0 0 0 2px var(--fx-y),0 4px 12px rgba(0,0,0,.4)!important}
-#m12Q.fx-sq .fx-inj{position:absolute;left:4px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--fx-red);color:#fff;font:700 11px/14px var(--fx-f);text-align:center}
-#m12Q.fx-sq .pth{display:flex;align-items:center;gap:12px;padding:10px 12px!important;border-bottom:1px solid var(--fx-line)}
-#m12Q.fx-sq .bns .bt2{display:flex;gap:4px;padding:8px 10px 0}
-#m12Q.fx-sq .bns .bt2 button{height:30px;padding:0 12px;border-radius:var(--fx-r)!important;font:600 14px/1 var(--fx-f)!important;text-transform:uppercase}
-#m12Q.fx-sq .bns .bt2 button.au{margin-left:auto}
-#m12Q.fx-sq .strw{padding:8px 10px 10px!important}
-#m12Q.fx-sq .strw .nx{display:none!important}
-#m12Q.fx-sq .str{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px;overflow:visible!important}
-#m12Q.fx-sq .str .pcd{position:relative!important;left:auto!important;top:auto!important;transform:none!important;width:auto!important}
-#m12Q.fx-sq .sel{padding:14px!important;font-family:var(--fx-f)}
-#m12Q.fx-sq .sel .sh{display:grid!important;grid-template-columns:78px 1fr auto;grid-template-rows:auto auto;align-items:center;gap:4px 12px}
-#m12Q.fx-sq .sel .sh .m12-av{grid-row:1/3;width:78px!important;height:78px!important;border-radius:var(--fx-r)!important;background:rgba(245,245,240,.06)!important;display:grid;place-items:center;overflow:hidden}
-#m12Q.fx-sq .sel .sh .m12-av svg{width:66px!important;height:66px!important}
-#m12Q.fx-sq .sel .sh .sc{grid-column:3;grid-row:2;position:static!important}
-#m12Q.fx-sq .sel .sh .sg{grid-column:3;grid-row:1;position:static!important;display:flex;flex-direction:column;align-items:center;justify-content:center;width:56px;height:56px;border:2px solid var(--fx-w)!important;border-radius:var(--fx-r)!important;background:none!important;transform:rotate(45deg)}
-#m12Q.fx-sq .sel .sh .sg>*{transform:rotate(-45deg)}
-#m12Q.fx-sq .sel .sh .sg small{display:none}
-#m12Q.fx-sq .sel .sh .sg b{font:700 22px/1 var(--fx-f)!important;color:var(--fx-w)!important;background:none!important}
-#m12Q.fx-sq .sel .sn{grid-column:2;grid-row:1/3;position:static!important}
-#m12Q.fx-sq .sel .sn b{display:block;font:700 24px/1 var(--fx-f)!important;text-transform:uppercase}
-#m12Q.fx-sq .sel .sn span{font:600 13px/1 var(--fx-f)!important;color:var(--fx-tx2)!important}
-#m12Q.fx-sq .fx-ext{margin:12px 0 8px;display:flex;flex-direction:column;gap:10px}
-#m12Q.fx-sq .fx-ext b{font:700 16px/1.1 var(--fx-f)}
-#m12Q.fx-sq .fx-ext .pos b{display:block;margin-top:3px}
-#m12Q.fx-sq .fx-ext .mp,#m12Q.fx-sq .fx-ext .est{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-#m12Q.fx-sq .fx-ext .mp{grid-template-columns:repeat(2,minmax(0,1fr))}
-#m12Q.fx-sq .fx-ext .mp>div,#m12Q.fx-sq .fx-ext .est>div{background:rgba(245,245,240,.06);border-radius:var(--fx-r);padding:7px 8px;display:flex;flex-direction:column;gap:4px}
-#m12Q.fx-sq .fx-ext .mp b{font-size:22px}
-#m12Q.fx-sq .fx-ext small,#m12Q.fx-sq .fx-d{font:700 12px/1 var(--fx-f);margin-left:5px}
-#m12Q.fx-sq .b,#m12Q.fx-sq .fx-ext .b{color:var(--fx-ok)}#m12Q.fx-sq .m,#m12Q.fx-sq .fx-ext .m{color:var(--fx-mid)}#m12Q.fx-sq .r,#m12Q.fx-sq .fx-ext .r{color:var(--fx-red)}
-#m12Q.fx-sq .fx-ext .dt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 14px}
-#m12Q.fx-sq .fx-ext .dt>div{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--fx-line);padding:6px 0;font:500 14px/1 var(--fx-f);color:var(--fx-tx2)}
-#m12Q.fx-sq .fx-ext .dt b{color:var(--fx-w);font-size:15px}
-#m12Q.fx-sq .fx-ext .les{color:var(--fx-red);font:700 14px var(--fx-f)}
-#m12Q.fx-sq .sel .ats .at{display:grid!important;grid-template-columns:90px 1fr 28px 30px;align-items:center;gap:8px}
-#m12Q.fx-sq .sel .ob{border-radius:var(--fx-r)!important;font:700 14px/1 var(--fx-f)!important;text-transform:uppercase}
-#m12Q.fx-sq .fx-x{display:none}
-#m12Q.fx-sq .fx-av{background:rgba(245,245,240,.06)}
-@media(max-width:600px){
- #m12Q.fx-sq .w{grid-template-columns:minmax(0,1fr)}
- #m12Q.fx-sq .pnq.pit,#m12Q.fx-sq .pnq.bns{grid-column:1}
- #m12Q.fx-sq .fld{aspect-ratio:3/4}
- #m12Q.fx-sq .pcd{width:60px!important}
- #m12Q.fx-sq .pcd .fo{width:36px!important;height:36px!important;margin-top:13px}
- #m12Q.fx-sq .pcd .fo svg{width:34px!important;height:34px!important}
- #m12Q.fx-sq .pcd .nm{font-size:9.5px!important;max-width:56px}
- #m12Q.fx-sq .pcd .gl b{font-size:13px!important}
- /* la ficha del jugador sube desde abajo como una hoja */
- #m12Q.fx-sq .pnq.sel{position:fixed!important;left:0;right:0;bottom:0;top:auto!important;z-index:60;max-height:78vh;overflow-y:auto;border-radius:var(--fx-r) var(--fx-r) 0 0!important;transform:translateY(105%);transition:transform .25s ease;background:rgba(14,19,17,.97)!important;padding-bottom:calc(16px + env(safe-area-inset-bottom))!important;box-shadow:0 -10px 30px rgba(0,0,0,.5)!important}
- html.mc-claro #m12Q.fx-sq .pnq.sel{background:rgba(246,248,245,.98)!important}
- body.fx-hoja #m12Q.fx-sq .pnq.sel{transform:none}
- #m12Q.fx-sq .pnq.sel:before{content:"";display:block;width:44px;height:4px;border-radius:2px;background:var(--fx-line2);margin:-4px auto 10px}
- #m12Q.fx-sq .fx-x{display:grid;place-items:center;position:absolute;right:10px;top:10px;width:32px;height:32px;border:1px solid var(--fx-line2);border-radius:var(--fx-r);background:none;color:var(--fx-w);font-size:16px;z-index:2}
+/* ===== PLANTEL · equipo titular (#enPl.en-s-plantel; lo dibuja js/fifa/plantel.js) · ajustes al juego =====
+   Lo de arriba es la maqueta tal cual (más lo común de css/en/carrera.css: cancha, carta y ficha). Acá va lo que hace
+   falta para que ese marcado viva en la app: botones y selector de verdad, la página que desliza, la tira que se
+   desliza hacia los costados, la ficha como hoja en el celular y lo que la maqueta no dibuja (reservas, lesión, pie malo). */
+/* el #m12Q de la 12.x queda vivo (de él se lee el estado) y oculto mientras se ve el equipo titular */
+body.fx #squad.en-xi>#m12Q:not(#_#_){display:none!important}
+/* la lista del plantel (vista «Plantel», sigue en #m12Q) queda como en la 13.0: a todo el ancho de la página y con 8 px entre sus bloques */
+body.fx #m12Q>.w{display:grid!important;grid-template-columns:minmax(0,1fr);gap:var(--fx-gap,8px);max-width:none!important;padding:0!important}
+/* barra de estado físico de la 12.x (lista y tácticas): verde / lima (atención) / rojo (alerta) */
+body.fx #m12Q .ft em.md,body.fx #m12T .ft em.md{background:#b9cf45!important}
+
+/* botones de verdad dentro del render: nada del estilo por etiqueta de la app */
+.en-s-plantel button{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:none;min-height:0;min-width:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.en-s-plantel button.en-btn{font:800 14px/1 'Barlow Semi Condensed';text-transform:uppercase;letter-spacing:.05em;color:var(--en-w);border-radius:var(--en-r)}
+.en-s-plantel button.en-btn.en-y{color:#141414}
+.en-s-plantel .en-pbar .en-btn{height:30px;font-size:12px;text-align:left}
+/* interletra: la de la maqueta (ninguna, salvo donde cada regla la pide); afuera quedan el .1px de body, el .4px de `label` y el .02em de `body.fx .page h2` */
+.en-s-plantel{letter-spacing:normal}
+body.fx .en-s-plantel .en-hero h2{color:var(--en-w);letter-spacing:normal;font-family:'Barlow Semi Condensed';border:0;background:none}
+/* css/mc12-diseno.css:24 trae `button:active{transform:scale(.975)}`: le pisaba el `translate(-50%,-50%)` a la carta, que saltaba
+   media carta al apretarla y el clic se perdía. La respuesta al toque va por `scale` (css/movimiento.css), no por `transform` */
+.en-s-plantel button:active{transform:none}
+.en-s-plantel .en-cards .en-card:active{transform:translate(-50%,-50%)}
+/* la página desliza: en compu la pantalla llena la ventana (menos la fila de sub-pestañas: 2 + 27 + 8) y la cancha no baja de 300 */
+@media(min-width:601px){
+ .en-s-plantel{min-height:calc(var(--en-alto) - var(--en-arriba) - var(--en-abajo) - 37px)}
+ .en-s-plantel .en-pitch{min-height:300px}
 }
-/* barra de estado físico: verde / lima (atención) / rojo (alerta); el amarillo queda solo como acento */
-body.fx #m12Q .ft em.md,body.fx #m12T .ft em.md,body.fx #m12Q .pcd .ft em.md{background:#b9cf45!important}
-/* la ficha (panel derecho y hoja del celular) va siempre en una sola columna: cabecera, datos, atributos, acciones */
-#m12Q.fx-sq .pnq.sel{display:block!important}
-#m12Q.fx-sq .pnq.sel .sh,#m12Q.fx-sq .pnq.sel .ats,#m12Q.fx-sq .pnq.sel .ob{grid-column:auto!important;grid-row:auto!important}
-#m12Q.fx-sq .pnq.sel .ob{width:100%}
+/* ventana angosta (tableta parada, ventana chica: de 601 a 900 px y no acostada; o acostada casi cuadrada, donde la composición
+   escalada queda igual de angosta): en dos columnas la barra (478 px) no entraba y la ficha quedaba cortada. Va todo en una
+   columna —barra, cancha con la proporción de la maqueta, tira y la ficha debajo a todo el ancho— y la página desliza */
+@media(min-width:601px) and (max-width:900px) and (min-height:620px),(min-width:601px) and (max-height:619.98px) and (max-aspect-ratio:7/5){
+ .en-s-plantel .en-pl{display:flex;flex-direction:column}
+ .en-s-plantel .en-pl>*,.en-s-plantel .en-plL>*{flex-shrink:0}
+ .en-s-plantel .en-plL{flex:none}
+ .en-s-plantel .en-pitch{flex:none;aspect-ratio:732/376}
+}
+/* selector de formación: el <select> de verdad va encima, invisible; se ve el rótulo de la maqueta */
+.en-s-plantel .en-sel{position:relative;cursor:pointer;color:var(--en-w);letter-spacing:normal}
+.en-s-plantel .en-sel select{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer;-webkit-appearance:none;appearance:none}
+.en-s-plantel .en-sel select option{background:#101614;color:#F5F5F0}
+.en-s-plantel .en-sel:focus-within{outline:2px solid var(--en-y);outline-offset:1px}
+/* cartas: son botones (clic = elegir, doble clic = cambiar) */
+.en-s-plantel .en-card{display:block;padding:0;color:var(--en-w);text-align:center}
+.en-s-plantel .en-card>span{display:block}
+.en-s-plantel .en-card .en-nm{text-overflow:ellipsis}
+/* apellidos de 10 letras o más: sin interletra, sin margen a los costados y un punto menos (mismo alto de renglón), así entran
+   hasta los de 12 (Bellingham, Lewandowski, Mac Allister); los más largos siguen con «…» */
+.en-s-plantel .en-card.en-nl .en-nm{font-size:9.5px;line-height:10.5px;letter-spacing:0;padding-left:0;padding-right:0}
+.en-s-plantel .en-card .en-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;background:#141a18}
+.en-s-plantel .en-card.en-fmd .en-fb{background:linear-gradient(90deg,#b9cf45 var(--v,80%),rgb(var(--en-v) / .14) var(--v,80%))}
+.en-s-plantel .en-card.en-flo .en-fb{background:linear-gradient(90deg,var(--en-red) var(--v,80%),rgb(var(--en-v) / .14) var(--v,80%))}
+.en-s-plantel .en-card .en-les{background:var(--en-red);color:#fff;font-size:12px}
+.en-s-plantel .en-card .en-sus{background:var(--en-red);width:9px}
+.en-s-plantel .en-card:focus-visible{outline:2px solid var(--en-w);outline-offset:1px}
+/* tira: suplentes o reservas; se desliza hacia los costados si no entran */
+.en-s-plantel .en-subh{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.en-s-plantel .en-lk{display:inline-flex;align-items:center;gap:3px;margin:-9px -4px -9px 0;padding:9px 4px;border:0;background:none;font:700 11px/1 'Barlow Semi Condensed';letter-spacing:.1em;text-transform:uppercase;color:var(--en-t6);white-space:nowrap}
+.en-s-plantel .en-lk .en-i{width:12px;height:12px}
+.en-s-plantel .en-subs .en-rw{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:2px;margin:-2px}
+.en-s-plantel .en-subs .en-rw::-webkit-scrollbar{display:none}
+.en-s-plantel .en-vac{font:600 13px/67px 'Barlow Semi Condensed';color:var(--en-mut)}
+/* ficha */
+.en-s-plantel .en-fi>.en-grab,.en-s-plantel .en-fix,.en-s-plantel .en-fiv{display:none}
+/* apellidos largos: no pasan por debajo del rombo (parten en dos renglones) y la cabecera crece si hace falta; con uno normal mide lo de la maqueta */
+.en-s-plantel .en-fi .en-hero{height:auto;min-height:168px}
+.en-s-plantel .en-hero h2{max-width:calc(100% - 62px);overflow-wrap:break-word}
+.en-s-plantel .en-hero .en-cara{display:flex;justify-content:center;align-items:flex-end;background:none}
+.en-s-plantel .en-hero .en-cara img{height:100%;width:auto;aspect-ratio:1;object-fit:cover;object-position:top}
+.en-s-plantel .en-meta .en-bd{font-size:15px;line-height:1}
+.en-s-plantel .en-meta .badge-wrap{flex:none}
+.en-s-plantel .en-baja{display:flex;align-items:center;gap:7px;margin-top:9px;font:600 12px/1 'Barlow Semi Condensed';color:var(--en-t4)}
+.en-s-plantel .en-baja .en-tag{margin:0;align-self:center}
+/* atributos: dos columnas como la maqueta mientras cada una tenga 150 px; con la ficha más angosta (ventana chica), una sola */
+.en-s-plantel .en-at{grid-template-columns:repeat(auto-fit,minmax(max(150px,calc(50% - 9px)),1fr))}
+.en-s-plantel .en-at div{grid-template-columns:62px 1fr 24px 22px}
+.en-s-plantel .en-at em{white-space:nowrap}
+.en-s-plantel .en-kv b{display:inline-flex;align-items:baseline;gap:4px}
+.en-s-plantel .en-kv b small{font:700 10px/1 'Barlow Semi Condensed'}
+.en-s-plantel .en-est{color:var(--en-yx);letter-spacing:1px;font-weight:400}
+.en-s-plantel .en-est i{font-style:normal;color:rgb(var(--en-v) / .22)}
+
+@media(max-width:600px){
+ /* la pantalla mide lo que mide su contenido (la página desliza) */
+ .en-s-plantel{min-height:0}
+ /* la ficha es una hoja que sube desde abajo al tocar una carta (body.fx-hoja), con velo, tirador y ✕. No se selecciona: con el
+    mouse, arrastrarla marcaba el texto y al segundo arrastre el navegador lo tomaba como «arrastrar la selección» y lo cortaba */
+ .en-s-plantel .en-pl .en-fi{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;max-height:calc(var(--en-alto) - 44px - env(safe-area-inset-top));overflow-y:auto;overscroll-behavior:contain;border-top:0;border-radius:10px 10px 0 0;background:rgb(var(--en-kv));box-shadow:0 -12px 40px rgba(0,0,0,.6);padding-bottom:env(safe-area-inset-bottom);transform:translateY(105%);visibility:hidden;-webkit-user-select:none;user-select:none}
+ body.fx-hoja .en-s-plantel .en-pl .en-fi{transform:none;visibility:visible}
+ .en-s-plantel .en-fi>.en-grab{display:block;flex:none;width:38px;height:4px;margin:11px auto;border-radius:2px;background:rgb(var(--en-v) / .28)}
+ .en-s-plantel .en-fix{display:grid;place-items:center;position:absolute;left:6px;top:0;z-index:2;width:36px;height:26px;border:0;background:none;color:var(--en-t6);font:400 15px/1 'Barlow Semi Condensed'}
+ .en-s-plantel .en-fiv{position:fixed;inset:0;z-index:59;border:0;border-radius:0;background:rgba(0,0,0,.55)}
+ body.fx-hoja .en-s-plantel .en-fiv{display:block}
+ .en-s-plantel .en-card.en-nl .en-nm{font-size:8.5px;line-height:9.5px}
+ .en-s-plantel .en-fi .en-hero{min-height:128px}
+ .en-s-plantel .en-fi .en-acts{margin-top:6px}
+ .en-s-plantel .en-fi .en-acts .en-btn{height:40px}
+ /* movimiento (solo con html.mc-mov): la hoja sube en 480 ms y baja más corto; el velo aparece con fundido.
+    La bajada lleva !important: al soltarla después de arrastrarla, MCMov.hoja deja `transition:transform 300ms` en línea y,
+    sin esto, `visibility` cambiaba en el acto y la hoja desaparecía de golpe en vez de bajar */
+ html.mc-mov body:not(.fx-hoja) .en-s-plantel .en-pl .en-fi{transition:transform 300ms var(--ease-drawer),visibility 0s linear 300ms!important}
+ html.mc-mov body.fx-hoja .en-s-plantel .en-pl .en-fi{transition:transform var(--t-sheet) var(--ease-drawer),visibility 0s}
+ html.mc-mov body.fx-hoja .en-s-plantel .en-fiv{animation:en-velo 200ms ease}
+}

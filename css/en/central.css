@@ -62,83 +62,60 @@
 }
 /* <<< PORTADO:FIN */
 
-/* ===== HEREDADO 13.0 · la Central de la 13.0 (#fxHub) =====
-   Venía de css/fifa-carrera.css (ya no existe). Sigue haciendo falta hasta que esta área tenga su render «de noche»:
-   cuando lo tenga, se borra desde acá hasta el final. Ya está en gris carbón y sin desenfoques. */
-/* ---------- CENTRAL (centro del modo carrera) ---------- */
-body.fx #dashboard>#m12Club,body.fx #dashboard>:not(#fxHub):not(#fxSub){display:none!important}
-body.fx #dashboard>#fxHub{display:grid!important}
-body.fx #dashboard>#fxSub{display:flex!important}
-#fxHub{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--fx-gap);font-family:var(--fx-f)}
-#fxHub .mail{grid-column:1/-1;display:flex;align-items:center;gap:14px;min-height:54px;padding:0 16px;cursor:pointer}
-#fxHub svg{width:20px;height:20px;flex:none}
-#fxHub .mail>svg{width:30px;height:30px}
-#fxHub .fx-art>svg{width:auto!important;height:80%!important}
-#fxHub .red svg.mapa{width:66%;height:auto}
-#fxHub .jr .ph svg{width:36px;height:36px}
-#fxHub .mail .t{flex:1;min-width:0}
-#fxHub .mail .t b{display:block;font:600 17px/1.1 var(--fx-f);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#fxHub .mail .t small{display:block;font:500 13px/1.2 var(--fx-f);color:var(--fx-tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#fxHub .mail .ler{display:flex;align-items:center;gap:8px;font:600 17px/1 var(--fx-f);text-transform:uppercase}
-#fxHub .av{grid-column:1/8;min-height:190px;background:var(--fx-y);border-color:var(--fx-y);color:var(--fx-yt);padding:14px 16px;display:flex;flex-direction:column;cursor:pointer;border:0;text-align:left;align-items:stretch!important;justify-content:flex-start!important}
-#fxHub .av:hover{filter:brightness(1.05)}
-#fxHub .av .hd{display:flex;align-items:center;gap:10px;width:100%}
-#fxHub .av .dias{width:100%}
-#fxHub .av .hd .fx-key{background:var(--fx-yt);color:var(--fx-y)}
-#fxHub .av .hd b{font:700 32px/1 var(--fx-f);text-transform:uppercase}
-#fxHub .av .hd span{margin-left:auto;font:700 26px/1 var(--fx-f);text-transform:uppercase}
-#fxHub .av .dias{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:auto;padding-top:12px}
-#fxHub .av .dia{height:92px;border-radius:var(--fx-r);background:rgba(20,20,12,.12);padding:6px 8px;display:flex;flex-direction:column;gap:2px;position:relative}
-#fxHub .av .dia:first-child{background:rgba(20,20,12,.85);color:var(--fx-w);height:104px;margin-top:-12px}
-#fxHub .av .dia b{font:600 18px/1 var(--fx-f);text-transform:uppercase}
-#fxHub .av .dia small{font:600 13px/1 var(--fx-f);opacity:.75}
-#fxHub .av .dia .ev{margin-top:auto;width:30px;height:30px;border-radius:var(--fx-r);background:rgba(20,20,12,.2);display:grid;place-items:center}
-#fxHub .av .dia:first-child .ev{background:rgba(245,245,240,.18)}
-#fxHub .av .dia .ev svg{width:20px;height:20px}
-#fxHub .av .dia .ev.p{background:var(--fx-g);color:var(--fx-w)}
-#fxHub .ojo{grid-column:8/-1;min-height:190px;padding:14px 16px;display:flex;flex-direction:column;cursor:pointer}
-#fxHub .ojo h2{max-width:64%}
-#fxHub .ojo .fx-art{width:40%}
-#fxHub .ojo .dt{margin-top:auto;font:500 14px/1 var(--fx-f);color:var(--fx-tx2);position:relative;z-index:1}
-#fxHub .ojo .sts{display:flex;gap:16px;margin-top:10px;position:relative;z-index:1}
-#fxHub .ojo .sts b{display:block;font:700 24px/1 var(--fx-f)}
-#fxHub .ojo .sts small{font:600 11px/1 var(--fx-f);color:var(--fx-tx2);text-transform:uppercase}
-#fxHub .red,#fxHub .not,#fxHub .tab{height:max(260px,calc(100vh - var(--fx-top) - var(--fx-tabs) - var(--fx-help) - 54px - 190px - 52px))}
-#fxHub .red{grid-column:1/6;padding:14px 16px;cursor:pointer}
-#fxHub .red .mapa{position:absolute;right:-4%;bottom:-6%;width:62%;opacity:.4;pointer-events:none}
-#fxHub .red .mapa .pt{fill:var(--fx-w)}
-#fxHub .red .lst{position:relative;z-index:1;margin-top:14px;display:flex;flex-direction:column;gap:8px}
-#fxHub .red .cnt{position:relative;z-index:1;display:flex;gap:16px;margin-top:12px;font:600 16px/1 var(--fx-f)}
-#fxHub .red .cnt i{display:inline-block;width:12px;height:12px;transform:rotate(45deg);background:var(--fx-ok);margin-right:6px}
-#fxHub .red .cnt i.b{background:#6fa8ff}
-#fxHub .jr{display:flex;align-items:center;gap:10px}
-#fxHub .jr .ph{width:44px;height:44px;flex:none;display:grid;place-items:center;overflow:hidden;background:rgba(245,245,240,.08);border-radius:var(--fx-r)}
-#fxHub .jr .ph img{width:100%;height:100%;object-fit:cover}
-#fxHub .jr .ph svg{width:36px;height:36px}
-#fxHub .jr b{display:block;font:700 18px/1 var(--fx-f)}
-#fxHub .jr small{display:flex;align-items:center;gap:6px;font:600 13px/1 var(--fx-f);color:var(--fx-tx2);margin-top:3px}
-#fxHub .jr small i{width:3px;height:13px;background:var(--fx-ok)}
-#fxHub .not{grid-column:6/9;padding:14px 0 0}
-#fxHub .not h2,#fxHub .tab h2{padding:0 16px}
-#fxHub .not .it{display:flex;gap:10px;padding:10px 16px;border-top:1px solid var(--fx-line);cursor:pointer;font:500 15px/1.25 var(--fx-f)}
-#fxHub .not .it:before{content:"";width:3px;flex:none;background:var(--fx-tx3);border-radius:2px}
-#fxHub .not .it:hover{background:rgba(245,245,240,.05)}
-#fxHub .tab{grid-column:9/-1;padding:14px 0 26px;cursor:pointer}
-#fxHub .tab .fx-tbl{margin-top:8px}
-#fxHub .q{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--fx-gap)}
-#fxHub .q .fx-tile{min-height:96px}
-#fxHub .q .fx-tile h2{font-size:20px}
-/* vertical: central en 1 columna */
+/* ===== AJUSTES AL DOM REAL (js/fifa/central.js) · desde acá se edita a mano =====
+   La raíz es #fxHub.en-r.en-main.en-s-central. Lo que se aprieta es <button> (por dentro lleva <span>, no <div>): por eso
+   se repiten acá las pocas reglas del portado que apuntan a `div` o a `a`. */
+/* la central de la 12.x queda viva y oculta (la leen pruebas): solo se ve #fxHub */
+body.fx #dashboard>#m12Club,body.fx #dashboard>:not(#fxHub){display:none!important}
+/* botones sin el aspecto del navegador ni el de la 12.x (:where → cualquier clase en- le gana) */
+:where(.en-s-central) button{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;letter-spacing:inherit;text-align:left;border:0;background:none;border-radius:0;min-width:0;cursor:pointer}
+.en-s-central button:active{transform:none}
+.en-s-central :is(button,[role=button]):focus-visible{outline:2px solid var(--en-y);outline-offset:-2px}
+.en-s-central [role=button]{cursor:pointer}
+/* correo */
+.en-mail,.en-av{width:100%}
+.en-mail .en-leer{flex:none}
+/* AVANZAR y «Para seguir de cerca»: el botón es la columna (el contenido arranca arriba, como en la maqueta) */
+.en-seg,.en-fx{display:flex;flex-direction:column;align-items:stretch}
+.en-seg>*:not(.en-ph),.en-fx>*:not(.en-ph){position:relative}
+.en-seg .en-nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62%}
+.en-seg .en-cl{max-width:56%}
+.en-nums>span b{display:block;font:800 26px/1 'Barlow Semi Condensed'}
+.en-nums>span small{font:700 10px/1.5 'Barlow Semi Condensed';color:var(--en-mut);letter-spacing:.1em}
+.en-seg .en-ph.en-cara{background-position:center top}
+.en-segv{display:none}
+/* red de fichajes */
+.en-mv .en-mvr{display:flex;align-items:center;gap:10px;font:600 13px/1.2 'Barlow Semi Condensed';color:var(--en-t4)}
+.en-mv .en-mvr>span:not(.badge-wrap){min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.en-mv .badge-wrap{flex:none}
+.en-mv em{flex:none;padding-left:8px}
+.en-mvt{padding:12px 16px 0;max-width:50%;font:500 13px/1.35 'Barlow Semi Condensed';color:var(--en-tx2)}
+/* noticias */
+.en-nw button{display:block;padding:9px 14px 9px 13px;margin:0 16px 8px 16px;border-left:3px solid rgb(var(--en-v) / .28);font:600 13.5px/1.25 'Barlow Semi Condensed';color:var(--en-t1)}
+.en-nw button small{display:block;font:700 10px/1.6 'Barlow Semi Condensed';color:var(--en-mut);letter-spacing:.08em;text-transform:uppercase}
+.en-nw button>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.en-nw button:first-child{border-left-color:var(--en-y)}
+/* tabla: un nombre de club larguísimo se corta con puntos suspensivos según el ancho del panel, en vez de empujar PJ y PTS
+   afuera (179 = lo que ocupan el puesto, el escudo, los márgenes y las columnas PJ y PTS; 172 en vertical) */
+.en-ctb{container-type:inline-size}
+.en-ctb .en-tb td:nth-child(2)>span:last-child{max-width:calc(100cqw - 179px);overflow:hidden;text-overflow:ellipsis}
+
+/* horizontal: la fila del medio nunca baja de su alto de diseño (en una ventana más baja que 720 desliza la página) y las
+   noticias no la estiran: si los tres titulares van a dos líneas, el panel recorta su propio margen de abajo */
+@media(min-width:601px){
+ .en-s-central .en-c2{min-height:253px}
+ .en-s-central .en-cnw{height:0;min-height:100%}
+}
+
 @media(max-width:600px){
- #fxHub{grid-template-columns:minmax(0,1fr)}
- #fxHub>*{grid-column:1/-1!important}
- #fxHub .av{min-height:170px}
- #fxHub .av .hd b{font-size:26px}#fxHub .av .hd span{font-size:20px}
- #fxHub .av .dia{height:70px;padding:5px}
- #fxHub .av .dia:first-child{height:80px;margin-top:-10px}
- #fxHub .av .dia b{font-size:15px}
- #fxHub .av .dia .ev{width:24px;height:24px}
- #fxHub .q{grid-template-columns:repeat(2,minmax(0,1fr))}
- #fxHub .red,#fxHub .not,#fxHub .tab,#fxHub .ojo{min-height:0;height:auto!important}
- #fxHub .red{min-height:200px}
+ .en-nw button{margin:0 14px 7px}
+ .en-nw button:nth-child(3){display:none}
+ .en-ctb .en-tb td:nth-child(2)>span:last-child{max-width:calc(100cqw - 172px)}
+ /* «Para seguir de cerca» en vertical: la maqueta no lo muestra; queda como franja al final, del alto de un acceso */
+ .en-segv{display:flex;order:5;height:64px;padding:0 14px;justify-content:center}
+ .en-segv .en-kick{font-size:10px}
+ .en-segv .en-nm{font-size:18px;margin-top:5px}
+ .en-segv .en-cl{font-size:12px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .en-segv .en-nums,.en-segv .en-dots{display:none}
+ .en-segv .en-ph{inset:0 0 0 62%;background-position:center 13%}
 }
