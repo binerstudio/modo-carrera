@@ -86,8 +86,10 @@ jobs:
         run: node tests/federacion.mjs http://localhost:8080/index.html
       - name: Federación · ascensos directos independientes de los descensos (3 temporadas con ascensos ≠ descensos en España y Argentina, límites de 4 a 40 equipos por zona, partidas viejas iguales, editor Nivel 1 ↔ 2 con capturas)
         run: node tests/ascensos.mjs http://localhost:8080/index.html
-      - name: 13.0 «estadio» · rediseño (sistema de diseño, Inicio, Central, Plantel, Previa, Alineaciones, Noticias y el resto de las pantallas en compu 1280x720 y celular 390x844; pestaña activa amarilla, paneles de esquinas rectas, fondo de estadio, barra de ayuda; la lógica igual — pestañas, AVANZAR y ¡A JUGAR!; capturas)
-        run: node tests/fifa.mjs http://localhost:8080/index.html
+      - name: «Estadio de noche» · prueba de diseño (las 19 pantallas objetivo y el resto de la app en 1280x720, 390x844, 390x664, 375x550 y 844x390; reglas de la guía — fondo con foto, sin desenfoque en vivo, paneles de esquinas rectas y sin verde, pestañas arriba y barra de ayuda sin letras de joystick en horizontal, barra fija de 5 secciones en vertical, nada se achica, celular acostado; la lógica igual — pestañas, AVANZAR y ¡A JUGAR!; capturas y comparaciones con diseno/objetivo)
+        run: node tests/noche.mjs http://localhost:8080/index.html
+      - name: «Estadio de noche» · movimiento (la única prueba con el movimiento prendido; reglas del CSS, apagado bajo pruebas, cambio de pestaña con marcador que se desliza, ventana y hoja que se arrastra, nada tapa ni queda a medias; menos de 1 minuto)
+        run: node tests/movimiento.mjs http://localhost:8080/index.html
       - name: Logo nuevo (archivos de marca, íconos PWA/Android/iOS, favicon y pestaña, símbolo en inicio, encabezados, carga, Acerca de, torneos y ligas online; celular y compu × oscuro y claro, con capturas del ícono a 16, 32 y 1024 px)
         run: node tests/logo.mjs http://localhost:8080/index.html
       - name: Etapa A · la táctica cambia los resultados del motor v3 (500 partidos por serie)
@@ -138,7 +140,7 @@ jobs:
         run: |
           mkdir -p /tmp/cap && cp tests/out/*.png tests/out/*.json /tmp/cap/ 2>/dev/null || true
           cp -r tests/out/etapa-b /tmp/cap/ 2>/dev/null || true
-          cp -r tests/out/fifa /tmp/cap/ 2>/dev/null || true
+          cp -r tests/out/noche /tmp/cap/ 2>/dev/null || true
           cp -r tests/out/etapa-c /tmp/cap/ 2>/dev/null || true
           cp -r tests/out/etapa-d /tmp/cap/ 2>/dev/null || true
           cp -r tests/out/federacion /tmp/cap/ 2>/dev/null || true

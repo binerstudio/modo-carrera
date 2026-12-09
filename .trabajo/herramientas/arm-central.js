@@ -1,0 +1,3 @@
+await crear(); limpiar(); go('dashboard'); await esperar(400); limpiar();
+const R = s => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)] };
+return { header: R('body>header'), nav: R('nav.nav'), main: R('main'), sub: R('#enSub'), help: R('#fxHelp'), hub: R('#fxHub'), cls: document.documentElement.className + ' | ' + document.body.className, tabs: [...document.querySelectorAll('nav.nav>[data-go]')].filter(b => b.offsetWidth).map(b => b.dataset.go + ':' + b.className + ':' + b.offsetWidth + 'x' + b.offsetHeight), doc: document.documentElement.scrollHeight };

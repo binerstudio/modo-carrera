@@ -1,4 +1,124 @@
 /* MODO CARRERA · «Estadio de noche» · MOVIMIENTO (diseno/MOVIMIENTO.md)
-   Valores, base de celular, respuesta al toque, marcador, ventana / hoja, entradas y momentos fuertes.
-   Todo cuelga de html.mc-mov (movimiento prendido). Hoja data-tema="fijo"; se carga al arranque, después de css/fifa.css.
-   Lo completa la etapa de movimiento. */
+   Valores, base de celular, respuesta al toque, marcador, interruptor, aro de ¡A JUGAR!, ventana / hoja y avisos.
+   Hoja data-tema="fijo"; se carga al arranque, después de css/fifa.css y de css/en/<área>.css.
+   Todo cuelga de html.mc-mov (movimiento prendido: la clase la pone js/movimiento.js), menos la base de celular.
+   Solo se animan transform / scale / translate / opacity / clip-path (y el color al pasar el mouse). */
+:root{
+ --ease-out:cubic-bezier(.23,1,.32,1); /* entradas, salidas y respuesta al toque */
+ --ease-in-out:cubic-bezier(.77,0,.175,1); /* cosas que se mueven dentro de la pantalla */
+ --ease-drawer:cubic-bezier(.32,.72,0,1); /* hojas que suben desde abajo */
+ --t-press:160ms;--t-fast:180ms;--t-base:240ms;--t-sheet:480ms
+}
+
+/* base de celular (siempre, con o sin movimiento) */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none}
+/* :where() no pesa: cualquier regla de la app que ya fije touch-action o user-select sigue mandando */
+:where(a,button,select,summary,label,[role=button],[role=tab],[onclick],[data-go],.en-btn,.en-chip,.en-tile,.en-sq,.en-hero1,.en-prox,.en-card,.en-ck,.en-lg,.en-day,.en-tg,.en-mo,.en-ct,.en-tc,.en-nc,.en-av,.en-chips span,.en-lr,.en-opt,.en-bm2){touch-action:manipulation}
+:where(button,summary,[role=button],[role=tab],nav.nav [data-go],.en-btn,.en-chip,.en-tile,.en-sq,.en-hero1,.en-prox,.en-card,.en-ck,.en-lg,.en-day,.en-tg,.en-mo,.en-ct,.en-tc,.en-nc,.en-av,.en-chips span,.en-lr,.en-opt,.en-bm2){user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+:where(.en-tile,.en-sq,.en-hero1,.en-prox,.en-card,.en-ck,.en-lg,.en-chip,.en-day,.en-tg,.en-mo,.en-ct,.en-tc,.en-nc,.en-av,.en-chips span,.en-lr,.en-opt,.en-bm2){cursor:pointer}
+@media (max-width:600px){
+ /* con menos de 16 px el iPhone hace zoom al tocar un campo */
+ input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=button],[type=submit],[type=color],[type=image]),textarea,select{font-size:max(16px,1em)!important}
+ /* barras de abajo: el borde inferior del teléfono (los valores de la maqueta más el margen seguro) */
+ .en-bnav{height:calc(62px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px)}
+ .en-dock{height:calc(84px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px)}
+ .en-selb,.en-fbt{padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}
+}
+
+/* 1. respuesta al toque: todo lo que se aprieta se achica un poco */
+:where(html.mc-mov) :where(button,.btn,[role=button],[role=tab]){transition:scale var(--t-press) var(--ease-out)}
+:where(html.mc-mov) :where(button,.btn,[role=button],[role=tab]):where(:not(.m2d-wrap *)):active{scale:.97}
+html.mc-mov :is(.en-btn,.en-chip,.en-leer,.en-day,.en-chips span,.en-tile,.en-sq,.en-hero1,.en-prox,.en-ck,.en-lg,.en-tc,.en-ct,.en-nc,.en-card,.en-av,.en-mo,.en-kpi,.en-lr,.en-opt,.en-bm2),
+html.mc-mov :is(.en-stp,.en-cats,.en-tabs,.en-sub,.en-bnav,.en-dock,.en-rb,.en-sg,.en-ptabs)>:is(a,button),
+html.mc-mov :is(nav.nav [data-go],#miH .fx-tabs button,#enSub button,#fxHelp button,body>header .x-chip){transition:scale var(--t-press) var(--ease-out),color var(--t-fast) ease,background-color var(--t-fast) ease,border-color var(--t-fast) ease}
+html.mc-mov :is(.en-btn,.en-chip,.en-leer,.en-day,.en-chips span):active,
+html.mc-mov :is(.en-stp,.en-cats,.en-tabs,.en-sub,.en-bnav,.en-dock,.en-rb,.en-sg,.en-ptabs)>:is(a,button):active,
+html.mc-mov :is(nav.nav [data-go],#miH .fx-tabs button,#enSub button,#fxHelp button,body>header .x-chip):active{scale:.97}
+html.mc-mov :is(.en-tile,.en-sq,.en-hero1,.en-prox,.en-ck,.en-lg,.en-tc,.en-ct,.en-nc,.en-card,.en-mo):active{scale:.98}
+html.mc-mov :is(.en-av,.en-lr,.en-opt,.en-bm2):active{scale:.99}
+
+/* 2. con mouse: la foto del mosaico se acerca y se aclara */
+@media (hover:hover) and (pointer:fine){
+ html.mc-mov :is(.en-tile,.en-sq,.en-hero1,.en-nc,.en-ct,.en-sh) .en-ph{transition:scale var(--t-base) var(--ease-out),filter var(--t-base) ease}
+ html.mc-mov :is(.en-tile,.en-sq,.en-hero1,.en-nc,.en-ct):hover .en-ph{scale:1.03;filter:brightness(1.12)}
+}
+
+/* 3. el marcador se desliza hasta la pestaña activa (lo crea y lo viste MCMov.marcador) */
+html.mc-mov .en-has-ind{isolation:isolate}
+html.mc-mov .en-ind-rel{position:relative}
+html.mc-mov .en-ind:not(#_#_){display:block!important;position:absolute!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;margin:0!important;padding:0!important;border:0!important;min-width:0!important;min-height:0!important;z-index:-1!important;order:0!important;flex:none!important;pointer-events:none!important;transform-origin:0 0;transition:transform var(--t-base) var(--ease-in-out)}
+/* la pestaña activa cede su fondo al marcador (solo mientras el marcador está: si no, se ve como siempre) */
+html.mc-mov .en-ind:not(#_#_)~:is(.en-on,.fx-on,.on,.active,[aria-selected=true]){background-color:transparent!important;background-image:none!important;box-shadow:none!important;border-color:transparent!important;transition:scale var(--t-press) var(--ease-out),color 110ms ease 90ms!important}   /* el texto cambia de color cuando llega el marcador */
+
+/* 4. interruptor: la perilla se desliza */
+html.mc-mov .en-tg{transition:background-color var(--t-fast) ease,scale var(--t-press) var(--ease-out)}
+html.mc-mov .en-tg::after{transition:transform var(--t-fast) var(--ease-out),background-color var(--t-fast) ease}
+html.mc-mov .en-tg.en-on::after{left:3px;transform:translateX(20px)}
+html.mc-mov .en-tg:active{scale:.95}
+
+/* 5. ¡A JUGAR!: un aro que invita, cada 6 segundos, empezando a los 2,5 */
+html.mc-mov :is(.en-rb,.en-dock) .en-go span{position:relative}
+html.mc-mov :is(.en-rb,.en-dock) .en-go span::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--en-y,#F2C230);opacity:0;pointer-events:none;animation:en-aro 6s 2.5s infinite var(--ease-out)}
+@keyframes en-aro{0%{opacity:.7;scale:1}16%,100%{opacity:0;scale:1.45}}
+
+/* 6. cambio de pantalla: la vista vieja queda encima mientras entra la nueva (js/movimiento.js) */
+html.mc-mov main>.page.active{animation:none}
+html.mc-mov .page.en-sale:not(#_#_){position:fixed!important;margin:0!important;z-index:37;pointer-events:none!important}
+html.mc-mov .en-fantasma{position:absolute!important;left:0;right:0;margin:0!important;z-index:6;overflow:hidden;box-sizing:border-box;pointer-events:none!important}
+
+/* 7. ventana en compu, hoja en celular, avisos */
+html.mc-mov #modal:not(.open){pointer-events:none}
+@supports (transition-behavior:allow-discrete){
+ html.mc-mov #modal>#sheet{animation:none}
+ /* ventana: el velo se oscurece en 200 ms; entra desde scale(.96) en 240 ms y sale en 160 ms */
+ html.mc-mov #modal{opacity:0;transition:opacity 160ms ease,display 160ms allow-discrete}
+ html.mc-mov #modal.open{opacity:1;transition:opacity 200ms ease}
+ html.mc-mov #modal>#sheet{transform:scale(.97);transition:transform 160ms var(--ease-out)}
+ html.mc-mov #modal.open>#sheet{transform:none;transition:transform var(--t-base) var(--ease-out)}
+ @starting-style{
+  html.mc-mov #modal.open{opacity:0}
+  html.mc-mov #modal.open>#sheet{transform:scale(.96)}
+ }
+ @media (max-width:600px){
+  /* hoja: sube en 480 ms; al cerrarse baja en 300 (la salida es más corta) */
+  html.mc-mov #modal{transition:opacity 260ms ease,display 300ms allow-discrete}
+  html.mc-mov #modal.open{transition:opacity 120ms ease}
+  html.mc-mov #modal>#sheet{transform:translateY(100%);transition:transform 300ms var(--ease-drawer)}
+  html.mc-mov #modal.open>#sheet{transition:transform var(--t-sheet) var(--ease-drawer)}
+  @starting-style{html.mc-mov #modal.open>#sheet{transform:translateY(100%)}}
+ }
+ /* avisos: entran desde abajo con fundido; se cierran deslizándolos (js/movimiento.js) */
+ html.mc-mov :is(.x-toast,.ctoast,.mcLogroToast){animation:none!important;translate:0 0;transition:translate 400ms var(--ease-out),opacity 400ms var(--ease-out)}
+ html.mc-mov :is(.x-toast,.ctoast){touch-action:none;user-select:none;-webkit-user-select:none}
+ @starting-style{html.mc-mov :is(.x-toast,.ctoast,.mcLogroToast){translate:0 16px;opacity:0}}
+}
+@supports not (transition-behavior:allow-discrete){
+ /* navegadores sin transiciones de display: solo la entrada */
+ html.mc-mov #modal.open{animation:en-velo 200ms ease}
+ html.mc-mov #modal.open>#sheet{animation:en-vent var(--t-base) var(--ease-out)}
+ @media (max-width:600px){html.mc-mov #modal.open>#sheet{animation:en-hoja var(--t-sheet) var(--ease-drawer)}}
+}
+@keyframes en-velo{from{opacity:0}}
+@keyframes en-vent{from{transform:scale(.96)}}
+@keyframes en-hoja{from{transform:translateY(100%)}}
+/* logro y subida de nivel: un brillo cruza el aviso, una vez */
+html.mc-mov :is(.mcLogroToast,.en-brilla){overflow:hidden}
+html.mc-mov :is(.mcLogroToast,.en-brilla)::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.26) 50%,transparent 70%);translate:-110% 0;animation:en-brillo 900ms 300ms var(--ease-in-out) both}
+@keyframes en-brillo{to{translate:110% 0}}
+/* papelitos de campeón */
+.en-papeles{position:fixed;inset:0;z-index:2147483640;overflow:hidden;pointer-events:none}
+.en-papeles i{position:absolute;top:-16px;width:8px;height:13px;border-radius:1px}
+
+/* movimiento reducido: quedan los fundidos, se van los desplazamientos */
+@media (prefers-reduced-motion:reduce){
+ html.mc-mov :is(.en-rb,.en-dock) .en-go span::after,html.mc-mov :is(.mcLogroToast,.en-brilla)::after{animation:none}
+ html.mc-mov .en-ind:not(#_#_),html.mc-mov .en-tg::after{transition:none}
+ html.mc-mov .en-ind:not(#_#_)~*{transition:none!important}
+ html.mc-mov :active{scale:none!important}
+ html.mc-mov .en-ph{scale:none!important}
+ /* con «reducir movimiento» la app apaga todas las transiciones (html.md-sinanim): los fundidos se devuelven acá */
+ html.mc-mov #modal{transition:opacity 160ms ease,display 160ms allow-discrete!important}
+ html.mc-mov #modal.open{transition:opacity 200ms ease!important}
+ html.mc-mov #modal>#sheet:not(#_){transform:none;animation:none;transition:none}
+ html.mc-mov :is(.x-toast,.ctoast,.mcLogroToast):not(#_){translate:none;transition:opacity 300ms ease!important}
+}

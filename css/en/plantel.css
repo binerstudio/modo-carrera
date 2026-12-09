@@ -121,7 +121,7 @@
 #m12Q.fx-sq .sel .ob{border-radius:var(--fx-r)!important;font:700 14px/1 var(--fx-f)!important;text-transform:uppercase}
 #m12Q.fx-sq .fx-x{display:none}
 #m12Q.fx-sq .fx-av{background:rgba(245,245,240,.06)}
-@media (max-width:760px),(orientation:portrait) and (max-width:900px){
+@media(max-width:600px){
  #m12Q.fx-sq .w{grid-template-columns:minmax(0,1fr)}
  #m12Q.fx-sq .pnq.pit,#m12Q.fx-sq .pnq.bns{grid-column:1}
  #m12Q.fx-sq .fld{aspect-ratio:3/4}

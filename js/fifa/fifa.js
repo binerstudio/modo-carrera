@@ -1,12 +1,39 @@
-/* ===== MODO CARRERA 13.0 · DISEÑO "ESTADIO" (base FIFA 15) =====
+/* ===== MODO CARRERA · «ESTADIO DE NOCHE» · NÚCLEO DE LA CAPA DE DISEÑO (window.FX) =====
    Solo presentación: todas las acciones llaman a funciones que ya existían (go, openMatch, save, MCInicio, MC12…).
-   - FX: íconos, camiseta en SVG (colores de js/partido2d/camisetas.js), figura de jugador (foto del pack o camiseta),
-     escudo, estado (gemas, nivel, notificaciones) y helpers que usan el inicio, la previa y las demás pantallas.
-   - Pestañas de la carrera: nav.nav muestra CENTRAL / PLANTEL / FICHAJES / OFICINA / TEMPORADA (la activa en amarillo)
-     y una fila corta de sub-secciones de esa pestaña.
-   - CENTRAL (#fxHub en la página dashboard): barra del último correo con LEER, panel AVANZAR con el mes y los días de
-     la semana (partido, entrenamiento, mercado), "Para seguir de cerca", red de fichajes con el mapa, noticias y tablas.
-   - Barra inferior de ayuda: Volver / Guardar / Bandeja. */
+   Este archivo trae el ARMAZÓN y los HELPERS comunes; cada área dibuja lo suyo en js/fifa/<área>.js y se cuelga de FX / FXP:
+     js/fifa/central.js  → FX.hub, FX.avanzar, FX.proximo, FX.verJugador, FX.diaLargo
+     js/fifa/plantel.js  → FXP.plantel            js/fifa/partido.js → FXP.previa, FXP.vista, FXP.jugar, FXP.camiseta, FXP.estadio
+
+   ARMAZÓN (el CSS está en css/fifa.css, sección 5)
+   - Barra superior de la carrera: body>header (chips: caja, gemas, temporada, campana #fxNot, club).
+   - Pestañas: nav.nav es la fila de arriba en horizontal y EL MISMO NODO es la barra fija de abajo en vertical; tabs() le
+     pone a cada sección su rótulo (data-fx), su ícono (<svg class="en-i">, una sola vez) y la clase fx-on a la activa.
+   - Sub-pestañas: #enSub (primer hijo de main, fuera de .page), pintado por FX.sub() con el mapa SUB.
+   - Barra de ayuda: #fxHelp (Volver / Guardar / Bandeja), solo en horizontal. #enVolver: «Volver» de las pantallas sin barras.
+   - Celular acostado: encajar() pone html.en-acostado y --en-z (alto / 680); el CSS escala header, nav.nav y main con zoom.
+   - Ventana / hoja: #modal > #sheet.en-hoja (el tirador .en-grab se agrega solo como primer hijo).
+   - despues(id) corre después de cada go(): CSS del área, fondo, historial, fx-sinbarra, pestañas, campana, central.
+     revisar() corre (una vez por cuadro) cuando cambia algo dentro de main: plantel, previa y sub-pestañas.
+
+   HELPERS (todos devuelven HTML en texto, salvo indicación)
+   - FX.I(nombre)  <svg class="en-i"> de la familia de línea (trazo 1.8, sin relleno). Nombres: gem, bell, user,
+       gear, mail, coin, cal, ball, moon, gym, swap, shirt, stad, board, whis, home, play, globe, bank,
+       brush, team, desk, cup, back, save, msg, rep, heart, chev (los de diseno/index.html) y der.
+   - FX.foto(nombre, {v, pos, m}) <div class="en-ph"> con assets/ui/<nombre>[-v][-m].webp de fondo. -m en celular o con m:true
+       (m:false fuerza la grande); -v con v:true; pos = background-position.
+   - FX.fotoUrl(nombre, {v, m})  solo la ruta de esa foto.
+   - FX.cab(foto, titulo, subtitulo, htmlDerecha, pos)  cabecera de sección (.en-p.en-sh) con su foto.
+   - FX.kpi(rotulo, valor, clase) dato de cabecera (.en-kpi).
+   - FX.vert()  true en celular parado: (max-width:600px), el mismo corte que el CSS.
+   - FX.acostado()  true en celular acostado (html.en-acostado).
+   - FX.esc(texto)  escapa HTML.            FX.badge(club, px)  escudo del club.
+   - FX.figura(nombre, club, n, tipo)  <img> del jugador: la foto del pack si el usuario la cargó; si no, la foto de la guía
+       (tipo: 'busto' por defecto, 'silueta' = jugador-silueta-v, 'brazos' = jugador-brazos-v).
+   - FX.camiseta(club, {num})  camiseta en SVG con los colores del club: SOLO para mostrar camisetas (ventana de camisetas
+       del partido), nunca como imagen de un jugador.
+   - FX.css(área) / FX.fondo(nombre)  hoja css/en/<área>.css y foto de fondo (ver más abajo).
+   - FX.tabs() / FX.sub()  repintan pestañas y sub-pestañas.   FX.volver(), FX.guardar(), FX.bandeja(): la barra de ayuda.
+   Movimiento: se llama con guarda (window.MCMov && MCMov.marcador(cont)); con el movimiento apagado no hace falta nada. */
 (function () {
 'use strict';
 const $ = id => document.getElementById(id);
@@ -15,25 +42,54 @@ const CAR = () => { try { return typeof career !== 'undefined' ? career : null }
 const toast = m => { try { window.xToast ? xToast(m) : alert(m) } catch (e) { } };
 const badge = (n, z) => { try { return window.clubBadge ? clubBadge(n, z) : '' } catch (e) { return '' } };
 const hash = s => { let h = 2166136261; s = String(s); for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0 };
-const LG = (k) => { try { return (LEAGUES[k] && LEAGUES[k].nombre) || k } catch (e) { return k } };
 document.body.classList.add('fx');
+const vert = () => matchMedia('(max-width:600px)').matches;
+const acostado = () => document.documentElement.classList.contains('en-acostado');
 
-/* ---------- íconos (línea fina, todos iguales) ---------- */
-const L = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const IC = {
-  mail: L('<rect x="3" y="5.5" width="18" height="13" rx="1"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>'),
-  gema: L('<path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 4l3 16M15 4l-3 16"/>'),
-  campana: L('<path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/>'),
-  atras: L('<path d="M15 5l-7 7 7 7"/>'), guardar: L('<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h8V4M8 20v-6h8v6"/>'),
-  pelota: L('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5l3.6 2.6-1.4 4.2H9.8L8.4 10.1z"/><path d="M12 3.5v4M15.6 10.1l4.3-1.3M14.2 14.3l2.6 3.6M9.8 14.3l-2.6 3.6M8.4 10.1L4.1 8.8"/>'),
-  cono: L('<path d="M10 4h4l4.5 14h-13z"/><path d="M8.4 10h7.2M7.2 14h9.6M4 20h16"/>'),
-  canje: L('<path d="M4 8h13l-3-3M20 16H7l3 3"/>'), copa: L('<path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M8.5 20h7M10 17h4"/>'),
-  descanso: L('<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>'), der: L('<path d="M9 6l6 6-6 6"/>'),
-  persona: L('<circle cx="12" cy="8" r="4"/><path d="M4.5 20c1-3.8 4-5.8 7.5-5.8s6.5 2 7.5 5.8"/>'),
-  ajustes: L('<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>')
+/* ---------- íconos: una sola familia de línea (los símbolos de diseno/index.html) ---------- */
+const TR = {
+  gem: '<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l-2 6 5 12 5-12-2-6"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/>',
+  coin: '<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.3 6 4 0 1.3-1.3 2.3-3 2.3-1.4 0-2.6-.6-3.2-1.6M12 6v2M12 16.5V18"/>',
+  cal: '<rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  ball: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5l4.3 3.1-1.6 5H9.3l-1.6-5zM12 3v4.5M3.5 9.5l4.2 1.1M20.5 9.5l-4.2 1.1M6.5 19l2.8-3.4M17.5 19l-2.8-3.4"/>',
+  moon: '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',
+  gym: '<path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/>',
+  swap: '<path d="M4 8h14l-3-3M20 16H6l3 3"/>',
+  shirt: '<path d="M8 3l4 2 4-2 5 4-3 3-2-1v12H8V9l-2 1-3-3z"/>',
+  stad: '<ellipse cx="12" cy="9" rx="9" ry="4"/><path d="M3 9v6c0 2.2 4 4 9 4s9-1.8 9-4V9"/>',
+  board: '<rect x="3" y="4" width="18" height="13" rx="1"/><path d="M12 4v13M8 21l4-4 4 4"/><circle cx="7.5" cy="10.5" r="1.2"/><circle cx="16.5" cy="10.5" r="1.2"/>',
+  whis: '<circle cx="9" cy="14" r="5"/><path d="M9 9h10l3 2-3 2h-5M9 14h.01"/>',
+  home: '<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',
+  play: '<path d="M7 4l13 8-13 8z"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  bank: '<path d="M3 9l9-5 9 5M5 9v9M10 9v9M14 9v9M19 9v9M3 20h18"/>',
+  brush: '<path d="M4 20c0-3 2-4 4-4s3 1 3 3-2 3-7 1zM10 15L20 4"/>',
+  team: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 5a3.5 3.5 0 0 1 0 7M22 20a6 6 0 0 0-4-5.6"/>',
+  desk: '<rect x="3" y="7" width="18" height="13" rx="1"/><path d="M9 7V4h6v3M3 12h18"/>',
+  cup: '<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3c0 3 2 5 4 5M17 6h4c0 3-2 5-4 5M12 14v4M8 20h8"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  save: '<path d="M5 3h12l4 4v14H5zM8 3v6h8V3M8 21v-7h8v7"/>',
+  msg: '<path d="M4 5h16v11H9l-5 4z"/>',
+  rep: '<path d="M5 9h12l-3-3M19 15H7l3 3"/>',
+  heart: '<path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/>',
+  chev: '<path d="M6 9l6 6 6-6"/>',
+  der: '<path d="M9 6l6 6-6 6"/>'
 };
+const I = n => TR[n] ? `<svg class="en-i" viewBox="0 0 24 24" aria-hidden="true">${TR[n]}</svg>` : '';
+/* nombres de la 13.0 (los siguen pidiendo otros módulos): los mismos íconos de la familia */
+const IC = { mail: I('mail'), gema: I('gem'), campana: I('bell'), atras: I('back'), guardar: I('save'), pelota: I('ball'), cono: I('gym'), canje: I('swap'), copa: I('cup'), descanso: I('moon'), der: I('der'), persona: I('user'), ajustes: I('gear') };
 
-/* ---------- camiseta en SVG (los colores de cada club; si no figura, el genérico estable) ---------- */
+/* ---------- fotos de la interfaz (assets/ui) y piezas comunes ---------- */
+function fotoUrl(nombre, o) { o = o || {}; return 'assets/ui/' + String(nombre).replace(/[^a-z0-9-]/gi, '') + (o.v ? '-v' : '') + ((o.m == null ? vert() : o.m) ? '-m' : '') + '.webp' }
+function foto(nombre, o) { o = o || {}; return `<div class="en-ph" style="background-image:url(${fotoUrl(nombre, o)})${o.pos ? ';background-position:' + esc(o.pos) : ''}"></div>` }
+function cab(img, titulo, sub, der, pos) { return `<div class="en-p en-sh">${foto(img, { pos })}<div class="en-tt">${esc(titulo)}</div>${sub ? `<div class="en-ts">${esc(sub)}</div>` : ''}${der ? `<div class="en-rt">${der}</div>` : ''}</div>` }
+function kpi(rotulo, valor, clase) { return `<div class="en-kpi"><small>${esc(rotulo)}</small><b${clase ? ` class="${esc(clase)}"` : ''}>${esc(valor)}</b></div>` }
+
+/* ---------- camiseta en SVG (los colores de cada club; si no figura, el genérico estable). Solo para mostrar camisetas ---------- */
 let nKit = 0;
 function kitDe(club) { try { return window.MCCamisetas ? MCCamisetas.titular(club) : null } catch (e) { return null } }
 function camiseta(club, opt) {
@@ -55,30 +111,10 @@ function camiseta(club, opt) {
   return `<svg class="fx-kit" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="${id}"><path d="${S}"/></clipPath><linearGradient id="${id}s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs>
    <path d="${S}" fill="${c1}"/>${dis}<path d="M42 4 Q50 10 58 4 Q50 16 42 4Z" fill="${c2}" opacity=".9"/>${num}<path d="${S}" fill="url(#${id}s)"/><path d="${S}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1.2"/></svg>`;
 }
-/* figura de un jugador: foto del pack (si el usuario cargó una) o su camiseta */
+/* imagen de un jugador: la foto del pack (si el usuario cargó una) o la foto de la guía (busto, silueta o brazos cruzados) */
 function cara(nombre) { try { return window.MCPack && MCPack.cara ? MCPack.cara(nombre) : null } catch (e) { return null } }
-function figura(nombre, club, num) { const u = nombre && cara(nombre); return u ? `<img src="${esc(u)}" alt="">` : camiseta(club, { num }) }
-
-/* ---------- ilustraciones de los mosaicos (SVG propios, sin texto) ---------- */
-const ART = {
-  copa: `<svg viewBox="0 0 120 140" aria-hidden="true"><defs><linearGradient id="fxCopa" x1="0" x2="1"><stop offset="0" stop-color="#9aa39f"/><stop offset=".45" stop-color="#f5f5f0"/><stop offset="1" stop-color="#7c8682"/></linearGradient></defs>
-   <path d="M30 10h60v28c0 22-13 38-30 40-17-2-30-18-30-40z" fill="url(#fxCopa)"/><path d="M30 18H14c0 18 8 28 20 30M90 18h16c0 18-8 28-20 30" fill="none" stroke="url(#fxCopa)" stroke-width="7"/>
-   <path d="M53 78h14v22H53z" fill="url(#fxCopa)"/><path d="M38 100h44l6 14H32z" fill="url(#fxCopa)"/><rect x="26" y="114" width="68" height="18" rx="2" fill="#0E3B2E" stroke="#f5f5f0" stroke-opacity=".5"/></svg>`,
-  red: `<svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="56" fill="none" stroke="#f5f5f0" stroke-opacity=".75" stroke-width="3"/><ellipse cx="70" cy="70" rx="24" ry="56" fill="none" stroke="#f5f5f0" stroke-opacity=".55" stroke-width="3"/><path d="M14 70h112M22 42h96M22 98h96" stroke="#f5f5f0" stroke-opacity=".45" stroke-width="3"/>
-   <g fill="#F2C230"><circle cx="36" cy="44" r="6"/><circle cx="104" cy="58" r="6"/><circle cx="62" cy="104" r="6"/></g><path d="M36 44L104 58 62 104z" fill="none" stroke="#F2C230" stroke-width="2" stroke-dasharray="4 4"/></svg>`,
-  fed: `<svg viewBox="0 0 140 140" aria-hidden="true"><path d="M18 52L70 22l52 30z" fill="#f5f5f0" fill-opacity=".85"/><g fill="#f5f5f0" fill-opacity=".7"><rect x="28" y="58" width="10" height="46"/><rect x="50" y="58" width="10" height="46"/><rect x="80" y="58" width="10" height="46"/><rect x="102" y="58" width="10" height="46"/></g><rect x="16" y="106" width="108" height="10" fill="#f5f5f0" fill-opacity=".85"/><rect x="10" y="118" width="120" height="8" fill="#f5f5f0" fill-opacity=".6"/><circle cx="70" cy="40" r="6" fill="#F2C230"/></svg>`,
-  pelota: `<svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="54" fill="#f5f5f0"/><path d="M70 40l22 16-8 26H56l-8-26z" fill="#0E3B2E"/><path d="M70 16v24M92 56l26-8M84 82l16 22M56 82l-16 22M48 56l-26-8" stroke="#0E3B2E" stroke-width="4"/><circle cx="70" cy="70" r="54" fill="none" stroke="#0E3B2E" stroke-opacity=".3" stroke-width="2"/></svg>`,
-  pizarra: `<svg viewBox="0 0 150 120" aria-hidden="true"><rect x="8" y="8" width="134" height="92" rx="3" fill="#13503e" stroke="#f5f5f0" stroke-opacity=".8" stroke-width="3"/><path d="M75 8v92M8 54h134" stroke="#f5f5f0" stroke-opacity=".45" stroke-width="2"/><circle cx="75" cy="54" r="14" fill="none" stroke="#f5f5f0" stroke-opacity=".45" stroke-width="2"/>
-   <g stroke="#F2C230" stroke-width="4" stroke-linecap="round"><path d="M30 30l8 8M38 30l-8 8M104 70l8 8M112 70l-8 8"/></g><g fill="#f5f5f0"><circle cx="40" cy="74" r="6"/><circle cx="58" cy="34" r="6"/><circle cx="96" cy="40" r="6"/></g><path d="M44 70 Q70 50 90 44" fill="none" stroke="#f5f5f0" stroke-width="2.5" stroke-dasharray="5 5"/><path d="M60 112h30" stroke="#f5f5f0" stroke-opacity=".6" stroke-width="5"/></svg>`,
-  calendario: `<svg viewBox="0 0 140 130" aria-hidden="true"><rect x="14" y="20" width="112" height="100" rx="3" fill="#f5f5f0" fill-opacity=".9"/><rect x="14" y="20" width="112" height="24" fill="#F2C230"/><g fill="#0E3B2E" fill-opacity=".55">${[0, 1, 2, 3, 4].map(c => [0, 1, 2].map(r => `<rect x="${24 + c * 20}" y="${54 + r * 20}" width="12" height="12"/>`).join('')).join('')}</g><path d="M40 12v18M100 12v18" stroke="#f5f5f0" stroke-width="6" stroke-linecap="round"/></svg>`,
-  billetes: `<svg viewBox="0 0 150 110" aria-hidden="true"><rect x="18" y="26" width="118" height="62" rx="3" fill="#2f7d55" transform="rotate(-8 77 57)"/><rect x="12" y="34" width="118" height="62" rx="3" fill="#3f9a69" stroke="#f5f5f0" stroke-opacity=".5"/><circle cx="71" cy="65" r="16" fill="none" stroke="#f5f5f0" stroke-width="3"/><path d="M71 55v20M65 60c0-3 12-3 12 0s-12 4-12 8 12 4 12 0" fill="none" stroke="#f5f5f0" stroke-width="2.5"/></svg>`,
-  diario: `<svg viewBox="0 0 150 120" aria-hidden="true"><rect x="22" y="12" width="110" height="96" rx="2" fill="#f5f5f0" fill-opacity=".92"/><rect x="32" y="22" width="90" height="12" fill="#0E3B2E"/><rect x="32" y="42" width="40" height="34" fill="#13503e"/><g fill="#0E3B2E" fill-opacity=".45"><rect x="78" y="42" width="44" height="5"/><rect x="78" y="52" width="44" height="5"/><rect x="78" y="62" width="34" height="5"/><rect x="32" y="84" width="90" height="5"/><rect x="32" y="94" width="70" height="5"/></g></svg>`,
-  escudo: `<svg viewBox="0 0 120 140" aria-hidden="true"><path d="M60 8l44 16v38c0 32-20 56-44 70-24-14-44-38-44-70V24z" fill="#f5f5f0" fill-opacity=".9"/><path d="M60 20l32 12v30c0 24-14 42-32 54z" fill="#0E3B2E" fill-opacity=".7"/><path d="M42 66l12 12 24-26" fill="none" stroke="#F2C230" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  cantera: `<svg viewBox="0 0 150 120" aria-hidden="true"><path d="M75 102V58" stroke="#f5f5f0" stroke-width="6" stroke-linecap="round"/><path d="M75 70C52 70 40 54 40 34c22 0 35 14 35 36zM75 60c0-24 14-40 38-40 0 24-14 40-38 40z" fill="#58c48a"/><rect x="40" y="100" width="70" height="10" rx="2" fill="#f5f5f0" fill-opacity=".7"/></svg>`,
-  mundo: '', ajustes: ''
-};
-ART.mundo = ART.red;
-ART.ajustes = `<svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="20" fill="none" stroke="#f5f5f0" stroke-width="8"/><path d="M70 20v18M70 102v18M20 70h18M102 70h18M35 35l13 13M92 92l13 13M35 105l13-13M92 48l13-13" stroke="#f5f5f0" stroke-width="10" stroke-linecap="round"/><circle cx="70" cy="70" r="6" fill="#F2C230"/></svg>`;
+const FIG = { silueta: 'jugador-silueta-v', brazos: 'jugador-brazos-v' };
+function figura(nombre, club, num, tipo) { const u = nombre && cara(nombre); return u ? `<img src="${esc(u)}" alt="">` : `<img class="en-sinfoto" src="${fotoUrl(FIG[tipo] || 'jugador-busto', { m: FIG[tipo] ? vert() : true })}" alt="">` }
 
 /* ---------- estado: gemas, nivel (logros), notificaciones ---------- */
 function gemas() { try { return window.MCGemas ? MCGemas.saldo() : 0 } catch (e) { return 0 } }
@@ -88,123 +124,111 @@ function sinLeer() { const c = CAR(); if (!c) return 0; const n = (c.inbox || []
 function leidas() { const c = CAR(); if (!c) return; let v = {}; try { v = JSON.parse(localStorage.getItem(KN)) || {} } catch (e) { } v[c.id || c.club] = (c.inbox || []).length; try { localStorage.setItem(KN, JSON.stringify(v)) } catch (e) { } }
 function bandeja() { const c = CAR(); if (!c) { toast('Cargá o creá una partida'); return } leidas(); go('news'); pintarEstado() }
 
-/* ---------- pestañas de la carrera ---------- */
-const TABS = { dashboard: 'CENTRAL', squad: 'PLANTEL', market: 'FICHAJES', board: 'OFICINA', m12cal: 'TEMPORADA' };
-const DE = { dashboard: 'dashboard', squad: 'squad', tactics: 'squad', player: 'squad', players: 'squad', advanced: 'squad', market: 'market', negos: 'market', board: 'board', news: 'board', more: 'board', backup: 'board', league: 'm12cal', world: 'm12cal', match: 'dashboard' };
+/* ---------- pestañas de la carrera (nav.nav) ---------- */
+/* sección → [rótulo, ícono]. El orden y cuáles se ven lo decide el CSS (css/fifa.css, sección 5) */
+const TABS = { dashboard: ['CENTRAL', 'home'], squad: ['PLANTEL', 'team'], market: ['FICHAJES', 'swap'], board: ['OFICINA', 'desk'], m12cal: ['TEMPORADA', 'cup'] };
+/* página → pestaña */
+const DE = { dashboard: 'dashboard', squad: 'squad', tactics: 'squad', training: 'squad', player: 'squad', players: 'squad', advanced: 'squad', market: 'market', negos: 'market', board: 'board', news: 'board', more: 'board', backup: 'board', league: 'm12cal', world: 'm12cal', match: 'dashboard' };
+/* sub-pestañas: solo destinos que existen en el juego (mapa completo en la cabecera de subir()) */
 const SUB = {
-  market: [['market', 'Mercado'], ['negos', 'Negociaciones']],
-  board: [['board', 'Finanzas'], ['news', 'Noticias'], ['more', 'Ajustes']]
+  squad: [['list', 'Plantel'], ['xi', 'Equipo titular'], ['tactics', 'Tácticas'], ['training', 'Entrenamiento'], ['stats', 'Estadísticas']],
+  market: [['buy', 'Mercado'], ['negos', 'Negociaciones'], ['wish', 'Lista de deseos'], ['sell', 'Ventas'], ['deals', 'Ofertas'], ['hist', 'Historial']],
+  board: [['board', 'Finanzas'], ['news', 'Noticias'], ['more', 'Ajustes']],
+  m12cal: [['table', 'Tabla'], ['results', 'Resultados'], ['calendar', 'Calendario'], ['scorers', 'Estadísticas'], ['cup', 'Copas'], ['world', 'Mundo']]
 };
 const activa = () => (document.querySelector('.page.active') || {}).id || '';
-function tabs() {
+const mov = (f, x) => { try { if (window.MCMov && typeof MCMov[f] === 'function') MCMov[f](x) } catch (e) { } };
+let tabOn = '', viaPlantel = false;
+/* qué vista está abierta dentro de la página: lo dice la fila de pestañas de la 12.x (queda en el DOM, oculta) */
+function vistaDe(sel, re, def) { const b = document.querySelector(sel), m = b && re.exec(b.getAttribute('onclick') || ''); return m ? m[1] : def }
+function ligaVista() { let v = 'table'; try { v = leagueView } catch (e) { } return vistaDe('#m12L .tt button.on', /(?:lg|leagueTab)\('(\w+)'\)/, v) }
+function subActiva(id, t) {
+  if (t === 'squad') { if (id === 'squad') { let m = 'xi'; try { m = MC12.sqMode() } catch (e) { } return m === 'list' ? 'list' : 'xi' } return id === 'tactics' || id === 'training' ? id : id === 'league' ? 'stats' : id === 'player' ? 'list' : null }
+  if (t === 'market') { if (id === 'negos') return 'negos'; if (id !== 'market') return null; let m = 'buy'; try { m = marketTab } catch (e) { } return vistaDe('#m12K2 .tabs1 button.on', /k2Tab\('(\w+)'\)/, m) }
+  if (t === 'board') return id === 'board' || id === 'news' || id === 'more' ? id : null;
+  if (t === 'm12cal') return id === 'world' ? 'world' : id === 'league' ? ligaVista() : null;
+  return null;
+}
+function tabs(forzar) {
   const n = document.querySelector('nav.nav'); if (!n) return;
-  for (const k in TABS) { const b = n.querySelector(`[data-go="${k}"]`); if (b) { b.setAttribute('data-fx', TABS[k]); if (b.tagName === 'A' && !b.__fx) { b.__fx = 1; b.addEventListener('click', e => { if (!CAR()) { e.stopImmediatePropagation(); MCInicio.sinCarrera() } }, true) } } }
-  const id = activa(), t = DE[id]; n.querySelectorAll('[data-go]').forEach(b => b.classList.toggle('fx-on', b.getAttribute('data-go') === t));
+  for (const k in TABS) { const b = n.querySelector(`[data-go="${k}"]`); if (!b) continue;
+    if (b.getAttribute('data-fx') !== TABS[k][0]) b.setAttribute('data-fx', TABS[k][0]);
+    if (!b.querySelector('svg.en-i')) b.insertAdjacentHTML('afterbegin', I(TABS[k][1]));   /* el ícono de la barra de abajo: hijo real, una sola vez */
+    if (b.tagName === 'A' && !b.__fx) { b.__fx = 1; b.addEventListener('click', e => { if (!CAR()) { e.stopImmediatePropagation(); MCInicio.sinCarrera() } }, true) } }
+  const id = activa(); let t = DE[id];
+  /* PLANTEL → Estadísticas abre la vista de goleadores de la liga: mientras se esté ahí, la pestaña sigue siendo PLANTEL */
+  if (id === 'league' && viaPlantel && ligaVista() === 'scorers') t = 'squad'; else viaPlantel = false;
+  const cambia = t !== tabOn; tabOn = t || '';
+  n.querySelectorAll('[data-go]').forEach(b => b.classList.toggle('fx-on', b.getAttribute('data-go') === t));
   sub(id, t);
+  if (cambia || forzar === true) mov('marcador', n);
 }
-function ligaTab() { try { return (document.querySelector('#league .tabs button.active,#league [data-tab].active') || {}).dataset || {} } catch (e) { return {} } }
+/* #enSub: primer hijo de main, fuera de .page (así no cuenta como segunda fila de pestañas de la pantalla) */
 function sub(id, t) {
-  const pg = $(id); document.querySelectorAll('#fxSub').forEach(x => { if (x.parentNode !== pg) x.remove() });
-  const S = SUB[t]; if (!pg || !S || id === 'match') { const x = $('fxSub'); if (x) x.remove(); return }
-  let el = $('fxSub'); if (!el) { el = document.createElement('div'); el.id = 'fxSub'; pg.insertBefore(el, pg.firstChild) }
-  let on = id; if (t === 'm12cal' && id === 'league') { on = (window.MC12 && MC12._lgTab) || ligaTab().tab || 'cal' }
-  el.innerHTML = S.map(([k, l]) => `<button class="${k === on || (on === 'calendar' && k === 'cal') ? 'on' : ''}" onclick="FX.subir('${k}')">${l}</button>`).join('');
+  if (id == null) { id = activa(); t = tabOn }
+  const mn = document.querySelector('main'); if (!mn) return;
+  let el = $('enSub'); if (!el) { el = document.createElement('div'); el.id = 'enSub'; el.setAttribute('role', 'tablist'); el.setAttribute('aria-label', 'Secciones'); el.setAttribute('data-tema', 'fijo');   /* js/etapa-b/tema.js no le reescribe el estilo en línea al marcador (.en-ind) */
+    el.hidden = true; mn.insertBefore(el, mn.firstChild) }
+  const S = SUB[t], on = S && id !== 'match' && CAR() ? subActiva(id, t) : null;
+  if (on == null) { if (!el.hidden) el.hidden = true; return }
+  if (el.__t !== t) { el.__t = t; el.innerHTML = S.map(([k, l]) => `<button type="button" role="tab" data-k="${k}" onclick="FX.subir('${k}')">${l}</button>`).join('') }
+  let act = null; el.querySelectorAll('button').forEach(b => { const o = b.dataset.k === on; if (o) act = b; if (b.classList.contains('en-on') !== o) { b.classList.toggle('en-on', o); b.setAttribute('aria-selected', o ? 'true' : 'false') } });
+  if (el.hidden) el.hidden = false;
+  /* la activa siempre a la vista (en el celular la fila desliza hacia los costados) */
+  if (act && el.scrollWidth > el.clientWidth + 1) { const x = act.offsetLeft - el.offsetLeft, w = act.offsetWidth; if (x < el.scrollLeft + 8 || x + w > el.scrollLeft + el.clientWidth - 8) el.scrollLeft = Math.max(0, x - (el.clientWidth - w) / 2) }
 }
-function subir(k) { if (k === 'cal') return MC12.leagueTab('calendar'); if (k === 'table' || k === 'cup') return MC12.leagueTab(k); go(k) }
+/* a dónde lleva cada sub-pestaña (funciones que ya existían): PLANTEL → MC12.sqView('list' | 'xi'), go('tactics' | 'training'),
+   MC12.lg('scorers') · FICHAJES → MC12.k2Tab(k), MC12.nego() · OFICINA → go(k) · TEMPORADA → MC12.lg(k), mc10World() */
+function subir(k) {
+  const t = tabOn;
+  try {
+    if (t === 'squad') { if (k === 'list' || k === 'xi') return MC12.sqView(k); if (k === 'stats') { MC12.lg('scorers'); viaPlantel = true; return tabs() } return go(k) }
+    if (t === 'market') { if (k === 'negos') return MC12.nego(); return MC12.k2Tab(k) }
+    if (t === 'm12cal') { if (k === 'world') return window.mc10World ? mc10World() : go('world'); return MC12.lg(k) }
+    return go(k);
+  } catch (e) { console.warn('FX sub', e) }
+}
 
 /* ---------- barra de arriba: notificaciones ---------- */
 function pintarEstado() {
   const h = document.querySelector('body>header'); if (h && !$('fxNot')) { const b = document.createElement('button'); b.id = 'fxNot'; b.className = 'x-chip'; b.type = 'button'; b.setAttribute('aria-label', 'Bandeja de entrada'); b.onclick = bandeja; h.appendChild(b) }
-  const b = $('fxNot'); if (b) { const n = sinLeer(); b.innerHTML = IC.campana + (n ? `<span class="fx-glob">${n}</span>` : ''); b.style.position = 'relative' }
+  const b = $('fxNot'); if (b) { const n = sinLeer(), h2 = I('bell') + (n ? `<span class="fx-glob">${n}</span>` : ''); if (b.__h !== h2) { b.__h = h2; b.innerHTML = h2 } }
 }
 
-/* ---------- barra de ayuda ---------- */
+/* ---------- barra de ayuda (solo en horizontal) y «Volver» de las pantallas sin barras ---------- */
 let hist = [];
 function ayuda() {
-  if ($('fxHelp')) return; const el = document.createElement('div'); el.id = 'fxHelp';
-  el.innerHTML = `<div class="in"><button class="vo" onclick="FX.volver()"><span class="fx-key">B</span>Volver</button><button class="gu" onclick="FX.guardar()"><span class="fx-key">X</span>Guardar</button><button class="ba" onclick="FX.bandeja()"><span class="fx-key">Y</span>Bandeja de entrada</button><span class="sp"></span><span class="vr">MODO CARRERA</span></div>`;
-  document.body.appendChild(el);
+  if (!$('fxHelp')) { const el = document.createElement('div'); el.id = 'fxHelp';
+    el.innerHTML = `<div class="in"><button type="button" class="vo" onclick="FX.volver()">${I('back')}Volver</button><button type="button" class="gu" onclick="FX.guardar()">${I('save')}Guardar</button><button type="button" class="ba" onclick="FX.bandeja()">${I('mail')}Bandeja de entrada</button><span class="vr">MODO CARRERA 13</span></div>`;
+    document.body.appendChild(el) }
+  /* sin la barra de ayuda (celular parado o acostado) las pantallas sin barras necesitan su propio «Volver» */
+  const mn = document.querySelector('main');
+  if (mn && !$('enVolver')) { const b = document.createElement('button'); b.id = 'enVolver'; b.type = 'button'; b.innerHTML = I('back') + 'Volver'; b.onclick = volver; mn.insertBefore(b, mn.firstChild) }
 }
 function volver() {
   const panel = document.querySelector('.ebPan,#mcCta,#mcTor,#mcOn,#miPanel'); if (panel) { try { MCCuenta.cerrar() } catch (e) { } try { MCTitulos.cerrar() } catch (e) { } return }
   hist.pop(); const p = hist.pop(); go(p && (CAR() || ['home', 'newcareer', 'saves', 'more', 'players', 'backup'].includes(p)) ? p : 'home') }
 function guardar() { const c = CAR(); if (!c) { toast('No hay una partida abierta para guardar'); return } try { save(); toast('Partida guardada') } catch (e) { toast('No se pudo guardar') } }
 
-/* ---------- CENTRAL ---------- */
-const DIA = ['DOM', 'LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB'], MES = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
-function proximo() {
-  const c = CAR(); if (!c || !window.MC12) return null; let ev = [];
-  try { ev = (MC12.calEvents ? MC12.calEvents(c) : []) || [] } catch (e) { ev = [] }
-  ev = ev.filter(e => e && e.d).sort((a, b) => a.d - b.d); const nx = ev.find(e => !e.played);
-  let cur = null; try { cur = MC12.current && MC12.current() } catch (e) { }
-  return { ev, nx, cur };
+/* ---------- celular acostado (ancho > 600 y alto < 620): la composición horizontal entra escalada ----------
+   Como encajar() de diseno/movimiento.js, pero acá las ventanas, los avisos y el partido son hijos de body: se escala con
+   zoom solo body>header, nav.nav y main (css/fifa.css); nunca body, y nunca durante el partido. */
+function encajar() {
+  const H = document.documentElement, ac = innerWidth > 600 && innerHeight < 620;
+  if (ac) H.style.setProperty('--en-z', (innerHeight / 680).toFixed(4)); else H.style.removeProperty('--en-z');
+  H.classList.toggle('en-acostado', ac);
 }
-function ventana(c) { return true }
-function dias(P, c) {
-  /* hoy, entrenamiento, mercado, entrenamiento, PARTIDO (el próximo de verdad) y descanso */
-  const base = P && P.nx ? new Date(P.nx.d) : new Date(c.season, 7, 1); const d0 = new Date(base); d0.setDate(d0.getDate() - 3);
-  const T = ['e', 'm', 'e', 'p', 'd'], out = [];
-  for (let i = 0; i < 5; i++) { const d = new Date(d0); d.setDate(d0.getDate() + i); out.push({ d, tipo: T[i], par: i === 3 && P ? P.nx : null }) }
-  return out;
-}
-function seguir(c) {
-  /* el mejor jugador joven (hasta 27 años) de los demás clubes de tu liga: sale de los planteles de la partida */
-  let best = null;
-  try { const li = MC12.leagueInfo(); const teams = ((li && li.L && li.L.teams) || []).filter(t => t !== c.club);
-    teams.forEach(t => (window.rosterFor ? rosterFor(t) : []).forEach(r => { if (r && r[2] && (+r[3] || 30) <= 27 && (!best || r[2] > best.p.rating)) best = { p: { name: r[0], pos: r[1], rating: r[2], age: r[3] }, club: t } })) } catch (e) { }
-  return best;
-}
-function mercadoTop(c) { const tr = (c.transferHistory || []).slice(-3).reverse(); return tr }
-function hub() {
-  const pg = $('dashboard'), c = CAR(); if (!pg || !c) return;
-  let el = $('fxHub'); if (!el) { el = document.createElement('div'); el.id = 'fxHub'; pg.appendChild(el) }
-  const P = proximo(), D = dias(P, c), msg = (c.inbox || [])[0], nl = sinLeer();
-  const ev = { p: IC.pelota, e: IC.cono, m: IC.canje, d: IC.descanso };
-  const evT = { p: 'Partido', e: 'Entrenamiento', m: 'Mercado', d: 'Descanso' };
-  const li = (() => { try { return MC12.leagueInfo() } catch (e) { return null } })();
-  /* tabla: tu equipo con 3 arriba y 3 abajo */
-  let filas = ''; try { const T = li && li.t;
-    if (T && T.length) { const ui = Math.max(0, li.pos); const a = Math.max(0, Math.min(T.length - 7, ui - 3));
-      filas = T.slice(a, a + 7).map((r, i) => `<tr class="${r.name === c.club ? 'yo' : ''}"><td class="n">${a + i + 1}</td><td class="c"><span class="cl">${badge(r.name, 18)}<span>${esc(r.name)}</span></span></td><td>${r.pj}</td><td><b>${r.pts}</b></td></tr>`).join('') } } catch (e) { filas = '' }
-  if (!filas) { const tb = document.querySelector('#m12DashTable table'); if (tb) filas = [...tb.querySelectorAll('tr')].slice(1, 8).map(tr => { const td = tr.querySelectorAll('td'); return `<tr class="${tr.classList.contains('you') ? 'yo' : ''}"><td class="n">${td[0] ? td[0].textContent : ''}</td><td class="c"><span class="cl">${td[1] ? td[1].innerHTML : ''}</span></td><td>${td[2] ? td[2].textContent : ''}</td><td><b>${td[4] ? td[4].textContent : ''}</b></td></tr>` }).join('') }
-  const S = seguir(c); let ojo;
-  if (S) { const p = S.p; ojo = `<div class="fx-panel fx-tile ojo" onclick="FX.verJugador('${esc(String(p.name).replace(/'/g, ''))}')" role="button" tabindex="0"><div class="fx-tx"><span class="fx-mini">Para seguir de cerca</span><h2 class="fx-h2" style="margin-top:6px">${esc(p.name)} – ${esc(S.club)}</h2></div>
-     <div class="fx-art">${figura(p.name, S.club, p.num || '')}</div><div class="sts"><div><b>${p.rating}</b><small>Media</small></div><div><b>${esc(p.pos || '')}</b><small>Posición</small></div><div><b>${p.age || '—'}</b><small>Edad</small></div></div>
-     <div class="dt">${esc(diaLargo(P && P.nx ? P.nx.d : new Date(c.season, 7, 1)))}</div><div class="fx-dots"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>` }
-  else ojo = `<div class="fx-panel fx-tile ojo" onclick="go('market')" role="button" tabindex="0"><div class="fx-tx"><span class="fx-mini">Para seguir de cerca</span><h2 class="fx-h2" style="margin-top:6px">Mercado de pases</h2><p class="fx-sub">Buscá jugadores para reforzar el plantel.</p></div><div class="fx-art">${camiseta(c.club, { num: 10 })}</div></div>`;
-  const tr = mercadoTop(c), nNuevos = (c.transferHistory || []).length;
-  let news = []; try { news = (MC12.news ? MC12.news() : []).slice(0, 3) } catch (e) { news = [] }
-  if (!news.length) news = (c.inbox || []).slice(0, 3).map(t => ({ title: t }));
-  const mesTxt = (() => { const d = D[0].d; return MES[d.getMonth()] + ' ' + d.getFullYear() })();
-  el.innerHTML = `
-  <div class="fx-panel mail" onclick="FX.bandeja()" role="button" tabindex="0">${IC.mail}<div class="t"><b>${esc(c.club)} · Bandeja de entrada${nl ? ` (${nl})` : ''}</b><small>${esc(String(msg || 'Sin mensajes nuevos').replace(/^[^\wÁÉÍÓÚáéíóúÑñ¡¿]+/, ''))}</small></div><span class="ler"><span class="fx-key">Y</span>Leer</span></div>
-  <button class="fx-panel av" onclick="FX.avanzar()"><div class="hd"><span class="fx-key">A</span><b>Avanzar</b><span>${mesTxt}</span></div>
-   <div class="dias">${D.map(x => `<div class="dia" title="${evT[x.tipo]}${x.par ? ' · ' + esc(x.par.comp || '') : ''}"><b>${DIA[x.d.getDay()]}</b><small>${x.d.getDate()}</small><span class="ev ${x.tipo === 'p' ? 'p' : ''}">${ev[x.tipo]}</span></div>`).join('')}</div></button>
-  ${ojo}
-  <div class="fx-panel red" onclick="go('market')" role="button" tabindex="0"><h2 class="fx-h2">Red mundial de fichajes</h2>
-   <svg class="mapa" viewBox="0 0 200 110" aria-hidden="true">${mapa()}</svg>
-   <div class="cnt"><span><i></i>${nNuevos} Movimientos</span><span><i class="b"></i>${(c.negos || c.offers || []).length || 0} Ofertas</span></div>
-   <div class="lst">${tr.length ? tr.map(t => `<div class="jr"><span class="ph">${figura(t.name || t.player, t.to || c.club)}</span><div><b>${esc(t.name || t.player || '')}</b><small><i></i>${esc(t.pos || '')} ${esc(t.from ? '· ' + t.from : '')}</small></div></div>`).join('')
-     : `<p class="fx-sub" style="max-width:60%">El mercado ${ventana(c) ? 'está abierto' : 'abre en el próximo libro de pases'}. Tus ojeadores siguen a los mejores jugadores de cada liga.</p>`}</div></div>
-  <div class="fx-panel not"><h2 class="fx-h2">Noticias</h2><div style="margin-top:8px">${news.map(n => `<div class="it" onclick="go('news')">${esc(String(n.title || n.tit || '').replace(/^[^\wÁÉÍÓÚáéíóúÑñ¡¿]+/, ''))}</div>`).join('')}</div></div>
-  <div class="fx-panel tab" onclick="MC12.leagueTab('table')" role="button" tabindex="0"><h2 class="fx-h2">Tablas</h2><table class="fx-tbl"><tr><th class="n"></th><th class="c"></th><th>PJ</th><th>PTS</th></tr>${filas}</table><div class="fx-dots"><i class="on"></i><i></i><i></i></div></div>
-  <div class="q">
-   <button class="fx-panel fx-tile" onclick="go('tactics')"><div class="fx-tx"><h2>Tácticas</h2><p>Formación y plan de juego</p></div><div class="fx-art">${ART.pizarra}</div></button>
-   <button class="fx-panel fx-tile" onclick="MC12.leagueTab('calendar')"><div class="fx-tx"><h2>Calendario</h2><p>Partidos y resultados</p></div><div class="fx-art">${ART.calendario}</div></button>
-   <button class="fx-panel fx-tile" onclick="go('board')"><div class="fx-tx"><h2>Finanzas</h2><p>${esc(window.mcMoney ? mcMoney(c.budget) : '$' + c.budget + 'M')} · Directiva ${+c.board || 0}%</p></div><div class="fx-art">${ART.billetes}</div></button>
-   <button class="fx-panel fx-tile" onclick="go('advanced')"><div class="fx-tx"><h2>Academia</h2><p>Juveniles y cantera</p></div><div class="fx-art">${ART.cantera}</div></button>
-  </div>`;
-  el.querySelectorAll('.fx-tile h2').forEach(h => h.classList.add('fx-h2'));
-}
-function diaLargo(d) { try { const s = d.toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); return s.charAt(0).toUpperCase() + s.slice(1) } catch (e) { return '' } }
-/* mapa del mundo simplificado: puntos (sin texto) */
-function mapa() {
-  const R = ['....######.......########...', '..##########....###########.', '..#########....#############', '...#######.....############.', '....####........##########..', '.....###.........######.....', '.....####........####....##.', '......###.........##.....###', '.......##................##.', '.......#....................'];
-  let s = ''; R.forEach((r, y) => [...r].forEach((ch, x) => { if (ch === '#') s += `<circle class="pt" cx="${8 + x * 6.8}" cy="${8 + y * 10}" r="2.2"/>` })); return s }
-function avanzar() { try { if (window.MC12 && MC12.current && !MC12.current()) { toast('No hay partidos pendientes esta temporada'); return } openMatch() } catch (e) { try { openMatch() } catch (e2) { } } }
-function verJugador(n) { try { if (window.mcFichaJugador && mcFichaJugador(n)) return } catch (e) { } go('market') }
+encajar(); window.addEventListener('resize', encajar); window.addEventListener('orientationchange', encajar);
+/* con la página deslizada las barras fijas de arriba toman fondo (quietas arriba de todo son transparentes, como en la guía) */
+{ let t = 0; const f = () => { t = 0; document.documentElement.classList.toggle('en-desliza', window.scrollY > 2) }; window.addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(f) }, { passive: true }) }
 
-/* ---------- enganches ---------- */
+/* ---------- ventana / hoja: #sheet lleva .en-hoja y, como primer hijo, el tirador de la hoja del celular ---------- */
+function hoja() {
+  const s = $('sheet'); if (!s || s.__en) return; s.__en = 1; s.classList.add('en-hoja');
+  const tirador = () => { if (s.firstElementChild && !s.firstElementChild.classList.contains('en-grab')) s.insertAdjacentHTML('afterbegin', '<i class="en-grab" aria-hidden="true"></i>') };
+  new MutationObserver(tirador).observe(s, { childList: true }); tirador();
+}
+
 /* ---------- CSS por área y fondo («Estadio de noche») ----------
    El inicio abre solo con css/fifa.css. Lo de cada área está en css/en/<área>.css y se pide con FX.css('<área>'):
    agrega la hoja una sola vez, con data-tema="fijo" y la misma versión que css/fifa.css, siempre en el mismo orden
@@ -235,21 +259,43 @@ function fondo(nombre) {
   const b = document.body; if (!b) return;
   if (nombre === 'previa' || nombre === 'victoria' || nombre === 'derrota') b.setAttribute('data-en-fondo', nombre); else b.removeAttribute('data-en-fondo');
 }
+/* pantallas sin barra superior ni pestañas: todo lo que se abre sin una carrera (menos el inicio) y, siempre, nueva carrera y
+   cargar partida (son pantallas del inicio; la maqueta dibuja la nueva carrera sin barras) */
+const SIN_BARRA = ['newcareer', 'saves'];
 function despues(id) {
   if (id && id !== 'home') cssCarrera();
   if (id === 'newcareer') css('nuevacarrera');
   if (id !== 'match' && document.body.hasAttribute('data-en-fondo')) fondo();   /* los fondos especiales son del partido: al salir vuelve el general */
   try { if (!hist.length || hist[hist.length - 1] !== id) hist.push(id); if (hist.length > 30) hist.shift() } catch (e) { }
-  document.body.classList.toggle('fx-sinbarra', !CAR() && id !== 'home');
-  try { tabs() } catch (e) { console.warn('FX tabs', e) }
+  document.body.classList.toggle('fx-sinbarra', (!CAR() && id !== 'home') || SIN_BARRA.includes(id));
+  try { tabs(true) } catch (e) { console.warn('FX tabs', e) }
   try { pintarEstado() } catch (e) { }
-  if (id === 'dashboard') try { hub() } catch (e) { console.warn('FX hub', e) }
+  if (id === 'dashboard' && FX.hub) try { FX.hub() } catch (e) { console.warn('FX hub', e) }
 }
+/* revisar(): lo que hay que volver a decorar cuando el juego redibuja algo dentro de main (una vez por cuadro) */
+let pend = 0;
+function revisar() {
+  pend = 0; const P = window.FXP || {};
+  if (P.plantel) try { P.plantel() } catch (e) { console.warn('FX plantel', e) }
+  if (P.previa) try { P.previa() } catch (e) { console.warn('FX previa', e) }
+  try { tabs() } catch (e) { }
+}
+const obs = new MutationObserver(() => { if (!pend) pend = requestAnimationFrame(revisar) });
 const oGo = window.go;
-if (typeof oGo === 'function' && !oGo.__fx) { const w = function (id) { const r = oGo.apply(this, arguments); try { despues(activa() || id) } catch (e) { } return r }; w.__fx = 1; window.go = w }
-if (window.MC12 && MC12.leagueTab && !MC12.leagueTab.__fx) { const o = MC12.leagueTab; MC12.leagueTab = function (t) { MC12._lgTab = t === 'calendar' ? 'cal' : t; const r = o.apply(this, arguments); try { tabs() } catch (e) { } return r }; MC12.leagueTab.__fx = 1 }
+if (typeof oGo === 'function' && !oGo.__fx) { const w = function (id) { if (id !== 'squad') document.body.classList.remove('fx-hoja'); const r = oGo.apply(this, arguments); try { despues(activa() || id) } catch (e) { } try { revisar() } catch (e) { } return r }; w.__fx = 1; window.go = w }
+/* las vistas de adentro de una página (tabla / calendario / copas, plantel / titulares, pestañas del mercado) cambian sin pasar
+   siempre por go(): después de cada una se repintan las pestañas y las sub-pestañas */
+if (window.MC12) ['lg', 'leagueTab', 'sqView', 'k2Tab', 'nego', 'negoTab'].forEach(f => { const o = MC12[f]; if (typeof o !== 'function' || o.__fx) return; const w = function () { const r = o.apply(this, arguments); try { tabs() } catch (e) { } return r }; w.__fx = 1; MC12[f] = w });
+try { if (window.MC12 && MC12.after) MC12.after('applyLanguage', () => { try { tabs() } catch (e) { } }) } catch (e) { }
 
-window.FX = { css, cssCarrera, fondo, IC, ART, camiseta, figura, cara, badge, esc, gemas, nivel, sinLeer, bandeja, leidas, volver, guardar, avanzar, verJugador, hub, tabs, subir, pintarEstado, diaLargo, proximo };
-const listo = () => { ayuda(); try { despues(activa()) } catch (e) { } try { cssReposo() } catch (e) { } };
+const FX = window.FX = { I, IC, ART: {}, foto, fotoUrl, cab, kpi, vert, acostado, encajar, css, cssCarrera, fondo, camiseta, figura, cara, badge, esc, gemas, nivel, sinLeer, bandeja, leidas, volver, guardar, tabs, sub, subir, pintarEstado, revisar };
+window.FXP = window.FXP || {}; window.FXP.vert = vert;
+const listo = () => {
+  ayuda(); hoja();
+  try { despues(activa()) } catch (e) { }
+  const mn = document.querySelector('main'); if (mn) obs.observe(mn, { childList: true, subtree: true });
+  try { revisar() } catch (e) { }
+  try { cssReposo() } catch (e) { }
+};
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(listo, 0)); else setTimeout(listo, 0);
 })();

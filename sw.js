@@ -129,7 +129,6 @@ const CORE=[
   'css/en/federacion.css',
   'js/movimiento.js',
   'js/fifa/fifa.js',
-  'js/fifa/pantallas.js',
   'js/fifa/central.js',
   'js/fifa/plantel.js',
   'js/fifa/partido.js',

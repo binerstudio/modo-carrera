@@ -15,15 +15,18 @@
       comparar-<pantalla>-h|v.jpg (objetivo de diseno/objetivo/ a la izquierda, juego a la derecha); y
       tests/out/noche.json con las medidas y las fallas. El CI las sube a la rama capturas-ci.
    Uso: node tests/noche.mjs [url] [--solo=central,plantel] [--tam=h,v,664,550,acostado] [--sin-resto]
-        [--final=victoria|derrota|empate] [--paralelo=N]
+        [--final=victoria|derrota|empate] [--paralelo=N] [--semilla=N] [--antes="<js>"]
      --solo   solo esas pantallas (crea la carrera si la necesitan); «resto» o «resto-<nombre>» para las del resto.
      --tam    solo esos tamaños.          --sin-resto  sin las pantallas del resto.
      --final  resultado que se busca para la pantalla del final (por defecto victoria, como la objetivo).
+     --semilla  semilla del azar (por defecto 20261208; 0 = azar de verdad).
+     --antes  JS que corre dentro de la página justo antes de medir cada pantalla (para probar que una regla detecta algo).
      --paralelo  cuántos tamaños corren a la vez (por defecto 3).                                                      */
 import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { createHash } from 'node:crypto';
 import { cerrarCapas } from './noche/_ayudas.mjs';
 import inicio from './noche/inicio.mjs';
 import central from './noche/central.mjs';
@@ -71,6 +74,8 @@ const TAMS = flag('tam') ? String(flag('tam')).split(',').map(s => s.trim()).fil
 const SIN_RESTO = !!flag('sin-resto');
 const FINAL = flag('final') && flag('final') !== true ? String(flag('final')) : 'victoria';
 const PARALELO = Math.max(1, +flag('paralelo') || 3);
+const SEMILLA = flag('semilla') == null || flag('semilla') === true ? 20261208 : (+flag('semilla') || 0);
+const ANTES = flag('antes') && flag('antes') !== true ? String(flag('antes')) : '';
 {
   const nombres = FICHAS.map(f => f.nombre).concat('resto', RESTO.map(r => 'resto-' + r.nombre));
   const malas = (SOLO || []).filter(n => !nombres.includes(n)).map(n => '--solo=' + n).concat(TAMS.filter(t => !TAMANOS[t]).map(t => '--tam=' + t), ['victoria', 'derrota', 'empate'].includes(FINAL) ? [] : ['--final=' + FINAL]);
@@ -87,7 +92,7 @@ function plan(tam) {
 /* ---------- navegador ---------- */
 const browser = await chromium.launch();
 const T0 = Date.now();
-const out = { url: URL0, tamanos: {}, pantallas: {}, resto: {}, comparaciones: [], fallas: [] };
+const out = { url: URL0, tamanos: {}, pantallas: {}, resto: {}, comparaciones: [], fallas: [], avisos: [] };
 const AVISOS = '.ctoast,.mcLogroToast,.x-toast,#ndAviso,#ecAviso,.ndAviso,.mdFlash,.toast,#fdAviso,.ztoast';
 const limpiarAvisos = page => page.evaluate(sel => document.querySelectorAll(sel).forEach(x => x.remove()), AVISOS);
 /* espera a que no haya pedidos en curso (fotos y CSS que se cargan al entrar a un área), a las fuentes y a dos cuadros */
@@ -186,7 +191,9 @@ const medir = (page, opc) => page.evaluate(async opc => {
   /* ---- pestañas principales, barra de abajo, sub-pestañas, ayuda ---- */
   const ITEMS = 'button,a,[role="tab"]', SUB = '#enSub,#fxSub,#fxHelp';
   const activo = b => /(^|\s)(on|fx-on|en-on|active|activa)(\s|$)/.test(typeof b.className === 'string' ? b.className : '') || b.getAttribute('aria-selected') === 'true' || !['', 'false'].includes(b.getAttribute('aria-current') || '');
-  const texto = b => { let t = (b.innerText || '').replace(/\s+/g, ' ').trim(); if (!t) t = b.getAttribute('data-fx') || ''; if (!t) for (const ps of ['::after', '::before']) { const q = cs(b, ps).content; if (q && q !== 'none' && q !== 'normal' && /[a-záéíóúñ]/i.test(q)) { t = q.replace(/^["']|["']$/g, ''); break } } return (t || b.getAttribute('aria-label') || '').trim() };
+  /* el nombre que se LEE: si el botón lo dibuja con un pseudo-elemento (la 13.0 pinta data-fx con ::after y deja el texto viejo sin tamaño), ese; si no, su texto */
+  const texto = b => { for (const ps of ['::after', '::before']) { const p = cs(b, ps), q = p.content; if (q && q !== 'none' && q !== 'normal' && p.display !== 'none' && /[a-záéíóúñ]{3}/i.test(q)) return q.replace(/^["']|["']$/g, '').trim() }
+    const t = (b.innerText || '').replace(/\s+/g, ' ').trim(); return (t || b.getAttribute('data-fx') || b.getAttribute('aria-label') || '').trim() };
   const icono = b => [...b.querySelectorAll('svg')].some(s => { const q = R(s); return q.width >= 10 && q.height >= 10 && seVe(s) }) || [b, ...b.querySelectorAll('i,span')].some(x => ['', '::before', '::after'].some(ps => { const q = cs(x, ps); return /svg/.test(q.maskImage || q.webkitMaskImage || '') || /svg/.test(q.backgroundImage || '') }));
   const item = (cont, b) => { const r = R(b), c = cs(b), bg = rgba(c.backgroundColor), col = rgba(c.color);
     let am = esAmarillo(bg) || colores(c.backgroundImage).some(esAmarillo) || ['::before', '::after'].some(ps => { const q = cs(b, ps); return q.content !== 'none' && esAmarillo(rgba(q.backgroundColor)) });
@@ -330,34 +337,44 @@ async function correr(tam) {
   const page = await context.newPage(), st = { pend: 0, errores: [], actual: '(arranque)' };
   page.on('pageerror', e => st.errores.push({ en: st.actual, msg: String(e.message).split('\n')[0].slice(0, 200) })); page.on('dialog', d => d.accept().catch(() => { }));
   const fin = () => { st.pend = Math.max(0, st.pend - 1) }; page.on('request', () => st.pend++); page.on('requestfinished', fin); page.on('requestfailed', fin);
-  await context.route(u => !u.href.startsWith(ORIGEN), r => r.abort());
+  /* red externa bloqueada. Solo para «ligas online por dentro» (resto) hay un Supabase simulado, el de tests/ligas-simulado.mjs,
+     que contesta únicamente mientras esa pantalla está abierta (online.activo): el resto del recorrido va sin sesión y sin red */
+  let online = null;
+  if (pl.some(f => f.online)) { const sim = await import('./ligas-simulado.mjs'), S = sim.crearServidor(), u = S.usuario('Capitan10', 'capitan@prueba.test', 'clave123');
+    online = { email: u.email, clave: u.pass, activo: false, S, SUPA: sim.SUPA }; await context.routeWebSocket(/realtime\/v1\/websocket/, ws => { if (online.activo) S.websocket(ws); else ws.close() }) }
+  await context.route(u => !u.href.startsWith(ORIGEN), r => online && online.activo && r.request().url().startsWith(online.SUPA) ? online.S.manejar(r) : r.abort());
   /* movimiento, sorteo, video y conferencia apagados; azar con semilla fija (los datos de ejemplo salen parecidos en cada corrida) */
-  await page.addInitScript(() => {
+  await page.addInitScript(semilla => {
     window.MC_MOV_OFF = 1; window.MC_SORTEO_MS = 0; window.MC_VIDEO_MS = 0; window.MC_PRENSA_OFF = 1;
-    let s = 20261208 >>> 0; Math.random = function () { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296 };
+    if (semilla) { let s = semilla >>> 0; Math.random = function () { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296 } }
     try { performance.setResourceTimingBufferSize(3000) } catch (e) { }
     try { if (!sessionStorage.getItem('noche_ini')) { sessionStorage.setItem('noche_ini', '1'); localStorage.clear() } } catch (e) { }
-  });
+  }, SEMILLA);
   await page.goto(URL0, { waitUntil: 'load' });
   await page.waitForFunction(() => typeof go === 'function' && !document.documentElement.classList.contains('mc-cargando'), null, { timeout: 20000 }).catch(() => { });
   /* los avisos sueltos (logros, guardado, novedades) aparecen cuando quieren: se sacan antes de medir y de capturar, y además quedan ocultos */
   await page.addStyleTag({ content: `${AVISOS}{display:none!important}` }).then(h => h.evaluate(e => e.setAttribute('data-tema', 'fijo'))).catch(() => { });
   await page.waitForTimeout(600); await quieto(page, st);
-  const ctx = { tam, ancho: T.ancho, alto: T.alto, vertical: T.ancho <= 600, acostado: T.ancho > 600 && T.alto < 620, horizontal: T.ancho > 600 && T.alto >= 620, url: URL0, final: FINAL, memo: {},
-    esperar: ms => page.waitForTimeout(ms), quieto: () => quieto(page, st), limpiar: () => limpiarAvisos(page) };
+  const ctx = { tam, ancho: T.ancho, alto: T.alto, vertical: T.ancho <= 600, acostado: T.ancho > 600 && T.alto < 620, horizontal: T.ancho > 600 && T.alto >= 620, url: URL0, final: FINAL, memo: {}, online,
+    esperar: ms => page.waitForTimeout(ms), quieto: () => quieto(page, st), limpiar: () => limpiarAvisos(page),
+    /* algo para contar que no es una falla de diseño (por ejemplo: los datos de ejemplo no salieron como los de la maqueta) */
+    avisar: t => out.avisos.push({ pantalla: st.actual, tam, aviso: String(t) }) };
   const info = out.tamanos[tam] = { ancho: T.ancho, alto: T.alto, pantallas: 0 };
-  let hayCarrera = false;
+  let hayCarrera = false; const vistas = new Map();
   for (const f of pl) {
     const esResto = RESTO.includes(f), clave = (esResto ? 'resto-' : '') + f.nombre, reg = { fallas: [] }, t1 = Date.now(), foto = join(DIR, `${clave}-${tam}.jpg`);
     st.actual = clave;
     try {
       if (f.necesita === 'carrera' && !hayCarrera) { info.carrera = await crearCarrera(page); hayCarrera = true; await limpiarAvisos(page) }
       await f.pasos(page, ctx);
+      if (ANTES) await page.evaluate(ANTES);
       await quieto(page, st); await limpiarAvisos(page);
       const m = await medir(page, { vertical: ctx.vertical });
       aplicarReglas(m, ctx, f, reg);
       reg.medidas = { pagina: m.pagina, altoPagina: m.altoPagina, fondos: [...new Set(m.fondos.flatMap(x => x.fotos))], arriba: m.arriba && { quien: m.arriba.quien, items: m.arriba.items.map(i => i.t + (i.activa ? '*' : '')) }, abajo: m.abajo && { quien: m.abajo.quien, items: m.abajo.items.map(i => i.t + (i.activa ? '*' : '')), alto: m.abajo.alto }, sub: m.sub, ayuda: m.ayuda.seVe ? m.ayuda.textos : null, mosaicos: m.mosaicos.length, clasesHtml: m.clasesHtml };
-      await limpiarAvisos(page); await page.screenshot({ path: foto, type: 'jpeg', quality: 85 });
+      await limpiarAvisos(page); const bytes = await page.screenshot({ path: foto, type: 'jpeg', quality: 85 });
+      /* dos pantallas distintas no pueden dar la misma imagen: si pasa, quedó una capa encima o no se llegó a la pantalla */
+      const huella = createHash('sha1').update(bytes).digest('hex'), igual = vistas.get(huella); if (igual) reg.fallas.push(`capturaRepetida: la captura es idéntica a la de «${igual}» (¿quedó una capa encima o no se llegó a la pantalla?)`); else vistas.set(huella, clave);
       if ((tam === '664' || tam === '550') && f.bloques && f.bloques.length) { const b = await nadaSeAchica(page, ctx, f, st); reg.fallas.push(...b.fallas); reg.medidas.bloques = b.medidas }
       if (f.revisar) (await f.revisar(page, ctx) || []).forEach(x => reg.fallas.push(String(x)));
     } catch (e) {
@@ -365,7 +382,9 @@ async function correr(tam) {
       if (!existsSync(foto)) try { await page.screenshot({ path: foto, type: 'jpeg', quality: 85 }) } catch (e2) { }
       try { await cerrarCapas(page) } catch (e2) { }
     }
-    try { if (f.salir) await f.salir(page, ctx) } catch (e) { reg.fallas.push('salir: ' + String(e && e.message || e).split('\n')[0].slice(0, 160)); try { await cerrarCapas(page) } catch (e2) { } }
+    try { if (f.salir) await f.salir(page, ctx) } catch (e) { reg.fallas.push('salir: ' + String(e && e.message || e).split('\n')[0].slice(0, 160)) }
+    /* por las dudas: nada de esta pantalla queda encima de la siguiente (capas a pantalla completa, hojas, ventana) */
+    if (!PARTIDO.includes(f.nombre) || f.nombre === 'final') try { await cerrarCapas(page) } catch (e) { }
     const ej = st.errores.filter(x => x.en === clave); if (ej.length) reg.fallas.push(`erroresJS: ${ej.length} errores de JS (${lista([...new Set(ej.map(x => x.msg))], 2)})`);
     reg.ms = Date.now() - t1; info.pantallas++;
     ((esResto ? out.resto : out.pantallas)[f.nombre] = (esResto ? out.resto : out.pantallas)[f.nombre] || {})[tam] = reg;
@@ -424,5 +443,6 @@ else {
   if (comunes.length) { console.log('EN VARIAS PANTALLAS'); for (const [falla, q] of comunes) console.log(`  [${enOrden(q.tams)}] ${falla}\n      en ${q.pantallas.size}: ${[...q.pantallas].join(', ')}`) }
   for (const [p, fs] of porPantalla) { console.log(p); for (const [falla, tams] of fs) console.log(`  [${enOrden(tams)}] ${falla}`) }
 }
+if (out.avisos.length) { console.log('AVISOS (no cuentan como falla)'); const av = new Map(); for (const x of out.avisos) av.set(x.pantalla + ': ' + x.aviso, (av.get(x.pantalla + ': ' + x.aviso) || []).concat(x.tam)); for (const [t, tams] of av) console.log(`  [${enOrden(tams)}] ${t}`) }
 console.log(`capturas y comparaciones en tests/out/noche/ · detalle en tests/out/noche.json`);
 process.exit(out.fallas.length ? 1 : 0);

@@ -105,7 +105,7 @@ html.mc-claro #news .ndPost{background:rgba(255,255,255,.96)}
 #news .ndPost .ndRed{margin-left:auto;color:var(--fx-w)}
 #news .ndFc .ndSig{position:absolute;right:-12px;top:45%;width:34px;height:34px;border-radius:50%;border:1px solid var(--fx-line2);background:rgba(14,19,17,.9);color:var(--fx-w);font:700 22px/1 var(--fx-f);cursor:pointer;z-index:2}
 #news .ndFc .fx-dots{position:static;justify-content:center;margin-top:10px}
-@media (max-width:760px),(orientation:portrait) and (max-width:900px){
+@media(max-width:600px){
  body.fx #news .ndPortal.ndFc{grid-template-columns:minmax(0,1fr)}
  #news .ndFc .ndDer{order:-1}
  #news .ndFc .ndIzq{display:contents}

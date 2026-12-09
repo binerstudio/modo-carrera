@@ -228,7 +228,7 @@ body.fx #match>#fxPrev{display:flex!important}
 .fx-kitbox{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px;background:rgba(245,245,240,.06);border-radius:var(--fx-r)}
 .fx-kitbox svg{width:110px;height:110px}.fx-kitbox b{font:700 16px/1 var(--fx-f);text-transform:uppercase}.fx-kitbox small{font:500 13px var(--fx-f);color:var(--fx-tx2)}
 .fx-ests{display:flex;flex-direction:column}.fx-ests div{padding:9px 0;border-top:1px solid var(--fx-line);font:500 16px/1.2 var(--fx-f)}
-@media (max-width:760px),(orientation:portrait) and (max-width:900px){
+@media(max-width:600px){
  #fxPrev{margin:0 -14px 12px}
  #fxPrev .bar .t{font-size:15px;padding:0 10px}
  #fxPrev .esc{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;align-items:center}
@@ -248,4 +248,4 @@ body.fx #match>#fxPrev{display:flex!important}
  #fxPrev .alis{grid-template-columns:1fr 1fr}
 }
 #fxPrev .vs .cp{text-align:center;padding:0 12px;max-width:100%;box-sizing:border-box}
-@media (max-width:760px),(orientation:portrait) and (max-width:900px){#fxPrev .vs .cp{font-size:16px;line-height:1.15}}
+@media(max-width:600px){#fxPrev .vs .cp{font-size:16px;line-height:1.15}}

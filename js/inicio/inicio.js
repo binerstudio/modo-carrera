@@ -79,8 +79,8 @@ const TILE = { carrera: 'Carrera', torneos: 'Torneos', online: 'Online', federac
    El mosaico del modo elegido es la portada (.hero): título, una línea y CARGAR PARTIDA / NUEVA PARTIDA de ese modo. */
 const KT = 'mc_inicio_tab';
 let tab = (() => { try { return localStorage.getItem(KT) || 'inicio' } catch (e) { return 'inicio' } })();
-const TABS = [['inicio', 'Inicio'], ['jugar', 'Jugar'], ['online', 'Online'], ['federacion', 'Federación'], ['personalizar', 'Personalizar']];
-const FXo = () => window.FX || { ART: {}, camiseta: () => '', figura: () => '', IC: {} };
+const TABS = [['inicio', 'Inicio', 'home'], ['jugar', 'Jugar', 'play'], ['online', 'Online', 'globe'], ['federacion', 'Federación', 'bank'], ['personalizar', 'Personalizar', 'brush']];
+const FXo = () => window.FX || { ART: {}, camiseta: () => '', figura: () => '', IC: {}, I: () => '' };
 function racha(c) { try { return (window.MC12 && MC12.userFixtures ? MC12.userFixtures() : []).filter(f => f.played).slice(-5).map(f => f.res) } catch (e) { return [] } }
 function proximo(c) { try { const cur = window.MC12 && MC12.current ? MC12.current() : null; if (!cur || !cur.home) return null; return cur } catch (e) { return null } }
 const DOTS = (n, on) => `<span class="fx-dots">${Array.from({ length: n }, (_, i) => `<i class="${i === (on || 0) ? 'on' : ''}"></i>`).join('')}</span>`;
@@ -96,6 +96,8 @@ function build() {
   const s = $('home'); if (!s) return; const old = $('m12H'); if (old) old.remove();
   let box = $('miH'); if (!box) { box = document.createElement('div'); box.id = 'miH'; s.insertBefore(box, s.firstChild) }
   const c = CAR(), ses = window.MCNube && MCNube.sesion(), F = FXo(), A = F.ART || {};
+  /* las pestañas (arriba en horizontal, barra fija de abajo en vertical) son siempre el mismo nodo: así el marcador se desliza */
+  const pest = box.querySelector('.fx-tabs');
   const logo = lg => { const lo = (window.MC_LOGOS_TOP || {})[lg]; return lo ? `<img src="assets/ligas/${lo}.webp" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'sinlogo',textContent:'${esc(lg.slice(0, 3).toUpperCase())}'}))">` : `<span class="sinlogo">${esc(lg.slice(0, 3).toUpperCase())}</span>` };
   let nt = 0; try { nt = window.MCTitulos ? MCTitulos.total() : 0 } catch (e) { nt = 0 }
   const nv = F.nivel ? F.nivel() : { n: 1, g: 0, t: 1 }, gm = F.gemas ? F.gemas() : 0, nl = F.sinLeer ? F.sinLeer() : 0;
@@ -126,17 +128,20 @@ function build() {
   <div class="top">
    <a class="logo mc-mk" onclick="go('home')" aria-label="Modo Carrera">${window.MCMarca ? MCMarca.simbolo({ px: 30 }) : ''}${window.MCMarca ? MCMarca.nombre({ alto: 15 }) : '<b>Modo Carrera</b>'}</a>
    <div class="st">
-    <button class="gm" onclick="window.MCGemas?MCGemas.abrir():0" aria-label="Gemas" title="Gemas">${(F.IC || {}).gema || ''}<span>${gm}</span></button>
-    <div class="nv" title="Nivel: logros obtenidos"><b>${nv.n}</b><span>${nv.g}/${nv.t} LOGROS<i><em style="width:${Math.round(nv.g / nv.t * 100)}%"></em></i></span></div>
-    <button class="nt" onclick="FX.bandeja()" aria-label="Notificaciones" title="Notificaciones">${(F.IC || {}).campana || ''}${nl ? `<span class="fx-glob">${nl}</span>` : ''}</button>
-    <button class="usr${ses ? ' on' : ''}" onclick="MCInicio.cuenta()" aria-label="Cuenta" title="Cuenta">${IL.persona}</button>
-    <button class="cfg" onclick="MCInicio.ajustes()" aria-label="Ajustes" title="Ajustes">${IL.ajustes}</button>
+    <button class="gm" onclick="window.MCGemas?MCGemas.abrir():0" aria-label="Gemas" title="Gemas">${F.I('gem')}<span>${gm}</span></button>
+    <div class="nv" title="Nivel: logros obtenidos"><b>${nv.n}</b><span>${nv.g}/${nv.t} logros<i><em style="width:${Math.round(nv.g / nv.t * 100)}%"></em></i></span></div>
+    <button class="nt" onclick="FX.bandeja()" aria-label="Notificaciones" title="Notificaciones">${F.I('bell')}${nl ? `<span class="fx-glob">${nl}</span>` : ''}</button>
+    <button class="usr${ses ? ' on' : ''}" onclick="MCInicio.cuenta()" aria-label="Cuenta" title="Cuenta">${F.I('user') || IL.persona}</button>
+    <button class="cfg" onclick="MCInicio.ajustes()" aria-label="Ajustes" title="Ajustes">${F.I('gear') || IL.ajustes}</button>
     ${c ? `<button class="esc" onclick="go('dashboard')" aria-label="${esc(c.club)}" title="${esc(c.club)}">${badge(c.club, 24)}</button>` : `<button class="esc vacio" onclick="go('newcareer')" aria-label="Elegí tu club" title="Elegí tu club"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/></svg></button>`}
    </div>
   </div>
-  <div class="hd2"><div class="fx-tabs" role="tablist">${TABS.map(([k, l]) => `<button role="tab" class="${k === tab ? 'on' : ''}" aria-selected="${k === tab}" onclick="MCInicio.tab('${k}')">${l}</button>`).join('')}</div></div>
+  <div class="hd2"><div class="fx-tabs" role="tablist">${TABS.map(([k, l, ic]) => `<button role="tab" data-k="${k}" class="${k === tab ? 'on' : ''}" aria-selected="${k === tab}" onclick="MCInicio.tab('${k}')">${F.I(ic)}<span>${l}</span></button>`).join('')}</div></div>
   ${cuerpo}
   </div>`;
+  const nuevas = box.querySelector('.fx-tabs');
+  if (pest && nuevas) { pest.querySelectorAll('button').forEach(b => { const on = b.dataset.k === tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on) }); nuevas.replaceWith(pest) }
+  try { if (window.MCMov && MCMov.marcador) MCMov.marcador(pest || nuevas) } catch (e) { }
 }
 const badge = (n, z) => { try { return window.clubBadge ? clubBadge(n, z) : '' } catch (e) { return '' } };
 

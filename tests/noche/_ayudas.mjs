@@ -11,7 +11,8 @@
        fondo: 'general' | 'previa' | 'victoria' | 'derrota' | (ctx) => uno de esos
        sinReglas: { nombreDeRegla: 'motivo' }   regla general que no corresponde a esta pantalla (queda anotado en noche.json) }
    ctx = { tam: 'h' | 'v' | '664' | '550' | 'acostado', ancho, alto, vertical, acostado, horizontal,
-           esperar(ms), quieto(), limpiar(), memo: {} (compartido entre fichas del mismo tamaño) }                     */
+           esperar(ms), quieto(), limpiar(), avisar(texto) (algo para contar que NO es una falla de diseño),
+           memo: {} (compartido entre fichas del mismo tamaño) }                     */
 
 export const AMARILLO = 'rgb(242, 194, 48)';
 

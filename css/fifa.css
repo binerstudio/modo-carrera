@@ -44,11 +44,11 @@ html.mc-claro{
  --en-v:16 24 20;--en-k:255 255 255;--en-kb:248 250 248;--en-kv:255 255 255;--en-sombra:0 2px 10px rgba(16,24,20,.1);
  --fx-g3:#DDE5E0;--fx-pan-h:#fff;--fx-line2:rgba(16,24,20,.22);
  --eb-bg:transparent;--eb-s1:var(--en-pan);--eb-s2:var(--en-pan2);--eb-line:var(--en-line);--eb-tx:var(--en-w);--eb-tx2:var(--en-tx2)}
-/* medidas (no cambian con el modo). --en-alto / --en-arriba / --en-abajo: alto de la ventana y lo que ocupan las barras
-   (con padding de main); las redefine el armazón (inicio, pantallas sin barras, celular acostado) */
-:root{--en-r:3px;--en-gap:8px;--en-alto:100vh;
- --en-arriba:calc(var(--fx-top) + var(--fx-tabs) + 10px + env(safe-area-inset-top));--en-abajo:calc(var(--fx-help) + 18px + env(safe-area-inset-bottom));
- --fx-r:3px;--fx-gap:var(--en-gap);--fx-f:'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif;--fx-top:56px;--fx-tabs:46px;--fx-help:40px;--eb-r:3px}
+/* medidas (no cambian con el modo). --en-alto: alto de la ventana. --en-arriba / --en-abajo: lo que ocupan las barras fijas
+   de arriba y de abajo (son el padding de main); las define el armazón según el caso (sección 5) */
+:root{--en-r:3px;--en-gap:8px;--en-alto:100vh;--en-top:58px;--en-tabs:35px;--en-help:40px;--en-nav:62px;--en-px:44px;--en-z:1;
+ --en-arriba:calc(var(--en-top) + var(--en-tabs) + var(--en-gap) + env(safe-area-inset-top));--en-abajo:calc(var(--en-help) + env(safe-area-inset-bottom));
+ --fx-r:3px;--fx-gap:var(--en-gap);--fx-f:'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif;--fx-top:var(--en-top);--fx-tabs:calc(var(--en-tabs) + var(--en-gap));--fx-help:var(--en-help);--eb-r:3px}
 @supports (height:100dvh){:root{--en-alto:100dvh}}
 
 /* ---------- 2. FONDO: foto fija (ya viene desenfocada y oscurecida) + viñeta ---------- */
@@ -71,6 +71,11 @@ body.fx,body.fx main,body.fx .page{font-family:var(--fx-f)}
 /* .en-main: la columna de cada pantalla nueva. En la app el documento es el que desliza (no hay contenedor con
    desplazamiento interno): llena la ventana y, si el contenido es más alto, crece */
 .en-main{display:flex;flex-direction:column;gap:var(--en-gap);min-height:calc(var(--en-alto) - var(--en-arriba) - var(--en-abajo))}
+/* una raíz en-r puesta como hija directa de una .page se ve aunque el CSS de la 12.x oculte «todo lo que no sea su
+   contenedor» (body.m12-on #dashboard>*:not(#m12Club){display:none!important} y parecidas). Para ocultarla: atributo hidden */
+body.fx .page>.en-r:not(#_#_#_){display:block!important}
+body.fx .page>.en-r.en-main:not(#_#_#_){display:flex!important}
+body.fx .page>.en-r[hidden]:not(#_#_#_){display:none!important}
 
 /* ---------- 3. COMPONENTES COMUNES «en-» e INICIO (portados de la maqueta) ---------- */
 /* >>> PORTADO:INICIO (generado por herramientas/repartir.mjs a partir de diseno/maqueta.css; no editar a mano: los ajustes van DESPUÉS de PORTADO:FIN) */
@@ -384,7 +389,6 @@ html.mc-claro :is(.en-noche,.en-tile,.en-sh,.en-hero1,.en-prox,.en-sq,.en-seg,.e
 .fx-btn:hover{background:rgba(245,245,240,.12)}
 .fx-btn.pri{background:var(--fx-y);border-color:var(--fx-y);color:var(--fx-yt)}
 .fx-btn svg{width:18px;height:18px}
-.fx-key{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--fx-w);color:var(--fx-g2);font:700 12px/1 var(--fx-f);flex:none}
 .fx-tbl{width:100%;border-collapse:collapse;font:500 14px/1 var(--fx-f);color:var(--fx-w)}
 .fx-tbl th{font:600 12px/1 var(--fx-f);letter-spacing:.05em;color:var(--fx-tx2);text-align:right;padding:6px 8px;text-transform:uppercase}
 .fx-tbl td{padding:0 8px;height:31px;text-align:right;border-top:1px solid var(--fx-line)}
@@ -393,92 +397,12 @@ html.mc-claro :is(.en-noche,.en-tile,.en-sh,.en-hero1,.en-prox,.en-sq,.en-seg,.e
 .fx-tbl tr.yo td{background:rgba(245,245,240,.16);font-weight:700}
 .fx-tbl .cl{display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
 .fx-tbl .cl>span:first-child,.fx-tbl .cl .badge-wrap{flex:none}
-/* carta de jugador */
-.fx-card{position:relative;display:flex;flex-direction:column;align-items:center;width:64px;cursor:pointer;font-family:var(--fx-f);color:var(--fx-w);background:linear-gradient(180deg,rgba(245,245,240,.16),rgba(245,245,240,.05));border:1px solid var(--fx-line2);border-radius:var(--fx-r);padding:3px 3px 4px}
-.fx-card .ph{width:46px;height:46px;display:grid;place-items:center;overflow:hidden}
-.fx-card .ph img{width:100%;height:100%;object-fit:cover}
-.fx-card .ph svg{width:40px;height:40px}
-.fx-card .ov{position:absolute;top:2px;right:3px;font:700 14px/1 var(--fx-f);color:var(--fx-w)}
-.fx-card .po{position:absolute;top:2px;left:3px;font:600 9px/1 var(--fx-f);color:var(--fx-tx2)}
-.fx-card .nm{width:100%;margin-top:2px;font:700 10.5px/1.1 var(--fx-f);text-transform:uppercase;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fx-card .br{width:86%;height:3px;margin-top:3px;border-radius:2px;background:rgba(245,245,240,.15);overflow:hidden}
-.fx-card .br i{display:block;height:100%;background:var(--fx-ok)}
-.fx-card .br i.m{background:var(--fx-mid)}.fx-card .br i.b{background:var(--fx-red)}
-.fx-card.on{box-shadow:0 0 0 2px var(--fx-y);background:linear-gradient(180deg,rgba(242,194,48,.32),rgba(242,194,48,.08))}
-.fx-card .inj{position:absolute;top:16px;right:2px;width:12px;height:12px;border-radius:50%;background:var(--fx-red);color:#fff;font:700 9px/12px var(--fx-f);text-align:center}
+
 .fx-stars{color:var(--fx-y);letter-spacing:1px;font-size:13px}
 .fx-stars .o{color:var(--fx-tx3)}
 
-/* ---------- barra superior (estado) y pestañas de la carrera ---------- */
-body.fx>header{position:fixed!important;top:0;left:0;right:0;z-index:40;height:calc(var(--fx-top) + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left))!important;margin:0!important;display:flex!important;align-items:center;gap:8px;background:linear-gradient(180deg,rgba(5,8,7,.82),rgba(5,8,7,.35))!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;max-width:none!important;width:auto!important;transform:none!important}
-body.fx>header{flex-wrap:nowrap!important;overflow:hidden}
-body.fx>header>*{position:static!important;transform:none!important;top:auto!important;left:auto!important;inset:auto!important}
-body.fx>header .m12-logo{margin-right:auto!important;order:-5;display:inline-flex!important;flex:0 0 auto!important;width:auto!important;height:auto!important}
-body.fx>header #fxNot{position:relative!important}
-body.fx>header .x-chip,body.fx>header .m12-season,body.fx>header .x-gear,body.fx>header .mdGem{height:34px!important;min-height:0!important;border-radius:var(--fx-r)!important;background:var(--fx-pan)!important;border:1px solid var(--fx-line)!important;box-shadow:none!important;color:var(--fx-w)!important;font:600 14px/1 var(--fx-f)!important;padding:0 10px!important;display:flex!important;align-items:center;gap:6px;margin:0!important;flex:none}
-body.fx>header .x-chip.x-club{order:5;padding:0 10px 0 4px!important;max-width:230px}
-body.fx>header .x-chip.x-club b{font:700 14px/1 var(--fx-f)!important;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-body.fx>header .x-chip.x-club small{font:500 11px/1.2 var(--fx-f)!important;color:var(--fx-tx2)!important}
-body.fx>header .x-chip.x-club .av{width:28px!important;height:28px!important;flex:none}
-body.fx>header .x-xp{display:none!important}
-body.fx>header .x-gem#xRep{display:none!important}
-body.fx>header .x-gear{width:34px;padding:0!important;justify-content:center}
-body.fx>header .m12-season span{white-space:nowrap}
-body.fx>header svg{width:18px;height:18px}
-body.fx>header #fxNot{order:4}
-body.fx main{padding-top:calc(var(--fx-top) + var(--fx-tabs) + 10px + env(safe-area-inset-top))!important;padding-bottom:calc(var(--fx-help) + 18px + env(safe-area-inset-bottom))!important;margin-left:auto!important;margin-right:auto!important;max-width:1240px!important;padding-left:max(14px,env(safe-area-inset-left))!important;padding-right:max(14px,env(safe-area-inset-right))!important;width:100%!important}
-body.fx{padding:0!important}
-/* nav.nav = pestañas de la carrera: CENTRAL / PLANTEL / FICHAJES / OFICINA / TEMPORADA */
-body.fx nav.nav{position:fixed!important;top:calc(var(--fx-top) + env(safe-area-inset-top))!important;left:0!important;right:0!important;bottom:auto!important;width:auto!important;max-width:none!important;height:var(--fx-tabs)!important;transform:none!important;z-index:39;display:flex!important;flex-direction:row!important;align-items:center;justify-content:center;gap:6px;padding:0 max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left))!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-body.fx nav.nav::-webkit-scrollbar{display:none}
-body.fx nav.nav:before{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:4px;width:min(1210px,calc(100% - 28px));height:1px;background:var(--fx-line2)}
-body.fx nav.nav>*{display:none!important}
-body.fx nav.nav>[data-go=dashboard],body.fx nav.nav>[data-go=squad],body.fx nav.nav>[data-go=market],body.fx nav.nav>[data-go=board],body.fx nav.nav>[data-go=m12cal]{display:flex!important;flex:none!important;width:auto!important;height:34px!important;margin:0!important;padding:0 24px!important;align-items:center;justify-content:center;border:0!important;border-radius:var(--fx-r)!important;background:transparent!important;box-shadow:none!important;font-size:0!important;color:var(--fx-w)!important;cursor:pointer;font-style:normal!important}
-body.fx nav.nav>[data-go]>i,body.fx nav.nav>[data-go]:before{display:none!important}
-body.fx nav.nav>[data-go]:after{content:attr(data-fx);position:static!important;display:block!important;width:auto!important;height:auto!important;background:none!important;box-shadow:none!important;font:600 18px/1 var(--fx-f);letter-spacing:.02em;text-transform:uppercase;color:inherit}
-body.fx nav.nav>[data-go=dashboard]{order:1!important}body.fx nav.nav>[data-go=squad]{order:2!important}body.fx nav.nav>[data-go=market]{order:3!important}body.fx nav.nav>[data-go=board]{order:4!important}body.fx nav.nav>[data-go=m12cal]{order:5!important}
-body.fx nav.nav>[data-go]:hover{background:rgba(245,245,240,.08)!important}
-body.fx nav.nav>[data-go].fx-on{background:var(--fx-y)!important;color:var(--fx-yt)!important}
-body.fx nav.nav>[data-go].active:not(.fx-on){color:var(--fx-w)!important;background:transparent!important}
-body.fx nav.nav .fx-bd{display:none}
-body.fx.home-mode>header,body.fx.home-mode nav.nav,body.fx.fx-sinbarra>header,body.fx.fx-sinbarra nav.nav{display:none!important}
-body.fx.home-mode main,body.fx.fx-sinbarra main{padding-top:0!important}
-/* sub-secciones de cada pestaña (una fila corta debajo, solo texto) */
-#fxSub{display:flex;gap:4px;margin:0 0 var(--fx-gap);overflow-x:auto;scrollbar-width:none}
-#fxSub::-webkit-scrollbar{display:none}
-#fxSub button{flex:none;height:30px;padding:0 14px;border:1px solid var(--fx-line);border-radius:var(--fx-r);background:var(--fx-pan);color:var(--fx-tx2);font:600 14px/1 var(--fx-f);text-transform:uppercase;letter-spacing:.03em;cursor:pointer}
-#fxSub button.on{color:var(--fx-yt);background:var(--fx-y);border-color:var(--fx-y)}
-
-/* ---------- barra inferior de ayuda ---------- */
-#fxHelp{position:fixed;left:0;right:0;bottom:0;z-index:38;height:calc(var(--fx-help) + env(safe-area-inset-bottom));padding:0 max(14px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(14px,env(safe-area-inset-left));display:flex;align-items:center;gap:22px;background:linear-gradient(0deg,rgba(5,8,7,.85),rgba(5,8,7,.25));font-family:var(--fx-f)}
-#fxHelp .in{width:100%;max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:24px}
-#fxHelp button{display:flex;align-items:center;gap:8px;border:0;background:none;color:var(--fx-w);font:500 16px/1 var(--fx-f);padding:4px 0;cursor:pointer}
-#fxHelp button:hover{color:#fff}
-#fxHelp .sp{flex:1}
-#fxHelp .vr{font:500 12px/1 var(--fx-f);color:var(--fx-tx3)}
-html.mc-claro #fxHelp{background:linear-gradient(0deg,rgba(232,240,235,.95),rgba(232,240,235,.4))}
-html.mc-claro body.fx>header{background:linear-gradient(180deg,rgba(232,240,235,.95),rgba(232,240,235,.5))!important}
-body.match-mode #fxHelp,body.fx-sinayuda #fxHelp{display:none}
-
 /* ---------- INICIO ---------- */
-#miH{min-height:100vh;padding:0 0 calc(var(--fx-help) + 18px + env(safe-area-inset-bottom))!important;font-family:var(--fx-f)!important;color:var(--fx-w)!important}
-#miH .w{max-width:1240px!important;margin:0 auto;padding:0 max(14px,env(safe-area-inset-left))!important}
-#miH .top{display:flex;align-items:center;gap:8px;height:calc(var(--fx-top) + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
-#miH .top .logo{margin-right:auto;display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:var(--fx-w)}
-#miH .st{display:flex;align-items:center;gap:6px}
-#miH .st>*{height:34px;border-radius:var(--fx-r);background:var(--fx-pan);border:1px solid var(--fx-line);color:var(--fx-w);display:flex;align-items:center;gap:6px;padding:0 10px;font:600 14px/1 var(--fx-f);position:relative}
-#miH .st>button{cursor:pointer;width:auto}
-#miH .st svg{width:18px;height:18px}
-#miH .st .usr,#miH .st .cfg{width:34px!important;height:34px!important;padding:0!important;justify-content:center;border-radius:var(--fx-r)!important}
-#miH .st .usr.on:after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--fx-ok);right:3px;bottom:3px;border:0}
-#miH .st .nv{padding:0;overflow:hidden;gap:0}
-#miH .st .nv b{display:grid;place-items:center;height:100%;padding:0 9px;background:var(--fx-y);color:var(--fx-yt);font:700 14px/1 var(--fx-f)}
-#miH .st .nv span{padding:0 10px;display:flex;flex-direction:column;gap:3px;font:600 12px/1 var(--fx-f);color:var(--fx-tx2)}
-#miH .st .nv span i{display:block;width:90px;height:3px;background:rgba(245,245,240,.15);border-radius:2px;overflow:hidden}
-#miH .st .nv span i em{display:block;height:100%;background:var(--fx-w)}
-.fx-glob{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--fx-red);color:#fff;font:700 10.5px/17px var(--fx-f);text-align:center}
-#miH .hd2{display:flex;align-items:center;margin:4px 0 10px;border-bottom:1px solid var(--fx-line2);padding-bottom:6px}
-#miH .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(150px,calc((100vh - var(--fx-top) - 130px - var(--fx-help)) / 3));gap:var(--fx-gap)}
+#miH .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(150px,calc((var(--en-alto) - var(--en-arriba) - var(--en-abajo) - 2 * var(--en-gap)) / 3));gap:var(--fx-gap)}
 #miH .grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
 #miH .fx-tile{height:100%;min-height:0;border-radius:var(--fx-r);display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;text-align:left!important;gap:0!important;padding:16px 18px!important}
 #miH .fx-tile h1,#miH .fx-tile h2{margin:0;font:700 clamp(22px,2.4vw,32px)/1 var(--fx-f);text-transform:uppercase;letter-spacing:.005em;color:var(--fx-w)}
@@ -537,26 +461,11 @@ html.mc-claro body.fx .ebHd{background:rgba(250,252,250,.94)!important}
 body.fx .ebHd h1{text-transform:uppercase;font:700 20px/1 var(--fx-f)!important}
 body.fx .ebHd .bk{border-radius:var(--fx-r)!important}
 
-/* ---------- vertical (celular parado) ---------- */
-@media (max-width:760px),(orientation:portrait) and (max-width:900px){
- :root{--fx-top:52px;--fx-tabs:44px;--fx-help:40px}
- body.fx>header{gap:6px}
- body.fx>header .m12-logo .mc-nom{display:none!important}
- body.fx>header .m12-season{display:none!important}
- body.fx>header .x-chip.x-club{max-width:150px}
- body.fx>header .x-chip.x-club small{display:none}
- body.fx>header .x-coin{display:none!important}
- body.fx>header .x-chip.x-club b{max-width:90px}
+/* ---------- vertical (celular parado): lo del inicio 13.0 que todavía no se rehízo ---------- */
+@media(max-width:600px){
  #miH .bts{flex-wrap:wrap;position:relative;z-index:1}
  #miH .bts .b1,#miH .bts .b2{height:44px;padding:0 11px;font-size:13px;gap:5px;flex:1 1 0;justify-content:center;max-width:170px}
  #miH .grid>.fx-tile.hero .fx-art{opacity:.35}
- body.fx nav.nav{justify-content:flex-start}
- body.fx nav.nav>[data-go=dashboard],body.fx nav.nav>[data-go=squad],body.fx nav.nav>[data-go=market],body.fx nav.nav>[data-go=board],body.fx nav.nav>[data-go=m12cal]{padding:0 14px!important}
- body.fx nav.nav>[data-go]:after{font-size:16px}
- #miH .top .logo .mc-nom{display:block}#miH .top .logo .mc-nom svg{height:11px!important;width:auto!important}#miH .top .logo{gap:5px}
- #miH .st .nv span{display:none}
- #miH .st .gm{padding:0 8px}
- #miH .fx-tabs>button{font-size:16px;padding:0 14px}
  #miH .grid,#miH .grid.c3,#miH .tab2{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
  #miH .grid>.fx-tile{min-height:116px}
  #miH .grid>.fx-tile.hero{min-height:200px}
@@ -564,25 +473,8 @@ body.fx .ebHd .bk{border-radius:var(--fx-r)!important}
  #miH .fx-tile .fx-tx{max-width:68%}
  #miH .fx-tile h1,#miH .fx-tile h2{font-size:24px}
  #miH .lr{grid-template-columns:repeat(2,minmax(0,1fr))}
- #fxHelp .in{gap:16px}
- #fxHelp button{font-size:14px}
- #fxHelp .vr{display:none}
-}
-@media (min-width:1600px){
- body.fx main,#miH .w,#fxHelp .in{max-width:1480px!important}
 }
 
-/* avisos: abajo, sobre la barra de ayuda, sin tapar las pestañas */
-body.fx .x-toast,body.fx .mcLogroToast,body.fx .ctoast{top:auto!important;bottom:calc(var(--fx-help) + 12px + env(safe-area-inset-bottom))!important;background:var(--fx-pan)!important;border:1px solid var(--fx-y)!important;border-radius:var(--fx-r)!important;box-shadow:0 8px 24px rgba(0,0,0,.5)!important;font:600 14px/1.3 var(--fx-f)!important;color:var(--fx-w)!important}
-body.fx .ndAviso{top:auto!important;bottom:calc(var(--fx-help) + 12px + env(safe-area-inset-bottom))!important;left:auto!important;right:16px!important;transform:translate(0,12px);border-radius:var(--fx-r)!important;background:var(--fx-pan)!important;border:1px solid var(--fx-line2)!important;border-left:3px solid var(--fx-y)!important}
-body.fx .ndAviso.in{transform:translate(0,0)!important}
-body.fx .ndAviso .ndK{color:var(--fx-y);text-transform:uppercase;font:700 11px/1 var(--fx-f);letter-spacing:.08em}
-@media (max-width:760px),(orientation:portrait) and (max-width:900px){body.fx .ndAviso{right:12px!important;width:calc(100vw - 24px)!important}}
-body.fx .mcLogroToast,body.fx .ctoast{position:fixed!important;left:auto!important;right:16px!important;transform:none!important;max-width:min(460px,calc(100vw - 24px));padding:10px 14px!important;z-index:2147483300}
-body.fx .mcLogroToast.fuera{opacity:0!important;transition:opacity .4s}
-/* la ventana (#modal): velo liso, sin desenfoque */
-body.fx .modal{background:rgba(4,7,6,.84)!important}
-html.mc-claro body.fx .modal{background:rgba(16,24,20,.5)!important}
 /* encabezados viejos dentro de las pantallas: el logo y las pestañas ya están arriba */
 body.fx main .m12x>.w>.tb1{display:none!important}
 body.fx .m12-std:before{background:url(../assets/ui/fondo-horizontal-suave.webp) center 40%/cover!important;filter:none}
@@ -602,18 +494,195 @@ body.fx #mcTor,body.fx #mcLig,body.fx #mcCta,body.fx #mcOn,body.fx #mcFed{backgr
 body.fx #mcCta .cbg .luz{filter:none!important}
 @media(max-width:600px){body.fx #mcTor,body.fx #mcLig,body.fx #mcCta,body.fx #mcOn,body.fx #mcFed{background:radial-gradient(ellipse at 50% 38%,transparent 30%,rgba(0,0,0,.72) 100%),#050807 url(../assets/ui/fondo-vertical-suave.webp) center/cover no-repeat!important}}
 html.mc-claro body.fx #mcTor,html.mc-claro body.fx #mcLig,html.mc-claro body.fx #mcCta,html.mc-claro body.fx #mcOn,html.mc-claro body.fx #mcFed{background:var(--en-fondo)!important}
-@media (max-width:760px),(orientation:portrait) and (max-width:900px){body.fx #mcTor .portada .arte{opacity:.35;width:46%}}
+@media(max-width:600px){body.fx #mcTor .portada .arte{opacity:.35;width:46%}}
 #miH .st .esc.vacio{color:var(--fx-tx2)}#miH .st .esc.vacio svg{width:20px;height:20px}
-/* sub-pestañas de las pantallas viejas = mismo componente que #fxSub */
-body.fx .m12x .tabs1,body.fx .m12x .tt{display:flex!important;gap:4px!important;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-bottom:var(--fx-gap)!important}
-body.fx .m12x .tabs1 button,body.fx .m12x .tt button{flex:none!important;height:30px!important;min-height:0!important;padding:0 14px!important;border:1px solid var(--fx-line)!important;border-radius:var(--fx-r)!important;background:var(--fx-pan)!important;color:var(--fx-tx2)!important;font:600 14px/1 var(--fx-f)!important;text-transform:uppercase;letter-spacing:.03em;box-shadow:none!important}
-body.fx .m12x .tabs1 button svg,body.fx .m12x .tt button svg{display:none}
-body.fx .m12x .tabs1 button.on,body.fx .m12x .tt button.on,body.fx .m12x .tt button.active{background:var(--fx-y)!important;border-color:var(--fx-y)!important;color:var(--fx-yt)!important}
 /* las bandas de estadio de las pantallas viejas usan la foto del fondo (ya desenfocada) con un velo gris carbón */
 body.fx #m12H .hero .bg,body.fx #m12H .sb{background:none!important}
 body.fx #m12Club .stb,body.fx #m12Club .th{background:url(../assets/ui/fondo-horizontal-suave.webp) center 40%/cover!important}
 body.fx #m12Club .vs:before,body.fx #m12L .cb2:before{background:linear-gradient(90deg,rgba(5,8,7,.9),rgba(5,8,7,.4) 55%,rgba(5,8,7,.7)),url(../assets/ui/fondo-horizontal-suave.webp) center 40%/cover!important}
 body.fx #m12M .sbg,body.fx #m12NC .hd1:before{background:linear-gradient(180deg,rgba(5,8,7,.3),rgba(5,8,7,.88)),url(../assets/ui/fondo-horizontal-suave.webp) center 40%/cover!important;filter:none!important}
-@media (max-width:430px){#miH .st{gap:3px!important}#miH .st>*{height:30px!important}#miH .st .usr,#miH .st .cfg,#miH .st .nt,#miH .st .esc,#miH .st .gm,#miH .st .nv{height:30px!important}#miH .st .usr,#miH .st .cfg,#miH .st .nt,#miH .st .esc{width:30px!important;min-width:30px!important;padding:0!important}#miH .st .gm{padding:0 6px!important;gap:3px!important}#miH .st .nv b{padding:0 7px}#miH .top .logo .mc-sim{width:26px!important;height:26px!important}}
 /* vertical: el mosaico del modo elegido va primero (el principal, más alto, arriba) */
-@media (max-width:760px),(orientation:portrait) and (max-width:900px){#miH .grid>.fx-tile.hero{order:-1}}
+@media(max-width:600px){#miH .grid>.fx-tile.hero{order:-1}}
+
+/* ================= 5. ARMAZÓN «Estadio de noche» =================
+   Barras fijas; desliza el documento (no hay un contenedor con desplazamiento interno):
+   body>header  barra de chips (58 px; 50 en vertical)
+   nav.nav      pestañas bajo la barra en horizontal (35 px) y EL MISMO NODO fijo abajo en vertical (62 px + zona segura)
+   #enSub       sub-pestañas: primer hijo de main, en el flujo
+   #fxHelp      Volver / Guardar / Bandeja, abajo, solo en horizontal (40 px)
+   #miH .top y #miH .fx-tabs: lo mismo en el inicio (body.home-mode oculta header y nav.nav)
+   --en-arriba / --en-abajo = lo que ocupan las barras (padding de main; .en-main llena el resto): horizontal 58+35+8 / 40 ·
+   vertical 50 / 62+4 · sin barras (body.fx-sinbarra) 14 / 40 (vertical 10 / 12) · previa (body.fx-previa) 0 / 0 ·
+   acostado (html.en-acostado + --en-z, FX.encajar: zoom en header, nav.nav y main; nunca en el partido) como horizontal / 0.
+   Quietas arriba de todo las barras son transparentes; con la página deslizada (html.en-desliza) toman fondo. */
+:root{--en-velo:rgb(var(--en-kb) / .94);--en-i-coin:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.3 6 4 0 1.3-1.3 2.3-3 2.3-1.4 0-2.6-.6-3.2-1.6M12 6v2M12 16.5V18'/%3E%3C/svg%3E");--en-i-gem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h12l4 6-10 12L2 9z'/%3E%3Cpath d='M2 9h20M9 3l-2 6 5 12 5-12-2-6'/%3E%3C/svg%3E");--en-i-cal:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='1'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E")}
+body.fx{padding:0!important}
+body.fx.fx-sinbarra{--en-arriba:calc(14px + env(safe-area-inset-top))}
+body.fx.fx-previa{--en-arriba:env(safe-area-inset-top);--en-abajo:env(safe-area-inset-bottom)}
+/* la previa de la 13.0 sangraba 14 px fijos (css/en/partido.css): ahora sangra lo que mida el margen. La previa nueva respeta el margen: pisar con margin:0 */
+body.fx main #fxPrev{margin-left:calc(-1 * var(--en-px));margin-right:calc(-1 * var(--en-px))}
+body.fx main{padding:var(--en-arriba) max(var(--en-px),env(safe-area-inset-right)) var(--en-abajo) max(var(--en-px),env(safe-area-inset-left))!important;margin:0!important;width:auto!important;max-width:none!important}
+
+/* ---------- barra superior de la carrera ---------- */
+body.fx>header{position:fixed!important;top:0;left:0;right:0;z-index:40;height:calc(var(--en-top) + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(var(--en-px),env(safe-area-inset-right)) 0 max(var(--en-px),env(safe-area-inset-left))!important;margin:0!important;display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:10px;overflow:hidden;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;max-width:none!important;width:auto!important;transform:none!important;font-family:var(--fx-f)}
+html.en-desliza body.fx>header,html.en-desliza body.fx nav.nav,html.en-desliza #miH .top,html.en-desliza #miH .fx-tabs{background:var(--en-velo)!important}
+body.fx>header>*{position:static!important;transform:none!important;top:auto!important;left:auto!important;inset:auto!important}
+body.fx>header .m12-logo{order:-5;margin:0 auto 0 0!important;padding:0!important;display:inline-flex!important;flex-direction:row!important;align-items:center;gap:7px;flex:0 0 auto!important;width:auto!important;height:auto!important;filter:none!important;color:var(--en-w)}
+body.fx>header .m12-logo::after{display:none!important}
+body.fx>header .x-club::after{display:none!important}
+body.fx>header .x-chip,body.fx>header .m12-season{height:34px!important;min-height:0!important;margin:0!important;padding:0 12px!important;display:flex!important;align-items:center;gap:8px!important;flex:none;background:var(--en-pan)!important;border:0!important;border-top:1px solid var(--en-line)!important;border-radius:var(--en-r)!important;box-shadow:none!important;color:var(--en-w)!important;font:700 15px/1 var(--fx-f)!important;letter-spacing:.02em;white-space:nowrap;visibility:visible}
+body.fx>header .x-chip b{font:inherit!important;color:inherit!important}
+body.fx>header #homeCoins{order:1}body.fx>header #mdGem{order:2;cursor:pointer}body.fx>header #m12Season{order:3}body.fx>header #fxNot{order:4}body.fx>header .x-chip.x-club{order:5}
+/* íconos de los chips: por pseudo-elemento (xTop() escribe #homeCoins con textContent y borraría un hijo) */
+body.fx>header #homeCoins::before,body.fx>header #mdGem::before,body.fx>header #m12Season::before{content:""!important;display:block!important;position:static!important;width:16px!important;height:16px!important;margin:0!important;flex:none;border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--en-mut)!important;-webkit-mask:var(--en-i-coin) center/contain no-repeat;mask:var(--en-i-coin) center/contain no-repeat}
+body.fx>header #mdGem::before{background:var(--en-okx)!important;-webkit-mask-image:var(--en-i-gem);mask-image:var(--en-i-gem)}
+body.fx>header #m12Season::before{-webkit-mask-image:var(--en-i-cal);mask-image:var(--en-i-cal)}
+body.fx>header #homeCoins::after,body.fx>header #mdGem>svg,body.fx>header #m12Season>i{display:none!important}
+body.fx>header #m12Season span{white-space:nowrap}
+body.fx>header .x-xp,body.fx>header #xRep,body.fx>header .x-gear,body.fx>header #seasonText{display:none!important}
+/* campana con globo rojo */
+body.fx>header #fxNot{position:relative!important;width:34px;padding:0!important;justify-content:center;cursor:pointer;overflow:visible}
+body.fx>header #fxNot .en-i{width:16px;height:16px;color:var(--en-w)}
+.fx-glob{position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--en-red);color:#fff;font:800 10px/16px var(--fx-f);text-align:center;letter-spacing:0}
+/* club: escudo, nombre y «país · DT» (abre el menú del club) */
+body.fx>header .x-chip.x-club{cursor:pointer;max-width:270px;padding:0 12px 0 8px!important}
+body.fx>header .x-chip.x-club .av{width:24px!important;height:24px!important;flex:none;display:grid!important;place-items:center;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible}
+body.fx>header .x-chip.x-club .av .badge-wrap,body.fx>header .x-chip.x-club .av img{width:24px!important;height:24px!important;object-fit:contain}
+body.fx>header .x-chip.x-club b{display:block;font:800 14px/1 var(--fx-f)!important;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.fx>header .x-chip.x-club small{display:block;margin:1px 0 0!important;font:600 10px/1.2 var(--fx-f)!important;color:var(--en-mut)!important;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+
+/* ---------- pestañas: nav.nav (CENTRAL / PLANTEL / FICHAJES / OFICINA / TEMPORADA) ---------- */
+body.fx nav.nav{position:fixed!important;top:calc(var(--en-top) + env(safe-area-inset-top))!important;left:0!important;right:0!important;bottom:auto!important;width:auto!important;max-width:none!important;height:var(--en-tabs)!important;min-height:0!important;margin:0!important;transform:none!important;z-index:39;display:flex!important;flex-direction:row!important;align-items:flex-start;justify-content:flex-start;gap:2px;padding:0 max(var(--en-px),env(safe-area-inset-right)) 0 max(var(--en-px),env(safe-area-inset-left))!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;font-family:var(--fx-f)}
+body.fx nav.nav::before{content:"";position:absolute;left:max(var(--en-px),env(safe-area-inset-left));right:max(var(--en-px),env(safe-area-inset-right));bottom:0;height:1px;background:var(--en-line);pointer-events:none}
+body.fx nav.nav>*:not(.en-ind){display:none!important}
+body.fx nav.nav>[data-go=dashboard],body.fx nav.nav>[data-go=squad],body.fx nav.nav>[data-go=market],body.fx nav.nav>[data-go=board],body.fx nav.nav>[data-go=m12cal]{display:flex!important;flex:none!important;flex-direction:row;width:auto!important;height:34px!important;min-height:0!important;margin:0!important;padding:0 20px!important;align-items:center;justify-content:center;gap:0;position:relative;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font-size:0!important;line-height:0!important;font-style:normal!important;color:var(--en-t3)!important;cursor:pointer;-webkit-appearance:none;appearance:none}
+body.fx nav.nav>[data-go]>*,body.fx nav.nav>[data-go]::before{display:none!important}
+body.fx nav.nav>[data-go]::after{content:attr(data-fx);position:static!important;display:block!important;width:auto!important;height:auto!important;background:none!important;box-shadow:none!important;font:700 17px/1 var(--fx-f);letter-spacing:.03em;text-transform:uppercase;color:inherit;padding-top:1px}
+body.fx nav.nav>[data-go=dashboard]{order:1!important}body.fx nav.nav>[data-go=squad]{order:2!important}body.fx nav.nav>[data-go=market]{order:3!important}body.fx nav.nav>[data-go=board]{order:4!important}body.fx nav.nav>[data-go=m12cal]{order:5!important}
+body.fx nav.nav>[data-go].fx-on{background:var(--en-y)!important;color:#141414!important;box-shadow:0 0 22px rgba(242,194,48,.35)!important}
+body.fx.home-mode>header,body.fx.home-mode nav.nav,body.fx.fx-sinbarra>header,body.fx.fx-sinbarra nav.nav,body.fx.mc-en-partido nav.nav{display:none!important}
+
+/* ---------- sub-pestañas: #enSub ---------- */
+#enSub{display:flex;gap:22px;margin:2px 0 8px;flex:none;font-family:var(--fx-f)}
+#enSub[hidden]{display:none}
+#enSub>button{flex:none;-webkit-appearance:none;appearance:none;margin:0;padding:6px 0;min-height:0;height:auto;width:auto;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;box-shadow:none;color:var(--en-mut);font:700 13px/1 var(--fx-f);text-transform:uppercase;letter-spacing:.07em;white-space:nowrap;cursor:pointer}
+#enSub>button.en-on{color:var(--en-w);border-bottom-color:var(--en-y)}
+/* las reglas heredadas de «toda fila de pestañas» (botón redondeado, activa con fondo amarillo) no valen acá */
+body.fx #enSub>button{border-radius:0!important}
+body.fx #enSub>button.en-on{background:none!important;color:var(--en-w)!important;border-color:transparent transparent var(--en-y)!important}
+/* las filas de pestañas de la 12.x que repiten lo de #enSub quedan en el DOM (de ahí se lee qué vista está abierta), ocultas */
+body.fx #m12Q .tt,body.fx #m12T .tt,body.fx #mcEnt .tt,body.fx #m12L .tt,body.fx #m12Q .tabs1,body.fx #m12K2 .tabs1{display:none!important}
+/* «Volver» de las pantallas sin barras cuando tampoco está la barra de ayuda (celular parado o acostado) */
+#enVolver{display:none;align-items:center;gap:6px;height:36px;margin:0 0 8px;padding:0 14px 0 8px;border:0;border-top:1px solid var(--en-line);border-radius:var(--en-r);background:var(--en-pan);color:var(--en-w);font:700 13px/1 var(--fx-f);text-transform:uppercase;letter-spacing:.05em;cursor:pointer}
+#enVolver .en-i{width:16px;height:16px}
+html.en-acostado body.fx.fx-sinbarra:not([data-page=newcareer]):not(.fx-previa) #enVolver{display:inline-flex}
+
+/* ---------- barra de ayuda ---------- */
+#fxHelp{position:fixed;left:0;right:0;bottom:0;z-index:38;height:calc(var(--en-help) + env(safe-area-inset-bottom));padding:0 max(var(--en-px),env(safe-area-inset-right)) env(safe-area-inset-bottom) max(var(--en-px),env(safe-area-inset-left));display:flex;align-items:center;background:linear-gradient(0deg,rgb(var(--en-kb) / .97) 62%,rgb(var(--en-kb) / .8));font:600 14px/1 var(--fx-f);color:var(--en-t5)}
+#fxHelp .in{width:100%;display:flex;align-items:center;gap:26px}
+#fxHelp button{display:flex;align-items:center;gap:8px;height:var(--en-help);margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+#fxHelp .en-i{width:16px;height:16px}
+#fxHelp .vr{margin-left:auto;font-size:11px;color:var(--en-mut);letter-spacing:.1em}
+body.match-mode #fxHelp,body.mc-en-partido #fxHelp,body.fx-previa #fxHelp,body.fx-sinayuda #fxHelp,html.en-acostado #fxHelp{display:none!important}
+
+/* ---------- inicio: la misma barra y las mismas pestañas (#miH .top, #miH .fx-tabs) ---------- */
+#miH{max-width:none!important;min-height:calc(var(--en-alto) - var(--en-arriba) - var(--en-abajo));padding:0!important;font-family:var(--fx-f)!important;color:var(--en-w)!important}
+#miH .w{max-width:none!important;margin:0;padding:0!important}
+#miH .top{position:fixed;top:0;left:0;right:0;z-index:40;height:calc(var(--en-top) + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(var(--en-px),env(safe-area-inset-right)) 0 max(var(--en-px),env(safe-area-inset-left));margin:0;display:flex;align-items:center;gap:10px}
+#miH .top .logo{margin:0 auto 0 0;display:inline-flex;align-items:center;gap:7px;cursor:pointer;color:var(--en-w)}
+body.fx>header .m12-logo>svg,body.fx>header .m12-logo .mc-sim,#miH .top .logo>svg,#miH .top .logo .mc-sim{width:auto!important;height:22px!important;flex:none}
+body.fx>header .m12-logo .mc-nom,#miH .top .logo .mc-nom{display:block}
+body.fx>header .m12-logo .mc-nom svg,#miH .top .logo .mc-nom svg{display:block;width:auto!important;height:10px!important}
+#miH .st{display:flex;align-items:center;gap:10px;margin:0}
+#miH .st>*{height:34px;min-height:0;margin:0;padding:0 12px;display:flex;align-items:center;gap:8px;flex:none;position:relative;background:var(--en-pan);border:0;border-top:1px solid var(--en-line);border-radius:var(--en-r);box-shadow:none;color:var(--en-w);font:700 15px/1 var(--fx-f);letter-spacing:.02em}
+#miH .st>button{cursor:pointer;width:auto}
+#miH .st svg{width:16px;height:16px}
+#miH .st .en-i{color:var(--en-mut)}
+#miH .st .gm .en-i{color:var(--en-okx)}
+#miH .st .nt,#miH .st .usr,#miH .st .cfg,#miH .st .esc{width:34px!important;height:34px!important;padding:0!important;justify-content:center;border-radius:var(--en-r)!important}
+#miH .st .nt .en-i,#miH .st .usr .en-i,#miH .st .cfg .en-i{color:var(--en-w)}
+#miH .st .esc .badge-wrap,#miH .st .esc img{width:24px!important;height:24px!important;object-fit:contain}
+#miH .st .esc.vacio{color:var(--en-tx2)}#miH .st .esc.vacio svg{width:20px;height:20px}
+#miH .st .usr.on::after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--en-ok);right:3px;bottom:3px;border:0}
+#miH .st .nv b{display:block;padding:4px 7px;border-radius:2px;background:var(--en-y);color:#141414;font:800 14px/1 var(--fx-f)}
+#miH .st .nv span{display:block;padding:0;font:600 11px/1 var(--fx-f);color:var(--en-mut);text-transform:uppercase;letter-spacing:.06em}
+/* barra de logros: 5 px (una raya amarilla de 4 px o menos no pasa la auditoría de «rayas» dentro de una pantalla) */
+#miH .st .nv span i{display:block;width:64px;height:5px;margin-top:4px;background:rgb(var(--en-v) / .14);border-radius:2px;overflow:hidden}
+#miH .st .nv span i em{display:block;height:100%;background:var(--en-y)}
+#miH .hd2{display:block;height:0;margin:0;padding:0;border:0}
+#miH .fx-tabs{position:fixed;top:calc(var(--en-top) + env(safe-area-inset-top));left:0;right:0;z-index:39;height:var(--en-tabs);margin:0;padding:0 max(var(--en-px),env(safe-area-inset-right)) 0 max(var(--en-px),env(safe-area-inset-left));display:flex;align-items:flex-start;gap:2px;overflow:visible}
+#miH .fx-tabs::before{content:"";position:absolute;left:max(var(--en-px),env(safe-area-inset-left));right:max(var(--en-px),env(safe-area-inset-right));bottom:0;height:1px;background:var(--en-line);pointer-events:none}
+#miH .fx-tabs>button{flex:none;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:0;height:34px;margin:0;padding:1px 20px 0;border:0;border-radius:0!important;background:transparent;box-shadow:none;color:var(--en-t3);font:700 17px/1 var(--fx-f);letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;cursor:pointer;position:relative}
+#miH .fx-tabs>button .en-i{display:none}
+#miH .fx-tabs>button.on{background:var(--en-y)!important;color:#141414!important;box-shadow:0 0 22px rgba(242,194,48,.35)}
+
+/* ---------- avisos: abajo, por encima de la barra fija de abajo (ayuda o secciones) ---------- */
+body.fx .x-toast,body.fx .mcLogroToast,body.fx .ctoast{top:auto!important;bottom:calc(var(--en-abajo) + 12px)!important;background:rgb(var(--en-kv) / .96)!important;border:1px solid var(--en-y)!important;border-radius:var(--en-r)!important;box-shadow:0 8px 24px rgba(0,0,0,.5)!important;font:600 14px/1.3 var(--fx-f)!important;color:var(--en-w)!important}
+body.fx .ndAviso{top:auto!important;bottom:calc(var(--en-abajo) + 12px)!important;left:auto!important;right:16px!important;transform:translate(0,12px);border-radius:var(--en-r)!important;background:rgb(var(--en-kv) / .96)!important;border:1px solid var(--fx-line2)!important;border-left:3px solid var(--en-y)!important}
+body.fx .ndAviso.in{transform:translate(0,0)!important}
+body.fx .ndAviso .ndK{color:var(--en-yx);text-transform:uppercase;font:700 11px/1 var(--fx-f);letter-spacing:.08em}
+body.fx .mcLogroToast,body.fx .ctoast{position:fixed!important;left:auto!important;right:16px!important;transform:none!important;max-width:min(460px,calc(100vw - 24px));padding:10px 14px!important;z-index:2147483300}
+body.fx .mcLogroToast.fuera{opacity:0!important;transition:opacity .4s}
+
+/* ---------- ventana (horizontal) y hoja (vertical): #modal > #sheet.en-hoja. Quieta: el movimiento va en css/movimiento.css ---------- */
+body.fx .modal{background:rgba(4,7,6,.84)!important;align-items:center!important;justify-content:center!important;padding:calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 20px)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.mc-claro body.fx .modal{background:rgba(16,24,20,.5)!important}
+body.fx .modal .sheet.en-hoja{width:min(100%,580px);max-width:580px;max-height:calc(100vh - 40px);overflow:auto;padding:20px!important;background:rgb(var(--en-kv) / .96)!important;border:0!important;border-radius:var(--en-r)!important;box-shadow:0 30px 80px rgba(0,0,0,.7)!important;color:var(--en-w);animation:none}
+@supports (height:100dvh){body.fx .modal .sheet.en-hoja{max-height:calc(100dvh - 40px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}}
+/* menú del club (lo abre la ficha del club de la barra de arriba): flota sobre la pantalla, así que va con el color de ventana, no con el de panel */
+body.fx #ebClubMenu{background:rgb(var(--en-kv) / .97)!important;border:0!important;box-shadow:0 18px 50px rgba(0,0,0,.6)!important}
+html.mc-claro body.fx #ebClubMenu{box-shadow:0 12px 32px rgba(15,23,42,.16)!important}
+.en-grab{display:none}
+
+/* ============ VERTICAL (celular parado) ============ */
+@media(max-width:600px){
+ :root{--en-top:50px;--en-px:10px;--en-arriba:calc(var(--en-top) + env(safe-area-inset-top));--en-abajo:calc(var(--en-nav) + 4px + env(safe-area-inset-bottom))}
+ /* los bloques viejos que sangran 13-16 px a cada lado (css/mc12-diseno.css, css/inicio.css): con el margen de 10 px se salían del ancho */
+ body.fx main .m12-hero,body.fx main .m12-pcard,body.fx main .x-title,body.fx main .m12-std,body.fx #dashboard>.between,body.fx #miH .lr{margin-left:calc(-1 * var(--en-px));margin-right:calc(-1 * var(--en-px))}
+ body.fx.fx-sinbarra{--en-arriba:calc(10px + env(safe-area-inset-top));--en-abajo:calc(12px + env(safe-area-inset-bottom))}
+ body.fx.mc-en-partido{--en-abajo:env(safe-area-inset-bottom)}
+ /* barra superior: símbolo + caja + gemas + campana + escudo */
+ body.fx>header{gap:6px}
+ body.fx>header .m12-logo .mc-nom,#miH .top .logo .mc-nom{display:none!important}
+ body.fx>header .m12-logo>svg,body.fx>header .m12-logo .mc-sim,#miH .top .logo>svg,#miH .top .logo .mc-sim{height:30px!important}
+ body.fx>header .x-chip,body.fx>header .m12-season{height:32px!important;padding:0 9px!important;font-size:14px!important}
+ body.fx>header #m12Season,body.fx>header .x-chip.x-club>div:not(.av){display:none!important}
+ body.fx>header #fxNot{width:32px}
+ body.fx>header .x-chip.x-club{padding:0 4px!important}
+ /* la misma nav.nav, fija abajo: 5 secciones con ícono y nombre */
+ body.fx nav.nav{top:auto!important;bottom:0!important;height:calc(var(--en-nav) + env(safe-area-inset-bottom))!important;padding:0 0 env(safe-area-inset-bottom)!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;gap:0;background:rgb(var(--en-kb) / .94)!important;border-top:1px solid var(--en-line)!important}
+ body.fx nav.nav::before{display:none}
+ body.fx nav.nav>[data-go=dashboard],body.fx nav.nav>[data-go=squad],body.fx nav.nav>[data-go=market],body.fx nav.nav>[data-go=board],body.fx nav.nav>[data-go=m12cal]{height:auto!important;padding:0!important;flex-direction:column;gap:5px;color:var(--en-mut)!important}
+ body.fx nav.nav>[data-go]>svg.en-i{display:block!important;width:21px;height:21px}
+ body.fx nav.nav>[data-go]::after{font:700 10px/1 var(--fx-f);letter-spacing:.02em;padding:0}
+ body.fx nav.nav>[data-go].fx-on{box-shadow:none!important}
+ /* sub-pestañas: una fila que desliza hacia los costados */
+ #enSub{gap:18px;margin:0 0 6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;white-space:nowrap;-webkit-overflow-scrolling:touch}
+ #enSub::-webkit-scrollbar{display:none}
+ #enSub>button{font-size:12.5px}
+ #fxHelp{display:none!important}
+ body.fx.fx-sinbarra:not([data-page=newcareer]):not(.fx-previa) #enVolver{display:inline-flex}
+ /* inicio: símbolo + gemas + campana + usuario + engranaje + escudo; las pestañas, fijas abajo */
+ #miH .top,#miH .st{gap:6px}
+ #miH .st>*{height:32px;padding:0 9px;font-size:14px}
+ #miH .st .nt,#miH .st .usr,#miH .st .cfg,#miH .st .esc{width:32px!important;height:32px!important}
+ #miH .st .nv{display:none}
+ #miH .fx-tabs{top:auto;bottom:0;height:calc(var(--en-nav) + env(safe-area-inset-bottom));padding:0 0 env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;gap:0;background:rgb(var(--en-kb) / .94);border-top:1px solid var(--en-line)}
+ #miH .fx-tabs::before{display:none}
+ #miH .fx-tabs>button{height:auto;padding:0;flex-direction:column;gap:5px;color:var(--en-mut);font:700 10px/1 var(--fx-f);letter-spacing:.02em}
+ #miH .fx-tabs>button .en-i{display:block;width:21px;height:21px}
+ #miH .fx-tabs>button.on{box-shadow:none}
+ body.fx .ndAviso{right:12px!important;width:calc(100vw - 24px)!important}
+ /* la ventana es una hoja pegada abajo, con tirador */
+ body.fx .modal{align-items:flex-end!important;padding:calc(env(safe-area-inset-top) + 44px) 0 0!important}
+ body.fx .modal .sheet.en-hoja{width:100%;max-width:none;max-height:calc(100vh - 44px);border-radius:10px 10px 0 0!important;padding:10px 16px calc(16px + env(safe-area-inset-bottom))!important;box-shadow:0 -12px 40px rgba(0,0,0,.6)!important}
+ @supports (height:100dvh){body.fx .modal .sheet.en-hoja{max-height:calc(100dvh - 44px - env(safe-area-inset-top))}}
+ .en-hoja>.en-grab{display:block;width:38px;height:4px;margin:0 auto 12px;border-radius:2px;background:rgb(var(--en-v) / .28)}
+}
+
+/* ============ CELULAR ACOSTADO (ancho > 600 y alto < 620): la composición horizontal, escalada ============ */
+html.en-acostado{--en-px:84px;--en-alto:calc(100vh / var(--en-z));--en-abajo:0px}
+@supports (height:100dvh){html.en-acostado{--en-alto:calc(100dvh / var(--en-z))}}
+html.en-acostado body.fx:not(.mc-en-partido):not(.match-mode):not(.m2d-full)>header,html.en-acostado body.fx:not(.mc-en-partido):not(.match-mode):not(.m2d-full)>nav.nav,html.en-acostado body.fx:not(.mc-en-partido):not(.match-mode):not(.m2d-full)>main{zoom:var(--en-z)}
+html.en-acostado body.fx.mc-en-partido,html.en-acostado body.fx.match-mode,html.en-acostado body.fx.m2d-full{--en-px:44px;--en-alto:100vh}
+@supports (height:100dvh){html.en-acostado body.fx.mc-en-partido,html.en-acostado body.fx.match-mode,html.en-acostado body.fx.m2d-full{--en-alto:100dvh}}

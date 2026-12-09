@@ -1,0 +1,11 @@
+await crear(); limpiar(); await esperar(600);
+const log = [];
+document.querySelector('nav.nav [data-go="squad"]').click(); await esperar(900);
+const s = document.querySelector('#enSub'); const m = s.querySelector('.en-ind');
+log.push(['hijos', [...s.children].map(c => c.tagName + '.' + c.className).join(' ')]);
+const og = window.getComputedStyle; let n = 0;
+window.getComputedStyle = function (e, p) { const r = og.call(window, e, p); if (e && e.parentElement === s && e.tagName === 'BUTTON' && n < 6) { n++; log.push(['gCS', e.className, r.borderBottomWidth, r.borderBottomColor, r.boxShadow, r.backgroundColor, 'trans=' + e.style.transition, 'marcadores=' + s.querySelectorAll('.en-ind').length, 'cont=' + s.className]); } return r; };
+window.dispatchEvent(new Event('resize')); await esperar(500);
+window.getComputedStyle = og;
+const m2 = s.querySelector('.en-ind'); log.push(['mismo nodo', m === m2, m2 && m2.style.boxShadow]);
+return log;

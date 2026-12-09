@@ -1,0 +1,3 @@
+await crear(); limpiar(); go('home'); await esperar(400); limpiar();
+const R = s => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)] };
+return { top: R('#miH .top'), tabs: R('#miH .fx-tabs'), pos: getComputedStyle(document.querySelector('#miH .fx-tabs')).position, main: R('main'), miH: R('#miH'), help: R('#fxHelp'), cls: document.documentElement.className + ' | ' + document.body.className, doc: document.documentElement.scrollHeight, st: [...document.querySelectorAll('#miH .st>*')].map(e => e.className + ':' + e.offsetWidth + 'x' + e.offsetHeight) };

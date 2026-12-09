@@ -129,7 +129,7 @@ body.fx #dashboard>#fxSub{display:flex!important}
 #fxHub .q .fx-tile{min-height:96px}
 #fxHub .q .fx-tile h2{font-size:20px}
 /* vertical: central en 1 columna */
-@media (max-width:760px),(orientation:portrait) and (max-width:900px){
+@media(max-width:600px){
  #fxHub{grid-template-columns:minmax(0,1fr)}
  #fxHub>*{grid-column:1/-1!important}
  #fxHub .av{min-height:170px}

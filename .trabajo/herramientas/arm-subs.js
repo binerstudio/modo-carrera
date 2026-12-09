@@ -1,0 +1,13 @@
+await crear(); limpiar();
+const vis = e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.width > 4 && r.height > 4 && c.display !== 'none' && c.visibility !== 'hidden' };
+const est = () => { const s = document.getElementById('enSub'); return { page: (document.querySelector('.page.active') || {}).id, tab: (document.querySelector('nav.nav .fx-on') || {}).dataset?.go, activos: [...document.querySelectorAll('nav.nav>[data-go]')].filter(vis).filter(b => /(^|\s)(active|fx-on)(\s|$)/.test(b.className)).length, sub: s && !s.hidden ? [...s.children].map(b => b.textContent + (b.classList.contains('en-on') ? '*' : '')).join(' | ') : '(oculta)', filas: [...document.querySelectorAll('.page.active [role=tablist],.page.active .tabs1,.page.active .tt')].filter(vis).length, subXY: s ? [Math.round(s.getBoundingClientRect().top), Math.round(s.getBoundingClientRect().height), s.scrollWidth, s.clientWidth, Math.round(s.scrollLeft)] : null } };
+const out = {};
+const ir = async (nombre, tab, texto) => { const n = document.querySelector(`nav.nav [data-go="${tab}"]`); n.click(); await esperar(150); if (texto) { const b = [...document.querySelectorAll('#enSub button')].find(x => x.textContent === texto); if (!b) { out[nombre] = 'NO HAY SUB ' + texto; return } b.click(); await esperar(200) } out[nombre] = est() };
+await ir('central', 'dashboard');
+for (const t of ['Plantel', 'Equipo titular', 'Tácticas', 'Entrenamiento', 'Estadísticas']) await ir('PLANTEL>' + t, 'squad', t);
+for (const t of ['Mercado', 'Negociaciones', 'Lista de deseos', 'Ventas', 'Ofertas', 'Historial']) await ir('FICHAJES>' + t, 'market', t);
+for (const t of ['Finanzas', 'Noticias', 'Ajustes']) await ir('OFICINA>' + t, 'board', t);
+for (const t of ['Tabla', 'Resultados', 'Calendario', 'Estadísticas', 'Copas', 'Mundo']) await ir('TEMPORADA>' + t, 'm12cal', t);
+go('advanced'); await esperar(100); out.advanced = est(); go('saves'); await esperar(100); out.saves = est(); out.savesCls = document.body.className; go('dashboard');
+MC12.sqView('list'); await esperar(200);
+return out;
