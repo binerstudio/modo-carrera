@@ -1,0 +1,73 @@
+/* Portado de diseno/movimiento.css con herramientas/portar.mjs (prefijo en-). */
+/* ARMAZON (reglas de html/body de la maqueta, las resuelve el armazón de la app):
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+html,body{height:100dvh}
+*/
+/* MODO CARRERA · movimiento
+   Reglas tomadas de las skills de Emil Kowalski (.claude/skills): emil-design-eng, animate, choreograph, mobile-native.
+   Solo se animan transform, scale y opacity. Nada de `transition: all`. */
+:root{
+ --ease-out:cubic-bezier(.23,1,.32,1);       /* entradas, salidas y respuesta al toque */
+ --ease-in-out:cubic-bezier(.77,0,.175,1);   /* cosas que se mueven dentro de la pantalla */
+ --ease-drawer:cubic-bezier(.32,.72,0,1);    /* hojas que suben desde abajo */
+ --t-press:160ms;--t-fast:180ms;--t-base:240ms;--t-sheet:480ms
+}
+
+/* ---------- base de celular ---------- */
+a,.en-tile,.en-sq,.en-hero1,.en-prox,.en-card,.en-ck,.en-lg,.en-chip,.en-day,.en-tg,.en-mo,.en-ct,.en-tc,.en-nc,.en-av,.en-chips span,.en-lr,.en-opt,.en-bm2{touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}
+@media(max-width:600px){
+ .en-main{overflow-y:auto!important;scrollbar-width:none}.en-main::-webkit-scrollbar{display:none}
+ .en-bnav{height:calc(62px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
+ .en-dock{height:calc(84px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
+ .en-selb,.en-fbt{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+}
+
+/* ---------- 1. respuesta al toque: todo lo que se aprieta se achica un poco ---------- */
+.en-btn,.en-chip,.en-stp a,.en-cats a,.en-chips span,.en-tabs a,.en-sub a,.en-bnav a,.en-dock a,.en-rb a,.en-sg a,.en-ptabs a,.en-day,.en-leer,
+.en-tile,.en-sq,.en-hero1,.en-prox,.en-ck,.en-lg,.en-tc,.en-ct,.en-nc,.en-card,.en-av,.en-mo,.en-kpi,.en-lr .en-st{transition:scale var(--t-press) var(--ease-out),color var(--t-fast) ease,background-color var(--t-fast) ease,border-color var(--t-fast) ease}
+.en-btn:active,.en-chip:active,.en-stp a:active,.en-cats a:active,.en-chips span:active,.en-tabs a:active,.en-sub a:active,.en-bnav a:active,.en-dock a:active,.en-rb a:active,.en-sg a:active,.en-ptabs a:active,.en-day:active,.en-leer:active{scale:.97}
+.en-tile:active,.en-sq:active,.en-hero1:active,.en-prox:active,.en-ck:active,.en-lg:active,.en-tc:active,.en-ct:active,.en-nc:active,.en-card:active,.en-mo:active{scale:.98}
+.en-av:active{scale:.99}
+
+/* ---------- 2. hover: solo con mouse ---------- */
+@media (hover:hover) and (pointer:fine){
+ .en-tile .en-ph,.en-sq .en-ph,.en-hero1 .en-ph,.en-nc .en-ph,.en-ct .en-ph,.en-sh .en-ph{transition:scale 240ms var(--ease-out),filter 200ms ease}
+ .en-tile:hover .en-ph,.en-sq:hover .en-ph,.en-hero1:hover .en-ph,.en-nc:hover .en-ph,.en-ct:hover .en-ph{scale:1.03;filter:brightness(1.12)}
+ .en-btn:hover{filter:brightness(1.1)}
+ .en-lr,.en-opt,.en-bm2,.en-ck,.en-lg{transition:background-color 160ms ease,scale var(--t-press) var(--ease-out)}
+ .en-lr:hover,.en-opt:hover{background-color:rgba(255,255,255,.04)}.en-ck:hover,.en-lg:hover{background-color:rgba(30,38,35,.9)}
+ .en-tabs a:not(.en-on):hover,.en-sub a:not(.en-on):hover,.en-bnav a:not(.en-on):hover{color:#fff}
+}
+
+/* ---------- 3. el marcador amarillo se desliza entre pestañas ---------- */
+.en-tabs.en-has-ind,.en-ptabs.en-has-ind,.en-sg.en-has-ind,.en-cats.en-has-ind,.en-days.en-has-ind{position:relative;z-index:0}
+.en-has-ind>.en-on{background:transparent!important;box-shadow:none!important}
+.en-ind{position:absolute;left:0;top:0;width:100px;transform-origin:0 0;z-index:-1;border-radius:2px;pointer-events:none;background:var(--en-y);transition:transform var(--t-base) var(--ease-in-out)}
+.en-tabs>.en-ind{box-shadow:0 0 22px rgba(242,194,48,.35)}
+.en-days>.en-ind{background:#16130a}
+
+/* ---------- 4. controles ---------- */
+.en-tg{transition:background-color var(--t-fast) ease,scale var(--t-press) var(--ease-out)}
+.en-tg::after{transition:transform var(--t-fast) var(--ease-out)}
+.en-tg.en-on::after{left:3px;transform:translateX(20px)}
+.en-tg:active{scale:.95}
+.en-mo{transition:background-color var(--t-fast) ease,border-color var(--t-fast) ease,scale var(--t-press) var(--ease-out)}
+.en-card{transition:scale var(--t-press) var(--ease-out),box-shadow var(--t-fast) ease,border-color var(--t-fast) ease}
+
+/* ---------- 5. ¡A JUGAR!: un aro que invita, cada tanto ---------- */
+.en-rb a.en-go span,.en-dock a.en-go span{position:relative}
+.en-rb a.en-go span::after,.en-dock a.en-go span::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--en-y);opacity:0;animation:aro 6s 2.5s infinite var(--ease-out)}
+@keyframes aro{0%{opacity:.7;scale:1}16%{opacity:0;scale:1.45}100%{opacity:0;scale:1.45}}
+
+/* ---------- hoja del celular ---------- */
+.en-grab{display:none}
+@media(max-width:600px){.en-grab{display:block;width:38px;height:4px;border-radius:2px;background:rgba(255,255,255,.28);margin:8px auto -6px}.en-mod{touch-action:none}}
+
+/* ---------- movimiento reducido: quedan los fundidos, se va el desplazamiento ---------- */
+@media (prefers-reduced-motion:reduce){
+ .en-ind{transition:none}
+ .en-rb a.en-go span::after,.en-dock a.en-go span::after{animation:none}
+ .en-btn:active,.en-chip:active,.en-tile:active,.en-sq:active,.en-hero1:active,.en-card:active,.en-ck:active,.en-lg:active,.en-av:active,.en-tabs a:active,.en-bnav a:active,.en-dock a:active,.en-rb a:active{scale:1}
+}
+/* capturas de referencia: ?estatico */
+.en-estatico *,.en-estatico *::before,.en-estatico *::after{animation:none!important;transition:none!important}

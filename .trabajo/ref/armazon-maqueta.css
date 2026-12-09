@@ -1,0 +1,82 @@
+/* ARMAZÓN DE LA MAQUETA (referencia para el agente del armazón; NO se carga en la app).
+   Reglas de diseno/maqueta.css, ya con prefijo en-, que arman la estructura de la maqueta: .en-app, .en-bg, .en-vig, .en-top,
+   .en-tabs, .en-bnav, .en-help, .en-dock, body.en-s-* / .en-acostado / .en-nonav y las dos reglas de .en-main (en la app
+   .en-main quedó adaptada en css/fifa.css: el documento es el que desliza). Están tal cual, en el orden de la maqueta.
+   Además, de la maqueta: html,body{height:100%}  body{font-family:'BSC','Arial Narrow',sans-serif;color:var(--w);background:#050807;overflow:hidden;-webkit-font-smoothing:antialiased}
+   La ventana / hoja (.en-dim, .en-mod) la usa solo el menú del partido en la maqueta: quedó en css/en/partido.css. */
+/* >>> PORTADO:INICIO (generado por herramientas/repartir.mjs a partir de diseno/maqueta.css; no editar a mano: los ajustes van DESPUÉS de PORTADO:FIN) */
+/* ARMAZON (reglas de html/body de la maqueta, las resuelve el armazón de la app):
+html,body{height:100%}
+body{font-family:'BSC','Arial Narrow',sans-serif;color:var(--w);background:#050807;overflow:hidden;-webkit-font-smoothing:antialiased} */
+.en-bg{position:fixed;inset:0;background:url(../assets/ui/fondo-horizontal-suave.webp) center/cover}
+/* el desenfoque va horneado en la imagen: sin filter */
+.en-vig{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 38%,transparent 30%,rgba(0,0,0,.72) 100%)}
+.en-app{position:relative;height:100%;display:flex;flex-direction:column;padding:0 44px}
+/* barra superior */
+.en-top{height:58px;display:flex;align-items:center;gap:10px;flex:none}
+.en-top .en-logo{height:25px}
+.en-top .en-sim{height:30px;display:none}
+.en-top .en-sp{flex:1}
+/* pestañas */
+.en-tabs{display:flex;gap:2px;border-bottom:1px solid var(--en-line);flex:none;margin-bottom:var(--en-gap)}
+.en-tabs a{padding:9px 20px 8px;font:700 17px/1 'Barlow Semi Condensed';text-transform:uppercase;letter-spacing:.03em;color:#D9DDD9;position:relative}
+.en-tabs a.en-on{background:var(--en-y);color:#141414;box-shadow:0 0 22px rgba(242,194,48,.35)}
+.en-tabs a sup{position:absolute;top:0;right:2px}
+.en-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--en-gap)}
+/* ayuda / navegación inferior */
+.en-help{height:40px;display:flex;align-items:center;gap:26px;flex:none;font:600 14px/1 'Barlow Semi Condensed';color:#C9CFCB}
+.en-help span{display:flex;align-items:center;gap:8px}
+.en-help .en-i{width:16px;height:16px}
+.en-help .en-ver{margin-left:auto;font-size:11px;color:var(--en-mut);letter-spacing:.1em}
+.en-bnav{display:none}
+/* PREVIA */
+body.en-s-previa .en-bg,body.en-s-alineaciones .en-bg,body.en-s-menu .en-bg{background-image:url(../assets/ui/fondo-horizontal-previa.webp)}
+
+/* ============ VERTICAL ============ */
+@media(max-width:600px){
+ .en-bg{background-image:url(../assets/ui/fondo-vertical-suave.webp)}
+ .en-app{padding:0 10px}
+ .en-top{height:50px;gap:6px}
+ .en-top .en-logo{display:none}
+ .en-top .en-sim{display:block}
+ .en-tabs,.en-help{display:none!important}
+ .en-main{overflow:hidden;padding-bottom:66px}
+ .en-bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;height:62px;background:rgba(8,12,10,.94);border-top:1px solid var(--en-line);z-index:5}
+ .en-bnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font:700 10px/1 'Barlow Semi Condensed';letter-spacing:.02em;text-transform:uppercase;color:var(--en-mut)}
+ .en-bnav a .en-i{width:21px;height:21px}
+ .en-bnav a.en-on{color:#141414;background:var(--en-y)}
+ /* previa */
+ body.en-s-previa .en-main{padding-bottom:0}
+}
+
+/* ================= SEGUNDA TANDA ================= */
+/* final del partido */
+body.en-s-final .en-bg{background-image:url(../assets/ui/victoria-fondo.webp)}
+@media(max-width:600px){
+ body.en-nonav .en-main{padding-bottom:0}
+}
+
+/* ================= TERCERA TANDA: ajustes pedidos ================= */
+.en-dock{display:none}
+@media(max-width:600px){
+ /* previa y alineaciones: barra inferior */
+ .en-dock{display:grid;position:fixed;left:0;right:0;bottom:0;height:84px;z-index:5;grid-template-columns:1fr 1fr 100px 1fr 1fr;align-items:center;padding:0 4px;background:rgba(8,12,10,.95);border-top:1px solid var(--en-line)}
+ .en-dock a{display:flex;flex-direction:column;align-items:center;gap:7px;font:700 10px/1 'Barlow Semi Condensed';letter-spacing:.03em;text-transform:uppercase;color:#C3CAC6;text-align:center}
+ .en-dock a .en-i{width:22px;height:22px}
+ .en-dock a.en-go{color:var(--en-y);font-size:12px;font-weight:800;transform:translateY(-20px)}
+ .en-dock a.en-go span{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#FBDD6B,#EDBA22);color:#141414;border:2px solid #fff3c4;box-shadow:0 0 0 6px rgba(8,12,10,.95),0 0 34px rgba(242,194,48,.5)}
+ .en-dock a.en-go span .en-i{width:34px;height:34px;stroke-width:2}
+ body.en-s-previa .en-main,body.en-s-alineaciones .en-main,body.en-s-menu .en-main{padding-bottom:118px!important}
+}
+
+/* ================= TAMAÑOS REALES =================
+   En un celular la pantalla visible es más baja que 844 (cerca de 660 con las barras del navegador).
+   Nada se achica para entrar: los bloques conservan su alto y la pantalla se desliza. */
+@media(max-width:600px){
+ body.en-s-previa .en-bg,body.en-s-alineaciones .en-bg,body.en-s-menu .en-bg{background-image:url(../assets/ui/fondo-vertical-previa.webp)}
+}
+/* celular acostado: la composición horizontal entra escalada (movimiento.js); sin barra de ayuda */
+.en-acostado .en-help{display:none}
+.en-acostado .en-app{padding:0 84px}
+.en-acostado .en-band{margin:10px -84px 0}
+/* <<< PORTADO:FIN */
