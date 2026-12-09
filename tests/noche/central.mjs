@@ -1,7 +1,7 @@
 /* 2. Central — diseno/objetivo/central-h.jpg, central-v.jpg
    #fxHub (js/fifa/central.js): correo, AVANZAR + «Para seguir de cerca», red de fichajes / noticias / tabla y los 4 accesos.
-   En vertical: AVANZAR, correo, 2 noticias, tabla de 4 filas, accesos 2x2 y, al final, la franja «Para seguir de cerca»
-   (la maqueta no la muestra en vertical; es un control de la 13.0 y se conserva). */
+   En vertical (GUIA.md): AVANZAR, correo, 2 noticias, tabla de 4 filas y accesos 2x2; «Para seguir de cerca» y la red de
+   fichajes no van. */
 const H = '#fxHub.en-s-central';
 export default {
   nombre: 'central', necesita: 'carrera',
@@ -50,7 +50,7 @@ export default {
       if (C.tabla !== 4 || C.yo !== 1) f.push(`central: en vertical la tabla lleva 4 filas con el equipo adentro (${C.tabla} filas, ${C.yo} del equipo)`);
       if (C.tiles !== 4 || C.cols !== 2) f.push(`central: en vertical los 4 accesos van en 2x2 (${C.tiles} en ${C.cols} columnas)`);
       if (C.seguir || C.red) f.push('central: en vertical «Para seguir de cerca» (el grande) y la red de fichajes no van');
-      if (!C.seguirV) f.push('central: en vertical falta la franja «Para seguir de cerca» (control de la 13.0)');
+      if (C.seguirV) f.push('central: en vertical no va ninguna franja de «Para seguir de cerca» (GUIA.md, 2. Central)');
       if (!C.orden.every((y, i) => y >= 0 && (!i || y > C.orden[i - 1]))) f.push(`central: en vertical el orden es AVANZAR, correo, noticias, tabla, accesos (${C.orden.map(Math.round).join()})`);
     } else {
       if (C.noticias !== 3) f.push(`central: van 3 noticias (hay ${C.noticias})`);
@@ -58,7 +58,6 @@ export default {
       if (C.tiles !== 4 || C.cols !== 4) f.push(`central: los 4 accesos van en una fila (${C.tiles} en ${C.cols} columnas)`);
       if (!C.seguir || !/assets\/ui\/jugador-silueta-v|blob:/.test(C.seguirFoto)) f.push(`central: falta «Para seguir de cerca» con la foto del jugador (${C.seguirFoto})`);
       if (!C.red || !/assets\/ui\/fichajes/.test(C.redFoto)) f.push(`central: falta la red de fichajes con su foto (${C.redFoto})`);
-      if (C.seguirV) f.push('central: la franja vertical de «Para seguir de cerca» se ve en horizontal');
       if (!(C.orden[1] < C.orden[0] && C.orden[0] < C.orden[2] && C.orden[2] === C.orden[3] && C.orden[3] < C.orden[4])) f.push(`central: el orden es correo, AVANZAR, fichajes / noticias / tabla, accesos (${C.orden.map(Math.round).join()})`);
     }
     if (C.yoFondo !== 'rgba(242, 194, 48, 0.16)') f.push(`central: la fila del equipo no va con fondo amarillo al 16 % (${C.yoFondo})`);
@@ -83,7 +82,7 @@ export default {
     await ir(`${H} .en-c3 .en-tile >> nth=1`, pag('league'), 'el acceso Calendario');
     await ir(`${H} .en-c3 .en-tile >> nth=2`, pag('board'), 'el acceso Finanzas');
     await ir(`${H} .en-c3 .en-tile >> nth=3`, pag('advanced'), 'el acceso Academia');
-    await ir(ctx.vertical ? `${H} .en-segv` : `${H} .en-c1 .en-seg`, () => { const m = document.getElementById('modal'), a = !!m && m.classList.contains('open') && /FICHA DEL JUGADOR/i.test(m.textContent); try { closeModal() } catch (e) { } return a || !!document.querySelector('#market.active') }, '«Para seguir de cerca» (ficha del jugador)');
+    if (!ctx.vertical) await ir(`${H} .en-c1 .en-seg`, () => { const m = document.getElementById('modal'), a = !!m && m.classList.contains('open') && /FICHA DEL JUGADOR/i.test(m.textContent); try { closeModal() } catch (e) { } return a || !!document.querySelector('#market.active') }, '«Para seguir de cerca» (ficha del jugador)');
     if (!ctx.vertical) await ir(`${H} .en-fx`, pag('market'), 'la red de fichajes (→ fichajes)');
     /* la lógica no cambia: AVANZAR lleva al partido */
     await page.evaluate(() => { try { closeModal() } catch (e) { } go('dashboard'); scrollTo(0, 0) }); await ctx.esperar(150);

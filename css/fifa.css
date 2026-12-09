@@ -47,7 +47,7 @@ html.mc-claro{
 /* medidas (no cambian con el modo). --en-alto: alto de la ventana. --en-arriba / --en-abajo: lo que ocupan las barras fijas
    de arriba y de abajo (son el padding de main); las define el armazón según el caso (sección 5) */
 :root{--en-r:3px;--en-gap:8px;--en-alto:100vh;--en-top:58px;--en-tabs:35px;--en-help:40px;--en-nav:62px;--en-px:44px;--en-z:1;
- --en-arriba:calc(var(--en-top) + var(--en-tabs) + var(--en-gap) + env(safe-area-inset-top));--en-abajo:calc(var(--en-help) + env(safe-area-inset-bottom));
+ --en-arriba:calc(var(--en-top) + var(--en-tabs) + var(--en-gap) + env(safe-area-inset-top));--en-abajo:calc(var(--en-help) + env(safe-area-inset-bottom));--en-subh:37px;
  --fx-r:3px;--fx-gap:var(--en-gap);--fx-f:'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif;--fx-top:var(--en-top);--fx-tabs:calc(var(--en-tabs) + var(--en-gap));--fx-help:var(--en-help);--eb-r:3px}
 @supports (height:100dvh){:root{--en-alto:100dvh}}
 
@@ -71,6 +71,8 @@ body.fx,body.fx main,body.fx .page{font-family:var(--fx-f)}
 /* .en-main: la columna de cada pantalla nueva. En la app el documento es el que desliza (no hay contenedor con
    desplazamiento interno): llena la ventana y, si el contenido es más alto, crece */
 .en-main{display:flex;flex-direction:column;gap:var(--en-gap);min-height:calc(var(--en-alto) - var(--en-arriba) - var(--en-abajo))}
+/* con la fila de sub-pestañas #enSub a la vista, la columna descuenta su alto (--en-subh: 37 px; 32,5 en vertical) */
+:where(main:has(>#enSub:not([hidden]))) .en-main{min-height:calc(var(--en-alto) - var(--en-arriba) - var(--en-abajo) - var(--en-subh))}
 /* una raíz en-r puesta como hija directa de una .page se ve aunque el CSS de la 12.x oculte «todo lo que no sea su
    contenedor» (body.m12-on #dashboard>*:not(#m12Club){display:none!important} y parecidas). Para ocultarla: atributo hidden */
 body.fx .page>.en-r:not(#_#_#_){display:block!important}
@@ -636,7 +638,7 @@ html.mc-claro body.fx #ebClubMenu{box-shadow:0 12px 32px rgba(15,23,42,.16)!impo
 
 /* ============ VERTICAL (celular parado) ============ */
 @media(max-width:600px){
- :root{--en-top:50px;--en-px:10px;--en-arriba:calc(var(--en-top) + env(safe-area-inset-top));--en-abajo:calc(var(--en-nav) + 4px + env(safe-area-inset-bottom))}
+ :root{--en-top:50px;--en-px:10px;--en-arriba:calc(var(--en-top) + env(safe-area-inset-top));--en-abajo:calc(var(--en-nav) + 4px + env(safe-area-inset-bottom));--en-subh:32.5px}
  /* los bloques viejos que sangran 13-16 px a cada lado (css/mc12-diseno.css, css/inicio.css): con el margen de 10 px se salían del ancho */
  body.fx main .m12-hero,body.fx main .m12-pcard,body.fx main .x-title,body.fx main .m12-std,body.fx #dashboard>.between,body.fx #miH .lr{margin-left:calc(-1 * var(--en-px));margin-right:calc(-1 * var(--en-px))}
  body.fx.fx-sinbarra{--en-arriba:calc(10px + env(safe-area-inset-top));--en-abajo:calc(12px + env(safe-area-inset-bottom))}

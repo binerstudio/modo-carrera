@@ -97,7 +97,7 @@ const AREAS = {
   },
 }
 
-const COMUN = `Antes que nada leé COMPLETO ${SP}/BRIEF.md (encargo común: reglas duras, decisiones, arquitectura y, sobre todo, la sección 6 «La base está lista») y, completos, ${REPO}/diseno/GUIA.md y ${REPO}/diseno/MOVIMIENTO.md. Después la cabecera de ${REPO}/js/fifa/fifa.js (40 líneas).
+const COMUN = `Antes que nada leé COMPLETO ${SP}/BRIEF.md (encargo común: reglas duras, decisiones, arquitectura y, sobre todo, las secciones 6 «La base está lista» y 7 «Lo aprendido en central y plantel») y, completos, ${REPO}/diseno/GUIA.md y ${REPO}/diseno/MOVIMIENTO.md. Después la cabecera de ${REPO}/js/fifa/fifa.js (40 líneas).
 Trabajás en ${REPO}, en el mismo árbol que otro agente que está haciendo OTRA área al mismo tiempo: tocá SOLO los archivos de tu encargo; no hagas commits ni uses git stash / checkout / reset / clean / restore.
 Puede que una corrida anterior de este mismo encargo se haya cortado por límite de uso: mirá primero tus notas (${SP}/notas/<área>.md) y git status / git diff --stat de tus archivos; si ya hay trabajo, es tuyo: seguí desde ahí sin rehacer lo que está bien.
 Sé económico y ordenado: actualizá tus notas después de cada paso terminado; no releas enteros archivos enormes (Grep y tramos); mirá las imágenes que hagan falta para decidir, no de más.
@@ -152,7 +152,7 @@ PASOS (anotá el avance en tus notas después de cada uno)
 7. MOVIMIENTO: solo el cableado que le toca a tu pantalla según BRIEF sección 6 (clases que el módulo espera, MCMov.entrar / marcador / barras / momento con guarda). El ajuste fino del movimiento lo hace otra etapa.
 8. FICHA(S) del arnés: completá bloques (cada bloque de la objetivo que tu pantalla muestra, con su selector) y revisar (comprobaciones propias de la pantalla). El arnés tiene que pasar sin fallas en tu(s) pantalla(s) en los 5 tamaños; una regla general que de verdad no corresponde va en sinReglas con su motivo.
 9. MODO CLARO: una captura en claro de cada pantalla: legible y sin nada roto.
-10. PRUEBAS DE COMPORTAMIENTO: en ${SP}/mapa/pruebas.md (sección 1: tabla con duraciones) elegí las que pasan por tus pantallas y corré las que duren menos de 6 minutos (node tests/<prueba>.mjs http://localhost:8080/index.html, con los argumentos que use el CI en .github/workflows/pruebas.yml). Si alguna falla por tu trabajo, arreglalo en tu dibujo (no en la prueba). Anotá cuáles corriste y cómo dieron.
+10. PRUEBAS DE COMPORTAMIENTO: en ${SP}/mapa/pruebas.md (sección 1: tabla con duraciones) elegí las 2 a 4 que de verdad pasan por tus pantallas y duran menos de 5 minutos, y corrélas una vez al final (node tests/<prueba>.mjs http://localhost:8080/index.html, con los argumentos que use el CI en .github/workflows/pruebas.yml). Si alguna falla por tu trabajo, arreglalo en tu dibujo (no en la prueba). Anotá cuáles corriste y cómo dieron.
 11. Cerrá tus notas con los apartados fijos («Bloques que quedaron afuera», «Pedidos a la base», «Decisiones», «Pendientes») y devolvé la salida.`
 
 const revisar = (k, a, tanda) => `${COMUN}

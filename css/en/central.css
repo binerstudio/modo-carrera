@@ -83,7 +83,6 @@ body.fx #dashboard>#m12Club,body.fx #dashboard>:not(#fxHub){display:none!importa
 .en-nums>span b{display:block;font:800 26px/1 'Barlow Semi Condensed'}
 .en-nums>span small{font:700 10px/1.5 'Barlow Semi Condensed';color:var(--en-mut);letter-spacing:.1em}
 .en-seg .en-ph.en-cara{background-position:center top}
-.en-segv{display:none}
 /* red de fichajes */
 .en-mv .en-mvr{display:flex;align-items:center;gap:10px;font:600 13px/1.2 'Barlow Semi Condensed';color:var(--en-t4)}
 .en-mv .en-mvr>span:not(.badge-wrap){min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -112,10 +111,4 @@ body.fx #dashboard>#m12Club,body.fx #dashboard>:not(#fxHub){display:none!importa
  .en-nw button:nth-child(3){display:none}
  .en-ctb .en-tb td:nth-child(2)>span:last-child{max-width:calc(100cqw - 172px)}
  /* «Para seguir de cerca» en vertical: la maqueta no lo muestra; queda como franja al final, del alto de un acceso */
- .en-segv{display:flex;order:5;height:64px;padding:0 14px;justify-content:center}
- .en-segv .en-kick{font-size:10px}
- .en-segv .en-nm{font-size:18px;margin-top:5px}
- .en-segv .en-cl{font-size:12px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- .en-segv .en-nums,.en-segv .en-dots{display:none}
- .en-segv .en-ph{inset:0 0 0 62%;background-position:center 13%}
 }

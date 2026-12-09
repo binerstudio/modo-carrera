@@ -2,7 +2,8 @@
    El marcado de la maqueta (diseno/index.html, S.central) con los datos que el juego ya tiene; solo presentación.
    correo → FX.bandeja() · AVANZAR → FX.avanzar() · «Para seguir de cerca» → FX.verJugador() · red de fichajes → go('market') ·
    noticias → go('news') · tabla y calendario → MC12.leagueTab() · accesos → go('tactics' | 'board' | 'advanced').
-   En vertical «Para seguir de cerca» (la maqueta no lo muestra) queda como franja al final: en-segv.
+   En vertical la guía pide AVANZAR, correo, 2 noticias, tabla de 4 filas y los 4 accesos: «Para seguir de cerca» y la red de
+   fichajes no van (el CSS los oculta).
    Va después de js/fifa/fifa.js y cuelga de window.FX: hub, avanzar, proximo, verJugador, diaLargo. CSS: css/en/central.css */
 (function () {
 'use strict';
@@ -73,7 +74,7 @@ function hub() {
    ${TH.length ? `<span class="en-mv">${TH.slice(-3).reverse().map(mov).join('')}</span>` : '<span class="en-mvt">El mercado está abierto. Tus ojeadores siguen a los mejores jugadores de cada liga.</span>'}</button>
    <div class="en-p en-cnw"><div class="en-hd">Noticias</div><div class="en-nw">${news.map(n => `<button type="button" onclick="go('news')">${n.kick ? `<small>${esc(n.kick)}</small>` : ''}<span>${esc(limpio(n.title))}</span></button>`).join('')}</div></div>
    <div class="en-p en-ctb" role="button" tabindex="0" onclick="MC12.leagueTab('table')" onkeydown="if(event.key==='Enter')this.click()"><div class="en-hd">Tablas</div><table class="en-tb"><tr><th></th><th>${esc(liga)}</th><th>PJ</th><th>PTS</th></tr>${filas}</table></div></div>
-  <div class="en-c3">${t("go('tactics')", 'tacticas', 'Tácticas', [c.formation, c.style].filter(Boolean).join(' · ') || 'Formación y plan de juego')}${t("MC12.leagueTab('calendar')", 'calendario', 'Calendario', 'Partidos y resultados')}${t("go('board')", 'finanzas', 'Finanzas', (window.mcMoney ? mcMoney(c.budget) : '$' + c.budget + 'M') + ' · Directiva ' + (+c.board || 0) + '%')}${t("go('advanced')", 'academia', 'Academia', 'Juveniles y cantera')}</div>${hSeguir(S, 'en-segv')}`;
+  <div class="en-c3">${t("go('tactics')", 'tacticas', 'Tácticas', [c.formation, c.style].filter(Boolean).join(' · ') || 'Formación y plan de juego')}${t("MC12.leagueTab('calendar')", 'calendario', 'Calendario', 'Partidos y resultados')}${t("go('board')", 'finanzas', 'Finanzas', (window.mcMoney ? mcMoney(c.budget) : '$' + c.budget + 'M') + ' · Directiva ' + (+c.board || 0) + '%')}${t("go('advanced')", 'academia', 'Academia', 'Juveniles y cantera')}</div>`;
   marcar(); const h = $('en-css-central'); if (h && !h.sheet) h.addEventListener('load', marcar, { once: true });
 }
 /* movimiento: el día marcado se desliza (MCMov.marcador); se vuelve a medir si cambia la ventana o si la hoja llega tarde */
