@@ -22,12 +22,7 @@ const sigla = n => String(n || '').replace(/^(Club |CA |CD |FC |AC |SS |RC |Real
 const ph = (n, o) => `<span class="en-ph" style="background-image:url(${fotoUrl(n, o || { m: true })})"></span>`;
 const B = 'button type="button" class="en-p ';
 
-function proximo() {
-  const c = CAR(); if (!c || !window.MC12) return null; let ev = [], cur = null;
-  try { ev = MC12.calEvents(c).filter(e => e && e.d).sort((a, b) => a.d - b.d) } catch (e) { }
-  try { cur = MC12.current() } catch (e) { }
-  return { ev, nx: ev.find(e => !e.played), cur };
-}
+const proximo = FX.proximo;   /* vive en la base (js/fifa/fifa.js): también lo usan el inicio y Noticias, que cargan al arranque */
 /* la semana de la 13.0: hoy (3 días antes del próximo partido, como Noticias), mercado, entrenamiento, PARTIDO y descanso */
 function dias(P, c) {
   const d0 = P && P.nx ? new Date(P.nx.d) : new Date(c.season, 7, 1); d0.setDate(d0.getDate() - 3);
@@ -85,6 +80,6 @@ function diaLargo(d) { try { d = d.toLocaleDateString('es-AR', { dateStyle: 'ful
 function avanzar() { try { if (window.MC12 && MC12.current && !MC12.current()) { toast('No hay partidos pendientes esta temporada'); return } openMatch() } catch (e) { try { openMatch() } catch (e2) { } } }
 function verJugador(n) { try { if (window.mcFichaJugador && mcFichaJugador(n)) return } catch (e) { } go('market') }
 
-Object.assign(FX, { hub, avanzar, proximo, verJugador, diaLargo });
+Object.assign(FX, { hub, avanzar, verJugador, diaLargo });
 try { if (CAR() && document.querySelector('#dashboard.active')) hub() } catch (e) { }   /* si ya está abierta */
 })();

@@ -10,34 +10,26 @@ pocas llamadas: al terminar cada agente → commit WIP + lanzar el siguiente; la
 
 ## Fases
 1. [x] Base: color, armazón, arnés `tests/noche.mjs`, módulo de movimiento (commit 0982e6a).
-2. [ ] 19 pantallas objetivo (encargos en `scratchpad/encargos/<área>-<tanda>.md`; se generan con `herramientas/encargos.mjs`)
-   - [x] central (revisada por el orquestador; en vertical se sacó la franja «Para seguir de cerca»: GUIA §2)
-   - [x] plantel (revisada por el orquestador: coincide en h y v)
-   - [x] tacticas (área plantel) — hecha (opus) y revisada por el orquestador el 13-dic: coincide en h y v
-   - [x] previa + alineaciones + menu (área partido) — hechas (opus) y revisadas por el orquestador el 13-dic: coinciden en h y v
-   - [x] final (área partido) — hecha (opus) y revisada el 13-dic: coincide en h y v (sin «Lo que cambió»)
-   - [x] inicio + jugar — hechas (opus) y revisadas el 13-dic: coinciden en h y v. Retoques pedidos al mismo agente (centrado de
-     nombres de liga, 4-6 px del título de jugar-v, chips 23 px, legibilidad de «Cargar partida», fotos diferidas sin temporizador)
-   - [x] fichajes — hecha (opus) y revisada el 13-dic: coincide en h y v · [ ] negociacion — lanzado 13-dic (opus)
-   - [x] temporada — hecha (opus) y revisada el 13-dic: coincide en h y v · [ ] copas — lanzado 13-dic (opus; + retoque PTS en v)
-   - [x] finanzas (oficina) — hecha (opus) y revisada el 13-dic: coincide en h y v
-   - [x] noticias — hecha (opus) y revisada el 13-dic: coincide en h y v
-   - [ ] nuevacarrera — lanzado 13-dic (opus)
-   - [ ] torneos · [ ] cuenta · [ ] federacion — los tres lanzados el 13-dic (opus)
+2. [x] 19 pantallas objetivo — TODAS hechas y revisadas por el orquestador (13-dic). Arnés completo
+   `node tests/noche.mjs URL --sin-resto` → «19 pantallas · h, v, 664, 550, acostado · 38 comparaciones · NOCHE · OK» (commit b3c4e88
+   y otra vez después de la carga diferida del JS de la carrera).
+   central · plantel · tacticas · previa · alineaciones · menu · final · inicio · jugar · fichajes · negociacion · temporada · copas ·
+   finanzas · noticias · nuevacarrera · torneos · cuenta · federacion.
 3. [ ] Resto de la app a los mismos componentes (inventario: `tests/noche/resto.mjs`, 22 pantallas; GUIA «pantallas sin objetivo propio» + tabla de cabeceras)
 4. [ ] Movimiento fino con las skills (emil-design-eng, animate, choreograph, mobile-native) + `review-animations` → tabla al informe
-5. [ ] Carga: `tests/carga-movil.mjs` ≤ 5350 KB SIN subir el límite (la guía lo pide). 13-dic con el inicio nuevo: **5519 KB** (+169).
-   Suben: 4 fotos -m a la vista en 390x664 (123 KB), Barlow 800 (22,6), inicio.js. Plan afinado (medido el 13-dic):
-   0. PODA de CSS heredado de contenedores que el rediseño deja SIEMPRE ocultos: css/mc12-diseno.css reparte así (KB): #m12Q 19,4 ·
-      #m12L 18,3 · #m12N 15,7 · #m12K 13,0 · #m12M 12,8 · #m12H 12,2 · #m12Club 8,6 · #m12K2 7,4 · #m12NC 5,9 · #m12T 5,9 (≈119 de 200);
-      etapa-b.css ≈11 más. Hacerlo al final (script con selector→contenedor oculto; comparar capturas antes/después + suite).
-      OJO #m12M (menú/partido en vivo) no está siempre oculto. Ver por área qué oculta cada render (reglas display:none de css/en/*.css).
-   (lo de abajo, si todavía falta)
-   a. `js/fifa/<área>.js` de la carrera fuera del arranque: `FX.js(área)` (se piden al entrar a newcareer / con partida guardada / en reposo;
-      stub que repinta al llegar; `.page.active` oculta mientras falta, para que no se vea el diseño viejo).
-   b. borrar CSS muerto: bloque «HEREDADO 13.0» de css/fifa.css (~28 KB), css/inicio.css (8,5 KB) si el inicio nuevo no lo usa.
-   c. si hace falta: css de capas (torneo-zona 38, cuenta 26, torneos 20 KB) a demanda + precarga en reposo.
-   d. momentos y papelitos del movimiento (5 KB) perezosos.
+5. [ ] Carga: `tests/carga-movil.mjs` ≤ 5350 KB SIN subir el límite. Medido con herramientas/peso.mjs:
+   13-dic antes: 5552,8 KB · **con el JS de la carrera diferido (hecho, 5a): 5450,9 KB** (+101 sobre el límite).
+   a. [x] `js/fifa/{central,plantel,partido,fichajes,oficina,temporada,nuevacarrera}.js` fuera del arranque: `FX.js()` los pide al primer
+      `go(id≠home)` y, si no, en reposo detrás de las hojas de área (cssReposo). Mientras faltan: `html.en-js-falta` oculta `.page.active`
+      (tope 4 s). Al llegar: `despues(activa())` + `revisar()`. `FX.proximo` pasó a la base (lo usan inicio y noticias en el arranque).
+   b. [ ] CSS de capas a demanda («oculto hasta que llega la hoja» + precarga en reposo): css/torneo-zona.css (38,3), css/cuenta.css (21,8),
+      css/torneos.css (16,5) ≈ −76 KB.
+   c. [ ] PODA de CSS heredado de contenedores que el rediseño deja SIEMPRE ocultos (hacerlo DESPUÉS de la fase 3): css/mc12-diseno.css
+      reparte así (KB): #m12Q 19,4 · #m12L 18,3 · #m12N 15,7 · #m12K 13,0 · #m12M 12,8 (NO siempre oculto) · #m12H 12,2 · #m12Club 8,6 ·
+      #m12K2 7,4 · #m12NC 5,9 · #m12T 5,9; bloque «HEREDADO 13.0» de css/fifa.css (~28); css/fifa.css:554-555 y css/etapa-b.css:308-309 (.cbg);
+      css/etapa-b.css:238; css/etapa-d.css 35-50 y 55 (.ndPortal…). Script selector→contenedor oculto; capturas antes/después + suite.
+   d. [ ] si todavía falta: momentos y papelitos del movimiento (5 KB) perezosos.
+   NO: diferir assets/jugadores/fotos.js (81,6 KB): hace Object.assign(window.MC_FOTOS, …) y pisaría las fotos del pack si llega tarde.
 6. [ ] Pruebas de diseño viejas a actualizar: tests/rediseno.mjs parte D (inicio 390/430), tests/etapa-b.mjs «mosaicos… dibujo»,
    tests/logo.mjs :162 (fondo rgb(5,8,7)) y «nombre calcado» en celular, tests/escritorio.mjs:87 (inicio a 1920). Las de comportamiento NO.
 7. [ ] Verificación final adversaria (funciones perdidas, datos inventados, lógica intacta: `git diff b56a6de --stat` solo dibujo), suite completa local.
@@ -144,3 +136,33 @@ los arreglos se piden al mismo agente con SendMessage (conserva su contexto).
   oficina (ajustes-carrera, respaldo; hoja de la noticia) · inicio (inicio-sin-partida, personalizar, cargar-partida) · cuenta (ajustes, tienda-gemas, login) ·
   online (ligas-online) · torneos (asistente, torneo en curso) · federacion (4) · partido (en vivo, entretiempo, sorteo, prensa, celebraciones, logros).
 - tests/logo.mjs «nombre calcado» en celular: actualizar cuando terminen torneos / cuenta / federación (param conNombre en pantalla()).
+
+## Sesión del 13-dic (tarde) · lo que cambió en la base (para agentes nuevos y para el informe)
+- **Barra de arriba del inicio en las pantallas sin barras** (`#enTopI`, js/fifa/fifa.js `topInicio()`; usa `MCInicio.barra({esc:false, volver:true})`,
+  clase `body.en-topi`): nueva carrera, cargar partida, personalizar, ajustes sin carrera, etc. En el celular trae la flecha de volver
+  (32 px) y no trae el engranaje; `#enVolver` y los botones del pie que no son «Volver» se ocultan. La maqueta la llama `topInicio`.
+- **Logo de la barra de arriba** (inicio, `#enTopI`, encabezado de la carrera): candado horizontal blanco de la maqueta (símbolo 20 px, raya,
+  título 9,9 px y subtítulo 3,3 px; en vertical solo el símbolo de 30 px). Antes la C era amarilla → tests/logo.mjs exige AMARILLO: actualizar (fase 6).
+- **Sub-pestañas**: la activa queda a 70 px del borde cuando la fila desborda (regla de diseno/movimiento.js:143), solo al cambiar de pestaña.
+  Lo mismo en js/federacion/federacion.js:220.
+- **Sin desliz suave con el movimiento apagado**: `html:not(.mc-mov){scroll-behavior:auto!important}` (css/movimiento.css); el heredado
+  css/mc12-diseno.css:19 lo ponía siempre.
+- **Arnés**: `quieto()` espera a que las fotos de fondo de assets/ui estén decodificadas; `medir()` desliza con `behavior:'instant'`.
+- Nueva carrera · afuera: «Objetivo» del club (objetivos(c) necesita la carrera creada, js/etapa-b/etapa-b.js:112-118), estrellas de dificultad
+  por club (solo existe la dificultad de la partida, #difficulty, js/core/01-base-v4.js:137); el buscador filtra clubes (js/mc12-diseno.js:1261).
+  El panel muestra Dificultad / Entrenador / Partida (datos reales del formulario).
+- Negociación · afuera: «Interés del jugador en venir», «También lo quieren», informe del ojeador en texto, «Bono por objetivos» (los bonos van
+  en la ventana siguiente, js/mercado/negociacion.js:150-155), fechas del historial; «X pide» solo después de la contraoferta (negociacion.js:175).
+- Copas · afuera: hora del partido (roundDate js/mc12-diseno.js:879 solo da fecha), tarjeta «Selecciones · Eliminatorias», «Detalle completo».
+- Torneos · afuera: «Apertura y Clausura» / «Grupos + llaves» de ejemplo → tipos reales (Copa, Liga, Torneo Mixto, Supercopa). Extras que se
+  conservan: menú ⋮ y enlaces chicos Tabla / Calendario / Equipos / Ajustes (funciones que existían).
+- Federación: Promoción como −/+ (0–3) (la maqueta trae un conmutador; el dato real es un número); sub-pestañas reales del editor.
+- Cuenta: textos «JUEGA ONLINE» / «Iniciar Sesión · Crear Cuenta» siguen como en la 13.0 porque los fijan tests/rediseno.mjs:64 y tests/cuenta.mjs:93
+  (comportamiento) → la objetivo dice «JUGÁ ONLINE» / «Iniciar sesión · Crear cuenta». Se conservan el botón de volver y el ojo de la contraseña.
+- tests/logo.mjs: 6 fallas esperadas a actualizar en la fase 6 (2 «nombre calcado» del inicio en el celular; 4 de torneos: `pantalla(pg,'torneos',…,'#mcTor')`
+  busca el logo dentro de #mcTor y ahora está en la barra común → raíz 'body' / '#miH .top'; + color de la C).
+- Pedidos a la base que quedan: FX.volver() no cierra #mcTor / #mcFed (los agentes escuchan en captura `#fxHelp .vo`); `#sheet` no escala en acostado
+  (solo el menú y las hojas del partido); `resto-plantel-lista [h]` panelesRectos (#m12Q div.kv); FX.diaLargo sin uso; regla muerta
+  `body.fx #miH .lr{margin…}`; federación oculta main / nav.nav con `body.fx:has(#mcFed.conNav)`.
+- Copia congelada para correr la suite sin que la contaminen los agentes: `scratchpad/snap` servida en :8090 con `herramientas/suite.sh`
+  (resultados en `scratchpad/suite1/`). NO se copia a .trabajo/.

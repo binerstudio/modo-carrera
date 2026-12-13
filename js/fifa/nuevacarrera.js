@@ -93,4 +93,6 @@ function enganchar() {
   Object.keys(o).forEach(k => { w[k] = o[k] }); w.__nc = 1; window.go = w;
 }
 if (document.readyState === 'complete') setTimeout(enganchar, 0); else addEventListener('load', () => setTimeout(enganchar, 0));
+/* este archivo se pide recién al salir del inicio (FX.js): si llega con la pantalla ya abierta, se dibuja */
+try { if (document.querySelector('#newcareer.active')) { vigilar(); pintar(true) } } catch (e) { console.warn('FX nuevacarrera', e) }
 })();

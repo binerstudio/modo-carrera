@@ -23,6 +23,9 @@
        (m:false fuerza la grande); -v con v:true; pos = background-position.
    - FX.fotoUrl(nombre, {v, m})  solo la ruta de esa foto.
    - FX.cab(foto, titulo, subtitulo, htmlDerecha, pos)  cabecera de sección (.en-p.en-sh) con su foto.
+   - FX.cabCapa(foto, titulo, subtitulo, 'X.cerrar()', htmlDerecha, pos)  cabecera de una CAPA de pantalla completa: la capa lleva
+       la clase en-capa (css/fifa.css: ocupa el lugar de main entre las barras; lo de atrás no se ve) y adentro .ebIn > cabecera + bloques.
+       Fila de sub-pestañas propia: <div class="en-subs"><button class="en-on">…</button>…</div> (el mismo estilo de #enSub).
    - FX.kpi(rotulo, valor, clase) dato de cabecera (.en-kpi).
    - FX.vert()  true en celular parado: (max-width:600px), el mismo corte que el CSS.
    - FX.acostado()  true en celular acostado (html.en-acostado).
@@ -87,6 +90,8 @@ const IC = { mail: I('mail'), gema: I('gem'), campana: I('bell'), atras: I('back
 function fotoUrl(nombre, o) { o = o || {}; return 'assets/ui/' + String(nombre).replace(/[^a-z0-9-]/gi, '') + (o.v ? '-v' : '') + ((o.m == null ? vert() : o.m) ? '-m' : '') + '.webp' }
 function foto(nombre, o) { o = o || {}; return `<div class="en-ph" style="background-image:url(${fotoUrl(nombre, o)})${o.pos ? ';background-position:' + esc(o.pos) : ''}"></div>` }
 function cab(img, titulo, sub, der, pos) { return `<div class="en-p en-sh">${foto(img, { pos })}<div class="en-tt">${esc(titulo)}</div>${sub ? `<div class="en-ts">${esc(sub)}</div>` : ''}${der ? `<div class="en-rt">${der}</div>` : ''}</div>` }
+/* cabecera de una capa .en-capa: la de sección con su foto + «volver» (lleva .ebHd y .bk: de ahí cierran FX.volver(), las barras y las pruebas) */
+function cabCapa(img, titulo, sub, cerrar, der, pos) { return `<header class="ebHd en-p en-sh en-noche">${foto(img, { pos })}<button type="button" class="bk" onclick="${esc(cerrar)}" aria-label="Volver">${I('back')}</button><h1 class="en-tt">${esc(titulo)}</h1>${sub ? `<div class="en-ts">${esc(sub)}</div>` : ''}${der ? `<div class="en-rt">${der}</div>` : ''}</header>` }
 function kpi(rotulo, valor, clase) { return `<div class="en-kpi"><small>${esc(rotulo)}</small><b${clase ? ` class="${esc(clase)}"` : ''}>${esc(valor)}</b></div>` }
 
 /* ---------- camiseta en SVG (los colores de cada club; si no figura, el genérico estable). Solo para mostrar camisetas ---------- */
@@ -201,6 +206,15 @@ function pintarEstado() {
   if (document.body.classList.contains('en-topi')) topInicio(true);
 }
 
+/* el calendario del club en orden y su próximo partido (funciones que ya existían: MC12.calEvents, MC12.current). Lo usan la
+   central, el inicio (js/inicio/inicio.js) y Noticias (js/etapa-d/noticias.js), que cargan al arranque: por eso vive en la base */
+function proximo() {
+  const c = CAR(); if (!c || !window.MC12) return null; let ev = [], cur = null;
+  try { ev = MC12.calEvents(c).filter(e => e && e.d).sort((a, b) => a.d - b.d) } catch (e) { }
+  try { cur = MC12.current() } catch (e) { }
+  return { ev, nx: ev.find(e => !e.played), cur };
+}
+
 /* ---------- barra de arriba del inicio en las pantallas sin barras (nueva carrera, cargar partida y lo que se abre sin carrera) ----------
    La maqueta las dibuja con la barra del inicio (topInicio: logo, gemas, nivel, notificaciones, cuenta, ajustes). Es la misma de #miH
    (MCInicio.barra, js/inicio/inicio.js) en #enTopI, primer hijo de main: así el celular acostado la escala junto con main. Sin la barra
@@ -227,8 +241,11 @@ function ayuda() {
   if (mn && !$('enVolver')) { const b = document.createElement('button'); b.id = 'enVolver'; b.type = 'button'; b.innerHTML = I('back') + 'Volver'; b.onclick = volver; mn.insertBefore(b, mn.firstChild) }
 }
 function volver() {
-  const panel = document.querySelector('.ebPan,#mcCta,#mcTor,#mcOn,#miPanel'); if (panel) { try { MCCuenta.cerrar() } catch (e) { } try { MCTitulos.cerrar() } catch (e) { } return }
+  const capas = document.querySelectorAll('.ebPan,#mcCta,#mcTor,#mcOn,#miPanel'), panel = capas[capas.length - 1];
+  if (panel) { const bk = panel.classList.contains('ebPan') && panel.querySelector('.ebHd .bk'); if (bk) { bk.click(); return } try { MCCuenta.cerrar() } catch (e) { } try { MCTitulos.cerrar() } catch (e) { } return }
   hist.pop(); const p = hist.pop(); go(p && (CAR() || ['home', 'newcareer', 'saves', 'more', 'players', 'backup'].includes(p)) ? p : 'home') }
+document.addEventListener('click', e => { if (!(e.target.closest && e.target.closest('nav.nav [data-go],#miH .fx-tabs button,#miH .top .logo,body>header .m12-logo'))) return;
+  document.querySelectorAll('body>.en-capa').forEach(c => { const b = c.querySelector('.ebHd .bk'); try { b && b.click() } catch (x) { } }) }, true);
 function guardar() { const c = CAR(); if (!c) { toast('No hay una partida abierta para guardar'); return } try { save(); toast('Partida guardada') } catch (e) { toast('No se pudo guardar') } }
 
 /* ---------- celular acostado (ancho > 600 y alto < 620): la composición horizontal entra escalada ----------
@@ -254,8 +271,8 @@ function hoja() {
    El inicio abre solo con css/fifa.css. Lo de cada área está en css/en/<área>.css y se pide con FX.css('<área>'):
    agrega la hoja una sola vez, con data-tema="fijo" y la misma versión que css/fifa.css, siempre en el mismo orden
    (después de css/fifa.css y antes de css/movimiento.css), así no cambia qué regla gana según por dónde se entró. */
-const AREAS = ['carrera', 'central', 'plantel', 'partido', 'noticias', 'fichajes', 'oficina', 'temporada', 'nuevacarrera', 'torneos', 'cuenta', 'federacion'];
-const DE_CARRERA = AREAS.slice(0, 8);
+const AREAS = ['carrera', 'central', 'plantel', 'partido', 'noticias', 'fichajes', 'oficina', 'temporada', 'sistema', 'nuevacarrera', 'torneos', 'cuenta', 'federacion', 'online'];
+const DE_CARRERA = AREAS.slice(0, 9);
 function css(area) {
   area = String(area || '').toLowerCase(); if (!/^[a-z0-9-]+$/.test(area) || area === 'inicio') return null;   /* el inicio va en css/fifa.css */
   let l = document.getElementById('en-css-' + area); if (l) return l;
@@ -268,10 +285,27 @@ function css(area) {
 }
 /* al salir del inicio entra todo lo de la carrera de una vez (lo común de la carrera + sus 7 áreas) */
 function cssCarrera() { DE_CARRERA.forEach(css) }
+/* ---------- JS por área ----------
+   Los dibujos de la carrera (js/fifa/<área>.js) tampoco se bajan al abrir la app: FX.js() los pide la primera vez que se sale del
+   inicio y, con el juego quieto, se adelantan junto con las hojas (cssReposo). Van todos juntos y en orden (async = false).
+   Mientras llegan, la pantalla abierta queda oculta (html.en-js-falta: nunca se ve el dibujo de la 12.x); al llegar, cada módulo se
+   instala solo y se repinta lo que esté abierto. Si la red no contesta en 4 s o un archivo falla, se muestra lo que haya. */
+const JS_CARRERA = ['central', 'plantel', 'partido', 'fichajes', 'oficina', 'temporada', 'sistema', 'nuevacarrera'];
+let jsP = null;
+function js() {
+  if (jsP) return jsP;
+  const H = document.documentElement, yo = document.getElementById('mc-fifa'), src = (yo && yo.getAttribute('src')) || 'js/fifa/fifa.js', v = src.split('?')[1] || '', base = src.split('?')[0].replace(/fifa\.js$/, '');
+  const faltan = JS_CARRERA.filter(a => !document.getElementById('mc-fifa-' + a)); if (!faltan.length) return jsP = Promise.resolve();
+  H.classList.add('en-js-falta'); const mostrar = () => H.classList.remove('en-js-falta'), t = setTimeout(mostrar, 4000);
+  jsP = Promise.all(faltan.map(a => new Promise(ok => { const el = document.createElement('script'); el.id = 'mc-fifa-' + a; el.async = false; el.src = base + a + '.js' + (v ? '?' + v : '');
+    el.onload = ok; el.onerror = () => { console.warn('FX js: no llegó ' + a); ok() }; document.body.appendChild(el) })))
+    .then(() => { clearTimeout(t); try { despues(activa()) } catch (e) { } try { revisar() } catch (e) { } mostrar() });
+  return jsP;
+}
 /* con el juego ya a la vista y quieto se adelantan todas las hojas, de a una, para que entrar a un área no espere a la red */
 function cssReposo() {
   const cola = AREAS.slice(), ocio = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 4000 }) : f => setTimeout(f, 600);
-  const paso = () => { let a; while ((a = cola.shift()) && document.getElementById('en-css-' + a)); if (!a) return; css(a); setTimeout(() => ocio(paso), 250) };
+  const paso = () => { let a; while ((a = cola.shift()) && document.getElementById('en-css-' + a)); if (!a) { try { js() } catch (e) { } return } css(a); setTimeout(() => ocio(paso), 250) };
   const visto = () => { if (document.documentElement.classList.contains('mc-cargando')) return setTimeout(visto, 500); setTimeout(() => ocio(paso), 5000) };
   if (document.readyState === 'complete') visto(); else window.addEventListener('load', visto, { once: true });
 }
@@ -284,7 +318,7 @@ function fondo(nombre) {
    cargar partida (son pantallas del inicio; la maqueta dibuja la nueva carrera sin barras) */
 const SIN_BARRA = ['newcareer', 'saves'];
 function despues(id) {
-  if (id && id !== 'home') cssCarrera();
+  if (id && id !== 'home') { cssCarrera(); js() }
   if (id === 'newcareer') css('nuevacarrera');
   if (id !== 'match' && document.body.hasAttribute('data-en-fondo')) fondo();   /* los fondos especiales son del partido: al salir vuelve el general */
   try { if (!hist.length || hist[hist.length - 1] !== id) hist.push(id); if (hist.length > 30) hist.shift() } catch (e) { }
@@ -311,7 +345,7 @@ if (typeof oGo === 'function' && !oGo.__fx) { const w = function (id) { if (id !
 if (window.MC12) ['lg', 'leagueTab', 'sqView', 'k2Tab', 'nego', 'negoTab'].forEach(f => { const o = MC12[f]; if (typeof o !== 'function' || o.__fx) return; const w = function () { const r = o.apply(this, arguments); try { tabs() } catch (e) { } return r }; w.__fx = 1; MC12[f] = w });
 try { if (window.MC12 && MC12.after) MC12.after('applyLanguage', () => { try { tabs() } catch (e) { } }) } catch (e) { }
 
-const FX = window.FX = { I, IC, ART: {}, foto, fotoUrl, cab, kpi, vert, acostado, encajar, css, cssCarrera, fondo, camiseta, figura, cara, badge, esc, gemas, nivel, sinLeer, bandeja, leidas, volver, guardar, tabs, sub, subir, pintarEstado, revisar };
+const FX = window.FX = { I, IC, ART: {}, foto, fotoUrl, cab, cabCapa, kpi, vert, acostado, encajar, css, cssCarrera, js, proximo, fondo, camiseta, figura, cara, badge, esc, gemas, nivel, sinLeer, bandeja, leidas, volver, guardar, tabs, sub, subir, pintarEstado, revisar };
 window.FXP = window.FXP || {}; window.FXP.vert = vert;
 const listo = () => {
   ayuda(); hoja();
