@@ -13,12 +13,12 @@ pocas llamadas: al terminar cada agente → commit WIP + lanzar el siguiente; la
 2. [ ] 19 pantallas objetivo (encargos en `scratchpad/encargos/<área>-<tanda>.md`; se generan con `herramientas/encargos.mjs`)
    - [x] central (revisada por el orquestador; en vertical se sacó la franja «Para seguir de cerca»: GUIA §2)
    - [x] plantel (revisada por el orquestador: coincide en h y v)
-   - [ ] tacticas (área plantel) — lanzado 13-dic 12:10 (opus)
+   - [x] tacticas (área plantel) — hecha (opus) y revisada por el orquestador el 13-dic: coincide en h y v
    - [x] previa + alineaciones + menu (área partido) — hechas (opus) y revisadas por el orquestador el 13-dic: coinciden en h y v
    - [ ] final (área partido) — lanzado 13-dic ~12:35 (opus)
    - [ ] inicio + jugar — cortado el 9-dic en el mapa (notas/inicio.md); relanzado 13-dic 12:10 (opus)
-   - [ ] fichajes · [ ] negociacion
-   - [ ] temporada · [ ] copas
+   - [ ] fichajes (lanzado 13-dic ~12:50, opus) · [ ] negociacion (después)
+   - [ ] temporada (lanzado 13-dic ~12:50, opus) · [ ] copas (después)
    - [ ] finanzas (oficina)
    - [ ] noticias
    - [ ] nuevacarrera
@@ -78,3 +78,8 @@ los arreglos se piden al mismo agente con SendMessage (conserva su contexto).
 - Pedido a la base (partido): en acostado la base no escala `#sheet`; el partido lo resolvió para su menú y sus hojas
   (`.sheet.en-hoja:has(>.vp,>.en-hj)`). Ver en la fase 3 si se generaliza.
 - OJO: `node tests/v3juego.mjs` reescribe tests/out/v3-juego-partido.png y tests/out/v3juego.json (están en git): restaurarlos antes de cada commit.
+
+- Tácticas · afuera: «Con balón / Sin balón» (la táctica es solo formation, style, mentality, width, depth, pressing, rhythm),
+  «C» de capitán, botón «Restablecer» (no hay función; en su lugar «Alinear mejor once», que ya estaba). Mentalidad con los 5 niveles
+  reales (la maqueta trae 3). «Guardar táctica» = xApply(). «Instrucciones por jugador» de la 12.x no va (se llega por la ficha del plantel).
+- Pedido a la base (tácticas): FX.revisar() solo llama a FXP.plantel (plantel.js pinta las dos; dejarlo así o llamar también a FXP.tacticas).

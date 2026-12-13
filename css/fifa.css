@@ -414,6 +414,7 @@ html.mc-claro :is(.en-noche,.en-tile,.en-sh,.en-hero1,.en-prox,.en-sq,.en-seg,.e
 #miH .en-r [role=button]{cursor:pointer}
 #miH .en-r button.en-p{background:var(--en-pan);border-top:1px solid rgb(var(--en-v) / .09);border-radius:var(--en-r);box-shadow:var(--en-sombra)}
 #miH .en-r .txt{display:block}
+#miH .en-r div.md:not(.sel){cursor:pointer}
 /* .hero y h1 / h2 traen reglas viejas de index.html (.hero, .hero:after, .hero h1, .page h1) y de la sección 4 */
 #miH .en-r .hero::after,#miH .en-r .hero::before{display:none}
 #miH .en-r .en-tt{margin:0;max-width:none;font-style:normal;font-weight:800;letter-spacing:.01em;text-transform:uppercase;text-shadow:none;color:var(--en-w);line-height:1}

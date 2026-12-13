@@ -185,13 +185,13 @@
 
 /* ---------- la previa ocupa la pantalla ---------- */
 body.fx.fx-previa>header,body.fx.fx-previa nav.nav,body.fx.fx-previa #fxHelp{display:none!important}
-body.fx.fx-previa #match>:not(#fxPrev){display:none!important}
+body.fx.fx-previa #match>:not(#fxPrev):not(#fxFin){display:none!important}
 body.fx main #fxPrev{margin:0}
 #fxPrev{gap:0;color:var(--en-w);font-family:'Barlow Semi Condensed','Arial Narrow',sans-serif;letter-spacing:0}
 /* lo que se aprieta es <button>: fuera lo que traen las hojas viejas */
-:where(#fxPrev,.en-hj) button{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;letter-spacing:inherit;border:0;background:none;border-radius:0;box-shadow:none;min-width:0;min-height:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#fxPrev button:active,.en-hj button:active{transform:none}
-:is(#fxPrev,.en-hj) button:focus-visible{outline:2px solid var(--en-y);outline-offset:2px}
+:where(#fxPrev,#fxFin,.en-hj) button{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;letter-spacing:inherit;border:0;background:none;border-radius:0;box-shadow:none;min-width:0;min-height:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#fxPrev button:active,#fxFin button:active,.en-hj button:active{transform:none}
+:is(#fxPrev,#fxFin,.en-hj) button:focus-visible{outline:2px solid var(--en-y);outline-offset:2px}
 
 /* banda: la ╳ siempre al medio, aunque los nombres midan distinto */
 #fxPrev .en-band{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:minmax(0,1fr);margin-left:calc(-1 * var(--en-px));margin-right:calc(-1 * var(--en-px));padding:0 12px}
@@ -326,3 +326,69 @@ body.fx .modal .sheet.en-hoja:has(>.vp,>.en-hj){padding:0!important;border-top:1
 /* celular acostado: el menú del partido y las hojas de la previa también van a escala, como la composición horizontal */
 html.en-acostado body.fx .modal .sheet.en-hoja:has(>.vp,>.en-hj){zoom:var(--en-z);max-height:calc((100vh - 40px) / var(--en-z))}
 @supports (height:100dvh){html.en-acostado body.fx .modal .sheet.en-hoja:has(>.vp,>.en-hj){max-height:calc((100dvh - 40px) / var(--en-z))}}
+
+/* =====================================================================================================================
+   FINAL DEL PARTIDO (#fxFin.en-r.en-main.en-s-final, primer hijo de la página match cuando match.done y ya se vio todo)
+   Hijo único .en-fin.en-victoria|en-empate|en-derrota: .en-kick · h1 · .en-sco (escudos + resultado, el local a la
+   izquierda) · .en-gls (un gol por etiqueta, del relato) · .en-ftab (Resumen / Estadísticas / Puntajes; solo celular) ·
+   .en-f3[data-tab] (.en-fst estadísticas · .en-mvp figura · .en-fpt puntajes, solo celular) · .en-fbt (Ver resumen,
+   Continuar = mcMainAction). «Lo que cambió» no va (el juego no guarda el antes y el después). Mientras se ve, body lleva
+   fx-previa (sin barras, como la previa) y fx-final. «Ver resumen» deja ver la página 13.0 del partido con .en-finres arriba.
+   ===================================================================================================================== */
+body.fx main #fxFin{margin:0}
+#fxFin{gap:0;color:var(--en-w);font-family:'Barlow Semi Condensed','Arial Narrow',sans-serif;letter-spacing:0}
+#fxFin .en-fin{width:100%}
+/* el h1 de la página trae reglas viejas (letra, interletra, sombra): se repiten las de la maqueta con #fxFin */
+#fxFin .en-fin h1{margin:6px 0 0;font:800 68px/1 'Barlow Semi Condensed';text-transform:uppercase;color:var(--en-yx);letter-spacing:.04em;text-shadow:0 0 40px rgba(242,194,48,.45)}
+#fxFin .en-fin.en-empate h1{color:var(--en-w);text-shadow:0 0 40px rgba(245,245,240,.22)}
+#fxFin .en-fin.en-derrota h1{color:var(--en-redx);text-shadow:0 0 40px rgba(229,72,77,.4)}
+#fxFin .en-fin>.en-kick{max-width:100%;text-align:center;text-wrap:balance;line-height:1.35}
+.en-sco .badge-wrap{display:contents}
+.en-sco img{width:96px!important;height:96px!important}
+.en-sco b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.en-gls{flex-wrap:wrap;justify-content:center;max-width:100%}
+.en-gls span{white-space:nowrap}
+/* pestañas del final (segmentado de la guía; en la maqueta son <a>) */
+.en-ftab>button{flex:1;text-align:center;padding:7px 12px;font:700 13px/1 'Barlow Semi Condensed';color:var(--en-tx2);border-radius:2px!important;white-space:nowrap}
+.en-ftab>button.en-on{background:var(--en-y);color:#141414}
+/* horizontal: sin «Lo que cambió» quedan dos paneles, con el mismo ancho que en la maqueta y centrados bajo el resultado */
+.en-f3{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);padding:0 calc(((100% - 2 * var(--en-gap)) / 3.1 + var(--en-gap)) / 2)}
+.en-f3>.en-fpt{display:none}
+.en-fst{align-self:stretch}
+.en-stt{letter-spacing:0}
+.en-stt div small{letter-spacing:.1em}
+.en-stt span{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* figura: foto del pack o jugador-busto; nota en el rombo amarillo (borde dibujado con sombra interior) */
+.en-mvp .en-ph.en-pk{background-size:cover}
+.en-mvp .en-kick{letter-spacing:.16em}
+.en-mvp h4{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.en-mvp .en-dia{position:absolute!important;width:50px;height:50px;transform:rotate(45deg);border:0;box-shadow:inset 0 0 0 2px var(--en-y);background:rgb(var(--en-k) / .7);display:grid;place-items:center}
+.en-mvp .en-dia b{transform:rotate(-45deg);font:800 24px/1 'Barlow Semi Condensed'}
+/* puntajes (celular): las mismas filas que las alineaciones */
+.en-fpt{padding-bottom:6px}
+.en-ptl+.en-ptl{margin-top:6px}
+.en-ptl .en-luh .badge-wrap{display:contents}
+.en-ptl .en-luh img{width:26px!important;height:26px!important}
+.en-ptl .en-lur b{color:var(--en-w)}
+/* Ver resumen / Continuar */
+.en-fbt .en-btn{justify-content:center;white-space:nowrap}
+/* «Ver resumen»: barra de vuelta arriba de la página 13.0 del partido terminado */
+#fxFin.en-finres{display:flex;align-items:center;gap:12px;height:44px;margin:0 0 8px;padding:0 12px;background:var(--en-pan);border-top:1px solid rgb(var(--en-v) / .09);border-radius:var(--en-r)}
+.en-finres button{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border:1px solid rgb(var(--en-v) / .22)!important;border-radius:var(--en-r)!important;background:rgb(var(--en-v) / .08)!important;font:800 13px/1 'Barlow Semi Condensed';letter-spacing:.05em;text-transform:uppercase}
+.en-finres .en-i{width:16px;height:16px}
+.en-finres b{margin-left:auto;font:800 18px/1 'Barlow Semi Condensed';font-variant-numeric:tabular-nums}
+@media(max-width:600px){
+ #fxFin .en-fin h1{font-size:52px;margin-top:8px}
+ .en-sco img{width:72px!important;height:72px!important}
+ .en-f3{padding:0}
+ .en-f3>*{display:none!important}
+ .en-f3[data-tab=res]>.en-mvp,.en-f3[data-tab=est]>.en-fst,.en-f3[data-tab=pts]>.en-fpt{display:block!important}
+ .en-f3[data-tab=res]>.en-mvp{display:flex!important}
+ .en-fst{padding-bottom:8px}
+ .en-fst .en-stt{padding:6px 14px}
+ .en-fbt{z-index:38;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+ #fxFin .en-fin{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
+/* partido aparte: arriba queda su barra fija de 40 px */
+body:has(#mcPartBarra) #fxFin.en-main{min-height:calc(var(--en-alto) - var(--en-arriba) - var(--en-abajo) - 40px - env(safe-area-inset-top,0px))}
+html.en-acostado body:has(#mcPartBarra) #fxFin.en-main{margin-top:calc(40px / var(--en-z) - 40px);min-height:calc(var(--en-alto) - 40px / var(--en-z))}

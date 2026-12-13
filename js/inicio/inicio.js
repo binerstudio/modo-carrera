@@ -49,20 +49,11 @@ const ACC = {
 };
 function pronto() { toast('Modo Federación no disponible') ; const h = document.querySelector('#miH .hero'); if (h) { h.classList.remove('vibra'); void h.offsetWidth; h.classList.add('vibra') } }
 
-/* ---------- 12.21 (Etapa B): íconos de línea fina, todos del mismo estilo ---------- */
+/* ---------- 12.21: persona y engranaje, por si FX.I no está ---------- */
 const L = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const IL = {
   persona: L('<circle cx="12" cy="8" r="4"/><path d="M4.5 20c1-3.8 4-5.8 7.5-5.8s6.5 2 7.5 5.8"/>'),
   ajustes: L('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 01-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 010-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 014 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 010 4h-.1a1.7 1.7 0 00-1.5 1z"/>'),
-  carpeta: L('<path d="M3.5 7.5A1.5 1.5 0 015 6h4l2 2h8a1.5 1.5 0 011.5 1.5v8A1.5 1.5 0 0119 19H5a1.5 1.5 0 01-1.5-1.5z"/>'),
-  mas: L('<path d="M12 5v14M5 12h14"/>'),
-  globo: L('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 2.6 14.6 0 17M12 3.5c-2.6 2.4-2.6 14.6 0 17"/>'),
-  copa: L('<path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M8.5 20h7M10 17h4"/>'),
-  der: L('<path d="M9 6l6 6-6 6"/>'),
-  mCarrera: L('<path d="M12 3.5l7 2.6v5.4c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6.1z"/><path d="M9 12l2 2 4-4"/>'),
-  mTorneos: L('<path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M8.5 20h7"/>'),
-  mOnline: L('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 2.6 14.6 0 17M12 3.5c-2.6 2.4-2.6 14.6 0 17"/>'),
-  mFederacion: L('<path d="M3.5 9.5L12 4.5l8.5 5"/><path d="M5.5 10v7.5M9.5 10v7.5M14.5 10v7.5M18.5 10v7.5M3.5 20h17"/>')
 };
 const CORTO = {
   carrera: ['Modo Carrera', 'Elegí un club y llevalo a lo más alto.'],
@@ -152,9 +143,11 @@ function botonesCarrera(D) { const c = D.c;
 function sel(x) { return x === modo }
 /* atributos comunes de un mosaico de modo: el elegido es un div (lleva botones adentro); el resto, un botón */
 function abre(x, cls, extra) {
-  return sel(x) ? `<div class="en-p ${cls} md ${x} sel hero en-noche" role="group" aria-label="${esc(CORTO[x][0])}" onclick="if(!event.target.closest('button'))MCInicio.modo('${x}')"${extra || ''}>`
-    : `<button type="button" class="en-p ${cls} md ${x} en-noche" onclick="MCInicio.modo('${x}')" aria-pressed="false"${extra || ''}>` }
-const cierra = x => sel(x) ? '</div>' : '</button>';
+  /* Modo carrera lleva siempre sus botones adentro: siempre es un div (un botón no puede tener botones adentro) */
+  if (sel(x) || x === 'carrera') return `<div class="en-p ${cls} md ${x}${sel(x) ? ' sel hero' : ''} en-noche" role="group" aria-label="${esc(CORTO[x][0])}" onclick="if(!event.target.closest('button'))MCInicio.modo('${x}')"${extra || ''}>`;
+  return `<button type="button" class="en-p ${cls} md ${x} en-noche" onclick="MCInicio.modo('${x}')" aria-pressed="false"${extra || ''}>` }
+const cierra = x => sel(x) || x === 'carrera' ? '</div>' : '</button>';
+
 const titulo = (x, txt, cls) => sel(x) ? `<h1 class="en-tt${cls ? ' ' + cls : ''}">${esc(CORTO[x][0])}</h1>` : `<h2 class="en-tt${cls ? ' ' + cls : ''}">${esc(txt)}</h2>`;
 const DOTS = '<span class="en-dots" aria-hidden="true"><i class="en-on"></i><i></i><i></i></span>';
 

@@ -10,8 +10,8 @@
 - [x] 7. Movimiento: mentalidad = segmentado con MCMov.marcador (los botones cambian de estado en el lugar, sin repintar, así el marcador se desliza: probado con movimiento prendido, 169→252 px, herramientas/tac-mov.mjs). Deslizadores SIN MCMov.barras (son controles: al mover uno se repinta el plan y crecerían todos de nuevo). Entrada: la de defecto.
 - [x] 8. Ficha del arnés tests/noche/tacticas.mjs: bloques + revisar (viejo oculto con sus camisetas, barra, cancha, 11 cartas, cabecera solo en h, estilo, 5 mentalidades, 4 deslizadores = valores del juego, instrucciones, botones al pie; clics reales en flechas, mentalidad, instrucción, deslizador (fill), carta elegir/soltar, Guardar; deja la táctica como estaba). pasos pone deslizadores 80/80/55/65 con xSlide (dos instrucciones prendidas, como la objetivo).
 - [x] 9. Modo claro: cap/tac-claro-h.png, tac-claro-v.png: plan de juego en panel claro con texto oscuro, mentalidad / chips / botones legibles; cancha, cartas y cabecera quedan «de noche». Nada roto.
-- [ ] 10. Pruebas de comportamiento
-- [ ] 11. Cierre
+- [x] 10. Pruebas (registros en cap/tac-pruebas/): `etapa-a.mjs URL 5` → OK · etapa A (2 min 59 s; lee #m12T .tk svg y va a tactics en el partido) · `etapa-b.mjs URL` → solo la falla conocida y ajena («los mosaicos del inicio no tienen su dibujo»); auditoría de 07-tacticas en 390/1280 × oscuro/claro sin fallas (3 min 42 s) · `movimiento.mjs URL` → OK (42 s). Arnés plantel + tacticas en h, v, 664, 550, acostado → NOCHE · OK. La ficha detecta roturas (--antes que anula MC12.tIns / MC12.tStyle → 2 fallas).
+- [x] 11. Cierre
 
 ## 1. MAPA
 ### Cómo se dibuja hoy
