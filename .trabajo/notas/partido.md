@@ -89,3 +89,74 @@ Archivos míos: `js/fifa/partido.js`, `css/en/partido.css`, `tests/noche/{previa
 - La pantalla «final» (otra corrida).
 - review-animations sobre la previa (etapa de movimiento).
 - Modo claro: la previa queda «de noche» (foto); no se diseñó una variante clara.
+
+---------------------------------------------------------------------------------------------------------------------
+# FINAL (corrida 3: pantalla «final»)
+
+## Avance
+- [x] Lectura (BRIEF, GUIA, MOVIMIENTO, cabecera fifa.js, notas de arriba, arnes.md «final»)
+- [x] 1. MAPA (abajo) · [x] 2. Implementado · [x] 3. Comparado h / v (sonda herramientas/final-medir.js en maqueta y juego)
+- [x] 4. Tamaños reales (664, 550, acostado: OK) · [x] 5. Lo que no se calcula (abajo) · [x] 6. Clics reales en la ficha
+- [x] 7. Movimiento: MCMov.momento('final', #fxFin, {resultado, derrota}) al crearse; marcador de .en-ftab; barras de .en-f3;
+      MCMov.cambio al cambiar de pestaña. Probado con --mov sin errores.
+- [x] 8. Ficha tests/noche/final.mjs (bloques + revisar con clics) OK en h, v, 664, 550, acostado; también --final=derrota y empate
+- [x] 9. Claro: cap/partido-final-claro-h.png, -v.png (queda «de noche» por data-en-fondo; legible)
+- [x] 10. Pruebas de comportamiento (abajo) · [x] 11. Cierre
+
+## 1. MAPA del final
+- Hoy (13.0): después de finishMatch (js/core/07-mc7-match.js:275) la página match muestra #m12M (js/mc12-diseno.js:637-680,
+  matchBuild): marcador + cancha 2D (#m2dHost) + último evento + controles (pausa/x1/x2/x4 deshabilitados, botón .sim =
+  mcMainAction() «JUGAR SIGUIENTE FECHA» / «VER FINAL DE TEMPORADA» / m.__volver en partido aparte) + .mdRes (figura y
+  goleadores, js/etapa-d/pack.js:160) + pestañas ESTADÍSTICAS / FORMACIONES / TÁCTICAS (HACER CAMBIOS → «El partido terminó»,
+  CAMBIAR TÁCTICA) / EVENTOS (MC12.mTab). Encima puede abrir la «Conferencia posterior» (js/etapa-d/prensa.js:150, capa propia).
+- Ahora: FXP.previa() (la llama FX.revisar) dibuja también el final: #fxFin.en-r.en-main.en-s-final, primer hijo de #match,
+  cuando #match está activa, match.done y el 2D ya mostró todo (sin «Mejores jugadas» en curso y MC2D.marcador = [h, a];
+  si no, vuelve a mirar cada 600 ms). body lleva fx-previa (sin barras, la regla de la base) + fx-final; el resto de #match
+  queda oculto pero vivo (#m12M, #m2dHost, .mdRes, .pn.ev.all siguen en el DOM).
+- Controles: pestañas Resumen / Estadísticas / Puntajes (solo celular) → FXP.finTab(t); «Ver resumen» → FXP.resumen(1): se ve la
+  página 13.0 entera (todos sus controles de arriba) con la barra #fxFin.en-finres arriba («‹ Final del partido» →
+  FXP.resumen(0)); «Continuar» → mcMainAction() (próxima fecha / fin de temporada / en partido aparte, terminar()).
+  #mcPartBarra (partido aparte) queda fija arriba y clickeable (z-index propio).
+- Datos (todo del partido ya jugado): kick = «Final del partido · » + comp() (lo mismo que la previa); título = m.h vs m.a
+  (H = tu club); marcador con el local a la izquierda (lados()); goles = m.events[].gol (autor) + e.lbl; estadísticas =
+  m.pos, shotsH/A, onH/A, cornersH/A, foulsH/A (js/motor/conexion-v3.js:141-145 / motor-v2); figura = mejor nota de
+  m.ratings (finishMatch, rateAll: js/core/07-mc7-match.js:265), con gl / a / sv de m.pst; foto = MCPack (FX.cara) o
+  jugador-busto; puntajes = m.ratings.o / .r. Fondo: FX.fondo('victoria'|'derrota'), empate el general.
+- Pruebas que pasan por acá: final.mjs (mía; lee #match.active, busca un botón con onclick mcMainAction), etapa-a :166-185
+  (simula, go('squad'): el final se va solo), v3juego (mcSimEnd + openMatch en serie), v3marcador (lee #m12M .pn.ev.all),
+  partido-igual (en torneo / online clic real en #mcPartBarra button después del final), etapa-d:186 (.mdRes, solo existir).
+
+## Bloques que quedaron afuera (FINAL)
+- final (h y v), panel «LO QUE CAMBIÓ» (tabla 2.º → 1.º, moral, confianza de la directiva, caja): el juego no guarda el antes
+  y el después del partido. finishMatch (js/core/07-mc7-match.js:275-310) cambia career.board (±), career.budget (+2/+1),
+  la moral de cada jugador y la tabla (mcLeagueRecord) sin dejar el valor anterior; los envoltorios de finishMatch
+  (js/ia/estado-ia.js:85, js/motor/conexion.js:51, js/competiciones/clasicos.js:34) tampoco. Busqué
+  posPrev|prevPos|lastPos|boardPrev|budgetPrev|_prev y taquilla|ledger|movimientos en js/: solo career._xiPrev (química) y
+  career.prensa.h (efectos de la conferencia, no del partido). Calcularlo sería lógica nueva → afuera. La GUIA lo da de ejemplo.
+- final, fila «PASES» (87 % / 81 %): el partido no guarda pases (conexion-v3.js:141-145 pasa remates, al arco, córners,
+  faltas, offsides, xG, atajadas y posesión). En su lugar va CÓRNERS (dato real, misma forma: 5 filas).
+- final, figura «4 tiros · 31 pases»: no hay tiros ni pases por jugador (m.pst = gl, a, sv, y, r, on: 07-mc7-match.js:13,
+  motor-v2.js:281). Van goles / asistencias / atajadas que tenga; si no tiene ninguna, el club.
+
+## Decisiones (FINAL)
+- Horizontal sin «Lo que cambió»: quedan Estadísticas y Figura con el mismo ancho que en la maqueta (1,1fr y 1fr de la grilla de
+  3), centradas bajo el resultado (padding lateral calculado), en vez de estirar dos paneles a todo el ancho.
+- Vertical, pestaña Resumen: solo la figura (sin «Lo que cambió» queda aire debajo; no se agregó nada que la guía no nombra).
+- Estadísticas: la barra es roja = local, azul = visitante (como la maqueta), números con el local a la izquierda.
+- Figura del partido: la mejor nota de los dos equipos (como .mdRes de pack.js). Puntajes: las filas de las alineaciones.
+- «Ver resumen»: muestra la página 13.0 del partido terminado (cancha, eventos, estadísticas, formaciones, tácticas: así no se
+  pierde ningún control de la 13.0) con una barra arriba para volver al final. «Continuar» llama a mcMainAction (rótulo fijo
+  «Continuar»; la 13.0 decía «JUGAR SIGUIENTE FECHA» / «VER FINAL DE TEMPORADA» / el «volver» del partido aparte).
+- El final espera al 2D (Mejores jugadas o partido en vivo) antes de taparlo: visto() con MC2D.etiqueta / MC2D.marcador.
+- Fugas pisadas: h1 (body.fx .page h1 letra/interletra; css/etapa-b.css:30 text-shadow:none!important → !important propio),
+  pestañas (css/fifa.css:519 [role=tablist]>button en mayúsculas → #fxFin .en-ftab>button).
+- Kick en vertical con interletra .1em (en vez de .16em) y text-wrap:balance: «Liga Profesional Argentina» es más larga que el
+  ejemplo; con la Copa Libertadores igual baja a 2 renglones centrados.
+
+## Pruebas de comportamiento (FINAL)
+- v3juego: OK (reescribe tests/out/v3-juego-partido.png y tests/out/v3juego.json, que están en git).
+- etapa-a 5 y partido-igual: ver abajo.
+
+## Pendientes (FINAL)
+- review-animations sobre el momento final (etapa de movimiento).
+- El aviso «Logro desbloqueado» (del juego) tapa en el celular los botones fijos unos segundos (es de otra capa).

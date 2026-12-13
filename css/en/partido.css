@@ -338,10 +338,10 @@ html.en-acostado body.fx .modal .sheet.en-hoja:has(>.vp,>.en-hj){zoom:var(--en-z
 body.fx main #fxFin{margin:0}
 #fxFin{gap:0;color:var(--en-w);font-family:'Barlow Semi Condensed','Arial Narrow',sans-serif;letter-spacing:0}
 #fxFin .en-fin{width:100%}
-/* el h1 de la página trae reglas viejas (letra, interletra, sombra): se repiten las de la maqueta con #fxFin */
-#fxFin .en-fin h1{margin:6px 0 0;font:800 68px/1 'Barlow Semi Condensed';text-transform:uppercase;color:var(--en-yx);letter-spacing:.04em;text-shadow:0 0 40px rgba(242,194,48,.45)}
-#fxFin .en-fin.en-empate h1{color:var(--en-w);text-shadow:0 0 40px rgba(245,245,240,.22)}
-#fxFin .en-fin.en-derrota h1{color:var(--en-redx);text-shadow:0 0 40px rgba(229,72,77,.4)}
+/* el h1 de la página trae reglas viejas (letra, interletra; sombra con !important en css/etapa-b.css:30): se repiten las de la maqueta */
+#fxFin .en-fin h1{margin:6px 0 0;font:800 68px/1 'Barlow Semi Condensed';text-transform:uppercase;color:var(--en-yx);letter-spacing:.04em;text-shadow:0 0 40px rgba(242,194,48,.45)!important}
+#fxFin .en-fin.en-empate h1{color:var(--en-w);text-shadow:0 0 40px rgba(245,245,240,.22)!important}
+#fxFin .en-fin.en-derrota h1{color:var(--en-redx);text-shadow:0 0 40px rgba(229,72,77,.4)!important}
 #fxFin .en-fin>.en-kick{max-width:100%;text-align:center;text-wrap:balance}
 .en-sco .badge-wrap{display:contents}
 .en-sco img{width:96px!important;height:96px!important}
@@ -349,8 +349,8 @@ body.fx main #fxFin{margin:0}
 .en-gls{flex-wrap:wrap;justify-content:center;max-width:100%}
 .en-gls span{white-space:nowrap}
 /* pestañas del final (segmentado de la guía; en la maqueta son <a>) */
-.en-ftab>button{flex:1;text-align:center;padding:7px 12px;font:700 13px/1 'Barlow Semi Condensed';color:var(--en-tx2);border-radius:2px!important;white-space:nowrap}
-.en-ftab>button.en-on{background:var(--en-y);color:#141414}
+#fxFin .en-ftab>button{flex:1;text-align:center;text-transform:none;padding:7px 12px;font:700 13px/1 'Barlow Semi Condensed';color:var(--en-tx2);border-radius:2px!important;white-space:nowrap}
+#fxFin .en-ftab>button.en-on{background:var(--en-y);color:#141414}
 /* horizontal: sin «Lo que cambió» quedan dos paneles, con el mismo ancho que en la maqueta y centrados bajo el resultado */
 .en-f3{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);padding:0 calc(((100% - 2 * var(--en-gap)) / 3.1 + var(--en-gap)) / 2)}
 .en-f3>.en-fpt{display:none}
@@ -373,13 +373,13 @@ body.fx main #fxFin{margin:0}
 /* Ver resumen / Continuar */
 .en-fbt .en-btn{justify-content:center;white-space:nowrap}
 /* «Ver resumen»: barra de vuelta arriba de la página 13.0 del partido terminado */
-#fxFin.en-finres{display:flex;align-items:center;gap:12px;height:44px;margin:0 0 8px;padding:0 12px;background:var(--en-pan);border-top:1px solid rgb(var(--en-v) / .09);border-radius:var(--en-r)}
+#fxFin.en-finres{display:flex;align-items:center;justify-content:space-between;gap:12px;height:44px;margin:0 0 8px;padding:0 12px;background:var(--en-pan);border-top:1px solid rgb(var(--en-v) / .09);border-radius:var(--en-r)}
 .en-finres button{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border:1px solid rgb(var(--en-v) / .22)!important;border-radius:var(--en-r)!important;background:rgb(var(--en-v) / .08)!important;font:800 13px/1 'Barlow Semi Condensed';letter-spacing:.05em;text-transform:uppercase}
 .en-finres .en-i{width:16px;height:16px}
 .en-finres b{margin-left:auto;font:800 18px/1 'Barlow Semi Condensed';font-variant-numeric:tabular-nums}
 @media(max-width:600px){
  #fxFin .en-fin h1{font-size:52px;margin-top:8px}
- #fxFin .en-fin>.en-kick{line-height:1.4;margin:-2px 0}
+ #fxFin .en-fin>.en-kick{line-height:1.4;margin:-2px 0;letter-spacing:.1em}
  .en-sco img{width:72px!important;height:72px!important}
  .en-f3{padding:0}
  .en-f3>*{display:none!important}

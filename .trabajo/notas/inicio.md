@@ -8,16 +8,8 @@ Capturas de trabajo: SCRATCH/cap/inicio-*.png · sondas: SCRATCH/herramientas/in
       git status limpio al empezar: no había trabajo previo de esta área (corrida 1). La corrida 1 se cortó por contexto en medio del paso 1 (sin tocar el repo).
 - [x] 1. MAPA (abajo)
 - [x] 0b. (corrida 2) releídos BRIEF/GUIA/MOVIMIENTO/encargo, maqueta S.inicio/S.jugar, portado (css/fifa.css 82-354: en-g23, en-vgrid, en-hero1, en-prox, en-g22, en-sq, en-j1, en-lgs, en-lg, en-strip, en-jh, en-jcl, en-j2, en-lb2), pruebas rediseno A/D, etapa-b 1, escritorio 56-87. Peso ANTES: 5355.4 KB (peso.mjs).
-- [ ] 2. Implementación (corrida 2 escribiendo js/inicio/inicio.js build())
-- [ ] 3. Comparación h / v
-- [ ] 4. Tamaños reales (664, 550, acostado)
-- [ ] 5. Lo que no se calcula
-- [ ] 6. Funciones (clics reales)
-- [ ] 7. Movimiento
-- [ ] 8. Fichas del arnés
-- [ ] 9. Modo claro
-- [ ] 10. Pruebas de comportamiento
-- [ ] 11. Cierre
+- [x] 2-10 hechos en la corrida 2 (ver abajo)
+- [x] 11. Cierre
 
 ## 1. MAPA
 
@@ -56,14 +48,31 @@ B (render nuevo con el marcado de la maqueta) para todo el cuerpo; la barra y la
 - El «modo elegido» de la 13.0 se mantiene (lo exigen las pruebas): con modo = carrera (lo normal) la pantalla es la objetivo. Modo carrera muestra SIEMPRE sus botones, como la maqueta; al tocar Torneo / Online / Federación ese mosaico pasa a `.sel.hero` (h1 con el nombre largo + `.bts` Nueva partida / Cargar partida) sin moverse de lugar.
 - Se dibuja UNA sola variante (horizontal o vertical, FX.vert()) y se redibuja si cambia el corte de 600 px: con las dos en el DOM habría selectores duplicados.
 
+## Corrida 2 (resultado)
+- js/inicio/inicio.js: build() nuevo (raíz #miH .w > .en-r.en-main.en-s-inicio|jugar|ini2), una sola variante h/v (FX.vert, se redibuja al cruzar 600 px), datos(), MCInicio.region(k) (filtro de ligas por región, MC10.regOf). IL recortado (solo persona/ajustes).
+- css/fifa.css: sección «INICIO «Estadio de noche»» nueva; borradas las reglas #miH 13.0 (.grid, .fx-tile, .bts, .lc, .tit, .tab2, .opc, vertical y order:-1).
+- css/inicio.css: sin reglas #miH (queda #home>#miH a la vista, #miPanel y #mcOn).
+- Arnés inicio + jugar en h, v, 664, 550, acostado: OK. Modo claro mirado (cap/inicio-claro.jpg). rediseno A-C OK (copia temporal hasta antes de D, borrada); D se cae (esperado). cuenta OK, ligas OK, online-sin-cuenta OK.
+- Peso arranque: antes 5355.4 KB, después 5496.8 KB (+93.6 fotos -m: modo-carrera, proximo-partido, torneo-v, partido-rapido-v ya estaba; +22.6 fuente 800 que usan los títulos; +14 KB inicio.js; partido.js de otro agente).
+
 ## Bloques que quedaron afuera
-(pendiente)
+- Próximo partido: la HORA (21:00). No existe: busqué «hora|kickoff|horario|21:00» en js/fifa, js/mc12-diseno.js, js/mc10-liga.js, js/etapa-d; roundDate() js/mc12-diseno.js:879 solo da el día.
+- Partido rápido: «▲ 3» (racha numérica) no se calcula; va la forma de los últimos 5 (MC12.userFixtures, js/mc12-diseno.js:77) en puntos.
+- Online: «amigos conectados» (presencia) no existe; va «N amigos · N competencias» de MCDatos.online() (js/cuenta/datos.js:69) y el punto verde solo con sesión iniciada. Sin sesión y sin datos, la línea no va.
+- Jugar: subtítulo «Primera división» es texto fijo de la maqueta: va el nombre real de la liga (LEAGUES[p].nombre).
 
 ## Pedidos a la base
-(pendiente)
+- css/fifa.css armazón vertical: `body.fx #miH .lr{margin…}` quedó muerto (.lr ya no existe); se puede sacar.
+- Barra de abajo del inicio en vertical (rgb .94) deja asomar lo que pasa por detrás; la objetivo es opaca.
 
 ## Decisiones
-(pendiente)
+- Modo carrera siempre muestra sus botones (Continuar / Nueva partida). «Cargar partida» con carrera en curso: enlace chico (.b1.en-lnk) al lado de los botones en h, arriba a la derecha del mosaico en v (es el único camino a go('saves') con carrera).
+- Sin carrera: Nueva partida (amarillo) + Cargar partida.
+- El «modo elegido» de la 13.0 se conserva: el mosaico elegido es .md.<modo>.sel.hero con h1 (nombre largo) y .bts; en v ocupa la fila entera de la grilla 2x2. Recuadro amarillo fino solo si el elegido no es Modo carrera.
+- Fotos -m también en h. Diferidas (data-en-bg) solo Online y Federación en el inicio vertical (debajo del pliegue en 390x664): se piden al deslizar o 4 s después de cargar la página (requestIdleCallback).
+- Ligas: LEAGUE_ORDER sin divisiones, con clubes, las que tienen logo primero; 14 en h (7x2), 9 en v (3x3, filas de 128 px, la tercera debajo). Buscador = botón que abre el buscador de siempre (MCInicio.verTodas).
+- ONLINE / FEDERACIÓN / PERSONALIZAR: mosaicos con foto (online, cuenta, federacion, selecciones) y Personalizar como cabecera vestuario + filas de opciones (.opc > button.en-opt).
 
 ## Pendientes
-(pendiente)
+- Pruebas viejas a actualizar (orquestador): rediseno D (`#miH .grid>.fx-tile` ya no existe → excepción en :262; pide 1 columna, sin fotos, b1/b2 ≥44 px); etapa-b «mosaicos… dibujo» (pide 6 .fx-tile con .fx-art svg y sin img; ahora .en-tile/.en-hero1/.en-sq con foto de fondo); escritorio:87 (pide .grid>.fx-tile en 2 columnas; .txt y .txt h1 SÍ existen); logo «nombre calcado» (no tocado por mí: es la barra .top de la base).
+- No se pasó review-animations; movimiento: solo marcador (pestañas y filtros) y barras.

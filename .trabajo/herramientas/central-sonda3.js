@@ -1,0 +1,3 @@
+await crear(); go('dashboard'); await esperar(300);
+return { b: clubBadge('River Plate', 18), b2: clubBadge('Club Inexistente XYZ', 22), b3: clubBadge('Lanús', 22),
+ btnRules: (() => { const out = []; for (const s of document.styleSheets) { let rs; try { rs = s.cssRules } catch (e) { continue } const walk = l => { for (const r of l) { if (r.cssRules) walk(r.cssRules); else if (r.selectorText && /(^|[\s,>+~])(button|table|td|th|tr|h2|small|b|img|svg)(?![\w-])/.test(r.selectorText) && !/#(?!dashboard)[\w-]+/.test(r.selectorText) && !/\.(?!page|active|fx\b|m12-on)[\w-]+/.test(r.selectorText)) out.push((s.href || 'inline').split('/').pop().slice(0, 22) + ' | ' + r.cssText.slice(0, 200)) } }; walk(rs) } return out })() };

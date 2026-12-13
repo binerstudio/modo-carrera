@@ -16,3 +16,94 @@
  .en-mk .en-lr{grid-template-columns:36px 1fr 36px 70px;height:52px}
 }
 /* <<< PORTADO:FIN */
+
+/* ===== FICHAJES · mercado y lista de deseos (#enMk.en-s-fichajes; lo dibuja js/fifa/fichajes.js) · ajustes al juego =====
+   Lo de arriba es la maqueta tal cual (más lo común de css/fifa.css: cabecera .en-sh, .en-kpi, .en-frow / .en-fld, .en-lh / .en-lr,
+   .en-ovb). Acá va lo que hace falta para que ese marcado viva en la app: buscador y selectores de verdad, la estrella y Fichar
+   como botones, el panel de filtros (los controles de la 12.x, copiados), «Mostrar más» y la fila entera que se toca en el celular. */
+/* el #m12K2 de la 12.x queda vivo (de él se lee el estado) y oculto mientras se ve #enMk (Ofertas, Ventas e Historial siguen en él) */
+body.fx #market.en-mk>#m12K2:not(#_#_){display:none!important}
+.en-s-fichajes[hidden]{display:none!important}
+
+/* botones y campos de verdad dentro del render: nada del estilo por etiqueta de la app */
+.en-s-fichajes{letter-spacing:normal}
+.en-s-fichajes button{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:none;min-height:0;min-width:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.en-s-fichajes button:active{transform:none}
+.en-s-fichajes button.en-btn{font:800 14px/1 'Barlow Semi Condensed';text-transform:uppercase;letter-spacing:.05em;color:var(--en-w);border-radius:var(--en-r)}
+.en-s-fichajes button.en-btn.en-y{color:#141414}
+.en-s-fichajes label{letter-spacing:normal;margin:0}
+.en-s-fichajes .en-tt{letter-spacing:.01em}
+
+/* fila de búsqueda */
+.en-s-fichajes .en-fsel{display:contents}
+.en-s-fichajes .en-bus{flex:2.2;cursor:text}
+.en-s-fichajes .en-bus input{flex:1;min-width:0;height:100%;margin:0;padding:0;border:0;outline:0;background:none;box-shadow:none;font:600 14px/1 'Barlow Semi Condensed';color:var(--en-w);letter-spacing:normal;-webkit-appearance:none;appearance:none}
+.en-s-fichajes .en-bus input::placeholder{color:var(--en-tx2);opacity:1}
+.en-s-fichajes .en-bus input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.en-s-fichajes .en-bus:focus-within{border-color:rgb(var(--en-v) / .32)}
+.en-s-fichajes .en-fld.en-sel{position:relative;cursor:pointer;min-width:0;height:38px;padding:0 12px;gap:8px;background:var(--en-pan);border:1px solid rgb(var(--en-v) / .14);border-radius:var(--en-r);font:600 14px/1 'Barlow Semi Condensed';color:var(--en-tx2)}
+.en-s-fichajes .en-sel>span{overflow:hidden;text-overflow:ellipsis}
+.en-s-fichajes .en-sel .en-i{margin-left:0}
+.en-s-fichajes .en-sel select{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer;-webkit-appearance:none;appearance:none}
+.en-s-fichajes select option{background:#101614;color:#F5F5F0}
+.en-s-fichajes .en-sel:focus-within{outline:2px solid var(--en-y);outline-offset:1px}
+.en-s-fichajes .en-frow .en-fb{height:38px;flex:none;padding:0 16px}
+.en-s-fichajes .en-frow .en-fb .en-i{width:18px;height:18px}
+.en-s-fichajes .en-frow .en-fb.en-on{background:rgb(var(--en-v) / .14);border-color:rgb(var(--en-v) / .32)}
+
+/* panel de filtros (Filtros abierto): los controles del .flt de la 12.x, con el aspecto de los campos de la maqueta */
+.en-s-fichajes .en-mkf{flex:none;padding:12px 14px}
+.en-s-fichajes .en-fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px 12px;align-items:end}
+.en-s-fichajes .en-fg>label:not(.ck){display:flex;flex-direction:column;gap:6px;min-width:0}
+.en-s-fichajes .en-fg>label>span{font:700 10px/1 'Barlow Semi Condensed';color:var(--en-mut);letter-spacing:.1em;text-transform:uppercase}
+.en-s-fichajes .en-fg :is(input:not([type=checkbox]),select){width:100%;height:38px;margin:0;padding:0 12px;background:var(--en-pan);border:1px solid rgb(var(--en-v) / .14);border-radius:var(--en-r);box-shadow:none;font:600 14px/1 'Barlow Semi Condensed';color:var(--en-w);letter-spacing:normal;-webkit-appearance:none;appearance:none;min-width:0}
+.en-s-fichajes .en-fg .sl{position:relative;display:block;margin:0}
+.en-s-fichajes .en-fg .sl select{padding-right:34px;cursor:pointer}
+.en-s-fichajes .en-fg .sl svg{position:absolute;right:12px;top:50%;width:16px;height:16px;margin-top:-8px;fill:none;stroke:var(--en-mut);stroke-width:1.8;pointer-events:none}
+.en-s-fichajes .en-fg .rg{display:flex;align-items:center;gap:6px}
+.en-s-fichajes .en-fg .rg span{font:600 14px/1 'Barlow Semi Condensed';color:var(--en-mut)}
+.en-s-fichajes .en-fg label.ck{display:flex;align-items:center;gap:8px;height:38px;font:600 14px/1 'Barlow Semi Condensed';color:var(--en-tx2);cursor:pointer}
+.en-s-fichajes .en-fg label.ck input{width:18px;height:18px;margin:0;accent-color:var(--en-y)}
+.en-s-fichajes .en-fg .en-lk{height:38px;justify-content:center}
+.en-s-fichajes .en-fg :is(input,select):focus-visible{outline:2px solid var(--en-y);outline-offset:1px}
+
+/* lista */
+.en-s-fichajes .en-mk{display:flex;flex-direction:column}
+.en-s-fichajes .en-lh .en-der{text-align:right}
+.en-s-fichajes .en-lr>*{min-width:0}
+.en-s-fichajes .en-lr .en-st{display:flex;align-items:center;justify-content:center;width:18px;height:18px;padding:0;border:0;background:none;color:var(--en-mut)}
+.en-s-fichajes .en-lr .en-st .en-i{width:18px;height:18px;stroke-width:1.6}
+.en-s-fichajes .en-lr .en-st.en-on{color:var(--en-yx)}
+.en-s-fichajes .en-lr .en-st.en-on .en-i{fill:var(--en-y);stroke:var(--en-y)}
+.en-s-fichajes .en-lr .en-th{display:block;position:relative;overflow:hidden;background:#0b0f0e}
+.en-s-fichajes .en-lr .en-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.en-s-fichajes .en-lr .en-th img.en-sinfoto{object-position:50% 8%;scale:1.28;transform-origin:50% 8%}
+.en-s-fichajes .en-lr .en-nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.en-s-fichajes .en-lr .en-nm small{display:none;overflow:hidden;text-overflow:ellipsis}
+.en-s-fichajes .en-lr .en-cl{display:flex;align-items:center;gap:8px;color:var(--en-tx2);font-weight:600}
+.en-s-fichajes .en-lr .en-cl img{flex:none}
+.en-s-fichajes .en-lr .en-cl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.en-s-fichajes .en-lr .en-pos{color:var(--en-yx)}
+.en-s-fichajes .en-lr .en-val{white-space:nowrap}
+.en-s-fichajes .en-lr .en-btn{width:100%}
+.en-s-fichajes .en-mas{display:flex;align-items:center;justify-content:center;gap:6px;flex:none;height:44px;width:100%;padding:0;border:0;border-top:1px solid rgb(var(--en-v) / .06);background:none;font:700 11px/1 'Barlow Semi Condensed';letter-spacing:.1em;text-transform:uppercase;color:var(--en-t6)}
+.en-s-fichajes .en-mas .en-i{width:14px;height:14px}
+.en-s-fichajes .en-vac{margin:0;padding:22px 14px;border-top:1px solid rgb(var(--en-v) / .06);font:600 14px/1.3 'Barlow Semi Condensed';color:var(--en-mut)}
+.en-s-fichajes.en-deseos .en-frow{display:none}
+
+@media(max-width:600px){
+ /* el buscador con letra de 16 px: el celular no hace zoom al tocarlo */
+ .en-s-fichajes .en-bus input,.en-s-fichajes .en-fg :is(input:not([type=checkbox]),select){font-size:16px}
+ .en-s-fichajes .en-fsel .en-fld{display:none}
+ /* con Filtros abierto, posición, liga y edad bajan a su propio renglón */
+ .en-s-fichajes.en-abierto .en-frow{flex-wrap:wrap}
+ .en-s-fichajes.en-abierto .en-fsel .en-fld{display:flex;order:3;flex:1 1 calc(50% - 4px)}
+ .en-s-fichajes .en-fg{grid-template-columns:1fr 1fr}
+ .en-s-fichajes .en-fg>label:first-child{grid-column:1/-1}
+ /* fila: foto, nombre con «posición · edad · club», GRL y valor; se toca entera (el Fichar de verdad la cubre, invisible) */
+ .en-s-fichajes .en-lr{position:relative}
+ .en-s-fichajes .en-lr :is(.en-st,.en-cl,.en-pos,.en-ed,.en-ovb.en-p){display:none}
+ .en-s-fichajes .en-lr .en-nm small{display:block}
+ .en-s-fichajes .en-lr .en-btn{position:absolute;inset:0;width:auto;height:auto;padding:0;border:0;background:none;opacity:0;z-index:1}
+ .en-s-fichajes .en-lr .en-btn:focus-visible{opacity:1;background:none;outline:2px solid var(--en-y);outline-offset:-2px;color:transparent}
+}

@@ -1,0 +1,6 @@
+await crear(); await jugar(3); go('market'); MC12.k2Tab('buy'); limpiar(); await esperar(500);
+const c = career, d = mcDB();
+const cards = [...document.querySelectorAll('#m12K2 .lst .mc')].slice(0,3).map(m => m.outerHTML.slice(0,200));
+const id = /nego\('([^']+)'\)/.exec(document.querySelector('#m12K2 .fc').getAttribute('onclick'))[1];
+const p = d.byId.get(id);
+return { byIdMap: d.byId instanceof Map, p: p && {name:p.name,pos:p.pos,age:p.age,pot:p.potential,val:p.value,club:p.club,league:p.league,wage:p.wage}, short: MC12.short(p.name), money: mcMoney(p.value), money2: mcMoney(c.budget), budget: c.budget, wb: c.wageBudget, cnt: document.querySelector('#m12K2 .cnt').textContent, more: (document.querySelector('#m12K2 .more')||{}).textContent, tabsOn: document.querySelector('#m12K2 .tabs1 button.on').getAttribute('onclick'), qf: document.querySelector('#m12K2 .qf').outerHTML.slice(0,300), ids: [...document.querySelector('#market').children].map(e=>e.id+'.'+e.className+':'+getComputedStyle(e).display), leagues: new Set(d.list.map(x=>x.league)).size, lgEj: [...new Set(d.list.map(x=>x.league))].slice(0,5).map(l=>[l, (window.LEAGUES&&LEAGUES[l]&&LEAGUES[l].nombre)]) , lgNameG: typeof window.lgName };

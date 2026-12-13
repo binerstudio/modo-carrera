@@ -1,0 +1,41 @@
+{
+ "url": "http://localhost:8080/index.html",
+ "msHastaLoad": 3816,
+ "msHastaVisible": 4117,
+ "kbAlAbrir": 5343,
+ "archivos": 109,
+ "escudosDescargados": 7,
+ "kbEscudos": 22,
+ "jugadores": 51893,
+ "dbMs": 1026,
+ "heapMB": 60,
+ "ligas": 263,
+ "errores": [],
+ "masPesados": [
+  "data/mundo.js 2507 KB",
+  "css/mc12-diseno.css 201 KB",
+  "js/mc12-diseno.js 180 KB",
+  "js/motor/motor-v3.js 117 KB",
+  "data/divisiones.js 103 KB",
+  "js/core/01-base-v4.js 94 KB",
+  "data/jugadores.js 93 KB",
+  "js/partido2d/vista2d.js 85 KB"
+ ],
+ "conCarreraPrimera": {
+  "ms": 8378,
+  "club": "Arsenal",
+  "jugadores": 54290,
+  "heapMB": 60
+ },
+ "conCarreraDivision": {
+  "ms": 9231,
+  "club": "Wrexham",
+  "jugadores": 54290,
+  "heapMB": 60
+ }
+}
+✓ carga en el celular OK
+
+real	0m35.918s
+user	0m2.384s
+sys	0m0.763s

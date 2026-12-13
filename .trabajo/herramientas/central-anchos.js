@@ -1,0 +1,5 @@
+await crear(); go('dashboard'); await esperar(1200);
+const sp = document.querySelector('#fxHub .en-tb td:nth-child(2)>span:last-child'), cs = getComputedStyle(sp), cv = document.createElement('canvas').getContext('2d');
+cv.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; const yo = document.querySelector('#fxHub .en-tb tr.en-yo td:nth-child(2)>span:last-child'), cy = getComputedStyle(yo); const cv2 = document.createElement('canvas').getContext('2d'); cv2.font = cy.fontWeight + ' ' + cy.fontSize + ' ' + cy.fontFamily;
+const N = ['Estudiantes de Río Cuarto', 'Estudiantes de La Plata', 'Independiente Rivadavia', 'Gimnasia y Esgrima (La Plata)', 'Gimnasia y Esgrima (Mendoza)', 'Central Córdoba (SdE)', 'Borussia Mönchengladbach', 'Wolverhampton Wanderers', 'Brighton & Hove Albion', 'Eintracht Frankfurt', 'Atlético de Madrid', 'Racing de Santander', 'Paris Saint-Germain', 'Olympique de Marseille', 'Deportivo La Coruña', 'Newell\'s Old Boys'];
+return { fuente: cv.font, tope: cs.maxWidth, anchos: N.map(n => n + ': ' + Math.round(cv.measureText(n).width) + ' / propio ' + Math.round(cv2.measureText(n).width)).join(' | ') };

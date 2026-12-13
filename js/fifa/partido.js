@@ -1,6 +1,7 @@
-/* MODO CARRERA · «Estadio de noche» · PARTIDO: previa y alineaciones (#fxPrev en la página match mientras match.phase === 'pre').
-   Solo presentación; el detalle está en la cabecera de css/en/partido.css. FXP.previa() (la llama FX.revisar()),
-   FXP.vista('previa' | 'ali'), FXP.jugar() (= mcVerPartido), FXP.camiseta(), FXP.estadio(). */
+/* MODO CARRERA · «Estadio de noche» · PARTIDO: previa y alineaciones (#fxPrev en la página match mientras match.phase === 'pre')
+   y final del partido (#fxFin cuando match.done). Solo presentación; el detalle está en css/en/partido.css. FXP.previa() (la llama
+   FX.revisar(); dibuja la previa o el final), FXP.vista('previa' | 'ali'), FXP.jugar() (= mcVerPartido), FXP.camiseta(),
+   FXP.estadio(), FXP.finTab('res' | 'est' | 'pts'), FXP.resumen(1 | 0). */
 (function () {
 'use strict';
 const D = document, $ = id => D.getElementById(id), F = () => window.FX, esc = s => F().esc(s), R = Math.round;
