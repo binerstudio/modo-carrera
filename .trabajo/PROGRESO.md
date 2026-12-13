@@ -54,3 +54,17 @@ pocas llamadas: al terminar cada agente → commit WIP + lanzar el siguiente; la
 - arnés: `resto-plantel-lista [h]` falla panelesRectos (#m12Q div.kv 6.7px) → fase 3.
 - movimiento: `tests/movimiento.mjs` «celular · nueva carrera … animaciones finitas: color@en-day» (central) → fase de movimiento.
 - central: FX.diaLargo ya no lo usa nadie (limpiar cabecera de fifa.js).
+
+## Cómo se lanza cada pantalla (para retomar después de una compactación del contexto)
+Agent · subagent_type general-purpose · model opus · en segundo plano. Prompt (plantilla):
+«Sos parte de un rediseño visual grande de un juego web (MODO CARRERA…). Tu encargo completo está en
+/tmp/claude-0/s/798034065334/scratchpad/encargos/<área>-<tanda>.md; leelo entero y seguilo al pie de la letra. [Te manda a leer BRIEF.md
+(secciones 2, 6 y 7), GUIA.md y MOVIMIENTO.md.] Referencias terminadas: central y plantel (js/fifa, css/en, tests/noche). Datos prácticos:
+repo, servidor :8080 y cómo levantarlo, nada de git que cambie el árbol, notas en scratchpad/notas/<área>.md al día, la coincidencia se
+juzga mirando comparaciones h y v. Informe final en texto: RESUMEN · ARCHIVOS · VERIFICADO · DIFERENCIAS QUE QUEDAN · BLOQUES QUE QUEDARON
+AFUERA (con búsqueda archivo:línea) · PENDIENTES · PEDIDOS.» + lo particular del área (si la otra tanda del área ya está hecha: no romperla).
+Cola (de a 3 en paralelo; dentro de un área, en orden): partido:final (después de partido:previa…) · fichajes:fichajes → fichajes:negociacion ·
+temporada:temporada → temporada:copas · oficina:finanzas · noticias · nuevacarrera · torneos · cuenta · federacion.
+Al terminar cada agente: commit WIP `[skip ci]` + push, lanzar el siguiente de la cola, y anotar acá. La revisión visual (Read de
+tests/out/noche/comparar-<pantalla>-h|v.jpg tras `node tests/noche.mjs URL --solo=<p> --tam=h,v --sin-resto`) se hace por tandas;
+los arreglos se piden al mismo agente con SendMessage (conserva su contexto).
