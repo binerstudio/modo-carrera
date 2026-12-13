@@ -18,11 +18,11 @@ pocas llamadas: al terminar cada agente → commit WIP + lanzar el siguiente; la
    - [x] final (área partido) — hecha (opus) y revisada el 13-dic: coincide en h y v (sin «Lo que cambió»)
    - [x] inicio + jugar — hechas (opus) y revisadas el 13-dic: coinciden en h y v. Retoques pedidos al mismo agente (centrado de
      nombres de liga, 4-6 px del título de jugar-v, chips 23 px, legibilidad de «Cargar partida», fotos diferidas sin temporizador)
-   - [ ] fichajes (lanzado 13-dic ~12:50, opus) · [ ] negociacion (después)
-   - [ ] temporada (lanzado 13-dic ~12:50, opus) · [ ] copas (después)
-   - [ ] finanzas (oficina) — lanzado 13-dic (opus)
+   - [x] fichajes — hecha (opus) y revisada el 13-dic: coincide en h y v · [ ] negociacion — lanzado 13-dic (opus)
+   - [x] temporada — hecha (opus) y revisada el 13-dic: coincide en h y v · [ ] copas — lanzado 13-dic (opus; + retoque PTS en v)
+   - [x] finanzas (oficina) — hecha (opus) y revisada el 13-dic: coincide en h y v
    - [ ] noticias — lanzado 13-dic (opus)
-   - [ ] nuevacarrera
+   - [ ] nuevacarrera — lanzado 13-dic (opus)
    - [ ] torneos · [ ] cuenta · [ ] federacion
 3. [ ] Resto de la app a los mismos componentes (inventario: `tests/noche/resto.mjs`, 22 pantallas; GUIA «pantallas sin objetivo propio» + tabla de cabeceras)
 4. [ ] Movimiento fino con las skills (emil-design-eng, animate, choreograph, mobile-native) + `review-animations` → tabla al informe
@@ -110,3 +110,23 @@ los arreglos se piden al mismo agente con SendMessage (conserva su contexto).
 - Final · pendiente de mirar: el toast «Logro desbloqueado» y la conferencia de prensa (js/etapa-d/prensa.js) pueden tapar el final un momento (fase 3/4).
 - Inicio · modo elegido en vertical: pedido al agente que el mosaico elegido siga CUADRADO con los 2 botones apilados (sin hueco en la 2x2);
   y le delegué actualizar las pruebas viejas del inicio (rediseno D, etapa-b mosaicos, escritorio:87) con criterios escritos. REVISAR su diff.
+
+- Fichajes · afuera: «El mercado cierra en 6 días» (no hay ventana de pases: grep transferWindow / «mercado cierra» / windowOpen / mktOpen sin resultados) → va el conteo real.
+  «SALARIOS LIBRES» → «MARGEN SALARIAL» (c.wageBudget || max(5, caja×0,18), js/mercado/negociacion.js:46). La lista trae 30 filas y «Mostrar más».
+  En v no va la estrella (la objetivo no la tiene; se sigue desde la negociación). Buscador en v con letra de 16 px (para que iOS no haga zoom).
+  Ofertas / Ventas / Historial siguen en #m12K2 (resto de la app, fase 3). Fotos: solo FX.figura.
+- Finanzas · afuera: balance del MES por rubro (el juego solo anota ingresos y gastos por temporada: career.ebFin.t[season], js/etapa-b/etapa-b.js:81-87)
+  → va «Balance de la temporada» (Ingresos, Gastos, Resultado). Objetivos «Cumplido» / juveniles / rondas de copa: MCClub.objetivos (etapa-b.js:113-121)
+  solo da liga, sueldos y caja con En camino / Ajustado / En riesgo / Sin empezar. Sub-pestaña «Infraestructura»: no existe en el juego.
+  Decisiones: botón «Entreno» dentro del mosaico Academia (upgrade('training') solo existe ahí); «Compromisos ›» y «Contratos ›» como enlaces de cabecera.
+- Temporada · afuera: hora del próximo partido; sub-pestaña «RESUMEN» (no existe). Decisiones: enlaces TEMPORADAS / OTRAS LIGAS / INTERNACIONAL
+  en la fila de la leyenda (estaban en la cabecera de #m12L; las dos primeras no tienen otro camino); la tabla (20-30 clubes) se desliza dentro del
+  panel en h con la cabecera fija y arranca con el equipo a la vista; colores de zona: copa principal verde, segunda azul, tercera azul 50 %,
+  ascenso verde (50 % si además hay copas), descenso rojo; textos de leyenda del juego.
+- Moneda: el chip de caja de arriba dice «$20M» (texto del encabezado heredado, igual que la 13.0) y el resto usa mcMoney «€20 M». No se tocó (formato del juego);
+  avisar en el informe.
+- Barra de abajo del celular: se corrigió la separación ícono-rótulo (el texto del botón era un ítem flex más: +5 px). Translúcida .94 como la maqueta:
+  3 agentes marcaron que el contenido se trasluce; es el valor de maqueta.css:183. Ofrecer opaca en el informe.
+- Repintado por área: fichajes (#market) y temporada (#league) usan MutationObserver propio; oficina envuelve renderBoard. FX.revisar() sigue llamando solo a FXP.plantel.
+- movimiento.mjs: falla «después de simular … en-p en-fst / club-badge» (final del partido) → fase 4.
+- css/en/plantel.css:7 `.en-sel` acotado a :is(.en-s-plantel,.en-s-tacticas) (se colaba en fichajes).

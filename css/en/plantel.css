@@ -4,7 +4,7 @@
 .en-pl{flex:1;min-height:0;display:grid;grid-template-columns:1.62fr 1fr;gap:var(--en-gap)}
 .en-plL{display:flex;flex-direction:column;gap:var(--en-gap);min-height:0}
 .en-pbar{display:flex;align-items:center;gap:10px;padding:8px 12px;flex:none}
-.en-sel{height:30px;padding:0 10px;border:1px solid rgb(var(--en-v) / .2);border-radius:var(--en-r);display:flex;align-items:center;gap:8px;font:700 13px/1 'Barlow Semi Condensed'}
+:is(.en-s-plantel,.en-s-tacticas) .en-sel{height:30px;padding:0 10px;border:1px solid rgb(var(--en-v) / .2);border-radius:var(--en-r);display:flex;align-items:center;gap:8px;font:700 13px/1 'Barlow Semi Condensed'} /* acotado a mano: sin prefijo se colaba en las otras áreas */
 .en-grl{margin-left:auto;display:flex;align-items:center;gap:8px;font:700 11px/1 'Barlow Semi Condensed';color:var(--en-mut);letter-spacing:.08em}
 .en-grl b{font:800 18px/1 'Barlow Semi Condensed';color:var(--en-w);border:1px solid var(--en-ok);padding:4px 7px;border-radius:2px}
 .en-subs{padding:8px 12px 10px;flex:none}

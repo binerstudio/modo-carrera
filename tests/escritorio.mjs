@@ -84,7 +84,8 @@ for (const vp of ANCHOS) { const [w] = vp, R = out.pantallas[w] = {};
     ok(!r.gig.length, `${w} px · ${n}: SVG gigantes ${r.gig.join(', ')}`);
     ok(!r.chico.length, `${w} px · ${n}: texto diminuto (${r.nChico}) ${r.chico.join(', ')}`);
     ok(!r.fuera.length && !r.scrollX, `${w} px · ${n}: se sale de la pantalla ${r.fuera.join(', ')}${r.scrollX ? ' (scroll horizontal)' : ''}`) }
-  if (R.inicioEscritorio) { const e = R.inicioEscritorio; ok(e.ancho <= 1480 && e.cols === 2 && e.centro <= 2 && e.sinArte && e.h1 >= 28 && e.alturaBoton >= 36, `${w} px · inicio de escritorio: ${JSON.stringify(e)}`) }
+  /* «Estadio de noche» (diseno/GUIA.md, «Tamaños reales»): en la compu la composición horizontal ocupa toda la ventana (menos el margen lateral del armazón); la 13.0 la topeaba en 1480 px */
+  if (R.inicioEscritorio) { const e = R.inicioEscritorio; ok(e.ancho >= w - 96 && e.ancho <= w && e.cols === 2 && e.centro <= 2 && e.sinArte && e.h1 >= 28 && e.alturaBoton >= 36, `${w} px · inicio de escritorio: ${JSON.stringify(e)}`) }
   ok(R.partido && R.partido.entra, `${w} px · la cancha del partido no entra en la pantalla: ${JSON.stringify(R.partido)}`)
 }
 await browser.close();

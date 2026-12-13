@@ -1,0 +1,10 @@
+go('newcareer'); await esperar(300);
+const R = document.getElementById('m12ncR'), L = document.getElementById('m12ncL');
+const out = { regs: [...R.options].map(o => o.value + '|' + o.text) };
+MC12.ncR('Sudamérica'); await esperar(50);
+const L2 = document.getElementById('m12ncL');
+out.ligas = [...L2.options].slice(0, 40).map(o => o.value + ' => ' + (MC_DIVR.esDiv(o.value) ? MC_DIVR.paisDe(o.value) : o.value) + ' | ' + ((LEAGUES[o.value] || {}).nombre) + ' | ' + MC_DIVR.logoLiga(o.value));
+const t0 = performance.now(); out.grl = CLUBS.Argentina.map(c => c + ':' + Math.round(mcTeamGRL(c))); out.ms = performance.now() - t0;
+out.pres = mcPresupuestoInicial('River Plate', 'Argentina', 'Normal'); out.money = mcMoney(out.pres);
+out.ex = [...document.querySelectorAll('#m12NC .cgr > *')].length;
+return out;

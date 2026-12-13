@@ -63,6 +63,10 @@ B (render nuevo con el marcado de la maqueta) para todo el cuerpo; la barra y la
 - Código muerto: MODOS reducido a claves, ORDEN y LG fuera, onlineDato sin parámetro, regla CSS duplicada fuera, cabecera al día. inicio.js 34,8 KB.
 - Arnés 5 tamaños OK. Peso arranque 5518.1 KB (las fotos de Online/Federación no se piden al abrir; la suba desde 5496.8 es JS de otros: inicio.js bajó 2 KB).
 
+## Corrida 2c (modo elegido en vertical + pruebas viejas)
+- Vertical: la grilla 2x2 es de cuadrados (aspect-ratio 1) y el elegido sigue cuadrado en su lugar: título arriba, botones abajo LADO A LADO («Nueva» / «Cargar», 40 px, aria-label completo). No apilados: rediseno.mjs:52 vuelve a tocar el centro del mosaico elegido y con dos botones de 40 apilados el centro cae sobre «Nueva partida» (abre el asistente y la prueba se cuelga). Margen de 4 px debajo de la grilla (final a 8 px de la barra).
+- Pruebas actualizadas: rediseno D (:233-279), etapa-b 1) (:124-140, mide a 1280x800 y vuelve a 390x844), escritorio:57-58 (.en-g23>.en-tile). rediseno y etapa-b OK; escritorio falla solo en «ancho ≤ 1480» a 1920 (#miH .w sin max-width: armazón; ya fallaba antes).
+
 ## Bloques que quedaron afuera
 - Próximo partido: la HORA (21:00). No existe: busqué «hora|kickoff|horario|21:00» en js/fifa, js/mc12-diseno.js, js/mc10-liga.js, js/etapa-d; roundDate() js/mc12-diseno.js:879 solo da el día.
 - Partido rápido: «▲ 3» (racha numérica) no se calcula; va la forma de los últimos 5 (MC12.userFixtures, js/mc12-diseno.js:77) en puntos.
