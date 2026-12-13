@@ -8,6 +8,43 @@ const salirFed = page => page.evaluate(() => { try { MCFedUI.cerrar() } catch (e
 /* la zona de un torneo: se crea uno de prueba (grupos + eliminatoria, 16 equipos), se abre en una pestaña y al salir se borra, así la lista de torneos queda como estaba */
 const zona = (pest, jugar) => async (page, ctx) => { await page.evaluate(async ([pest, jugar]) => { go('home'); await MCTorneos.listo(); const ar = CLUBS.Argentina, T = MCTorneos.crear({ nombre: 'Copa Mixta', tipo: 'grupos-ko', grupos: 4, clasifican: 2, equipos: ar.slice(0, 16), club: ar[0] }); if (jugar) MCTorneos.jugarFecha(T.id); MCTorneos.abrir(); MCTorneos._ver(T.id, pest) }, [pest, jugar]); await ctx.esperar(600) };
 const salirZona = page => page.evaluate(() => { try { MCTorneos.cerrar() } catch (e) { } MCTorneos.leer().lista.filter(t => t.nombre === 'Copa Mixta').forEach(t => MCTorneos.borrar(t.id)) });
+/* con sesión: usuario de prueba contra el Supabase simulado del arnés (ctx.online); al salir se cierra todo y la sesión */
+const conSesion = (fn, espera = 500) => async (page, ctx) => {
+  if (!ctx.online) throw new Error('no está el Supabase simulado (ctx.online)');
+  ctx.online.activo = true;
+  await page.evaluate(async ([correo, clave]) => { go('home'); if (!MCNube.sesion()) await MCNube.entrar(correo, clave, false) }, [ctx.online.email, ctx.online.clave]);
+  await page.evaluate(fn); await ctx.esperar(espera);
+};
+const salirSesion = async (page, ctx) => {
+  await page.evaluate(async () => { const t = f => { try { f() } catch (e) { } }; document.querySelectorAll('#mcOnRel').forEach(x => x.remove()); t(() => MCLigas.cerrar()); t(() => window.MCOnline && MCOnline.cerrar()); t(() => document.getElementById('mcCta') && MCCuenta.cerrar()); try { await MCNube.salir() } catch (e) { } document.querySelectorAll('#mcLig,#mcOn').forEach(x => x.remove()) });
+  if (ctx.online) ctx.online.activo = false;
+};
+/* una liga online de prueba (8 equipos de una liga, creada por el usuario de prueba en el servidor simulado), abierta en una pestaña */
+const ligaOnline = pest => async (page, ctx) => {
+  await conSesion(() => { }, 100)(page, ctx);
+  const S = ctx.online.S;
+  if (!S.comps.length) {
+    await page.evaluate(async () => { MCLigas.abrir('crear'); for (let i = 0; i < 40 && !(MCLigas._estado && MCLigas._estado().f); i++) await new Promise(r => setTimeout(r, 100)); const V = MCLigas._estado(); V.f.nombre = 'Premier Online'; V.f.descripcion = 'Liga entre amigos de Modo Carrera.'; MCLigas._n(8); MCLigas._todos(1); V.f.club = V.f.equipos[0]; V.f.publica = true; MCLigas._paso(5); MCLigas._confirmar() });
+    for (let i = 0; i < 40 && !S.comps.length; i++) await ctx.esperar(150);
+  }
+  if (!S.comps.length) throw new Error('no se pudo crear la liga online de prueba');
+  await page.evaluate(id => MCLigas.abrir('liga', { id }), S.comps[0].id); await ctx.esperar(900);
+  if (pest) { await page.evaluate(p => MCLigas._tab(p), pest); await ctx.esperar(500) }
+};
+/* partido en vivo: se juegan unos minutos del próximo partido y se pone en pausa; al salir se simula hasta el final */
+const enVivo = (extra, espera = 450) => async (page, ctx) => {
+  await page.evaluate(() => { try { closeModal() } catch (e) { } go('dashboard'); if (typeof match !== 'undefined' && match) match.finished = true; openMatch(); go('match') });
+  await ctx.esperar(700);
+  await page.evaluate(() => mcJugarPartido({ modo: 'completo', min: 3 })); await ctx.esperar(4500);
+  await page.evaluate(() => { try { if (!matchPaused) toggleMatchPause() } catch (e) { } });
+  if (extra) await page.evaluate(extra);
+  await ctx.esperar(espera);
+};
+const salirVivo = async (page, ctx) => {
+  await page.evaluate(() => { const t = f => { try { f() } catch (e) { } }; t(() => MCPartidoPanel.cerrar()); t(() => closeModal()); t(() => { if (typeof match !== 'undefined' && match && !match.done) mcSimEnd() }) });
+  await ctx.esperar(1200);
+  await page.evaluate(() => { const t = f => { try { f() } catch (e) { } }; t(() => MCPrensa.saltear()); t(() => closeModal()); t(() => { if (typeof match !== 'undefined' && match) { match.finished = true; finishMatch() } }); t(() => closeModal()); go('dashboard') });
+};
 export default [
   /* ---- sin carrera ---- */
   { nombre: 'inicio-sin-partida', necesita: 'nada', pasos: ev(() => { go('home'); MCInicio.tab('inicio') }) },
@@ -28,6 +65,21 @@ export default [
       await page.evaluate(async () => { try { MCLigas.cerrar() } catch (e) { } try { window.MCOnline && MCOnline.cerrar() } catch (e) { } try { document.getElementById('mcCta') && MCCuenta.cerrar() } catch (e) { } try { await MCNube.salir() } catch (e) { } document.querySelectorAll('#mcLig,#mcOn').forEach(x => x.remove()) });
       if (ctx.online) ctx.online.activo = false;
     } },
+  { nombre: 'ligas-online-asistente', necesita: 'nada', online: true, pasos: conSesion(() => MCLigas.abrir('crear'), 900), salir: salirSesion },
+  { nombre: 'liga-online-resumen', necesita: 'nada', online: true, pasos: ligaOnline(), salir: salirSesion },
+  { nombre: 'liga-online-plantilla', necesita: 'nada', online: true, pasos: ligaOnline('plantilla'), salir: salirSesion },
+  { nombre: 'liga-online-mercado', necesita: 'nada', online: true, pasos: ligaOnline('mercado'), salir: salirSesion },
+  { nombre: 'liga-online-participantes', necesita: 'nada', online: true, pasos: ligaOnline('participantes'), salir: salirSesion },
+  { nombre: 'online-sala', necesita: 'nada', online: true, pasos: conSesion(() => MCOnline.abrir('online'), 900), salir: salirSesion },
+  { nombre: 'online-amigos', necesita: 'nada', online: true, pasos: conSesion(() => { MCOnline.abrir('online'); MCOnline._tab('amigos') }, 900), salir: salirSesion },
+  /* cuenta con sesión */
+  { nombre: 'cuenta-mi-cuenta', necesita: 'nada', online: true, pasos: conSesion(() => MCCuenta.abrir('cuenta')), salir: salirSesion },
+  { nombre: 'cuenta-perfil', necesita: 'nada', online: true, pasos: conSesion(() => MCCuenta.abrir('perfil')), salir: salirSesion },
+  { nombre: 'cuenta-nube', necesita: 'nada', online: true, pasos: conSesion(() => MCCuenta.abrir('nube')), salir: salirSesion },
+  { nombre: 'cuenta-estadisticas', necesita: 'nada', online: true, pasos: conSesion(() => MCCuenta.abrir('stats')), salir: salirSesion },
+  { nombre: 'cuenta-logros', necesita: 'nada', online: true, pasos: conSesion(() => MCCuenta.abrir('logros')), salir: salirSesion },
+  { nombre: 'cuenta-acerca', necesita: 'nada', pasos: ev(() => { go('home'); MCCuenta.abrir('acerca') }), salir: page => page.evaluate(() => MCCuenta.cerrar()) },
+  { nombre: 'cuenta-hoja-opcion', necesita: 'nada', sinBarras: true, sinReglas: { subPestanas: 'es una ventana sobre Ajustes' }, pasos: ev(() => { go('home'); MCCuenta.abrir('ajustes'); MCCuenta._opc('dificultad') }), salir: page => page.evaluate(() => MCCuenta.cerrar()) },
   { nombre: 'torneo-asistente', necesita: 'nada', pasos: ev(() => { go('home'); MCTorneos.abrir(); MCTorneos._nuevo() }, 500), salir: page => page.evaluate(() => MCTorneos.cerrar()) },
   { nombre: 'torneo-asistente-online', necesita: 'nada', pasos: ev(() => { go('home'); MCTorneos.abrir(); MCTorneos._online(true); MCTorneos._nuevo() }, 500), salir: page => page.evaluate(() => { MCTorneos._online(false); MCTorneos.cerrar() }) },
   { nombre: 'torneo-zona', necesita: 'nada', pasos: zona('partidos', true), salir: salirZona },
@@ -37,6 +89,17 @@ export default [
   { nombre: 'federacion-piramide', necesita: 'nada', pasos: fed(() => { MCFedUI.tab('ligas', 'pir'); MCFedUI.ir('ligas') }), salir: salirFed },
   { nombre: 'federacion-division-formato', necesita: 'nada', pasos: fed(() => { MCFedUI.div(MCFed.actual().divs[0].id); MCFedUI.tab('div', 'fmt') }), salir: salirFed },
   { nombre: 'federacion-seleccion', necesita: 'nada', pasos: fed(() => { MCFedUI.tab('sel', 'conv'); MCFedUI.ir('sel') }), salir: salirFed },
+  { nombre: 'federacion-presentacion', necesita: 'nada', sinBarras: true, pasos: fed(() => MCFedUI.abrir()), salir: salirFed },
+  { nombre: 'federacion-asistente', necesita: 'nada', sinBarras: true, pasos: fed(() => { MCFedUI.abrir('asis'); MCFedUI.buscar('ar'); MCFedUI._V.f.pais = 'Argentina'; MCFedUI.paso(2) }), salir: salirFed },
+  { nombre: 'federacion-alineacion', necesita: 'nada', pasos: fed(() => { MCFedUI.tab('sel', 'once'); MCFedUI.ir('sel') }), salir: salirFed },
+  { nombre: 'federacion-ligas-copas', necesita: 'nada', pasos: fed(() => { MCFedUI.tab('ligas', 'copas'); MCFedUI.ir('ligas') }), salir: salirFed },
+  { nombre: 'federacion-division-tabla', necesita: 'nada', pasos: fed(() => { MCFedUI.div(MCFed.actual().divs[0].id); MCFedUI.tab('div', 'tabla') }), salir: salirFed },
+  { nombre: 'federacion-division-economia', necesita: 'nada', pasos: fed(() => { MCFedUI.div(MCFed.actual().divs[0].id); MCFedUI.tab('div', 'eco') }), salir: salirFed },
+  { nombre: 'federacion-copa', necesita: 'nada', pasos: fed(() => { MCFedUI._V.copa = MCFed.actual().copas[0].id; MCFedUI.ir('copa') }), salir: salirFed },
+  { nombre: 'federacion-nuevo-club', necesita: 'nada', sinBarras: true, pasos: fed(() => MCFedUI.ir('nuevoClub')), salir: salirFed },
+  { nombre: 'federacion-ranking', necesita: 'nada', sinReglas: { pestanasArriba: 'vista que se abre desde el inicio de la federación: no es una de las 5 secciones (igual que en la 13.0)', barraDeAbajo: 'ídem' }, pasos: fed(() => MCFedUI.ir('rank')), salir: salirFed },
+  { nombre: 'federacion-presupuesto', necesita: 'nada', sinReglas: { pestanasArriba: 'vista que se abre desde el inicio de la federación: no es una de las 5 secciones (igual que en la 13.0)', barraDeAbajo: 'ídem' }, pasos: fed(() => MCFedUI.ir('presu')), salir: salirFed },
+  { nombre: 'federacion-historial', necesita: 'nada', pasos: fed(() => MCFedUI.ir('hist')), salir: salirFed },
   /* ---- con la carrera de ejemplo ---- */
   { nombre: 'plantel-lista', necesita: 'carrera', pasos: ev(() => { go('squad'); MC12.sqView('list') }), salir: page => page.evaluate(() => MC12.sqView('xi')) },
   { nombre: 'ficha-jugador', necesita: 'carrera', pasos: ev(() => { go('squad'); MC12.openPlayer12(3) }, 450), salir: page => page.evaluate(() => { try { closeModal() } catch (e) { } go('squad') }) },
@@ -79,5 +142,16 @@ export default [
   { nombre: 'copia-seguridad', necesita: 'carrera', pasos: ev(() => go('backup'), 500), salir: page => page.evaluate(() => go('dashboard')) },
   { nombre: 'editor-jugadores', necesita: 'carrera', pasos: ev(() => go('players'), 600), salir: page => page.evaluate(() => go('dashboard')) },
   { nombre: 'pack-imagenes', necesita: 'carrera', pasos: ev(() => { go('dashboard'); MCPack.abrir() }, 450), salir: page => page.evaluate(() => MCPack.cerrar()) },
-  { nombre: 'tienda-gemas', necesita: 'carrera', pasos: ev(() => { go('dashboard'); MCGemas.abrir('tienda') }, 450), salir: page => page.evaluate(() => MCGemas.cerrar()) }
+  { nombre: 'tienda-gemas', necesita: 'carrera', pasos: ev(() => { go('dashboard'); MCGemas.abrir('tienda') }, 450), salir: page => page.evaluate(() => MCGemas.cerrar()) },
+  /* ---- momentos (no hacen falta partidos) ---- */
+  { nombre: 'sorteo', necesita: 'carrera', sinBarras: true, sinReglas: { subPestanas: 'es una ventana' }, pasos: ev(() => { go('dashboard'); MCSorteoVer.mostrar() }, 700), salir: page => page.evaluate(() => { try { MCSorteoVer.cerrar() } catch (e) { } }) },
+  { nombre: 'campeon', necesita: 'carrera', sinBarras: true, sinReglas: { subPestanas: 'es una pantalla de festejo' }, fondo: 'victoria', pasos: ev(() => { go('dashboard'); MCCeleb.celebrar({ comp: 'Liga Profesional Argentina', s: career.season, club: career.club, r: { pj: 27, w: 19, d: 5, l: 3, gf: 52, gc: 21, gol: ['Miguel Borja', 14], fig: ['Claudio Echeverri', 17] } }) }, 700), salir: page => page.evaluate(() => { try { MCCeleb.cerrar() } catch (e) { } }) },
+  { nombre: 'cierre-temporada', necesita: 'carrera', sinBarras: true, sinReglas: { subPestanas: 'es una ventana' }, pasos: ev(() => { go('dashboard'); mcSeasonEndModal() }, 600), salir: page => page.evaluate(() => { try { closeModal() } catch (e) { } }) },
+  /* ---- partido en vivo (van al final: juegan un partido de la carrera) ---- */
+  { nombre: 'partido-vivo', necesita: 'carrera', sinBarras: true, sinReglas: { subPestanas: 'el partido tiene sus propias pestañas' }, pasos: enVivo(), salir: salirVivo },
+  { nombre: 'partido-tacticas', necesita: 'carrera', sinBarras: true, sinReglas: { subPestanas: 'es una ventana' }, pasos: enVivo(() => MCPartidoPanel.abrir()), salir: salirVivo },
+  { nombre: 'partido-cambios', necesita: 'carrera', sinBarras: true, sinReglas: { subPestanas: 'es una ventana' }, pasos: enVivo(() => openMatchSubs()), salir: salirVivo },
+  { nombre: 'conferencia', necesita: 'carrera', sinBarras: true, sinReglas: { subPestanas: 'es una pantalla aparte' },
+    async pasos(page, ctx) { await enVivo()(page, ctx); await page.evaluate(() => { try { if (!match.done) mcSimEnd() } catch (e) { } }); await ctx.esperar(1500); await page.evaluate(() => { window.MC_PRENSA_OFF = 0; MCPrensa.abrir('post', match) }); await ctx.esperar(500) },
+    async salir(page, ctx) { await page.evaluate(() => { try { MCPrensa.saltear() } catch (e) { } window.MC_PRENSA_OFF = 1 }); await salirVivo(page, ctx) } }
 ];

@@ -8,8 +8,11 @@
       comprueba que a 16 y 32 px se distinguen el anillo blanco, la M y la C amarilla sobre el verde.
    3) Pestaña del navegador: título "MODO CARRERA", favicon SVG/PNG/ICO y apple-touch-icon enlazados y existentes.
    4) Pantallas: inicio, encabezado de la carrera, pantalla de carga, Cuenta, Acerca de, torneos (lista y torneo),
-      y ligas online; en celular y compu, oscuro y claro: el símbolo y el nombre calcados están, la corona de marca
-      no aparece, 0 errores de JS y nada se sale del ancho. En el modo claro el anillo, la M y el nombre van en verde.
+      y ligas online; en celular y compu, oscuro y claro: el logo de la barra está, la corona de marca no aparece,
+      0 errores de JS y nada se sale del ancho. «Estadio de noche» (diseno/GUIA.md y la maqueta): en oscuro la barra
+      lleva el logo a un color (anillo, M, C y nombre en blanco); en el celular va solo el símbolo, sin el nombre;
+      torneos y ligas online dejan a la vista esa misma barra (ya no traen un logo propio). En el modo claro el
+      anillo, la M y el nombre van en verde y la C en amarillo.
    5) Los colores del resto de la app no cambian (fondo y acento de la app iguales que antes).
    Capturas en tests/out/logo/ (el CI las sube a la rama capturas-ci).
    Uso: node tests/logo.mjs <url>                                                                                   */
@@ -110,8 +113,10 @@ async function pantalla(pg, nombre, vp, modo, abrir, raiz, conLogo = true) {
   await pg.evaluate(() => document.querySelectorAll('.ctoast,.mcLogroToast,.x-toast,.toast').forEach(x => x.remove()));
   const r = await revisar(pg, raiz); await pg.screenshot({ path: `${DIR}${vp[0] < 700 ? 'celular' : 'compu'}-${modo}-${nombre}.png` });
   const esperado = modo === 'claro' ? VERDE : BLANCO;
+  /* «Estadio de noche»: en oscuro el logo de la barra es el de un color (la C también va en blanco); en el celular, solo el símbolo */
+  const cEsperada = modo === 'claro' ? AMARILLO : BLANCO, conNombre = vp[0] >= 700;
   const cn = c => c === VERDE ? 'verde' : c === BLANCO ? 'blanco' : c === AMARILLO ? 'amarilla' : String(c);
-  ok((!conLogo || (r.n >= 1 && r.col && r.col.anillo === esperado && r.col.c === AMARILLO && r.col.nombre === esperado)) && !r.corona && !r.fuera.length && !r.scrollX,
+  ok((!conLogo || (r.n >= 1 && r.col && r.col.anillo === esperado && r.col.c === cEsperada && (conNombre ? r.col.nombre === esperado : !r.col.nombre))) && !r.corona && !r.fuera.length && !r.scrollX,
     `4) ${vp[0] < 700 ? 'celular' : 'compu'} ${modo} · ${nombre}: ${conLogo ? `símbolo ${r.n ? `sí (${r.col.px} px, anillo y M ${cn(r.col.anillo)}, C ${cn(r.col.c)}), nombre calcado ${r.col.nombre ? cn(r.col.nombre) : 'NO'}, ` : 'NO, '}` : ''}corona ${r.corona ? 'SÍ' : 'no'}, desborde ${r.fuera.length || r.scrollX ? JSON.stringify(r.fuera) : 'no'}`);
   return r }
 const crear = pg => pg.evaluate(() => { go('newcareer'); const c = document.getElementById('country'); c.value = 'España'; fillClubs(); document.getElementById('clubChoice').value = 'Real Madrid'; createCareer(); try { MCSorteoVer.cerrar() } catch (e) { } });
@@ -136,9 +141,9 @@ for (const [vp, modo] of [[[390, 844], 'oscuro'], [[390, 844], 'claro'], [[1366,
   await pantalla(pg, 'acerca-de', vp, modo, () => MCCuenta._ir('acerca'), '#mcCta', false);
   { const a = await pg.evaluate(() => { const i = document.querySelector('#mcCta .cap img.mc-app'); return i && i.complete && i.naturalWidth > 0 && /icono-redondeado\.svg/.test(i.src) }); ok(a, `4) ${tag} Acerca de: el ícono de la app es el nuevo (icono-redondeado.svg)`) }
   await pg.evaluate(() => { try { MCCuenta.cerrar() } catch (e) { } });
-  await pantalla(pg, 'torneos', vp, modo, () => { MCTorneos.abrir() }, '#mcTor');
+  await pantalla(pg, 'torneos', vp, modo, () => { MCTorneos.abrir() }, 'body');   // el logo es el de la barra del inicio, que queda a la vista sobre la lista
   await pg.evaluate(() => { try { MCTorneos.cerrar() } catch (e) { } });
-  await pantalla(pg, 'ligas-online', vp, modo, () => MCLigas.abrir('principal'), '#mcLig');
+  await pantalla(pg, 'ligas-online', vp, modo, () => MCLigas.abrir('principal'), 'body');
   await pg.evaluate(() => { try { MCLigas.cerrar() } catch (e) { } });
   await crear(pg); await pg.waitForTimeout(800);
   for (let i = 0; i < 6; i++) { await pg.evaluate(() => { try { MCSorteoVer.cerrar() } catch (e) { } }); await pg.waitForTimeout(250) }   // el sorteo de la copa se abre solo al crear la carrera
@@ -153,7 +158,7 @@ for (const [vp, modo] of [[[390, 844], 'oscuro'], [[390, 844], 'claro'], [[1366,
   await pg.click('#mcTor .nav2 .sig'); await pg.click('#mcTor .bt2 button:has-text("Al azar")'); await pg.click('#mcTor .nav2 .sig');
   await pg.click('#mcTor .nav2 .sig').catch(() => null); await pg.selectOption('#mcTor .tg .selx select', { index: 1 }).catch(() => null);
   await pg.click('#mcTor .sig.fin').catch(() => null); await pg.waitForTimeout(500);
-  await pantalla(pg, 'torneo', [390, 844], 'oscuro', null, '#mcTor .zbar');
+  await pantalla(pg, 'torneo', [390, 844], 'oscuro', null, 'body');
   await ctx.close() }
 
 /* ---------- 5) colores de la app sin cambios ---------- */

@@ -606,3 +606,6 @@ html.en-acostado body.fx .modal .sheet.en-hoja:is(.en-cambios,.en-cierre){zoom:v
 html.en-acostado body.fx #eaPanel .ea-pn{zoom:var(--en-z);max-height:calc(86vh / var(--en-z))}
 html.en-acostado body.fx :is(#mdPrensa .mdPrIn,#mdCel .en-cel,#eaSorteo .es-box){zoom:var(--en-z)}
 html.en-acostado body.fx #eaSorteo .es-box{max-height:calc((100vh - 32px) / var(--en-z))}
+
+/* la barra del partido queda encima de las ventanas (así era en la 13.0): en el celular la hoja termina donde empieza la barra */
+@media(max-width:600px){body.fx.mc-en-partido .modal{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))!important}}

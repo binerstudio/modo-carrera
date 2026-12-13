@@ -145,6 +145,13 @@ const SUB = {
 };
 const activa = () => (document.querySelector('.page.active') || {}).id || '';
 const mov = (f, x) => { try { if (window.MCMov && typeof MCMov[f] === 'function') MCMov[f](x) } catch (e) { } };
+/* con una capa de ONLINE abierta sobre el inicio (ligas o partidas online) la pestaña marcada es ONLINE; al cerrarla vuelve la del inicio */
+function pestInicio() {
+  const p = document.querySelector('#miH .fx-tabs'); if (!p) return;
+  const k = document.querySelector('body>#mcLig,body>#mcOn') ? 'online' : window.MCInicio && MCInicio.tabActual ? MCInicio.tabActual() : '';
+  p.querySelectorAll('button[data-k]').forEach(b => { const on = b.dataset.k === k; if (b.classList.contains('on') !== on) { b.classList.toggle('on', on); b.setAttribute('aria-selected', on) } });
+  mov('marcador', p);
+}
 let tabOn = '', viaPlantel = false;
 /* qué vista está abierta dentro de la página: lo dice la fila de pestañas de la 12.x (queda en el DOM, oculta) */
 function vistaDe(sel, re, def) { const b = document.querySelector(sel), m = b && re.exec(b.getAttribute('onclick') || ''); return m ? m[1] : def }
@@ -368,7 +375,7 @@ if (typeof oGo === 'function' && !oGo.__fx) { const w = function (id) { if (id !
 if (window.MC12) ['lg', 'leagueTab', 'sqView', 'k2Tab', 'nego', 'negoTab'].forEach(f => { const o = MC12[f]; if (typeof o !== 'function' || o.__fx) return; const w = function () { const r = o.apply(this, arguments); try { tabs() } catch (e) { } return r }; w.__fx = 1; MC12[f] = w });
 try { if (window.MC12 && MC12.after) MC12.after('applyLanguage', () => { try { tabs() } catch (e) { } }) } catch (e) { }
 
-const FX = window.FX = { I, IC, ART: {}, foto, fotoUrl, cab, cabCapa, kpi, vert, acostado, encajar, css, cssCarrera, js, proximo, fondo, camiseta, figura, cara, badge, esc, gemas, nivel, sinLeer, bandeja, leidas, volver, guardar, tabs, sub, subir, pintarEstado, revisar };
+const FX = window.FX = { I, IC, ART: {}, foto, fotoUrl, cab, cabCapa, kpi, vert, acostado, encajar, css, cssCarrera, js, proximo, fondo, camiseta, figura, cara, badge, esc, gemas, nivel, sinLeer, pestInicio, bandeja, leidas, volver, guardar, tabs, sub, subir, pintarEstado, revisar };
 window.FXP = window.FXP || {}; window.FXP.vert = vert;
 const listo = () => {
   ayuda(); hoja();

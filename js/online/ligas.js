@@ -87,7 +87,8 @@ function abrir(p, o) {
   if (V.p === 'crear') nuevoForm();
   render(); el.scrollTop = 0; cargar();
 }
-function cerrar() { pararRT(); const el = host(); if (el) el.remove(); try { if (window.MCInicio && document.querySelector('#home.active')) MCInicio.build() } catch (e) { } }
+const pest = () => { try { window.FX && FX.pestInicio && FX.pestInicio() } catch (e) { } };   // ONLINE queda marcada en las pestañas del inicio mientras la capa está abierta
+function cerrar() { pararRT(); const el = host(); if (el) el.remove(); try { if (window.MCInicio && document.querySelector('#home.active')) MCInicio.build() } catch (e) { } pest() }
 function ir(p, extra) { V.pila.push({ p: V.p, tab: V.tab, id: V.id, paso: V.paso }); V.p = p; V.hoja = null; Object.assign(V, extra || {}); render(); const el = host(); if (el) el.scrollTop = 0; cargar() }
 function atras() { if (V.hoja) { V.hoja = null; render(); return } if (V.p === 'crear' && V.paso > 1) { V.paso--; render(); return }
   const x = V.pila.pop(); if (x) { V.solo = false; Object.assign(V, x); if (V.p !== 'liga') pararRT(); render(); cargar(); return } cerrar() }
@@ -190,7 +191,7 @@ function validarPaso(k) { const f = V.f;
    PANTALLAS
    ================================================================================================= */
 function render() {
-  const el = host(); if (!el) return; const y = el.scrollTop;
+  const el = host(); if (!el) return; const y = el.scrollTop; pest();
   const P = { principal, unirse, crear: asistente, creada, liga, gestionar, historial, elegir: elegirClub, previa }[V.p] || principal;
   el.className = 'lv-' + V.p + ' ebPan en-capa';
   el.innerHTML = `<div class="lw ebIn">${cab()}${V.err ? `<div class="lerr">${esc(V.err)} <button onclick="MCLigas._reintentar()">Reintentar</button></div>` : ''}${P()}</div>${V.hoja ? hoja() : ''}${V.cargando ? `<div class="lcarga"><div><i></i>${esc(V.cargando)}</div></div>` : ''}`;

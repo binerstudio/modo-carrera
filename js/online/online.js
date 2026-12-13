@@ -26,8 +26,9 @@ function abrir(tab, o) {
    (css/en/online.css): la capa espera oculta hasta que llega la hoja (2,5 s como mucho) */
 function hojaCss(el) { const l = window.FX && FX.css && FX.css('online'); if (!l || l.sheet) return; const ya = () => { el.style.visibility = '' };
   el.style.visibility = 'hidden'; l.addEventListener('load', ya, { once: true }); l.addEventListener('error', ya, { once: true }); setTimeout(ya, 2500) }
-function cerrar() { clearInterval(timer); const el = document.getElementById('mcOn'); if (el) el.remove() }
-function render() { const el = document.getElementById('mcOn'); if (!el) return;
+const pest = () => { try { window.FX && FX.pestInicio && FX.pestInicio() } catch (e) { } };   // ONLINE queda marcada en las pestañas del inicio mientras la capa está abierta
+function cerrar() { clearInterval(timer); const el = document.getElementById('mcOn'); if (el) el.remove(); pest() }
+function render() { const el = document.getElementById('mcOn'); if (!el) return; pest();
   /* 12.15: desde el ícono de persona del inicio se abre como panel de CUENTA (sesión, nube y amigos); desde el modo Online, con las ligas */
   const ses = N() && N().sesion(), cu = V.soloCuenta && V.tab !== 'online', tabs = [['cuenta', 'Cuenta'], ['nube', 'Nube'], ['amigos', 'Amigos']].concat(cu ? [] : [['online', 'Ligas y torneos']]), F = window.FX;
   el.innerHTML = `<div class="w ebIn">${F && F.cabCapa ? F.cabCapa(cu ? 'cuenta' : 'online', cu ? 'Cuenta' : 'Online', cu ? 'Sesión, nube y amigos' : 'Ligas y torneos con amigos', 'MCOnline.cerrar()') : `<h1>${cu ? 'Cuenta' : 'Online'} <button class="x" onclick="MCOnline.cerrar()">✕</button></h1>`}

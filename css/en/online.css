@@ -97,11 +97,6 @@ body.fx #mcOn .camp{font:800 17px/1.2 var(--fx-f);box-shadow:inset 3px 0 0 var(-
 /* con la cuenta abierta debajo (Cuenta → Amigos), la capa la tapa: lo de atrás no se ve */
 body.fx:has(>#mcOn.en-capa:not([data-en-sale]))>#mcCta{visibility:hidden}
 
-/* con una capa online abierta, la pestaña ONLINE del inicio queda marcada (como en Cuenta) */
-body.fx:has(>:is(#mcLig,#mcOn).en-capa:not([data-en-sale])) #miH .fx-tabs>button.on:not([data-k=online]){background:transparent!important;color:var(--en-t3)!important;box-shadow:none!important}
-body.fx:has(>:is(#mcLig,#mcOn).en-capa:not([data-en-sale])) #miH .fx-tabs>button[data-k=online]{background:var(--en-y)!important;color:#141414!important;box-shadow:0 0 22px rgba(242,194,48,.35)}
-body.fx:has(>:is(#mcLig,#mcOn).en-capa:not([data-en-sale])) #miH .fx-tabs>.en-ind{opacity:0}
-
 /* ========== LIGAS ONLINE · #mcLig (MCLigas, js/online/ligas.js) ==========
    La forma de cada pieza sigue en css/ligas.css (perezosa); acá va la piel: paneles, campos, botones, segmentados, tablas y
    hojas con los valores de la guía. «body.fx #mcLig» le gana a «#mcLig …». */
@@ -259,3 +254,10 @@ body.fx #mcLig .lcarga i{border-color:var(--en-y);border-top-color:transparent}
  body.fx #mcLig .lct{margin:0 -12px 8px;padding:9px 12px}
  body.fx #mcLig :is(.ltab,.lpar,.lst,.lpt,.ldia){margin-left:-12px;margin-right:-12px}
 }
+
+/* las ligas y las partidas online son parte de ONLINE: mientras están abiertas, esa pestaña del inicio es la marcada (igual que
+   la cuenta, css/en/cuenta.css) */
+body.fx:has(>#mcLig,>#mcOn) #miH .fx-tabs>button.on:not([data-k=online]){background:transparent!important;color:var(--en-t3)!important;box-shadow:none!important}
+body.fx:has(>#mcLig,>#mcOn) #miH .fx-tabs>button[data-k=online]{background:var(--en-y)!important;color:#141414!important;box-shadow:0 0 22px rgba(242,194,48,.35)}
+body.fx:has(>#mcLig,>#mcOn) #miH .fx-tabs>.en-ind{opacity:0}
+@media(max-width:600px){body.fx:has(>#mcLig,>#mcOn) #miH .fx-tabs>button.on:not([data-k=online]){color:var(--en-mut)!important}}

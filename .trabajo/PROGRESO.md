@@ -260,3 +260,27 @@ Su trabajo intermedio está sin revisar: al terminar, mirar hojas h/v y diffs.
 
 **Pruebas viejas**: `tests/logo.mjs` da 14 fallas hoy (torneos y ligas-online sin símbolo ×8, torneo celular oscuro, inicio «nombre calcado»,
 compu oscuro inicio/carrera) → fase 6. Repetir `tests/zona-torneo.mjs` y `tests/rediseno.mjs` (los pisó un error pasajero de cuenta.js a medio editar).
+
+## REGLAS NUEVAS DEL DUEÑO (13-dic, ~23:20 UTC) — bajar costo y tiempo. MANDAN sobre lo anterior
+1. No más revisor independiente por área: cada área la hace UN solo agente, que se revisa a sí mismo con el arnés. (Yo no repaso hojas de contacto por área.)
+2. En cada pantalla se compara solo en 2 tamaños: 1280x720 y 390x664 (`--tam=h,664`). Los otros 3 (390x844, 375x550, 844x390) se prueban todos juntos UNA sola vez al final.
+3. Las pruebas de comportamiento largas se corren UNA sola vez al final, no por área.
+4. No rehacer lo terminado y revisado (plantel, torneos, temporada y lo anterior).
+Estado al recibirlas: federación TERMINADA por su agente (informe recibido; 11 entradas nuevas sumadas a tests/noche/resto.mjs, sin correr aún).
+Partido, cuenta y online: sus agentes fueron detenidos (no terminaron). El rastreo de comparación de la partición terminó pero no sirve para
+comparar a píxel (corrió con la máquina cargada: tiempos vencidos y datos distintos); la partición queda verificada por css-igual + arnés.
+
+## Sesión del 13-dic (noche, 4.ª parte) · cierre de la fase 3 con las reglas nuevas
+- Los tres agentes detenidos (partido, cuenta, online) NO se pueden reanudar («was stopped and won't be resumed»). Ya habían terminado de dibujar:
+  estaban en la verificación. Sus pruebas largas, antes de parar: etapa-a OK (318 s), etapa-d fin 0, movimiento OK (57,7 s), v3juego OK, v3marcador OK,
+  cuenta.mjs OK, escritorio OK, online-sin-cuenta OK, ligas.mjs OK. Cortadas a medias: partido-igual, rediseno → se corren en la pasada final.
+- Cierre mío con el arnés en h y 664 (`--resto-todos`, bandera nueva de tests/noche.mjs: el resto también en 664 / 550 / acostado):
+  38 pantallas (federación 15, online 8, cuenta 8, partido y momentos 7) → NOCHE · OK.
+  Inventario: +11 federación (3 sinBarras: presentación, asistente, nuevo club; ranking y presupuesto sin sección activa, como en la 13.0),
+  +7 cuenta (con sesión: conSesion / salirSesion), +7 online (ligaOnline crea «Premier Online» en el servidor simulado), +7 partido/momentos
+  (enVivo / salirVivo; van al final porque juegan un partido).
+- Arreglos: ONLINE queda marcada en las pestañas del inicio con #mcLig / #mcOn abiertos (FX.pestInicio en js/fifa/fifa.js + llamadas en online.js y
+  ligas.js + CSS de respaldo en css/en/online.css); la hoja de Cambios del celular termina donde empieza la barra del partido (css/en/partido.css).
+- tests/logo.mjs actualizada (logo de un color en oscuro, solo símbolo en celular, torneos/ligas con la barra del inicio a la vista).
+- FALTA: review-animations (tabla), pasada final única (5 tamaños con --resto-todos + todas las pruebas largas una vez), pruebas viejas que fallen ahí,
+  verificación de lógica intacta (diffs), INFORME, borrar .trabajo/, push final sin [skip ci], CI verde, capturas-ci, link.

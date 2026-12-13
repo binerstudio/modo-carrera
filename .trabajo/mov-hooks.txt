@@ -1,0 +1,34 @@
+js/etapa-d/noticias.js:208:MCMov.marcador(k) } catch (e) { } }
+js/etapa-d/noticias.js:214:MCMov.hoja(el.firstChild, { cerrar: cerrarVer }) }
+js/etapa-d/celebraciones.js:4:MCMov.momento('campeon')
+js/inicio/inicio.js:290:MCMov.marcador(pest || nuevas)
+js/inicio/inicio.js:290:MCMov.marcador(ch)
+js/inicio/inicio.js:290:MCMov.barras(raiz) } } catch (e) { }
+js/cuenta/cuenta.js:50:MCMov.entrar(g, { escalonado: !!e }) } catch (x) { } }
+js/cuenta/cuenta.js:96:MCMov.marcador(t)
+js/cuenta/cuenta.js:362:MCMov.ventana(b, b.parentNode) } catch (e) { } setTimeout(() => { const i = document.querySelector('#mcCta .chj input')
+js/federacion/editor.js:296:MCMov.paso(b.parentNode.querySelector('b'), v > o) } catch (x) { } },
+js/fifa/oficina.js:42:MCMov.barras(el) } catch (e) { }
+js/fifa/fifa.js:39:MCMov.marcador(cont))
+js/fifa/central.js:76:MCMov.marcador(d) } catch (e) { } }
+js/fifa/nuevacarrera.js:69:MCMov.marcador(x))
+js/fifa/nuevacarrera.js:69:MCMov.entrar(el, { escalonado: true }) } catch (x) { }
+js/fifa/sistema.js:27:MCMov.entrar(el, { escalonado: true }) } catch (x) { } }
+js/fifa/sistema.js:65:MCMov.marcador(sub)
+js/fifa/sistema.js:65:MCMov.marcador(x)) } catch (x) { }
+js/fifa/fichajes.js:135:MCMov.rebote(b.querySelector('.en-st')) } catch (e) { }
+js/fifa/fichajes.js:193:MCMov.marcador(R.querySelector('.en-sg'))
+js/fifa/fichajes.js:193:MCMov.barras(R) } catch (e) { }
+js/fifa/fichajes.js:196:MCMov.paso(b, d > 0) } catch (e) { } }
+js/fifa/fichajes.js:198:MCMov.rebote(b) } catch (e) { } }
+js/fifa/fichajes.js:314:MCMov.momento('fichaje', box) } catch (e) { }
+js/fifa/plantel.js:131:MCMov.hoja(R.querySelector('.en-fi'), { cerrar: cerrarFicha }) } catch (e) { }
+js/fifa/plantel.js:151:MCMov.barras(fi) } catch (e) { }
+js/fifa/plantel.js:192:MCMov.marcador(sg) } catch (e) { }
+js/fifa/partido.js:157:MCMov.momento('gol'): el número rebota y el marcador toma un instante el color del club que marcó */
+js/fifa/partido.js:177:MCMov.momento('sorteo') */
+js/fifa/temporada.js:227:MCMov.marcador(q('.en-cpsg')) } catch (e) { }
+js/online/online.js:230:MCMov.ventana(b, el)
+js/online/online.js:230:MCMov.hoja(b, { cerrar: () => el.querySelector('#rlCerrar').click() }) } catch (e) { } let min = 0, i = 0, g = [0, 0], vel = 1, t = null
+js/competiciones/torneos.js:177:MCMov.marcador(p)}catch(e){}}
+js/etapa-b/etapa-b.js:22:MCMov.entrar(el.firstChild, { escalonado: true }) } catch (e) { } return el }

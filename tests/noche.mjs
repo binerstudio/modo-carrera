@@ -18,6 +18,7 @@
         [--final=victoria|derrota|empate] [--paralelo=N] [--semilla=N] [--antes="<js>"]
      --solo   solo esas pantallas (crea la carrera si la necesitan); «resto» o «resto-<nombre>» para las del resto.
      --tam    solo esos tamaños.          --sin-resto  sin las pantallas del resto.
+     --resto-todos  el resto de la app también en 664, 550 y acostado (sin esto, solo en h y v).
      --final  resultado que se busca para la pantalla del final (por defecto victoria, como la objetivo).
      --semilla  semilla del azar (por defecto 20261208; 0 = azar de verdad).
      --antes  JS que corre dentro de la página justo antes de medir cada pantalla (para probar que una regla detecta algo).
@@ -71,7 +72,7 @@ const PARTIDO = ['previa', 'alineaciones', 'menu', 'final'];
 const SOLO = flag('solo') ? String(flag('solo')).split(',').map(s => s.trim()).filter(Boolean) : null;
 const ORDEN = ['h', 'v', '664', '550', 'acostado'];   /* (las claves numéricas de un objeto salen primero: el orden va aparte) */
 const TAMS = flag('tam') ? String(flag('tam')).split(',').map(s => s.trim()).filter(Boolean).sort((a, b) => ORDEN.indexOf(a) - ORDEN.indexOf(b)) : ORDEN;
-const SIN_RESTO = !!flag('sin-resto');
+const SIN_RESTO = !!flag('sin-resto'), RESTO_TODOS = !!flag('resto-todos');
 const FINAL = flag('final') && flag('final') !== true ? String(flag('final')) : 'victoria';
 const PARALELO = Math.max(1, +flag('paralelo') || 3);
 const SEMILLA = flag('semilla') == null || flag('semilla') === true ? 20261208 : (+flag('semilla') || 0);
@@ -84,7 +85,7 @@ const ANTES = flag('antes') && flag('antes') !== true ? String(flag('antes')) : 
 const quiere = n => !SOLO || SOLO.includes(n);
 function plan(tam) {
   const fichas = FICHAS.filter(f => quiere(f.nombre));
-  const resto = SIN_RESTO || !TAMANOS[tam].resto ? [] : RESTO.filter(r => SOLO ? SOLO.includes('resto') || SOLO.includes('resto-' + r.nombre) : true);
+  const resto = SIN_RESTO || !(TAMANOS[tam].resto || RESTO_TODOS) ? [] : RESTO.filter(r => SOLO ? SOLO.includes('resto') || SOLO.includes('resto-' + r.nombre) : true);
   const con = x => x.necesita === 'carrera';
   return [...fichas.filter(f => !con(f)), ...resto.filter(r => !con(r)), ...fichas.filter(f => con(f) && !PARTIDO.includes(f.nombre)), ...resto.filter(con), ...fichas.filter(f => PARTIDO.includes(f.nombre))];
 }
