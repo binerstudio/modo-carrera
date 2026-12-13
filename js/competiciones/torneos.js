@@ -99,7 +99,6 @@ window.MCTorneos={KEY,_plantelesDe:plantelesDe,listo,leer,crear,obtener,actualiz
 /* ---------- pantalla ---------- */
 const IC={
  copa:'<svg viewBox="0 0 24 24"><path d="M7 3h10v5a5 5 0 01-10 0zM7 5H3.5c0 3 1.6 5 4.2 5.3M17 5h3.5c0 3-1.6 5-4.2 5.3M11 13.5h2V17h-2zM8 18h8v3H8z" fill="currentColor"/></svg>',
- copaL:'<svg viewBox="0 0 64 64"><path d="M22 10h20v13c0 7-4.5 12-10 12s-10-5-10-12z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M22 14h-7c0 6 3 10 8 10.5M42 14h7c0 6-3 10-8 10.5M29 35h6v7h-6zM24 43h16v5H24z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M27 22l4 4 7-8" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 30c-2 8 1 16 9 20M54 30c2 8-1 16-9 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-dasharray="3 3"/></svg>',
  copaOro:'<svg viewBox="0 0 64 64"><defs><linearGradient id="tgO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset=".5" stop-color="#e7b43c"/><stop offset="1" stop-color="#9c6a0b"/></linearGradient></defs><path d="M22 8h20v14c0 7-4.5 12-10 12s-10-5-10-12z" fill="url(#tgO)"/><path d="M22 12h-7c0 6 3 10 8 10.5M42 12h7c0 6-3 10-8 10.5" fill="none" stroke="url(#tgO)" stroke-width="3"/><path d="M29 34h6v7h-6zM23 42h18v6H23z" fill="url(#tgO)"/><path d="M8 26c-3 9 1 19 11 24M56 26c3 9-1 19-11 24" fill="none" stroke="url(#tgO)" stroke-width="3" stroke-linecap="round"/><path d="M8 30l-4 2M7 37l-4 1M8 44l-3 2M56 30l4 2M57 37l4 1M56 44l3 2" stroke="url(#tgO)" stroke-width="3" stroke-linecap="round"/></svg>',
  atras:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  corona:'<svg viewBox="0 0 40 24"><defs><linearGradient id="tgC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset=".55" stop-color="#e7b43c"/><stop offset="1" stop-color="#b8820f"/></linearGradient></defs><path d="M2 8l8 7 10-13 10 13 8-7-3 14H5z" fill="url(#tgC)"/></svg>',
@@ -144,34 +143,60 @@ function abrir(o){o=o||{};
  if(o.online||o.nuevo){V.vista='nuevo';V.f=nuevoForm();V.online=!!o.online;if(o.tipo)V.f.onlineTipo=o.tipo;if(o.online){V.f.n=8;V.f.mostrarGRL=true}}
  /* las divisiones de ascenso de todo el mundo se bajan por demanda; se cargan para poder elegir sus clubes */
  const DR=window.MC_DIVR;if(DR&&DR.pendientes&&DR.pendientes().length){V.cargando=true;listo().then(()=>{V.cargando=false;render()})}
- render();el.scrollTop=0}
+ /* la hoja css/en/torneos.css se pide al abrir; si todavía no llegó, la capa espera oculta (como mucho 2 s) */
+ const H=window.FX&&FX.css&&FX.css('torneos');if(H&&!H.sheet){el.style.visibility='hidden';const ya=()=>{el.style.visibility=''};H.addEventListener('load',ya,{once:true});H.addEventListener('error',ya,{once:true});setTimeout(ya,2000)}
+ V.entra=true;render();el.scrollTop=0;if(V.vista==='lista')window.scrollTo(0,0)}
 function listo(){const DR=window.MC_DIVR;return DR&&DR.cargarTodo?DR.cargarTodo().catch(e=>console.warn('torneos: ligas',e)):Promise.resolve()}
-function cerrar(){const el=document.getElementById('mcTor');if(el)el.remove()}
+function cerrar(){const el=document.getElementById('mcTor');if(el)el.remove();pestJugar(false)}
 function render(){const el=document.getElementById('mcTor');if(!el)return;const y=el.scrollTop;
- const Zn=V.vista==='ver'&&window.MCTorneos._zona;
- el.classList.toggle('zona',!!Zn);
+ const Zn=V.vista==='ver'&&window.MCTorneos._zona,Li=V.vista==='lista'&&!Zn;
+ el.classList.toggle('zona',!!Zn);el.classList.toggle('en-lista',Li);
  el.innerHTML=Zn?`<div class="tbg"></div>${Zn.barra()}<div class="w zw">${ver()}</div>${V.menu?menuHTML():''}${V.modal||''}`
+ :Li?lista()+(V.menu?menuHTML():'')+(V.modal||'')
  :`<div class="tbg"></div><div class="w"><div class="hdr"><button class="atr" onclick="MCTorneos._atras()" aria-label="Atrás">${IC.atras}</button><a class="lg" onclick="MCTorneos.cerrar();go('home')"><span class="cr mc-cr">${window.MCMarca?MCMarca.simbolo({px:32}):''}</span>${window.MCMarca?MCMarca.nombre({alto:16}):'<b>MODO</b><b>CARRERA</b>'}</a></div>
- ${V.vista==='lista'?lista():V.vista==='nuevo'?asistente():ver()}</div>${V.menu?menuHTML():''}${V.modal||''}`;
+ ${V.vista==='nuevo'?asistente():ver()}</div>${V.menu?menuHTML():''}${V.modal||''}`;
+ pestJugar(Li);
+ if(Li){const r=el.firstElementChild,M=window.MCMov;try{if(M){if(V.entra&&M.entrar)M.entrar(r,{escalonado:true});if(M.barras)M.barras(r)}}catch(e){}V.entra=false}
  if(Zn&&Zn.despues)Zn.despues();
  if(V.mantenerScroll)el.scrollTop=y;V.mantenerScroll=false;
  if(V.vista==='nuevo'&&V.paso===3)activarArrastre()}
 
-/* ---------- lista: portada, CREAR TORNEO y MIS TORNEOS ---------- */
+/* ---------- lista · «Estadio de noche» (diseno/pantallas2.js S.torneos; CSS: css/en/torneos.css) ----------
+   La capa (#mcTor.en-lista) deja a la vista la barra y las pestañas del inicio (con JUGAR encendida) y la ayuda; desliza el
+   documento. Cabecera con la foto `torneo` y Crear torneo; Mis torneos en tarjetas (nombre, equipos y formato, instancia,
+   escudos, avance, Continuar) más la punteada para crear otro; abajo los tipos de torneo del asistente como formatos rápidos.
+   Clases que usan las pruebas: .tcard[data-id] (.acc button Continuar / Tabla / Calendario / Equipos / Ajustes, .pie, .mn),
+   button.crear, .atr y el texto «MIS TORNEOS». */
+const FXI=n=>window.FX?FX.I(n):'';
+const fmtDe=(t,n)=>{const f=FORMATOS.find(x=>x[0]===t);return(t==='ko'?'Eliminación directa':t==='liga'?'Todos contra todos':f?f[1]+' '+f[2].toLowerCase():'')+(n?' · '+n+' equipos':'')};
 function faseTxt(S){if(S.campeon)return['Terminado','🏆 '+S.campeon];const p=F().proximaFecha(S);if(!p)return['',''];
  const ko=S.fases[S.fi].tipo==='ko';return[p.fase,ko?(p.de>1?(p.fecha===1?'Ida':'Vuelta'):'Partido único'):`Jornada ${p.fecha} de ${p.de}`]}
+function instDe(S){if(S.campeon)return'Terminado';const p=F().proximaFecha(S);if(!p)return'';
+ return S.fases[S.fi].tipo==='ko'?p.fase+(p.de>1?' · '+(p.fecha===1?'Ida':'Vuelta'):''):`Fecha ${p.fecha} de ${p.de}`}
+function pctDe(S){if(S.campeon)return 100;const n=jornadasDe(S.desc,S.equipos.length);return n?Math.min(99,Math.round(S.jugadas*100/n)):0}
+/* mientras se ve la lista, la pestaña JUGAR del inicio va encendida (sin cambiar la pestaña guardada del inicio) */
+function pestJugar(si){const p=document.querySelector('#miH .fx-tabs');if(!p)return;const k=si?'jugar':window.MCInicio&&MCInicio.tabActual?MCInicio.tabActual():'';
+ p.querySelectorAll('button[data-k]').forEach(b=>{const on=b.dataset.k===k;if(b.classList.contains('on')===on)return;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+ try{window.MCMov&&MCMov.marcador&&MCMov.marcador(p)}catch(e){}}
+/* con la lista abierta: las pestañas y el logo del inicio la cierran; Volver de la ayuda vuelve atrás */
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#miH .fx-tabs button,#miH .top .logo,#fxHelp .vo');if(!t||!document.querySelector('#mcTor.en-lista'))return;
+ if(t.matches('#fxHelp .vo')){e.stopPropagation();window.MCTorneos._atras()}else cerrar()},true);
+function tarjeta(t,i){const S=t.estado,v=pctDe(S),ac=(k,l)=>`<button type="button" onclick="MCTorneos._ver('${t.id}','${k}')">${l}</button>`;
+ return `<div class="tcard" data-id="${t.id}"><div class="en-p en-tc acc"><button type="button" class="mn" onclick="MCTorneos._menu('${t.id}')" aria-label="Opciones">${IC.puntos}</button>
+ <h4>${esc(t.nombre)}</h4><small>${S.equipos.length} equipos · ${fmtDe(S.desc.tipo)}</small>
+ <button type="button" class="pie en-tag" onclick="MCTorneos._ver('${t.id}','partidos')">${esc(instDe(S))}</button>
+ <div class="en-crs">${S.equipos.slice(0,4).map(c=>badge(c,26)).join('')}</div>
+ <div class="en-mt"><u style="--v:${v}%;--c:var(--en-y)"></u></div>
+ <div class="en-tcl"><small>${v} % jugado</small><span>${ac('tabla','Tabla')}${ac('calendario','Calendario')}${ac('equipos','Equipos')}${ac('ajustes','Ajustes')}</span></div>
+ <button type="button" class="cont en-btn${i?'':' en-y'}" onclick="MCTorneos._ver('${t.id}','partidos')">${S.campeon?'Ver':'Continuar'}</button></div></div>`}
 function lista(){const todos=leer().lista,L=todos.filter(t=>!t.archivado),Ar=todos.filter(t=>t.archivado);
- return `<div class="portada"><div class="arte" aria-hidden="true"><i class="brillo"></i>${IC.copaOro}</div><div class="ic">${IC.copa}</div><h1><span>TORNEOS</span><span class="oro">PERSONALIZADOS</span></h1><i class="raya"></i>
- <p>Armá tu torneo con clubes de cualquier liga y jugalo aparte. No afecta tu carrera principal.</p></div>
- <button class="crear" onclick="MCTorneos._nuevo()"><b>+</b> CREAR TORNEO</button>
- <div class="sep"><span>MIS TORNEOS</span></div>
- ${L.length?L.map(t=>{const S=t.estado,[fa,jo]=faseTxt(S);return `<div class="tcard" data-id="${t.id}"><span class="bgc" aria-hidden="true"></span>
-  <button class="mn" onclick="MCTorneos._menu('${t.id}')" aria-label="Opciones">${IC.puntos}</button>
-  <div class="tc1"><span class="cp">${t.logo?`<img src="${esc(t.logo)}" alt="">`:IC.copaOro}</span><div><h3>${esc(t.nombre)}</h3><div class="dt">${IC.cal}Temporada ${t.temporada?`${t.temporada}/${+t.temporada+1}`:'2026/2027'}</div><div class="dt">${IC.gente}${S.equipos.length} equipos</div></div></div>
-  <div class="acc"><button class="cont" onclick="MCTorneos._ver('${t.id}','partidos')">${IC.play}<span>${S.campeon?'Ver':'Continuar'}</span></button><button onclick="MCTorneos._ver('${t.id}','tabla')">${IC.barras}<span>Tabla</span></button><button onclick="MCTorneos._ver('${t.id}','calendario')">${IC.cal}<span>Calendario</span></button><button onclick="MCTorneos._ver('${t.id}','equipos')">${IC.gente}<span>Equipos</span></button><button onclick="MCTorneos._ver('${t.id}','ajustes')">${IC.ajustes}<span>Ajustes</span></button></div>
-  <button class="pie" onclick="MCTorneos._ver('${t.id}','partidos')"><b>${esc(fa)}</b><span>${esc(jo)} ›</span></button></div>`}).join('')
- :`<div class="vacio"><div class="cv">${IC.copaL}</div><h3>Todavía no creaste<br>ningún torneo</h3><p>Creá tu primer torneo y comenzá<br>a personalizar la competencia.</p></div>`}
- ${Ar.length?`<div class="sep"><span>ARCHIVADOS</span></div>${Ar.map(t=>`<div class="tarch"><span class="cp">${t.logo?`<img src="${esc(t.logo)}" alt="">`:IC.copaOro}</span><b>${esc(t.nombre)}</b><button onclick="MCTorneos._ver('${t.id}','partidos')">Ver</button><button onclick="MCTorneos._desarchivar('${t.id}')">Desarchivar</button></div>`).join('')}`:''}`}
+ const der=`<button type="button" class="crear en-btn en-y" onclick="MCTorneos._nuevo()">+ Crear torneo</button><button type="button" class="atr en-btn" onclick="MCTorneos._atras()" aria-label="Atrás">${FXI('back')}</button>`;
+ return `<div class="en-r en-main en-s-torneos" data-tema="fijo">${window.FX?FX.cab('torneo','Torneos personalizados','Armá tu torneo con clubes de cualquier liga. No afecta tu carrera.',der,'right 30%'):der}
+ <div class="en-lbl"><span>MIS TORNEOS</span></div>
+ <div class="en-tcs">${L.map(tarjeta).join('')}<button type="button" class="en-p en-tc en-new" onclick="MCTorneos._nuevo()"><b>+</b><span>Nuevo torneo</span></button></div>
+ ${Ar.length?`<div class="en-lbl"><span>Archivados</span></div><div class="en-tar">${Ar.map(t=>`<div class="en-p"><b>${esc(t.nombre)}</b><button type="button" class="en-btn" onclick="MCTorneos._ver('${t.id}','partidos')">Ver</button><button type="button" class="en-btn" onclick="MCTorneos._desarchivar('${t.id}')">Desarchivar</button></div>`).join('')}</div>`:''}
+ <div class="en-lbl en-hx"><span>Formatos rápidos</span></div>
+ <div class="en-fq">${[1,0,3,2].map(i=>{const [k,l]=TIPOS_T[i],d=DEF_TIPO[k]||{};return `<button type="button" class="en-p" onclick="MCTorneos._nuevo();MCTorneos._tipoT('${k}')">${FXI(['team','cup','cup','board'][i])}<div>${l}<small>${fmtDe(d.tipo,d.n)}</small></div></button>`}).join('')}</div></div>`}
 function menuHTML(){const id=V.menu;if(V.vista==='ver'&&window.MCTorneos._zona)return window.MCTorneos._zona.menu(id);return `<div class="tmenu" onclick="if(event.target===this)MCTorneos._menu(null)"><div class="b"><button onclick="MCTorneos._renombrar('${id}')">✏️ Renombrar</button><button onclick="MCTorneos._duplicar('${id}')">⧉ Duplicar</button><button class="rojo" onclick="MCTorneos._borrar('${id}')">🗑 Borrar</button><button class="s" onclick="MCTorneos._menu(null)">Cancelar</button></div></div>`}
 
 /* ---------- asistente ---------- */

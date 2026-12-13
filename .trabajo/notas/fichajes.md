@@ -98,3 +98,91 @@
 ## Pendientes
 - No corrí rediseno.mjs (solo navega a market por nav) ni el arnés completo.
 - La diferencia de forma que queda en h: con 30 filas la lista sigue por debajo de la barra de ayuda (la página desliza); la objetivo termina en 7 filas.
+
+---------------------------------------------------------------------------------------------------
+# NEGOCIACIÓN (pantalla «negociacion»)
+
+## Avance
+- [x] 1 mapa · [x] 2 implementar · [x] 3 comparar h/v · [x] 4 tamaños reales · [x] 5 lo que no se calcula · [x] 6 clics reales
+- [x] 7 movimiento · [x] 8 ficha · [x] 9 claro · [x] 10 pruebas de comportamiento · [x] 11 cierre
+
+## 1. Mapa
+- Hoy: `#negos.page > #m12N` lo crea negosEnsure y lo dibuja negoRender() (js/mc12-diseno.js:701-748); se llega con MC12.nego(id)
+  (Fichar del mercado, sub-pestaña «Negociaciones» de #enSub → MC12.nego()) y MC12.negoTab(t). Estado NG privado (:685).
+  Vista «fichajes» (negoFichajes :721): lista de 5 objetivos/sugeridos (.ob2), carta (.pc2: foto, GRL, estrella MC12.seg, valor,
+  salario, contrato, situación) y formulario (.of2: Tipo select MC12.nType, Monto − / + MC12.nAdj('fee'), input MC12.nSet,
+  Contrato select MC12.nYears, Salario − / + MC12.nAdj('wage'), resumen #m12nRes por negoLive, Enviar MC12.nSend → submitTransferOffer
+  → MCE5.abrirCompra: la ventana #sheet con la negociación de verdad en 3 rondas). Pestañas propias .st (Fichajes, Renovaciones,
+  Ventas, Cedidos, Seguimiento → MC12.negoTab) y Volver (go('market')).
+- Pruebas: todo «D» (mapa/pruebas.md anexo): etapa-b:216 lee #m12N .st / .of2 .fr>span / #m12nRes / .send; mercado:125 hace click()
+  desde JS en `#negos button.send`. Nada se toca con Playwright → enfoque B.
+## Enfoque B: #enNg.en-r.en-main.en-s-negociacion, hijo de #negos después de #m12N. Solo en la pestaña «fichajes» con jugador;
+  en Renovaciones / Ventas / Cedidos / Seguimiento (o sin jugadores) se ve el #m12N de la 12.x como en la 13.0.
+  Lee del #m12N: id (onclick de .pc2 .sg), seguido (.sg.on), tipo (select nType), monto/salario (#m12n_fee / #m12n_wage),
+  años (texto de #m12nRes, porque MC12.nYears no mueve el select). Observador propio sobre #negos (mirarN).
+
+## Bloques → dato
+| Bloque | Dato |
+|---|---|
+| foto | FX.cara (pack) o FX.foto('jugador-busto') (como plantel) |
+| «EI · ED · 21 años» | p.pos · p.age (+ Libre / Transferible si p.free / p.listed) |
+| nombre, bandera, nacionalidad, escudo, club | nomCorto(p.name), MC10.flag(p.nat), p.nat, FX.badge, p.club |
+| rombo | p.rating |
+| Valor / Salario actual / Contrato | p.value, p.wage, Jun (season + p.contract) (los de la carta .pc2) |
+| Informe del ojeador | MCE5.ctxClub(p): importancia, economía (MCReglas.ecoTexto), cláusula estimada (los mismos datos que muestra la ventana abrirCompra, negociacion.js:142-145) |
+| Historial | career.marketDeals del jugador (Fichaje / Préstamo) + contraoferta abierta (career.e5.neg[id].contra) |
+| Tipo / Monto / Contrato / Salario | NG vía MC12.nType / nAdj / nYears; subtítulos: «X pide $» si hay contraoferta, si no valor de mercado; «Su agente pide cerca de» = MCReglas.pideJugador (lo muestra la ventana, negociacion.js:163) |
+| Probabilidad club / jugador | MCE5.chance(p, fee, wage).club / .pl (lo mismo que negoLive) |
+| Pagás / Te queda / Salarios libres | NG.fee, budget − fee, margen salarial (wageBudget, como el mercado) |
+| Cancelar / Enviar oferta | go('market') (el Volver de la 12.x) / MC12.nSend() («Armar préstamo» con Préstamo) |
+| estrella de seguimiento (no está en la objetivo) | MC12.seg(id): botón chico en la foto |
+
+## Registro
+- Paso 2-3: hecho; medido con herramientas/neg-medir.js vs neg-medir-maq.js: hero, kick, h2, meta, rombo, st3, encabezado, filas de
+  opción (56/57 px), stepper, segmentado, probabilidad, resumen y botones al píxel en h y v; difiere solo lo que dependen del dato
+  (ancho del stepper con «€246,5 M») y la fila Bono que no va (todo lo de abajo sube 57 px en h / 53 en v).
+- Paso 4: 664 / 550 / acostado: arnés OK; la pantalla se desliza, nada se sale.
+- Paso 6 (clics reales, en la ficha): + / − del monto (cambia y vuelve), + / − del contrato, Préstamo (desaparecen monto / contrato /
+  salario / resumen, botón «Armar préstamo») y Compra, estrella (sigue y deja de seguir), Enviar oferta (abre #sheet «OFERTA AL CLUB»),
+  Cancelar (vuelve a market). OK en h, v, 664, 550, acostado.
+- Paso 7: MCMov.marcador(.en-sg) y MCMov.barras(raíz) después de pintar; − / + con MCMov.paso; estrella con MCMov.rebote. Entrada por defecto.
+- Paso 8: tests/noche/negociacion.mjs reescrita (bloques + revisar con clics). tests/noche/fichajes.mjs: el clic en Fichar ahora espera #enNg.
+- Paso 9: claro h (cap/neg-claro-h.png) y v: legible; la foto queda de noche (.en-noche).
+- Paso 10: mercado.mjs exit 0; etapa-b.mjs exit 0.
+- `--solo=fichajes,negociacion --tam=h,v`: OK. `--solo=negociacion --tam=h,v,664,550,acostado`: OK.
+
+## DOM heredado SIEMPRE oculto con el dibujo nuevo
+- `#negos.en-ng > #m12N` entero mientras se ve #enNg (vista Fichajes con jugador): .ebNg .nh (Volver, título), .st (pestañas),
+  .ng2 .ob2 (lista de objetivos), .pc2 (carta), .of2 (formulario, #m12nRes, .send, .dl). Su CSS de la vista fichajes (.ob2, .oi2,
+  .pc2, .k4, .of2, .pmx, .res2, .br2, .dl) solo se usa ahí; .st, .li2, .lst, .yr siguen vivos en las otras pestañas.
+
+## Bloques que quedaron afuera (negociación)
+- Interés del jugador en venir: no existe. grep -rniE "inter.s en venir|interes" js → solo ligas online (js/online/ligas.js:537) y
+  ofertas por TUS jugadores (js/mc10-ui.js:214). La única medida del jugador es la probabilidad (MCE5.chance .pl, negociacion.js:126), que ya va a la derecha.
+- También lo quieren / «Racing ofreció»: no hay ofertas de otros clubes por un jugador ajeno (mismo grep; js/mc10-ui.js:220 es para vender).
+- Informe del ojeador en texto: no hay (js/core/01-base-v4.js:228 scoutReport solo avisa «el scouting no genera jugadores»). Va el
+  informe con los datos reales del club vendedor (ctxClub, negociacion.js:34).
+- Bono por objetivos (fila con − / +): el formulario de la pantalla no lo tiene (NG, mc12-diseno.js:685, solo fee / wage / years / type);
+  los bonos se arman en el paso siguiente, en la ventana (negociacion.js:150-155). Sumarlo acá sería lógica nueva.
+- Fechas del historial («Ayer», «Hace 3 días») y «lo agregaste a seguimiento»: marketDeals no guarda fecha (negociacion.js:73) y el
+  seguimiento es una lista sin fecha (mc12-diseno.js:688).
+- «Vélez pide $6,5M» sin contraoferta: el pedido del club (ctxClub.ped.A) es oculto en el juego (solo se revela con una contraoferta,
+  negociacion.js:175); sin contraoferta el subtítulo dice el valor de mercado.
+
+## Decisiones (negociación)
+- La lista de 5 objetivos / sugeridos (.ob2) no va: a cualquier jugador se llega desde el Mercado (Fichar) y los seguidos están en
+  Lista de deseos. Las pestañas propias (Renovaciones, Ventas, Cedidos, Seguimiento) no se muestran en #enNg: Renovar está en la
+  ficha del jugador (mc12-diseno.js:286), Ventas y Lista de deseos en #enSub; si alguien abre esas pestañas (MC12.negoTab) se ve la 12.x.
+- «Situación» (Libre / Transferible) va en el renglón chico de arriba del nombre; «Negociable» no se escribe.
+- Contrato con − / + entre 2 y 5 años (las opciones del select de la 12.x); los botones se apagan en los extremos.
+- «Salarios libres» → «Margen salarial», «Pagás ahora» → «Pagás» (el monto total; las cuotas se eligen en la ventana).
+- Colores de probabilidad por nivel: ≥70 % verde, ≥40 % naranja, si no rojo.
+- Dinero con mcMoney (€… M), como el resto de las pantallas nuevas (la 12.x mezclaba $ y €).
+
+## Pedidos a la base (negociación)
+- Ninguno obligatorio. La sub-pestaña activa en vertical a 390 queda a la vista pero sin centrar (base, #enSub).
+
+## Pendientes (negociación)
+- js/fifa/fichajes.js creció ~6,5 KB (se carga al arranque, como el resto de js/fifa): si el peso aprieta, el render podría
+  pasar a carga perezosa con el CSS del área.
+- La ventana de la negociación (#sheet de MCE5.abrirCompra, negociacion.js:138) sigue con el aspecto de la base: no tiene objetivo.

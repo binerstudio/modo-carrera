@@ -33,3 +33,44 @@
  .en-tcs,.en-fq{flex:none}
 }
 /* <<< PORTADO:FIN */
+
+/* ===== Ajustes al DOM real: lista de torneos (js/competiciones/torneos.js · lista(); raíz .en-r.en-s-torneos) ===== */
+/* #mcTor en su vista principal (.en-lista) no tapa la barra ni las pestañas del inicio (#miH .top / .fx-tabs, con JUGAR
+   encendida) ni la ayuda: queda debajo de ellas (z 30 < 38–40), sin fondo propio, y desliza el documento. Lo del inicio
+   que queda abajo no se dibuja mientras tanto. El asistente y el torneo en curso siguen siendo la capa entera de siempre. */
+body.fx #mcTor.en-lista{position:absolute;inset:0 0 auto;min-height:var(--en-alto);z-index:30;overflow:visible;background:none!important;color:var(--en-w);font:500 14px/1.3 'Barlow Semi Condensed';
+ padding:var(--en-arriba) max(var(--en-px),env(safe-area-inset-right)) var(--en-abajo) max(var(--en-px),env(safe-area-inset-left))}
+body.fx #mcTor.en-lista:has(.tmenu){z-index:9000}
+html.en-acostado body.fx #mcTor.en-lista{zoom:var(--en-z)}
+body.fx:has(>#mcTor.en-lista) #miH>.w>.en-r{display:none}
+/* lo heredado de css/torneos.css (#mcTor button{color:inherit}) no se cuela en los botones de la guía */
+#mcTor .en-s-torneos{letter-spacing:normal}
+#mcTor .en-r button{font-family:'Barlow Semi Condensed';cursor:pointer;-webkit-tap-highlight-color:transparent}
+#mcTor .en-r .en-btn{color:var(--en-w);justify-content:center}
+#mcTor .en-r .en-btn.en-y{color:#141414}
+/* cabecera: Crear torneo como en la maqueta (42 px, 15 px) y «atrás» chico al lado (solo donde no hay barra de ayuda) */
+.en-s-torneos .en-sh .en-rt .en-btn{height:42px;font-size:15px}
+#mcTor .en-s-torneos .atr{width:42px;height:42px;padding:0;border-radius:var(--en-r);background:rgb(var(--en-v) / .08);border:1px solid rgb(var(--en-v) / .22);display:inline-flex}
+#mcTor .en-s-torneos .atr .en-i{width:18px;height:18px}
+@media(min-width:601px){html:not(.en-acostado) #mcTor .en-s-torneos .atr{display:none}}
+/* tarjetas: .tcard es la celda de la grilla; adentro, el panel de la maqueta (.en-tc) */
+.en-s-torneos .en-tcs{min-height:auto}
+.en-s-torneos .tcard{display:flex;min-width:0}
+.en-s-torneos .tcard>.en-tc{flex:1;min-width:0}
+.en-s-torneos .en-tc h4{padding-right:30px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mcTor .en-s-torneos .mn{position:absolute;top:12px;right:10px;width:30px;height:30px;display:grid;place-items:center;background:none;border:0;color:var(--en-mut)}
+.en-s-torneos .mn svg{width:18px;height:18px}
+#mcTor .en-s-torneos .en-tc .en-tag{border:0;font:800 10px/1 'Barlow Semi Condensed';letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;color:#141414}
+.en-s-torneos .en-crs .badge-wrap{flex:none;display:inline-flex}
+.en-s-torneos .en-crs img{width:26px;height:26px;object-fit:contain}
+.en-s-torneos .en-tcl{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.en-s-torneos .en-tcl small{font:600 12.5px/1.6 'Barlow Semi Condensed';color:var(--en-mut);white-space:nowrap}
+.en-s-torneos .en-tcl span{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+#mcTor .en-s-torneos .en-tcl button{background:none;border:0;padding:2px 0;font:700 11px/1.3 'Barlow Semi Condensed';letter-spacing:.06em;text-transform:uppercase;color:var(--en-tx2)}
+#mcTor .en-s-torneos .en-tc.en-new{width:100%;color:var(--en-tx2)}
+/* formatos rápidos y archivados: botones con la forma de la maqueta */
+#mcTor .en-s-torneos .en-fq .en-p{border:0;border-top:1px solid rgb(var(--en-v) / .09);color:var(--en-w);text-align:left;font:800 15px/1.1 'Barlow Semi Condensed';text-transform:uppercase}
+.en-s-torneos .en-tar{display:flex;flex-direction:column;gap:var(--en-gap)}
+.en-s-torneos .en-tar .en-p{display:flex;align-items:center;gap:8px;padding:8px 12px}
+.en-s-torneos .en-tar b{flex:1;min-width:0;font:700 15px/1.2 'Barlow Semi Condensed';overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.mc-claro #mcTor .en-s-torneos .en-tc.en-new{background:rgb(var(--en-pc) / .45)}

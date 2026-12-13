@@ -5,19 +5,6 @@
  --ff:'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif;position:fixed;inset:0;z-index:9100;background:#050b17;color:#eef2fa;overflow-y:auto;overflow-x:hidden;font:500 15px/1.3 var(--ff);-webkit-overflow-scrolling:touch}
 #mcCta *{box-sizing:border-box}#mcCta button{font-family:var(--ff);cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
 #mcCta svg{display:block}
-/* fondo: estadio de noche */
-#mcCta .cbg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(120% 45% at 50% 0,#13284a 0,#0a1630 45%,#050b17 80%)}
-#mcCta .cbg .luz{position:absolute;top:-6%;width:70%;height:45%;background:radial-gradient(closest-side,rgba(215,232,255,.45),rgba(120,160,255,.15) 45%,transparent 75%);filter:blur(1px)}
-#mcCta .cbg .l1{left:-30%;transform:rotate(20deg)}#mcCta .cbg .l2{right:-30%;transform:rotate(-20deg)}
-/* filas de reflectores (puntitos de luz) a los costados, en diagonal como en las tribunas */
-#mcCta .cbg .fila{position:absolute;top:7%;width:46%;height:16%;background:radial-gradient(circle,rgba(255,255,255,.95) 0 1.6px,rgba(180,210,255,.4) 2.4px,transparent 4px) 0 0/16px 16px;opacity:.75;
- -webkit-mask:linear-gradient(180deg,#000 0 22%,transparent 26% 100%);mask:linear-gradient(180deg,#000 0 22%,transparent 26% 100%)}
-#mcCta .cbg .f1{left:-8%;transform:perspective(300px) rotateY(38deg) rotate(14deg)}#mcCta .cbg .f2{right:-8%;transform:perspective(300px) rotateY(-38deg) rotate(-14deg)}
-#mcCta .cbg:after{content:"";position:absolute;left:0;right:0;top:20%;height:18%;background:linear-gradient(180deg,transparent,rgba(30,50,90,.35) 40%,transparent);opacity:.8}
-/* césped con línea blanca al fondo (login y acerca de) */
-#mcCta .cbg .cesped{position:absolute;left:-10%;right:-10%;bottom:0;height:16%;background:linear-gradient(90deg,transparent 49.6%,rgba(255,255,255,.85) 49.8% 50.2%,transparent 50.4%),repeating-linear-gradient(90deg,#1c5a2c 0 9%,#226b34 9% 18%);
- transform:perspective(220px) rotateX(48deg);transform-origin:bottom;-webkit-mask:linear-gradient(180deg,transparent,#000 40%);mask:linear-gradient(180deg,transparent,#000 40%)}
-#mcCta .cbg .cesped:before{content:"";position:absolute;left:30%;right:30%;top:8%;height:60%;border:1.5px solid rgba(255,255,255,.5);border-radius:50%}
 #mcCta .cw{position:relative;max-width:440px;margin:0 auto;padding:10px 16px calc(28px + env(safe-area-inset-bottom))}
 /* arriba: atrás + logo */
 #mcCta .ctop{position:relative;min-height:62px;display:flex;justify-content:center;align-items:flex-start;padding-top:2px}
@@ -40,28 +27,13 @@
 #mcCta .csub{margin:4px 6px 12px;text-align:center;font:500 13.5px/1.35 var(--ff);color:#dfe6f2}
 #mcCta .oro{background:var(--oro);-webkit-background-clip:text;background-clip:text;color:transparent}
 /* 1) login */
-#mcCta .cdisp{width:180px;height:72px;margin:6px auto 0;filter:drop-shadow(0 0 14px rgba(243,200,75,.35))}
-#mcCta h1.cjo{margin:0;font:italic 900 36px/1 var(--ff);letter-spacing:-.3px;color:#e9eef8;text-shadow:0 3px 10px rgba(0,0,0,.6)}
-#mcCta .ctabs2{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--bd);border-radius:12px;background:rgba(10,20,38,.7);margin:6px 0 12px;overflow:hidden}
-#mcCta .ctabs2 button{height:42px;border:0;background:none;display:flex;align-items:center;justify-content:center;gap:8px;font:600 15.5px var(--ff)}#mcCta .ctabs2 svg{width:18px;height:18px}
-#mcCta .ctabs2 button.on{border:2px solid var(--oro2);border-radius:11px;background:linear-gradient(180deg,rgba(243,200,75,.3),rgba(120,90,20,.35));box-shadow:0 0 12px rgba(243,200,75,.25)}
 #mcCta .cin{display:flex;align-items:center;gap:12px;height:42px;border:1.5px solid var(--bd);border-radius:12px;background:rgba(10,20,38,.75);padding:0 14px;margin:0 0 10px}
 #mcCta .cin>svg{width:20px;height:20px;flex:0 0 auto;color:#e9eef8}#mcCta .cin input{flex:1;min-width:0;height:100%;border:0;background:none;color:#fff;font:500 15.5px var(--ff);outline:none}#mcCta .cin input::placeholder{color:#93a1bb}
 #mcCta .cin .ojo{border:0;background:none;padding:4px;color:#e9eef8}#mcCta .cin .ojo svg{width:20px;height:20px}
-#mcCta .crec{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 12px}
-#mcCta .crec label{display:flex;align-items:center;gap:8px;font:500 14.5px var(--ff);cursor:pointer}#mcCta .crec input{position:absolute;opacity:0}
-#mcCta .crec label i{width:20px;height:20px;border-radius:5px;background:#3a4560;display:grid;place-items:center;color:#160f02}#mcCta .crec input:checked+i{background:var(--oro)}#mcCta .crec i svg{width:14px;height:14px;stroke-width:3;opacity:0}#mcCta .crec input:checked+i svg{opacity:1}
-#mcCta .crec>button{border:0;background:none;padding:0;font:500 14px var(--ff);color:var(--oro2);text-decoration:underline;text-underline-offset:2px}
 #mcCta .cbtn{width:100%;height:46px;border-radius:12px;border:1px solid #fff0b0;background:var(--oro);color:#130d02;display:flex;align-items:center;justify-content:center;gap:12px;font:700 19px var(--ff);box-shadow:0 4px 16px rgba(243,200,75,.3);margin:4px 0 10px}
 #mcCta .cbtn svg{width:22px;height:22px;stroke-width:2.2}
 #mcCta .cbtn2{width:100%;height:44px;border-radius:12px;border:1.5px solid var(--oro2);background:rgba(40,32,10,.45);color:var(--oro2);display:flex;align-items:center;justify-content:center;gap:12px;font:700 17px var(--ff);margin:6px 0 10px}
 #mcCta .cbtn2 svg{width:22px;height:22px}#mcCta .cbtn2.az{background:rgba(10,20,38,.75);color:#fff}#mcCta .cbtn2.rojo{border-color:#d33;color:#ff6b6b;background:rgba(80,10,10,.25)}
-#mcCta .csep{display:flex;align-items:center;gap:12px;margin:4px 0 10px;color:#dfe6f2;font-size:14px}#mcCta .csep:before,#mcCta .csep:after{content:"";flex:1;height:1px;background:#3a4a68}
-#mcCta .cprovs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#mcCta .cprov{position:relative;height:42px;border-radius:12px;border:1.5px solid var(--bd);background:rgba(14,26,48,.85);display:flex;align-items:center;justify-content:center;gap:10px;font:600 16px var(--ff)}
-#mcCta .cprov svg{width:22px;height:22px}#mcCta .cprov em{position:absolute;right:6px;top:-9px;font:800 9.5px var(--ff);font-style:normal;letter-spacing:.04em;background:var(--oro);color:#160f02;border-radius:5px;padding:1px 5px}#mcCta .cprov.pr{opacity:.8}
-#mcCta .cben{display:flex;justify-content:space-around;align-items:stretch;margin:18px 0 6px;text-align:center}
-#mcCta .cben>div{display:flex;flex-direction:column;align-items:center;gap:4px;font:500 13px/1.15 var(--ff);flex:1}#mcCta .cben svg{width:28px;height:28px;color:var(--oro2)}#mcCta .cben>i{width:1px;background:#33445f}
 #mcCta .cnota{font-size:12.5px;color:var(--txt2);margin:0 2px 10px}#mcCta .cnota.c{text-align:center}
 #mcCta .cmsg{border-radius:10px;border:1.5px solid #c55;background:rgba(120,20,20,.25);padding:9px 12px;margin:0 0 10px;font-size:14px}#mcCta .cmsg.ok{border-color:#2f9e55;background:rgba(20,90,40,.25)}
 /* 2) Mi cuenta */

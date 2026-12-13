@@ -27,7 +27,7 @@ function raiz() {
   const pg = $('newcareer'); if (!pg) return null;
   let el = $('enNC'); if (el && el.parentNode === pg) return el;
   el = document.createElement('div'); el.id = 'enNC'; el.className = 'en-r en-main en-s-nuevacarrera'; el.dataset.tema = 'fijo';
-  el.innerHTML = FX.cab('modo-carrera', 'Nueva carrera', 'Elegí país, liga y equipo.', `<button type="button" class="en-btn en-ncv" onclick="FX.volver()">${I('back')}Volver</button>`, 'right 30%')
+  el.innerHTML = FX.cab('modo-carrera', 'Nueva carrera', 'Elegí país, liga y equipo.')
     + `<div class="en-frow"><label class="en-fld en-bus">${I('user')}<input id="enNCq" type="search" placeholder="Buscar equipo…" aria-label="Buscar equipo" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="MC12.ncQ(this.value)"></label><span class="en-fsel"></span></div>
     <div class="en-lrow"><div class="en-chips" role="group" aria-label="División"></div><div class="en-ord"></div></div>
     <div class="en-g2c en-nc2"><div class="en-cks"></div><div class="en-p en-clb"></div></div>

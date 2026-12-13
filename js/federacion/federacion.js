@@ -94,7 +94,9 @@ function listaPaises(l) { const f = V.f; return l.length ? l.map(x => `<button t
 /* ---------- 3) pantalla principal ---------- */
 const LIGV = ['div', 'club', 'nuevoClub', 'nuevaDiv', 'libres'];
 const NAV = [['main', 'casa', 'Inicio'], ['sel', 'camiseta', 'Selección'], ['ligas', 'copa', 'Ligas'], ['obj', 'diana', 'Proyectos'], ['hist', 'barras', 'Historial']];
-const nav = () => `<nav class="fdNav" aria-label="Federación">${NAV.map(([v, i, n]) => `<button type="button" class="${V.v === v || (v === 'ligas' && LIGV.includes(V.v)) ? 'on' : ''}" aria-current="${V.v === v ? 'page' : 'false'}" onclick="MCFedUI.ir('${v}')">${IC[i]}<span>${n}</span></button>`).join('')}</nav>`;
+/* las 5 secciones: pestañas arriba en horizontal y barra fija abajo en vertical (css/en/federacion.css), íconos de la guía (FX.I) */
+const NAVI = { main: 'home', sel: 'shirt', ligas: 'cup', obj: 'board', hist: 'cal' };
+const nav = () => `<nav class="fdNav" aria-label="Federación">${NAV.map(([v, i, n]) => `<button type="button" class="${V.v === v || (v === 'ligas' && LIGV.includes(V.v)) ? 'on' : ''}" aria-current="${V.v === v ? 'page' : 'false'}" onclick="MCFedUI.ir('${v}')">${window.FX ? FX.I(NAVI[v]) : IC[i]}<span>${n}</span></button>`).join('')}</nav>`;
 function agenda(X, tb) {
   if (X.fin) return `<div class="fdCard fdAgenda fin"><div><small>${X.fin === 'despido' ? 'Fin del proyecto' : 'Proyecto terminado'}</small><b>${X.fin === 'despido' ? 'La junta te despidió' : 'Cumpliste las ' + X.dur + ' temporadas'}</b><p>Confianza de la junta: ${X.junta} %. Mirá el balance en el historial.</p></div><div class="fdBtns"><button type="button" class="pri" data-pri onclick="MCFedUI.ir('hist')">${IC.barras}<span>Ver historial</span></button><button type="button" class="sec" onclick="MCFedUI.nueva()">${IC.mas}<span>Nueva federación</span></button></div></div>`;
   const p = tb.pend; if (p) { const yo = X.pais, riv = p.a === yo ? p.b : p.a;
@@ -212,8 +214,22 @@ function pintar() { if (!M()) return; REF = []; if (!['pres', 'asis'].includes(V
   if (!el) { el = document.createElement('div'); el.id = 'mcFed'; el.className = 'ebPan fdPan'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Modo Federación'); document.body.appendChild(el) }
   let html = ''; try { html = (VISTAS[V.v] || vPres)() } catch (e) { console.error('Federación', e); html = hd('Modo Federación', 'MCFedUI.ir("main")') + vacio('No se pudo mostrar esta pantalla.') }
   const conNav = !['pres', 'asis', 'nuevoClub', 'nuevaDiv', 'nuevaCopa'].includes(V.v) && F();
+  const nuevo = ultV !== V.v + (V.tab[V.v] || ''); estilo(el);
   el.className = 'ebPan fdPan' + (conNav ? ' conNav' : '') + ' v-' + V.v; el.innerHTML = `<div class="ebIn fdIn">${html}</div>${conNav ? nav() : ''}`; el.scrollTop = y; ultV = V.v + (V.tab[V.v] || '');
+  const mv = window.MCMov, r = el.querySelector('.en-r'), s = el.querySelector('.fdSubs .en-on');
+  /* la sub-pestaña activa queda a 70 px del borde, como en diseno/movimiento.js:143 (igual que #enSub en js/fifa/fifa.js) */
+  if (s && s.parentNode.scrollWidth > s.parentNode.clientWidth) s.parentNode.scrollLeft = Math.max(0, s.getBoundingClientRect().left - s.parentNode.getBoundingClientRect().left + s.parentNode.scrollLeft + s.parentNode.offsetLeft - 70);
+  if (mv) { el.querySelectorAll('.fdNav,.en-r .en-sg').forEach(c => mv.marcador(c)); if (r && nuevo) mv.entrar(r, { escalonado: true }) }
   if (V.v === 'nuevoClub' || V.v === 'club') prevEsc() }
+/* las hojas de la capa (css/federacion.css y css/en/federacion.css) se piden al abrir: hasta que lleguen la capa no se ve
+   (así no aparece un cuadro sin estilo la primera vez) */
+function estilo(el) { const l = [window.FX && FX.css('federacion'), document.querySelector('link[href*="css/federacion.css"]')].filter(x => x && !x.sheet);
+  if (!l.length) return; el.style.visibility = 'hidden'; let n = l.length; const listo = () => { if (--n <= 0) el.style.visibility = '' };
+  l.forEach(x => { x.addEventListener('load', listo, { once: true }); x.addEventListener('error', listo, { once: true }) }); setTimeout(() => { el.style.visibility = '' }, 3000) }
+/* con la capa abierta, la barra de ayuda (#fxHelp, horizontal) obra sobre la federación: Volver, Guardar y Bandeja (Novedades) */
+document.addEventListener('click', e => { const b = e.target && e.target.closest && e.target.closest('#fxHelp button'), el = document.getElementById('mcFed');
+  if (!b || !el || !el.classList.contains('conNav')) return; e.preventDefault(); e.stopImmediatePropagation();
+  if (b.classList.contains('vo')) { if (V.v === 'main') MCFedUI.salir(); else MCFedUI.atras() } else if (b.classList.contains('gu')) { M().guardar(F()); aviso('Federación guardada') } else ir('main') }, true);
 function prevEsc() { const p = document.getElementById('fdPrev'); if (!p) return; const a = (document.getElementById('fdC1') || {}).value || '#1f4e9a', b = (document.getElementById('fdC2') || {}).value || '#ffffff';
   p.innerHTML = `<svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 L57 12 V30 C57 45 46 55 32 60 C18 55 7 45 7 30 V12 Z" fill="${a}" stroke="${b}" stroke-width="4"/></svg>` }
 function ir(v) { if (v === 'main' || NAV.some(n => n[0] === v)) V.previo = []; else if (V.v !== v) V.previo.push(V.v); V.v = v; if (v !== 'sel') { V.cmp = null } pintar(); const el = document.getElementById('mcFed'); if (el) el.scrollTop = 0 }

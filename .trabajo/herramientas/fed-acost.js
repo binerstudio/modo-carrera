@@ -1,0 +1,3 @@
+go('home'); await MCFedCargar(); const X = await MCFed.crear({ pais: 'Argentina', dif: 'normal', des: 'medio', obj: ['ranking'] }); MCFed.guardar(X); MCFedUI.abrir(); MCFedUI._V.ed = {}; MCFedUI._V.lv = 1; MCFedUI.ir('fr'); MCFedUI.edSet('fr:1','suben',2); await esperar(400);
+const el=document.getElementById('mcFed'), R=e=>{const r=e.getBoundingClientRect();return [r.top,r.height].map(Math.round)};
+return {z:getComputedStyle(document.documentElement).getPropertyValue('--en-z'), cls:document.documentElement.className, lay:R(el), sh:el.scrollHeight, ch:el.clientHeight, fdIn:R(el.querySelector('.fdIn')), root:R(el.querySelector('.en-r')), nav:R(el.querySelector('.fdNav')), zoom:getComputedStyle(el).zoom, top:getComputedStyle(el).top}

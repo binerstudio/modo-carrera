@@ -12,6 +12,9 @@
 
 /* base de celular (siempre, con o sin movimiento) */
 html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none}
+/* la 12.x desliza el documento «suave» (css/mc12-diseno.css:19). Con el movimiento apagado —pruebas, «reducir movimiento» o el
+   interruptor del usuario— el deslizamiento es instantáneo */
+html:not(.mc-mov){scroll-behavior:auto!important}
 /* :where() no pesa: cualquier regla de la app que ya fije touch-action o user-select sigue mandando */
 :where(a,button,select,summary,label,[role=button],[role=tab],[onclick],[data-go],.en-btn,.en-chip,.en-tile,.en-sq,.en-hero1,.en-prox,.en-card,.en-ck,.en-lg,.en-day,.en-tg,.en-mo,.en-ct,.en-tc,.en-nc,.en-av,.en-chips span,.en-lr,.en-opt,.en-bm2){touch-action:manipulation}
 :where(button,summary,[role=button],[role=tab],nav.nav [data-go],.en-btn,.en-chip,.en-tile,.en-sq,.en-hero1,.en-prox,.en-card,.en-ck,.en-lg,.en-day,.en-tg,.en-mo,.en-ct,.en-tc,.en-nc,.en-av,.en-chips span,.en-lr,.en-opt,.en-bm2){user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}

@@ -22,28 +22,6 @@
 #mcTor h1 .oro,#mcTor .oro{background:var(--oro);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 5px rgba(0,0,0,.5))}
 #mcTor .raya{display:block;width:44px;height:4px;border-radius:2px;background:var(--oro);margin:14px 0 0}
 #mcTor .portada p{margin:14px 0 0;max-width:330px;font-size:16px;color:#dfe6f4;text-shadow:0 2px 6px rgba(0,0,0,.9)}
-#mcTor .crear{display:flex;align-items:center;justify-content:center;gap:14px;width:calc(100% - 40px);margin:14px auto 0;height:62px;border-radius:13px;border:1px solid #fff0b0;background:var(--oro);color:#140e02;font:italic 900 26px var(--ff);letter-spacing:.01em;box-shadow:0 6px 22px rgba(243,200,75,.32),inset 0 1px 0 rgba(255,255,255,.6)}
-#mcTor .crear b{font:900 34px/1 var(--ff);font-style:normal}
-#mcTor .sep{display:flex;align-items:center;gap:16px;margin:30px 10px 18px}#mcTor .sep:before,#mcTor .sep:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#3a4f74)}#mcTor .sep:after{background:linear-gradient(90deg,#3a4f74,transparent)}
-#mcTor .sep span{font:700 16px var(--ff);letter-spacing:.32em}
-/* vacío */
-#mcTor .vacio{position:relative;border-radius:18px;border:1.5px solid rgba(243,200,75,.45);padding:44px 18px 120px;text-align:center;overflow:hidden;
- background:radial-gradient(60% 30% at 50% 100%,rgba(40,90,40,.4),transparent 70%),radial-gradient(ellipse at 50% 112%,transparent 26%,rgba(255,255,255,.18) 26.5%,transparent 27.2%),linear-gradient(180deg,rgba(18,30,52,.85),rgba(10,18,32,.95));box-shadow:inset 0 0 40px rgba(0,0,0,.35)}
-#mcTor .vacio .cv{width:100px;height:100px;margin:0 auto 10px;color:#aeb9cc}#mcTor .vacio .cv svg{width:100%;height:100%}
-#mcTor .vacio h3{margin:6px 0;font:700 28px/1.15 var(--ff)}#mcTor .vacio p{margin:10px 0 0;color:#a4b1c8;font-size:17px}
-/* tarjeta de torneo */
-#mcTor .tcard{position:relative;border-radius:16px;border:2px solid rgba(243,200,75,.8);background:linear-gradient(180deg,#101d36,#0a1426);padding:16px 14px 12px;margin:0 0 16px;overflow:hidden;box-shadow:0 0 20px rgba(243,200,75,.12)}
-
-#mcTor .tcard>*:not(.bgc){position:relative;z-index:1}
-#mcTor .tcard .mn{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;background:rgba(8,14,28,.75);border:1px solid #2a3d60;display:grid;place-items:center;padding:0;z-index:2}#mcTor .tcard .mn svg{width:18px;height:18px}
-#mcTor .tc1{display:flex;gap:12px;align-items:center;min-height:130px}#mcTor .tc1 .cp{flex:0 0 76px;height:76px}#mcTor .tc1 .cp svg{width:100%;height:100%}
-#mcTor .tc1 h3{margin:0 0 8px;font:700 26px/1.05 var(--ff);max-width:220px;text-shadow:0 2px 6px rgba(0,0,0,.9)}
-#mcTor .dt{display:flex;align-items:center;gap:8px;font-size:15px;color:#dfe6f4;margin:3px 0;text-shadow:0 2px 4px rgba(0,0,0,.9)}#mcTor .dt svg{width:20px;height:20px;color:var(--oro2)}
-#mcTor .acc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:12px}
-#mcTor .acc button{height:62px;border-radius:10px;background:rgba(17,28,48,.9);border:1px solid #2c4166;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:600 13px var(--ff);padding:0 2px}
-#mcTor .acc button svg{width:22px;height:22px}#mcTor .acc .cont{background:linear-gradient(180deg,rgba(243,200,75,.25),rgba(140,100,20,.25));border:2px solid var(--oro2);color:#fff}#mcTor .acc .cont svg{color:var(--oro2)}
-#mcTor .pie{width:100%;margin-top:10px;height:44px;border-radius:10px;background:#0f1b31;border:1px solid #23395f;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:15px}
-#mcTor .pie b{color:#79b6ff;font-weight:700}#mcTor .pie span{color:#dfe6f4}
 /* menú ⋮ y hojas */
 #mcTor .tmenu{position:fixed;inset:0;z-index:2;background:rgba(3,8,18,.75);display:flex;align-items:flex-end;justify-content:center;padding:16px}
 #mcTor .tmenu .b{width:100%;max-width:460px;background:#0f1b31;border:1px solid #2a4068;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
@@ -130,9 +108,8 @@
 /* computadora */
 @media (min-width:760px){
  #mcTor .w{padding:16px 24px 70px}#mcTor h1{font-size:54px}#mcTor .portada.as h1{font-size:46px}#mcTor .portada{min-height:300px}
- #mcTor .crear{width:70%}#mcTor .acc button{font-size:15px}#mcTor .tc1 h3{font-size:32px;max-width:340px}
 }
-@media (max-width:380px){#mcTor h1{font-size:36px}#mcTor .portada.as h1{font-size:30px}#mcTor .tp{font-size:13px}#mcTor .tabs4 button{font-size:13px;gap:3px}#mcTor .acc button{font-size:11.5px}#mcTor .crear{font-size:22px}}
+@media (max-width:380px){#mcTor h1{font-size:36px}#mcTor .portada.as h1{font-size:30px}#mcTor .tp{font-size:13px}#mcTor .tabs4 button{font-size:13px;gap:3px}}
 /* ajustes finos */
 #mcTor .hdr{z-index:3}
 
@@ -142,9 +119,7 @@
 #mcTor .portada.as p{max-width:100%}
 #mcTor .tp .ck svg,#mcTor .tp.sel .ck svg{width:15px;height:15px;color:#140e02}
 
-#mcTor .tc1 h3{max-width:52%}
 @media (max-width:420px){#mcTor .premios .pr2{grid-template-columns:1fr 92px}#mcTor .op2{padding:8px}#mcTor .op2 b{font-size:15px}}
-@media (min-width:760px){}
 #mcTor .portada h1{max-width:none}
 
 /* 12.16.2: sin recortes de las capturas. Copa dorada en SVG con brillo, y luces de estadio con CSS en las tarjetas */
@@ -153,5 +128,4 @@
 #mcTor .portada .arte .brillo{position:absolute;inset:-25%;border-radius:50%;background:radial-gradient(closest-side,rgba(243,200,75,.35),rgba(243,200,75,.08) 55%,transparent 75%)}
 #mcTor .portada:before{content:"";position:absolute;right:-30%;top:-40%;width:90%;height:90%;background:radial-gradient(closest-side,rgba(210,228,255,.35),rgba(120,160,255,.12) 45%,transparent 75%);transform:rotate(-18deg);pointer-events:none;z-index:0}
 #mcTor .portada.as .arte{width:min(34%,150px);top:4px;opacity:.38}
-#mcTor .tcard .bgc{position:absolute;inset:0;pointer-events:none;background:radial-gradient(45% 70% at 88% 0,rgba(210,228,255,.28),transparent 70%),radial-gradient(60% 60% at 85% 40%,rgba(243,200,75,.14),transparent 70%)}
 @media (min-width:760px){#mcTor .portada .arte{width:240px}#mcTor .portada.as .arte{width:190px}}

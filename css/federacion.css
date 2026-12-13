@@ -2,7 +2,6 @@
    Sobre los tokens de la etapa B (--eb-*). Planos, línea fina, el acento solo en la acción principal. Celular y compu, oscuro y claro. */
 #mcFed{font-family:'Barlow Semi Condensed',system-ui,sans-serif}
 #mcFed .fdIn{max-width:1080px}
-#mcFed.conNav .fdIn{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 #mcFed.v-pres .fdIn,#mcFed.v-asis .fdIn,#mcFed.v-nuevoClub .fdIn,#mcFed.v-nuevaDiv .fdIn{max-width:720px}
 #mcFed button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 #mcFed button:focus-visible,#mcFed input:focus-visible,#mcFed select:focus-visible{outline:2px solid var(--eb-tx2);outline-offset:2px}
@@ -137,9 +136,6 @@ button.fdStat{cursor:pointer}
 .fdTile small{font-size:13px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 #mcFed .fdTile>svg{width:16px;height:16px;color:var(--eb-tx2)}
 .fdNov .fdRow{min-height:44px}
-.fdNav{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;justify-content:center;gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:var(--eb-bg);border-top:1px solid var(--eb-line)}
-.fdNav button{flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;padding:6px 4px;border:0;border-radius:10px;background:none;color:var(--eb-tx2);font:600 12px 'Barlow Semi Condensed',system-ui,sans-serif;cursor:pointer}
-.fdNav button.on{color:var(--eb-tx);background:var(--eb-s1)}
 /* secciones */
 .fdTabs{margin-top:8px}
 .fdBarraSel{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
@@ -218,8 +214,6 @@ button.fdStat{cursor:pointer}
   #mcFed .fdTile>svg{display:none}
   .fdFun{grid-template-columns:repeat(4,1fr)}
   .fdFn{flex-direction:column}
-  .fdNav{left:50%;right:auto;bottom:16px;transform:translateX(-50%);width:min(720px,90vw);border:1px solid var(--eb-line);border-radius:16px;background:var(--eb-s1);padding:6px}
-  .fdNav button.on{background:var(--eb-s2)}
   #mcFed.v-sel .fdList,#mcFed.v-juv .fdList,#mcFed.v-hist .fdTempo .fdList{grid-template-columns:1fr 1fr}
 }
 /* ===== Ligas del País (editor) ===== */
@@ -239,10 +233,10 @@ button.fdStat{cursor:pointer}
 .fdFr{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0 0;padding:10px 14px;border-radius:var(--eb-r);border:1px dashed var(--eb-line);background:transparent;color:var(--eb-tx);text-align:left;cursor:pointer;font-family:inherit}
 .fdFr>span{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.fdFr b{font-size:14px}.fdFr small{font-size:13px;line-height:1.35}
 #mcFed .fdFr svg{width:20px;height:20px;flex:none;color:var(--eb-tx2)}
-.fdCampo{display:flex!important;flex-direction:column;gap:6px;padding:10px 0;border-bottom:1px solid var(--eb-line)}
-.fdCampo:last-child{border-bottom:0}
-.fdCampo{min-width:0}.fdCampo>*{min-width:0;max-width:100%}.fdCampo>.et{display:flex;flex-direction:column;gap:2px}.fdCampo b{color:var(--eb-tx);font-size:15px;font-weight:600}.fdCampo small{font-size:13px;line-height:1.35}
-.fdCampo .fdSeg{margin:2px 0 0}
+.fdForm .fdCampo{display:flex!important;flex-direction:column;gap:6px;padding:10px 0;border-bottom:1px solid var(--eb-line)}
+.fdForm .fdCampo:last-child{border-bottom:0}
+.fdForm .fdCampo{min-width:0}.fdForm .fdCampo>*{min-width:0;max-width:100%}.fdForm .fdCampo>.et{display:flex;flex-direction:column;gap:2px}.fdForm .fdCampo b{color:var(--eb-tx);font-size:15px;font-weight:600}.fdForm .fdCampo small{font-size:13px;line-height:1.35}
+.fdForm .fdCampo .fdSeg{margin:2px 0 0}
 .fdStep button:disabled{opacity:.35;cursor:default}
 .fdSwR{padding:10px 0!important;background:none!important;border:0!important;border-bottom:1px solid var(--eb-line)!important;border-radius:0!important}
 .fdNota{display:flex;gap:8px;align-items:flex-start;margin:8px 0 12px;padding:10px 12px;border-radius:var(--eb-r);border:1px solid var(--eb-line);background:var(--eb-s2);font-size:14px;line-height:1.4;color:var(--eb-tx)}
@@ -271,5 +265,3 @@ button.fdStat{cursor:pointer}
 .fdStat>span{min-width:0}.fdStat small{white-space:normal;overflow-wrap:anywhere}
 .fdFx .nm{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 /* 12.24.4 · ascensos directos: resumen de la frontera y aviso de tamaños */
-.fdResumen{margin:6px 0 4px;font-weight:700;font-size:15px;line-height:1.4;color:var(--eb-tx)}
-.fdTam{align-items:flex-start}.fdTam small{display:block;margin-top:4px;opacity:.8;font-weight:400}

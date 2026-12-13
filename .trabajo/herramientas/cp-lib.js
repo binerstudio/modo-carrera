@@ -1,0 +1,2 @@
+await crear(); await jugar(5); limpiar(); go('league'); MC12.lg('cup'); MC12.cupSel('lib'); await esperar(500);
+return { n: document.querySelectorAll('.ea-copa .ea-grs table').length, f: document.querySelectorAll('.ea-copa .ea-grs table tr td.cl').length, cuadro: !!document.querySelector('.ea-copa .ea-cuadro'), h1: document.querySelector('.cp2 h1')?.textContent, enCp: !!document.querySelector('#enCp .ea-copa') };

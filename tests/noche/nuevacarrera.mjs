@@ -17,7 +17,9 @@ export default {
         orden: t('#enNC .en-ord'), elegido: t('#enNC .en-ck.en-on b'), viejoElegido: t('#m12NC .cgr > .on b'), grl: t('#enNC .en-ck.en-on small'),
         panel: ve(q('#enNC .en-clb h2')) ? t('#enNC .en-clb h2') : '', empezar: ve(q('#enNC .en-clb .en-btn')) || ve(q('#enNC .en-selb .en-btn')),
         selb: selb && ve(selb) ? { b: t('#enNC .en-selb b'), abajo: Math.round(innerHeight - sr.bottom), fija: getComputedStyle(selb).position } : null,
-        volver: ve(q('#enNC .en-ncv')) || ve(q('#fxHelp')) };
+        volver: ve(q('#enTopI .top .vo')) || ve(q('#fxHelp .vo')),
+        barra: { logo: ve(q('#enTopI .top .logo')), gemas: ve(q('#enTopI .st .gm')), campana: ve(q('#enTopI .st .nt')), cuenta: ve(q('#enTopI .st .usr')), escudo: ve(q('#enTopI .st .esc')),
+          arriba: q('#enTopI .top') ? Math.round(q('#enTopI .top').getBoundingClientRect().top) : null, cab: q('#enNC .en-sh') ? Math.round(q('#enNC .en-sh').getBoundingClientRect().top - q('#enTopI .top').getBoundingClientRect().bottom) : null } };
     });
     const N = await leer();
     if (N.pagina !== 'newcareer') f.push(`nuevacarrera: la pantalla activa es ${N.pagina}`);
@@ -32,6 +34,8 @@ export default {
     if (!/^\d+ GRL/.test(N.grl)) f.push(`nuevacarrera: el escudo no muestra la media («${N.grl}»)`);
     if (!N.empezar) f.push('nuevacarrera: no se ve Empezar');
     if (!N.volver) f.push('nuevacarrera: no hay cómo volver');
+    /* la barra de arriba del inicio (objetivo: logo, gemas, notificaciones y cuenta), pegada arriba y sin el escudo; la cabecera empieza donde termina */
+    { const B = N.barra; if (!B.logo || !B.gemas || !B.campana || !B.cuenta || B.escudo || B.arriba !== 0 || Math.abs(B.cab) > 1) f.push(`nuevacarrera: la barra de arriba no es la del inicio (${JSON.stringify(B)})`) }
     if (ctx.vertical) { if (!N.selb || N.selb.fija !== 'fixed' || Math.abs(N.selb.abajo) > 1 || !/River Plate/i.test(N.selb.b)) f.push('nuevacarrera: la barra fija de abajo con el club elegido no está: ' + JSON.stringify(N.selb)) }
     else if (!/River Plate/i.test(N.panel)) f.push(`nuevacarrera: el panel del elegido dice «${N.panel}»`);
     /* clics reales: otro escudo, otra división, el orden; después vuelve a River */

@@ -253,26 +253,34 @@ function cuerpo(D, V) {
   return personalizar(D);
 }
 let vertAl = null;
-function build() {
-  const s = $('home'); if (!s) return; const old = $('m12H'); if (old) old.remove();
-  let box = $('miH'); if (!box) { box = document.createElement('div'); box.id = 'miH'; s.insertBefore(box, s.firstChild) }
-  const c = CAR(), ses = window.MCNube && MCNube.sesion(), F = FXo(), V = !!(F.vert && F.vert()), D = datos();
-  vertAl = V;
-  /* las pestañas (arriba en horizontal, barra fija de abajo en vertical) son siempre el mismo nodo: así el marcador se desliza */
-  const pest = box.querySelector('.fx-tabs');
+/* la barra de arriba del inicio (logo, gemas, nivel, notificaciones, cuenta, ajustes y, en el inicio, el escudo). La base (js/fifa/fifa.js,
+   #enTopI) la repite en las pantallas sin barras —nueva carrera, cargar partida…—: ahí va sin el escudo y, cuando no está la barra de
+   ayuda (celular parado o acostado), con «Volver» */
+function barra(o) {
+  o = o || {}; const c = CAR(), ses = window.MCNube && MCNube.sesion(), F = FXo();
   const nv = F.nivel ? F.nivel() : { n: 1, g: 0, t: 1 }, gm = F.gemas ? F.gemas() : 0, nl = F.sinLeer ? F.sinLeer() : 0;
-  box.innerHTML = `<div class="w">
-  <div class="top">
-   <a class="logo mc-mk" onclick="go('home')" aria-label="Modo Carrera">${window.MCMarca ? MCMarca.simbolo({ px: 30 }) : ''}${window.MCMarca ? MCMarca.nombre({ alto: 15 }) : '<b>Modo Carrera</b>'}</a>
+  return `<div class="top">
+   ${o.volver ? `<button type="button" class="vo" onclick="FX.volver()" aria-label="Volver" title="Volver">${F.I('back')}</button>` : ''}
+   <a class="logo mc-mk" onclick="go('home')" aria-label="Modo Carrera">${window.MCMarca ? MCMarca.simbolo({ px: 30 }) : ''}${window.MCMarca ? MCMarca.nombre({ alto: 15, sub: true }) : '<b>Modo Carrera</b>'}</a>
    <div class="st">
     <button class="gm" onclick="window.MCGemas?MCGemas.abrir():0" aria-label="Gemas" title="Gemas">${F.I('gem')}<span>${gm}</span></button>
     <div class="nv" title="Nivel: logros obtenidos"><b>${nv.n}</b><span>${nv.g}/${nv.t} logros<i><em style="width:${Math.round(nv.g / nv.t * 100)}%"></em></i></span></div>
     <button class="nt" onclick="FX.bandeja()" aria-label="Notificaciones" title="Notificaciones">${F.I('bell')}${nl ? `<span class="fx-glob">${nl}</span>` : ''}</button>
     <button class="usr${ses ? ' on' : ''}" onclick="MCInicio.cuenta()" aria-label="Cuenta" title="Cuenta">${F.I('user') || IL.persona}</button>
     <button class="cfg" onclick="MCInicio.ajustes()" aria-label="Ajustes" title="Ajustes">${F.I('gear') || IL.ajustes}</button>
-    ${c ? `<button class="esc" onclick="go('dashboard')" aria-label="${esc(c.club)}" title="${esc(c.club)}">${badge(c.club, 24)}</button>` : `<button class="esc vacio" onclick="go('newcareer')" aria-label="Elegí tu club" title="Elegí tu club"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/></svg></button>`}
+    ${o.esc === false ? '' : c ? `<button class="esc" onclick="go('dashboard')" aria-label="${esc(c.club)}" title="${esc(c.club)}">${badge(c.club, 24)}</button>` : `<button class="esc vacio" onclick="go('newcareer')" aria-label="Elegí tu club" title="Elegí tu club"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/></svg></button>`}
    </div>
-  </div>
+  </div>`;
+}
+function build() {
+  const s = $('home'); if (!s) return; const old = $('m12H'); if (old) old.remove();
+  let box = $('miH'); if (!box) { box = document.createElement('div'); box.id = 'miH'; s.insertBefore(box, s.firstChild) }
+  const F = FXo(), V = !!(F.vert && F.vert()), D = datos();
+  vertAl = V;
+  /* las pestañas (arriba en horizontal, barra fija de abajo en vertical) son siempre el mismo nodo: así el marcador se desliza */
+  const pest = box.querySelector('.fx-tabs');
+  box.innerHTML = `<div class="w">
+  ${barra()}
   <div class="hd2"><div class="fx-tabs" role="tablist">${TABS.map(([k, l, ic]) => `<button role="tab" data-k="${k}" class="${k === tab ? 'on' : ''}" aria-selected="${k === tab}" onclick="MCInicio.tab('${k}')">${F.I(ic)}<span>${l}</span></button>`).join('')}</div></div>
   <div class="en-r en-main en-s-${tab === 'inicio' ? 'inicio' : tab === 'jugar' ? 'jugar' : 'ini2'}" data-tema="fijo">${cuerpo(D, V)}</div>
   </div>`;
@@ -315,7 +323,7 @@ function navFix() {
 }
 
 const API = window.MCInicio = {
-  build, internacionales, sinCarrera, navFix,
+  build, barra, internacionales, sinCarrera, navFix,
   titulos() { if (window.MCTitulos) MCTitulos.abrir(); else toast('Mis títulos no está disponible') },
   modoActual: () => modo,
   region(k) { if (!REG.some(r => r[0] === k)) return; region = k; build() },

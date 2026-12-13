@@ -62,4 +62,72 @@ Pruebas: todo lo de #league/#m12L es D (solo lectura): `#league tr[class*=" z-"]
 - Movimiento: entrada por defecto (sin MCMov propio; no hay barras ni marcadores en esta pantalla).
 
 ## Pendientes
-- Copas (otro agente): ver el comentario «PARA COPAS» en la cabecera de js/fifa/temporada.js. La vista 'cup' hoy no toca #enTp.
+- Copas: hecha (ver apartado COPAS).
+
+# COPAS (segunda corrida del área)
+
+## Avance
+- [x] Leídos BRIEF, GUIA, MOVIMIENTO, cabecera fifa.js, anexo de selectores, nota «PARA COPAS».
+- [x] Mapa (abajo) · render #enCp (enfoque B) en js/fifa/temporada.js (bloque COPAS) + css/en/temporada.css (sección COPAS al final).
+- [x] h y v medidos con rects contra diseno/index.html?s=copas: paneles, tarjetas, cabecera, línea de rondas, columnas del
+      cuadro (209/209/186.6/130.6 en h; 130.8/112.7/66.4 en v), cruces 42 px, final 130.6x106 / 66.4x86, Ver octavos 346x34: iguales.
+- [x] 664 / 550 (desliza, barras fijas) y acostado (escalado) OK. Claro OK (arreglado: el reset de botones pisaba el color
+      de las tarjetas; ahora va con :where()).
+- [x] Clics reales (Playwright, h y v): tarjeta / segmentado de otra copa → MC12.cupSel (cambia .cp2 h1) · línea de rondas →
+      ronda en grilla (Ronda previa · 14 cruces) · «Ver el cuadro» vuelve · «Ver octavos de final» (v) → grilla · Ver previa /
+      Ir al próximo partido → #match + fx-previa · Ver el sorteo (Libertadores) → #eaSorteo. Están también en la ficha.
+- [x] Ficha tests/noche/copas.mjs: bloques + revisar + clics. Arnés copas 5 tamaños OK; temporada+copas h,v y 664,550,acostado OK.
+- [x] Retoque de la TABLA: en vertical PTS es la última columna visible (FORMA oculta) y no tenía el padding-right 14 px de
+      :last-child → borde derecho del texto 374 → 366 (maqueta 366). Horizontal sin cambios (679,5).
+- [x] Comportamiento: etapa-a (5) OK 278 s (tablas Champions/Libertadores: .ea-copa .ea-grs 8 tablas / 32 filas, .ea-cuadro,
+      .cp2 h1) · etapa-c OK.
+
+## Mapa — COPAS
+Hoy: MC12.lg('cup') → renderLeague → cupHook (js/mc12-diseno.js:1110) arma .cp2 (cupBuild :1082) dentro de #m12L .w, con
+#m12LOld (mcCupsHTML, «Detalle completo») oculto. Controles 13.0: select .fs → MC12.cupSel · .stt → MC12.cupFocus(i) ·
+JUGAR PARTIDO / IR AL PRÓXIMO PARTIDO → openMatch · VER CALENDARIO → MC12.lg('calendar') · DETALLE COMPLETO → MC12.cupDetail ·
+Ver el sorteo (.ea-vsort, mcCopaTablas) → MCSorteoVer.mostrar · cabecera del #m12L (volver, temporada, Otras ligas, Internacional).
+Ahora (#enCp): tarjetas (h) / segmentado (v) → MC12.cupSel · línea de rondas y «Ver octavos…» → FXP.copaFoco(i) (estado de vista:
+ronda en grilla; reemplaza a cupFocus) · Ver previa → FX.avanzar() (openMatch) · Ver el sorteo: el botón del juego, mudado.
+VER CALENDARIO = sub-pestaña Calendario. DETALLE COMPLETO: no va; lo mismo está en la sub-pestaña Mundo (#world, compHTML de
+js/mc10-ui.js:100 con stepsHTML + bracketHTML). Cabecera del #m12L: Temporadas / Otras ligas / Internacional quedaron en la
+leyenda de la Tabla.
+Datos: copas del club = MC12.allComps().filter(teams incluye club) (+ la elegida si es otra); elegida = select/h1 del .cp2 oculto.
+Cuadro: etapas ko con cruces (a,b,w,legs,agg,pen), orden de bracketHTML (mc12-diseno.js:355), rondas por sortear con
+MC10W.koName; ventana = las 4 últimas hasta la final (v: 3 + botón a la anterior). Fechas: roundDate (mc12-diseno.js:879) sobre
+stage.at[0]; las rondas por sortear con k.plan desde k.pi (1 fecha por ronda en copa nacional, 2 en continental salvo la final:
+mc10-mundo.js:257,269). Tu camino = MC12.calEvents() de esa copa jugados; próximo cruce = el primero sin jugar; «Ver previa» si
+MC12.current().ev.compId es esa copa, si no «Ir al próximo partido» (misma acción). Fase de grupos: las tablas del juego
+(.ea-copa) se MUDAN a #enCp (no se duplican: etapa-a las cuenta). Pruebas: todo D (solo lectura); nada V.
+
+## Contenedores heredados SIEMPRE ocultos con el dibujo nuevo (vista Copas)
+- #league.en-copa > #m12L entero: .hdr, .tt, .cp2 (.cb2 con su select, .stt, .br / .fn / .gridT, .acts) y #m12LOld.
+- .ea-copa .ea-cuadro (cuadro «por definir» de mcCopaTablas): oculto dentro de #enCp (la línea de rondas muestra lo mismo).
+- (Tabla, de la corrida anterior: #league.en-tabla > #m12L.)
+
+## Bloques que quedaron afuera — COPAS
+- HORA de cada cruce y del próximo partido («21:30»): el juego no tiene hora; el calendario solo guarda la fecha
+  (roundDate js/mc12-diseno.js:879, calEvents :306-313; `grep -nE "21:00|kickoff|\bhora\b" js/mc12-diseno.js js/mc10-mundo.js`
+  sin resultados).
+- Tarjeta «Selecciones · Eliminatorias · Fecha 7»: las selecciones no son una competición de la carrera (MC12.allComps no la
+  tiene; las fechas FIFA van aparte: js/mc10-mundo.js:406). Van las copas reales del club (2 en Argentina).
+- «DETALLE COMPLETO» (MC12.cupDetail, mc12-diseno.js:1107): no se muestra; el mismo detalle está en Mundo.
+
+## Decisiones — COPAS
+- Rondas de 8 cruces sin jugar: la fecha va en el rótulo de la columna («OCTAVOS DE FINAL · Mié 30 sep») y no en cada cruce
+  (8 cruces con fecha no entran en el alto del cuadro de la maqueta, 404 px). Con 4 o menos, en cada cruce como la maqueta.
+- La final: con cruce definido muestra «A 1 - 0 B»; con campeón, «Campeón» y el club.
+- Sin próximo cruce: «Pasás directo a …» (stage.direct), «Quedaste afuera en …», «Campeón: …» o «Tu club no juega esta copa».
+- Fase de grupos: el panel derecho se titula «… · Grupos» y muestra las tablas del juego con el aspecto de la guía (en vertical:
+  #, club, PJ, DG, PTS); la línea de rondas suma las rondas que vienen (como el cuadro por jugarse de mcCopaTablas).
+- Fotos de las tarjetas: copa nacional → torneo (right 30 %), continental → victoria (como la maqueta), otra → selecciones.
+- --g de la maqueta → --cg dentro de .en-s-copas .en-bk2 (--en-g vuelve a heredar el verde de marca).
+- Movimiento: entrada por defecto; MCMov.marcador sobre el segmentado de vertical.
+
+## Pedidos a la base — COPAS
+- Peso de arranque: el bloque COPAS suma ~12,6 KB a js/fifa/temporada.js (23,4 KB en total), que se carga al abrir. Si hace
+  falta, la base puede ofrecer una carga perezosa de JS por área (como FX.css) y copas pasa a cargarse al entrar a la vista.
+- Sub-pestaña «Resumen» (sigue lo de la tabla).
+
+## Pendientes — COPAS
+- Peso (ver pedido). Ajuste fino de movimiento: otra etapa.

@@ -170,12 +170,15 @@ function sub(id, t) {
   let el = $('enSub'); if (!el) { el = document.createElement('div'); el.id = 'enSub'; el.setAttribute('role', 'tablist'); el.setAttribute('aria-label', 'Secciones'); el.setAttribute('data-tema', 'fijo');   /* js/etapa-b/tema.js no le reescribe el estilo en línea al marcador (.en-ind) */
     el.hidden = true; mn.insertBefore(el, mn.firstChild) }
   const S = SUB[t], on = S && id !== 'match' && CAR() ? subActiva(id, t) : null;
-  if (on == null) { if (!el.hidden) el.hidden = true; return }
+  if (on == null) { if (!el.hidden) el.hidden = true; el.__on = ''; return }
   if (el.__t !== t) { el.__t = t; el.innerHTML = S.map(([k, l]) => `<button type="button" role="tab" data-k="${k}" onclick="FX.subir('${k}')">${l}</button>`).join('') }
   let act = null; el.querySelectorAll('button').forEach(b => { const o = b.dataset.k === on; if (o) act = b; if (b.classList.contains('en-on') !== o) { b.classList.toggle('en-on', o); b.setAttribute('aria-selected', o ? 'true' : 'false') } });
   if (el.hidden) el.hidden = false;
-  /* la activa siempre a la vista (en el celular la fila desliza hacia los costados) */
-  if (act && el.scrollWidth > el.clientWidth + 1) { const x = act.offsetLeft - el.offsetLeft, w = act.offsetWidth; if (x < el.scrollLeft + 8 || x + w > el.scrollLeft + el.clientWidth - 8) el.scrollLeft = Math.max(0, x - (el.clientWidth - w) / 2) }
+  /* la activa siempre a la vista (en el celular la fila desliza hacia los costados): queda a 70 px del borde, como en
+     diseno/movimiento.js:143. Solo al cambiar de sub-pestaña o al aparecer la fila: si no, un repintado le movería la fila
+     a quien la está deslizando con el dedo */
+  const clave = t + '/' + on;
+  if (act && el.__on !== clave) { el.__on = clave; if (el.scrollWidth > el.clientWidth + 1) el.scrollLeft = Math.max(0, act.offsetLeft - 70); else if (el.scrollLeft) el.scrollLeft = 0 }
 }
 /* a dónde lleva cada sub-pestaña (funciones que ya existían): PLANTEL → MC12.sqView('list' | 'xi'), go('tactics' | 'training'),
    MC12.lg('scorers') · FICHAJES → MC12.k2Tab(k), MC12.nego() · OFICINA → go(k) · TEMPORADA → MC12.lg(k), mc10World() */
@@ -193,6 +196,24 @@ function subir(k) {
 function pintarEstado() {
   const h = document.querySelector('body>header'); if (h && !$('fxNot')) { const b = document.createElement('button'); b.id = 'fxNot'; b.className = 'x-chip'; b.type = 'button'; b.setAttribute('aria-label', 'Bandeja de entrada'); b.onclick = bandeja; h.appendChild(b) }
   const b = $('fxNot'); if (b) { const n = sinLeer(), h2 = I('bell') + (n ? `<span class="fx-glob">${n}</span>` : ''); if (b.__h !== h2) { b.__h = h2; b.innerHTML = h2 } }
+  /* el logo de la barra es el horizontal de la maqueta: el nombre lleva debajo «MANAGER DE FÚTBOL» (la 12.x lo arma sin esa línea) */
+  const nom = h && h.querySelector('.m12-logo .mc-nom'); if (nom && !nom.querySelector('.mc-sub') && window.MCMarca) try { nom.outerHTML = MCMarca.nombre({ alto: 10, sub: true }) } catch (e) { }
+  if (document.body.classList.contains('en-topi')) topInicio(true);
+}
+
+/* ---------- barra de arriba del inicio en las pantallas sin barras (nueva carrera, cargar partida y lo que se abre sin carrera) ----------
+   La maqueta las dibuja con la barra del inicio (topInicio: logo, gemas, nivel, notificaciones, cuenta, ajustes). Es la misma de #miH
+   (MCInicio.barra, js/inicio/inicio.js) en #enTopI, primer hijo de main: así el celular acostado la escala junto con main. Sin la barra
+   de ayuda (celular parado o acostado) muestra además «Volver» (css/fifa.css). body.en-topi le hace lugar (--en-arriba). */
+function topInicio(on) {
+  const mn = document.querySelector('main'); let el = $('enTopI');
+  on = !!(on && mn && window.MCInicio && MCInicio.barra);
+  document.body.classList.toggle('en-topi', on);
+  if (!on) { if (el && !el.hidden) el.hidden = true; return }
+  if (!el) { el = document.createElement('div'); el.id = 'enTopI'; mn.insertBefore(el, mn.firstChild) }
+  let h = ''; try { h = MCInicio.barra({ esc: false, volver: true }) } catch (e) { }
+  if (el.__h !== h) { el.__h = h; el.innerHTML = h }
+  if (el.hidden) el.hidden = false;
 }
 
 /* ---------- barra de ayuda (solo en horizontal) y «Volver» de las pantallas sin barras ---------- */
@@ -267,7 +288,9 @@ function despues(id) {
   if (id === 'newcareer') css('nuevacarrera');
   if (id !== 'match' && document.body.hasAttribute('data-en-fondo')) fondo();   /* los fondos especiales son del partido: al salir vuelve el general */
   try { if (!hist.length || hist[hist.length - 1] !== id) hist.push(id); if (hist.length > 30) hist.shift() } catch (e) { }
-  document.body.classList.toggle('fx-sinbarra', (!CAR() && id !== 'home') || SIN_BARRA.includes(id));
+  const sinb = (!CAR() && id !== 'home') || SIN_BARRA.includes(id);
+  document.body.classList.toggle('fx-sinbarra', sinb);
+  try { topInicio(sinb && id !== 'match') } catch (e) { console.warn('FX topInicio', e) }
   try { tabs(true) } catch (e) { console.warn('FX tabs', e) }
   try { pintarEstado() } catch (e) { }
   if (id === 'dashboard' && FX.hub) try { FX.hub() } catch (e) { console.warn('FX hub', e) }

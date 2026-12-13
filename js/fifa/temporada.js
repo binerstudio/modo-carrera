@@ -1,4 +1,4 @@
-/* MODO CARRERA · «Estadio de noche» · TEMPORADA (tabla; copas la sigue otro agente en este mismo archivo)
+/* MODO CARRERA · «Estadio de noche» · TEMPORADA (tabla y copas; copas: ver el bloque COPAS más abajo)
    TABLA — diseno/objetivo/temporada-h.jpg y temporada-v.jpg (maqueta: S.temporada en diseno/pantallas2.js:82).
    Render nuevo (#enTp, hijo directo de #league) con el marcado de la maqueta y los datos que el juego ya calcula:
      tabla completa (MC12.leagueInfo().t = MC10L.table: en Apertura / Clausura, la mitad en juego; en la 2ª fase, los grupos)
@@ -14,8 +14,7 @@
    No se dibuja (el juego no lo tiene): la hora del próximo partido.
    Se pinta solo: un MutationObserver sobre #league (el juego redibuja #m12L en cada cambio de vista) + la clase active de la
    página; cada parte se repinta solo si su HTML cambió. CSS: css/en/temporada.css (después de PORTADO:FIN).
-   PARA COPAS: la vista 'cup' hoy no toca nada de acá (vista() devuelve 'cup' y tabla() esconde #enTp); sumá su render
-   en pintar() con su propia raíz (por ejemplo #enCp) y su clase en #league, igual que en-tabla. */
+   COPAS (vista 'cup'): raíz propia #enCp y clase en-copa en #league; pintar() llama a tabla() y a copas(). */
 (function () {
 'use strict';
 const $ = id => document.getElementById(id);
@@ -164,19 +163,22 @@ function copas() {
   if (!R) { R = document.createElement('div'); R.id = 'enCp'; R.className = 'en-r en-main en-s-copas'; R.setAttribute('data-tema', 'fijo'); sec.insertBefore(R, sec.firstChild) }
   if (R.hidden) R.hidden = false; if (!sec.classList.contains('en-copa')) sec.classList.add('en-copa');
   if (R.__v !== V) { R.__v = V; R.__h = null;
-    R.innerHTML = V ? '<div class="en-sg en-cpsg"></div><div class="en-p en-sh en-cph en-noche"></div><div class="en-p en-nx"></div><div class="en-p en-cpr"><div class="en-hd">Cuadro</div><div class="en-cpb"></div><div class="en-cpgr"></div></div>'
+    R.innerHTML = V ? '<div class="en-sg en-cpsg"></div><div class="en-p en-sh en-cph en-noche"></div><div class="en-p en-nx"></div><div class="en-p en-cpr"><div class="en-hd"></div><div class="en-cpb"></div><div class="en-cpgr"></div></div>'
       : '<div class="en-g2c en-cp"><div class="en-col en-cpl"><div class="en-cpts"></div><div class="en-p en-nx"></div></div><div class="en-p en-cpr"><div class="en-hd en-cph2"></div><div class="en-cpb"><div class="en-cpbr"></div><div class="en-cpgr"></div></div></div></div>' }
   if (focoK !== k.id) { foco = null; focoK = k.id }
   const B = cuadro(k, c), { R: Rs, f, w0 } = B, vis = f < 0 ? [] : Rs.slice(V && f - w0 === 3 ? w0 + 1 : w0, f + 1);
   const fo = foco != null && Rs[foco] && !vis.includes(Rs[foco]) ? foco : vis.length > 1 || !Rs.length ? null : act < 0 ? Rs.length - 1 : act;
   /* línea de rondas: las jugadas en amarillo, la actual con aro; cada una abre su ronda */
-  const act = Rs.findIndex(r => !r.hecha), gr = (k.stages || []).filter(s => s.type !== 'ko');
-  const stg = `<div class="en-stg">${gr.map(s => `<span class="${Rs.length || k.champ ? 'en-ok' : 'en-now'}">${esc(rcor(s.name))}</span>`).join('')}${Rs.map((r, i) => `<span role="button" tabindex="0" class="${k.champ || i < act || act < 0 ? 'en-ok' : i === act ? 'en-now' : ''}" onclick="FXP.copaFoco(${i})" title="${esc(r.name)}">${esc(rcor(r.name))}</span>`).join('')}</div>`;
+  const act = Rs.findIndex(r => !r.hecha), gr = (k.stages || []).filter(s => s.type !== 'ko'), g0 = gr[0], fut = [];
+  /* fase de grupos sin cuadro todavía: las rondas que vienen, como el cuadro por jugarse de mcCopaTablas (etapa-a.js:1252) */
+  if (g0 && !Rs.length && !k.champ) for (let n = g0.swiss ? (k.fmt === 'swiss' ? 16 : 8) : g0.groups.length * (g0.adv || 2); n >= 2; n /= 2) fut.push(seguro(() => MC10W.koName(n), ''));
+  const stg = `<div class="en-stg">${gr.map(s => `<span class="${Rs.length || k.champ ? 'en-ok' : 'en-now'}">${esc(rcor(s.name))}</span>`).join('')}${Rs.map((r, i) => `<span role="button" tabindex="0" class="${k.champ || i < act || act < 0 ? 'en-ok' : i === act ? 'en-now' : ''}" onclick="FXP.copaFoco(${i})" title="${esc(r.name)}">${esc(rcor(r.name))}</span>`).join('')}${fut.map(n => `<span>${esc(rcor(n))}</span>`).join('')}</div>`;
   /* tarjetas por competición (h) o segmentado (v) */
   const ft = x => x.kind === 'cup' ? ['torneo', 'right 30%'] : x.kind === 'cont' ? ['victoria'] : ['selecciones'];
   if (V) {
     if (pinta(q('.en-cpsg'), S.mias.map(x => `<button type="button" class="${x === k ? 'en-on' : ''}" onclick="MC12.cupSel('${esc(x.id || x.name)}')">${esc(x.name)}</button>`).join('')) && window.MCMov) try { MCMov.marcador(q('.en-cpsg')) } catch (e) { }
     const cur = Rs[act], vivos = k.champ ? 0 : cur ? cur.ties.filter(Boolean).length * 2 + ((cur.st && cur.st.direct && cur.st.direct.length) || 0) : (k.teams || []).length;
+    pinta(q('.en-cpr>.en-hd'), Rs.length ? 'Cuadro' : 'Grupos');
     pinta(q('.en-cph'), `${F().foto(ft(k)[0], { pos: ft(k)[1] })}<div class="en-tt">${esc(k.name)}</div><div class="en-ts">${esc(estado(k, c))}${vivos && cur && cur.ties[0] ? ` · quedan ${vivos} equipos` : ''}</div>${stg}`);
   } else {
     pinta(q('.en-cpts'), S.mias.map(x => `<button type="button" class="en-p en-tile en-ct en-noche${x === k ? ' en-on' : ''}" onclick="MC12.cupSel('${esc(x.id || x.name)}')">${F().foto(ft(x)[0], { pos: ft(x)[1], m: true })}<span class="en-tt">${esc(x.name)}</span><span class="en-ts">${esc(estado(x, c))}</span></button>`).join(''));
@@ -187,9 +189,9 @@ function copas() {
   let h = V || !jug.length ? '' : `<div class="en-kick" style="margin-bottom:6px">Tu camino</div><div class="en-cam">${jug.slice(-4).map(e => `<div><em>${esc(rcor(e.sub).toUpperCase())}</em>${badge(e.opp, 16)}<span>${esc(e.opp)}</span><b class="en-r${e.res}">${e.gf} - ${e.ga}</b></div>`).join('')}</div>`;
   if (nx) {
     const st = (k.stages || []).find(s => s.name === nx.sub), [a, b] = nx.home ? [c.club, nx.opp] : [nx.opp, c.club], d = nx.d;
-    const cu = seguro(() => MC12.current(), null), es = cu && String(cu.label || '').toLowerCase().includes(String(k.name).toLowerCase());
-    h += `<div class="en-kick">Tu próximo cruce · ${esc(nx.sub)}</div><div class="en-nxr">${badge(a, 40)}<span>VS</span>${badge(b, 40)}<div><b>${esc(a)} – ${esc(b)}</b><small>${DIA[d.getDay()]} ${d.getDate()} de ${MES[d.getMonth()]}${st && st.type === 'ko' ? ` · ${st.legs === 2 ? 'Ida y vuelta' : 'Partido único'}` : ` · ${nx.home ? 'Local' : 'Visitante'}`}</small></div></div><button type="button" class="en-btn en-y" onclick="FX.avanzar()">${es ? 'Ver previa' : 'Ir al próximo partido'}</button>`;
-  } else h += `<div class="en-kick">Tu próximo cruce</div><p class="en-vac">${esc(k.champ ? 'Campeón: ' + k.champ : !(k.teams || []).includes(c.club) ? 'Tu club no juega esta copa.' : seguro(() => k.stages[k.stages.length - 1].direct.includes(c.club), 0) && Rs[act + 1] ? `Pasás directo a ${Rs[act + 1].name.toLowerCase()}.` : 'Sin partidos pendientes: se define en el próximo sorteo.')}</p>`;
+    const cu = seguro(() => MC12.current(), null), es = cu && cu.ev && cu.ev.compId === k.id && [cu.home, cu.away].includes(nx.opp);
+    h += `<div class="en-kick">Tu próximo cruce · ${esc(nx.sub)}</div><div class="en-nxr">${badge(a, V ? 34 : 40)}<span>VS</span>${badge(b, V ? 34 : 40)}<div><b>${esc(a)} – ${esc(b)}</b><small>${DIA[d.getDay()]} ${d.getDate()} de ${MES[d.getMonth()]}${st && st.type === 'ko' ? ` · ${st.legs === 2 ? 'Ida y vuelta' : 'Partido único'}` : ` · ${nx.home ? 'Local' : 'Visitante'}`}</small></div></div><button type="button" class="en-btn en-y" onclick="FX.avanzar()">${es ? 'Ver previa' : 'Ir al próximo partido'}</button>`;
+  } else h += `<div class="en-kick">Tu próximo cruce</div><p class="en-vac">${esc(k.champ ? 'Campeón: ' + k.champ : !(k.teams || []).includes(c.club) ? 'Tu club no juega esta copa.' : (x => x ? `Quedaste afuera en ${x.name.toLowerCase()}.` : '')(Rs.find(r => r.ties.some(t => t && t.w && (t.a === c.club || t.b === c.club) && t.w !== c.club))) || seguro(() => k.stages[k.stages.length - 1].direct.includes(c.club), 0) && Rs[act + 1] ? `Pasás directo a ${Rs[act + 1].name.toLowerCase()}.` : 'Sin partidos pendientes: se define en el próximo sorteo.')}</p>`;
   pinta(q('.en-nx'), h);
   /* el cuadro: de la ventana de rondas hasta la final, unidas con líneas; o la ronda elegida en grilla */
   const hb = V ? q('.en-cpb') : q('.en-cpbr');

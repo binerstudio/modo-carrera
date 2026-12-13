@@ -118,7 +118,7 @@ body.fx #newcareer>:not(#enNC){display:none!important}
  #enNC .en-clb>:is(.badge-wrap,h2,small,.en-btn){display:none}
  .en-s-nuevacarrera .en-clb .en-kv{padding:0}
  .en-s-nuevacarrera .en-clb .en-kv>div:first-child{border-top:0}
- .en-s-nuevacarrera .en-selb{padding-bottom:env(safe-area-inset-bottom)}
+ .en-s-nuevacarrera .en-selb{padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}   /* como diseno/movimiento.css:19 (el contenido queda 6 px más arriba) */
  .en-s-nuevacarrera .en-selb>div{min-width:0}
  .en-s-nuevacarrera .en-selb b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  #enNC .en-selb .badge-wrap{width:44px!important;height:44px!important;flex:none;display:grid;place-items:center}
@@ -126,15 +126,11 @@ body.fx #newcareer>:not(#enNC){display:none!important}
  .en-s-nuevacarrera .en-selb .en-btn{flex:none}
  .en-s-nuevacarrera .en-in input,#enNC .en-in input{font-size:16px;height:28px}
 }
-/* «Volver»: en horizontal está en la barra de ayuda; en el celular (parado o acostado) no hay barra, va chico en la cabecera */
-#enNC .en-ncv{display:none;height:32px;padding:0 12px 0 8px;font-size:12px;background:rgb(0 0 0 / .45)}
-#enNC .en-ncv .en-i{width:16px;height:16px}
-html.en-acostado #enNC .en-ncv{display:inline-flex}
-@media(max-width:600px){#enNC .en-ncv{display:inline-flex}}
-@media(max-width:600px){#enNC .en-sh .en-rt{position:absolute!important;right:10px;top:10px;margin:0}}
+/* «Volver»: en horizontal está en la barra de ayuda; en el celular (parado o acostado) va en la barra de arriba (#enTopI, base) */
 #enNC .en-selb .en-btn{margin-left:auto}
 #enNC .en-clb .en-btn{margin-top:auto}
 @media(max-width:600px){#enNC .en-fsel .en-fld{flex:1 1 40%!important}}
 #enNC .en-in input{min-height:0;height:22px}
 @media(max-width:600px){#enNC .en-in input{height:30px}}
 .en-s-nuevacarrera .en-chips{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:24px}
+@media(max-width:600px){.en-s-nuevacarrera .en-nc2{align-items:stretch}}

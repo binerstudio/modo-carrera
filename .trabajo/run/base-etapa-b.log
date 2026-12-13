@@ -1,0 +1,10 @@
+ETAPA B · OK
+1) inicio "Modo Carrera" · 2 botones · 6 mosaicos con dibujo · sin fotos · Mis títulos ✓
+2) títulos: vitrina 0 = carrera 0 (temporada 2026, liga: Atlético de Madrid) · torneos ✓ · online ✓
+3) elegir: "boca" → 3 · Liga Profesional Argentina · Argentina → 30 equipos · región Europa → 82 ligas
+4) ficha: Resumen / Atributos / Estadísticas / Contrato / Acciones
+5) menú del club: 5 ítems · directiva ✓ · finanzas 2 temporadas
+6) temporadas: 2 en el selector · tabla 20 · campeón Atlético de Madrid · goleadores 15 · copas 1 · internacionales 14
+7) negociación: Fichajes / Renovaciones / Ventas / Cedidos / Seguimiento · 52 palabras
+8) pantallas revisadas: 390-oscuro 24 · 390-claro 24 · 1280-oscuro 24 · 1280-claro 24 · capturas en tests/out/etapa-b/
+FIN etapa-b 0

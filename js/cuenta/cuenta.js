@@ -51,8 +51,6 @@ const IC = {
   dobles: sv('<path d="M4 12h16M10 6l-6 6 6 6"/>'), puntos: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg>',
   disp: sv('<rect x="2.5" y="6" width="6" height="12" rx="1.2"/><rect x="10.5" y="4" width="11" height="9" rx="1"/><path d="M14 17h4M16 13v4"/>'), sinc: sv('<path d="M20 7a8 8 0 00-14-1.5M4 17a8 8 0 0014 1.5M20 3v4h-4M4 21v-4h4"/>'),
   mano: sv('<path d="M2 11l4-4 4 2 3-2 4 1 5 4-5 5-3-1-2 2-3-1-2 1-2-2-2 1-1-3z"/>'), rayo: sv('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'), check: sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), tacho: sv('<path d="M4 6.5h16M9 6.5V4h6v2.5M6 6.5l1 14h10l1-14"/>'),
-  google: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 01-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z" fill="#4285F4"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0012 22z" fill="#34A853"/><path d="M6.4 14a6 6 0 010-3.9V7.4H3.1a10 10 0 000 9.1z" fill="#FBBC05"/><path d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 003.1 7.4L6.4 10C7.2 7.7 9.4 6 12 6z" fill="#EA4335"/></svg>',
-  apple: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7a4.6 4.6 0 00-3.6-1.9c-1.5-.2-3 .9-3.7.9-.8 0-2-.9-3.3-.9a4.9 4.9 0 00-4.1 2.5c-1.8 3-.5 7.6 1.3 10.1.9 1.2 1.9 2.6 3.2 2.5 1.3 0 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.2 3.1-2.5a10.6 10.6 0 001.4-2.9 4.4 4.4 0 01-3-4.1zM14 5.4a4.4 4.4 0 001-3.2 4.5 4.5 0 00-2.9 1.5 4.2 4.2 0 00-1 3.1A3.7 3.7 0 0014 5.4z" fill="#fff"/></svg>'
 };
 /* laureles dorados (izquierdo; el derecho es el mismo dado vuelta) */
 const LAUREL = (id) => `<svg viewBox="0 0 30 60" aria-hidden="true">${ORO(id)}<path d="M24 58C10 50 4 34 9 6" fill="none" stroke="url(#${id})" stroke-width="2.2" stroke-linecap="round"/>${[0, 1, 2, 3, 4, 5].map(i => { const y = 52 - i * 8.6, x = 13 - i * .4 + (i > 3 ? 1.5 : 0); return `<ellipse cx="${x - 3.5}" cy="${y}" rx="3.4" ry="6.5" transform="rotate(${-38 + i * 6} ${x - 3.5} ${y})" fill="url(#${id})"/><ellipse cx="${x + 4.5}" cy="${y - 3}" rx="3" ry="6" transform="rotate(${42 - i * 5} ${x + 4.5} ${y - 3})" fill="url(#${id})"/>` }).join('')}</svg>`;
@@ -84,13 +82,22 @@ let V = { p: 'login', pila: [], tab: 'entrar', hoja: null, ver: {} }, PROV = nul
 let perfil = null, nube = null, cargando = '';
 const host = () => document.getElementById('mcCta');
 function abrir(p, o) {
-  o = o || {}; let el = host(); if (!el) { el = document.createElement('div'); el.id = 'mcCta'; document.body.appendChild(el) }
+  o = o || {}; let el = host(); if (!el) { el = document.createElement('div'); el.id = 'mcCta'; document.body.appendChild(el); esperarHoja(el) }
   if (!p) p = ses() ? 'cuenta' : 'login';
   if (!ses() && ['cuenta', 'perfil', 'nube', 'privacidad'].includes(p)) p = 'login';
   V = { p, pila: [], tab: o.crear ? 'crear' : 'entrar', hoja: null, ver: {}, msg: o.msg || '', prov: PROV || V.prov, volver: o.volver || null };
   render(); el.scrollTop = 0; refrescar();
+  const g = el.querySelector('.en-cu'); if (g && window.MCMov) MCMov.entrar(g, { escalonado: true });
 }
-function cerrar() { const el = host(); if (el) el.remove(); try { if (window.MCInicio && document.querySelector('#home.active')) MCInicio.build() } catch (e) { } }
+/* «Estadio de noche»: la capa deja a la vista las barras del inicio / de la carrera (css/en/cuenta.css). Su hoja es perezosa:
+   si todavía no llegó, la capa espera oculta (como mucho 2,5 s) para no verse sin estilo. Tocar una pestaña o el logo la cierra. */
+function esperarHoja(el) {
+  const l = window.FX && FX.css && FX.css('cuenta'); if (!l || l.sheet) return;
+  const ya = () => { el.style.visibility = '' }; el.style.visibility = 'hidden';
+  l.addEventListener('load', ya, { once: true }); l.addEventListener('error', ya, { once: true }); setTimeout(ya, 2500);
+}
+document.addEventListener('click', e => { const el = host(); if (el && !el.querySelector('.chj') && e.target.closest && e.target.closest('#miH .fx-tabs button,#miH .top .logo,nav.nav button,body>header .m12-logo')) cerrar() }, true);
+function cerrar() { const el = host(); if (el) el.remove(); V.p = ''; pestana(); try { if (window.MCInicio && document.querySelector('#home.active')) MCInicio.build() } catch (e) { } }
 function ir(p, extra) { V.pila.push(V.p); V.p = p; V.hoja = null; V.msg = ''; Object.assign(V, extra || {}); render(); const el = host(); if (el) el.scrollTop = 0; refrescar() }
 function atras() { if (V.hoja) { V.hoja = null; render(); return } if (V.pila.length) { V.p = V.pila.pop(); V.msg = ''; render(); const el = host(); if (el) el.scrollTop = 0; return } cerrar() }
 /* datos del servidor (si hay sesión y conexión): perfil, nube, estadísticas online y logros */
@@ -110,8 +117,16 @@ function render() {
   const el = host(); if (!el) return; const y = el.scrollTop;
   const P = { login, cuenta, perfil: pPerfil, nube: pNube, stats, logros, ajustes: pAjustes, acerca, privacidad, texto }[V.p] || login;
   el.className = 'cv-' + V.p;
-  el.innerHTML = `<div class="cbg"><i class="luz l1"></i><i class="luz l2"></i><i class="fila f1"></i><i class="fila f2"></i>${['login', 'acerca'].includes(V.p) ? '<i class="cesped"></i>' : ''}</div><div class="cw">${P()}</div>${V.hoja ? hoja() : ''}${cargando ? `<div class="ccarga"><div><i></i>${esc(cargando)}</div></div>` : ''}`;
-  if (V.mantener) el.scrollTop = y; V.mantener = false;
+  el.innerHTML = `<div class="cw">${P()}</div>${V.hoja ? hoja() : ''}${cargando ? `<div class="ccarga"><div><i></i>${esc(cargando)}</div></div>` : ''}`;
+  if (V.mantener) el.scrollTop = y; V.mantener = false; pestana();
+}
+/* la cuenta es parte de ONLINE: mientras está abierta, esa es la pestaña marcada del inicio (al cerrar, MCInicio.build la repone) */
+function pestana() {
+  const t = document.querySelector('#miH .fx-tabs'); if (!t) return; const on = ['login', 'cuenta', 'perfil', 'nube', 'stats', 'logros'].includes(V.p);
+  if (on && !t.dataset.ctaAntes) { const b = t.querySelector('button.on'); t.dataset.ctaAntes = (b && b.dataset.k) || '-' }
+  const k = on ? 'online' : t.dataset.ctaAntes; if (!k) return; if (!on) delete t.dataset.ctaAntes;
+  t.querySelectorAll('button[data-k]').forEach(b => { const s = b.dataset.k === k; b.classList.toggle('on', s); b.setAttribute('aria-selected', s) });
+  window.MCMov && MCMov.marcador(t);
 }
 const volver = () => `<button class="cat" onclick="MCCuenta._atras()" aria-label="Atrás">${IC.atras}</button>`;
 const tituloCorona = (t) => `<div class="ctop">${volver()}<div class="ccor"><span class="cr mc-cr">${window.MCMarca?MCMarca.simbolo({px:40}):''}</span><h1>${esc(t)}</h1>${window.MCMarca?MCMarca.nombre({alto:11}):'<small>MODO CARRERA</small>'}</div></div>`;
@@ -122,27 +137,24 @@ const idCorto = () => ((ses() && ses().user && ses().user.id) || '').replace(/-/
 const fila = (ic, t, s, on, extra, cls) => `<button class="cfila${cls ? ' ' + cls : ''}" onclick="${on}"><span class="fi">${ic}</span><span class="ft"><b>${t}</b>${s ? `<small>${s}</small>` : ''}</span>${extra || ''}<span class="fd">${IC.der}</span></button>`;
 
 /* ---------- 1) INICIAR SESIÓN / CREAR CUENTA ---------- */
+/* «Estadio de noche» (diseno/objetivo/cuenta-h|v): foto `cuenta` con «Jugá online» y las ventajas + el formulario (css/en/cuenta.css).
+   Los ganchos viejos (.ctabs2, .cin, .crec, .cbtn, .cprov, .cat, #cEm…) siguen: las pruebas de comportamiento los usan. */
 function login() {
-  const cr = V.tab === 'crear', P = V.prov || {};
-  const ilus = `<svg viewBox="0 0 200 80" class="cdisp" aria-hidden="true">${ORO('cDi')}<rect x="58" y="4" width="84" height="56" rx="4" fill="#0b1426" stroke="url(#cDi)" stroke-width="2"/><path d="M48 62h104l-6 8H54z" fill="#c9d2e2"/>
-   <rect x="18" y="20" width="32" height="54" rx="5" fill="#0b1426" stroke="url(#cDi)" stroke-width="2"/><rect x="150" y="18" width="32" height="56" rx="5" fill="#0b1426" stroke="url(#cDi)" stroke-width="2"/>
-   <g fill="#fff"><circle cx="100" cy="24" r="5.5"/><circle cx="88" cy="28" r="4.2"/><circle cx="112" cy="28" r="4.2"/><path d="M89 42c0-6 5-9 11-9s11 3 11 9zM80 42c0-4 3-7 7-7M120 42c0-4-3-7-7-7"/>
-   <circle cx="34" cy="42" r="3.2"/><path d="M28 51c0-3.5 2.6-5.5 6-5.5s6 2 6 5.5z"/><circle cx="166" cy="40" r="3.2"/><path d="M160 49c0-3.5 2.6-5.5 6-5.5s6 2 6 5.5z"/></g></svg>`;
-  const prov = (k, l) => { const on = !!P[k]; return `<button class="cprov${on ? '' : ' pr'}" onclick="MCCuenta._oauth('${k}')">${IC[k]}<span>${l}</span>${on ? '' : '<em>Próximamente</em>'}</button>` };
-  return `<div class="ctop">${volver()}${LOGO()}</div>${ilus}
-  ${laureles('lg', '<h1 class="cjo"><span class="oro">JUEGA</span> ONLINE</h1>')}
-  <p class="csub">Crea tu cuenta o inicia sesión para guardar tu progreso en la nube, competir en ligas online, torneos y jugar con amigos.</p>
-  <div class="ctabs2"><button class="${cr ? '' : 'on'}" onclick="MCCuenta._tab('entrar')">${IC.persona}<span>Iniciar Sesión</span></button><button class="${cr ? 'on' : ''}" onclick="MCCuenta._tab('crear')">${IC.personaMas}<span>Crear Cuenta</span></button></div>
-  ${cr ? `<label class="cin">${IC.persona}<input id="cUsr" placeholder="Nombre de usuario" autocomplete="username" maxlength="20" value="${esc(V.ver.usr || '')}" oninput="MCCuenta._v('usr',this.value)"></label>` : ''}
-  <label class="cin">${IC.mail}<input id="cEm" type="email" placeholder="Correo electrónico" autocomplete="email" value="${esc(V.ver.em || '')}" oninput="MCCuenta._v('em',this.value)"></label>
-  <label class="cin">${IC.candado}<input id="cPw" type="${V.ver.ojo ? 'text' : 'password'}" placeholder="Contraseña" autocomplete="${cr ? 'new-password' : 'current-password'}" value="${esc(V.ver.pw || '')}" oninput="MCCuenta._v('pw',this.value)"><button class="ojo" onclick="event.preventDefault();MCCuenta._ojo()" aria-label="${V.ver.ojo ? 'Ocultar' : 'Mostrar'} contraseña">${V.ver.ojo ? IC.ojo : IC.ojoNo}</button></label>
-  ${cr ? '<p class="cnota">Usuario: 3 a 20 letras minúsculas, números o "_" (es único). Contraseña: 6 caracteres o más.</p>' : `<div class="crec"><label><input type="checkbox" id="cRec" ${V.ver.rec === false ? '' : 'checked'} onchange="MCCuenta._v('rec',this.checked)"><i>${IC.check}</i>Recordarme</label><button onclick="MCCuenta._olvido()">¿Olvidaste tu contraseña?</button></div>`}
+  const cr = V.tab === 'crear', P = V.prov || {}, F = window.FX, I = n => F ? F.I(n) : '';
+  const tab = (k, l, on) => `<button type="button" role="tab" aria-selected="${on}" class="${on ? 'en-on on' : ''}" onclick="MCCuenta._tab('${k}')">${l}</button>`;
+  const prov = (k, l) => { const on = !!P[k]; return `<button type="button" class="en-btn cprov${on ? '' : ' pr'}" onclick="MCCuenta._oauth('${k}')">${l}${on ? '' : '<em>Próximamente</em>'}</button>` };
+  return `<div class="en-r en-main en-s-cuenta" data-tema="fijo"><div class="en-g2c en-cu">
+  <div class="en-p en-cuh en-noche">${F ? F.foto('cuenta') : ''}${volver()}<h1 class="en-tt">JUEGA ONLINE</h1><ul><li>Guardá tu progreso en la nube</li><li>Ligas y torneos con amigos</li><li>Tus títulos en todos tus dispositivos</li></ul></div>
+  <div class="en-p en-fm2"><div class="en-sg ctabs2" role="tablist">${tab('entrar', 'Iniciar Sesión', !cr)}${tab('crear', 'Crear Cuenta', cr)}</div>
+  ${cr ? `<label class="en-fld cin">${I('user')}<input id="cUsr" placeholder="Nombre de usuario" autocomplete="username" maxlength="20" value="${esc(V.ver.usr || '')}" oninput="MCCuenta._v('usr',this.value)"></label>` : ''}
+  <label class="en-fld cin">${I('mail')}<input id="cEm" type="email" placeholder="Correo electrónico" autocomplete="email" value="${esc(V.ver.em || '')}" oninput="MCCuenta._v('em',this.value)"></label>
+  <label class="en-fld cin">${I('gear')}<input id="cPw" type="${V.ver.ojo ? 'text' : 'password'}" placeholder="Contraseña" autocomplete="${cr ? 'new-password' : 'current-password'}" value="${esc(V.ver.pw || '')}" oninput="MCCuenta._v('pw',this.value)"><button type="button" class="ojo" onclick="event.preventDefault();MCCuenta._ojo()" aria-label="${V.ver.ojo ? 'Ocultar' : 'Mostrar'} contraseña">${V.ver.ojo ? IC.ojo : IC.ojoNo}</button></label>
+  ${cr ? '<p class="cnota">Usuario: 3 a 20 letras minúsculas, números o "_" (es único). Contraseña: 6 caracteres o más.</p>' : `<div class="en-rw2 crec"><label><input type="checkbox" id="cRec" ${V.ver.rec === false ? '' : 'checked'} onchange="MCCuenta._v('rec',this.checked)"><i class="en-ckb">✓</i>Recordarme</label><button type="button" onclick="MCCuenta._olvido()">¿Olvidaste tu contraseña?</button></div>`}
   ${V.msg ? `<div class="cmsg${V.msgOk ? ' ok' : ''}" role="status">${esc(V.msg)}</div>` : ''}
-  <button class="cbtn" onclick="MCCuenta._${cr ? 'crear' : 'entrar'}()">${cr ? IC.personaMas : IC.entrar}<span>${cr ? 'Crear Cuenta' : 'Iniciar Sesión'}</span></button>
-  <div class="csep"><span>o continúa con</span></div>
-  <div class="cprovs">${prov('google', 'Google')}${prov('apple', 'Apple')}</div>
-  <div class="cben">${[[IC.nubeSube, 'Guardado<br>en la nube'], [IC.gente, 'Ligas y torneos<br>online'], [IC.copa, 'Juega<br>con amigos']].map(([i, t]) => `<div>${i}<span>${t}</span></div>`).join('<i></i>')}</div>
-  ${!N() || !N().configurado() ? '<p class="cnota c">El online no está configurado en esta versión: el juego funciona igual sin cuenta.</p>' : ''}`;
+  <button type="button" class="en-btn en-y cbtn" onclick="MCCuenta._${cr ? 'crear' : 'entrar'}()">${cr ? 'Crear Cuenta' : 'Iniciar Sesión'}</button>
+  <div class="en-or">o continuá con</div><div class="en-soc">${prov('google', 'Google')}${prov('apple', 'Apple')}</div>
+  ${!N() || !N().configurado() ? '<p class="cnota c">El online no está configurado en esta versión: el juego funciona igual sin cuenta.</p>' : ''}</div>
+</div></div>`;
 }
 
 /* ---------- 2) MI CUENTA ---------- */

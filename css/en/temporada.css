@@ -182,6 +182,8 @@ body.fx #league.en-tabla>#m12L:not(#_#_){display:none!important}
  .en-s-temporada .en-tbw thead th{position:static;background:none}
  .en-s-temporada .en-hv{display:none}
  .en-tbw th:nth-child(3){width:38px}.en-tbw th:nth-child(9){width:40px}.en-tbw th:nth-child(10){width:61px}
+ /* PTS es la última columna a la vista (FORMA se oculta): lleva el margen derecho de la última, como la maqueta */
+ .en-tb.en-full :is(td,th):nth-child(10){padding-right:14px}
  .en-s-temporada .en-lks{margin-left:0;width:100%;justify-content:flex-start}
 }
 
@@ -189,7 +191,7 @@ body.fx #league.en-tabla>#m12L:not(#_#_){display:none!important}
 /* el #m12L de la 12.x queda vivo y oculto (de su .cp2 se lee la copa elegida; sus tablas .ea-copa se mudan a #enCp) */
 body.fx #league.en-copa>#m12L:not(#_#_){display:none!important}
 .en-s-copas button{font-family:'Barlow Semi Condensed';margin:0;min-height:0;min-width:0;cursor:pointer}
-.en-s-copas button:not(.en-btn){letter-spacing:normal;text-transform:none;color:inherit}
+.en-s-copas :where(button:not(.en-btn)){letter-spacing:normal;text-transform:none;color:inherit}
 .en-s-copas button:active{transform:none}
 /* la variable del ancho entre rondas (--g en la maqueta) se llama --cg: --en-g es el verde de la marca */
 .en-s-copas .en-bk2{--en-g:inherit;--cg:28px;gap:0 var(--cg)}
@@ -254,7 +256,12 @@ body.fx #league.en-copa>#m12L:not(#_#_){display:none!important}
 .en-s-copas .ea-copa .ea-tie{display:flex;flex-direction:column;background:rgb(var(--en-v) / .04);border-radius:2px;font:600 11.5px/1 'Barlow Semi Condensed';color:var(--en-mut)}
 .en-s-copas .ea-copa .ea-tie span{padding:5px 8px}
 .en-s-copas .ea-copa .ea-col small{font:600 10.5px/1 'Barlow Semi Condensed';color:var(--en-mut)}
-.en-s-copas .ea-copa .ea-vsort{justify-self:start}
+.en-s-copas .ea-copa .ea-cuadro{display:none}
+.en-s-copas .ea-copa .ea-vsort{justify-self:start;display:inline-flex;align-items:center;gap:8px;height:34px;min-height:0;margin:0;padding:0 14px;border-radius:var(--en-r);background:rgb(var(--en-v) / .08);border:1px solid rgb(var(--en-v) / .22);color:var(--en-w);font:800 13px/1 'Barlow Semi Condensed';letter-spacing:.05em;text-transform:uppercase}
+.en-s-copas .ea-copa table{table-layout:fixed}
+.en-s-copas .ea-copa th:first-child{width:26px}
+.en-s-copas .ea-copa :is(th,td):not(:first-child):not(.cl){width:30px}
+.en-s-copas .ea-copa td.cl{overflow:hidden}
 .en-cpsk .en-cpb:empty{display:none}
 @media(min-width:601px){
  .en-s-copas{height:calc(var(--en-alto) - var(--en-arriba) - var(--en-abajo) - var(--en-subh));min-height:0}
@@ -265,6 +272,9 @@ body.fx #league.en-copa>#m12L:not(#_#_){display:none!important}
  .en-cpsg>button.en-on{background:var(--en-y);color:#141414}
  .en-s-copas .en-cpr{flex:none}
  .en-s-copas .en-cpb{overflow:visible}
- .en-s-copas .en-vb{display:flex;width:calc(100% - 24px)}
+ .en-s-copas .en-vb{display:flex;width:calc(100% - 24px);margin:0 12px 12px}
+ .en-s-copas .en-bk2{--cg:18px}
  .en-s-copas .ea-copa .ea-grs{grid-template-columns:1fr}
+ .en-s-copas .ea-copa :is(th,td):nth-child(n+4):nth-child(-n+8){display:none}
+ .en-cpgr{padding:0 12px 12px}
 }

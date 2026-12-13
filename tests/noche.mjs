@@ -100,6 +100,15 @@ async function quieto(page, st, max = 3000) {
   const t0 = Date.now(); let calma = 0;
   while (Date.now() - t0 < max) { if (st.pend <= 0) { if (++calma >= 3) break } else calma = 0; await page.waitForTimeout(40) }
   await page.evaluate(() => Promise.race([Promise.all([document.fonts.ready, ...[...document.images].filter(i => !i.complete && i.getBoundingClientRect().width).map(i => new Promise(r => { i.addEventListener('load', r); i.addEventListener('error', r) }))]), new Promise(r => setTimeout(r, 1500))]).then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))));
+  /* las fotos de fondo (assets/ui) terminan de bajar antes de estar decodificadas: con la máquina cargada la captura salía con el
+     panel todavía vacío. Se espera a que cada una que esté a la vista se pueda pintar */
+  await page.evaluate(async () => {
+    const us = new Set(), toma = bi => { if (bi && bi !== 'none') for (const m of bi.matchAll(/url\("?([^")]+)"?\)/g)) if (/assets\/ui\//.test(m[1])) us.add(m[1]) };
+    for (const e of document.querySelectorAll('body, body *')) { const r = e.getBoundingClientRect(); if (!r.width || !r.height) continue; toma(getComputedStyle(e).backgroundImage) }
+    for (const ps of ['::before', '::after']) { toma(getComputedStyle(document.body, ps).backgroundImage); toma(getComputedStyle(document.documentElement, ps).backgroundImage) }
+    await Promise.race([Promise.all([...us].map(u => { const i = new Image(); i.src = u; return i.decode().catch(() => { }) })), new Promise(r => setTimeout(r, 2500))]);
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  });
 }
 /* la carrera de ejemplo: la de la maqueta (Argentina, River Plate) con 3 fechas de liga jugadas → «Fecha 4» */
 const crearCarrera = page => page.evaluate(async () => {
@@ -227,10 +236,12 @@ const medir = (page, opc) => page.evaluate(async opc => {
   let pegada = null;
   if (opc.vertical && abj) {
     const sc = [D.scrollingElement || DE, ...deslizables], antes = sc.map(s => s.scrollTop);
-    sc.forEach(s => { s.scrollTop = s.scrollHeight }); await cuadros(3);
+    /* instantáneo: con un deslizamiento «suave» la captura que sigue salía a mitad de camino */
+    const ir = (s, y) => { try { s.scrollTo({ top: y, behavior: 'instant' }) } catch (e) { s.scrollTop = y } };
+    sc.forEach(s => ir(s, s.scrollHeight)); await cuadros(3);
     const r = R(abj.el), t = D.elementFromPoint(r.left + r.width / 2, Math.min(H - 2, r.top + r.height / 2));
     pegada = { desliza: sc.some((s, i) => s.scrollTop > antes[i] + 1), abajo: Math.round(r.bottom), arriba: Math.round(r.top), aLaVista: seVe(abj.el) && !!t && (abj.el === t || abj.el.contains(t)) };
-    sc.forEach((s, i) => { s.scrollTop = antes[i] }); await cuadros(2);
+    sc.forEach((s, i) => ir(s, antes[i])); await cuadros(2);
   }
   return { ancho: W, alto: H, altoPagina: DE.scrollHeight, pagina: (D.querySelector('.page.active') || {}).id || '', clasesHtml: DE.className, clasesBody: B.className,
     fuera, fueraLejos, scrollX: DE.scrollWidth > W + 1, anchoPagina: DE.scrollWidth, fondos, estadio: [...new Set(estadio)], estadioCargado: cargado, borrosos: borrosos.slice(0, 6), redondos, verdes,
