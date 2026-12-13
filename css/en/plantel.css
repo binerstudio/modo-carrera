@@ -68,20 +68,20 @@ body.fx #m12Q>.w{display:grid!important;grid-template-columns:minmax(0,1fr);gap:
 body.fx #m12Q .ft em.md,body.fx #m12T .ft em.md{background:#b9cf45!important}
 
 /* botones de verdad dentro del render: nada del estilo por etiqueta de la app */
-.en-s-plantel button{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:none;min-height:0;min-width:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.en-s-plantel button.en-btn{font:800 14px/1 'Barlow Semi Condensed';text-transform:uppercase;letter-spacing:.05em;color:var(--en-w);border-radius:var(--en-r)}
-.en-s-plantel button.en-btn.en-y{color:#141414}
+:is(.en-s-plantel,.en-s-tacticas) button{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:none;min-height:0;min-width:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:is(.en-s-plantel,.en-s-tacticas) button.en-btn{font:800 14px/1 'Barlow Semi Condensed';text-transform:uppercase;letter-spacing:.05em;color:var(--en-w);border-radius:var(--en-r)}
+:is(.en-s-plantel,.en-s-tacticas) button.en-btn.en-y{color:#141414}
 .en-s-plantel .en-pbar .en-btn{height:30px;font-size:12px;text-align:left}
 /* interletra: la de la maqueta (ninguna, salvo donde cada regla la pide); afuera quedan el .1px de body, el .4px de `label` y el .02em de `body.fx .page h2` */
-.en-s-plantel{letter-spacing:normal}
+:is(.en-s-plantel,.en-s-tacticas){letter-spacing:normal}
 body.fx .en-s-plantel .en-hero h2{color:var(--en-w);letter-spacing:normal;font-family:'Barlow Semi Condensed';border:0;background:none}
 /* css/mc12-diseno.css:24 trae `button:active{transform:scale(.975)}`: le pisaba el `translate(-50%,-50%)` a la carta, que saltaba
    media carta al apretarla y el clic se perdía. La respuesta al toque va por `scale` (css/movimiento.css), no por `transform` */
-.en-s-plantel button:active{transform:none}
-.en-s-plantel .en-cards .en-card:active{transform:translate(-50%,-50%)}
+:is(.en-s-plantel,.en-s-tacticas) button:active{transform:none}
+:is(.en-s-plantel,.en-s-tacticas) .en-cards .en-card:active{transform:translate(-50%,-50%)}
 /* la página desliza: en compu la pantalla llena la ventana (menos la fila de sub-pestañas: 2 + 27 + 8) y la cancha no baja de 300 */
 @media(min-width:601px){
- .en-s-plantel{min-height:calc(var(--en-alto) - var(--en-arriba) - var(--en-abajo) - 37px)}
+ :is(.en-s-plantel,.en-s-tacticas){min-height:calc(var(--en-alto) - var(--en-arriba) - var(--en-abajo) - 37px)}
  .en-s-plantel .en-pitch{min-height:300px}
 }
 /* ventana angosta (tableta parada, ventana chica: de 601 a 900 px y no acostada; o acostada casi cuadrada, donde la composición
@@ -94,23 +94,23 @@ body.fx .en-s-plantel .en-hero h2{color:var(--en-w);letter-spacing:normal;font-f
  .en-s-plantel .en-pitch{flex:none;aspect-ratio:732/376}
 }
 /* selector de formación: el <select> de verdad va encima, invisible; se ve el rótulo de la maqueta */
-.en-s-plantel .en-sel{position:relative;cursor:pointer;color:var(--en-w);letter-spacing:normal}
-.en-s-plantel .en-sel select{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer;-webkit-appearance:none;appearance:none}
-.en-s-plantel .en-sel select option{background:#101614;color:#F5F5F0}
-.en-s-plantel .en-sel:focus-within{outline:2px solid var(--en-y);outline-offset:1px}
+:is(.en-s-plantel,.en-s-tacticas) .en-sel{position:relative;cursor:pointer;color:var(--en-w);letter-spacing:normal}
+:is(.en-s-plantel,.en-s-tacticas) .en-sel select{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer;-webkit-appearance:none;appearance:none}
+:is(.en-s-plantel,.en-s-tacticas) .en-sel select option{background:#101614;color:#F5F5F0}
+:is(.en-s-plantel,.en-s-tacticas) .en-sel:focus-within{outline:2px solid var(--en-y);outline-offset:1px}
 /* cartas: son botones (clic = elegir, doble clic = cambiar) */
-.en-s-plantel .en-card{display:block;padding:0;color:var(--en-w);text-align:center}
-.en-s-plantel .en-card>span{display:block}
-.en-s-plantel .en-card .en-nm{text-overflow:ellipsis}
+:is(.en-s-plantel,.en-s-tacticas) .en-card{display:block;padding:0;color:var(--en-w);text-align:center}
+:is(.en-s-plantel,.en-s-tacticas) .en-card>span{display:block}
+:is(.en-s-plantel,.en-s-tacticas) .en-card .en-nm{text-overflow:ellipsis}
 /* apellidos de 10 letras o más: sin interletra, sin margen a los costados y un punto menos (mismo alto de renglón), así entran
    hasta los de 12 (Bellingham, Lewandowski, Mac Allister); los más largos siguen con «…» */
-.en-s-plantel .en-card.en-nl .en-nm{font-size:9.5px;line-height:10.5px;letter-spacing:0;padding-left:0;padding-right:0}
-.en-s-plantel .en-card .en-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;background:#141a18}
-.en-s-plantel .en-card.en-fmd .en-fb{background:linear-gradient(90deg,#b9cf45 var(--v,80%),rgb(var(--en-v) / .14) var(--v,80%))}
-.en-s-plantel .en-card.en-flo .en-fb{background:linear-gradient(90deg,var(--en-red) var(--v,80%),rgb(var(--en-v) / .14) var(--v,80%))}
-.en-s-plantel .en-card .en-les{background:var(--en-red);color:#fff;font-size:12px}
-.en-s-plantel .en-card .en-sus{background:var(--en-red);width:9px}
-.en-s-plantel .en-card:focus-visible{outline:2px solid var(--en-w);outline-offset:1px}
+:is(.en-s-plantel,.en-s-tacticas) .en-card.en-nl .en-nm{font-size:9.5px;line-height:10.5px;letter-spacing:0;padding-left:0;padding-right:0}
+:is(.en-s-plantel,.en-s-tacticas) .en-card .en-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;background:#141a18}
+:is(.en-s-plantel,.en-s-tacticas) .en-card.en-fmd .en-fb{background:linear-gradient(90deg,#b9cf45 var(--v,80%),rgb(var(--en-v) / .14) var(--v,80%))}
+:is(.en-s-plantel,.en-s-tacticas) .en-card.en-flo .en-fb{background:linear-gradient(90deg,var(--en-red) var(--v,80%),rgb(var(--en-v) / .14) var(--v,80%))}
+:is(.en-s-plantel,.en-s-tacticas) .en-card .en-les{background:var(--en-red);color:#fff;font-size:12px}
+:is(.en-s-plantel,.en-s-tacticas) .en-card .en-sus{background:var(--en-red);width:9px}
+:is(.en-s-plantel,.en-s-tacticas) .en-card:focus-visible{outline:2px solid var(--en-w);outline-offset:1px}
 /* tira: suplentes o reservas; se desliza hacia los costados si no entran */
 .en-s-plantel .en-subh{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .en-s-plantel .en-lk{display:inline-flex;align-items:center;gap:3px;margin:-9px -4px -9px 0;padding:9px 4px;border:0;background:none;font:700 11px/1 'Barlow Semi Condensed';letter-spacing:.1em;text-transform:uppercase;color:var(--en-t6);white-space:nowrap}
@@ -149,7 +149,7 @@ body.fx .en-s-plantel .en-hero h2{color:var(--en-w);letter-spacing:normal;font-f
  .en-s-plantel .en-fix{display:grid;place-items:center;position:absolute;left:6px;top:0;z-index:2;width:36px;height:26px;border:0;background:none;color:var(--en-t6);font:400 15px/1 'Barlow Semi Condensed'}
  .en-s-plantel .en-fiv{position:fixed;inset:0;z-index:59;border:0;border-radius:0;background:rgba(0,0,0,.55)}
  body.fx-hoja .en-s-plantel .en-fiv{display:block}
- .en-s-plantel .en-card.en-nl .en-nm{font-size:8.5px;line-height:9.5px}
+ :is(.en-s-plantel,.en-s-tacticas) .en-card.en-nl .en-nm{font-size:8.5px;line-height:9.5px}
  .en-s-plantel .en-fi .en-hero{min-height:128px}
  .en-s-plantel .en-fi .en-acts{margin-top:6px}
  .en-s-plantel .en-fi .en-acts .en-btn{height:40px}
@@ -159,4 +159,45 @@ body.fx .en-s-plantel .en-hero h2{color:var(--en-w);letter-spacing:normal;font-f
  html.mc-mov body:not(.fx-hoja) .en-s-plantel .en-pl .en-fi{transition:transform 300ms var(--ease-drawer),visibility 0s linear 300ms!important}
  html.mc-mov body.fx-hoja .en-s-plantel .en-pl .en-fi{transition:transform var(--t-sheet) var(--ease-drawer),visibility 0s}
  html.mc-mov body.fx-hoja .en-s-plantel .en-fiv{animation:en-velo 200ms ease}
+}
+
+/* ===== TÁCTICAS (#enTa.en-s-tacticas; lo dibuja js/fifa/plantel.js) · ajustes al juego =====
+   Misma cancha y mismas cartas que el equipo titular (las reglas compartidas de arriba van con :is(.en-s-plantel,.en-s-tacticas)).
+   Acá: el #m12T oculto, los controles de verdad (botones, deslizadores, el selector) con el aspecto de la maqueta y la mentalidad
+   en 5 opciones (las que tiene el juego). */
+body.fx #tactics.en-ta>#m12T:not(#_#_){display:none!important}
+.en-s-tacticas .en-pbar{min-height:52px}
+@media(max-width:600px){.en-s-tacticas .en-pbar{min-height:50px}}
+/* plan de juego: en compu ocupa el alto de la columna y los botones quedan abajo (margin-top:auto de .en-acts2) */
+.en-s-tacticas .en-tac>.en-sh{flex:none}
+.en-s-tacticas .en-car button{width:28px;height:28px;flex:none;border:1px solid rgb(var(--en-v) / .18);border-radius:2px;display:grid;place-items:center;background:none}
+.en-s-tacticas .en-car button .en-i{width:14px;height:14px}
+/* segmentado de mentalidad: botones con el aspecto de .en-sg a; 5 opciones en el ancho de las 3 de la maqueta (un punto menos;
+   en el celular «Muy defensiva» / «Muy ofensiva» parten en dos renglones dentro del mismo alto) */
+.en-s-tacticas .en-sg>button{flex:1 1 0;min-width:0;min-height:27px;display:grid;place-items:center;text-align:center;padding:0 3px;font:700 12px/12px 'Barlow Semi Condensed';color:var(--en-tx2);border:0;border-radius:2px;background:none;overflow-wrap:break-word}
+.en-s-tacticas .en-sg>button.en-on{background:var(--en-y);color:#141414}
+/* deslizadores: el <input type=range> de verdad va encima de la barra, invisible (su perilla mide lo que la de la maqueta) */
+.en-s-tacticas .en-sl i{cursor:pointer}
+.en-s-tacticas .en-sl input{position:absolute;left:-7px;right:-7px;top:-12px;bottom:-12px;width:calc(100% + 14px);height:auto;margin:0;padding:0;opacity:0;cursor:pointer;-webkit-appearance:none;appearance:none;background:none;touch-action:pan-y}
+.en-s-tacticas .en-sl input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:14px;height:28px}
+.en-s-tacticas .en-sl input::-moz-range-thumb{width:14px;height:28px;border:0}
+.en-s-tacticas .en-sl:focus-within i u::after{box-shadow:0 0 0 3px rgba(242,194,48,.55),0 2px 6px rgba(0,0,0,.5)}
+.en-s-tacticas .en-sl b{font-variant-numeric:tabular-nums}
+/* instrucciones: botones con el aspecto de .en-chips span */
+.en-s-tacticas .en-chips button{font:700 12px/1 'Barlow Semi Condensed';padding:6px 9px;border:0;border-radius:2px;background:var(--en-pan2);color:var(--en-t4)}
+.en-s-tacticas .en-chips button.en-on{background:rgba(242,194,48,.18);color:var(--en-yx);box-shadow:inset 0 0 0 1px rgba(242,194,48,.5)}
+.en-s-tacticas .en-acts2{grid-template-columns:1fr 1fr}
+/* ventana angosta (las mismas condiciones que el equipo titular): el plan de juego no entra al costado; va debajo, a todo el ancho */
+@media(min-width:601px) and (max-width:900px) and (min-height:620px),(min-width:601px) and (max-height:619.98px) and (max-aspect-ratio:7/5){
+ .en-s-tacticas .en-pl{display:flex;flex-direction:column}
+ .en-s-tacticas .en-pl>*,.en-s-tacticas .en-plL>*{flex-shrink:0}
+ .en-s-tacticas .en-plL{flex:none}
+ .en-s-tacticas .en-pitch{flex:none;aspect-ratio:732/482}
+ .en-s-tacticas .en-acts2{margin-top:8px}
+}
+@media(max-width:600px){
+ .en-s-tacticas{min-height:0}
+ /* «Alinear mejor once» entra en un renglón también en 375 px */
+ .en-s-tacticas .en-acts2 .en-btn{padding:0 8px;white-space:nowrap}
+ .en-s-tacticas .en-acts2 button.en-btn:not(.en-y){font-size:13px;letter-spacing:.02em}
 }

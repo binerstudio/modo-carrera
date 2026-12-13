@@ -6,16 +6,16 @@ Archivos míos: `js/fifa/partido.js`, `css/en/partido.css`, `tests/noche/{previa
 ## Avance
 - [x] 0. Lectura (BRIEF, GUIA, MOVIMIENTO, cabecera de fifa.js, notas de armazón / arnés / movimiento / central)
 - [x] 1. MAPA (abajo)
-- [ ] 2. Implementar (partido.js + css/en/partido.css después de PORTADO:FIN)
-- [ ] 3. Comparar h / v
-- [ ] 4. Tamaños reales 664 / 550 / acostado
-- [ ] 5. Lo que no se calcula → «Bloques que quedaron afuera»
-- [ ] 6. Funciones: clic real en cada control
-- [ ] 7. Movimiento (cableado)
-- [ ] 8. Fichas del arnés (bloques + revisar) sin fallas en 5 tamaños
-- [ ] 9. Modo claro
-- [ ] 10. Pruebas de comportamiento
-- [ ] 11. Cierre
+- [x] 2. Implementar (corrida 1: previa, alineaciones, menú vestido, hojas Camiseta / Estadio)
+- [x] 3. Comparar h / v (corrida 2: sondas herramientas/partido-medir*.js, partido-menu.js + partido-cmp*.py; arreglados ╳ de la banda, alto de .en-luh, barra fija 6 px alta (min-height:0 achicaba la fila), borde de la hoja del menú)
+- [x] 4. Tamaños reales: figuras con min-height 476 (alto de 844) → la previa se desliza; rótulos del dock sin cortar en 375; menú y hojas a escala en acostado (zoom + max-height / --en-z)
+- [x] 5. Lo que no se calcula (abajo)
+- [x] 6. Funciones: clics reales en las fichas (¡A JUGAR!, Cancelar, Camiseta, Estadio, ALINEACIONES/PREVIA, Plan de juego, Ajustes, Volver; menú: 3 opciones, casilla, deslizador, Cancelar). Todos OK en 5 tamaños
+- [x] 7. Movimiento: momento('previa'), marcador de .en-ptabs, barras de Comparación, cambio previa↔alineaciones (ya estaba); probado con --mov sin errores
+- [x] 8. Fichas reescritas (previa, alineaciones, menú) con clics reales; 5 tamaños: solo fallaba escudo en acostado (zoom) → arreglado en la ficha
+- [x] 9. Modo claro: cap/partido-claro-h.png, -v.png: queda «de noche» (fondo de foto), legible
+- [x] 10. Pruebas de comportamiento: v3juego OK (25 s), zona-torneo OK (botones 279 vivos, 0 muertos, desbordes 0), partido-igual OK
+- [x] 11. Cierre (arnés: previa, alineaciones, menú OK en h, v, 664, 550, acostado)
 
 ## 1. MAPA
 
@@ -71,15 +71,21 @@ Archivos míos: `js/fifa/partido.js`, `css/en/partido.css`, `tests/noche/{previa
 - hojas de Camiseta y Estadio: B (son de partido.js): mismas funciones, con componentes de la guía.
 
 ## Bloques que quedaron afuera
-(se completa al cerrar)
+- previa (h y v), bloque central, renglón «Estadio Monumental · **21:00**»: la HORA del partido no existe en el juego. Busqué `21:00|20:00|19:00|\bhora\b|kickoff|horario` en js/ (solo js/cuenta/cuenta.js:15-18 (sesión), js/motor/motor-v3.js:5 (comentario) y js/online/ligas.js:162 (horario de las ligas online): nada del partido de la carrera; el calendario solo guarda la fecha: js/core/07-mc7-match.js, js/mc12-diseno.js:637-676). Va solo el estadio.
+- previa: el NOMBRE del estadio solo existe en las divisiones de ascenso (`MC_DIVR.club.get(club).estadio`, js/divisiones/registro.js:36). En primera va «Estadio de <local>» (la forma que ya usa js/competiciones/torneo-zona.js:377); con cancha neutral, «Cancha neutral».
+- (ningún otro bloque afuera: Comparación sale de `match.grlO/grlR` + `MCMotor.fuerzas` (js/motor/motor-v2.js:74-80) llamado sobre copias de own/riv; clima / césped / árbitro / química del evento «PREVIA» (js/motor/conexion.js:40-42).)
 
 ## Pedidos a la base
-(se completa al cerrar)
+- Ninguno obligatorio. Para la ventana / hoja en celular acostado la base no escala `#sheet`: lo resolví en mi hoja solo para el menú del partido y las hojas de la previa (`:has(>.vp,>.en-hj)`). Si la base quiere lo mismo para toda ventana en acostado, es la misma regla en css/fifa.css.
 
 ## Decisiones
-(se completa al cerrar; por ahora:)
-- **Flujo**: mientras se ve la previa, el resto de `#match` (la página vieja `#m12M`) queda oculto; ¡A JUGAR! abre el menú ENCIMA de la previa y «Cancelar» vuelve a la previa (como la maqueta: diseno/movimiento.js:32 y :147). La previa se va sola cuando `match.phase !== 'pre'`.
-- **Comparación** (alineaciones-v): pendiente de decidir entre `MCMotor.fuerzas` (4 filas) o solo MEDIA.
+- **Flujo**: mientras se ve la previa, el resto de `#match` (la página vieja `#m12M`) queda oculto (`body.fx-previa #match>:not(#fxPrev){display:none}`); ¡A JUGAR! abre el menú ENCIMA de la previa y «Cancelar» vuelve a la previa. La previa se va sola cuando `match.phase !== 'pre'`. Los controles de la 13.0 de `#m12M` en fase previa (COMENZAR, x1/x2/x4, pestañas, HACER CAMBIOS, CAMBIAR TÁCTICA) siguen alcanzables por otro camino: COMENZAR = ¡A JUGAR! → Jugar; táctica / cambios = Plan de juego (go('tactics')); el resto existe durante el partido.
+- **Comparación** (alineaciones-v): 4 filas (MEDIA con grlO/grlR; ATAQUE, MEDIOCAMPO, DEFENSA con MCMotor.fuerzas sobre copias: no escribe nada en el partido).
+- **Menú**: enfoque A sobre el DOM de js/partido2d/ver-partido.js (lo tocan 5 pruebas). Los textos de las opciones y las 8 casillas son los del juego (la maqueta tiene 4 casillas y textos más cortos) → la ventana sale más alta (412 px contra 387 en h). Las dos ayudas (.vp-ext) se ven siempre como en la maqueta, pero solo responden en la opción elegida.
+- Barra fija del celular (`.en-dock`): `min-height:auto` en los botones (el reseteo con min-height:0 achicaba la fila de la grilla y subía todo 6 px respecto de la maqueta).
+- Figura del celular: alto mínimo 476 px (el que tiene con 844): en 664 / 550 la previa se desliza en vez de achicar las figuras.
 
 ## Pendientes
-(se completa al cerrar)
+- La pantalla «final» (otra corrida).
+- review-animations sobre la previa (etapa de movimiento).
+- Modo claro: la previa queda «de noche» (foto); no se diseñó una variante clara.

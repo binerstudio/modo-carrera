@@ -194,7 +194,7 @@ body.fx main #fxPrev{margin:0}
 :is(#fxPrev,.en-hj) button:focus-visible{outline:2px solid var(--en-y);outline-offset:2px}
 
 /* banda: la ╳ siempre al medio, aunque los nombres midan distinto */
-#fxPrev .en-band{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);margin-left:calc(-1 * var(--en-px));margin-right:calc(-1 * var(--en-px));padding:0 12px}
+#fxPrev .en-band{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:minmax(0,1fr);margin-left:calc(-1 * var(--en-px));margin-right:calc(-1 * var(--en-px));padding:0 12px}
 .en-band b{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .en-band b:first-child{text-align:right}
 /* pestañas chicas */
@@ -217,7 +217,7 @@ body.fx main #fxPrev{margin:0}
 /* alineaciones: nombres largos en una línea */
 .en-lus{max-width:100%;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .en-luh>div{min-width:0}
-.en-luh b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.en-luh b{display:block;line-height:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .en-lur span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .en-inf4 .en-kpi b{text-transform:capitalize;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* 5 botones redondos */
@@ -242,10 +242,12 @@ body.fx main #fxPrev{margin:0}
  .en-pvc{flex:1 0 auto}
  .en-pvc>*{flex-shrink:0}
  .en-fig .en-im{background-image:url(../../assets/ui/jugador-brazos-v-m.webp)}
+ /* las figuras conservan el alto que tienen con 844 de alto: en un celular más bajo la previa se desliza */
+ .en-s-previa .en-figs{min-height:476px}
  .en-mid .en-cr img{width:84px!important;height:84px!important}
  .en-luh img{width:26px!important;height:26px!important}
  .en-dock{display:grid;position:fixed;left:0;right:0;bottom:0;z-index:38;height:calc(84px + env(safe-area-inset-bottom,0px));padding:0 4px env(safe-area-inset-bottom,0px);grid-template-columns:1fr 1fr 100px 1fr 1fr;align-items:center;background:rgb(var(--en-kb) / .95);border-top:1px solid var(--en-line)}
- .en-dock button{display:flex;flex-direction:column;align-items:center;gap:7px;font:700 10px/1 'Barlow Semi Condensed';letter-spacing:.03em;text-transform:uppercase;color:#C3CAC6;text-align:center}
+ .en-dock button{min-height:auto;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:7px;font:700 10px/1 'Barlow Semi Condensed';letter-spacing:.03em;text-transform:uppercase;color:#C3CAC6;text-align:center}
  .en-dock button span{display:contents}
  .en-dock button .en-i{width:22px;height:22px}
  #fxPrev .en-dock button.en-go,#fxPrev .en-dock button.en-go:active{color:var(--en-y);font-size:12px;font-weight:800;transform:translateY(-20px)}
@@ -269,7 +271,7 @@ html.en-acostado body:has(#mcPartBarra) #fxPrev{margin-top:calc(40px / var(--en-
    #vpJugar. Las dos ayudas (.vp-ext) se ven siempre, como en la maqueta, pero solo se tocan en la opción elegida: un toque
    en una opción sin elegir la elige (así el centro de la tarjeta siempre elige, que es donde tocan las pruebas).
    ===================================================================================================================== */
-body.fx .modal .sheet.en-hoja:has(>.vp,>.en-hj){padding:0!important}
+body.fx .modal .sheet.en-hoja:has(>.vp,>.en-hj){padding:0!important;border-top:1px solid rgba(255,255,255,.09)!important}
 #sheet .vp,.en-hj{font-family:'Barlow Semi Condensed','Arial Narrow',sans-serif;color:var(--en-w);letter-spacing:0}
 #sheet .vp *{box-sizing:border-box;letter-spacing:0}
 #sheet .vp h2,.en-hj h3{margin:0;padding:20px 20px 14px;font:800 24px/1 'Barlow Semi Condensed';text-transform:uppercase;letter-spacing:0;color:var(--en-w)}
@@ -321,3 +323,6 @@ body.fx .modal .sheet.en-hoja:has(>.vp,>.en-hj){padding:0!important}
  .en-hoja:has(>.vp,>.en-hj)>.en-grab{margin:8px auto -6px}
  #sheet .vp-bt,.en-hj .en-acts2{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 }
+/* celular acostado: el menú del partido y las hojas de la previa también van a escala, como la composición horizontal */
+html.en-acostado body.fx .modal .sheet.en-hoja:has(>.vp,>.en-hj){zoom:var(--en-z);max-height:calc((100vh - 40px) / var(--en-z))}
+@supports (height:100dvh){html.en-acostado body.fx .modal .sheet.en-hoja:has(>.vp,>.en-hj){max-height:calc((100dvh - 40px) / var(--en-z))}}

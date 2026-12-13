@@ -13,7 +13,14 @@
    Lo que la objetivo muestra y el juego no calcula no se dibuja: capitán, Regate, últimos 5 partidos del jugador.
    Se carga después de js/fifa/fifa.js y se cuelga de window.FXP: FXP.plantel() (la llama FX.revisar() después de cada go()
    y cada vez que el juego redibuja algo dentro de main: por eso cada parte se repinta solo si su HTML cambió).
-   TÁCTICAS — todavía sin render propio acá: sigue la pantalla de la 12.x (#m12T) con el estilo de css/en/plantel.css. */
+   TÁCTICAS — diseno/objetivo/tacticas-h.jpg y tacticas-v.jpg (maqueta: S.tacticas en diseno/pantallas2.js).
+   Render nuevo (#enTa, hijo directo de #tactics) con la misma cancha y las mismas cartas del equipo titular:
+     barra con el selector de formación · cancha (clic en una carta = selectSpot: elegir / intercambiar) · plan de juego (cabecera
+     con la foto `tacticas`, estilo con flechas, mentalidad, 4 deslizadores, instrucciones, Alinear mejor once y Guardar táctica).
+   El #m12T de la 12.x queda vivo y oculto (las pruebas leen sus camisetas, #m12T .tk svg): de él se leen las formaciones, el estilo
+   con su descripción, las 5 mentalidades, los deslizadores y las instrucciones con su estado. Cada control llama a lo que ya
+   existía: setFormation, selectSpot, MC12.tStyle, xSlide + MC12.tac, MC12.tIns, autoLineup + MC12.tac y xApply.
+   No se dibuja (el juego no lo tiene): «Con balón / Sin balón», el capitán y «Restablecer». */
 (function () {
 'use strict';
 const $ = id => document.getElementById(id);
@@ -54,9 +61,9 @@ function lugares(co, v) {
 }
 
 /* la carta de la maqueta; `en-nl` = apellido de 10 letras o más (va un punto más chico para que entre) */
-function carta(p, i, lab, r, estilo, doble) {
+function carta(p, i, lab, r, estilo, doble, clic) {
   const fit = Math.max(0, Math.min(100, +p.fitness || 0)), u = F().cara(p.name), nom = String(m12('short', p.name, p.name));
-  return `<button type="button" class="en-card${fit < 60 ? ' en-flo' : fit < 80 ? ' en-fmd' : ''}${nom.length >= 10 ? ' en-nl' : ''}" data-i="${i}" style="${estilo || ''}--v:${fit}%" onclick="MC12.q2Sel(${i})"${doble ? ` ondblclick="mcPlayerMenu(${i})"` : ''} title="${esc(m12('nm', p.name, p.name))}">`
+  return `<button type="button" class="en-card${fit < 60 ? ' en-flo' : fit < 80 ? ' en-fmd' : ''}${nom.length >= 10 ? ' en-nl' : ''}" data-i="${i}" style="${estilo || ''}--v:${fit}%" onclick="${clic || `MC12.q2Sel(${i})`}"${doble ? ` ondblclick="mcPlayerMenu(${i})"` : ''} title="${esc(m12('nm', p.name, p.name))}">`
     + `<span class="en-f">${u ? `<img src="${esc(u)}" alt="">` : ''}<span class="en-ov">${esc(r)}</span><span class="en-po">${esc(lab)}</span>${p.injury ? '<span class="en-cap en-les" title="Lesionado">+</span>' : p.suspended ? '<span class="en-cap en-sus" title="Suspendido"></span>' : ''}</span>`
     + `<span class="en-nm">${esc(nom)}</span><span class="en-fb"></span></button>`;
 }
@@ -115,12 +122,56 @@ function plantel() {
   R.querySelectorAll('.en-card[data-i]').forEach(b => { const on = +b.dataset.i === sel; if (b.classList.contains('en-on') !== on) b.classList.toggle('en-on', on) });
   const fi = q('.en-fi'); if (pinta(fi, ficha(c, sel, rol(sel), med(sel))) && window.MCMov) try { MCMov.barras(fi) } catch (e) { }
 }
+/* ===== TÁCTICAS ===== */
+const may = t => { t = String(t || '').trim().toLowerCase(); return t.charAt(0).toUpperCase() + t.slice(1) };   /* «Presión Alta» → «Presión alta» (como la maqueta) */
+const ROT = { depth: 'Línea defensiva' };   /* «Líneas» de la 12.x mueve la línea defensiva (xSlide: career.line) */
+function tacticas() {
+  const sec = $('tactics'), c = CAR(); if (!sec || !c || !sec.classList.contains('active')) return;
+  const T = $('m12T'); if (!T || !T.querySelector('.tk')) return;
+  let R = $('enTa');
+  if (!R) {
+    R = document.createElement('div'); R.id = 'enTa'; R.className = 'en-r en-main en-s-tacticas'; R.setAttribute('data-tema', 'fijo');
+    R.innerHTML = `<div class="en-pl"><div class="en-plL"><div class="en-p en-pbar"></div>
+ <div class="en-pitch"><div class="en-grass"><i class="en-mid"></i><i class="en-cir"></i><i class="en-b1"></i><i class="en-b2"></i><i class="en-b3"></i><i class="en-b4"></i></div><div class="en-cards"></div></div></div>
+ <div class="en-p en-tac"></div></div>`;
+    sec.insertBefore(R, T.nextSibling);
+  }
+  if (!sec.classList.contains('en-ta')) sec.classList.add('en-ta');
+  const v = vert(), I = F().I, q = s => R.querySelector(s), k = colorClub(c.club); if (R.__k !== k) { R.__k = k; if (k) R.style.setProperty('--k', k); else R.style.removeProperty('--k') }
+  const P = c.players || [], co = seguro(() => positions(c.formation || '4-3-3'), []), G = seguro(() => slotGroups(c.formation), []);
+  const tx = (s, d) => { const e = T.querySelector(s); return e ? e.textContent.trim() : d };
+  /* barra: el selector de formación de la 12.x */
+  const ops = [...T.querySelectorAll('.pn.xi .fs select option')], act = ops.find(o => o.selected) || ops[0];
+  pinta(q('.en-pbar'), `<label class="en-sel"><span>${esc(act ? act.textContent : (c.formation || '') + ' ' + (c.style || ''))}</span>${I('chev')}<select aria-label="Formación" onchange="setFormation(this.value)">${ops.map(o => `<option value="${esc(o.value)}"${o === act ? ' selected' : ''}>${esc(o.textContent)}</option>`).join('')}</select></label>`);
+  /* cancha: los 11 titulares; clic = selectSpot (elegir y, con el segundo, intercambiar) */
+  const sel = seguro(() => selectedSpot, null), lg = lugares(P.slice(0, 11).map((p, i) => co[i] || [50, 50]), v);
+  pinta(q('.en-cards'), P.slice(0, 11).map((p, i) => carta(p, i, seguro(() => slotLabel(i), p.pos), seguro(() => effRating(p, G[i]), p.rating), `left:${lg[i][0].toFixed(1)}%;top:${lg[i][1].toFixed(1)}%;`, false, `selectSpot(${i})`)).join(''));
+  R.querySelectorAll('.en-cards .en-card[data-i]').forEach(b => { const on = +b.dataset.i === sel; if (b.classList.contains('en-on') !== on) b.classList.toggle('en-on', on) });
+  /* plan de juego: todo lo que el #m12T ya calcula */
+  const est = tx('.pn.es .sc b', c.style || ''), des = tx('.pn.es .sc p', '');
+  const men = [...T.querySelectorAll('.pn.aj .mt select option')];
+  const sl = [...T.querySelectorAll('.pn.aj .sl')].map(d => { const n = d.querySelector('input'), m = /xSlide\('(\w+)'/.exec(n && n.getAttribute('onchange') || ''); return m && [m[1], ROT[m[1]] || ((d.querySelector('span') || {}).textContent || m[1]).trim(), Math.max(0, Math.min(100, +n.value || 0))] }).filter(Boolean);
+  const ins = [...T.querySelectorAll('.pn.ins .ig button')].map(b => [may(b.textContent), b.getAttribute('onclick') || '', b.classList.contains('on')]);
+  pinta(q('.en-tac'), `${F().cab('tacticas', 'Plan de juego', [c.formation, c.style].filter(Boolean).join(' · '))}
+ <div class="en-car"><button type="button" aria-label="Estilo anterior" onclick="MC12.tStyle(-1)">${I('back')}</button><div><b>${esc(est)}</b><small>${esc(des)}</small></div><button type="button" aria-label="Estilo siguiente" onclick="MC12.tStyle(1)" style="transform:scaleX(-1)">${I('back')}</button></div>
+ <div class="en-blk"><div class="en-kick">Mentalidad</div><div class="en-sg en-men" role="radiogroup" aria-label="Mentalidad">${men.map(o => `<button type="button" role="radio" aria-checked="false" data-v="${+o.value}" onclick="xSlide('mentality',${+o.value});MC12.tac()">${esc(o.textContent)}</button>`).join('')}</div></div>
+ <div class="en-blk"><div class="en-kick">Ajustes tácticos</div>${sl.map(([k, n, x]) => `<div class="en-sl"><span>${esc(n)}</span><i><u style="--v:${x}%"></u><input type="range" min="0" max="100" value="${x}" aria-label="${esc(n)}" oninput="this.previousElementSibling.style.setProperty('--v',this.value+'%');this.parentNode.nextElementSibling.textContent=this.value" onchange="xSlide('${k}',this.value);MC12.tac()"></i><b>${x}</b></div>`).join('')}</div>
+ <div class="en-blk"><div class="en-kick">Instrucciones</div><div class="en-chips">${ins.map(([n, a, on]) => `<button type="button" aria-pressed="${on}"${on ? ' class="en-on"' : ''} onclick="${esc(a)}">${esc(n)}</button>`).join('')}</div></div>
+ <div class="en-acts2"><button type="button" class="en-btn" onclick="autoLineup();MC12.tac()">Alinear mejor once</button><button type="button" class="en-btn en-y" onclick="xApply()">Guardar táctica</button></div>`);
+  /* la mentalidad elegida se marca en el lugar (sin repintar el plan): así el marcador amarillo se desliza hasta la nueva */
+  const mo = men.find(o => o.selected), sg = q('.en-sg');
+  sg.querySelectorAll('button[data-v]').forEach(b => { const on = !!mo && b.dataset.v === String(+mo.value); if (b.classList.contains('en-on') !== on) { b.classList.toggle('en-on', on); b.setAttribute('aria-checked', on) } });
+  if (window.MCMov) try { MCMov.marcador(sg) } catch (e) { }
+}
+
 /* en el celular, tocar una carta sube la ficha como hoja */
 if (window.MC12 && MC12.q2Sel && !MC12.q2Sel.__fx) { const o = MC12.q2Sel; MC12.q2Sel = function () { const r = o.apply(this, arguments); try { if (vert()) document.body.classList.add('fx-hoja') } catch (e) { } return r }; MC12.q2Sel.__fx = 1 }
 /* la cancha cambia de proporción entre parado y acostado / compu: al cruzar el corte se recolocan las cartas */
 try { window.matchMedia('(max-width:600px)').addEventListener('change', () => { cerrarFicha(); try { plantel() } catch (e) { } }) } catch (e) { }
 
 const FXP = window.FXP = window.FXP || {};
-FXP.plantel = plantel; FXP.cerrarFicha = cerrarFicha;
-try { plantel() } catch (e) { }
+/* FX.revisar() llama solo a FXP.plantel: de acá salen las dos pantallas del área */
+const area = () => { plantel(); try { tacticas() } catch (e) { console.warn('FX tacticas', e) } };
+FXP.plantel = area; FXP.tacticas = tacticas; FXP.cerrarFicha = cerrarFicha;
+try { area() } catch (e) { }
 })();

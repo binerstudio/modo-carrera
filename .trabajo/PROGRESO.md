@@ -14,8 +14,8 @@ pocas llamadas: al terminar cada agente → commit WIP + lanzar el siguiente; la
    - [x] central (revisada por el orquestador; en vertical se sacó la franja «Para seguir de cerca»: GUIA §2)
    - [x] plantel (revisada por el orquestador: coincide en h y v)
    - [ ] tacticas (área plantel) — lanzado 13-dic 12:10 (opus)
-   - [ ] previa + alineaciones + menu (área partido) — cortado el 9-dic con poco avance (notas/partido.md); relanzado 13-dic 12:10 (opus)
-   - [ ] final (área partido) — después del anterior
+   - [x] previa + alineaciones + menu (área partido) — hechas (opus) y revisadas por el orquestador el 13-dic: coinciden en h y v
+   - [ ] final (área partido) — lanzado 13-dic ~12:35 (opus)
    - [ ] inicio + jugar — cortado el 9-dic en el mapa (notas/inicio.md); relanzado 13-dic 12:10 (opus)
    - [ ] fichajes · [ ] negociacion
    - [ ] temporada · [ ] copas
@@ -68,3 +68,13 @@ temporada:temporada → temporada:copas · oficina:finanzas · noticias · nueva
 Al terminar cada agente: commit WIP `[skip ci]` + push, lanzar el siguiente de la cola, y anotar acá. La revisión visual (Read de
 tests/out/noche/comparar-<pantalla>-h|v.jpg tras `node tests/noche.mjs URL --solo=<p> --tam=h,v --sin-resto`) se hace por tandas;
 los arreglos se piden al mismo agente con SendMessage (conserva su contexto).
+
+- Previa · afuera: la hora del partido («· 21:00»): el juego no tiene hora. Nombre del estadio: solo existe en divisiones de ascenso
+  (`MC_DIVR`); en primera va «Estadio de <local>» (forma que ya usa torneo-zona.js:377).
+- Alineaciones v · Comparación: MEDIA de `match.grlO/grlR`; ataque / mediocampo / defensa de `MCMotor.fuerzas` (función existente,
+  sobre copias); clima / césped / árbitro / química de `match.v2` (motor-v2.js:42-52). Todo dato real.
+- Menú: se re-estiliza el DOM de js/partido2d/ver-partido.js (lo tocan 5 pruebas); textos y 8 casillas reales → la ventana sale más alta.
+- Previa: mientras se ve, `#m12M` queda oculto; ¡A JUGAR! abre el menú encima; Cancelar vuelve a la previa.
+- Pedido a la base (partido): en acostado la base no escala `#sheet`; el partido lo resolvió para su menú y sus hojas
+  (`.sheet.en-hoja:has(>.vp,>.en-hj)`). Ver en la fase 3 si se generaliza.
+- OJO: `node tests/v3juego.mjs` reescribe tests/out/v3-juego-partido.png y tests/out/v3juego.json (están en git): restaurarlos antes de cada commit.

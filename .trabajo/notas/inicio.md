@@ -7,7 +7,8 @@ Capturas de trabajo: SCRATCH/cap/inicio-*.png · sondas: SCRATCH/herramientas/in
 - [x] 0. Leídos BRIEF, GUIA, MOVIMIENTO, cabecera de fifa.js, encargo, mapa/pruebas.md (anexo Inicio y §8), notas de la base (arnes, armazon) y de central.
       git status limpio al empezar: no había trabajo previo de esta área (corrida 1). La corrida 1 se cortó por contexto en medio del paso 1 (sin tocar el repo).
 - [x] 1. MAPA (abajo)
-- [ ] 2. Implementación
+- [x] 0b. (corrida 2) releídos BRIEF/GUIA/MOVIMIENTO/encargo, maqueta S.inicio/S.jugar, portado (css/fifa.css 82-354: en-g23, en-vgrid, en-hero1, en-prox, en-g22, en-sq, en-j1, en-lgs, en-lg, en-strip, en-jh, en-jcl, en-j2, en-lb2), pruebas rediseno A/D, etapa-b 1, escritorio 56-87. Peso ANTES: 5355.4 KB (peso.mjs).
+- [ ] 2. Implementación (corrida 2 escribiendo js/inicio/inicio.js build())
 - [ ] 3. Comparación h / v
 - [ ] 4. Tamaños reales (664, 550, acostado)
 - [ ] 5. Lo que no se calcula

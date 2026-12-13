@@ -403,49 +403,112 @@ html.mc-claro :is(.en-noche,.en-tile,.en-sh,.en-hero1,.en-prox,.en-sq,.en-seg,.e
 .fx-stars{color:var(--fx-y);letter-spacing:1px;font-size:13px}
 .fx-stars .o{color:var(--fx-tx3)}
 
-/* ---------- INICIO ---------- */
-#miH .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(150px,calc((var(--en-alto) - var(--en-arriba) - var(--en-abajo) - 2 * var(--en-gap)) / 3));gap:var(--fx-gap)}
-#miH .grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
-#miH .fx-tile{height:100%;min-height:0;border-radius:var(--fx-r);display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;text-align:left!important;gap:0!important;padding:16px 18px!important}
-#miH .fx-tile h1,#miH .fx-tile h2{margin:0;font:700 clamp(22px,2.4vw,32px)/1 var(--fx-f);text-transform:uppercase;letter-spacing:.005em;color:var(--fx-w)}
-#miH .fx-tile p{margin:8px 0 0;font:500 14px/1.3 var(--fx-f);color:var(--fx-tx2)}
-#miH .fx-tile.hero{cursor:default}
-#miH .bts{display:flex;gap:8px;margin-top:auto;padding-top:14px;max-width:none;grid-template-columns:none}
-#miH .bts button{height:38px;padding:0 16px;border-radius:var(--fx-r);font:700 14px/1 var(--fx-f);text-transform:uppercase;letter-spacing:.03em;display:flex;align-items:center;gap:7px;cursor:pointer}
-#miH .bts svg{width:17px;height:17px}
-#miH .bts .b1{background:rgba(245,245,240,.08);border:1px solid var(--fx-line2);color:var(--fx-w)}
-#miH .bts .b2{background:var(--fx-y);border:1px solid var(--fx-y);color:var(--fx-yt)}
-#miH .cont{display:inline-flex;align-self:center;margin:0 0 0 6px;font:600 14px/1 var(--fx-f);color:var(--fx-w);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-#miH .vs{display:flex;align-items:center;gap:14px;margin-top:14px}
-#miH .vs .x{font:700 22px/1 var(--fx-f);color:var(--fx-tx2)}
-#miH .racha{display:flex;gap:6px;margin-top:12px;align-items:center}
-#miH .racha i{width:24px;height:24px;border-radius:var(--fx-r);display:grid;place-items:center;font:700 13px/1 var(--fx-f);font-style:normal;color:#050807}
-#miH .racha i.W{background:var(--fx-ok)}#miH .racha i.D{background:rgba(245,245,240,.6)}#miH .racha i.L{background:var(--fx-red);color:#fff}
-#miH .racha b{font:700 26px/1 var(--fx-f);margin-left:12px}
-#miH .racha small{font:500 13px/1 var(--fx-f);color:var(--fx-tx2)}
-#miH .ligas{margin:0}
-#miH .lh{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}
-#miH .lh b{font:700 19px/1 var(--fx-f);text-transform:uppercase}
-#miH .lh a{font:600 14px/1 var(--fx-f);color:var(--fx-w);cursor:pointer;text-transform:uppercase}
-#miH .lr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--fx-gap)}
-#miH .lc{height:118px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:2px;padding:12px;text-align:left;border-radius:var(--fx-r);background:var(--fx-pan);border:1px solid var(--fx-line);color:var(--fx-w);cursor:pointer;position:relative;overflow:hidden}
-#miH .lc:hover{background:var(--fx-pan-h)}
-#miH .lc .lo{position:absolute;right:10px;top:10px;width:46px;height:46px;border-radius:var(--fx-r);background:#fff;display:grid;place-items:center;overflow:hidden}
-#miH .lc .lo img{width:40px;height:40px;object-fit:contain}
-#miH .lc b{font:700 18px/1 var(--fx-f);text-transform:uppercase}
-#miH .lc small{font:500 12px/1.2 var(--fx-f);color:var(--fx-tx2)}
-#miH .tit{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;margin-top:var(--fx-gap);padding:12px 16px;border-radius:var(--fx-r);background:var(--fx-pan);border:1px solid var(--fx-line);color:var(--fx-w);cursor:pointer;text-align:left}
-#miH .tit .ic svg{width:30px;height:30px;color:var(--fx-w)}
-#miH .tit .tx{flex:1;display:flex;flex-direction:column;gap:4px}
-#miH .tit b{font:700 19px/1 var(--fx-f);text-transform:uppercase}
-#miH .tit small{font:500 13px/1.2 var(--fx-f);color:var(--fx-tx2)}
-#miH .tab2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--fx-gap)}
-#miH .tab2>.fx-tile{min-height:210px}
-#miH .opc{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--fx-gap)}
-#miH .opc .fx-tile{min-height:132px}
-#miH .md{border:1px solid var(--fx-line)}
-#miH .md.sel{border-color:var(--fx-line)}
-#miH .pronto{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:var(--fx-r);border:1px solid var(--fx-line2);font:600 12px var(--fx-f);color:var(--fx-tx2)}
+/* ---------- INICIO «Estadio de noche» (js/inicio/inicio.js) ----------
+   #miH > .w > .top (barra) + .hd2 > .fx-tabs (pestañas): armazón, sección 5. Debajo, la raíz .en-r.en-main.en-s-inicio |
+   .en-s-jugar | .en-s-ini2 (ONLINE, FEDERACIÓN, PERSONALIZAR) con el marcado de la maqueta: el portado de arriba (en-g23,
+   en-vgrid, en-hero1, en-prox, en-g22, en-sq, en-j1, en-lgs, en-lg, en-strip, en-jh, en-jcl, en-j2, en-lb2) y estos ajustes
+   al DOM real. Lo que se aprieta es <button>: se le saca el estilo de los botones heredados. */
+#miH .en-r button{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:none;text-align:left;border:0;background:none;border-radius:0;min-width:0;min-height:0;box-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#miH .en-r button:active{transform:none}
+#miH .en-r :is(button,[role=button]):focus-visible{outline:2px solid var(--en-y);outline-offset:-2px}
+#miH .en-r [role=button]{cursor:pointer}
+#miH .en-r button.en-p{background:var(--en-pan);border-top:1px solid rgb(var(--en-v) / .09);border-radius:var(--en-r);box-shadow:var(--en-sombra)}
+#miH .en-r .txt{display:block}
+/* .hero y h1 / h2 traen reglas viejas de index.html (.hero, .hero:after, .hero h1, .page h1) y de la sección 4 */
+#miH .en-r .hero::after,#miH .en-r .hero::before{display:none}
+#miH .en-r .en-tt{margin:0;max-width:none;font-style:normal;font-weight:800;letter-spacing:.01em;text-transform:uppercase;text-shadow:none;color:var(--en-w);line-height:1}
+#miH .en-r .en-tile .en-tt{font-size:30px}
+#miH .en-r .en-ts{max-width:52%}
+#miH .en-r .en-ab{margin-top:auto}
+#miH .en-r .en-stat{color:var(--en-t2)}
+#miH .en-r .en-stat .en-w,#miH .en-r .en-ts b{color:var(--en-w)}
+#miH .en-r .en-club{margin-top:10px}
+#miH .en-r .en-stat .badge-wrap{width:30px!important;height:30px!important;flex:none}
+#miH .en-r .en-stat .badge-wrap img,#miH .en-r .en-vs .badge-wrap img,#miH .en-r .en-jcl .badge-wrap img{width:100%;height:100%;object-fit:contain}
+#miH .en-r .en-vs .badge-wrap{width:58px!important;height:58px!important;flex:none;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))}
+#miH .en-r .en-tile .en-row{margin-top:auto}
+#miH .en-r .en-btn{justify-content:center;white-space:nowrap}
+#miH .en-r button.en-btn{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:var(--en-r);font:800 14px/1 'Barlow Semi Condensed';text-transform:uppercase;letter-spacing:.05em;background:rgb(var(--en-v) / .08);border:1px solid rgb(var(--en-v) / .22);color:var(--en-w)}
+#miH .en-r button.en-btn.en-y{background:var(--en-y);border-color:var(--en-y);color:#141414}
+/* «Cargar partida» con una carrera en curso: la acción de siempre, chica, al lado de los botones (la objetivo no la muestra) */
+#miH .en-r .en-lnk{align-self:center;margin-left:4px;padding:6px 2px;font:700 12px/1 'Barlow Semi Condensed';letter-spacing:.06em;text-transform:uppercase;color:var(--en-tx2);text-decoration:underline;text-underline-offset:3px}
+/* forma: los últimos 5 resultados (ganado verde, empate gris, perdido rojo) */
+#miH .en-fm{display:inline-flex;gap:4px;margin:0 2px 0 4px;vertical-align:1px}
+#miH .en-fm i{width:8px;height:8px;border-radius:50%;background:var(--en-mut)}
+#miH .en-fm i.en-G{background:var(--en-ok)}
+#miH .en-fm i.en-P{background:var(--en-red)}
+#miH .en-r .en-on-dot{display:inline-block;flex:none}
+/* el modo elegido cuando no es Modo carrera (13.0: el mosaico de ese modo pasa a ser la portada, con sus dos botones) */
+#miH .en-r .md.sel:not(.carrera) .en-row{margin-top:12px}
+#miH .en-r .md.sel:not(.carrera) .en-ab+.en-row{margin-top:12px}
+#miH .en-r .md.sel:not(.carrera) .en-ab{margin-top:auto}
+#miH .en-r .md.sel:not(.carrera) .en-ts{max-width:52%}
+#miH .en-r .md.sel:not(.carrera){box-shadow:var(--en-sombra),inset 0 0 0 1px rgba(242,194,48,.55)}
+/* fotos que esperan (debajo del pliegue en el celular): el fondo del panel mientras tanto */
+#miH .en-r .en-ph[data-en-bg]{background:none}
+/* JUGAR: rótulo de Ligas con filtros, buscador y «Ver todas» */
+#miH .en-s-jugar .en-lb2{align-items:center}
+#miH .en-s-jugar .en-lb2>a{margin-left:auto;cursor:pointer}
+#miH .en-r .en-chips{display:flex;gap:6px}
+#miH .en-r .en-chips button{font:700 12px/1 'Barlow Semi Condensed';letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;border-radius:2px;background:var(--en-pan2);color:var(--en-t4);white-space:nowrap}
+#miH .en-r .en-chips button.en-on{background:rgba(242,194,48,.18);color:var(--en-yx);box-shadow:inset 0 0 0 1px rgba(242,194,48,.5)}
+#miH .en-r button.en-fld{display:flex;align-items:center;gap:8px;height:30px;flex:0 0 230px;padding:0 12px;background:var(--en-pan);border:1px solid rgb(var(--en-v) / .14);border-radius:var(--en-r);font:600 13px/1 'Barlow Semi Condensed';letter-spacing:.06em;text-transform:uppercase;color:var(--en-tx2)}
+#miH .en-r .en-lg{border-top:1px solid rgb(var(--en-v) / .09)}
+#miH .en-r .en-lg>span{display:block}
+#miH .en-r .en-lg img,#miH .en-r .en-sl0{display:grid;place-items:center;width:58px;height:58px;object-fit:contain;background:#F5F5F0;border-radius:3px;padding:7px;flex:none}
+#miH .en-r .en-sl0{font:800 15px/1 'Barlow Semi Condensed';color:#141414}
+#miH .en-r .en-lg b{display:block;font:800 14px/1 'Barlow Semi Condensed';text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#miH .en-r .en-lg small{display:block;font:600 11px/1.5 'Barlow Semi Condensed';color:var(--en-mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#miH .en-r .en-lg{min-width:0}
+#miH .en-r .en-lg>span{max-width:100%}
+#miH .en-r .en-strip{display:flex;width:100%}
+#miH .en-r .en-strip .en-tt{font-size:20px}
+#miH .en-r .en-strip .en-go{display:flex}
+#miH .en-r .en-strip .en-go .en-i{color:var(--en-w)}
+/* ONLINE / FEDERACIÓN / PERSONALIZAR: mosaicos y filas de opciones de la guía */
+#miH .en-t2{display:grid;grid-template-columns:1fr 1fr;gap:var(--en-gap);height:260px;flex:none}
+#miH .en-s-ini2 .opc{flex:none}
+#miH .en-s-ini2 .en-opt{width:100%;text-align:left}
+#miH .en-s-ini2 .en-opt>.en-i{width:22px;height:22px;color:var(--en-mut)}
+#miH .en-s-ini2 .en-opt>.en-i:last-child{width:16px;height:16px}
+#miH .en-s-ini2 .en-opt h5{font:800 15px/1.1 'Barlow Semi Condensed';text-transform:none;letter-spacing:0;margin:0}
+#miH .en-s-ini2 .en-sh .en-tt{font-size:32px}
+@media(max-width:600px){
+ #miH .en-r .en-ts{max-width:none}
+ #miH .en-r .en-hero1 .en-tt{font-size:34px}
+ #miH .en-r .en-hero1 .en-row .en-btn{flex:1;height:40px}
+ #miH .en-r .en-hero1 .bts{position:static}
+ #miH .en-r .en-hero1 .en-lnk{position:absolute;top:14px;right:14px;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+ #miH .en-r .en-hero1 .en-kick{margin-bottom:2px}
+ #miH .en-r .en-prox .en-tt{font-size:13px;letter-spacing:.1em;color:var(--en-mut)}
+ #miH .en-r .en-prox .en-vs .badge-wrap{width:44px!important;height:44px!important}
+ #miH .en-r .en-vt{display:block;font:700 14px/1.25 'Barlow Semi Condensed';color:var(--en-w)}
+ #miH .en-r .en-vt small{display:block;font:600 12px/1.3 'Barlow Semi Condensed';color:var(--en-mut)}
+ #miH .en-r .en-sq .en-tt{font-size:21px}
+ #miH .en-r .en-sq .en-ts{font-size:12px;margin-top:3px}
+ #miH .en-r .en-sq .en-on-dot{margin-right:6px;vertical-align:1px}
+ /* el modo elegido en la grilla de 2x2 ocupa la fila entera (lleva sus dos botones) */
+ #miH .en-r .en-g22 .md.sel{grid-column:1/-1}
+ #miH .en-r .en-sq.sel .en-row{margin-top:10px}
+ #miH .en-r .en-sq.sel .en-row .en-btn{flex:1;height:38px}
+ #miH .en-s-inicio .en-g22{grid-auto-rows:minmax(181px,1fr)}
+ /* JUGAR */
+ #miH .en-r .en-jcl .badge-wrap{width:48px!important;height:48px!important;flex:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+ #miH .en-s-jugar .en-j2{display:grid}
+ #miH .en-r .en-jh .en-tt{font-size:30px}
+ #miH .en-r .en-jh .en-ts{margin:6px 0 10px}
+ #miH .en-r .en-jh .en-mt{flex:none;margin:0 0 12px}
+ #miH .en-s-jugar .en-lb2{margin-top:6px}
+ #miH .en-r button.en-busv{flex:none;height:38px;width:100%;font-size:14px;letter-spacing:0;text-transform:none}
+ #miH .en-r .en-chf .en-chips{flex-wrap:nowrap;overflow:hidden}
+ #miH .en-r .en-chf .en-chips button{font-size:12.5px;letter-spacing:0;text-transform:none;padding:7px 9px}
+ #miH .en-s-jugar .en-lgs{grid-auto-rows:128px}
+ #miH .en-r .en-lg img,#miH .en-r .en-sl0{width:40px;height:40px;padding:5px}
+ #miH .en-r .en-lg b{font-size:13px}
+ #miH .en-t2{grid-template-columns:1fr;height:auto}
+ #miH .en-t2>*{height:150px}
+ #miH .en-r .en-strip{display:flex!important}
+}
 
 /* ---------- pantallas de siempre con los mismos componentes ---------- */
 body.fx .card,body.fx .m12-panel,body.fx .x-panel,body.fx .ebCard,body.fx .pn,body.fx .ecCard{border-radius:var(--fx-r)!important}
@@ -463,19 +526,6 @@ html.mc-claro body.fx .ebHd{background:rgba(250,252,250,.94)!important}
 body.fx .ebHd h1{text-transform:uppercase;font:700 20px/1 var(--fx-f)!important}
 body.fx .ebHd .bk{border-radius:var(--fx-r)!important}
 
-/* ---------- vertical (celular parado): lo del inicio 13.0 que todavía no se rehízo ---------- */
-@media(max-width:600px){
- #miH .bts{flex-wrap:wrap;position:relative;z-index:1}
- #miH .bts .b1,#miH .bts .b2{height:44px;padding:0 11px;font-size:13px;gap:5px;flex:1 1 0;justify-content:center;max-width:170px}
- #miH .grid>.fx-tile.hero .fx-art{opacity:.35}
- #miH .grid,#miH .grid.c3,#miH .tab2{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
- #miH .grid>.fx-tile{min-height:116px}
- #miH .grid>.fx-tile.hero{min-height:200px}
- #miH .fx-tile .fx-art{width:46%}
- #miH .fx-tile .fx-tx{max-width:68%}
- #miH .fx-tile h1,#miH .fx-tile h2{font-size:24px}
- #miH .lr{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
 
 /* encabezados viejos dentro de las pantallas: el logo y las pestañas ya están arriba */
 body.fx main .m12x>.w>.tb1{display:none!important}
@@ -503,8 +553,6 @@ body.fx #m12H .hero .bg,body.fx #m12H .sb{background:none!important}
 body.fx #m12Club .stb,body.fx #m12Club .th{background:url(../assets/ui/fondo-horizontal-suave.webp) center 40%/cover!important}
 body.fx #m12Club .vs:before,body.fx #m12L .cb2:before{background:linear-gradient(90deg,rgba(5,8,7,.9),rgba(5,8,7,.4) 55%,rgba(5,8,7,.7)),url(../assets/ui/fondo-horizontal-suave.webp) center 40%/cover!important}
 body.fx #m12M .sbg,body.fx #m12NC .hd1:before{background:linear-gradient(180deg,rgba(5,8,7,.3),rgba(5,8,7,.88)),url(../assets/ui/fondo-horizontal-suave.webp) center 40%/cover!important;filter:none!important}
-/* vertical: el mosaico del modo elegido va primero (el principal, más alto, arriba) */
-@media(max-width:600px){#miH .grid>.fx-tile.hero{order:-1}}
 
 /* ================= 5. ARMAZÓN «Estadio de noche» =================
    Barras fijas; desliza el documento (no hay un contenedor con desplazamiento interno):
