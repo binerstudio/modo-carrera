@@ -12,7 +12,7 @@ const CAR = () => { try { return typeof career !== 'undefined' ? career : null }
 const WLD = () => { const c = CAR(); return c && c.world };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 const L = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const IC = { atras: L('<path d="M15 5l-7 7 7 7"/>'), x: L('<path d="M6 6l12 12M18 6L6 18"/>'), der: L('<path d="M9 6l6 6-6 6"/>'),
+const IC = { x: L('<path d="M6 6l12 12M18 6L6 18"/>'), der: L('<path d="M9 6l6 6-6 6"/>'),
   copa: '<path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M8.5 20h7M10 17h4"/>',
   cruz: '<path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z"/>', flecha: '<path d="M12 19V5M6 11l6-6 6 6"/>', abajo: '<path d="M12 5v14M6 13l6 6 6-6"/>',
   silbato: '<circle cx="9" cy="14" r="5"/><path d="M13 11l8-4v4l-6 2"/>', micro: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',
@@ -173,41 +173,39 @@ function destacadas(n) { return todas().filter(v => v.imp >= 1).slice(0, n || 3)
 const P = { tab: 'todo' };
 const TABS = [['todo', 'Portada'], ['res', 'Mi club'], ['mer', 'Mercado'], ['liga', 'Competiciones'], ['mun', 'Mundo']];
 const cuando = v => `${temp(v.s)}${v.r ? ' · fecha ' + v.r : ''}`;
-/* 13.0 (estadio, concepto FC 27): a la izquierda la fecha grande del día, el botón Avanzar, el último correo y la lista
-   de titulares (con las pestañas de siempre); a la derecha el posteo de red social de la noticia elegida (cuenta, hace
-   cuánto, texto, imagen, escudos de los clubes involucrados, comentarios, compartidos y me gusta). Mismos datos. */
 const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'], MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 function hoy() { try { const P = window.FX && FX.proximo ? FX.proximo() : null; const c = CAR(); const d = P && P.nx ? new Date(P.nx.d) : new Date(c.season, 7, 1); d.setDate(d.getDate() - 3); return d } catch (e) { return new Date() } }
 function hace(v) { const c = CAR() || {}; const dr = Math.max(0, (c.round || 0) - (v.r || 0)); if (v.s !== c.season) return 'temp. ' + temp(v.s); if (dr >= 1) return dr === 1 ? 'hace 1 sem' : `hace ${dr} sem`; return (1 + hash(v.id) % 11) + ' h' }
 function clubesDe(v) { const g = v.g || {}; return [...new Set([g.a, g.b, g.club, v.club].filter(Boolean))].slice(0, 3) }
 const num = n => n >= 1000 ? (Math.round(n / 100) / 10).toLocaleString('es-AR') + ' mil' : String(n);
-function posteo(v) {
-  const h = hash(v.id), imp = (v.imp || 0) + 1, cs = clubesDe(v);
-  return `<article class="ndPost" onclick="MCNoticias.ver('${v.id}')" role="button" tabindex="0">
-   <header class="ndPh"><span class="ndAv">${window.MCMarca ? MCMarca.simbolo({ px: 26 }) : ''}</span><span class="ndCu"><b>Diario de la Carrera <i aria-label="cuenta verificada">✔</i></b><small>@DiarioCarrera · ${esc(v.kick)}</small></span><span class="ndHace">${esc(hace(v))}</span></header>
-   <div class="ndTx"><span class="ndK">${esc(v.kick)}</span><h2>${esc(v.tit)}</h2><p>${esc(v.txt)}</p></div>
-   <div class="ndImg">${grafico(v, true)}<span class="ndEsc">${cs.map(x => badge(x, 34)).join('')}</span></div>
-   <footer class="ndPf"><span>${L('<path d="M4 5h16v11H9l-5 4z"/>')}${num(12 * imp + h % 90)}</span><span>${L('<path d="M4 8h13l-3-3M20 16H7l3 3"/>')}${num(8 * imp + h % 40)}</span><span>${L('<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/>')}${num(60 * imp * imp + h % 900)}</span><span class="ndRed">Red social</span></footer></article>`;
-}
+/* «Estadio de noche» (S.noticias de la maqueta; css/en/noticias.css): fecha, Avanzar, categorías, notas con la foto de su
+   tipo (o la del club en el pack) y el posteo destacado. Mismos datos y acciones que la 13.0. */
+const FT = { T: 'fichajes', M: 'fichajes', X: 'fichajes', U: 'fichajes', I: 'lesion', C: 'victoria', L: 'victoria', N: 'selecciones', V: 'selecciones', O: 'calendario', F: 'derrota', P: 'prensa' };
+const TG = { I: 'r', F: 'r', P: 'b', N: 'b', V: 'b', T: '', M: '', X: '', U: '', C: '', L: '' };
+const malo = v => (v.t === 'A' && v.kick === 'Descenso') || (v.t === 'S' && v.kick === 'Racha' && /perdió/.test(v.tit));
+function foto(v, m) { const g = v.g || {}, club = g.club || g.a || v.club, pk = window.MCPack && club ? MCPack.imagenClub(club, hash(v.id)) : null;
+  if (pk) return `<img class="en-ph en-pk" src="${pk}" alt="" loading="lazy">`;
+  const f = malo(v) ? 'derrota' : v.t === 'A' ? 'victoria' : FT[v.t] || 'gol';
+  return `<span class="en-ph" style="background-image:url(${FX.fotoUrl(f, { m })})"></span>` }
 function render() {
   const sec = document.getElementById('news'); if (!sec) return; const c = CAR(); if (!c) return;
   const V = todas(), sel = P.tab === 'todo' ? V : V.filter(v => v.cat === P.tab);
   const lead = (P.sel && sel.find(v => v.id === P.sel)) || (P.tab === 'todo' ? (sel.find(v => v.imp >= 2) || sel[0]) : sel[0]);
-  const resto = sel.filter(v => v !== lead), cards = resto.slice(0, 4), fil = resto.slice(4, 40), d = hoy();
-  const i = lead ? sel.indexOf(lead) : -1, msg = (c.inbox || [])[0];
-  const card = v => `<article class="ndCard" onclick="MCNoticias.elegir('${v.id}')" role="button" tabindex="0">${grafico(v)}<div class="ndTx"><span class="ndK">${esc(v.kick)}</span><b>${esc(v.tit)}</b><small>${cuando(v)}</small></div></article>`;
-  sec.innerHTML = `<div class="ndPortal ndFc">
-   <div class="ndIzq">
-    <header class="ndMast"><h1>${esc(DIAS[d.getDay()])} ${d.getDate()} de ${esc(MESES[d.getMonth()])}</h1><small>Temporada ${temp(c.season)} · fecha ${c.round || 0} · ${esc(c.club)}</small></header>
-    <button class="ndAvz" onclick="window.FX?FX.avanzar():openMatch()">Avanzar</button>
-    ${msg ? `<button class="ndMail" onclick="go('board')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><span>${esc(String(msg).replace(/^[^\wÁÉÍÓÚáéíóúÑñ¡¿]+/, ''))}</span></button>` : ''}
-    <div class="ecTabs ndTabs" role="tablist">${TABS.map(t => `<button role="tab" class="${P.tab === t[0] ? 'on' : ''}" onclick="MCNoticias.tab('${t[0]}')">${t[1]}</button>`).join('')}</div>
-    ${cards.length ? `<div class="ndGrid">${cards.map(card).join('')}</div>` : ''}
-    ${fil.length ? `<div class="ndLista">${fil.map(v => `<div class="ndFila" onclick="MCNoticias.elegir('${v.id}')" role="button" tabindex="0">${grafico(v)}<div class="ndTx"><span class="ndK">${esc(v.kick)}</span><b>${esc(v.tit)}</b></div></div>`).join('')}</div>` : ''}
-   </div>
-   <div class="ndDer">${lead ? `<div class="ndLead">${posteo(lead)}${sel.length > 1 ? `<button class="ndSig" onclick="MCNoticias.elegir('${sel[(i + 1) % sel.length].id}')" aria-label="Siguiente">›</button><div class="fx-dots">${sel.slice(0, 5).map((v, k) => `<i class="${k === Math.min(i, 4) ? 'on' : ''}"></i>`).join('')}</div>` : ''}</div>`
-     : '<p class="ndVacio">Todavía no hay noticias en esta sección. Se llena sola a medida que avanza la temporada.</p>'}</div></div>`;
-  try { window.MCPack && MCPack.aplicarCaras && MCPack.aplicarCaras(sec) } catch (e) { } }
+  const resto = sel.filter(v => v !== lead), d = hoy(), i = lead ? sel.indexOf(lead) : -1, sig = sel.length > 1 ? sel[(i + 1) % sel.length] : null;
+  const nota = v => `<button type="button" class="en-p en-nc en-noche" onclick="MCNoticias.elegir('${v.id}')">${foto(v, true)}<span class="en-tx"><span class="en-tag ${malo(v) ? 'en-r' : TG[v.t] == null ? 'en-n' : TG[v.t] ? 'en-' + TG[v.t] : ''}">${esc(v.kick)}</span><h4>${esc(v.tit)}</h4><small><span>${esc(v.txt)}</span> · ${esc(hace(v))}</small></span></button>`;
+  const g = lead && lead.g || {}, cs = lead ? (g.k === 'marcador' ? `${badge(g.a, 30)}<b>${g.x} - ${g.y}</b>${badge(g.b, 30)}` : clubesDe(lead).map(x => badge(x, 30)).join('')) : '';
+  const h = lead ? hash(lead.id) : 0, imp = lead ? (lead.imp || 0) + 1 : 0, I = FX.I;
+  sec.innerHTML = `<div class="en-r en-main en-s-noticias" data-tema="fijo"><div class="en-nt"><div class="en-ntL">
+   <div class="en-date"><div><h1>${esc(DIAS[d.getDay()])} ${d.getDate()} de ${esc(MESES[d.getMonth()])}</h1><p>Temporada ${temp(c.season)} · Fecha ${c.round || 0} · ${esc(c.club)}</p></div><button type="button" class="en-btn en-y" onclick="FX.avanzar()">Avanzar</button></div>
+   <div class="en-cats" role="tablist">${TABS.map(t => `<button type="button" role="tab" aria-selected="${P.tab === t[0]}" class="${P.tab === t[0] ? 'en-on' : ''}" onclick="MCNoticias.tab('${t[0]}')">${t[1]}</button>`).join('')}</div>
+   <div class="en-ng">${resto.map(nota).join('')}</div></div>
+   ${lead ? `<div class="en-p en-post en-noche" role="button" tabindex="0" onclick="MCNoticias.ver('${lead.id}')" onkeydown="if(event.key==='Enter')this.click()">
+    <div class="en-hd2"><span class="en-av2">${window.MCMarca ? MCMarca.simbolo({ px: 24 }) : ''}</span><div><b>Diario de la Carrera <i aria-label="cuenta verificada">✓</i></b><small>@DiarioCarrera · ${esc(lead.kick)}</small></div><time>${esc(hace(lead))}</time>${sig ? `<button type="button" class="en-sig" aria-label="Siguiente noticia" onclick="event.stopPropagation();MCNoticias.elegir('${sig.id}')">${I('der')}</button>` : ''}</div>
+    <p><b>${esc(lead.tit)}</b>. ${esc(lead.txt)}</p>
+    <div class="en-pic">${foto(lead)}${cs ? `<div class="en-cs">${cs}</div>` : ''}</div>
+    <div class="en-ft"><span>${I('msg')}${num(12 * imp + h % 90)}</span><span>${I('rep')}${num(8 * imp + h % 40)}</span><span>${I('heart')}${num(60 * imp * imp + h % 900)}</span><em>Red social</em></div></div>`
+    : '<div class="en-p en-post en-vacio"><p>Todavía no hay noticias en esta sección. Se llena sola a medida que avanza la temporada.</p></div>'}</div></div>`;
+  try { const k = sec.querySelector('.en-cats'); window.MCMov && MCMov.marcador(k) } catch (e) { } }
 function ver(id) {
   const v = todas().find(x => x.id === id); if (!v) return; cerrarVer();
   const el = document.createElement('div'); el.id = 'ndVer'; el.className = 'ndHoja'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Noticia');

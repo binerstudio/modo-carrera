@@ -55,8 +55,8 @@ for (const vp of ANCHOS) { const [w] = vp, R = out.pantallas[w] = {};
     for (const m of ['carrera', 'torneos', 'online', 'federacion']) { await pg.evaluate(m => { MCInicio.modo(m); window.scrollTo(0, 0) }, m); await pg.waitForTimeout(250); R['inicio-' + m] = await revisar(pg, w, '#miH'); await cap(pg, w, 'inicio-' + m) }
     if (w >= 1280) R.inicioEscritorio = await pg.evaluate(() => { const w = document.querySelector('#miH .w').getBoundingClientRect(), md = [...document.querySelectorAll('#miH .md')].map(x => x.getBoundingClientRect()), arte = document.querySelectorAll('#miH .hero .arte, #miH .hero img').length,   // Etapa B: portada sin arte
       txt = document.querySelector('#miH .txt').getBoundingClientRect(), h1 = parseFloat(getComputedStyle(document.querySelector('#miH .txt h1')).fontSize), bt = document.querySelector('#miH .bts button').getBoundingClientRect();
-      /* 13.0 (estadio): mosaicos de 2 columnas × 3 filas que llenan la pantalla (como FIFA 15), centrados */
-      const cols = new Set([...document.querySelectorAll('#miH .grid>.fx-tile')].map(r => Math.round(r.getBoundingClientRect().left))).size, centro = Math.abs((w.left + w.right) / 2 - innerWidth / 2);
+      /* «Estadio de noche» (diseno/GUIA.md §1): mosaicos con foto en 2 columnas × 3 filas que llenan la pantalla, centrados */
+      const cols = new Set([...document.querySelectorAll('#miH .en-g23>.en-tile')].map(r => Math.round(r.getBoundingClientRect().left))).size, centro = Math.abs((w.left + w.right) / 2 - innerWidth / 2);
       return { ancho: Math.round(w.width), cols, centro: Math.round(centro), sinArte: arte === 0, h1, alturaBoton: Math.round(bt.height) } });
     /* cuenta (sin sesión: iniciar sesión) y torneos personalizados */
     await pg.evaluate(() => MCCuenta.abrir('login')); await pg.waitForTimeout(300); R.cuenta = await revisar(pg, w, '#mcCta'); await cap(pg, w, 'cuenta'); await pg.evaluate(() => MCCuenta.cerrar());

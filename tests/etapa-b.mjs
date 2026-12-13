@@ -122,17 +122,22 @@ async function recorrido(w, h, modo) {
 {
   const { ctx, page } = await nueva({ width: 390, height: 844 }, 'oscuro');
   /* 1) inicio */
-  /* 13.0 (estadio): el inicio es la grilla de mosaicos de FIFA 15 (pestañas INICIO/JUGAR/...): cada mosaico lleva su
-     dibujo del juego a la derecha (SVG propio: trofeo, pizarra, camiseta...); lo que sigue prohibido son las fotos y las
-     curvas decorativas. "Mis títulos" (en lugar de Competiciones internacionales) está en la pestaña JUGAR. */
+  /* «Estadio de noche» (diseno/GUIA.md §1 «Inicio»): a escritorio, grilla de 2 columnas × 3 filas con 6 mosaicos; cada uno
+     con su foto de assets/ui/ de fondo y sin dibujos SVG grandes (.fx-art); el del modo elegido es título + texto corto + 2
+     botones. "Mis títulos" (en lugar de Competiciones internacionales) está en la pestaña JUGAR. */
+  await page.setViewportSize({ width: 1280, height: 800 }); await page.waitForTimeout(150);   /* la grilla de 2×3 es la composición de escritorio */
   out.inicio = await page.evaluate(() => { go('home'); MCInicio.tab('inicio'); const hero = document.querySelector('#miH .hero');
     const r = { h1: (hero.querySelector('h1') || {}).textContent, p: (hero.querySelector('p') || {}).textContent || '', botones: hero.querySelectorAll('.bts button').length,
-      mosaicos: document.querySelectorAll('#miH .fx-tile').length, conDibujo: document.querySelectorAll('#miH .fx-tile .fx-art svg').length,
+      mosaicos: document.querySelectorAll('#miH .en-g23>.en-tile').length, conDibujo: document.querySelectorAll('#miH .fx-art, #miH .fx-art svg').length,
+      conFoto: [...document.querySelectorAll('#miH .en-g23>.en-tile')].filter(t => [...t.querySelectorAll('.en-ph')].some(p => /assets\/ui\/[a-z0-9-]+\.webp/.test(getComputedStyle(p).backgroundImage))).length,
+      cols: new Set([...document.querySelectorAll('#miH .en-g23>.en-tile')].map(t => Math.round(t.getBoundingClientRect().left))).size,
+      filas: new Set([...document.querySelectorAll('#miH .en-g23>.en-tile')].map(t => Math.round(t.getBoundingClientRect().top))).size,
       fotos: [...document.querySelectorAll('#miH img')].filter(e => !e.closest('.lc,.badge-wrap,.club-badge,.esc,.flag')).length,
       curvas: [...document.querySelectorAll('#miH path[stroke*="#f"], #miH .curva, #miH .onda')].filter(e => !e.closest('.fx-art,.logo,.mc-sim,.mc-nom')).length };
     MCInicio.tab('jugar'); r.intl = !!document.querySelector('#miH .intl'); r.tit = (document.querySelector('#miH .tit') || {}).textContent || ''; MCInicio.tab('inicio'); return r });
+  await page.setViewportSize({ width: 390, height: 844 }); await page.evaluate(() => go('home')); await page.waitForTimeout(150);
   ok(out.inicio.h1 && out.inicio.p.length <= 60 && out.inicio.botones === 2, '1: el mosaico elegido no es título + texto corto + 2 botones: ' + JSON.stringify(out.inicio));
-  ok(out.inicio.mosaicos === 6 && out.inicio.conDibujo >= 5 && !out.inicio.fotos && !out.inicio.curvas, '1: los mosaicos del inicio no tienen su dibujo, o hay fotos o curvas decorativas: ' + JSON.stringify(out.inicio));
+  ok(out.inicio.mosaicos === 6 && out.inicio.cols === 2 && out.inicio.filas === 3 && out.inicio.conFoto === 6 && !out.inicio.conDibujo && !out.inicio.fotos && !out.inicio.curvas, '1: el inicio no es la grilla de 2×3 con 6 mosaicos, cada uno con su foto de assets/ui/ de fondo, sin dibujos SVG, fotos <img> ni curvas decorativas: ' + JSON.stringify(out.inicio));
   ok(!out.inicio.intl && /Mis títulos/.test(out.inicio.tit), '1: "Mis títulos" no reemplazó a Competiciones internacionales');
 
   /* 3) elegir equipo: buscador y filtros */

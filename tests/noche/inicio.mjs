@@ -12,7 +12,7 @@ export default {
     await torneosDeEjemplo(page); await federacionDeEjemplo(page);
     await page.evaluate(() => { go('home'); MCInicio.modo('carrera'); MCInicio.tab('inicio') }); await ctx.esperar(300);
     /* en el celular, como una persona: desliza hasta abajo y vuelve (las fotos de debajo del pliegue se piden al deslizar) */
-    if (ctx.vertical) { await page.mouse.wheel(0, 3000); await ctx.esperar(250); await page.evaluate(() => scrollTo(0, 0)); await ctx.esperar(250) }
+    if (ctx.vertical) { await page.mouse.wheel(0, 3000); await ctx.esperar(250); await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await ctx.esperar(250) }
   },
   async salir(page, ctx) { await casa(page, ctx) },
   bloques: ['#miH .md.carrera', '#miH .prx', '#miH .rap', '#miH .md.torneos', '#miH .md.online', '#miH .md.federacion'],

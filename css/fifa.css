@@ -487,14 +487,18 @@ html.mc-claro :is(.en-noche,.en-tile,.en-sh,.en-hero1,.en-prox,.en-sq,.en-seg,.e
  #miH .en-r .en-sq .en-tt{font-size:21px}
  #miH .en-r .en-sq .en-ts{font-size:12px;margin-top:3px}
  #miH .en-r .en-sq .en-on-dot{margin-right:6px;vertical-align:1px}
- /* grilla de 2x2 de mosaicos cuadrados; el modo elegido sigue cuadrado y en su lugar, con sus dos botones apilados */
+ /* grilla de 2x2 de mosaicos cuadrados; el modo elegido sigue cuadrado y en su lugar: título arriba y sus dos botones
+    abajo, lado a lado (el centro del mosaico queda libre: tests/rediseno.mjs:52 vuelve a tocar el mosaico elegido en el centro) */
  #miH .en-s-inicio .en-g22{grid-template-rows:none;grid-auto-rows:auto;align-content:start}
  #miH .en-s-inicio .en-sq{aspect-ratio:1}
+ #miH .en-s-inicio .en-vgrid{margin-bottom:4px}
  #miH .en-r .en-sq.sel .en-ts{display:none}
  #miH .en-r .en-sq.sel{padding:10px}
  #miH .en-r .en-sq.sel .en-tt{letter-spacing:0}
- #miH .en-r .en-sq.sel .en-row{flex-direction:column;gap:6px;margin-top:8px}
- #miH .en-r .en-sq.sel .en-row .en-btn{width:100%;height:40px;flex:none;padding:0 8px}
+ #miH .en-r .en-sq.sel{justify-content:flex-start}
+ #miH .en-r .en-sq.md.sel:not(.carrera) .en-row{margin-top:auto;gap:6px}
+ #miH .en-r .en-sq.sel .en-row .en-btn{flex:1 1 0;height:40px;padding:0 4px}
+ #miH .en-r .en-sq.sel .en-pt{display:none}
  /* JUGAR */
  #miH .en-r .en-jcl .badge-wrap{width:48px!important;height:48px!important;flex:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
  #miH .en-s-jugar .en-j2{display:grid}
@@ -707,9 +711,10 @@ html.mc-claro body.fx #ebClubMenu{box-shadow:0 12px 32px rgba(15,23,42,.16)!impo
  /* la misma nav.nav, fija abajo: 5 secciones con ícono y nombre */
  body.fx nav.nav{top:auto!important;bottom:0!important;height:calc(var(--en-nav) + env(safe-area-inset-bottom))!important;padding:0 0 env(safe-area-inset-bottom)!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;gap:0;background:rgb(var(--en-kb) / .94)!important;border-top:1px solid var(--en-line)!important}
  body.fx nav.nav::before{display:none}
- body.fx nav.nav>[data-go=dashboard],body.fx nav.nav>[data-go=squad],body.fx nav.nav>[data-go=market],body.fx nav.nav>[data-go=board],body.fx nav.nav>[data-go=m12cal]{height:auto!important;padding:0!important;flex-direction:column;gap:5px;color:var(--en-mut)!important}
+ body.fx nav.nav>[data-go=dashboard],body.fx nav.nav>[data-go=squad],body.fx nav.nav>[data-go=market],body.fx nav.nav>[data-go=board],body.fx nav.nav>[data-go=m12cal]{height:auto!important;padding:0!important;flex-direction:column;gap:0;color:var(--en-mut)!important}
  body.fx nav.nav>[data-go]>svg.en-i{display:block!important;width:21px;height:21px}
- body.fx nav.nav>[data-go]::after{font:700 10px/1 var(--fx-f);letter-spacing:.02em;padding:0}
+ /* la separación va como margen del rótulo: el texto del botón (letra 0) es un ítem flex más y con gap sumaba 5 px de más */
+ body.fx nav.nav>[data-go]::after{font:700 10px/1 var(--fx-f);letter-spacing:.02em;padding:0;margin-top:5px}
  body.fx nav.nav>[data-go].fx-on{box-shadow:none!important}
  /* sub-pestañas: una fila que desliza hacia los costados */
  #enSub{gap:18px;margin:0 0 6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;white-space:nowrap;-webkit-overflow-scrolling:touch}

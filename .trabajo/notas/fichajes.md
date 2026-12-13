@@ -7,11 +7,11 @@
 - [x] 4. Tamaños reales
 - [x] 5. Lo que no se calcula
 - [x] 6. Funciones con clic real
-- [ ] 7. Movimiento
+- [x] 7. Movimiento
 - [x] 8. Ficha del arnés
-- [ ] 9. Modo claro
-- [ ] 10. Pruebas de comportamiento
-- [ ] 11. Cierre
+- [x] 9. Modo claro
+- [x] 10. Pruebas de comportamiento
+- [x] 11. Cierre
 
 ## 1. MAPA
 ### Cómo se dibuja hoy
@@ -64,3 +64,37 @@
   la fila), sub-pestañas Lista de deseos (#enMk con título «Lista de deseos»), Ventas / Ofertas / Historial (#enMk oculto,
   #m12K2 a la vista como en la 13.0), vuelta a Mercado. 0 errores JS.
 - Paso 8: ficha tests/noche/fichajes.mjs con bloques y revisar (columnas por tamaño + clics). Arnés fichajes,negociacion en 5 tamaños: OK.
+- Paso 7: sin entrada propia (recibe la por defecto); favorito con MCMov.rebote (probado con --mov, sin errores). No hay segmentados ni barras.
+- Paso 9: claro h y v (cap/fich-claro-*.png): legible, cabecera queda de noche (.en-noche), nada roto.
+- Paso 10: mercado.mjs OK (exit 0). etapa-b.mjs: única falla «mosaicos del inicio» (esperada, BRIEF §6); auditoría de 12-mercado y
+  negociación sin fallas. movimiento.mjs: falla «después de simular … en-p en-fst / club-badge» (final del partido, no es del mercado).
+- Los onclick usan comillas simples (MC12.nego('id')) como M.q de la 12.x: la ficha de negociación saca el id con /nego\('([^']+)'\)/.
+
+## Para el agente de NEGOCIACIÓN
+- js/fifa/fichajes.js es una IIFE; podés sumar tu render abajo (mismo patrón: raíz en-r hija de #negos, #m12N vivo y oculto).
+  Hay `pinta`, `esc`, `seguro`, `plata`, `jug(id)` y `q(id)` (argumento de onclick). El observador `mirar()` solo mira #market:
+  armá el tuyo sobre #negos. En css/en/fichajes.css mi tramo es «FICHAJES · mercado»; todo cuelga de `.en-s-fichajes`.
+- Ojo con la fuga `.en-sel{height:30px…}` de css/en/plantel.css (sin prefijo).
+
+## Bloques que quedaron afuera
+- fichajes h/v · subtítulo «El mercado cierra en 6 días»: el juego no tiene ventana de pases. Busqué transferWindow, «mercado cierra»,
+  windowOpen, mktOpen en js/ (grep -rln): nada. En su lugar va el conteo real de #m12K2 .cnt («54.943 jugadores.»).
+
+## Pedidos a la base
+- (no obligatorio) css/en/plantel.css:7 deja `.en-sel` global: estaría bien que cuelgue de .en-s-plantel/.en-s-tacticas.
+- (mirar) en vertical la barra de abajo deja ver un poco el contenido que pasa por detrás (en la objetivo es opaca): es nav.nav, de la base.
+
+## Decisiones
+- «SALARIOS LIBRES» → «MARGEN SALARIAL»: es el dato del juego con su nombre (wageBudget || max(5, caja×0,18), el tope de sueldo de la negociación).
+- Dinero con mcMoney («€220 M»), como central y plantel.
+- Edad: selector con tramos (Edad / Hasta 21 / 22 a 25 / 26 a 29 / 30 o más) que llama MC12.k2F('a0') y ('a1'); el rango exacto sigue en el panel Filtros. Si el rango no es un tramo, aparece como opción propia.
+- Liga: la lista sale de las ligas de mcDB().list (lo mismo que lgs() de la 12.x, que es privado).
+- Nacionalidad (de la 12.x, la objetivo no la muestra) pasa al panel Filtros, primera. El panel copia los controles del .flt de la 12.x (menos Liga, que ya está en la fila).
+- Vertical: sin estrella (la objetivo no la tiene; se sigue/deja de seguir desde la negociación, MC12.seg, misma lista); la fila entera ficha (el botón Fichar la cubre invisible). Con Filtros abierto, posición / liga / edad bajan a un renglón propio.
+- Buscador a 16 px en el celular (para que no haga zoom; la maqueta usa 14).
+- Ofertas, Ventas e Historial siguen en #m12K2 como en la 13.0 (no tienen objetivo: son «resto»). «Mostrar más» como renglón al pie de la lista.
+- Fotos de fila: FX.figura (pack o jugador-busto). La 12.x mostraba algunas caras propias (av()); no se usan, por la regla.
+
+## Pendientes
+- No corrí rediseno.mjs (solo navega a market por nav) ni el arnés completo.
+- La diferencia de forma que queda en h: con 30 filas la lista sigue por debajo de la barra de ayuda (la página desliza); la objetivo termina en 7 filas.

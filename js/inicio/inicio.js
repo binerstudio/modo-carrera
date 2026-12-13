@@ -126,7 +126,8 @@ function botonesModo(x, D) {
   if (x === 'carrera') return c
     ? `<div class="en-row bts">${BT('en-btn en-y cont', "go('dashboard')", 'Continuar', ` aria-label="Continuar con ${esc(c.club)}"`)}${BT('en-btn b2', 'MCInicio.nueva()', 'Nueva partida')}${BT('en-lnk b1', 'MCInicio.cargar()', 'Cargar partida')}</div>`
     : `<div class="en-row bts">${BT('en-btn en-y b2', 'MCInicio.nueva()', 'Nueva partida')}${BT('en-btn b1', 'MCInicio.cargar()', 'Cargar partida')}</div>`;
-  return `<div class="en-row bts">${BT('en-btn en-y b2', 'MCInicio.nueva()', 'Nueva partida')}${BT('en-btn b1', 'MCInicio.cargar()', 'Cargar partida')}</div>`;
+  /* en el mosaico cuadrado del celular la palabra «partida» se oculta (los dos botones van lado a lado) */
+  return `<div class="en-row bts">${BT('en-btn en-y b2', 'MCInicio.nueva()', 'Nueva<span class="en-pt"> partida</span>', ' aria-label="Nueva partida"')}${BT('en-btn b1', 'MCInicio.cargar()', 'Cargar<span class="en-pt"> partida</span>', ' aria-label="Cargar partida"')}</div>`;
 }
 /* Modo carrera, cuando NO es el modo elegido, igual muestra sus botones (sin .bts: los de la portada son los del modo elegido) */
 function botonesCarrera(D) { const c = D.c;

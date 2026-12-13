@@ -9,7 +9,8 @@
       club de otra fila → #world, sub-pestañas Resultados/Tabla, Goleadores → scorers, Próximo partido → previa). 5 tamaños OK.
 - [x] Otros formatos: España (ucl/uel/uecl/rel), España · Segunda (po/rel), México (Apertura), Escocia 2ª fase (corte de grupo). Sin desbordes.
 - [x] Paso 9: claro (cabecera fija de columnas con rgb(var(--en-pc)), legible).
-- [ ] Paso 10: pruebas de comportamiento (etapa-a 5, etapa-c, etapa-b).
+- [x] Paso 10: etapa-a 5 OK (216 s), etapa-c OK, etapa-b OK (auditoría 390/1280 oscuro y claro). Arnés temporada 5 tamaños OK; copas sigue con su falla vieja (panelesRectos #m12L .tb, es de copas).
+- Nota: el orquestador ya commiteó este trabajo en los WIP (git diff de mis archivos vacío al cierre).
 
 ## Mapa (paso 1) — TABLA
 Cómo se dibuja hoy: go('league') / MC12.lg(t) → leagueTab(t) (js/mc12-diseno.js:82,893) → renderLeague (js/mc10-liga.js:274,

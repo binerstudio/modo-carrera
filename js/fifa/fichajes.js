@@ -29,7 +29,7 @@ const CAR = () => { try { return typeof career !== 'undefined' ? career : null }
 const seguro = (f, d) => { try { const r = f(); return r == null ? d : r } catch (e) { return d } };
 const plata = v => seguro(() => mcMoney(v), '$' + v + 'M');
 const pinta = (el, html) => { if (el && el.__h !== html) { el.__h = html; el.innerHTML = html; return true } return false };
-const q = s => JSON.stringify(String(s)).replace(/"/g, '&quot;');   /* argumento de texto dentro de un onclick="…" */
+const q = s => esc("'" + String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'");   /* argumento de texto dentro de un onclick="…" (como M.q de la 12.x) */
 
 /* ---------- estado de los filtros: lo que pasa por MC12.k2F / k2Reset (mismos valores por defecto que K) ---------- */
 const BASE = { q: '', pos: '', nat: '', lg: '', a0: 15, a1: 45 };
