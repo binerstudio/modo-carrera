@@ -4,16 +4,19 @@ Rama `claude/diseno-movimiento-13-dlzabt` · commits WIP con `[skip ci]` · nada
 Ultracode quedó APAGADO (aviso del sistema, 9-dic ~15:00 UTC): no usar la herramienta Workflow; se sigue con agentes
 individuales (Agent, general-purpose, en segundo plano, de a 2) y la revisión visual la hace el orquestador.
 Límite de uso de 5 horas: ~700-900 k tokens de subagentes por ventana. Hay un aviso programado (send_later) para retomar solo.
+**9-dic 15:50 UTC: se agotó el límite SEMANAL del modelo Fable** (volvió el 13-dic 02:00 UTC; el trabajo estuvo parado 3,5 días).
+Desde el 13-dic los agentes de pantalla corren con `model: 'opus'` (otro cupo, mucho más barato); el orquestador (Fable) hace
+pocas llamadas: al terminar cada agente → commit WIP + lanzar el siguiente; la revisión visual se hace por tandas.
 
 ## Fases
 1. [x] Base: color, armazón, arnés `tests/noche.mjs`, módulo de movimiento (commit 0982e6a).
 2. [ ] 19 pantallas objetivo (encargos en `scratchpad/encargos/<área>-<tanda>.md`; se generan con `herramientas/encargos.mjs`)
    - [x] central (revisada por el orquestador; en vertical se sacó la franja «Para seguir de cerca»: GUIA §2)
    - [x] plantel (revisada por el orquestador: coincide en h y v)
-   - [ ] tacticas (área plantel)
-   - [ ] previa + alineaciones + menu (área partido) — agente lanzado 9-dic 15:22 UTC
+   - [ ] tacticas (área plantel) — lanzado 13-dic 12:10 (opus)
+   - [ ] previa + alineaciones + menu (área partido) — cortado el 9-dic con poco avance (notas/partido.md); relanzado 13-dic 12:10 (opus)
    - [ ] final (área partido) — después del anterior
-   - [ ] inicio + jugar — agente lanzado 9-dic 15:22 UTC
+   - [ ] inicio + jugar — cortado el 9-dic en el mapa (notas/inicio.md); relanzado 13-dic 12:10 (opus)
    - [ ] fichajes · [ ] negociacion
    - [ ] temporada · [ ] copas
    - [ ] finanzas (oficina)

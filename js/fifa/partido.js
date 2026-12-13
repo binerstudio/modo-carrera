@@ -1,68 +1,78 @@
-/* MODO CARRERA · «Estadio de noche» · PARTIDO (previa, alineaciones, menú, final)
-   PREVIA (#fxPrev en la página match, mientras match.phase === 'pre'): banda LOCAL ╳ VISITANTE, la figura de cada equipo
-   (foto del pack o jugador-brazos-v), escudo V escudo y 5 botones redondos: CAMISETA, ESTADIO, ¡A JUGAR!, PLAN DE JUEGO y
-   AJUSTES. ALINEACIONES: dos columnas enfrentadas con los titulares. ¡A JUGAR! hace lo mismo que COMENZAR PARTIDO
-   (mcVerPartido). Solo presentación. Se carga después de js/fifa/fifa.js y se cuelga de window.FXP: FXP.previa() (la llama
-   FX.revisar()), FXP.vista('previa' | 'ali'), FXP.jugar(), FXP.camiseta(), FXP.estadio().
-   (Mudanza desde js/fifa/pantallas.js sin rediseño: el marcado nuevo de la maqueta lo pone el agente del área.) */
+/* MODO CARRERA · «Estadio de noche» · PARTIDO: previa y alineaciones (#fxPrev en la página match mientras match.phase === 'pre').
+   Solo presentación; el detalle está en la cabecera de css/en/partido.css. FXP.previa() (la llama FX.revisar()),
+   FXP.vista('previa' | 'ali'), FXP.jugar() (= mcVerPartido), FXP.camiseta(), FXP.estadio(). */
 (function () {
 'use strict';
-const $ = id => document.getElementById(id);
-const F = () => window.FX;
-const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const CAR = () => { try { return typeof career !== 'undefined' ? career : null } catch (e) { return null } };
-const MAT = () => { try { return typeof match !== 'undefined' ? match : null } catch (e) { return null } };
-const badge = (n, z) => { try { return window.clubBadge ? clubBadge(n, z) : '' } catch (e) { return '' } };
-const nm = n => { try { return window.mcShowName ? mcShowName(n) : n } catch (e) { return n } };
-const sur = n => { const s = String(nm(n) || '').trim().split(/\s+/); return s.length > 1 ? s.slice(1).join(' ') : s[0] };
+const D = document, $ = id => D.getElementById(id), F = () => window.FX, esc = s => F().esc(s), R = Math.round;
+const seg = (f, d) => { try { const v = f(); return v == null ? d : v } catch (e) { return d } };
+const CAR = () => seg(() => career), MAT = () => seg(() => match);
+const sur = n => { const s = String(seg(() => mcShowName(n), n) || '').trim().split(/\s+/); return s.length > 1 ? s.slice(1).join(' ') : s[0] };
+const pinta = (e, h) => e.__h !== h && (e.__h = h, e.innerHTML = h, true);
+const PC = { POR: '#F0A03C', DEF: '#4DA3FF', MED: '#3ECF6E', DEL: '#E5484D' }, CE = { Perfecto: 'en perfecto estado', Bueno: 'en buen estado' };
+const BT = [['shirt', 'Camiseta', 'FXP.camiseta()'], ['stad', 'Estadio', 'FXP.estadio()'], ['whis', '¡A jugar!', 'FXP.jugar()'], ['board', 'Plan de juego', "go('tactics')"], ['gear', 'Ajustes', "window.MCCuenta?MCCuenta.abrir('ajustes'):go('more')"]];
+let vis = 'previa';
 
-const vistos = new WeakSet(); let vistaPrev = 'previa';
-function lados(m) { const c = CAR(); const own = (m.own || []).map(x => ({ name: (x.p || x).name, pos: x.g || (x.p || x).pos, role: x.role || x.g, num: (x.p || x).number })), riv = (m.riv || []).map(x => ({ name: x.name, pos: x.g || x.pos, role: x.role || x.g }));
-  /* m.home es siempre tu club y m.away el rival; m.venue dice quién es local de verdad */
-  const yo = { club: (c && c.club) || m.home, xi: own }, el = { club: yo.club === m.home ? m.away : m.home, xi: riv };
-  return m.venue === 'a' ? { L: el, V: yo } : { L: yo, V: el } }
-function figuraDe(lado) { const xi = lado.xi || []; const f = xi.find(x => x.pos === 'DEL') || xi.find(x => x.pos === 'MED') || xi[0] || {}; return { html: F().figura(f.name, lado.club, f.num, 'brazos'), name: f.name } }
-const POSC = { POR: 'po', DEF: 'de', MED: 'me', DEL: 'dl' };
-function clima(m) { const e = (m.events || []).find(x => /PREVIA/.test(x.title || '')); return e ? String(e.msg || '') : '' }
-function compDe(m) { return String(m.compLabel || 'Partido').replace(/·/g, '-') }
-function previa() {
-  const sec = $('match'), m = MAT(), c = CAR();
-  let el = $('fxPrev');
-  const ver = sec && sec.classList.contains('active') && m && c && m.phase === 'pre' && !vistos.has(m);
-  document.body.classList.toggle('fx-previa', !!ver);
-  if (!ver) { if (el) el.remove(); return }
-  if (!el) { el = document.createElement('div'); el.id = 'fxPrev'; sec.insertBefore(el, sec.firstChild) }
-  const S = lados(m), fL = figuraDe(S.L), fV = figuraDe(S.V), lig = compDe(m);
-  const BT = [['cam', 'Camiseta', `<svg viewBox="0 0 24 24"><path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3c-1 2-2.4 3-4 3S9 5 8 3z" fill="currentColor"/></svg>`, 'FXP.camiseta()'],
-    ['est', 'Estadio', `<svg viewBox="0 0 24 24"><path d="M2 10c4-3 16-3 20 0v7c-4 3-16 3-20 0z" fill="none" stroke="currentColor" stroke-width="1.8"/><ellipse cx="12" cy="10" rx="10" ry="2.6" fill="currentColor" opacity=".35"/><path d="M5 5v4M19 5v4M12 4v4" stroke="currentColor" stroke-width="1.8"/></svg>`, 'FXP.estadio()'],
-    ['jug', '¡A jugar!', `<svg viewBox="0 0 24 24"><circle cx="9" cy="14" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 11l8-4v4l-6 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="9" cy="14" r="1.6" fill="currentColor"/></svg>`, 'FXP.jugar()'],
-    ['plan', 'Plan de juego', `<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 4v14M7 9l2 2M9 9l-2 2M15 13h3" stroke="currentColor" stroke-width="1.8"/><path d="M8 18l-2 3M16 18l2 3" stroke="currentColor" stroke-width="1.8"/></svg>`, "go('tactics')"],
-    ['aj', 'Ajustes', `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`, "window.MCCuenta?MCCuenta.abrir('ajustes'):go('more')"]];
-  const col = (lado, ali) => `<div class="col ${ali}"><div class="ch"><span class="lg">${esc(lig)}</span><b>${esc(lado.club)}</b><span class="lv">${ali === 'l' ? 'Local' : 'Visitante'}</span>${badge(lado.club, 30)}</div><div class="tt">Titulares</div>
-     ${(lado.xi || []).slice(0, 11).map(x => `<div class="r"><span class="ps ${POSC[x.pos] || 'me'}">${esc(x.role || x.pos)}</span><span class="n">${esc(String(sur(x.name)).toUpperCase())}</span></div>`).join('')}</div>`;
-  el.className = vistaPrev === 'ali' ? 'ali' : '';
-  const html = `<div class="bar"><span class="t">${esc(S.L.club)}</span><span class="x" aria-hidden="true"></span><span class="t">${esc(S.V.club)}</span></div>
-   <div class="fx-tabs vt" role="tablist"><button role="tab" class="${vistaPrev !== 'ali' ? 'on' : ''}" onclick="FXP.vista('previa')">Previa</button><button role="tab" class="${vistaPrev === 'ali' ? 'on' : ''}" onclick="FXP.vista('ali')">Alineaciones</button></div>
-   <div class="esc">
-    <div class="fig l">${fL.html}<span class="fn">${esc(sur(fL.name || ''))}</span></div>
-    ${vistaPrev === 'ali' ? `<div class="alis">${col(S.L, 'l')}<span class="v">V</span>${col(S.V, 'r')}</div>`
-      : `<div class="vs"><div class="cr">${badge(S.L.club, 120)}</div><span class="v">V</span><div class="cr">${badge(S.V.club, 120)}</div><div class="cp">${esc(lig)}</div><div class="cl">${esc(clima(m))}</div></div>`}
-    <div class="fig r">${fV.html}<span class="fn">${esc(sur(fV.name || ''))}</span></div>
-   </div>
-   <div class="bts">${BT.map(([k, t, ic, fn]) => `<button class="cb ${k}" onclick="${fn}"><span class="o">${ic}</span><span class="l">${t}</span></button>`).join('')}</div>`;
-  if (el.__h !== html) { el.__h = html; el.innerHTML = html }
+/* [local, visitante]: m.home es siempre tu club y m.away el rival; m.venue dice quién es local de verdad */
+function lados(m, c) {
+  const yo = { o: 1, club: c.club || m.home, f: c.formation, g: m.grlO, xi: (m.own || []).map(x => { const p = x.p || x; return { name: p.name, pos: x.g || p.pos, role: x.role || x.g, r: seg(() => effRating(p, x.g), p.rating) } }) },
+    el = { club: yo.club === m.home ? m.away : m.home, f: (m.tacR || {}).formation, g: m.grlR, xi: (m.riv || []).map(x => ({ name: x.name, pos: x.g || x.pos, role: x.role || x.g, r: x.r })) };
+  return m.venue === 'a' ? [el, yo] : [yo, el];
 }
-const FXP = window.FXP = window.FXP || {};
-Object.assign(FXP, {
-  vista(v) { vistaPrev = v; previa() },
-  jugar() { const m = MAT(); if (m) vistos.add(m); document.body.classList.remove('fx-previa'); const el = $('fxPrev'); if (el) el.remove(); window.scrollTo(0, 0); try { mcVerPartido() } catch (e) { console.warn(e) } },
-  camiseta() { const m = MAT(); if (!m || !window.MCCamisetas) return; let k = null; try { k = MCCamisetas.partido(m.home, m.away) } catch (e) { }
-    const kit = (club, o) => `<div class="fx-kitbox">${F().camiseta(club, { num: 10 })}<b>${esc(club)}</b><small>${o}</small></div>`;
-    openModal(`<div class="fx-mod"><h2>Camisetas del partido</h2><div class="fx-kits">${kit(m.home, 'Titular · local')}${kit(m.away, k && k.usa !== 'titular' ? (k.usa === 'suplente' ? 'Suplente' : 'Tercera') + ' · visitante' : 'Titular · visitante')}</div><p class="fx-sub">El visitante usa la camiseta que más contrasta con la del local.</p><button class="fx-btn pri" onclick="closeModal()">Aceptar</button></div>`) },
-  estadio() { const m = MAT(), c = CAR(); if (!m) return; const ent = /Clima:/.test(clima(m)) ? clima(m).split('·').map(s => s.trim()).filter(Boolean) : [];
-    openModal(`<div class="fx-mod"><h2>Estadio de ${esc(m.home)}</h2><div class="fx-ests">${ent.map(x => `<div>${esc(x.replace(/\.$/, ''))}</div>`).join('')}${c && m.home === c.club ? `<div>Infraestructura · nivel ${+c.stadium || 1}</div>` : ''}<div>${esc(compDe(m))}</div></div><button class="fx-btn pri" onclick="closeModal()">Aceptar</button></div>`) },
-  previa
-});
+/* colores del club que no son casi blanco ni casi negro: tiñen la figura y subrayan el nombre */
+function col(club) { const k = seg(() => MCEscudo.colores(club), []).filter(h => { const n = parseInt(String(h).slice(1), 16), l = (.299 * (n >> 16) + .587 * (n >> 8 & 255) + .114 * (n & 255)) / 255; return l > .12 && l < .82 }); return [k[0] || '#C9CFCB', k[1] || k[0] || '#C9CFCB'] }
+/* la figura: el primer delantero (si no, un medio); con foto del pack va la foto */
+function fig(L, d) { const f = L.xi.find(x => x.pos === 'DEL') || L.xi.find(x => x.pos === 'MED') || L.xi[0] || {}, k = col(L.club), u = f.name && F().cara(f.name);
+  return `<div class="en-fig en-${d}" style="--k:${k[0]};--k2:${k[1]}"><div class="en-im${u ? ' en-pk' : ''}">${u ? `<img src="${esc(u)}" alt="">` : ''}</div><div class="en-nm">${esc(sur(f.name || ''))}</div></div>` }
+/* clima, césped, árbitro y química: los del evento «PREVIA» (js/motor/conexion.js) */
+function ctx(m) { const t = String(((m.events || []).find(x => /PREVIA/.test(x.title || '')) || {}).msg || ''), g = r => (r.exec(t) || [])[1] || ''; return { t, cl: g(/Clima: ([^·.]+)/).trim(), ce: g(/Césped: ([^·.]+)/).trim(), ar: g(/Árbitro (\p{L}+)/u), qu: g(/(\d+) ?%/) } }
+function comp(m, c) { const t = String(m.compLabel || 'Partido'); return m.__titulo || (/^LIGA/i.test(t) ? seg(() => MC12.lgName(c.country) + ' · ', '') + t.replace(/^LIGA\s*·\s*/i, '').replace(/^FECHA/i, 'Fecha') : t) }
+/* el nombre del estadio solo existe para los clubes del ascenso (js/divisiones/registro.js) */
+const est = (m, L) => m.venue === 'n' ? 'Cancha neutral' : seg(() => MC_DIVR.club.get(L.club).estadio) || 'Estadio de ' + L.club;
+/* fuerza de cada línea según el motor, sobre copias (no le deja nada escrito al partido) */
+const FZ = new WeakMap();
+function fz(m) { if (!FZ.has(m)) FZ.set(m, seg(() => { const cp = a => a.map(e => Object.assign({}, e, { _at: 0, _inf: 0 })), t = { own: cp(m.own), riv: cp(m.riv), v2: m.v2 }; return [MCMotor.fuerzas(t, 'o'), MCMotor.fuerzas(t, 'r')] }, 0)); return FZ.get(m) }
 
-try { previa() } catch (e) { }
+function cuerpo(m, c, S, v) {
+  const b = F().badge, t = ctx(m), fl = v ? '' : fig(S[0], 'l'), fr = v ? '' : fig(S[1], 'r');
+  if (vis !== 'ali') return `<div class="en-pv">${fl}<div class="en-mid"><div class="en-cr">${b(S[0].club, 128)}<span>V</span>${b(S[1].club, 128)}</div><h3>${esc(comp(m, c))}</h3><p>${esc(est(m, S[0]))}${t.cl ? '<br>' + esc(t.cl + (t.ce ? ' · Césped ' + (CE[t.ce] || t.ce.toLowerCase()) : '')) : ''}</p></div>${v ? `<div class="en-figs">${fig(S[0], 'l')}${fig(S[1], 'r')}</div>` : fr}</div>`;
+  const lin = (L, i) => `<div class="en-p en-lu"><div class="en-luh">${b(L.club, 34)}<div><b>${esc(L.club)}</b><small>${i ? 'Visitante' : 'Local'}${L.f ? ' · ' + esc(L.f) : ''}</small></div></div>${L.xi.slice(0, 11).map(x => `<div class="en-lur"><i style="background:${PC[x.pos] || PC.MED}"></i><em>${esc(x.role || '')}</em><span>${esc(sur(x.name))}</span><b>${R(x.r) || ''}</b></div>`).join('')}</div>`;
+  let h = `<div class="en-pv en-al">${fl}<div class="en-lus">${lin(S[0], 0)}${lin(S[1], 1)}</div>${fr}</div>`;
+  if (v) { const z = fz(m), a = z && z[S[0].o ? 0 : 1], d = z && z[S[0].o ? 1 : 0], K = F().kpi,
+      stt = (l, x, y) => (x = R(x), y = R(y), x > 0 && y > 0 ? `<div class="en-stt"><span>${x}</span><div><small>${l}</small><i><u style="--v:${R(x / (x + y) * 100)}%"></u></i></div><span>${y}</span></div>` : ''),
+      cmp = stt('MEDIA', S[0].g, S[1].g) + (z ? stt('ATAQUE', a.att, d.att) + stt('MEDIOCAMPO', a.mid, d.mid) + stt('DEFENSA', a.def, d.def) : ''),
+      inf = (t.cl && K('CLIMA', t.cl)) + (t.ce && K('CÉSPED', t.ce)) + (t.ar && K('ÁRBITRO', t.ar)) + (t.qu && K('QUÍMICA', t.qu + ' %', t.qu > 50 ? 'en-g' : ''));
+    h += `<div class="en-vo en-cmpw">${cmp ? `<div class="en-p en-cmp"><div class="en-hd">Comparación</div>${cmp}</div>` : ''}${inf ? `<div class="en-inf4">${inf}</div>` : ''}</div>` }
+  return h;
+}
+function previa() {
+  const sec = $('match'), m = MAT(), c = CAR(), B = D.body; let el = $('fxPrev');
+  const ver = !!(sec && sec.classList.contains('active') && m && c && m.phase === 'pre');
+  B.classList.toggle('fx-previa', ver);
+  if (!ver) { if (el) el.remove(); if (B.dataset.enFondo === 'previa') F().fondo(); return }
+  const ali = vis === 'ali', S = lados(m, c), M = window.MCMov, nuevo = !el;
+  if (nuevo) { el = D.createElement('div'); el.id = 'fxPrev'; el.setAttribute('data-tema', 'fijo');
+    const bt = BT.map((x, i) => `<button${i === 2 ? ' class="en-go" data-pri' : ''} onclick="${x[2]}"><span>${F().I(x[0])}</span>${x[1]}</button>`).join('');
+    el.innerHTML = `<div class="en-band"></div><div class="en-ptabs" role="tablist"><button role="tab" onclick="FXP.vista('previa')">Previa</button><button role="tab" onclick="FXP.vista('ali')">Alineaciones</button></div><div class="en-pvc"></div><div class="en-rb">${bt}</div><nav class="en-dock">${bt}</nav><footer class="en-help"><button onclick="FX.volver()">${F().I('back')}Volver</button><span>MODO CARRERA 13</span></footer>`;
+    sec.insertBefore(el, sec.firstChild) }
+  if (B.dataset.enFondo !== 'previa') F().fondo('previa');
+  el.className = 'en-r en-main en-s-' + (ali ? 'alineaciones' : 'previa');
+  const k = el.children; pinta(k[0], `<b>${esc(S[0].club)}</b><i class="en-x"></i><b>${esc(S[1].club)}</b>`);
+  k[1].querySelectorAll('button').forEach((b, i) => { const on = !i !== ali; b.classList.toggle('en-on', on); b.setAttribute('aria-selected', on) });
+  const p = pinta(k[2], cuerpo(m, c, S, F().vert()));
+  if (M && (nuevo || p)) { if (nuevo) M.momento('previa', el); M.marcador(k[1]); if (ali) M.barras(k[2]) }
+}
+const hoja = (t, h) => openModal(`<div class="en-r en-hj" data-tema="fijo"><h3>${esc(t)}</h3>${h}<div class="en-acts2"><button class="en-btn en-y" onclick="closeModal()">Aceptar</button></div></div>`);
+Object.assign(window.FXP = window.FXP || {}, {
+  previa,
+  vista(v) { const a = vis, el = $('fxPrev'), M = window.MCMov; vis = v; if (M && el && a !== v) M.cambio(el.children[2], previa, { dir: v === 'ali' ? 1 : -1 }); else previa() },
+  jugar() { try { mcVerPartido() } catch (e) { console.warn(e) } },
+  camiseta() { const m = MAT(), c = CAR(); if (!m || !c) return; const S = lados(m, c), u = seg(() => MCCamisetas.partido(S[0].club, S[1].club).usa, ''),
+      kit = (L, o) => `<div>${F().camiseta(L.club, { num: 10 })}<b>${esc(L.club)}</b><small>${o}</small></div>`;
+    hoja('Camisetas del partido', `<div class="en-kits">${kit(S[0], 'Titular · local')}${kit(S[1], (u === 'suplente' ? 'Suplente' : u === 'tercera' ? 'Tercera' : 'Titular') + ' · visitante')}</div><p>El visitante usa la camiseta que más contrasta con la del local.</p>`) },
+  estadio() { const m = MAT(), c = CAR(); if (!m || !c) return; const S = lados(m, c);
+    hoja(est(m, S[0]), `<div class="en-dat">${[...ctx(m).t.split(/[·.]/), S[0].o && 'Infraestructura: nivel ' + (+c.stadium || 1), comp(m, c)].map(x => x && x.trim() ? `<div>${esc(x.trim())}</div>` : '').join('')}</div>`) }
+});
+/* al menú del partido (lo arma y lo repinta js/partido2d/ver-partido.js) se le sacan los dibujitos de los títulos */
+const sh = $('sheet'); if (sh) new MutationObserver(() => sh.querySelectorAll('.vp-op>b').forEach(b => { b.textContent = b.textContent.replace(/^[^\p{L}¿¡]+/u, '') })).observe(sh, { childList: true });
+try { matchMedia('(max-width:600px)').addEventListener('change', previa) } catch (e) { }
 })();
