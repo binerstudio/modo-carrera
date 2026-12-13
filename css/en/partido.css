@@ -342,7 +342,7 @@ body.fx main #fxFin{margin:0}
 #fxFin .en-fin h1{margin:6px 0 0;font:800 68px/1 'Barlow Semi Condensed';text-transform:uppercase;color:var(--en-yx);letter-spacing:.04em;text-shadow:0 0 40px rgba(242,194,48,.45)}
 #fxFin .en-fin.en-empate h1{color:var(--en-w);text-shadow:0 0 40px rgba(245,245,240,.22)}
 #fxFin .en-fin.en-derrota h1{color:var(--en-redx);text-shadow:0 0 40px rgba(229,72,77,.4)}
-#fxFin .en-fin>.en-kick{max-width:100%;text-align:center;text-wrap:balance;line-height:1.35}
+#fxFin .en-fin>.en-kick{max-width:100%;text-align:center;text-wrap:balance}
 .en-sco .badge-wrap{display:contents}
 .en-sco img{width:96px!important;height:96px!important}
 .en-sco b{white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -379,6 +379,7 @@ body.fx main #fxFin{margin:0}
 .en-finres b{margin-left:auto;font:800 18px/1 'Barlow Semi Condensed';font-variant-numeric:tabular-nums}
 @media(max-width:600px){
  #fxFin .en-fin h1{font-size:52px;margin-top:8px}
+ #fxFin .en-fin>.en-kick{line-height:1.4;margin:-2px 0}
  .en-sco img{width:72px!important;height:72px!important}
  .en-f3{padding:0}
  .en-f3>*{display:none!important}
