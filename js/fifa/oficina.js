@@ -31,7 +31,7 @@ function oficina() {
   const G = [['POR', 'Arqueros'], ['DEF', 'Defensores'], ['MED', 'Mediocampistas'], ['DEL', 'Delanteros']].map(g => [g[1], P.filter(p => p.pos === g[0]).reduce((a, p) => a + (+p.wage || 0), 0)]);
   const mx = Math.max(...G.map(g => g[1])) || 1;
   const br = (k, v, cl, tot) => `<div class="en-br${tot ? ' en-tot' : ''}"><span>${k}</span><b class="${cl}">${v}</b></div>`;
-  const tile = (img, t, n, ts, bt) => `<div class="en-p en-tile">${foto(img)}<div><div class="en-tt">${t}</div><div class="en-ts">Nivel ${+n || 1} · ${ts}</div></div><div class="en-row">${bt}</div></div>`;
+  const tile = (img, t, n, ts, bt) => `<div class="en-p en-tile">${foto(img, { m: true })}<div><div class="en-tt">${t}</div><div class="en-ts">Nivel ${+n || 1} · ${ts}</div></div><div class="en-row">${bt}</div></div>`;
   el.innerHTML = FX.cab('finanzas', 'Directiva y finanzas', dep ? 'Objetivo de la temporada: ' + dep[0].toLowerCase() + dep.slice(1) + '.' : '', kpi('CAJA', din(c.budget)) + kpi('SALARIOS / AÑO', din(r1(sal))) + kpi('CONFIANZA', conf + ' %', conf >= 70 ? 'en-g' : conf < 45 ? 'en-rd' : ''))
    + `<div class="en-g3c">
    <div class="en-p en-bal"><div class="en-hd">Balance de la temporada${window.MCE5 && MCE5.panelHTML ? lk('FX.compromisos()', 'Compromisos') : ''}</div>${br('Ingresos', sg(ing), ing ? 'en-g' : '')}${br('Gastos', sg(-gas), gas ? 'en-rd' : '')}${br('Resultado', sg(ing - gas), ing - gas < 0 ? 'en-rd' : ing - gas ? 'en-g' : '', 1)}</div>

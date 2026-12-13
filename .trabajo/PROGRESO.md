@@ -21,9 +21,9 @@ pocas llamadas: al terminar cada agente → commit WIP + lanzar el siguiente; la
    - [x] fichajes — hecha (opus) y revisada el 13-dic: coincide en h y v · [ ] negociacion — lanzado 13-dic (opus)
    - [x] temporada — hecha (opus) y revisada el 13-dic: coincide en h y v · [ ] copas — lanzado 13-dic (opus; + retoque PTS en v)
    - [x] finanzas (oficina) — hecha (opus) y revisada el 13-dic: coincide en h y v
-   - [ ] noticias — lanzado 13-dic (opus)
+   - [x] noticias — hecha (opus) y revisada el 13-dic: coincide en h y v
    - [ ] nuevacarrera — lanzado 13-dic (opus)
-   - [ ] torneos · [ ] cuenta · [ ] federacion
+   - [ ] torneos · [ ] cuenta · [ ] federacion — los tres lanzados el 13-dic (opus)
 3. [ ] Resto de la app a los mismos componentes (inventario: `tests/noche/resto.mjs`, 22 pantallas; GUIA «pantallas sin objetivo propio» + tabla de cabeceras)
 4. [ ] Movimiento fino con las skills (emil-design-eng, animate, choreograph, mobile-native) + `review-animations` → tabla al informe
 5. [ ] Carga: `tests/carga-movil.mjs` ≤ 5350 KB SIN subir el límite (la guía lo pide). 13-dic con el inicio nuevo: **5519 KB** (+169).
@@ -130,3 +130,17 @@ los arreglos se piden al mismo agente con SendMessage (conserva su contexto).
 - Repintado por área: fichajes (#market) y temporada (#league) usan MutationObserver propio; oficina envuelve renderBoard. FX.revisar() sigue llamando solo a FXP.plantel.
 - movimiento.mjs: falla «después de simular … en-p en-fst / club-badge» (final del partido) → fase 4.
 - css/en/plantel.css:7 `.en-sel` acotado a :is(.en-s-plantel,.en-s-tacticas) (se colaba en fichajes).
+
+- Noticias · para el informe: los contadores (comentarios, compartidos, me gusta) y «hace N h» son los que ya mostraba la 13.0, derivados del id
+  (num() y hace(), js/etapa-d/noticias.js:~181): no son datos reales ni lógica nueva. El juego no genera noticias de sanción (la foto `sancion`
+  no aparece). Chevron «Siguiente» en la cabecera del posteo (sin él no se llega a las notas 5+ en h). La hoja de la noticia (.ndHoja) queda 13.0 → fase 3.
+  Poda posible en css/etapa-d.css (arranque): .ndPortal, .ndMast, .ndLead, .ndGrid, .ndCard, .ndVacio (líneas 35-50 y 55) ya no se usan.
+- Inicio · modo elegido en vertical: cuadrado en su lugar, recuadro amarillo, botones «Nueva» / «Cargar» lado a lado (apilados, rediseno:52 —comportamiento—
+  tocaba «Nueva partida» al tocar el centro del mosaico). Pruebas viejas del inicio ya actualizadas (rediseno D, etapa-b 1, escritorio:57 y :87) y revisadas.
+- Fotos: en el celular todas las pantallas hechas piden solo variantes -m (auditoría herramientas/fotos-cel.mjs). Corregido: césped del plantel
+  (cesped-v-m, 83 KB en vez de 410) y los dos mosaicos chicos de Finanzas (-m). En compu: cabeceras y cancha a tamaño completo, mosaicos -m.
+- FASE 3 lista para lanzar: encargo común en encargos/resto.md. Áreas: plantel (plantel-lista, ficha-jugador, entrenamiento, academia) ·
+  temporada (estadisticas, resultados, calendario, mundo, selecciones) · fichajes (negociaciones-renovaciones, deseos/ventas/ofertas/historial) ·
+  oficina (ajustes-carrera, respaldo; hoja de la noticia) · inicio (inicio-sin-partida, personalizar, cargar-partida) · cuenta (ajustes, tienda-gemas, login) ·
+  online (ligas-online) · torneos (asistente, torneo en curso) · federacion (4) · partido (en vivo, entretiempo, sorteo, prensa, celebraciones, logros).
+- tests/logo.mjs «nombre calcado» en celular: actualizar cuando terminen torneos / cuenta / federación (param conNombre en pantalla()).

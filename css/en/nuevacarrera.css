@@ -57,3 +57,84 @@
  .en-s-nuevacarrera .en-cks{grid-auto-rows:minmax(100px,1fr)}
 }
 /* <<< PORTADO:FIN */
+
+/* ================= AJUSTES AL DOM REAL (js/fifa/nuevacarrera.js, raíz #enNC) =================
+   #m12NC (el «motor» de la 13.0) y la tarjeta de la 12.x quedan vivos y ocultos: los usan las pruebas y MC12.ncGo(). */
+body.fx #newcareer>:not(#enNC){display:none!important}
+#enNC button{font-family:'Barlow Semi Condensed';margin:0;min-height:0}
+#enNC :is(.en-ck,.en-chips button){letter-spacing:normal;text-transform:none}
+#enNC .en-ck:not(.en-on){box-shadow:var(--en-sombra)}
+#enNC .en-ck.en-on{box-shadow:inset 0 0 0 2px var(--en-y),0 0 26px rgba(242,194,48,.25)}
+#enNC button:active{transform:none}
+#enNC label{letter-spacing:normal;margin:0}
+#enNC .en-vac{grid-column:1/-1;padding:24px;text-align:center;font:600 14px/1.3 'Barlow Semi Condensed';color:var(--en-mut)}
+/* fila de búsqueda: buscador + región + país (los selects nativos, transparentes encima del campo) */
+.en-s-nuevacarrera .en-fsel{display:contents}
+.en-s-nuevacarrera .en-bus{flex:2;cursor:text}
+.en-s-nuevacarrera .en-bus input{flex:1;min-width:0;height:100%;margin:0;padding:0;border:0;outline:0;background:none;box-shadow:none;font:600 14px/1 'Barlow Semi Condensed';color:var(--en-w);letter-spacing:normal;-webkit-appearance:none;appearance:none}
+.en-s-nuevacarrera .en-bus input::placeholder{color:var(--en-tx2);opacity:1}
+.en-s-nuevacarrera .en-bus input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.en-s-nuevacarrera .en-bus:focus-within{border-color:rgb(var(--en-v) / .32)}
+.en-s-nuevacarrera .en-sel{position:relative;cursor:pointer;min-width:0}
+.en-s-nuevacarrera .en-sel>span{overflow:hidden;text-overflow:ellipsis}
+.en-s-nuevacarrera .en-sel .en-i{margin-left:0!important}
+.en-s-nuevacarrera :is(.en-sel,.en-osel) select{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer;-webkit-appearance:none;appearance:none;font-size:16px}
+.en-s-nuevacarrera select option{background:#101614;color:#F5F5F0}
+.en-s-nuevacarrera :is(.en-sel,.en-osel):focus-within{outline:2px solid var(--en-y);outline-offset:1px}
+/* divisiones como etiquetas (se deslizan si no entran) y el orden */
+.en-s-nuevacarrera .en-lrow{min-width:0}
+.en-s-nuevacarrera .en-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0;position:relative}
+.en-s-nuevacarrera .en-chips::-webkit-scrollbar{display:none}
+#enNC .en-chips button{flex:none;display:inline-flex;align-items:center;height:28px;font:700 12px/1 'Barlow Semi Condensed';padding:6px 9px;border:0;border-radius:2px;background:var(--en-pan2);color:var(--en-t4);white-space:nowrap;cursor:pointer}
+#enNC .en-chips button.en-on{background:rgba(242,194,48,.18);color:var(--en-yx);box-shadow:inset 0 0 0 1px rgba(242,194,48,.5)}
+#enNC .en-chips img{width:16px;height:16px;object-fit:contain;background:#F5F5F0;border-radius:2px;padding:1px;margin-right:6px}
+.en-s-nuevacarrera .en-osel{position:relative;display:inline-flex;align-items:center;gap:4px;cursor:pointer;font:inherit;color:inherit}
+.en-s-nuevacarrera .en-ord>.en-i{pointer-events:none}
+/* grilla de escudos: filas de 135 px (las de la maqueta); con más de 18 equipos la pantalla se desliza */
+.en-s-nuevacarrera .en-nc2{flex:none;align-items:start}
+.en-s-nuevacarrera .en-cks{grid-auto-rows:135px}
+#enNC .en-ck{height:100%;border:0;color:var(--en-w);cursor:pointer;min-width:0}
+#enNC .en-ck .badge-wrap{width:46px!important;height:46px!important;flex:none;display:grid;place-items:center}
+#enNC .en-ck .badge-wrap img,#enNC .en-ck>img{width:46px;height:46px;object-fit:contain}
+#enNC .en-ck b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* el elegido: a la derecha, del alto de tres filas, y queda a la vista al deslizar */
+.en-s-nuevacarrera .en-clb{position:sticky;top:var(--en-arriba);height:calc(135px * 3 + var(--en-gap) * 2);min-height:0}
+#enNC .en-clb>.badge-wrap{width:96px!important;height:96px!important;display:grid;place-items:center;flex:none}
+#enNC .en-clb>.badge-wrap img{width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.6))}
+.en-s-nuevacarrera .en-clb h2{letter-spacing:normal;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.en-s-nuevacarrera .en-clb .en-kv>div{align-items:center;min-height:26px;padding:0}
+.en-s-nuevacarrera .en-dif .en-sg{padding:2px;gap:2px}
+.en-s-nuevacarrera .en-dif .en-sg a{padding:4px 7px;font-size:11.5px;cursor:pointer}
+.en-s-nuevacarrera .en-in input,#enNC .en-in input{width:58%;height:22px;margin:0;padding:0 6px;background:rgb(var(--en-v) / .05);border:1px solid rgb(var(--en-v) / .14);border-radius:2px;box-shadow:none;font:700 12.5px/1 'Barlow Semi Condensed';color:var(--en-w);text-align:right;letter-spacing:normal}
+.en-s-nuevacarrera .en-in input::placeholder{color:var(--en-mut);opacity:1}
+.en-s-nuevacarrera .en-clb .en-btn{flex:none}
+@media(max-width:600px){
+ .en-s-nuevacarrera .en-cks{grid-auto-rows:135px;flex:none}
+ .en-s-nuevacarrera .en-fsel .en-fld{flex:1 1 40%!important}
+ #enNC .en-ck .badge-wrap,#enNC .en-ck .badge-wrap img{width:42px!important;height:42px!important}
+ .en-s-nuevacarrera .en-nc2{flex:none}
+ /* el elegido va en la barra fija de abajo; acá abajo de la grilla quedan sus opciones (dificultad, entrenador, partida) */
+ .en-s-nuevacarrera .en-clb{position:static;height:auto;padding:4px 14px 10px}
+ #enNC .en-clb>:is(.badge-wrap,h2,small,.en-btn){display:none}
+ .en-s-nuevacarrera .en-clb .en-kv{padding:0}
+ .en-s-nuevacarrera .en-clb .en-kv>div:first-child{border-top:0}
+ .en-s-nuevacarrera .en-selb{padding-bottom:env(safe-area-inset-bottom)}
+ .en-s-nuevacarrera .en-selb>div{min-width:0}
+ .en-s-nuevacarrera .en-selb b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #enNC .en-selb .badge-wrap{width:44px!important;height:44px!important;flex:none;display:grid;place-items:center}
+ #enNC .en-selb .badge-wrap img{width:44px;height:44px;object-fit:contain}
+ .en-s-nuevacarrera .en-selb .en-btn{flex:none}
+ .en-s-nuevacarrera .en-in input,#enNC .en-in input{font-size:16px;height:28px}
+}
+/* «Volver»: en horizontal está en la barra de ayuda; en el celular (parado o acostado) no hay barra, va chico en la cabecera */
+#enNC .en-ncv{display:none;height:32px;padding:0 12px 0 8px;font-size:12px;background:rgb(0 0 0 / .45)}
+#enNC .en-ncv .en-i{width:16px;height:16px}
+html.en-acostado #enNC .en-ncv{display:inline-flex}
+@media(max-width:600px){#enNC .en-ncv{display:inline-flex}}
+@media(max-width:600px){#enNC .en-sh .en-rt{position:absolute!important;right:10px;top:10px;margin:0}}
+#enNC .en-selb .en-btn{margin-left:auto}
+#enNC .en-clb .en-btn{margin-top:auto}
+@media(max-width:600px){#enNC .en-fsel .en-fld{flex:1 1 40%!important}}
+#enNC .en-in input{min-height:0;height:22px}
+@media(max-width:600px){#enNC .en-in input{height:30px}}
+.en-s-nuevacarrera .en-chips{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:24px}

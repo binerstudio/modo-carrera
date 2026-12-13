@@ -16,3 +16,10 @@
   etapa-b:139-145 lee #m12NC .cgr > *, #m12ncq/R/L (dispatchEvent input/change), .nch h1, #m12NC h2; rediseno:75 #mc10Q.
 - Enfoque B: raíz nueva .en-r en #newcareer; #m12NC queda vivo y oculto y es el «motor» (mi dibujo lee sus selects/botones y
   llama a MC12.nc*; clic en escudo → clic en su .cc).
+
+## Avance 2
+- [x] 2 implementado: js/fifa/nuevacarrera.js (raíz #enNC; envuelve go para dibujar al entrar + MutationObserver sobre #m12NC),
+  css/en/nuevacarrera.css (después de PORTADO:FIN). Ficha tests/noche/nuevacarrera.mjs reescrita (bloques + clics reales).
+- [x] 3 h y v comparados y medidos (sonda herramientas/nc-medir.js vs nc-medir-maq.js): medidas iguales a la maqueta salvo el
+  corrimiento de 44 px (h) / 40 px (v) hacia arriba porque en fx-sinbarra no hay barra superior (pedido a la base).
+- [x] arnés en los 5 tamaños: OK.

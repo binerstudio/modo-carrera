@@ -26,11 +26,11 @@ body.fx #market.en-mk>#m12K2:not(#_#_){display:none!important}
 .en-s-fichajes[hidden]{display:none!important}
 
 /* botones y campos de verdad dentro del render: nada del estilo por etiqueta de la app */
-.en-s-fichajes{letter-spacing:normal}
-.en-s-fichajes button{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:none;min-height:0;min-width:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.en-s-fichajes button:active{transform:none}
-.en-s-fichajes button.en-btn{font:800 14px/1 'Barlow Semi Condensed';text-transform:uppercase;letter-spacing:.05em;color:var(--en-w);border-radius:var(--en-r)}
-.en-s-fichajes button.en-btn.en-y{color:#141414}
+:is(.en-s-fichajes,.en-s-negociacion){letter-spacing:normal}
+:is(.en-s-fichajes,.en-s-negociacion) button{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:none;min-height:0;min-width:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:is(.en-s-fichajes,.en-s-negociacion) button:active{transform:none}
+:is(.en-s-fichajes,.en-s-negociacion) button.en-btn{font:800 14px/1 'Barlow Semi Condensed';text-transform:uppercase;letter-spacing:.05em;color:var(--en-w);border-radius:var(--en-r)}
+:is(.en-s-fichajes,.en-s-negociacion) button.en-btn.en-y{color:#141414}
 .en-s-fichajes label{letter-spacing:normal;margin:0}
 .en-s-fichajes .en-tt{letter-spacing:.01em}
 
@@ -109,3 +109,34 @@ body.fx #market.en-mk>#m12K2:not(#_#_){display:none!important}
  .en-s-fichajes .en-lr .en-btn{position:absolute;inset:0;width:auto;height:auto;padding:0;border:0;background:none;opacity:0;z-index:1}
  .en-s-fichajes .en-lr .en-btn:focus-visible{opacity:1;background:none;outline:2px solid var(--en-y);outline-offset:-2px;color:transparent}
 }
+
+/* ===== NEGOCIACIÓN (#enNg.en-s-negociacion, hijo de #negos; lo dibuja js/fifa/fichajes.js) · ajustes al juego =====
+   La ficha (.en-fi .en-hero / .en-st3 / .en-blk) es la de css/en/carrera.css; la oferta usa .en-opt / .en-stp / .en-sg / .en-sum /
+   .en-acts2 (css/fifa.css y el tramo PORTADO). Acá: − / + y el segmentado como botones, la estrella de seguimiento en la foto, y
+   el #m12N de la 12.x vivo y oculto (de él se lee el formulario; sus otras pestañas, Renovaciones…, siguen en él). */
+body.fx #negos.en-ng>#m12N:not(#_#_){display:none!important}
+.en-s-negociacion[hidden]{display:none!important}
+.en-s-negociacion .en-ng2{flex:1;min-height:0}
+.en-s-negociacion .en-fi{overflow:hidden}
+body.fx .en-s-negociacion .en-hero h2{color:var(--en-w);letter-spacing:normal;font-family:'Barlow Semi Condensed';border:0;background:none;max-width:calc(100% - 80px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.en-s-negociacion .en-meta .en-bd{font-size:15px;line-height:1}
+.en-s-negociacion .en-hero .en-cara{display:flex;justify-content:center;align-items:flex-end;background:none}
+.en-s-negociacion .en-hero .en-cara img{height:100%;width:auto;aspect-ratio:1;object-fit:cover;object-position:top}
+.en-s-negociacion .en-hero .en-st{position:absolute;right:14px;bottom:12px;width:30px;height:30px;display:grid;place-items:center;padding:0;border:1px solid rgb(var(--en-v) / .16);border-radius:var(--en-r);background:rgb(var(--en-k) / .55);color:var(--en-tx2)}
+.en-s-negociacion .en-hero .en-st .en-i{width:16px;height:16px;stroke-width:1.6}
+.en-s-negociacion .en-hero .en-st.en-on .en-i{fill:var(--en-y);stroke:var(--en-y)}
+.en-s-negociacion .en-fi .en-blk{padding-top:14px}
+.en-s-negociacion .en-fi .en-br{padding:6px 0;gap:12px}
+.en-s-negociacion .en-fi .en-br span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.en-s-negociacion .en-fi .en-br b{flex:none}
+.en-s-negociacion .en-fi .en-br b::first-letter{text-transform:uppercase}
+.en-s-negociacion .en-of{display:flex;flex-direction:column}
+.en-s-negociacion .en-sg>button{flex:1;padding:7px 12px;border:0;border-radius:2px;background:none;font:700 13px/1 'Barlow Semi Condensed';color:var(--en-tx2);white-space:nowrap}
+.en-s-negociacion .en-sg>button.en-on{background:var(--en-y);color:#141414}
+.en-s-negociacion .en-stp>button{width:34px;height:32px;padding:0;border:0;background:none;font:800 18px/32px 'Barlow Semi Condensed';color:var(--en-tx2)}
+.en-s-negociacion .en-stp>button:disabled{opacity:.35;cursor:default}
+.en-s-negociacion .en-stp b{white-space:nowrap}
+.en-s-negociacion .en-of .en-blk{padding-top:12px}
+.en-s-negociacion .en-of .en-rowm+.en-rowm{margin-top:8px}
+.en-s-negociacion .en-sum{margin-top:12px}
+.en-s-negociacion .en-acts2{padding-top:8px}

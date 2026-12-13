@@ -141,7 +141,58 @@ const mirar = () => { const s = $('market'); if (!s || s.__fxObs) return; s.__fx
   /* entrar o salir de la página (clase active) también */
   new MutationObserver(() => { if (!pend) pend = requestAnimationFrame(revisar) }).observe(s, { attributes: true, attributeFilter: ['class'] }) };
 
+/* ================= NEGOCIACIÓN (#enNg, hijo directo de #negos; maqueta S.negociacion en diseno/pantallas2.js:50) ================= */
+const num = v => { v = String(v || '').replace(/[^0-9.,]/g, ''); if (v.indexOf(',') >= 0) v = v.replace(/\./g, '').replace(',', '.'); return parseFloat(v) };   /* parseM de mc12-diseno.js */
+const IMP = { clave: 'Jugador clave', titular: 'Titular', suplente: 'Suplente' };
+const nivel = x => x >= .7 ? ['g', 'var(--en-ok)'] : x >= .4 ? ['o', 'var(--en-nar)'] : ['rd', 'var(--en-red)'];
+const opc = (h, p, ctl) => `<div class="en-opt"><div class="en-tx"><h5>${h}</h5>${p ? `<p>${p}</p>` : ''}</div>${ctl}</div>`;
+const stp = (k, v, menos, mas) => `<div class="en-stp" data-k="${k}"><button type="button" aria-label="Menos"${menos ? ` onclick="${menos}"` : ' disabled'}>−</button><b>${esc(v)}</b><button type="button" aria-label="Más"${mas ? ` onclick="${mas}"` : ' disabled'}>+</button></div>`;
+const prob = (t, x) => { const v = Math.round(x * 100), n = nivel(x); return `<div class="en-rowm"><span>${t}</span><div class="en-mt"><u data-en-barra style="--v:${v}%;--c:${n[1]}"></u></div><b class="en-${n[0]}">${v} %</b></div>` };
+function negociacion() {
+  const sec = $('negos'), c = CAR(), N = $('m12N'); let R = $('enNg');
+  const on = N && N.querySelector('.st button.on'), tab = on && (/negoTab\('(\w+)'\)/.exec(on.getAttribute('onclick') || '') || [])[1];
+  const sg = N && N.querySelector('.pc2 .sg'), id = sg && (/seg\((["'])(.+?)\1\)/.exec(sg.getAttribute('onclick') || '') || [])[2], p = id && jug(id);
+  if (!(sec && c && p && tab === 'fichajes' && sec.classList.contains('active'))) { if (R && !R.hidden) R.hidden = true; if (sec && sec.classList.contains('en-ng')) sec.classList.remove('en-ng'); return }
+  if (!R) { R = document.createElement('div'); R.id = 'enNg'; R.className = 'en-r en-main en-s-negociacion'; R.setAttribute('data-tema', 'fijo'); R.innerHTML = '<div class="en-g2c en-ng2"><div class="en-p en-fi"></div><div class="en-p en-of"></div></div>'; sec.insertBefore(R, N.nextSibling) }
+  if (R.hidden) R.hidden = false; if (!sec.classList.contains('en-ng')) sec.classList.add('en-ng');
+  /* lo que el formulario de la 12.x tiene ahora (NG es privado): tipo, monto, años y salario */
+  const v = s => (N.querySelector(s) || {}).value, def = v('select[onchange*="nType"]') !== 'loan';
+  const fee = num(v('#m12n_fee')) || 0, wage = num(v('#m12n_wage')) || +p.wage || 0, anos = +(/(\d+) temporadas/.exec(($('m12nRes') || {}).textContent || '') || [])[1] || +v('select[onchange*="nYears"]') || 3;   /* MC12.nYears no mueve el <select>: el resumen sí */
+  const ch = seguro(() => MCE5.chance(p, def ? fee : p.value, wage), { club: .5, pl: .5 }), cx = seguro(() => MCE5.ctxClub(p), null);
+  const pide = seguro(() => MCReglas.pideJugador(p, MCE5.ctxJugador(p)).sueldo, 0), n = seguro(() => c.e5.neg[id], null), cl = esc(p.club);
+  const band = seguro(() => MC10.flag(p.nat), ''), u = F().cara(p.name), I = F().I, seg = sg.classList.contains('on');
+  const deals = (c.marketDeals || []).filter(d => d.player === p.name && /Fichaje|Pr.stamo/i.test(d.kind || '')).slice(-3).reverse();
+  const hist = (n && n.contra ? [`<div class="en-br"><span>Contraoferta de ${cl}: pide ${esc(plata(n.contra.monto))}</span><b class="en-o">Pendiente</b></div>`] : [])
+    .concat(deals.map(d => `<div class="en-br"><span>${esc(d.kind)} · ${esc(d.detail || '')}</span><b class="en-${/ACEPT|ACUERDO/.test(d.status) ? 'g' : /RECHAZ/.test(d.status) ? 'rd' : 'o'}">${esc(String(d.status || '').charAt(0) + String(d.status || '').slice(1).toLowerCase())}</b></div>`));
+  pinta(R.querySelector('.en-fi'), `<div class="en-hero en-noche">${u ? `<div class="en-ph en-cara"><img src="${esc(u)}" alt=""></div>` : F().foto('jugador-busto')}<div class="en-kick">${esc(p.pos)} · ${esc(p.age)} años${p.free ? ' · Libre' : p.listed ? ' · Transferible' : ''}</div><h2 title="${esc(p.name)}">${esc(nomCorto(p.name))}</h2>
+ <div class="en-meta">${p.nat && p.nat !== '—' ? `${band ? `<span class="en-bd">${band}</span>` : ''}${esc(p.nat)}` : ''}${F().badge(p.club, 20)}${cl}</div><div class="en-dia"><b>${esc(p.rating)}</b></div>
+ <button type="button" class="en-st${seg ? ' en-on' : ''}" aria-pressed="${seg}" aria-label="${seg ? 'Dejar de seguir' : 'Seguir'}" title="${seg ? 'Dejar de seguir' : 'Seguir'}" onclick="FXP.ngSeg(${q(id)})">${ESTRELLA}</button></div>
+ <div class="en-st3"><div><small>VALOR</small><b>${esc(plata(p.value))}</b></div><div><small>SALARIO ACTUAL</small><b>${esc(plata(p.wage))} / año</b></div><div><small>CONTRATO</small><b>${p.contract ? 'Jun ' + (c.season + (+p.contract)) : '—'}</b></div></div>
+ ${cx ? `<div class="en-blk en-hx"><div class="en-kick">Informe del ojeador</div><div class="en-br"><span>Importancia en ${cl}</span><b>${esc(IMP[cx.imp] || cx.imp)}</b></div><div class="en-br"><span>Economía de ${cl}</span><b>${esc(seguro(() => MCReglas.ecoTexto(cx.eco.b, cx.eco.sv), ''))}</b></div><div class="en-br"><span>Cláusula de rescisión (estimada)</span><b>${esc(plata(cx.clausula))}</b></div></div>` : ''}
+ ${hist.length ? `<div class="en-blk en-hx"><div class="en-kick">Historial</div>${hist.join('')}</div>` : ''}`);
+  const te = (+c.budget || 0) - fee, adj = (k, d) => `FXP.ngAdj('${k}',${d})`;
+  pinta(R.querySelector('.en-of'), `<div class="en-hd">Tu oferta</div>
+ ${opc('Tipo de operación', '', `<div class="en-sg" role="group" aria-label="Tipo de operación"><button type="button"${def ? ' class="en-on" aria-pressed="true"' : ' aria-pressed="false"'} onclick="MC12.nType('def')">Compra</button><button type="button"${def ? ' aria-pressed="false"' : ' class="en-on" aria-pressed="true"'} onclick="MC12.nType('loan')">Préstamo</button></div>`)}
+ ${def ? opc('Monto', n && n.contra ? `${cl} pide ${esc(plata(n.contra.monto))}.` : `Valor de mercado: ${esc(plata(p.value))}.`, stp('fee', plata(fee), fee > 0 && adj('fee', -1), adj('fee', 1)))
+    + opc('Contrato', '', stp('anos', `${anos} años`, anos > 2 && `FXP.ngAnos(${anos - 1},-1)`, anos < 5 && `FXP.ngAnos(${anos + 1},1)`))
+    + opc('Salario anual', pide ? `Su agente pide cerca de ${esc(plata(pide))}.` : '', stp('wage', plata(wage), wage > .1 && adj('wage', -1), adj('wage', 1)))
+    : opc('Préstamo', esc((N.querySelector('.of2 .hint') || {}).textContent || ''), '')}
+ <div class="en-blk"><div class="en-kick">Probabilidad de que acepten</div>${prob('El club', ch.club)}${prob('El jugador', ch.pl)}</div>
+ ${def ? `<div class="en-sum"><div>Pagás<b>${esc(plata(fee))}</b></div><div>Te queda<b${te < 0 ? ' class="en-rd"' : ''}>${te < 0 ? '−' : ''}${esc(plata(Math.abs(te)))}</b></div><div>Margen salarial<b>${esc(plata(margen(c)))}</b></div></div>` : ''}
+ <div class="en-acts2"><button type="button" class="en-btn" onclick="go('market')">Cancelar</button><button type="button" class="en-btn en-y" onclick="MC12.nSend()">${def ? 'Enviar oferta' : 'Armar préstamo'}</button></div>`);
+  if (window.MCMov) try { MCMov.marcador(R.querySelector('.en-sg')); MCMov.barras(R) } catch (e) { }
+}
+/* − / +: llaman a lo de siempre (MC12.nAdj, MC12.nYears) y el número nuevo entra desde abajo o desde arriba */
+function paso(k, d, f) { f(); try { negociacion() } catch (e) { } const b = document.querySelector(`#enNg [data-k="${k}"] b`); if (b && window.MCMov) try { MCMov.paso(b, d > 0) } catch (e) { } }
+const ngAdj = (k, d) => paso(k, d, () => MC12.nAdj(k, d)), ngAnos = (a, d) => paso('anos', d, () => MC12.nYears(a));
+function ngSeg(id) { MC12.seg(id); try { negociacion() } catch (e) { } const b = document.querySelector('#enNg .en-hero .en-st'); if (b && window.MCMov) try { MCMov.rebote(b) } catch (e) { } }
+let pendN = 0, intentos = 0;
+const revisarN = () => { pendN = 0; try { negociacion() } catch (e) { console.warn('FX negociación', e) } };
+const mirarN = () => { const s = $('negos'); if (!s) { if (intentos++ < 20) setTimeout(mirarN, 500); return } if (s.__fxObs) return; s.__fxObs = 1;
+  new MutationObserver(L => { if (pendN || L.every(m => m.target.closest && m.target.closest('#enNg'))) return; pendN = requestAnimationFrame(revisarN) }).observe(s, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+  revisarN() };
+
 const FXP = window.FXP = window.FXP || {};
-FXP.mercado = mercado; FXP.mkFav = fav; FXP.mkEdad = edad;
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { mirar(); revisar() }); else { mirar(); revisar() }
+FXP.mercado = mercado; FXP.mkFav = fav; FXP.mkEdad = edad; FXP.negociacion = negociacion; FXP.ngAdj = ngAdj; FXP.ngAnos = ngAnos; FXP.ngSeg = ngSeg;
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { mirar(); revisar(); mirarN() }); else { mirar(); revisar(); mirarN() }
 })();

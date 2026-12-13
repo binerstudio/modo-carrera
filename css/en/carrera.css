@@ -65,7 +65,7 @@
  .en-c3 .en-ts{display:none}
  /* plantel */
  .en-pitch{perspective:1100px;min-height:430px}
- .en-grass{left:4%;right:4%;transform:rotateX(24deg)}
+ .en-grass{left:4%;right:4%;transform:rotateX(24deg);background-image:url(../../assets/ui/cesped-v-m.webp)} /* GUIA «Imágenes»: -m en celular (83 KB en vez de 410) */
  .en-card{width:54px}
  .en-card .en-f{height:46px}
  .en-card .en-ov{font-size:15px}
@@ -94,3 +94,5 @@
 .en-dia{border:0;box-shadow:inset 0 0 0 2px var(--en-y)}
 .en-card.en-on{border-color:transparent;outline:1px solid var(--en-y);outline-offset:-1px}
 /* <<< AJUSTES:FIN */
+/* celular acostado: la composición horizontal escalada, con la foto -m */
+html.en-acostado .en-grass{background-image:url(../../assets/ui/cesped-v-m.webp)}

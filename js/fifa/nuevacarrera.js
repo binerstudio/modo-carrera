@@ -12,7 +12,7 @@ const $ = id => document.getElementById(id), { esc, badge, I } = FX;
 const DR = () => window.MC_DIVR || null;
 const LG = c => { try { return (LEAGUES[c] || {}) } catch (e) { return {} } };
 const pais = c => { const R = DR(); try { return R && R.esDiv(c) ? R.paisDe(c) : c } catch (e) { return c } };
-const corto = c => { const n = String(LG(c).nombre || c), p = pais(c); return n.replace(new RegExp('\\s*' + p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$'), '') || n };
+const corto = c => { const n = String(LG(c).nombre || c), p = pais(c); return (n.replace(new RegExp('\\s*' + p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$'), '') || n).replace(/ · (Zona|Grupo) /, ' · ') };
 const logo = c => { try { return DR() ? DR().logoLiga(c) : null } catch (e) { return null } };
 const grl = k => { try { return Math.round(mcTeamGRL(k)) } catch (e) { return null } };
 const plata = v => { try { return window.mcMoney ? mcMoney(v) : '$' + v + 'M' } catch (e) { return '' } };
@@ -27,7 +27,7 @@ function raiz() {
   const pg = $('newcareer'); if (!pg) return null;
   let el = $('enNC'); if (el && el.parentNode === pg) return el;
   el = document.createElement('div'); el.id = 'enNC'; el.className = 'en-r en-main en-s-nuevacarrera'; el.dataset.tema = 'fijo';
-  el.innerHTML = FX.cab('modo-carrera', 'Nueva carrera', 'Elegí país, liga y equipo.', '', 'right 30%')
+  el.innerHTML = FX.cab('modo-carrera', 'Nueva carrera', 'Elegí país, liga y equipo.', `<button type="button" class="en-btn en-ncv" onclick="FX.volver()">${I('back')}Volver</button>`, 'right 30%')
     + `<div class="en-frow"><label class="en-fld en-bus">${I('user')}<input id="enNCq" type="search" placeholder="Buscar equipo…" aria-label="Buscar equipo" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="MC12.ncQ(this.value)"></label><span class="en-fsel"></span></div>
     <div class="en-lrow"><div class="en-chips" role="group" aria-label="División"></div><div class="en-ord"></div></div>
     <div class="en-g2c en-nc2"><div class="en-cks"></div><div class="en-p en-clb"></div></div>
@@ -51,7 +51,7 @@ function pintar(entrar) {
   const cc = [...M.querySelectorAll('.cgr > .cc')], buscando = !!(q && q.value.trim().length >= 3);
   let cl = cc.map((b, i) => { const n = (b.querySelector('b') || {}).textContent || ''; return { i, n, g: grl(n), on: b.classList.contains('on'), sm: (b.querySelector('small') || {}).textContent || '' } });
   if (ORD === 'media') cl.sort((a, b) => (b.g || 0) - (a.g || 0) || a.i - b.i); else cl.sort((a, b) => a.n.localeCompare(b.n, 'es'));
-  el.querySelector('.en-ord').innerHTML = `<b>${cl.length} equipo${cl.length === 1 ? '' : 's'}</b> · <label class="en-osel">Ordenar: <span>${ORD === 'media' ? 'Media' : 'Nombre'}</span>${I('chev')}<select aria-label="Ordenar" onchange="FX.ncOrden(this.value)">${opts([['media', 'Media'], ['nombre', 'Nombre']], ORD)}</select></label>`;
+  el.querySelector('.en-ord').innerHTML = `<b>${cl.length} equipo${cl.length === 1 ? '' : 's'}</b><label class="en-osel">· Ordenar: <span>${ORD === 'media' ? 'Media' : 'Nombre'}</span><select aria-label="Ordenar" onchange="FX.ncOrden(this.value)">${opts([['media', 'Media'], ['nombre', 'Nombre']], ORD)}</select></label>${I('chev')}`;
   el.querySelector('.en-cks').innerHTML = cl.map(c => `<button type="button" class="en-p en-ck${c.on ? ' en-on' : ''}" data-i="${c.i}" onclick="FX.ncClub(${c.i})">${badge(c.n, 46)}<b>${esc(c.n)}</b><small>${c.g ? c.g + ' GRL' : ''}${buscando && c.sm ? (c.g ? ' · ' : '') + esc(pais(c.sm)) : ''}</small></button>`).join('') || '<p class="en-vac">No se encontraron equipos.</p>';
   /* el elegido */
   const e = cl.find(c => c.on), dif = ($('difficulty') || {}).value || 'Normal';

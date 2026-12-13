@@ -62,8 +62,8 @@ export default {
     await page.click('#enMk .en-mas'); await page.waitForTimeout(250);
     const mas = await page.evaluate(ESTADO); if (mas.n <= ini.n) f.push(`fichajes: «Mostrar más» no suma jugadores (${ini.n} → ${mas.n})`);
     await page.click(ctx.vertical ? '#enMk .en-lr >> nth=0' : '#enMk .en-lr .en-btn >> nth=0'); await page.waitForTimeout(250);
-    const neg = await page.evaluate(() => { const n = document.getElementById('m12N'); return !!n && n.getClientRects().length > 0 });
-    if (!neg) f.push('fichajes: Fichar no abre la negociación (#m12N)');
+    const neg = await page.evaluate(() => { const n = document.getElementById('enNg'); return !!n && !n.hidden && n.getClientRects().length > 0 });
+    if (!neg) f.push('fichajes: Fichar no abre la negociación (#enNg)');
     await page.evaluate(() => { try { closeModal() } catch (e) { } MC12.k2Reset(); go('market'); MC12.k2Tab('buy') }); await page.waitForTimeout(250);
     return f;
   }
