@@ -96,7 +96,7 @@ html.mc-claro #ebClubMenu{box-shadow:0 12px 32px rgba(15,23,42,.14)}
 #ebClubMenu .mh{display:flex;align-items:center;gap:10px;padding:10px 10px 12px;border-bottom:1px solid var(--eb-line);margin-bottom:4px}
 #ebClubMenu .mh b{display:block;font-size:16px;font-weight:600}#ebClubMenu .mh small{font-size:12px;color:var(--eb-tx2)}
 #ebClubMenu .mi{display:flex;align-items:center;gap:10px;width:100%;padding:12px 10px;border:0;border-radius:10px;background:none;color:inherit;text-align:left;cursor:pointer;font-family:inherit}
-#ebClubMenu .mi:hover,#ebClubMenu .mi:focus-visible{background:var(--eb-s2)}
+#ebClubMenu .mi:focus-visible{background:var(--eb-s2)}@media (hover:hover) and (pointer:fine){#ebClubMenu .mi:hover{background:var(--eb-s2)}}
 #ebClubMenu .mi .t{flex:1;min-width:0}#ebClubMenu .mi b{display:block;font-size:15px;font-weight:600}#ebClubMenu .mi small{display:block;font-size:12px;color:var(--eb-tx2);margin-top:2px}
 #ebClubMenu .mi .v{font-size:15px;font-weight:600}#ebClubMenu .mi svg{width:16px;height:16px;color:var(--eb-tx2)}
 #ebClubMenu .mi.sec b{font-weight:500;color:var(--eb-tx2)}

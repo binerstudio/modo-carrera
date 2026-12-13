@@ -284,3 +284,29 @@ comparar a píxel (corrió con la máquina cargada: tiempos vencidos y datos dis
 - tests/logo.mjs actualizada (logo de un color en oscuro, solo símbolo en celular, torneos/ligas con la barra del inicio a la vista).
 - FALTA: review-animations (tabla), pasada final única (5 tamaños con --resto-todos + todas las pruebas largas una vez), pruebas viejas que fallen ahí,
   verificación de lógica intacta (diffs), INFORME, borrar .trabajo/, push final sin [skip ci], CI verde, capturas-ci, link.
+
+## 5.ª parte (13-dic, 23:20 UTC) · pasada final y revisión de movimiento
+
+**Pasada final** (`herramientas/final.sh`, copia congelada `snap/final1` = commit d680b1a, puerto 8090; salida en `suite2/`):
+- Parte en paralelo: TERMINÓ, las 26 en rc=0 (v3juego, ficha, temporadas, rotacion, mercado, eventos, v3marcador, integracion,
+  online-sin-cuenta, etapa6, rediseno, cuenta, zona-torneo, ligas, divisiones, escritorio, partido-igual, etapa-a/b/c/d, ascensos,
+  actualizacion-sw, online-nucleo, logo, federacion).
+- Parte en fila (corriendo): noche --resto-todos (5 tamaños), movimiento, carga-movil, actualizacion ×2. Mirar `suite2/resumen.txt`
+  (termina en FIN2) y `suite2/noche.log`.
+
+**Revisión de movimiento (review-animations) — arreglos hechos DESPUÉS de d680b1a (hay que volver a correr movimiento, carga-movil
+y un arnés corto sobre el árbol de trabajo antes de entregar):**
+1. `:hover` fuera de `@media (hover:hover) and (pointer:fine)`: 3 en css/fifa.css y 18 en hojas 12.x (mc12-diseno, mc12-carrera,
+   etapa-b) → todos adentro (herramientas/hover-lista.mjs da «fuera: 0»; hover-encerrar.mjs hizo el cambio).
+2. Teclado («Nada que se dispare con el teclado»): js/movimiento.js `tecla()` / `vivo()` / `teclado()` + `html[data-en-tecla]`
+   (css/movimiento.css, al final). Paso nuevo en tests/movimiento.mjs.
+3. Aro de ¡A JUGAR!: se detiene con :hover / :active / :focus-visible.
+4. Salidas: `MCMov.cierra(velo, donde)` (ventanas propias: #ndVer y #mcOnRel solas por el observador; cuenta `.chj`, ligas `.lhj`
+   y torneos `.tmenu` la llaman desde su render); `#eaPanel` sale por CSS (css/en/partido.css) y su hoja se vuelve a poder
+   arrastrar después de cada repintado; velo de la ficha del plantel con transición (css/en/plantel.css); avisos que vencen
+   (`avisoSale`); `.mcLogroToast.fuera` 200 ms; `.ndAviso` / `.mdFlash` 400 ms entrar, 200–240 salir; `.fdAviso` sumado a los avisos.
+5. Torneos: sus ventanas (`.tmenu`) entran con MCMov.ventana y el menú ⋮ de la zona sale desde el botón (160 ms).
+Guiones de comprobación: `tmp-rev/salidas.mjs` y `tmp-rev/salidas2.mjs` (movimiento prendido).
+
+**Falta:** tabla y veredicto de review-animations en el informe; mirar noche de 5 tamaños; verificación «lógica intacta»;
+INFORME; borrar `.trabajo/`; entrega sin [skip ci]; CI en verde; capturas-ci; link.

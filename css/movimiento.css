@@ -1,5 +1,5 @@
 /* MODO CARRERA · «Estadio de noche» · MOVIMIENTO (diseno/MOVIMIENTO.md)
-   Valores, base de celular, respuesta al toque, marcador, interruptor, aro de ¡A JUGAR!, ventana / hoja y avisos.
+   Valores, base de celular, respuesta al toque, marcador, interruptor, aro de ¡A JUGAR!, ventana / hoja, avisos y teclado.
    Hoja data-tema="fijo"; se carga al arranque, después de css/fifa.css y de css/en/<área>.css.
    Todo cuelga de html.mc-mov (movimiento prendido: la clase la pone js/movimiento.js), menos la base de celular.
    Solo se animan transform / scale / translate / opacity / clip-path (y el color al pasar el mouse). */
@@ -63,6 +63,9 @@ html.mc-mov .en-tg:active{scale:.95}
 html.mc-mov :is(.en-rb,.en-dock) .en-go span{position:relative}
 html.mc-mov :is(.en-rb,.en-dock) .en-go span::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--en-y,#F2C230);opacity:0;pointer-events:none;animation:en-aro 6s 2.5s infinite var(--ease-out)}
 @keyframes en-aro{0%{opacity:.7;scale:1}16%,100%{opacity:0;scale:1.45}}
+/* mientras se lo está por apretar no llama la atención: el aro vuelve a empezar (con su espera) cuando el puntero se va */
+@media (hover:hover) and (pointer:fine){html.mc-mov :is(.en-rb,.en-dock) .en-go:hover span::after{animation:none}}
+html.mc-mov :is(.en-rb,.en-dock) .en-go:is(:active,:focus-visible) span::after{animation:none}
 
 /* 6. cambio de pantalla: la vista vieja queda encima mientras entra la nueva (js/movimiento.js) */
 html.mc-mov main>.page.active{animation:none}
@@ -70,6 +73,7 @@ html.mc-mov .page.en-sale:not(#_#_){position:fixed!important;margin:0!important;
 html.mc-mov .en-fantasma{position:absolute!important;left:0;right:0;margin:0!important;z-index:6;overflow:hidden;box-sizing:border-box;pointer-events:none!important}
 /* la capa de pantalla completa que se cerró queda encima, sin eventos, mientras se desvanece */
 [data-en-sale]{pointer-events:none!important}
+html.mc-mov [data-en-sale],html.mc-mov [data-en-sale] *{transition:none!important}   /* la que sale no vuelve a entrar (@starting-style) al quedar encima */
 
 /* 7. ventana en compu, hoja en celular, avisos */
 html.mc-mov #modal:not(.open){pointer-events:none}
@@ -93,10 +97,15 @@ html.mc-mov #modal:not(.open){pointer-events:none}
   @starting-style{html.mc-mov #modal.open>#sheet{transform:translateY(100%)}}
  }
  /* avisos: entran desde abajo con fundido; se cierran deslizándolos (js/movimiento.js) */
- html.mc-mov :is(.x-toast,.ctoast,.mcLogroToast){animation:none!important;translate:0 0;transition:translate 400ms var(--ease-out),opacity 400ms var(--ease-out)}
- html.mc-mov :is(.x-toast,.ctoast){touch-action:none;user-select:none;-webkit-user-select:none}
- @starting-style{html.mc-mov :is(.x-toast,.ctoast,.mcLogroToast){translate:0 16px;opacity:0}}
+ html.mc-mov :is(.x-toast,.ctoast,.mcLogroToast,.fdAviso){animation:none!important;translate:0 0;transition:translate 400ms var(--ease-out),opacity 400ms var(--ease-out)}
+ html.mc-mov :is(.x-toast,.ctoast,.fdAviso){touch-action:none;user-select:none;-webkit-user-select:none}
+ @starting-style{html.mc-mov :is(.x-toast,.ctoast,.mcLogroToast,.fdAviso){translate:0 16px;opacity:0}}
 }
+/* avisos que el juego prende y saca con una clase (.ndAviso.in de noticias, .mdFlash.in / .out de celebraciones): entran en
+   400 ms y salen más corto, por donde entraron */
+html.mc-mov :is(.ndAviso,.mdFlash){animation:none;transition:transform 200ms var(--ease-out),opacity 200ms var(--ease-out)}
+html.mc-mov :is(.ndAviso,.mdFlash).in{transition:transform 400ms var(--ease-out),opacity 400ms var(--ease-out)}
+html.mc-mov .mdFlash.out{transition:transform 240ms var(--ease-out),opacity 240ms var(--ease-out)}
 @supports not (transition-behavior:allow-discrete){
  /* navegadores sin transiciones de display: solo la entrada */
  html.mc-mov #modal.open{animation:en-velo 200ms ease}
@@ -125,5 +134,12 @@ html.mc-mov :is(.mcLogroToast,.en-brilla)::after{content:"";position:absolute;in
  html.mc-mov #modal{transition:opacity 160ms ease,display 160ms allow-discrete!important}
  html.mc-mov #modal.open{transition:opacity 200ms ease!important}
  html.mc-mov #modal>#sheet:not(#_){transform:none;animation:none;transition:none}
- html.mc-mov :is(.x-toast,.ctoast,.mcLogroToast):not(#_){translate:none;transition:opacity 300ms ease!important}
+ html.mc-mov :is(.x-toast,.ctoast,.mcLogroToast,.fdAviso):not(#_){translate:none;transition:opacity 300ms ease!important}
+ html.mc-mov .ndAviso:not(#_){transform:none!important;transition:opacity 300ms ease!important}
+ html.mc-mov .mdFlash:not(#_){transform:translate(-50%,0)!important;transition:opacity 300ms ease!important}
 }
+
+/* nada que se dispare con el teclado se anima: mientras dura ese gesto (js/movimiento.js pone html[data-en-tecla]) todo llega a
+   su estado final en el acto (:not(#_#_#_) para ganarle a cualquier transición de la app, con o sin !important) */
+html.mc-mov[data-en-tecla]:not(#_#_#_) *,html.mc-mov[data-en-tecla]:not(#_#_#_) *::before,html.mc-mov[data-en-tecla]:not(#_#_#_) *::after{transition:none!important;animation-duration:0s!important;animation-delay:0s!important}
+html.mc-mov[data-en-tecla]:not(#_#_#_) :active{scale:none!important}

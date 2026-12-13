@@ -75,6 +75,7 @@ async function alEntrar() {
 function render() {
   const el = host(); if (!el) return; const y = el.scrollTop, M = window.MCMov, vj = {};
   if (M && M.on()) el.querySelectorAll('[data-mk]').forEach(n => { vj[n.dataset.mk] = n });
+  const hv = M && M.cierra && !V.hoja ? el.querySelector(':scope>.chj:not([data-en-sale])') : null;   /* la hoja que se cierra: sale (MCMov.cierra) */
   const P = { login, cuenta, perfil: pPerfil, nube: pNube, stats, logros, ajustes: pAjustes, acerca, privacidad, texto }[V.p] || login;
   el.className = 'cv-' + V.p;
   el.innerHTML = `<div class="cw">${P === login ? P() : `<div class="en-r en-cta" data-tema="fijo">${P()}</div>`}</div>${V.hoja ? hoja() : ''}${cargando ? `<div class="ccarga"><div class="en-p"><i></i>${esc(cargando)}</div></div>` : ''}`;
@@ -85,6 +86,7 @@ function render() {
   if (M) try {
     el.querySelectorAll('[data-mk]').forEach(n => { const o = vj[n.dataset.mk]; if (o) { [...o.attributes].forEach(a => n.hasAttribute(a.name) || o.removeAttribute(a.name)); [...n.attributes].forEach(a => o.setAttribute(a.name, a.value)); o.innerHTML = n.innerHTML; n.replaceWith(o); n = o } if (!n.matches('.en-tg')) M.marcador(n) });
     const b = el.querySelector('.chj>.b'); if (b) M.hoja(b, { cerrar: () => MCCuenta._hoja(null) });
+    if (hv) M.cierra(hv, el);
   } catch (e) { }
 }
 /* la cuenta es parte de ONLINE: mientras está abierta, esa es la pestaña marcada del inicio (al cerrar, MCInicio.build la repone) */

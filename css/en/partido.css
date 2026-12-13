@@ -483,6 +483,20 @@ body.fx #eaPanel .ea-ok{background:var(--en-y);border:1px solid var(--en-y);colo
  body.fx #eaPanel .ea-pn{border-radius:10px 10px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.6)}
  body.fx #eaPanel .ea-row select{font-size:16px}
 }
+/* movimiento: la entrada la da MCMov.ventana (js/fifa/partido.js); al cerrarla (js/carrera/etapa-a.js le saca .on) sale en
+   160 ms y, en el celular, baja en 300 ms. Mientras sale no toma toques */
+@supports (transition-behavior:allow-discrete){
+ html.mc-mov body.fx #eaPanel:not(.on){opacity:0;pointer-events:none;transition:opacity 160ms ease,display 160ms allow-discrete}
+ html.mc-mov body.fx #eaPanel:not(.on) .ea-pn{transform:scale(.97);transition:transform 160ms var(--ease-out)}
+ @media(max-width:600px){
+  html.mc-mov body.fx #eaPanel:not(.on){transition:opacity 260ms ease,display 300ms allow-discrete}
+  html.mc-mov body.fx #eaPanel:not(.on) .ea-pn{transform:translateY(100%);transition:transform 300ms var(--ease-drawer)}
+ }
+ @media (prefers-reduced-motion:reduce){
+  html.mc-mov body.fx #eaPanel:not(.on):not(#_#_){transition:opacity 160ms ease,display 160ms allow-discrete!important}
+  html.mc-mov body.fx #eaPanel:not(.on) .ea-pn{transform:none;transition:none}
+ }
+}
 /* ---------- partido en vivo, celular ---------- */
 @media(max-width:600px){
  body.fx #m12M .np b{font-size:14px}

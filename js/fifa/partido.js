@@ -173,10 +173,12 @@ function vivo() {
 
 /* ---------- ventanas y momentos de otros módulos: solo el movimiento (MOVIMIENTO.md) ----------
    · «Tácticas y cambios» (js/carrera/etapa-a.js): MCMov.ventana al abrir; en el celular es hoja y se cierra arrastrándola
+     (cada cambio de táctica repinta el panel entero: a la caja nueva se le vuelve a dar el arrastre); la salida, en css/en/partido.css
    · sorteo (#eaSorteo, js/carrera/etapa-a.js): el juego ya revela los cruces de a uno con su ritmo (MC_SORTEO_MS); a cada
      bolilla que cae se le da su entrada con MCMov.momento('sorteo') */
 { const P = window.MCPartidoPanel; if (P && P.abrir && !P.abrir.__en) { const o = P.abrir, w = function () { const ya = seg(() => P.abierto()), r = o.apply(this, arguments), M = window.MCMov, v = $('eaPanel');
-      if (!ya && M && v && seg(() => P.abierto())) try { const pn = v.firstElementChild; M.ventana(pn, v); if (F().vert()) M.hoja(pn, { cerrar: () => P.cerrar() }) } catch (e) { } return r }; w.__en = 1; P.abrir = w } }
+      if (!ya && M && v && seg(() => P.abierto())) try { const pn = v.firstElementChild, hj = () => { const x = v.firstElementChild; if (x && F().vert()) M.hoja(x, { cerrar: () => P.cerrar() }) };
+        M.ventana(pn, v); hj(); if (!v.__en) { v.__en = 1; new MutationObserver(hj).observe(v, { childList: true }) } } catch (e) { } return r }; w.__en = 1; P.abrir = w } }
 const bolillas = ms => { const M = window.MCMov; if (M) ms.forEach(x => { const t = x.target; if (x.attributeName === 'class' && t.classList.contains('slot') && t.classList.contains('in') && !t.__en) { t.__en = 1; try { M.momento('sorteo', $('eaSorteo'), { bolillas: [t] }) } catch (e) { } } }) };
 const sorteo = () => { const s = $('eaSorteo'); if (s && !s.__en) { s.__en = 1; new MutationObserver(bolillas).observe(s, { subtree: true, attributes: true, attributeFilter: ['class'] }) } return !!s };
 if (!sorteo()) { const o = new MutationObserver(() => { if (sorteo()) o.disconnect() }); o.observe(D.body, { childList: true }) }

@@ -149,12 +149,18 @@ body.fx .en-s-plantel .en-hero h2{color:var(--en-w);letter-spacing:normal;font-f
  .en-s-plantel .en-fi .en-hero{min-height:128px}
  .en-s-plantel .en-fi .en-acts{margin-top:6px}
  .en-s-plantel .en-fi .en-acts .en-btn{height:40px}
- /* movimiento (solo con html.mc-mov): la hoja sube en 480 ms y baja más corto; el velo aparece con fundido.
+ /* movimiento (solo con html.mc-mov): la hoja sube en 480 ms y baja más corto; el velo se oscurece en 200 ms y, al cerrar,
+    se va mientras la hoja baja (sin tomar toques: lo de abajo ya se puede tocar).
     La bajada lleva !important: al soltarla después de arrastrarla, MCMov.hoja deja `transition:transform 300ms` en línea y,
     sin esto, `visibility` cambiaba en el acto y la hoja desaparecía de golpe en vez de bajar */
  html.mc-mov body:not(.fx-hoja) .en-s-plantel .en-pl .en-fi{transition:transform 300ms var(--ease-drawer),visibility 0s linear 300ms!important}
  html.mc-mov body.fx-hoja .en-s-plantel .en-pl .en-fi{transition:transform var(--t-sheet) var(--ease-drawer),visibility 0s}
- html.mc-mov body.fx-hoja .en-s-plantel .en-fiv{animation:en-velo 200ms ease}
+ @supports (transition-behavior:allow-discrete){
+  html.mc-mov .en-s-plantel .en-fiv{opacity:0;pointer-events:none;transition:opacity 260ms ease,display 300ms allow-discrete}
+  html.mc-mov body.fx-hoja .en-s-plantel .en-fiv{opacity:1;pointer-events:auto;transition:opacity 200ms ease}
+  @starting-style{html.mc-mov body.fx-hoja .en-s-plantel .en-fiv{opacity:0}}
+ }
+ @supports not (transition-behavior:allow-discrete){html.mc-mov body.fx-hoja .en-s-plantel .en-fiv{animation:en-velo 200ms ease}}
 }
 
 /* ===== TÁCTICAS (#enTa.en-s-tacticas; lo dibuja js/fifa/plantel.js) · ajustes al juego =====

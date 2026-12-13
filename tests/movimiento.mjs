@@ -11,6 +11,8 @@
       Caja de la barra de arriba: rueda hasta el valor nuevo y termina con el texto exacto del juego. Capa de pantalla
       completa (.en-capa): lo de abajo se desvanece mientras entra; al cerrarla queda encima sin eventos y se va sola; un
       repintado no la hace parpadear. Partido simulado: el final llega sin coreografía (regla 11) y nada lo espera.
+      Teclado: Enter sobre una pestaña cambia de pantalla sin animar nada; el clic siguiente vuelve a moverse. Ventana propia
+      de un área (hija de body): al cerrarla sale en 160 ms y no queda nada.
    4) Celular 390x844: pestañas, hoja que se cierra arrastrándola y contrato de MCMov completo.
    5) Celular acostado 844x390 (la app escalada): la vista vieja queda en su lugar, sin saltar ni achicarse.
    Uso: node tests/movimiento.mjs [url]                                                                                */
@@ -126,7 +128,7 @@ const cerrarSorteo = async page => { for (let i = 0; i < 6; i++) { await page.ev
 /* ---------------- 3) recorrido con el movimiento prendido, 1280x720 ---------------- */
 {
   const page = await pagina({ width: 1280, height: 720 }, 0);
-  const b = await page.evaluate(() => ({ off: window.MC_MOV_OFF, clase: document.documentElement.classList.contains('mc-mov'), on: MCMov.on(), envuelto: !!go.__mov, api: ['on', 'reducido', 'marcador', 'cambio', 'entrar', 'anim', 'sube', 'hoja', 'ventana', 'barras', 'contar', 'paso', 'rebote', 'momento', 'precargar'].filter(k => typeof MCMov[k] !== 'function') }));
+  const b = await page.evaluate(() => ({ off: window.MC_MOV_OFF, clase: document.documentElement.classList.contains('mc-mov'), on: MCMov.on(), envuelto: !!go.__mov, api: ['on', 'reducido', 'marcador', 'cambio', 'entrar', 'anim', 'sube', 'hoja', 'ventana', 'cierra', 'barras', 'contar', 'paso', 'rebote', 'momento', 'precargar'].filter(k => typeof MCMov[k] !== 'function') }));
   res.prendido = b;
   ok(b.off === 0 && b.clase && b.on === true, 'con MC_MOV_OFF = 0 falta html.mc-mov o MCMov.on(): ' + JSON.stringify(b));
   ok(b.envuelto, 'go() no quedó envuelto');
@@ -176,6 +178,28 @@ const cerrarSorteo = async page => { for (let i = 0; i < 6; i++) { await page.ev
   ok(mitad.corriendo > 0 && mitad.viejas <= 1 && mitad.tocable, 'a mitad del cambio: sin animación, vistas apiladas o pestañas tapadas: ' + JSON.stringify(mitad));
   await paso(page, 'después de cambios seguidos', () => { });
 
+  /* nada que se dispare con el teclado se anima («Lo que no se anima»): Enter sobre una pestaña enfocada cambia de pantalla
+     en el acto, sin vista vieja, sin marcador en viaje y sin animaciones; el clic que sigue vuelve a moverse */
+  {
+    await page.focus('nav.nav [data-go="squad"]');
+    const v0 = await page.evaluate(() => window.__vig.movio);
+    await page.keyboard.press('Enter');
+    const tk = await page.evaluate(() => ({ activa: document.querySelector('.page.active').id, gesto: document.documentElement.hasAttribute('data-en-tecla'),
+      viejas: document.querySelectorAll('.page.en-sale,.en-fantasma,[data-en-sale]').length, marcador: window.__marc('nav.nav'),
+      corriendo: document.getAnimations().filter(a => a.playState === 'running' && a.effect && isFinite(a.effect.getComputedTiming().endTime) && a.effect.getComputedTiming().endTime > 1).map(a => a.animationName || a.transitionProperty || 'waapi') }));
+    await page.waitForTimeout(450);
+    tk.movio = await page.evaluate(() => window.__vig.movio) - v0; tk.gestoDespues = await page.evaluate(() => document.documentElement.hasAttribute('data-en-tecla'));
+    res.teclado = tk;
+    ok(tk.activa === 'squad', 'teclado: Enter sobre la pestaña no cambió de pantalla: ' + tk.activa);
+    ok(tk.gesto && !tk.gestoDespues, 'teclado: html[data-en-tecla] no marca el gesto o no se va solo: ' + JSON.stringify(tk));
+    ok(!tk.viejas && !tk.movio && !tk.corriendo.length, 'teclado: un cambio de pantalla hecho con el teclado se anima: ' + JSON.stringify(tk));
+    ok(tk.marcador.hay && tk.marcador.dif < 1.5, 'teclado: el marcador no saltó a la pestaña nueva: ' + JSON.stringify(tk.marcador));
+    const v1 = await page.evaluate(() => window.__vig.movio);
+    await page.click('nav.nav [data-go="dashboard"]');
+    const e = await paso(page, 'clic después del teclado', () => { });
+    ok(e.fin.vig.movio > v1, 'teclado: después de un gesto con el teclado, el clic ya no se mueve');
+  }
+
   /* una sub-pestaña (la fila de sub-pestañas, si ya está; si no, una pantalla hija) */
   const sub = await page.evaluate(() => { go('market'); const b = [...document.querySelectorAll('#enSub button,#enSub a,#fxSub button')].filter(x => x.getClientRects().length && !x.matches('.on,.en-on,.active,[aria-selected=true]'))[0]; if (b) b.setAttribute('data-prueba-mov', '1'); return !!b });
   await page.waitForTimeout(400); res.subPestaña = sub ? 'fila' : 'go(negos)';
@@ -190,6 +214,14 @@ const cerrarSorteo = async page => { for (let i = 0; i < 6; i++) { await page.ev
   await paso(page, 'cerrar ventana', () => closeModal());
   const cer = await page.evaluate(() => { const m = document.getElementById('modal'); return { abierta: m.classList.contains('open'), display: getComputedStyle(m).display } });
   ok(!cer.abierta && cer.display === 'none', 'la ventana no terminó de cerrarse: ' + JSON.stringify(cer));
+  /* ventana propia de un área (hija de body, la saca el área): al cerrarla queda encima sin eventos, sale y se va sola */
+  const prop = await page.evaluate(async () => {
+    const esp = ms => new Promise(r => setTimeout(r, ms)), el = document.createElement('div'); el.id = 'mcOnRel'; el.innerHTML = '<div class="b">ventana de un área</div>';
+    document.body.appendChild(el); await esp(300); el.remove(); await esp(30);
+    const g = document.getElementById('mcOnRel'), r = { queda: !!g && g.hasAttribute('data-en-sale') && g.inert, eventos: g ? getComputedStyle(g).pointerEvents : '', sale: g ? document.getAnimations().filter(a => g.contains(a.effect.target)).map(a => a.effect.getComputedTiming().duration) : [] };
+    await esp(450); r.despues = document.querySelectorAll('#mcOnRel,[data-en-sale]').length; return r });
+  res.ventanaPropia = prop;
+  ok(prop.queda && prop.eventos === 'none' && prop.sale.length && Math.max(...prop.sale) <= 300 && !prop.despues, 'la ventana propia de un área no sale bien al cerrarla: ' + JSON.stringify(prop));
   /* cerrada, no tapa los clics ni un instante */
   const tapa = await page.evaluate(() => { openModal('<p>x</p>'); closeModal(); return getComputedStyle(document.getElementById('modal')).pointerEvents });
   ok(tapa === 'none' || await page.evaluate(() => getComputedStyle(document.getElementById('modal')).display === 'none'), 'la ventana, mientras se cierra, sigue tapando los clics');

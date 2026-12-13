@@ -3,6 +3,7 @@
    BANDERA: window.MC_MOV_OFF (explícita manda; sin definir y con navigator.webdriver vale 1). Prendido → html.mc-mov.
    Apagado (pruebas, interruptor de animaciones) cada función deja el estado final en el acto, sin temporizadores ni clones.
    El movimiento nunca frena: nada bloquea clics ni espera a que termine una animación para seguir.
+   Nada que se dispare con el teclado se anima: mientras dura ese gesto (html[data-en-tecla]) todo llega a su estado final.
 
    firma | ejemplo | qué hace
    MCMov.on() | if (MCMov.on()) … | ¿hay movimiento?
@@ -23,10 +24,13 @@
         'final' con { rapido: true } (el partido se simuló): un fundido corto, sin coreografía (regla 11)
    MCMov.ventana(caja, velo) | MCMov.ventana(el.querySelector('.b'), el) | ventana propia de un área, al abrirla:
         centrada en compu (desde scale(.96), 240 ms) y hoja que sube en celular (480 ms); el velo se oscurece en 200 ms
+   MCMov.cierra(velo, donde) | MCMov.cierra(hojaVieja, capa) | la misma ventana, al cerrarla (el área ya la sacó del DOM):
+        queda encima sin eventos y sale en 160 ms; en el celular baja en 300 ms desde donde esté. Las que son hijas de body
+        (#ndVer, #mcOnRel) salen solas
    MCMov.precargar(lista) | MCMov.precargar(['assets/ui/gol-m.webp']) | fotos, en reposo
    Solo: touchstart vacío (iPhone), marcador de nav.nav / #miH .fx-tabs / #enSub, fundido cruzado al cambiar de pantalla
    (envuelve window.go; una pantalla que trae su entrada llama a entrar / momento dentro de su render, o lleva
-   data-en-mov="propio"), hoja arrastrable en #sheet, avisos que se cierran deslizándolos, caja y gemas de la barra de
+   data-en-mov="propio"), hoja arrastrable en #sheet, avisos que se cierran deslizándolos (y, cuando los saca el juego, se van con un fundido corto), caja y gemas de la barra de
    arriba que ruedan al cambiar, y capas de pantalla completa (body>.en-capa, #mcCta, #mcTor, #mcOn): entran como una
    sección y, al cerrarse, quedan encima y se desvanecen mientras vuelve lo de abajo. */
 (() => {
@@ -44,13 +48,26 @@ const FADE = [{ opacity: 0 }, { opacity: 1 }], DEL = [0, 45, 80, 105, 125, 140];
 const ajusteOff = () => { try { const u = JSON.parse(localStorage.getItem('mc_settings_ui')) || {}; return u.anim === 0 || u.anim === false } catch (e) { return false } };
 const on = () => !OFF && !(H.classList.contains('md-sinanim') && (!RM.matches || ajusteOff()));
 const reducido = () => !!RM.matches;
+/* «Nada que se dispare con el teclado» se anima (MOVIMIENTO.md): Enter o Espacio sobre un control llegan como un clic sin puntero
+   (detail 0). Mientras dura ese gesto, y 250 ms más por lo que se pinta enseguida, todo queda en su estado final; lo que mueve la
+   hoja de estilos lo apaga html[data-en-tecla] (css/movimiento.css). El próximo toque o clic devuelve el movimiento */
+let ult = 0, kb = -1e9, tkT = 0;
+const tecla = () => { if (!ult) return false; if (performance.now() - kb < 250) return true; const e = W.event; return !!e && (/^key/.test(e.type) || e.type === 'click' && !e.detail) };
+const vivo = () => on() && !tecla();
+function teclado() {
+  const fin = () => { tkT = 0; H.removeAttribute('data-en-tecla') };
+  const tec = e => { if (!e.isTrusted) return; ult = 1; kb = performance.now(); if (tkT) clearTimeout(tkT); else H.setAttribute('data-en-tecla', ''); tkT = setTimeout(fin, 250) };
+  const pun = e => { if (!e.isTrusted) return; ult = 0; kb = -1e9; if (tkT) { clearTimeout(tkT); fin() } };
+  D.addEventListener('keydown', tec, true); D.addEventListener('keyup', tec, true);
+  D.addEventListener('pointerdown', pun, true); D.addEventListener('touchstart', pun, { capture: true, passive: true });
+}
 const vis = el => !!el && el.getClientRects().length > 0;
 const q = (r, s) => [...r.querySelectorAll(s)];
 let marca = 0;  // sube cada vez que alguien arma una entrada: así el cambio de pantalla no suma la suya encima
 
 /* --- Web Animations --- */
 function anim(el, kf, o) {
-  if (!el || !el.animate || !on()) return null;
+  if (!el || !el.animate || !vivo()) return null;
   o = Object.assign({ duration: 260, easing: EO, fill: 'backwards' }, o);
   if (RM.matches) {  // quedan los fundidos, se van los desplazamientos
     if (!kf.some(k => 'opacity' in k)) return null;
@@ -106,7 +123,7 @@ function marcador(c) {
   const T = 'translate(' + d.x + 'px,' + d.y + 'px) scaleX(1)', igual = p && Math.abs(p.x - d.x) < .5 && Math.abs(p.y - d.y) < .5 && Math.abs(p.w - d.w) < .5;
   if (igual && S.transform === T && S.width === d.w + 'px' && S.height === d.h + 'px') return i;
   S.width = d.w + 'px'; S.height = d.h + 'px';
-  if (p && !igual && !RM.matches) { S.transition = 'none'; S.transform = 'translate(' + p.x + 'px,' + p.y + 'px) scaleX(' + p.w / d.w + ')'; i.offsetWidth; S.transition = ''; S.transform = T }
+  if (p && !igual && !RM.matches && !tecla()) { S.transition = 'none'; S.transform = 'translate(' + p.x + 'px,' + p.y + 'px) scaleX(' + p.w / d.w + ')'; i.offsetWidth; S.transition = ''; S.transform = T }
   else { S.transition = 'none'; S.transform = T; i.offsetWidth; S.transition = '' }
   return i;
 }
@@ -123,7 +140,7 @@ function bloques(r) {
 }
 function entrar(r, o) {
   marca++;
-  if (!r || !on()) return;
+  if (!r || !vivo()) return;
   const cp = r.closest && r.closest(CAPA); if (cp) cp.__ent = 1;  // la capa ya trae su entrada
   const esc = !o || o.escalonado !== false, alto = innerHeight; let i = 0;
   bloques(r).forEach(el => {
@@ -148,9 +165,10 @@ function fantasma(c) {  // copia sin ids ni name, que no recibe eventos; va dent
 function cambio(c, pintar, o) {
   marca++;
   const dir = o && o.dir || 0; let g = null;
-  if (c && on() && vis(c) && (c.currentCSSZoom || 1) === 1) try { g = fantasma(c) } catch (e) { g = null }
+  const v = vivo();
+  if (c && v && vis(c) && (c.currentCSSZoom || 1) === 1) try { g = fantasma(c) } catch (e) { g = null }
   if (pintar) pintar();
-  if (!c || !on()) return;
+  if (!c || !v) return;
   if (g) {
     const rel = getComputedStyle(c).position === 'static'; if (rel) c.classList.add('en-ind-rel');
     g.style.top = c.scrollTop + 'px'; c.appendChild(g); g.scrollLeft = g.__s[0]; g.scrollTop = g.__s[1];
@@ -212,7 +230,7 @@ function cruce(a, m0) {
 function envolver() {
   if (OFF || typeof W.go !== 'function' || W.go.__mov) return;
   const o = W.go, f = function () {
-    if (prof || !on()) return o.apply(this, arguments);
+    if (prof || !vivo()) { if (!prof) soltar(); return o.apply(this, arguments) }
     let a = null; const m0 = marca; try { a = foto() } catch (e) { }
     prof++; let r; try { r = o.apply(this, arguments) } finally { prof-- }
     try { if (a) cruce(a, m0) } catch (e) { soltar() }
@@ -249,7 +267,7 @@ function hoja(el, o) {
     const e = est; est = 0; if (e !== 2) return;
     S.transition = 'transform 300ms ' + ED;
     if (ok && (d > 110 || d > 12 && d / Math.max(1, t - t0) > .11)) try { cerrar() } catch (_) { }
-    S.transform = ''; d = 0;
+    if (el.isConnected) S.transform = ''; d = 0;  // si el área la sacó del DOM, baja desde donde quedó (cierra)
     el.addEventListener('transitionend', fin, { once: true }); setTimeout(fin, 400);
   }
   el.addEventListener('touchstart', e => { const t = e.changedTouches[0]; if (e.touches.length === 1 && ini(t.clientX, t.clientY, e.timeStamp, e.target)) tid = t.identifier }, { passive: true });
@@ -264,7 +282,7 @@ function hoja(el, o) {
 
 /* --- avisos: se cierran deslizándolos (hacia abajo, por donde entraron, o hacia un costado) --- */
 function avisos(e) {
-  const t = e.target.closest && e.target.closest('.x-toast,.ctoast'); if (!t || !on()) return;
+  const t = e.target.closest && e.target.closest('.x-toast,.ctoast,.fdAviso'); if (!t || t.__sale || !on()) return;
   const x0 = e.clientX, y0 = e.clientY, t0 = e.timeStamp, S = t.style; let dx = 0, dy = 0, eje = 0;
   try { t.setPointerCapture(e.pointerId) } catch (_) { }
   const mv = ev => {
@@ -279,9 +297,18 @@ function avisos(e) {
     const v = eje === 1 ? dx : dy, fuera = ev.type === 'pointerup' && (eje === 1 || v > 0) && (Math.abs(v) > 60 || Math.abs(v) > 10 && Math.abs(v) / Math.max(1, ev.timeStamp - t0) > .11);
     S.transition = fuera ? 'translate 200ms ' + EO + ',opacity 200ms ' + EO : '';
     S.translate = fuera ? (eje === 1 ? Math.sign(v) * (t.offsetWidth + 40) + 'px 0' : '0 ' + (t.offsetHeight + 60) + 'px') : ''; S.opacity = fuera ? 0 : '';
-    if (fuera) setTimeout(() => t.remove(), 220);
+    if (fuera) { t.__fuera = 1; setTimeout(() => t.remove(), 220) }
   };
   t.addEventListener('pointermove', mv); t.addEventListener('pointerup', up); t.addEventListener('pointercancel', up);
+}
+
+/* el aviso que el juego saca cuando se le acaba el tiempo no desaparece de golpe: se va con un fundido corto, hacia donde entró */
+const AVISO = '.x-toast,.ctoast,.mcLogroToast,.fdAviso';
+function avisoSale(n) {
+  n.__sale = 1; n.inert = true; n.setAttribute('aria-hidden', 'true'); n.setAttribute('data-en-sale', '');
+  D.body.appendChild(n);
+  let a = null; try { a = n.animate([{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: RM.matches ? '0 0' : '0 10px' }], { duration: 200, easing: EO, fill: 'forwards' }) } catch (e) { }
+  if (a) a.onfinish = a.oncancel = () => n.remove(); else n.remove();
 }
 
 /* --- capas de pantalla completa: entran como una sección; la que se cierra queda encima y se desvanece --- */
@@ -297,9 +324,15 @@ function capaSale(n) {  // el mismo nodo, ya sin eventos; si el área lo vuelve 
   an.onfinish = () => { mo.disconnect(); if (n.__sale) n.remove() };
 }
 function capas(ms) {
-  if (!on()) return;
+  if (!vivo()) return;
   let sal = [], ent = [];
-  for (const m of ms) { m.removedNodes.forEach(n => { if (viva(n)) sal.push(n) }); m.addedNodes.forEach(n => { if (viva(n)) ent.push(n) }) }
+  for (const m of ms) {
+    m.removedNodes.forEach(n => {
+      if (viva(n)) sal.push(n);
+      else if (n.nodeType === 1 && !n.isConnected && !n.__sale && !(n.id && D.getElementById(n.id))) { if (n.matches(VENT)) cierra(n); else if (n.matches(AVISO) && !n.__fuera && !n.classList.contains('fuera')) avisoSale(n) }
+    });
+    m.addedNodes.forEach(n => { if (viva(n)) ent.push(n) });
+  }
   sal = sal.filter(n => !n.isConnected); ent = ent.filter(n => n.parentNode === D.body);
   const re = sal.map(n => n.id).filter(i => i && ent.some(e => e.id === i));  // la misma capa vuelta a crear: es un repintado
   sal = sal.filter(n => !re.includes(n.id)); ent = ent.filter(n => !re.includes(n.id));
@@ -313,6 +346,21 @@ function capas(ms) {
   sal.forEach(capaSale);
   if (sal.length && !ent.length) requestAnimationFrame(() => { if (marca === m0) entrar(vivas.pop() || D.querySelector('.page.active'), { escalonado: false }) });  // volver: sin escalonado
 }
+/* ventana propia de un área que se cierra (el área ya la sacó del DOM): queda encima, sin eventos, y sale. Se desvanece en
+   160 ms; en el celular baja en 300 ms desde donde esté (si se la venía arrastrando). La salida es más corta que la entrada */
+const VENT = '#ndVer,#mcOnRel';  // las que son hijas de body salen solas (capas)
+function cierra(n, donde) {
+  if (!n || n.__sale || !vivo()) return;
+  const caja = n.firstElementChild, cel = innerWidth <= 600 && !RM.matches; let a = null, b = null;
+  n.__sale = 1; n.inert = true; n.setAttribute('aria-hidden', 'true'); n.setAttribute('data-en-sale', '');
+  (donde || D.body).appendChild(n);
+  try {
+    a = n.animate([{ opacity: 1 }, { opacity: 0 }], { duration: cel ? 260 : 160, easing: 'ease', fill: 'forwards' });
+    if (caja && !RM.matches) b = caja.animate([{ transform: cel ? 'translateY(100%)' : 'scale(.97)' }], { duration: cel ? 300 : 160, easing: cel ? ED : EO, fill: 'forwards' });
+  } catch (e) { }
+  const fin = () => n.remove(), u = b || a;
+  if (u) u.onfinish = u.oncancel = fin; else fin();
+}
 /* ventana propia de un área (no pasa por #modal), al abrirla: centrada en compu, hoja que sube en celular */
 function ventana(caja, velo) {
   if (velo) anim(velo, FADE, { duration: 200, easing: 'ease' });
@@ -325,6 +373,7 @@ const BAR = '[data-en-barra],.en-mt>u,.en-bar>i,.en-stt i u'; let io = null;
 const crece = (u, i) => { u.style.transformOrigin = '0 50%'; anim(u, [{ transform: 'scaleX(0)' }, { transform: 'none' }], { duration: 500, delay: Math.min(i || 0, 8) * 40 }) };
 function barras(r) {  // crecen desde la izquierda la primera vez que se ven
   if (!r || !on() || RM.matches) return;
+  if (tecla()) { q(r, BAR).forEach(u => { u.__b = 1 }); return }
   const alto = innerHeight; let i = 0;
   q(r, BAR).forEach(u => {
     if (u.__b) return; u.__b = 1;
@@ -336,7 +385,7 @@ function barras(r) {  // crecen desde la izquierda la primera vez que se ven
 function contar(el, a, b, f) {  // el número rueda hasta el valor nuevo
   if (!el) return;
   f = f || (n => String(Math.round(n))); const id = el.__cn = (el.__cn || 0) + 1;
-  if (!on() || RM.matches || a === b || !isFinite(a) || !isFinite(b)) { el.textContent = f(b); return }
+  if (!vivo() || RM.matches || a === b || !isFinite(a) || !isFinite(b)) { el.textContent = f(b); return }
   const t0 = performance.now(), paso = t => { if (el.__cn !== id) return; const k = Math.min(1, (t - t0) / 400); el.textContent = f(k < 1 ? a + (b - a) * (1 - Math.pow(1 - k, 4)) : b); if (k < 1) requestAnimationFrame(paso) };
   el.textContent = f(a); requestAnimationFrame(paso);
 }
@@ -347,7 +396,7 @@ function saldo(id, miles) {  // miles: el punto separa miles (gemas); si no, dec
   const t = el.textContent; if (t === c.__t) return;  // lo escribió el propio conteo
   const m = NUM.exec(t), v = m ? (miles ? +m[0].replace(/[.,]/g, '') : parseFloat(m[0].replace(',', '.'))) : NaN, a = c.__v, k = miles ? 1 : carrera(), mismo = c.__k === k;
   c.__v = v; c.__k = k; c.__t = t;
-  if (!isFinite(a) || !isFinite(v) || a === v || !mismo || !vis(c) || !on() || RM.matches) return;
+  if (!isFinite(a) || !isFinite(v) || a === v || !mismo || !vis(c) || !vivo() || RM.matches) return;
   const dec = miles ? 0 : Math.min(2, Math.max((m[0].split('.')[1] || '').length, (String(a).split('.')[1] || '').length));
   contar(el, a, v, n => c.__t = n === v ? t : t.replace(NUM, miles ? Math.round(n).toLocaleString('es-AR') : n.toFixed(dec)));
 }
@@ -402,7 +451,7 @@ const M = {
   },
   logro(r) { if (RM.matches) return; if (getComputedStyle(r).position === 'static') r.style.position = 'relative'; r.classList.remove('en-brilla'); r.offsetWidth; r.classList.add('en-brilla') }
 };
-function momento(n, r, d) { marca++; if (r && M[n] && on()) try { M[n](r, d) } catch (e) { } }
+function momento(n, r, d) { marca++; if (r && M[n] && vivo()) try { M[n](r, d) } catch (e) { } }
 
 /* --- fotos listas antes de que hagan falta (no aparecen de golpe en medio de una entrada) --- */
 function precargar(l) {
@@ -421,6 +470,7 @@ function instalar() {
   if (OFF) return;
   envolver();
   if (listo || !D.body) return; listo = 1;
+  teclado();
   hoja(D.getElementById('sheet'), { cerrar: () => W.closeModal() });
   new MutationObserver(ms => { for (const m of ms) { const t = m.target, c = m.type === 'attributes' ? t.parentElement && t.parentElement.matches(CONT) : t.closest && t.closest('#home,nav.nav,#enSub'); if (c) return pedir() } })
     .observe(D.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'aria-selected'] });
@@ -435,5 +485,5 @@ function instalar() {
 }
 if (!OFF) { D.readyState === 'loading' ? D.addEventListener('DOMContentLoaded', instalar) : instalar(); addEventListener('load', instalar) }
 
-W.MCMov = { on, reducido, marcador, cambio, entrar, anim, sube, hoja, ventana, barras, contar, paso, rebote, momento, precargar };
+W.MCMov = { on, reducido, marcador, cambio, entrar, anim, sube, hoja, ventana, cierra, barras, contar, paso, rebote, momento, precargar };
 })();

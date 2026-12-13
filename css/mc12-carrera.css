@@ -31,11 +31,11 @@
 #m12H .cp p{margin:calc(8 * var(--p)) 0 0;font:500 max(10.5px,calc(15.5 * var(--p)))/1.28 var(--f);color:#f3f6fc;text-shadow:0 1px 6px rgba(0,0,0,.85)}
 #m12H .ng{display:flex;align-items:center;justify-content:center;gap:calc(14 * var(--p));margin-top:calc(16 * var(--p));width:calc(258 * var(--p));height:calc(46 * var(--p));border-radius:calc(10 * var(--p));border:1px solid #fff0c0;background:linear-gradient(180deg,#fff3c6 0,#ecc867 30%,#d6a43a 65%,#b9862a 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 calc(5 * var(--p)) calc(16 * var(--p)) rgba(0,0,0,.55);color:#10131c!important;font:italic 900 calc(19.5 * var(--p)) var(--f);letter-spacing:calc(.3 * var(--p))}
 #m12H .ng .pl{width:0;height:0;border-left:calc(17 * var(--p)) solid #10131c;border-top:calc(11 * var(--p)) solid transparent;border-bottom:calc(11 * var(--p)) solid transparent}
-#m12H .ng:hover{filter:brightness(1.06)}
+@media (hover:hover) and (pointer:fine){#m12H .ng:hover{filter:brightness(1.06)}}
 #m12H .cp .sm{display:inline-block;margin-top:calc(8 * var(--p));font:600 max(10px,calc(12.5 * var(--p))) var(--f);color:#ffe9a6;cursor:pointer;text-shadow:0 1px 4px #000}
 #m12H .tl{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(12 * var(--p));padding:0 calc(19 * var(--p));margin-top:calc(1 * var(--p))}
 #m12H .t{height:calc(95 * var(--p));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(7 * var(--p));border-radius:calc(12 * var(--p));background:linear-gradient(180deg,rgba(38,50,74,.88),rgba(16,23,40,.92));border:1px solid rgba(160,180,215,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 calc(6 * var(--p)) calc(14 * var(--p)) rgba(0,0,0,.45);padding:0 calc(3 * var(--p));min-width:0}
-#m12H .t:hover{border-color:#e8bd52}
+@media (hover:hover) and (pointer:fine){#m12H .t:hover{border-color:#e8bd52}}
 #m12H .t i{font-size:calc(30 * var(--p));color:#eec05a}
 #m12H .t:first-child i{color:#fff}
 #m12H .t span{font:500 max(7.5px,calc(13 * var(--p)))/1.18 var(--f);letter-spacing:calc(.1 * var(--p));text-align:center;color:#f2f5fb;white-space:nowrap}
@@ -48,7 +48,7 @@
 #m12H .lr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:calc(7 * var(--p))}
 #m12H .lc{height:calc(141 * var(--p));border-radius:calc(11 * var(--p));display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 calc(3 * var(--p)) calc(14 * var(--p));border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 calc(4 * var(--p)) calc(12 * var(--p)) rgba(0,0,0,.45);min-width:0;position:relative;overflow:hidden}
 #m12H .lc:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 45%);pointer-events:none}
-#m12H .lc:hover{transform:translateY(-2px);border-color:#fff}
+@media (hover:hover) and (pointer:fine){#m12H .lc:hover{transform:translateY(-2px);border-color:#fff}}
 #m12H .lc.a{background:linear-gradient(180deg,#123b78,#0b1c3c);border-color:rgba(110,170,255,.6)}
 #m12H .lc.b{background:linear-gradient(180deg,#a3242e,#4b0f17);border-color:rgba(255,120,120,.6)}
 #m12H .lc.c{background:linear-gradient(180deg,#5b1d6c,#2a0d35);border-color:rgba(220,140,255,.55)}
@@ -152,7 +152,7 @@
 #m12Club .q4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(8 * var(--p));margin:0 0 calc(10 * var(--p))}
 #m12Club .q4 button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(5 * var(--p));height:calc(48 * var(--p));min-height:52px;border-radius:calc(10 * var(--p));background:linear-gradient(180deg,rgba(16,30,64,.92),rgba(7,13,30,.95));border:1px solid rgba(80,130,230,.4);color:#fff;font:600 max(10px,calc(11.5 * var(--p))) var(--f);min-width:0}
 #m12Club .q4 .qi{width:calc(20 * var(--p));height:calc(20 * var(--p));min-width:18px;min-height:18px}
-#m12Club .q4 button:hover{border-color:#f0c24e}
+@media (hover:hover) and (pointer:fine){#m12Club .q4 button:hover{border-color:#f0c24e}}
 #m12Club .q4.more{margin-top:calc(10 * var(--p))}
 #m12Club .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(9 * var(--p));margin-bottom:calc(10 * var(--p))}
 #m12Club .two .pn{padding:calc(12 * var(--p)) calc(14 * var(--p));overflow:hidden;min-height:calc(98 * var(--p))}

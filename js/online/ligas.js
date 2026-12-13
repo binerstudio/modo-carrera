@@ -192,13 +192,14 @@ function validarPaso(k) { const f = V.f;
    ================================================================================================= */
 function render() {
   const el = host(); if (!el) return; const y = el.scrollTop; pest();
+  const hv = HOJA && !V.hoja ? el.querySelector(':scope>.lhj:not([data-en-sale])') : null;   /* la hoja que se cierra: sale (MCMov.cierra) */
   const P = { principal, unirse, crear: asistente, creada, liga, gestionar, historial, elegir: elegirClub, previa }[V.p] || principal;
   el.className = 'lv-' + V.p + ' ebPan en-capa';
   el.innerHTML = `<div class="lw ebIn">${cab()}${V.err ? `<div class="lerr">${esc(V.err)} <button onclick="MCLigas._reintentar()">Reintentar</button></div>` : ''}${P()}</div>${V.hoja ? hoja() : ''}${V.cargando ? `<div class="lcarga"><div><i></i>${esc(V.cargando)}</div></div>` : ''}`;
   if (V.mantener !== false) el.scrollTop = y; V.mantener = true;
   /* movimiento: marcador en pestañas y segmentados; la hoja entra solo al abrirse (no en cada respuesta del servidor) */
   const M = window.MCMov, hj = el.querySelector('.lhj>.b');
-  if (M) try { el.querySelectorAll('.ltabs,.lseg,.ljt').forEach(M.marcador); if (hj) { if (V.hoja !== HOJA) M.ventana(hj, hj.parentNode); M.hoja(hj, { cerrar: () => MCLigas._hoja(null) }) } } catch (e) { }
+  if (M) try { el.querySelectorAll('.ltabs,.lseg,.ljt').forEach(M.marcador); if (hj) { if (V.hoja !== HOJA) M.ventana(hj, hj.parentNode); M.hoja(hj, { cerrar: () => MCLigas._hoja(null) }) } if (hv && M.cierra) M.cierra(hv, el) } catch (e) { }
   HOJA = V.hoja;
 }
 /* «Estadio de noche»: cabecera de sección con la foto `online` (FX.cabCapa); «⋮» (más opciones) a la derecha y la flecha

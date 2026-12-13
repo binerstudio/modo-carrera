@@ -146,7 +146,9 @@ function abrir(o){o=o||{};
  V.entra=true;render();el.scrollTop=0;if(V.vista==='lista')window.scrollTo(0,0)}
 function listo(){const DR=window.MC_DIVR;return DR&&DR.cargarTodo?DR.cargarTodo().catch(e=>console.warn('torneos: ligas',e)):Promise.resolve()}
 function cerrar(){const el=document.getElementById('mcTor');if(el)el.remove();pestJugar(false)}
+let VENT=false;
 function render(){const el=document.getElementById('mcTor');if(!el)return;const y=el.scrollTop;
+ const SV=':scope>.tmenu:not([data-en-sale]),:scope>.zmn-bg:not([data-en-sale])',vieja=VENT?el.querySelector(SV):null;
  const Zn=V.vista==='ver'&&window.MCTorneos._zona,Li=V.vista==='lista'&&!Zn;
  el.classList.toggle('zona',!!Zn);el.classList.toggle('en-lista',Li);el.classList.toggle('en-tor',!Li);
  el.innerHTML=Zn?`${Zn.barra()}<div class="w zw en-r" data-tema="fijo">${ver()}</div>${V.menu?menuHTML():''}${V.modal||''}`
@@ -154,6 +156,10 @@ function render(){const el=document.getElementById('mcTor');if(!el)return;const 
  :`<div class="w en-r" data-tema="fijo">${V.vista==='nuevo'?asistente():ver()}</div>${V.menu?menuHTML():''}${V.modal||''}`;
  pestJugar(true);
  {const r=Li?el.firstElementChild:el.querySelector('.w'),M=window.MCMov;try{if(M&&r){if(V.entra&&M.entrar)M.entrar(r,{escalonado:true});if(Li&&M.barras)M.barras(r)}}catch(e){}V.entra=false}
+ /* movimiento: la ventana (menú, hoja, renombrar) entra solo al abrirse y sale al cerrarse; el menú ⋮ de la zona sale desde su botón */
+ {const M=window.MCMov,v=el.querySelector(SV);try{if(M&&M.cierra){const z=v&&v.querySelector(':scope>.zmn');
+   if(v&&!VENT){if(z){M.anim(v,[{opacity:0},{opacity:1}],{duration:160,easing:'ease'});M.anim(z,[{opacity:0,transform:'scale(.97)'},{opacity:1,transform:'none'}],{duration:160})}else M.ventana(v.firstElementChild,v)}
+   else if(!v&&vieja&&!vieja.matches('.zmn-bg'))M.cierra(vieja,el)}}catch(e){}VENT=!!v}
  if(Zn&&Zn.despues)Zn.despues();
  if(V.mantenerScroll)el.scrollTop=y;V.mantenerScroll=false;
  if(V.vista==='nuevo'&&V.paso===3)activarArrastre()}
