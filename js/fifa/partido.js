@@ -136,6 +136,49 @@ Object.assign(window.FXP = window.FXP || {}, {
     hoja(est(m, S[0]), `<div class="en-dat">${[...ctx(m).t.split(/[·.]/), S[0].o && 'Infraestructura: nivel ' + (+c.stadium || 1), comp(m, c)].map(x => x && x.trim() ? `<div>${esc(x.trim())}</div>` : '').join('')}</div>`) }
 });
 /* al menú del partido (lo arma y lo repinta js/partido2d/ver-partido.js) se le sacan los dibujitos de los títulos */
-const sh = $('sheet'); if (sh) new MutationObserver(() => sh.querySelectorAll('.vp-op>b').forEach(b => { b.textContent = b.textContent.replace(/^[^\p{L}¿¡]+/u, '') })).observe(sh, { childList: true });
+const sh = $('sheet'), sinDib = b => { const t = b.textContent.replace(/^[^\p{L}\d¿¡]+/u, ''); if (t !== b.textContent) b.textContent = t };
+/* además, a dos ventanas de otros módulos se les ponen los componentes de la guía (solo dibujo): los cambios del partido
+   (js/core/07-mc7-match.js) y el cierre de temporada (js/mc10-liga.js), que lleva la cabecera de sección con su foto:
+   «victoria» si salió campeón o asciende, «derrota» si desciende, «calendario» si no */
+function ventanas() {
+  sh.querySelectorAll('.vp-op>b').forEach(sinDib);
+  const h2 = sh.querySelector(':scope>.between>h2'), ey = sh.querySelector(':scope>.eyebrow'), cie = !!ey && /^FIN DE TEMPORADA/i.test(ey.textContent);
+  sh.classList.toggle('en-cambios', !!h2 && /^(Cambios|Entra por)/.test(h2.textContent)); sh.classList.toggle('en-cierre', cie);
+  if (!cie || sh.querySelector(':scope>.en-sh')) return;
+  const h = sh.querySelector(':scope>h2'), c = CAR(), fil = [...sh.querySelectorAll('.statsrow')].map(r => r.textContent), cl = c && c.club;
+  const f = fil.some(t => /Descend/.test(t)) ? 'derrota' : fil.some(t => /^Campe/.test(t) && cl && t.endsWith(cl)) || fil.some(t => /Ascend/.test(t)) ? 'victoria' : 'calendario';
+  if (h) sinDib(h); ey.insertAdjacentHTML('beforebegin', F().cab(f, h ? h.textContent : '', ey.textContent.trim().replace(/\S+/g, (x, i) => i ? x.toLowerCase() : x[0] + x.slice(1).toLowerCase())));
+}
+if (sh) new MutationObserver(ventanas).observe(sh, { childList: true, subtree: true });
+
+/* ---------- partido en vivo (#m12M lo repinta entero js/mc12-diseno.js en cada renderMatch: se decora después) ----------
+   · entretiempo: #m12M.en-ht (el vestuario detrás del marcador, css/en/partido.css)
+   · el resultado va en dos números (<i>) y, cuando uno cambia mientras se MIRA el partido (no al simular ni al saltar),
+     MCMov.momento('gol'): el número rebota y el marcador toma un instante el color del club que marcó */
+let GOL = null;
+function vivo() {
+  const box = $('m12M'), m = MAT(); if (!box || !m) return;
+  box.classList.toggle('en-ht', m.phase === 'ht');
+  const st = box.querySelector('.cl strong'); if (!st) return;
+  const k = /^(\d+) - (\d+)$/.exec(st.textContent.trim()); if (!k) return;
+  if (!st.firstElementChild) st.innerHTML = `<i>${k[1]}</i> - <i>${k[2]}</i>`;
+  const s = [+k[1], +k[2]], a = GOL && GOL.m === m ? GOL.s : null; GOL = { m, s };
+  if (!a || (a[0] === s[0] && a[1] === s[1])) return;
+  const T = window.MC2D, mejores = seg(() => !!T.etiqueta(m)), M = window.MCMov;
+  if ((m.done && !mejores) || SIM.has(m) && !mejores || s[0] + s[1] - a[0] - a[1] !== 1 || !M) return;
+  const i = s[0] > a[0] ? 0 : 1, club = (m.venue !== 'a') === !i ? m.home : m.away;
+  try { M.momento('gol', box.querySelector('.cl'), { num: st.children[i], color: col(club)[0] }) } catch (e) { }
+}
+{ const sec = $('match'); if (sec) new MutationObserver(vivo).observe(sec, { childList: true, subtree: true }) }
+
+/* ---------- ventanas y momentos de otros módulos: solo el movimiento (MOVIMIENTO.md) ----------
+   · «Tácticas y cambios» (js/carrera/etapa-a.js): MCMov.ventana al abrir; en el celular es hoja y se cierra arrastrándola
+   · sorteo (#eaSorteo, js/carrera/etapa-a.js): el juego ya revela los cruces de a uno con su ritmo (MC_SORTEO_MS); a cada
+     bolilla que cae se le da su entrada con MCMov.momento('sorteo') */
+{ const P = window.MCPartidoPanel; if (P && P.abrir && !P.abrir.__en) { const o = P.abrir, w = function () { const ya = seg(() => P.abierto()), r = o.apply(this, arguments), M = window.MCMov, v = $('eaPanel');
+      if (!ya && M && v && seg(() => P.abierto())) try { const pn = v.firstElementChild; M.ventana(pn, v); if (F().vert()) M.hoja(pn, { cerrar: () => P.cerrar() }) } catch (e) { } return r }; w.__en = 1; P.abrir = w } }
+const bolillas = ms => { const M = window.MCMov; if (M) ms.forEach(x => { const t = x.target; if (x.attributeName === 'class' && t.classList.contains('slot') && t.classList.contains('in') && !t.__en) { t.__en = 1; try { M.momento('sorteo', $('eaSorteo'), { bolillas: [t] }) } catch (e) { } } }) };
+const sorteo = () => { const s = $('eaSorteo'); if (s && !s.__en) { s.__en = 1; new MutationObserver(bolillas).observe(s, { subtree: true, attributes: true, attributeFilter: ['class'] }) } return !!s };
+if (!sorteo()) { const o = new MutationObserver(() => { if (sorteo()) o.disconnect() }); o.observe(D.body, { childList: true }) }
 try { matchMedia('(max-width:600px)').addEventListener('change', previa) } catch (e) { }
 })();

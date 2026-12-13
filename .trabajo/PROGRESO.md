@@ -243,3 +243,20 @@ Mientras tanto el orquestador: fase 4 (movimiento fino con las skills) sobre css
 **Pruebas viejas de diseño a actualizar (fase 6)**: se suman `tests/logo.mjs:156` (logo en `#mcTor .zbar`, ya no está), `:103`, `:139`; `tests/zona-torneo.mjs:164/:186` nombran `a.zlg` (pasa igual).
 
 **Para el informe**: Resultados en vertical no muestra la columna derecha (igual que la Tabla objetivo); la hora del próximo partido no existe (js/mc12-diseno.js:879); formato del torneo mixto dice «Eliminación directa» (así lo da la 13.0: `fmtLbl`).
+
+## Sesión del 13-dic (noche, 3.ª parte) · peso de arranque resuelto y reanudación
+
+**Peso de arranque: RESUELTO** — `tests/carga-movil.mjs` da ✓ con `kbAlAbrir: 5288` (límite 5350).
+- En vez de borrar, MOVÍ: las reglas de `css/mc12-diseno.css` que viven dentro de contenedores que el diseño nuevo deja siempre ocultos
+  (`#m12Q, #m12N, #m12K, #m12K2, #m12T, #m12Club, #m12H, #m12KOther, #m12K2Other`) pasaron, en su mismo orden y con sus @media, a
+  `css/mc12-carrera.css` (84 KB, 718 reglas). `FX.cssCarrera()` y `cssReposo()` la piden (`cssViejo()` en js/fifa/fifa.js) y la ponen
+  justo detrás de `css/mc12-diseno.css`; `sw.js` la tiene en CORE. Queda de respaldo si un dibujo nuevo no llega.
+- Comprobado: `css-igual.mjs` (CSSOM original = suma de las partes, 2170 reglas, faltan 0, sobran 0); rastreo completo antes (0 selectores
+  movidos tocaban algo dibujado); arnés 9 objetivo + 13 resto OK; segundo rastreo completo a `poda/cap2` para comparar a píxel con `poda/cap`.
+- Herramientas nuevas en `herramientas/`: css-reglas.mjs, poda-mapa.mjs, rastreo-gen.mjs, poda-aplicar.mjs, css-igual.mjs, dif.py.
+
+**Agentes**: los cuatro (partido, cuenta, federación, online) cayeron por el límite de 5 horas y se reanudaron a las 22:33 UTC con SendMessage.
+Su trabajo intermedio está sin revisar: al terminar, mirar hojas h/v y diffs.
+
+**Pruebas viejas**: `tests/logo.mjs` da 14 fallas hoy (torneos y ligas-online sin símbolo ×8, torneo celular oscuro, inicio «nombre calcado»,
+compu oscuro inicio/carrera) → fase 6. Repetir `tests/zona-torneo.mjs` y `tests/rediseno.mjs` (los pisó un error pasajero de cuenta.js a medio editar).

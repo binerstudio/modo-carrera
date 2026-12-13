@@ -80,7 +80,9 @@ function abrir(p, o) {
   o = o || {};
   if (!N() || !N().configurado()) { toast('El online no está configurado en esta versión'); return }
   if (!N().sesion()) { if (window.MCCuenta) MCCuenta.abrir('login', { volver: () => abrir(p, o) }); toast('Iniciá sesión para jugar online'); return }
-  let el = host(); if (!el) { el = document.createElement('div'); el.id = 'mcLig'; document.body.appendChild(el) }
+  let el = host(); if (!el) { el = document.createElement('div'); el.id = 'mcLig'; document.body.appendChild(el);
+    /* la piel «Estadio de noche» (css/en/online.css) es perezosa: la capa no se ve hasta que llega, para no mostrarla a medio vestir */
+    const l = window.FX && FX.css && FX.css('online'); if (l && !l.sheet) { const ya = () => { el.style.visibility = '' }; el.style.visibility = 'hidden'; l.addEventListener('load', ya, { once: true }); l.addEventListener('error', ya, { once: true }); setTimeout(ya, 2500) } }
   V = { p: p || 'principal', pila: [], codigo: o.codigo || '', id: o.id || null, tab: 'resumen' }; D = {};
   if (V.p === 'crear') nuevoForm();
   render(); el.scrollTop = 0; cargar();
@@ -201,6 +203,8 @@ function render() {
 /* «Estadio de noche»: cabecera de sección con la foto `online` (FX.cabCapa); «⋮» (más opciones) a la derecha y la flecha
    de volver (solo en el celular) que vuelve un paso. La capa (.en-capa) deja a la vista las barras del armazón */
 let HOJA = null;
+/* título de sección dentro del cuerpo (la cabecera de la capa ya lleva el nombre de la liga) */
+const secc = (i, t, s) => `<div class="lsec"><b>${t}</b>${s ? `<span>${s}</span>` : ''}</div>`;
 const CABS = { principal: ['Ligas online', 'Creá o uníte a una liga y competí con otros jugadores en tiempo real.'], historial: ['Historial', 'Tus ligas terminadas, con el campeón y tu puesto.'],
   unirse: ['Unirse a una liga', 'Ingresá el código de invitación o elegí una liga pública.'], crear: ['Crear liga online', 'Configurá tu liga paso a paso y jugá con tus amigos.'],
   creada: ['¡Liga creada con éxito!', 'Tu liga online ya está activa y lista para invitar jugadores.'], elegir: ['Elegí tu equipo', 'Los que ya tienen dueño no se pueden elegir.'], gestionar: ['Gestionar liga', 'Editá la configuración y reglas de tu liga.'] };
@@ -209,8 +213,8 @@ function cab() { const c = D.liga, F = window.FX; let [t, s] = CABS[V.p] || ['Li
   if (c && V.p === 'liga') { if (V.solo) { t = (TABS.find(x => x[0] === V.tab) || [0, 'Liga'])[1]; s = c.nombre }
     else { const [k, e] = estadoLiga(c); t = c.nombre; s = `Temporada ${tempTxt(c)}${c.temporada_n > 1 ? ' (' + c.temporada_n + 'ª)' : ''} · ${c.tipo === 'liga' ? 'Liga' : 'Torneo'} (${c.equipos.length} equipos)`;
       der = `<span class="lg">${logoHTML(c.logo, c.liga_base)}</span>${F ? F.kpi('Estado', k === 'espera' ? 'Activa' : e, 'lk-' + k) + F.kpi('Jugadores', c.miembros.length + '/' + c.equipos.length) : ''}` } }
-  der += `<button type="button" class="ldt" onclick="MCLigas._hoja('menu')" aria-label="Más opciones">${IC.puntos}</button>`;
-  return F && F.cabCapa ? F.cabCapa('online', t, s, 'MCLigas._atras()', der).replace('aria-label="Volver"', 'aria-label="Atrás"') : `<h1>${esc(t)}</h1>${der}` }
+  const dt = `<button type="button" class="ldt" onclick="MCLigas._hoja('menu')" aria-label="Más opciones">${IC.puntos}</button>`;
+  return F && F.cabCapa ? F.cabCapa('online', t, s, 'MCLigas._atras()', der).replace('aria-label="Volver"', 'aria-label="Atrás"').replace(/<\/header>$/, dt + '</header>') : `<h1>${esc(t)}</h1>${der}${dt}` }
 const estadoLiga = c => c.estado === 'terminada' ? ['fin', 'Finalizada'] : c.pausada ? ['pausa', 'Pausada'] : c.estado === 'en_juego' ? ['curso', 'En curso'] : ['espera', 'Esperando jugadores'];
 const tempTxt = c => c.temporada ? (c.temporada + '/' + (c.temporada + 1)) : '—';
 
@@ -481,7 +485,7 @@ function participantes() { const c = D.liga, M = c.miembros, libres = c.equipos.
 
 /* ---------- elegir club ---------- */
 function elegirClub() { const c = D.liga; if (!c) return '<div class="lvac">Cargando…</div>'; const tom = new Map(c.miembros.filter(m => m.club).map(m => [m.club, m.nombre]));
-  return `${cabezaOnline('Elegí tu equipo', 'Los que ya tienen dueño no se pueden elegir.')}<div class="lcard"><div class="lclubs">${c.equipos.map(cl => `<button class="${tom.has(cl) ? 'tom' : ''}${V.clubElegido === cl ? ' on' : ''}" ${tom.has(cl) && tom.get(cl) !== (c.miembros.find(m => m.usuario === yo()) || {}).nombre ? 'disabled' : ''} onclick="MCLigas._v('clubElegido',${JSON.stringify(cl).replace(/"/g, '&quot;')},1)">${badge(cl, 30)}<span class="n">${esc(cl)}</span>${tom.has(cl) ? `<small>@${esc(tom.get(cl))}</small>` : ''}</button>`).join('')}</div>
+  return `<div class="lcard"><div class="lclubs">${c.equipos.map(cl => `<button class="${tom.has(cl) ? 'tom' : ''}${V.clubElegido === cl ? ' on' : ''}" ${tom.has(cl) && tom.get(cl) !== (c.miembros.find(m => m.usuario === yo()) || {}).nombre ? 'disabled' : ''} onclick="MCLigas._v('clubElegido',${JSON.stringify(cl).replace(/"/g, '&quot;')},1)">${badge(cl, 30)}<span class="n">${esc(cl)}</span>${tom.has(cl) ? `<small>@${esc(tom.get(cl))}</small>` : ''}</button>`).join('')}</div>
   <button class="lbtn grande" onclick="MCLigas._elegir()">${IC.check}<span>Confirmar${V.clubElegido ? ' ' + esc(V.clubElegido) : ''}</span></button></div>` }
 
 /* ---------- jugar mi partido (previa: formaciones y menú del v3) ---------- */
@@ -490,7 +494,7 @@ function previa() { const c = D.liga; if (!c) return '<div class="lvac">Cargando
   let v = {}; try { v = Object.assign({ modo: 'completo', min: 5, tipos: ['goles', 'penales', 'peligro', 'atajadas'] }, JSON.parse(LS.getItem('mc_ver_partido')) || {}) } catch (e) { }
   V.ver = V.ver || v; v = V.ver; const a = alinDe(c);
   const op = (k, t, s) => `<button class="lop${v.modo === k ? ' on' : ''}" onclick="MCLigas._modo('${k}')"><span><b>${t}</b><small>${s}</small></span><em class="rd">${v.modo === k ? IC.check : ''}</em></button>`;
-  return `${cabezaOnline('Jugar mi partido', 'Jornada ' + (c.fecha + 1) + ' · ' + esc(c.nombre))}
+  return `
   <div class="lmio grande">${badge(mio.h, 56)}<b>${esc(mio.h)}</b><span class="vs">VS</span><b>${esc(mio.a)}</b>${badge(mio.a, 56)}</div>
   <div class="lcard"><div class="lct">${IC.camiseta}<b>Tu equipo</b><small>${esc(a.tactica.formacion)} · ${esc(a.tactica.estilo)} (cambialo en Plantilla)</small></div><button class="lbtn2 ancho" onclick="MCLigas._tabDesdePrevia('plantilla')"><span>Editar alineación y táctica</span>${IC.der}</button></div>
   <div class="lcard"><div class="lct">${IC.play}<b>El partido</b><em class="lvivo">Motor v3</em></div>
@@ -500,7 +504,7 @@ function previa() { const c = D.liga; if (!c) return '<div class="lvac">Cargando
 /* ---------- gestionar (administrador) ---------- */
 function gestionar() { const c = D.liga; if (!c) return '<div class="lvac">Cargando…</div>'; if (!c.admin) return '<div class="lcard"><div class="lvac">Solo el administrador puede gestionar la liga.</div></div>';
   const it = (a, ic, t, s) => `<button class="lfila g" onclick="MCLigas._hoja('${a}')"><span class="ic">${ic}</span><span class="tx"><b>${t}</b><small>${s}</small></span>${IC.der}</button>`;
-  return `<div class="lhd sm"><span class="lic">${IC.engr}</span><div><h1>Gestionar liga</h1><p>Editá la configuración y reglas de tu liga.</p></div></div>
+  return `
   ${it('datos', IC.copa, 'Datos generales', 'Nombre, temporada y privacidad')}${it('formato', IC.cancha, 'Formato', c.estado === 'abierta' ? 'Tipo de torneo y sistema' : 'Solo se puede cambiar antes de empezar')}
   ${it('reglas', IC.sliders, 'Reglas', 'Horarios, mercado, presupuesto y más')}${it('admin', IC.escudo, 'Ajustes administrativos', 'Permisos, moderación y opciones avanzadas.')}
   ${c.estado === 'abierta' ? `<button class="lbtn grande" onclick="MCLigas._iniciar()">${IC.play}<span>Empezar liga</span></button>` : c.estado === 'en_juego' ? `<button class="lbtn2 ancho" onclick="MCLigas._avanzar()">${IC.der}<span>Avanzar jornada ahora (se simula lo que falte)</span></button>` : ''}` }

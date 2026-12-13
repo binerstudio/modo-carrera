@@ -494,7 +494,8 @@ body.fx #eaPanel .ea-ok{background:var(--en-y);border:1px solid var(--en-y);colo
  body.fx #m12M .le strong{font-size:14px}
  body.fx #m12M .ctl{gap:8px;padding:8px 0}
  body.fx #m12M .spd button{width:36px;min-width:34px}
- body.fx #m12M .sim{font-size:12px;padding:4px 8px;min-width:92px}
+ body.fx #m12M .sim{min-width:92px;max-width:116px;padding:4px 8px;white-space:normal;font-size:12px;letter-spacing:.02em;line-height:1.05}
+ body.fx #eaMatchBar button{padding:0 8px;font-size:13px!important;letter-spacing:.02em!important;white-space:nowrap}
  body.fx #m12M .tbs{gap:16px;overflow-x:auto;scrollbar-width:none}
  body.fx #m12M .tbs button{font-size:12px}
  body.fx #m12M .ev h4,body.fx #m12M .fm h4{font-size:16px}
@@ -541,7 +542,8 @@ body.fx #mdPrensa .mdNota{margin:0;text-align:right;font:500 12px/1.3 'Barlow Se
 }
 /* campeón: fondo «victoria», trofeo de línea, números de la campaña en datos de la guía */
 body.fx #mdCel{padding:calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 38%,transparent 30%,rgba(0,0,0,.72) 100%),#050807 url(../../assets/ui/victoria-fondo.webp) center/cover no-repeat;color:var(--en-w)}
-body.fx #mdCel .en-cel{display:flex;flex-direction:column;align-items:center;gap:var(--en-gap);width:min(560px,100%);text-align:center;font-family:'Barlow Semi Condensed',system-ui,sans-serif}
+body.fx #mdCel{display:flex;overflow:auto}
+body.fx #mdCel .en-cel{display:flex;flex-direction:column;align-items:center;gap:var(--en-gap);width:min(560px,100%);margin:auto;text-align:center;font-family:'Barlow Semi Condensed',system-ui,sans-serif}
 body.fx #mdCel .en-celt{display:grid;place-items:center;width:84px;height:84px;margin:6px 0 4px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--en-y);color:var(--en-y)}
 body.fx #mdCel .en-celt svg{width:46px;height:46px}
 body.fx #mdCel .en-celk{font:700 11px/1 'Barlow Semi Condensed';letter-spacing:.16em;text-transform:uppercase;color:var(--en-yx)}
@@ -596,3 +598,11 @@ body.fx #eaSorteo .es-next{background:var(--en-y);border:1px solid var(--en-y);c
  body.fx #eaSorteo .es-bt button{flex:1}
 }
 html.mc-claro body.fx #eaSorteo{background:var(--en-fondo)}
+html.mc-claro body.fx #eaSorteo .es-h{background:#0E1311}
+html.mc-claro body.fx #eaSorteo .es-h small{color:#F2C230}
+html.mc-claro body.fx #eaSorteo .es-h b{color:#F5F5F0}
+/* ---------- celular acostado: las ventanas y los momentos con la composición horizontal a escala (como el menú) ---------- */
+html.en-acostado body.fx .modal .sheet.en-hoja:is(.en-cambios,.en-cierre){zoom:var(--en-z);max-height:calc((100vh - 40px) / var(--en-z))}
+html.en-acostado body.fx #eaPanel .ea-pn{zoom:var(--en-z);max-height:calc(86vh / var(--en-z))}
+html.en-acostado body.fx :is(#mdPrensa .mdPrIn,#mdCel .en-cel,#eaSorteo .es-box){zoom:var(--en-z)}
+html.en-acostado body.fx #eaSorteo .es-box{max-height:calc((100vh - 32px) / var(--en-z))}

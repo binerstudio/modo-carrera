@@ -17,8 +17,6 @@ const C = () => { try { return career } catch (e) { return null } };
 const M = () => { try { return typeof match !== 'undefined' ? match : null } catch (e) { return null } };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const hash = s => { let h = 2166136261; for (const ch of String(s)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) } return h >>> 0 };
-const L = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const IC = { micro: L('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>') };
 
 function estado(c) { c = c || C(); if (!c) return null; const P = c.prensa = c.prensa && c.prensa.v === 1 ? c.prensa : { v: 1, afi: 60, h: [], hechas: [], promesa: null }; if (typeof P.afi !== 'number') P.afi = 60; return P }
 /* solo modo carrera: nunca en un partido de torneo personalizado ni de la liga online (carrera de mentira de partido-aparte.js) */
@@ -113,15 +111,15 @@ function abrir(tipo, m) {
   abierto = { tipo, m, k, Q, sel }; pintar(); return true }
 function pintar() {
   const A = abierto; if (!A) return; const c = C(), P = estado(c), x = contexto(A.m), prev = document.getElementById('mdPrensa');
-  const t = A.tipo === 'pre' ? 'Conferencia previa' : 'Conferencia posterior', sub = `${esc(A.m.home)} vs ${esc(A.m.away)}${x.d ? ' · clásico' : x.fin ? ' · final' : x.semi ? ' · semifinal' : x.dec ? ' · partido decisivo' : ''}`;
-  const todas = A.sel.every(v => v != null);
-  const h = `<div class="ebIn mdPrIn"><header class="ebHd"><span></span><h1>${t}</h1><span></span></header><div class="ebBody">
-    <div class="mdPrCab">${IC.micro}<div><b>${sub}</b><small>Moral ${moral(c)} · Directiva ${Math.round(+c.board || 0)} · Afición ${P.afi}</small></div></div>
-    ${A.Q.map((q, i) => `<section class="mdPrQ"><p>${esc(q.q)}</p><div class="mdPrOp" role="radiogroup">${q.o.map((o, j) => `<button type="button" role="radio" aria-checked="${A.sel[i] === j}" class="${A.sel[i] === j ? 'on' : ''}" onclick="MCPrensa._elegir(${i},${j})"><small>${o.t}</small>${esc(o.l)}</button>`).join('')}</div></section>`).join('')}
-    <div class="mdPrAcc"><button type="button" class="sec" onclick="MCPrensa.saltear()">Saltear</button><button type="button" class="pri" data-pri ${todas ? '' : 'disabled'} onclick="MCPrensa.responder()">Responder</button></div>
-    <p class="mdNota">Si la salteás, el asistente responde de forma neutra.</p></div></div>`;
-  const el = prev || document.createElement('div'); el.id = 'mdPrensa'; el.className = 'ebPan mdPan mdPrensa'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', t);
-  const y = prev ? prev.scrollTop : 0; el.innerHTML = h; if (!prev) document.body.appendChild(el); el.scrollTop = y }
+  const t = A.tipo === 'pre' ? 'Conferencia previa' : 'Conferencia posterior', sub = `${A.m.home} vs ${A.m.away}${x.d ? ' · clásico' : x.fin ? ' · final' : x.semi ? ' · semifinal' : x.dec ? ' · partido decisivo' : ''}`;
+  const todas = A.sel.every(v => v != null), F = window.FX;
+  /* momento (tapa todo, sin en-capa): cabecera «prensa», preguntas en paneles, respuestas en filas de opciones */
+  const h = `<div class="ebIn mdPrIn">${F ? F.cab('prensa', t, sub, F.kpi('Moral', moral(c)) + F.kpi('Directiva', Math.round(+c.board || 0)) + F.kpi('Afición', P.afi)) : ''}
+    ${A.Q.map((q, i) => `<section class="mdPrQ en-p"><p>${esc(q.q)}</p><div class="mdPrOp" role="radiogroup">${q.o.map((o, j) => `<button type="button" role="radio" aria-checked="${A.sel[i] === j}" class="${A.sel[i] === j ? 'on' : ''}" onclick="MCPrensa._elegir(${i},${j})"><small>${o.t}</small>${esc(o.l)}</button>`).join('')}</div></section>`).join('')}
+    <div class="mdPrAcc"><button type="button" class="sec en-btn" onclick="MCPrensa.saltear()">Saltear</button><button type="button" class="pri en-btn en-y" data-pri ${todas ? '' : 'disabled'} onclick="MCPrensa.responder()">Responder</button></div>
+    <p class="mdNota">Si la salteás, el asistente responde de forma neutra.</p></div>`;
+  const el = prev || document.createElement('div'); el.id = 'mdPrensa'; el.className = 'ebPan mdPan mdPrensa en-r'; el.setAttribute('data-tema', 'fijo'); el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', t);
+  const y = prev ? prev.scrollTop : 0, V = window.MCMov; el.innerHTML = h; if (!prev) { document.body.appendChild(el); if (V) try { V.anim(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 200 }); V.entrar(el.firstChild, { escalonado: true }) } catch (e) { } } el.scrollTop = y }
 const moral = c => { const l = (c.players || []).filter(p => p.morale != null); return l.length ? Math.round(l.reduce((a, p) => a + p.morale, 0) / l.length) : 70 };
 function cerrar() { const e = document.getElementById('mdPrensa'); if (e) e.remove(); abierto = null }
 function terminar(tonos, ef) {

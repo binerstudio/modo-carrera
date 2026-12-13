@@ -185,3 +185,8 @@ Temporales: SCRATCH/tmp-partido/
 | cierre de temporada | mcSeasonEndModal js/mc10-liga.js:236 (NO mío) | #sheet: .eyebrow «FIN DE TEMPORADA», h2 🏆, .statsrow, .btn / .btn.ghost | INICIAR TEMPORADA → mcNewSeason, SEGUIR VIENDO LA TABLA → closeModal |
 | partido suelto | js/partido2d/partido-aparte.js | #mcPartBarra button | volver al torneo / liga |
 Despido del DT del usuario: NO EXISTE en el juego (solo despidos de otros clubes como noticia: js/mc10-mundo.js:428). Descenso: solo como renglón del cierre de temporada (js/divisiones/divisiones.js:200).
+- [x] Implementado (corrida 4): css/en/partido.css «RESTO DEL ÁREA» (vivo, barra, ventana tácticas, partido aparte, cambios, cierre,
+      prensa, campeón, flash, sorteo); prensa.js pintar() con FX.cab('prensa') + FX.kpi + en-p + en-btn; celebraciones.js celebrar()
+      con fondo victoria, trofeo de línea [data-en-trofeo], FX.kpi, en-p, en-btn (sin canvas de confeti: papelitos = MCMov); flash()
+      con momento; partido.js: ventanas() (#sheet: en-cambios / en-cierre + FX.cab), vivo() (en-ht, <i> en el resultado, momento gol),
+      envoltura de MCPartidoPanel.abrir (ventana + hoja), observador de #eaSorteo (momento sorteo por bolilla).

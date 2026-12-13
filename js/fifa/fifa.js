@@ -288,8 +288,17 @@ function css(area) {
   if (ant && ant.parentNode) ant.parentNode.insertBefore(l, ant.nextSibling); else document.head.appendChild(l);
   return l;
 }
-/* al salir del inicio entra todo lo de la carrera de una vez (lo común de la carrera + sus 7 áreas) */
-function cssCarrera() { DE_CARRERA.forEach(css) }
+/* css/mc12-carrera.css: el dibujo de la 12.x de las pantallas que hoy dibuja «Estadio de noche» (contenedores que quedan ocultos).
+   Salió de css/mc12-diseno.css para no pesar al abrir la app; va detrás de ella —gana lo mismo que antes— y sin data-tema, como
+   ella. Queda de respaldo: si un dibujo nuevo no llega, la pantalla se ve con el de la 12.x */
+function cssViejo() {
+  if (document.getElementById('en-css-v12')) return;
+  const ls = document.querySelectorAll('link[href*="css/mc12-diseno.css"]'), ant = ls[ls.length - 1]; if (!ant || !ant.parentNode) return;
+  const l = document.createElement('link'); l.id = 'en-css-v12'; l.rel = 'stylesheet'; l.href = ant.getAttribute('href').replace('mc12-diseno.css', 'mc12-carrera.css');
+  ant.parentNode.insertBefore(l, ant.nextSibling);
+}
+/* al salir del inicio entra todo lo de la carrera de una vez (lo común de la carrera + sus 7 áreas, y lo que queda de la 12.x) */
+function cssCarrera() { cssViejo(); DE_CARRERA.forEach(css) }
 /* ---------- JS por área ----------
    Los dibujos de la carrera (js/fifa/<área>.js) tampoco se bajan al abrir la app: FX.js() los pide la primera vez que se sale del
    inicio y, con el juego quieto, se adelantan junto con las hojas (cssReposo). Van todos juntos y en orden (async = false).
@@ -310,7 +319,7 @@ function js() {
 /* con el juego ya a la vista y quieto se adelantan todas las hojas, de a una, para que entrar a un área no espere a la red */
 function cssReposo() {
   const cola = AREAS.slice(), ocio = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 4000 }) : f => setTimeout(f, 600);
-  const paso = () => { let a; while ((a = cola.shift()) && document.getElementById('en-css-' + a)); if (!a) { try { js() } catch (e) { } return } css(a); setTimeout(() => ocio(paso), 250) };
+  const paso = () => { let a; while ((a = cola.shift()) && document.getElementById('en-css-' + a)); if (!a) { try { cssViejo(); js() } catch (e) { } return } css(a); setTimeout(() => ocio(paso), 250) };
   const visto = () => { if (document.documentElement.classList.contains('mc-cargando')) return setTimeout(visto, 500); mov('precargar', fotosAntes()); setTimeout(() => ocio(paso), 5000) };
   if (document.readyState === 'complete') visto(); else window.addEventListener('load', visto, { once: true });
 }

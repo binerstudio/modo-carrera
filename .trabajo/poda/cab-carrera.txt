@@ -1,0 +1,6 @@
+/* MODO CARRERA · lo que queda del dibujo de la 12.x en pantallas que hoy dibuja «Estadio de noche».
+   Reglas de contenedores que el diseño nuevo deja ocultos (o que ya no se arman): #m12Q (plantel), #m12T (tácticas),
+   #m12N (negociaciones), #m12K / #m12K2 (mercado), #m12Club (club) y #m12H (el inicio de la 12.x).
+   Salieron de css/mc12-diseno.css, en su mismo orden, para no pesar al abrir la app: FX.cssCarrera() pide esta hoja al
+   salir del inicio y la pone detrás de css/mc12-diseno.css, así gana lo mismo que antes. Queda de respaldo: si un dibujo
+   nuevo no llega, la pantalla se ve con el de la 12.x. */

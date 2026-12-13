@@ -15,6 +15,7 @@ body.fx #mcOn .muted{color:var(--en-mut);font-size:13px;opacity:1}
 body.fx #mcOn b{font-weight:800}
 /* paneles (.card) y avisos: panel de la guía; el aviso lleva su color en una barra interior */
 body.fx #mcOn :is(.card,.ok,.err,.aviso){margin:0;padding:14px 16px;background:var(--en-pan);border:0;border-top:1px solid rgb(var(--en-v) / .09);border-radius:var(--en-r);box-shadow:var(--en-sombra);color:var(--en-w)}
+body.fx #mcOn .card::before{display:none}   /* la línea azul de las tarjetas viejas (css/mc12-diseno.css) */
 body.fx #mcOn .ok{box-shadow:inset 3px 0 0 var(--en-ok),var(--en-sombra)}
 body.fx #mcOn .err{box-shadow:inset 3px 0 0 var(--en-red),var(--en-sombra);color:var(--en-redx)}
 body.fx #mcOn .aviso{box-shadow:inset 3px 0 0 var(--en-nar),var(--en-sombra)}
@@ -88,6 +89,173 @@ body.fx #mcOn .camp{font:800 17px/1.2 var(--fx-f);box-shadow:inset 3px 0 0 var(-
  body.fx #mcOn .card.li{padding:8px 14px}
  body.fx #mcOn :is(.card,.ok,.err,.aviso){padding:12px 14px}
  body.fx #mcOn .plantel{grid-template-columns:1fr}
+ :is(body.fx #mcOn,#mcOnRel) .vs{gap:6px;font-size:13px}
+ :is(body.fx #mcOn,#mcOnRel) .vs span{min-width:54px;font-size:24px}
+ :is(body.fx #mcOn,#mcOnRel) .vs b{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+ :is(body.fx #mcOn,#mcOnRel) .vs .badge-wrap{flex:none}
 }
 /* con la cuenta abierta debajo (Cuenta → Amigos), la capa la tapa: lo de atrás no se ve */
 body.fx:has(>#mcOn.en-capa:not([data-en-sale]))>#mcCta{visibility:hidden}
+
+/* con una capa online abierta, la pestaña ONLINE del inicio queda marcada (como en Cuenta) */
+body.fx:has(>:is(#mcLig,#mcOn).en-capa:not([data-en-sale])) #miH .fx-tabs>button.on:not([data-k=online]){background:transparent!important;color:var(--en-t3)!important;box-shadow:none!important}
+body.fx:has(>:is(#mcLig,#mcOn).en-capa:not([data-en-sale])) #miH .fx-tabs>button[data-k=online]{background:var(--en-y)!important;color:#141414!important;box-shadow:0 0 22px rgba(242,194,48,.35)}
+body.fx:has(>:is(#mcLig,#mcOn).en-capa:not([data-en-sale])) #miH .fx-tabs>.en-ind{opacity:0}
+
+/* ========== LIGAS ONLINE · #mcLig (MCLigas, js/online/ligas.js) ==========
+   La forma de cada pieza sigue en css/ligas.css (perezosa); acá va la piel: paneles, campos, botones, segmentados, tablas y
+   hojas con los valores de la guía. «body.fx #mcLig» le gana a «#mcLig …». */
+body.fx #mcLig{--oro:var(--en-y);--oro2:var(--en-y);--bd:rgb(var(--en-v) / .1);--bd2:rgb(var(--en-v) / .12);--card:var(--en-pan);--txt2:var(--en-mut);--verde:var(--en-ok);--ff:var(--fx-f);color:var(--en-w);font:500 14px/1.3 var(--fx-f)}
+body.fx #mcLig .lw{max-width:none;gap:var(--en-gap);padding-bottom:8px}
+body.fx #mcLig .lw>*{margin-left:0;margin-right:0}
+body.fx #mcLig :is(input,select,textarea){color:var(--en-w)}
+body.fx #mcLig :is(.lsel select option){background:rgb(var(--en-kv));color:var(--en-w)}
+/* cabecera: logo de la liga, estado y jugadores (en-kpi) y «⋮» */
+body.fx #mcLig header.ebHd .en-rt{display:flex;align-items:center;gap:8px}
+body.fx #mcLig header.ebHd .lg{width:52px;height:52px;flex:none;display:grid;place-items:center}
+body.fx #mcLig header.ebHd .lg :is(img,svg){width:48px;height:48px;object-fit:contain}
+body.fx #mcLig header.ebHd>.ldt{position:absolute;right:18px;top:calc(50% - 18px);z-index:1}
+body.fx #mcLig header.ebHd:has(>.ldt) .en-rt{right:64px}
+body.fx #mcLig header.ebHd .ldt{width:36px;height:36px;display:grid;place-items:center;flex:none;border:1px solid rgb(var(--en-v) / .22)!important;border-radius:var(--en-r)!important;background:rgb(var(--en-kb) / .6)!important;color:var(--en-w)}
+body.fx #mcLig header.ebHd .ldt svg{width:18px;height:18px}
+body.fx #mcLig header.ebHd .bk{border:1px solid rgb(var(--en-v) / .22);background:rgb(var(--en-v) / .08);padding:0}
+body.fx #mcLig .lk-curso{color:var(--en-okx)}body.fx #mcLig .lk-espera{color:var(--en-yx)}body.fx #mcLig .lk-pausa{color:var(--en-redx)}body.fx #mcLig .lk-fin{color:var(--en-mut)}
+/* pestañas de la liga: las sub-pestañas de la guía */
+body.fx #mcLig .ltabs{margin:0;padding:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+body.fx #mcLig .ltabs::-webkit-scrollbar{display:none}
+/* títulos de sección */
+body.fx #mcLig .lsec{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:2px 0 0;min-height:0}
+body.fx #mcLig .lsec b{flex:none;font:800 13px/1 var(--fx-f);letter-spacing:.1em;text-transform:uppercase;color:var(--en-t4)}
+body.fx #mcLig .lsec>span:not(.ic){font:600 12.5px/1.3 var(--fx-f);color:var(--en-mut)}
+body.fx #mcLig .lsec .ic{display:none}
+body.fx #mcLig .lsec .lhist{margin-left:auto;align-self:center}
+body.fx #mcLig .lsep{background:rgb(var(--en-v) / .08);margin:4px 0}
+/* paneles: el panel de la guía */
+body.fx #mcLig :is(.lcard,.lbig,.lfila,.lclub,.laviso,.lmio,.lban,.lacc,.l6a button,.lcab,.lpres,.lver,.lact,.lerr){border:0!important;border-top:1px solid rgb(var(--en-v) / .09)!important;border-radius:var(--en-r)!important;background:var(--en-pan)!important;box-shadow:var(--en-sombra)!important;margin-bottom:0}
+body.fx #mcLig .lcard{padding:0 14px 14px}
+body.fx #mcLig :is(.lclub,.lban):before,body.fx #mcLig :is(.lclub,.lban,.lacc.des):after{display:none}
+body.fx #mcLig .lclub{min-height:84px;padding:12px 16px;background:linear-gradient(90deg,var(--en-pan) 40%,rgb(var(--en-pc) / .55)),url(../../assets/ui/cesped-m.webp) center/cover!important}
+body.fx #mcLig .lban{padding:16px 14px 14px}
+body.fx #mcLig :is(.lclub b,.laviso b){font-style:normal;text-transform:uppercase;letter-spacing:.02em;text-shadow:none}
+body.fx #mcLig .lbig.oro{box-shadow:inset 3px 0 0 var(--en-y),var(--en-sombra)!important}
+body.fx #mcLig .lacc.des{box-shadow:inset 3px 0 0 var(--en-y),var(--en-sombra)!important}
+body.fx #mcLig .laviso{box-shadow:inset 3px 0 0 var(--en-y),var(--en-sombra)!important}
+body.fx #mcLig .laviso.az{box-shadow:inset 3px 0 0 var(--en-info),var(--en-sombra)!important}
+body.fx #mcLig .laviso.rojo,body.fx #mcLig .lerr{box-shadow:inset 3px 0 0 var(--en-red),var(--en-sombra)!important}
+body.fx #mcLig .lerr{color:var(--en-redx)}
+body.fx #mcLig .lmio{box-shadow:inset 3px 0 0 var(--en-ok),var(--en-sombra)!important}
+body.fx #mcLig .lfila{min-height:58px;padding:8px 14px}
+body.fx #mcLig .lfila .lg{background:rgb(var(--en-v) / .06);border-radius:var(--en-r)}
+/* título de panel y líneas: las de la guía */
+body.fx #mcLig .lct{margin:0 -14px 10px;padding:10px 14px;background:none;border-bottom:1px solid rgb(var(--en-v) / .07)}
+body.fx #mcLig .lct b{font:800 13px/1.1 var(--fx-f);letter-spacing:.1em;text-transform:uppercase}
+body.fx #mcLig .lct.big b{font-size:15px}
+body.fx #mcLig .lct.sm{margin:10px 0 6px;padding:0;border:0}
+body.fx #mcLig .l2c .lct{margin:0 -6px 6px;padding:8px 8px}
+body.fx #mcLig :is(.ltab th,.ltab td,.lpar,.lst,.lpt>div,.lit,.lselh,.ldia,.ljor,.lmt>div){border-color:rgb(var(--en-v) / .06)!important}
+body.fx #mcLig :is(.ltab,.lpar,.lst,.lpt,.ldia){margin-left:-14px;margin-right:-14px}
+body.fx #mcLig :is(.lpar,.lst){padding-left:14px;padding-right:14px}
+body.fx #mcLig .lsub{font:800 11px/1.1 var(--fx-f);letter-spacing:.1em;text-transform:uppercase;color:var(--en-mut)}
+body.fx #mcLig .lfld>span:first-child{font:700 10.5px/1.2 var(--fx-f);letter-spacing:.1em;text-transform:uppercase;color:var(--en-mut)}
+/* piezas dentro de un panel (opciones, filas, celdas): fondo apenas más claro; la elegida, en amarillo */
+body.fx #mcLig :is(.lpriv button,.l3op>*,.l4t button,.lop,.lmini,.ltg,.lrow,.lconf,.l3s button,.l4s button,.lcol,.lpp,.ljg,.lof,.lclubs button,.lhj .b>button,.lgal button,.lforms button,.lflechas button,.l5d>div,.lven,.lgear,.lhist){border:1px solid rgb(var(--en-v) / .1)!important;border-radius:var(--en-r)!important;background:rgb(var(--en-v) / .045)!important;box-shadow:none!important}
+body.fx #mcLig :is(.lpriv button,.l4t button,.lop,.l3s button,.l4s button,.lclubs button,.lhj .b>button,.lgal button,.lforms button,.ljg.sel,.l3op>.on,.l3op>.tg).on,body.fx #mcLig .ljg.sel{border-color:var(--en-y)!important;background:rgba(242,194,48,.12)!important}
+body.fx #mcLig .lforms button.on{color:var(--en-yx)!important}
+body.fx #mcLig .l3op>.tg:not(.on){border-color:rgb(var(--en-v) / .1)!important}
+body.fx #mcLig .ljg.tit{box-shadow:inset 3px 0 0 var(--en-ok)!important}
+body.fx #mcLig :is(.lclubs button.tom,.lof button[disabled]){opacity:.45}
+body.fx #mcLig .lflechas button.oro{background:var(--en-y)!important;border-color:var(--en-y)!important;color:#141414}
+body.fx #mcLig .lhj .b>button.rojo{box-shadow:inset 3px 0 0 var(--en-red)!important}
+/* campos: los del formulario de la guía */
+body.fx #mcLig :is(.lfld input,.lfld textarea,.lhj input,.lsel,.lbus,.lcod input,.lswl,.lcodbox){border:1px solid rgb(var(--en-v) / .14)!important;border-radius:var(--en-r)!important;background:var(--en-pan2)!important;color:var(--en-w)}
+body.fx #mcLig :is(.lsel,.lbus){background:var(--en-pan2)!important}
+body.fx #mcLig :is(.lsel select,.lbus input,.lcod input){background:transparent!important}
+body.fx #mcLig :is(.lfld input,.lfld textarea,.lhj input,.lcod input):focus,body.fx #mcLig :is(.lsel,.lbus):focus-within{outline:0;border-color:var(--en-y)!important}
+body.fx #mcLig .lfld input,body.fx #mcLig .lsel{height:38px}
+body.fx #mcLig .lcod input{height:44px;font:800 20px/1 var(--fx-f);letter-spacing:.15em}
+body.fx #mcLig .lcodbox{height:48px}
+body.fx #mcLig .lcodbox b{font:800 22px/1 var(--fx-f);letter-spacing:.15em;color:var(--en-yx)}
+body.fx #mcLig .llogo{border:1px solid rgb(var(--en-v) / .22)!important;border-radius:var(--en-r)!important;background:var(--en-pan2)!important}
+body.fx #mcLig .lrng input{accent-color:var(--en-y)}
+/* interruptores: el de la guía (verde prendido) */
+body.fx #mcLig .lsw{background:rgb(var(--en-v) / .16)!important}
+body.fx #mcLig .lsw i{background:#C3CAC6}
+body.fx #mcLig .lsw.on{background:var(--en-ok)!important}
+body.fx #mcLig .lsw.on i{background:#fff}
+/* botones: primario amarillo, secundario translúcido */
+body.fx #mcLig .lbtn{border-radius:var(--en-r)!important;background:var(--en-y)!important;border:1px solid var(--en-y)!important;color:#141414!important;box-shadow:none!important;font:800 14px/1 var(--fx-f);text-transform:uppercase;letter-spacing:.05em;text-shadow:none}
+body.fx #mcLig .lbtn2{border-radius:var(--en-r)!important;border:1px solid rgb(var(--en-v) / .16)!important;background:rgb(var(--en-v) / .08)!important;color:var(--en-w)!important;box-shadow:none!important;font:800 13px/1 var(--fx-f);text-transform:uppercase;letter-spacing:.05em}
+body.fx #mcLig .lbtn.grande{height:44px;font-size:15px}
+body.fx #mcLig .lbtn[disabled],body.fx #mcLig .lbtn2[disabled]{opacity:.45}
+body.fx #mcLig .lbig .mas{border-radius:var(--en-r);background:var(--en-y);color:#141414}
+body.fx #mcLig .lhist{border-radius:var(--en-r)!important;text-transform:uppercase;font:800 11.5px/1 var(--fx-f);letter-spacing:.06em}
+/* segmentados: la elegida en amarillo */
+body.fx #mcLig :is(.lseg,.ljt){position:relative;margin:0;padding:3px;border:0!important;border-top:1px solid rgb(var(--en-v) / .09)!important;border-radius:var(--en-r)!important;background:var(--en-pan)!important;box-shadow:var(--en-sombra)!important;gap:0}
+body.fx #mcLig .lcard :is(.lseg,.ljt),body.fx #mcLig .lseg.mini{background:rgb(var(--en-k) / .5)!important;box-shadow:none!important;border:0!important}
+body.fx #mcLig :is(.lseg,.ljt) button{position:relative;z-index:1;height:32px;border:0!important;border-radius:2px!important;background:none!important;color:var(--en-tx2);font:700 12.5px/1 var(--fx-f);text-transform:uppercase;letter-spacing:.05em}
+body.fx #mcLig :is(.lseg,.ljt) button.on{background:var(--en-y)!important;color:#141414!important}
+body.fx #mcLig .ljt button{padding:0 12px}
+body.fx #mcLig :is(.lseg,.ljt):has(>.en-ind) button.on{background:none!important}
+body.fx #mcLig :is(.lseg,.ljt)>.en-ind{background:var(--en-y);border-radius:2px}
+/* pasos del asistente */
+body.fx #mcLig .lpasos{padding:4px 0 6px}
+body.fx #mcLig .lpasos .pz span{border-radius:var(--en-r);border-color:rgb(var(--en-v) / .3);background:var(--en-pan2);font-family:var(--fx-f)}
+body.fx #mcLig .lpasos .pz small{font:700 10.5px/1 var(--fx-f);letter-spacing:.06em;text-transform:uppercase;color:var(--en-mut)}
+body.fx #mcLig .lpasos .pz.act span{background:var(--en-y);border-color:var(--en-y);color:#141414}
+body.fx #mcLig .lpasos .pz.act small{color:var(--en-yx)}
+body.fx #mcLig .lpasos .pz.ok span{border-color:var(--en-ok);color:var(--en-okx);background:rgba(62,207,110,.12)}
+body.fx #mcLig .lpasos .ln{background:rgb(var(--en-v) / .18)}body.fx #mcLig .lpasos .ln.on{background:var(--en-ok)}
+/* estados (chips) */
+body.fx #mcLig .lest{border-radius:2px;font:800 10px/1 var(--fx-f);letter-spacing:.08em;text-transform:uppercase}
+body.fx #mcLig .lest.curso,body.fx #mcLig .lest.act{color:var(--en-okx);border-color:rgba(62,207,110,.45);background:rgba(62,207,110,.12)}
+body.fx #mcLig .lest.espera{color:var(--en-yx);border-color:rgba(242,194,48,.45);background:rgba(242,194,48,.12)}
+body.fx #mcLig .lest.fin{color:var(--en-tx2);border-color:rgb(var(--en-v) / .2);background:rgb(var(--en-v) / .06)}
+body.fx #mcLig .lest.pausa{color:var(--en-redx);border-color:rgba(229,72,77,.45);background:rgba(229,72,77,.12)}
+/* tablas: la de la guía; la fila del usuario en amarillo suave con barra */
+body.fx #mcLig .ltab table{font:600 13px/1 var(--fx-f)}
+body.fx #mcLig .ltab th,body.fx #mcLig :is(.lpt,.lmt) .h{font:700 10px/1 var(--fx-f);letter-spacing:.1em;text-transform:uppercase;color:var(--en-mut)}
+body.fx #mcLig .ltab td{height:34px;font-variant-numeric:tabular-nums}
+body.fx #mcLig .ltab td.l b{font-size:13.5px}
+body.fx #mcLig :is(.ltab tr.yo td,.lpar.yo,.lmt .yo,.lpt .yo){background:rgba(242,194,48,.16)!important}
+body.fx #mcLig .ltab tr.yo td:first-child,body.fx #mcLig .lpar.yo{box-shadow:inset 3px 0 0 var(--en-y)}
+body.fx #mcLig .lpar{height:38px}
+body.fx #mcLig .lpar .sc{border-radius:2px;color:var(--en-yx);background:rgb(var(--en-v) / .06)!important}
+body.fx #mcLig .lpar .sc.jugar{background:var(--en-y)!important;color:#141414}
+body.fx #mcLig .lst{height:52px}
+body.fx #mcLig .lpt>div{height:38px}
+body.fx #mcLig .lpt em{border-radius:2px;background:rgb(var(--en-v) / .1);color:var(--en-tx2)}
+body.fx #mcLig .ps{border-radius:2px}
+/* plantilla: la cancha de la guía */
+body.fx #mcLig .lpitch{height:340px;border-radius:var(--en-r);background:url(../../assets/ui/cesped-v-m.webp) center/cover}
+body.fx #mcLig .lpj i{background:rgb(var(--en-kv));border-color:var(--en-y)}
+/* hojas (menú, opciones, ofertas): la ventana de la guía; en el celular sube desde abajo y se arrastra (MCMov.hoja) */
+body.fx>#mcLig:has(>.lhj,>.lcarga){z-index:9200!important}
+body.fx #mcLig .lhj{background:rgb(var(--en-kb) / .78)}
+body.fx #mcLig .lhj .b{max-width:520px;padding:18px 16px calc(16px + env(safe-area-inset-bottom));background:rgb(var(--en-kv));border:0;border-top:1px solid rgb(var(--en-v) / .09);border-radius:var(--en-r) var(--en-r) 0 0;box-shadow:0 18px 48px rgba(0,0,0,.55)}
+body.fx #mcLig .lhj h3{font:800 18px/1.1 var(--fx-f);text-transform:uppercase;letter-spacing:.02em}
+body.fx #mcLig .lhj .b>button.s{background:none!important;color:var(--en-mut);text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+body.fx #mcLig .lcarga{background:rgb(var(--en-kb) / .6)}
+body.fx #mcLig .lcarga>div{background:rgb(var(--en-kv));border-radius:var(--en-r);border:0;box-shadow:0 18px 48px rgba(0,0,0,.55);color:var(--en-w)}
+body.fx #mcLig .lcarga i{border-color:var(--en-y);border-top-color:transparent}
+@media(min-width:700px){
+ body.fx #mcLig .lhj{align-items:center}
+ body.fx #mcLig .lhj .b{border-radius:var(--en-r);margin-bottom:0}
+ body.fx #mcLig :is(.lcard,.lfila,.lbig){padding-left:18px;padding-right:18px}
+ body.fx #mcLig .lct{margin-left:-18px;margin-right:-18px;padding-left:18px;padding-right:18px}
+ body.fx #mcLig :is(.ltab,.lpar,.lst,.lpt,.ldia){margin-left:-18px;margin-right:-18px}
+}
+@media(max-width:600px){
+ body.fx #mcLig header.ebHd .lg{width:40px;height:40px}
+ body.fx #mcLig header.ebHd .lg :is(img,svg){width:36px;height:36px}
+ body.fx #mcLig header.ebHd{padding-right:56px}
+ body.fx #mcLig header.ebHd:has(>.ldt) .en-rt{right:auto;margin-right:-42px}
+ body.fx #mcLig header.ebHd>.ldt{top:12px;right:12px}
+ body.fx #mcLig .l3c{grid-template-columns:1fr}
+ body.fx #mcLig .l2c{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ body.fx #mcLig .l2c>*{min-width:0}
+ body.fx #mcLig .lnav>*{min-width:0;flex:1 1 0}
+ body.fx #mcLig .lnav :is(.lbtn,.lbtn2){max-width:none;padding:0 8px;font-size:12px;letter-spacing:.02em;white-space:normal;line-height:1.05;text-align:center}
+ body.fx #mcLig .lcard{padding:0 12px 12px}
+ body.fx #mcLig .lct{margin:0 -12px 8px;padding:9px 12px}
+ body.fx #mcLig :is(.ltab,.lpar,.lst,.lpt,.ldia){margin-left:-12px;margin-right:-12px}
+}

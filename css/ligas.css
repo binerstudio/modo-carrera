@@ -8,33 +8,12 @@
 #mcLig svg{display:block;flex:none}#mcLig input,#mcLig select,#mcLig textarea{font-family:var(--ff);color:#eef2fa}
 #mcLig h1,#mcLig h3,#mcLig p{margin:0}
 #mcLig input,#mcLig select,#mcLig textarea{min-height:0;margin:0;box-shadow:none}#mcLig .lsel select,#mcLig .lbus input,#mcLig .lcod input{border:0;background:transparent;border-radius:0;padding-top:0;padding-bottom:0}#mcLig .lsel select{padding-left:0}
-/* fondo */
-#mcLig .lbg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(120% 40% at 50% 8%,#10233f 0,#0a1529 46%,#050b17 78%)}
-#mcLig .lbg .lz{position:absolute;top:2%;width:50%;height:26%;background:radial-gradient(closest-side,rgba(205,225,255,.42),rgba(110,150,240,.12) 50%,transparent 76%)}
-#mcLig .lbg .l1{left:-34%;transform:rotate(24deg)}#mcLig .lbg .l2{right:-34%;transform:rotate(-24deg)}
-#mcLig .lbg .lf{position:absolute;top:56px;width:17%;height:34px;background:radial-gradient(circle,#fff 0 1.1px,rgba(180,210,255,.4) 1.8px,transparent 2.8px) 0 0/8px 8px;opacity:.8;
- -webkit-mask:linear-gradient(180deg,#000 0 30%,transparent 34%);mask:linear-gradient(180deg,#000 0 30%,transparent 34%)}
-#mcLig .lbg .f1{left:-3%;transform:rotate(18deg) skewX(-20deg)}#mcLig .lbg .f2{right:-3%;transform:rotate(-18deg) skewX(20deg)}
-#mcLig .lbg:after{content:"";position:absolute;left:-10%;right:-10%;top:19%;height:9%;background:repeating-linear-gradient(90deg,rgba(255,190,90,.0) 0 14px,rgba(255,200,110,.55) 14px 22px,rgba(255,190,90,0) 22px 40px);
- transform:perspective(200px) rotateX(55deg);opacity:.35;-webkit-mask:radial-gradient(60% 100% at 50% 100%,transparent 45%,#000 70%);mask:radial-gradient(60% 100% at 50% 100%,transparent 45%,#000 70%)}
-/* barra */
-#mcLig .lbar{position:sticky;top:0;z-index:5;height:calc(40px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#071023,#08132a);border-bottom:1px solid #22355a}
-#mcLig .lat,#mcLig .ldt{position:absolute;bottom:4px;width:34px;height:32px;display:grid;place-items:center}#mcLig .lat{left:6px}#mcLig .ldt{right:4px}
-#mcLig .lat svg{width:20px;height:20px;stroke-width:2.4}#mcLig .ldt svg{width:18px;height:18px}
-#mcLig .llg{display:flex;flex-direction:column;align-items:center;line-height:1;margin-top:-2px}#mcLig .llg i svg{width:22px;height:14px;stroke:#f3c84b}
-#mcLig .llg b{font:800 15px/1 var(--ff);letter-spacing:.02em;margin-top:1px;text-shadow:0 2px 4px #000}
-#mcLig .lw{position:relative;z-index:1;max-width:540px;margin:0 auto;padding:6px 9px calc(24px + env(safe-area-inset-bottom));zoom:.92}   /* escala de las referencias (12.19: un poco más grande para que ningún texto quede por debajo de ~9,7 px) */
+#mcLig .lw{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 0 calc(24px + env(safe-area-inset-bottom))}
 #mcLig button{text-transform:none;letter-spacing:normal}
-/* encabezado con ícono */
-#mcLig .lhd{display:flex;align-items:center;gap:12px;padding:6px 6px 8px 14px;min-height:76px}
-#mcLig .lhd .lic{width:46px;height:42px;flex:none;color:#f3c84b}#mcLig .lhd .lic svg{width:100%;height:100%}
-#mcLig .lhd h1{font:italic 900 23px/1.05 var(--ff);letter-spacing:.005em;text-shadow:0 2px 6px #000}#mcLig .lhd p{font:500 12.5px/1.25 var(--ff);color:#c8d3e6;margin-top:3px}
-#mcLig .lhd.sm{min-height:58px;padding:6px 6px 8px 10px}#mcLig .lhd.sm .lic{width:40px;height:38px}#mcLig .lhd.sm .lic svg{stroke-width:2}#mcLig .lhd.sm h1{font:700 19px/1.1 var(--ff);font-style:normal}#mcLig .lhd.sm p{font-size:11.5px;margin-top:1px}
 /* 1) principal */
 #mcLig .l2b{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:2px}
 #mcLig .lbig{position:relative;overflow:hidden;display:flex;align-items:center;gap:8px;min-height:66px;padding:9px 9px;border-radius:10px;border:1.5px solid #3a4f76;background:var(--card)}
 #mcLig .lbig.oro{border-color:#f0bd3a;background:linear-gradient(160deg,#2c2a24 0%,#18171a 55%,#3b2c0d 100%);box-shadow:0 0 12px rgba(243,200,75,.25)}
-#mcLig .lbig.oro:after{content:"";position:absolute;right:-20%;bottom:-38%;width:80%;height:55%;border-radius:50%;border-top:6px solid rgba(243,200,75,.75);transform:rotate(-14deg)}
 #mcLig .lbig .mas{width:30px;height:30px;border-radius:50%;background:var(--oro);color:#1a1300;display:grid;place-items:center;flex:none}#mcLig .lbig .mas svg{width:17px;height:17px;stroke-width:3}
 #mcLig .lbig .ig{width:36px;height:30px;flex:none}#mcLig .lbig .ig svg{width:100%;height:100%}
 #mcLig .lbig b{display:block;font:700 15.5px/1.05 var(--ff)}#mcLig .lbig small{display:block;font:500 11px/1.25 var(--ff);color:#c3cde0;margin-top:3px}
@@ -167,9 +146,6 @@
 #mcLig .lconf ul{list-style:none;margin:0;padding:0}#mcLig .lconf li{display:flex;align-items:center;gap:4px;font:500 10.5px/1.25 var(--ff);margin-bottom:3px}#mcLig .lconf li svg{width:11px;height:11px;color:#f3c84b}#mcLig .lconf li b{font-weight:700;white-space:nowrap}
 #mcLig .lconf.res{margin-top:10px;padding-right:8px}#mcLig .lconf.res .a{width:auto;flex:1}#mcLig .lconf.res .a small{font-size:11px;color:#e1e7f1;line-height:1.3}
 /* 3) liga creada */
-#mcLig .lok{display:flex;align-items:center;justify-content:center;gap:9px;padding:12px 4px 12px}
-#mcLig .lok .ck{width:32px;height:32px;border-radius:50%;border:2.5px solid #3fd36b;background:#0d2a1a;display:grid;place-items:center;color:#3fd36b;box-shadow:0 0 12px rgba(63,211,107,.4);flex:none}#mcLig .lok .ck svg{width:20px;height:20px;stroke-width:3.2}
-#mcLig .lok h1{font:italic 900 21px/1 var(--ff);text-shadow:0 2px 6px #000}#mcLig .lok p{font:500 11.5px/1.2 var(--ff);color:#dbe2ef;margin-top:3px}
 #mcLig .lcab{position:relative;display:flex;align-items:center;gap:10px;min-height:46px;padding:5px 10px;margin:0 4px 7px;border-radius:9px;border:1.5px solid var(--bd2);background:var(--card)}
 #mcLig .lcab .lg{width:42px;height:42px;flex:none;display:grid;place-items:center}#mcLig .lcab .lg svg{width:40px;height:40px}#mcLig .lcab .lg img{width:40px;height:40px;object-fit:contain}
 #mcLig .lcab>div{flex:1;min-width:0}#mcLig .lcab>div>b{font:700 17px/1.1 var(--ff);margin-right:8px}#mcLig .lcab>div>small{display:block;font:500 11px/1.2 var(--ff);color:#dbe2ef;margin-top:3px}
@@ -188,14 +164,6 @@
 #mcLig .l6a span{flex:1;min-width:0}#mcLig .l6a b{display:block;font:700 10.5px/1.05 var(--ff)}#mcLig .l6a small{display:block;font:500 10.5px/1.15 var(--ff);color:#dbe2ef;margin-top:1px}
 #mcLig.lv-creada .lbtn.grande{width:90%;margin:8px auto}#mcLig .lbtn.grande>svg:first-child{width:22px;height:22px;stroke:none}
 /* 5) liga */
-#mcLig .lcab.ligah{border:0;background:none;margin:0 0 4px;padding:6px 4px 4px 10px}#mcLig .lcab.ligah .lg{width:42px;height:42px}#mcLig .lcab.ligah>div>b{display:block;font:italic 900 19px/1 var(--ff)}
-#mcLig .lder{display:flex;flex-direction:column;align-items:center;gap:4px}#mcLig .lder .lest{min-width:56px;justify-content:center}
-#mcLig .lcnt{display:inline-flex;align-items:center;gap:4px;height:19px;padding:0 10px;border-radius:10px;border:1.5px solid #4a5f88;font:700 12px/1 var(--ff)}#mcLig .lcnt svg{width:12px;height:12px}
-#mcLig .ltabs{display:flex;gap:0;margin:0 0 8px;padding:3px;border-radius:9px;border:1.5px solid var(--bd2);background:var(--card);overflow-x:auto;scrollbar-width:none}#mcLig .ltabs::-webkit-scrollbar{display:none}
-#mcLig .ltabs button{flex:1 0 auto;min-width:46px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 3px;border-radius:7px;text-align:center;border-left:1px solid #22345a}
-#mcLig .ltabs button:first-child{border-left:0}#mcLig .ltabs button svg{width:17px;height:17px}#mcLig .ltabs button span{font:600 10.5px/1 var(--ff);white-space:nowrap}
-#mcLig .ltabs button.on{background:var(--oro);color:#1b1400;border-color:transparent;box-shadow:0 0 9px rgba(243,200,75,.3)}#mcLig .ltabs button.on span{font-weight:700}
-#mcLig .ltabs button.on+button{border-left-color:transparent}
 #mcLig .lclub{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;min-height:66px;padding:6px 10px 6px 14px;margin-bottom:7px;border-radius:9px;border:1.5px solid var(--bd2);
  background:radial-gradient(circle,#fff 0 .9px,transparent 1.6px) 60% 14%/13px 6px no-repeat,linear-gradient(180deg,transparent 60%,#1d5b2a 60% 66%,#155023 66%),linear-gradient(100deg,#0c1730 0 42%,#13284b 70%,#0e1e3a)}
 #mcLig .lclub:before{content:"";position:absolute;left:44%;right:-4%;top:12%;height:20%;background:radial-gradient(circle,#fff 0 1px,rgba(190,215,255,.4) 1.6px,transparent 2.4px) 0 0/8px 8px;opacity:.8;transform:perspective(120px) rotateX(30deg)}
@@ -301,12 +269,9 @@
 #mcLig .lcarga{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.5);display:grid;place-items:center}#mcLig .lcarga>div{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;background:#0f1a30;border:1.5px solid #34496f;font:600 14px/1 var(--ff)}
 #mcLig .lcarga i{width:18px;height:18px;border-radius:50%;border:2.5px solid #f3c84b;border-top-color:transparent;animation:lgira .8s linear infinite}@keyframes lgira{to{transform:rotate(360deg)}}
 /* 430 px: un poco más de aire */
-@media (min-width:420px){#mcLig .lw{padding-left:12px;padding-right:12px}#mcLig .lhd h1{font-size:25px}#mcLig .lbig b{font-size:16.5px}#mcLig .l3op b{font-size:11.5px}#mcLig .l3op small{font-size:10.5px}#mcLig .l6a b{font-size:11.5px}#mcLig .l6a small{font-size:10.5px}#mcLig .lop small{font-size:10.5px}}
+@media (min-width:420px){#mcLig .lbig b{font-size:16.5px}#mcLig .l3op b{font-size:11.5px}#mcLig .l3op small{font-size:10.5px}#mcLig .l6a b{font-size:11.5px}#mcLig .l6a small{font-size:10.5px}#mcLig .lop small{font-size:10.5px}}
 @media (max-width:360px){#mcLig .l3op{grid-template-columns:1fr 1fr}#mcLig .l3op>.tg{grid-column:1/-1}#mcLig .l6a{grid-template-columns:1fr 1fr}#mcLig .l5d b{font-size:10.5px}}
 /* 12.19 · computadora: contenido de ~1100 px reales, texto base ~17 px, botones de ~48 px */
-@media (min-width:1024px){#mcLig .lw{zoom:1.25;max-width:880px;padding-left:16px;padding-right:16px}#mcLig .lbar{height:56px}#mcLig .llg b{font-size:20px}#mcLig .llg i svg{width:28px;height:18px}
- #mcLig .lat,#mcLig .ldt{width:44px;height:44px}#mcLig .lat svg{width:24px;height:24px}#mcLig .lhj .b{max-width:560px;border-radius:16px;margin-bottom:24px}#mcLig .lhj{align-items:center}
- #mcLig .lbg .lf{width:12%}}
 
 /* 12.19 · mercado: presupuesto, fuente (liga / mundo), números de pendientes, filas de plantel con botón de venta, resumen de jornada */
 #mcLig .lpres{display:flex;align-items:center;gap:8px;margin:-2px 2px 7px;padding:6px 10px;border-radius:8px;border:1px solid #2a3c5e;background:rgba(8,14,28,.6)}#mcLig .lpres svg{width:18px;height:18px;color:#f3c84b}#mcLig .lpres span{flex:1;font:600 12px/1 var(--ff)}#mcLig .lpres b{font:800 15px/1 var(--ff);color:#f3c84b}

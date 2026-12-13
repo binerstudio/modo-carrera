@@ -82,3 +82,17 @@ editor.js 65977 · federacion.js 49399 · ligas.js 66013 (motor, sin dibujo: no 
 - Re-estilo del DOM fd* con los valores de los componentes en css/en/federacion.css; css/federacion.css queda casi vacía.
 - Principal y presentación re-armadas (cabecera con foto + en-kpi, agenda, mosaicos con foto + lista).
 - Capturas: SCRATCH/tmp-federacion/capfed.mjs <dir> <tams> [filtro] [--claro]  (antes/ = estado previo)
+## Hecho (fase 3)
+- hd → FX.cabCapa con foto (federacion; selecciones en sel; derrota en main con despido), tabs → .en-subs (arriba de la cabecera), seg → .en-sg,
+  barra → .en-mt, filas → en-opt (oFila), paneles → en-p (pan). Editor: step → .en-stp + MCMov.paso; sw → en-tg; lab → en-opt.
+- Principal: cabecera con 4 en-kpi botón (Ranking/Reputación→rank, Desarrollo→juv, Presupuesto→presu), agenda, 4 mosaicos con foto
+  (selecciones / calendario / academia / estadio-exterior), lista (Competiciones, Relación con clubes, Proyectos, Ranking), Novedades.
+- Presentación y asistente re-armados (sin íconos sueltos; fdHero/fdQue fuera). vResumen muerto borrado (lo pisa editor.js).
+- pintar(): marco fdMarco para todas las vistas, reuso de filas idénticas (.fdNav,.en-subs,.en-sg) para que el marcador se deslice;
+  entrar escalonado al cambiar de vista; barras. Verificado con MCMov encendido: paso en −/+, .en-ind en sub-pestañas, entrada en main.
+- css/federacion.css vaciada (212 b); todo en css/en/federacion.css (perezosa).
+- Íconos sin uso borrados (cancha, ajustes, salir, escudo, estadio, calendario) y los íconos ocultos de .fdStat.
+- Arreglos: fdForm.col nowrap (las filas se estiraban al ancho máximo), en-rt 2×2 en celular, bandera + nombre en fila.
+## Poda (base)
+- css/etapa-b.css: reglas .ebHd / .ebPan h2 / .vacio de la federación quedan pisadas; css/etapa-c.css .ecTabs.ecSub; inicio.js podría
+  dejar de pedir css/federacion.css (y sw.js su entrada).

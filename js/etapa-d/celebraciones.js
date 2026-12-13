@@ -1,7 +1,7 @@
 /* ===== MODO CARRERA 12.23 · ETAPA D · CELEBRACIONES Y ANIMACIONES =====
-   · Título ganado (liga, Apertura/Clausura, copa nacional, copa internacional): pantalla de celebración con el trofeo,
-     confeti y colores del club, su escudo y el resumen de la campaña (partidos, goles, goleador y figura), tomados de la
-     partida. Queda guardada en "Mis títulos" (sección Celebraciones) para volver a verla.
+   · Título ganado (liga, Apertura/Clausura, copa nacional, copa internacional): pantalla de celebración (momento de la guía:
+     fondo «victoria», trofeo, escudo y el resumen de la campaña: partidos, goles, goleador y figura, tomados de la partida;
+     los papelitos y el rebote del trofeo son MCMov.momento('campeon'); estilo en css/en/partido.css). Queda guardada en "Mis títulos" (sección Celebraciones) para volver a verla.
    · Ascenso, clasificación a una copa internacional y logro nuevo: animación corta (cartel que entra y se va).
    · Sorteo de cruces: usa la animación del sorteo de la etapa A (MCSorteoVer); sin animaciones, el sorteo se muestra completo.
    · Transiciones suaves entre pantallas y notificaciones. Configuración › Imágenes y animaciones › "Animaciones y
@@ -68,33 +68,23 @@ function revisar(fuente) {
   return nuevos }
 
 /* ---------- pantalla de celebración ---------- */
-const TROFEO = (c1, c2) => `<svg class="mdTrofeo" viewBox="0 0 120 140" aria-hidden="true"><path d="M30 14h60v26c0 22-13 38-30 38S30 62 30 40z" fill="${c1}"/><path d="M30 22H14c0 18 8 28 20 30M90 22h16c0 18-8 28-20 30" fill="none" stroke="${c1}" stroke-width="7" stroke-linecap="round"/><rect x="54" y="76" width="12" height="22" fill="${c1}"/><rect x="36" y="98" width="48" height="12" rx="3" fill="${c2}"/><rect x="28" y="110" width="64" height="16" rx="3" fill="${c1}"/></svg>`;
-function claro(hex) { const m = String(hex).replace('#', ''); if (m.length < 6) return false; const r = parseInt(m.slice(0, 2), 16), g = parseInt(m.slice(2, 4), 16), b = parseInt(m.slice(4, 6), 16); return (r * 299 + g * 587 + b * 114) / 1000 > 150 }
 function celebrar(it) {
-  cerrar(); const [c1, c2] = colores(it.club), r = it.r || {}, tx = claro(c1) ? '#111' : '#fff';
-  const el = document.createElement('div'); el.id = 'mdCel'; el.className = 'mdCel'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Campeón: ' + it.comp);
-  if (claro(c1)) el.classList.add('claro'); el.style.setProperty('--c1', c1); el.style.setProperty('--c2', c2); el.style.setProperty('--ctx', tx);
-  el.innerHTML = `<canvas class="mdConf" aria-hidden="true"></canvas><div class="mdCelIn">
-    <div class="mdCelTop"><div class="mdCelEsc">${badge(it.club, 64)}</div>${TROFEO(claro(c1) ? '#c9a227' : c2 && !/^#?f{3,6}$/i.test(c2) ? '#d8b23a' : '#d8b23a', c1)}<small>Campeón · ${esc(temp(it.s))} · números de la temporada</small><h1>${esc(it.comp)}</h1><p>${esc(it.club)}</p></div>
-    <div class="mdCelRes"><div><b>${r.pj || 0}</b><small>Partidos</small></div><div><b>${r.w || 0}-${r.d || 0}-${r.l || 0}</b><small>G-E-P</small></div><div><b>${r.gf || 0}-${r.gc || 0}</b><small>Goles</small></div></div>
-    <div class="mdCelPl">${r.gol ? `<div><small>Goleador</small><b>${esc(r.gol[0])}</b><span>${r.gol[1]} ${r.gol[1] === 1 ? 'gol' : 'goles'}</span></div>` : ''}${r.fig ? `<div><small>Figura</small><b>${esc(r.fig[0])}</b><span>${r.fig[1]} goles + asistencias</span></div>` : ''}</div>
-    <div class="mdCelAcc"><button type="button" class="sec" onclick="MCCeleb.cerrar();MCTitulos&&MCTitulos.abrir()">Mis títulos</button><button type="button" class="pri" onclick="MCCeleb.cerrar()">Continuar</button></div></div>`;
-  document.body.appendChild(el); if (animOn()) confeti(el.querySelector('.mdConf'), [c1, c2, '#d8b23a']);
+  cerrar(); const r = it.r || {}, F = window.FX, k = (a, b) => F ? F.kpi(a, b) : `<div class="en-kpi"><small>${a}</small><b>${b}</b></div>`, M = window.MCMov;
+  const el = document.createElement('div'); el.id = 'mdCel'; el.className = 'mdCel en-r en-noche'; el.setAttribute('data-tema', 'fijo'); el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Campeón: ' + it.comp);
+  el.innerHTML = `<div class="en-cel"><span class="en-celt" data-en-trofeo>${IC.copa}</span><small class="en-celk">Campeón · ${esc(temp(it.s))}</small><h1>${esc(it.comp)}</h1><p class="en-celc">${badge(it.club, 26)}${esc(it.club)}</p>
+    <div class="en-celn">${k('Partidos', r.pj || 0)}${k('G-E-P', `${r.w || 0}-${r.d || 0}-${r.l || 0}`)}${k('Goles', `${r.gf || 0}-${r.gc || 0}`)}</div>
+    ${r.gol || r.fig ? `<div class="en-p en-celp">${r.gol ? `<div><small>Goleador</small><b>${esc(r.gol[0])}</b><span>${r.gol[1]} ${r.gol[1] === 1 ? 'gol' : 'goles'}</span></div>` : ''}${r.fig ? `<div><small>Figura</small><b>${esc(r.fig[0])}</b><span>${r.fig[1]} goles + asistencias</span></div>` : ''}</div>` : ''}
+    <div class="mdCelAcc"><button type="button" class="sec en-btn" onclick="MCCeleb.cerrar();MCTitulos&&MCTitulos.abrir()">Mis títulos</button><button type="button" class="pri en-btn en-y" onclick="MCCeleb.cerrar()">Continuar</button></div></div>`;
+  document.body.appendChild(el); if (M) try { M.momento('campeon', el, { colores: colores(it.club), trofeo: el.querySelector('[data-en-trofeo]') }) } catch (e) { }
   try { save() } catch (e) { } }
-function confeti(cv, cols) {
-  const dpr = Math.min(2, window.devicePixelRatio || 1), W2 = cv.clientWidth || innerWidth, H2 = cv.clientHeight || innerHeight; cv.width = W2 * dpr; cv.height = H2 * dpr; const g = cv.getContext('2d'); g.scale(dpr, dpr);
-  const n = Math.min(110, Math.round(W2 / 6)), P = Array.from({ length: n }, () => ({ x: Math.random() * W2, y: -20 - Math.random() * H2 * .5, vx: (Math.random() - .5) * 1.4, vy: 2 + Math.random() * 2.6, r: Math.random() * 6.3, vr: (Math.random() - .5) * .2, w: 5 + Math.random() * 5, h: 8 + Math.random() * 6, c: cols[Math.floor(Math.random() * cols.length)] }));
-  const t0 = performance.now(); (function f(t) { if (!cv.isConnected) return; const k = t - t0; g.clearRect(0, 0, W2, H2); g.globalAlpha = k > 2600 ? Math.max(0, 1 - (k - 2600) / 900) : 1;
-    P.forEach(p => { p.x += p.vx; p.y += p.vy; p.r += p.vr; g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); g.restore() });
-    if (k < 3500) requestAnimationFrame(f); else g.clearRect(0, 0, W2, H2) })(t0) }
 function cerrar() { const e = document.getElementById('mdCel'); if (e) { e.remove(); mostrando = false; setTimeout(siguiente, 250) } }
 
 /* ---------- animación corta (ascenso, clasificación, logro) ---------- */
 function flash(ic, kick, txt, club) {
   const el = document.createElement('div'); el.className = 'mdFlash'; el.setAttribute('role', 'status');
   el.innerHTML = `<span class="mdFlIc">${club ? badge(club, 34) : ic}</span><div><small>${esc(kick)}</small><b>${esc(txt)}</b></div>`;
-  if (club) { const [c1] = colores(club); el.style.setProperty('--fl', c1) }
-  document.body.appendChild(el); requestAnimationFrame(() => el.classList.add('in'));
+  document.body.appendChild(el); requestAnimationFrame(() => el.classList.add('in')); const M = window.MCMov;
+  if (M) try { club ? M.momento('campeon', el, { colores: colores(club), trofeo: el.firstChild }) : M.momento('logro', el) } catch (e) { }
   setTimeout(() => { el.classList.remove('in'); el.classList.add('out'); setTimeout(() => { el.remove(); mostrando = false; siguiente() }, animOn() ? 380 : 0) }, 2600) }
 function siguiente() {
   if (mostrando || !cola.length) return; if (document.getElementById('mdCel') || document.querySelector('.mdFlash')) return;

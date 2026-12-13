@@ -39,14 +39,15 @@ let V = { p: 'login', pila: [], tab: 'entrar', hoja: null, ver: {} }, PROV = nul
 let perfil = null, nube = null, cargando = '';
 const host = () => document.getElementById('mcCta');
 function abrir(p, o) {
-  o = o || {}; let el = host(); if (!el) { el = document.createElement('div'); el.id = 'mcCta'; document.body.appendChild(el); esperarHoja(el) }
+  o = o || {}; let el = host(); if (!el) { el = document.createElement('div'); el.id = 'mcCta'; document.body.appendChild(el); esperarHoja(el);
+    el.addEventListener('scroll', () => el.toggleAttribute('data-desliza', el.scrollTop > 2), { passive: true }) }   /* lo que pasa por debajo de las barras: les pone el velo (css/en/cuenta.css) */
   if (!p) p = ses() ? 'cuenta' : 'login';
   if (!ses() && ['cuenta', 'perfil', 'nube', 'privacidad'].includes(p)) p = 'login';
   V = { p, pila: [], tab: o.crear ? 'crear' : 'entrar', hoja: null, ver: {}, msg: o.msg || '', prov: PROV || V.prov, volver: o.volver || null };
   render(); el.scrollTop = 0; refrescar(); entrar(1);
 }
 /* entrada de la vista (abrir, ir: escalonada; volver: sin escalonado). La de la capa entera la pone la base (js/movimiento.js) */
-const entrar = e => { const g = host() && host().querySelector('.cw>.en-r .en-cu,.cw>.en-ct'); if (g && window.MCMov) try { MCMov.entrar(g, { escalonado: !!e }) } catch (x) { } };
+const entrar = e => { const g = host() && host().querySelector('.cw>.en-r .en-cu,.cw>.en-cta'); if (g && window.MCMov) try { MCMov.entrar(g, { escalonado: !!e }) } catch (x) { } };
 /* «Estadio de noche»: la capa deja a la vista las barras del inicio / de la carrera (css/en/cuenta.css). Su hoja es perezosa:
    si todavía no llegó, la capa espera oculta (como mucho 2,5 s) para no verse sin estilo. Tocar una pestaña o el logo la cierra. */
 function esperarHoja(el) {
@@ -76,7 +77,7 @@ function render() {
   if (M && M.on()) el.querySelectorAll('[data-mk]').forEach(n => { vj[n.dataset.mk] = n });
   const P = { login, cuenta, perfil: pPerfil, nube: pNube, stats, logros, ajustes: pAjustes, acerca, privacidad, texto }[V.p] || login;
   el.className = 'cv-' + V.p;
-  el.innerHTML = `<div class="cw">${P === login ? P() : `<div class="en-r en-ct" data-tema="fijo">${P()}</div>`}</div>${V.hoja ? hoja() : ''}${cargando ? `<div class="ccarga"><div class="en-p"><i></i>${esc(cargando)}</div></div>` : ''}`;
+  el.innerHTML = `<div class="cw">${P === login ? P() : `<div class="en-r en-cta" data-tema="fijo">${P()}</div>`}</div>${V.hoja ? hoja() : ''}${cargando ? `<div class="ccarga"><div class="en-p"><i></i>${esc(cargando)}</div></div>` : ''}`;
   if (V.mantener) el.scrollTop = y; V.mantener = false; pestana();
   /* movimiento: pestañas, segmentados e interruptores [data-mk] conservan su nodo entre repintados (el marcador se desliza y la
      perilla corre); la hoja se arrastra en el celular. Sin movimiento no pasa nada de esto */
@@ -97,7 +98,7 @@ function pestana() {
 const volver = () => `<button type="button" class="cat" onclick="MCCuenta._atras()" aria-label="Atrás">${I('back')}</button>`;
 /* piezas de la guía: cabecera de sección con su foto (la flecha se ve en el celular y, en compu, si hay a dónde volver), panel con
    título, rótulo, fila de opciones (botón si lleva a algún lado), interruptor, sub-pestañas y dato */
-const cab = (f, t, sub, der) => `<header class="en-p en-sh en-noche ccab${V.pila.length ? ' cpila' : ''}">${window.FX ? FX.foto(f) : ''}${volver()}<h1 class="en-tt">${esc(t)}</h1>${sub ? `<div class="en-ts">${esc(sub)}</div>` : ''}${der ? `<div class="en-rt">${der}</div>` : ''}</header>`;
+const cab = (f, t, sub, der) => `<div class="en-p en-sh en-noche ccab${V.pila.length ? ' cpila' : ''}">${window.FX ? FX.foto(f) : ''}${volver()}<h1 class="en-tt">${esc(t)}</h1>${sub ? `<div class="en-ts">${esc(sub)}</div>` : ''}${der ? `<div class="en-rt">${der}</div>` : ''}</div>`;   /* <div>: css/mc12-diseno.css oculta todo <header> en el inicio */
 const pan = (t, cuerpo, cls, der) => `<section class="en-p${cls ? ' ' + cls : ''}"><div class="en-hd">${t}${der || ''}</div>${cuerpo}</section>`;
 const rot = t => `<div class="en-lbl">${t}</div>`;
 const kpi = (r, v, c) => `<div class="en-kpi"><small>${r}</small><b${c ? ` class="${c}"` : ''}>${v}</b></div>`;

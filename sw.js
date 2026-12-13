@@ -10,6 +10,7 @@ const CORE=[
   'index.html',
   'manifest.webmanifest',
   'css/mc12-diseno.css',
+  'css/mc12-carrera.css',
   'data/jugadores.js',
   'data/mundo.js',
   'data/divisiones.js',
