@@ -78,7 +78,7 @@ function panel(K, el) {
   if (!el.hidden && el.__h === firma) return;
   const foco = document.activeElement && el.contains(document.activeElement) ? [[...el.querySelectorAll('input,select')].indexOf(document.activeElement), document.activeElement.selectionStart] : null;
   const caja = document.createElement('div'); caja.className = 'en-fg';
-  if (nat) { const l = document.createElement('label'); l.innerHTML = '<span>Nacionalidad</span>'; const s = nat.cloneNode(true); s.value = nat.value; l.appendChild(s); caja.appendChild(l) }
+  if (nat) { const l = document.createElement('label'); l.innerHTML = `<span>Nacionalidad</span><div class="sl">${F().I('chev')}</div>`; const s = nat.cloneNode(true); s.value = nat.value; l.lastChild.prepend(s); caja.appendChild(l) }
   [...flt.children].forEach(n => {
     const t = (n.firstChild && n.firstChild.nodeType === 3 ? n.firstChild.textContent : '').trim();
     if (t === 'Liga') return;   /* ya está en la fila de búsqueda */

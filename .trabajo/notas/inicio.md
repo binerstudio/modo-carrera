@@ -55,6 +55,14 @@ B (render nuevo con el marcado de la maqueta) para todo el cuerpo; la barra y la
 - Arnés inicio + jugar en h, v, 664, 550, acostado: OK. Modo claro mirado (cap/inicio-claro.jpg). rediseno A-C OK (copia temporal hasta antes de D, borrada); D se cae (esperado). cuenta OK, ligas OK, online-sin-cuenta OK.
 - Peso arranque: antes 5355.4 KB, después 5496.8 KB (+93.6 fotos -m: modo-carrera, proximo-partido, torneo-v, partido-rapido-v ya estaba; +22.6 fuente 800 que usan los títulos; +14 KB inicio.js; partido.js de otro agente).
 
+## Corrida 2b (retoques del orquestador)
+- Ligas: texto centrado (verificado con rects: centro de b/small/img = centro del mosaico, desvío 0 px).
+- Jugar v: chips 24 px / 12 px; kick, título, «Temporada…», barra y grilla en las mismas posiciones que la maqueta (sonda herramientas/inicio-medir.js: idénticas).
+- «Cargar partida» en v: blanco con sombra oscura doble, sin caja.
+- Fotos diferidas: sin temporizador; primer gesto (scroll, wheel, touchstart, pointerdown, keydown) o IntersectionObserver (10 % del mosaico por encima de la barra de abajo). La ficha inicio desliza abajo y vuelve en vertical.
+- Código muerto: MODOS reducido a claves, ORDEN y LG fuera, onlineDato sin parámetro, regla CSS duplicada fuera, cabecera al día. inicio.js 34,8 KB.
+- Arnés 5 tamaños OK. Peso arranque 5518.1 KB (las fotos de Online/Federación no se piden al abrir; la suba desde 5496.8 es JS de otros: inicio.js bajó 2 KB).
+
 ## Bloques que quedaron afuera
 - Próximo partido: la HORA (21:00). No existe: busqué «hora|kickoff|horario|21:00» en js/fifa, js/mc12-diseno.js, js/mc10-liga.js, js/etapa-d; roundDate() js/mc12-diseno.js:879 solo da el día.
 - Partido rápido: «▲ 3» (racha numérica) no se calcula; va la forma de los últimos 5 (MC12.userFixtures, js/mc12-diseno.js:77) en puntos.
@@ -69,7 +77,7 @@ B (render nuevo con el marcado de la maqueta) para todo el cuerpo; la barra y la
 - Modo carrera siempre muestra sus botones (Continuar / Nueva partida). «Cargar partida» con carrera en curso: enlace chico (.b1.en-lnk) al lado de los botones en h, arriba a la derecha del mosaico en v (es el único camino a go('saves') con carrera).
 - Sin carrera: Nueva partida (amarillo) + Cargar partida.
 - El «modo elegido» de la 13.0 se conserva: el mosaico elegido es .md.<modo>.sel.hero con h1 (nombre largo) y .bts; en v ocupa la fila entera de la grilla 2x2. Recuadro amarillo fino solo si el elegido no es Modo carrera.
-- Fotos -m también en h. Diferidas (data-en-bg) solo Online y Federación en el inicio vertical (debajo del pliegue en 390x664): se piden al deslizar o 4 s después de cargar la página (requestIdleCallback).
+- Fotos -m también en h. Diferidas (data-en-bg) solo Online y Federación en el inicio vertical (debajo del pliegue en 390x664): primer gesto o al asomar (IO), sin temporizador.
 - Ligas: LEAGUE_ORDER sin divisiones, con clubes, las que tienen logo primero; 14 en h (7x2), 9 en v (3x3, filas de 128 px, la tercera debajo). Buscador = botón que abre el buscador de siempre (MCInicio.verTodas).
 - ONLINE / FEDERACIÓN / PERSONALIZAR: mosaicos con foto (online, cuenta, federacion, selecciones) y Personalizar como cabecera vestuario + filas de opciones (.opc > button.en-opt).
 

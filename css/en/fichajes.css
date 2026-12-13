@@ -59,12 +59,13 @@ body.fx #market.en-mk>#m12K2:not(#_#_){display:none!important}
 .en-s-fichajes .en-fg :is(input:not([type=checkbox]),select){width:100%;height:38px;margin:0;padding:0 12px;background:var(--en-pan);border:1px solid rgb(var(--en-v) / .14);border-radius:var(--en-r);box-shadow:none;font:600 14px/1 'Barlow Semi Condensed';color:var(--en-w);letter-spacing:normal;-webkit-appearance:none;appearance:none;min-width:0}
 .en-s-fichajes .en-fg .sl{position:relative;display:block;margin:0}
 .en-s-fichajes .en-fg .sl select{padding-right:34px;cursor:pointer}
-.en-s-fichajes .en-fg .sl svg{position:absolute;right:12px;top:50%;width:16px;height:16px;margin-top:-8px;fill:none;stroke:var(--en-mut);stroke-width:1.8;pointer-events:none}
+.en-s-fichajes .en-fg .sl svg,.en-s-fichajes .en-fg .sl .en-i{position:absolute;right:12px;top:50%;width:16px;height:16px;margin-top:-8px;fill:none;stroke:var(--en-mut);stroke-width:1.8;pointer-events:none}
 .en-s-fichajes .en-fg .rg{display:flex;align-items:center;gap:6px}
 .en-s-fichajes .en-fg .rg span{font:600 14px/1 'Barlow Semi Condensed';color:var(--en-mut)}
 .en-s-fichajes .en-fg label.ck{display:flex;align-items:center;gap:8px;height:38px;font:600 14px/1 'Barlow Semi Condensed';color:var(--en-tx2);cursor:pointer}
 .en-s-fichajes .en-fg label.ck input{width:18px;height:18px;margin:0;accent-color:var(--en-y)}
 .en-s-fichajes .en-fg .en-lk{height:38px;justify-content:center}
+.en-s-fichajes .en-fg input::placeholder{color:var(--en-mut);opacity:1}
 .en-s-fichajes .en-fg :is(input,select):focus-visible{outline:2px solid var(--en-y);outline-offset:1px}
 
 /* lista */
@@ -97,6 +98,7 @@ body.fx #market.en-mk>#m12K2:not(#_#_){display:none!important}
  .en-s-fichajes .en-fsel .en-fld{display:none}
  /* con Filtros abierto, posición, liga y edad bajan a su propio renglón */
  .en-s-fichajes.en-abierto .en-frow{flex-wrap:wrap}
+ .en-s-fichajes.en-abierto .en-bus{flex:1 1 0;min-width:calc(100% - 127px)}
  .en-s-fichajes.en-abierto .en-fsel .en-fld{display:flex;order:3;flex:1 1 calc(50% - 4px)}
  .en-s-fichajes .en-fg{grid-template-columns:1fr 1fr}
  .en-s-fichajes .en-fg>label:first-child{grid-column:1/-1}

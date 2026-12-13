@@ -1,9 +1,7 @@
-/* ===== MODO CARRERA · REDISEÑO DE LA PANTALLA DE INICIO (según las 4 imágenes de referencia) =====
-   - Arriba: persona (abre el panel de Cuenta: sesión, nube, amigos), logo (símbolo MC y nombre) y engranaje (Configuración).
-   - Portada que cambia según el modo elegido abajo, con CARGAR PARTIDA y NUEVA PARTIDA para ese modo.
-   - Modos: Modo Carrera, Torneos personalizados, Modo Carrera Online y Modo Federación (js/federacion/).
-   - Ligas disponibles (carrusel; "Ver todas" abre el buscador; cada liga abre sus equipos) y Competiciones internacionales.
-   - Barra de abajo: la de siempre; sin carrera cargada avisa "Cargá o creá una partida".
+/* ===== MODO CARRERA · PANTALLA DE INICIO (#miH) =====
+   Pestañas INICIO / JUGAR / ONLINE / FEDERACIÓN / PERSONALIZAR; el dibujo «Estadio de noche» está en build() (más abajo).
+   Modos: Modo Carrera, Torneos personalizados, Carrera online y Modo Federación (js/federacion/, se carga al abrirlo).
+   Barra de abajo de la carrera: sin carrera cargada avisa "Cargá o creá una partida".
    Solo presentación y navegación: todas las acciones llaman a funciones que ya existían. */
 (function () {
 'use strict';
@@ -15,21 +13,8 @@ const toast = m => { try { window.xToast ? xToast(m) : alert(m) } catch (e) { } 
 const KM = 'mc_inicio_modo';
 let modo = (() => { try { return localStorage.getItem(KM) || 'carrera' } catch (e) { return 'carrera' } })();
 
-/* ---------- los 4 modos (textos de las referencias; las imágenes son SVG, más abajo) ---------- */
-const MODOS = {
-  carrera: { tile: ['MODO', 'CARRERA'], ico: 'mCarrera', t1: 'INICIA TU', t2: 'CARRERA', t2oro: false,
-    p: 'Elige un club, define tu proyecto y conviértete en leyenda.' },
-  torneos: { tile: ['TORNEOS', 'PERSONALIZADOS'], ico: 'mTorneos', t1: 'TORNEOS', t2: 'PERSONALIZADOS', t2oro: true,
-    p: 'Crea tu propio torneo, elige los clubes, el formato, el país y las reglas.' },
-  online: { tile: ['MODO', 'CARRERA', 'ONLINE'], ico: 'mOnline', t1: 'MODO CARRERA', t2: 'ONLINE', t2oro: true, wifi: true,
-    p: 'Compite con amigos y otros mánagers de todo el mundo en carreras online, ligas compartidas y torneos en vivo.' },
-  federacion: { tile: ['MODO', 'FEDERACIÓN'], ico: 'mFederacion', t1: 'MODO', t2: 'FEDERACIÓN', t2oro: true, escudo: true,
-    p: 'Toma el control total del fútbol: gestiona ligas, divisiones y equipos, crea nuevos clubes, reorganiza el sistema y haz evolucionar el fútbol temporada tras temporada.' }
-};
-const ORDEN = ['carrera', 'torneos', 'online', 'federacion'];
-/* ligas del carrusel: las de siempre (mismo orden y colores) */
-const LG = [['Argentina', 'ARGENTINA', 'Liga Profesional', 'a'], ['España', 'ESPAÑA', 'LaLiga EA Sports', 'b'], ['Inglaterra', 'INGLATERRA', 'Premier League', 'c'], ['Italia', 'ITALIA', 'Serie A', 'd'],
-  ['Alemania', 'ALEMANIA', 'Bundesliga', 'e'], ['Francia', 'FRANCIA', 'Ligue 1', 'f'], ['Brasil', 'BRASIL', 'Brasileirão', 'g'], ['Portugal', 'PORTUGAL', 'Liga Portugal', 'f'], ['Países Bajos', 'PAÍSES BAJOS', 'Eredivisie', 'b'], ['México', 'MÉXICO', 'Liga MX', 'g']];
+/* ---------- los 4 modos ---------- */
+const MODOS = { carrera: 1, torneos: 1, online: 1, federacion: 1 };
 
 /* ---------- acciones de cada modo ---------- */
 /* Modo Federación: sus archivos se cargan recién al abrir el modo (no pesan en el arranque; el service worker los
@@ -70,8 +55,8 @@ const CORTO = {
    El mosaico del modo elegido (localStorage mc_inicio_modo) es la portada: .md.<modo>.sel.hero con su h1 y .bts
    (.b1 Cargar partida · .b2 Nueva partida · .cont Continuar); los otros modos son .md.<modo> que lo eligen.
    Clases que usan las pruebas: .md.<modo>, .hero, .bts .b1/.b2, .cont, .rap, .prx, .lc (con su b), .lh a, .tit, .opc button.
-   Fotos de assets/ui en -m; en el celular las que quedan debajo del pliegue (390x664) se piden al deslizar o con la
-   app ya quieta (diferir), para no pesar en el arranque. CSS: css/fifa.css, sección «INICIO». */
+   Fotos de assets/ui en -m; en el celular las que quedan debajo del pliegue (390x664) se piden con el primer gesto o al
+   asomar (diferir), para no pesar en el arranque. CSS: css/fifa.css, sección «INICIO». */
 const KT = 'mc_inicio_tab';
 let tab = (() => { try { return localStorage.getItem(KT) || 'inicio' } catch (e) { return 'inicio' } })();
 const TABS = [['inicio', 'Inicio', 'home'], ['jugar', 'Jugar', 'play'], ['online', 'Online', 'globe'], ['federacion', 'Federación', 'bank'], ['personalizar', 'Personalizar', 'brush']];
@@ -111,16 +96,22 @@ function datos() {
   return D;
 }
 /* ---- fotos: -m siempre (mosaicos de hasta ~600 px); dif = debajo del pliegue en el celular ---- */
-let libre = false, esperando = false;
+let libre = false, io = null;
+const GESTOS = ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'];
 function foto(n, o, dif) { o = o || {}; const u = FXo().fotoUrl(n, { v: o.v, m: true }), pos = o.pos ? 'background-position:' + o.pos : '';
   return dif && !libre ? `<div class="en-ph" data-en-bg="${u}"${pos ? ` style="${pos}"` : ''}></div>` : `<div class="en-ph" style="background-image:url(${u})${pos ? ';' + pos : ''}"></div>` }
-function soltar() { libre = true; window.removeEventListener('scroll', soltar); document.querySelectorAll('#miH [data-en-bg]').forEach(e => { e.style.backgroundImage = `url(${e.dataset.enBg})`; e.removeAttribute('data-en-bg') }) }
+function soltar() { libre = true; GESTOS.forEach(g => window.removeEventListener(g, soltar, true)); if (io) { io.disconnect(); io = null }
+  document.querySelectorAll('#miH [data-en-bg]').forEach(e => { e.style.backgroundImage = `url(${e.dataset.enBg})`; e.removeAttribute('data-en-bg') }) }
+/* las fotos de debajo del pliegue se piden con el primer gesto (deslizar, tocar, tecla) o cuando al menos un 10 % del
+   mosaico asoma por encima de la barra de abajo, lo que pase primero; sin esperas fijas */
 function diferir() {
-  if (libre || esperando || !document.querySelector('#miH [data-en-bg]')) return; esperando = true;
-  window.addEventListener('scroll', soltar, { passive: true });
-  /* y si nadie desliza, cuando la app ya está quieta (después del arranque) */
-  const ya = () => setTimeout(() => (window.requestIdleCallback || setTimeout)(soltar), 4000);
-  if (document.readyState === 'complete') ya(); else window.addEventListener('load', ya, { once: true });
+  const el = [...document.querySelectorAll('#miH [data-en-bg]')]; if (libre || !el.length) return;
+  GESTOS.forEach(g => window.addEventListener(g, soltar, { passive: true, capture: true }));
+  if (!window.IntersectionObserver) return;
+  if (io) io.disconnect();
+  const nav = FXo().vert() && document.querySelector('#miH .fx-tabs'), b = nav ? Math.round(nav.getBoundingClientRect().height) : 0;
+  io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) soltar() }, { rootMargin: `0px 0px ${-b}px 0px`, threshold: .1 });
+  el.forEach(e => io.observe(e.parentElement));
 }
 /* ---- piezas ---- */
 const BT = (cls, on, txt, extra) => `<button type="button" class="${cls}" onclick="${on}"${extra || ''}>${txt}</button>`;
@@ -172,10 +163,10 @@ function inicioH(D) {
      ${D.fed ? `<span class="en-stat en-ab">${esc([D.fed.liga, D.fed.temp].filter(Boolean).join(' · '))}</span>` : ''}${sel('federacion') ? botonesModo('federacion', D) : ''}${cierra('federacion')}`;
   return `<div class="en-g23">${carrera}${prox}${rap}${tor}${onl}${fed}</div>`;
 }
-function onlineDato(D, corto) {
+function onlineDato(D) {
   const o = D.on || {}, a = +o.amigos || 0, k = +o.competencias || 0;
   if (!D.ses && !a && !k) return '';
-  const t = corto ? pl(a, 'amigo', 'amigos') : [pl(a, 'amigo', 'amigos'), pl(k, 'competencia', 'competencias')].join(' · ');
+  const t = pl(a, 'amigo', 'amigos') + ' · ' + pl(k, 'competencia', 'competencias');
   return `<span class="en-stat en-ab">${D.ses ? '<i class="en-on-dot" title="Sesión iniciada"></i>' : ''}${t}</span>`;
 }
 function inicioV(D) {

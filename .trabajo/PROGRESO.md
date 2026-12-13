@@ -16,16 +16,23 @@ pocas llamadas: al terminar cada agente → commit WIP + lanzar el siguiente; la
    - [x] tacticas (área plantel) — hecha (opus) y revisada por el orquestador el 13-dic: coincide en h y v
    - [x] previa + alineaciones + menu (área partido) — hechas (opus) y revisadas por el orquestador el 13-dic: coinciden en h y v
    - [ ] final (área partido) — lanzado 13-dic ~12:35 (opus)
-   - [ ] inicio + jugar — cortado el 9-dic en el mapa (notas/inicio.md); relanzado 13-dic 12:10 (opus)
+   - [x] inicio + jugar — hechas (opus) y revisadas el 13-dic: coinciden en h y v. Retoques pedidos al mismo agente (centrado de
+     nombres de liga, 4-6 px del título de jugar-v, chips 23 px, legibilidad de «Cargar partida», fotos diferidas sin temporizador)
    - [ ] fichajes (lanzado 13-dic ~12:50, opus) · [ ] negociacion (después)
    - [ ] temporada (lanzado 13-dic ~12:50, opus) · [ ] copas (después)
-   - [ ] finanzas (oficina)
+   - [ ] finanzas (oficina) — lanzado 13-dic (opus)
    - [ ] noticias
    - [ ] nuevacarrera
    - [ ] torneos · [ ] cuenta · [ ] federacion
 3. [ ] Resto de la app a los mismos componentes (inventario: `tests/noche/resto.mjs`, 22 pantallas; GUIA «pantallas sin objetivo propio» + tabla de cabeceras)
 4. [ ] Movimiento fino con las skills (emil-design-eng, animate, choreograph, mobile-native) + `review-animations` → tabla al informe
-5. [ ] Carga: `tests/carga-movil.mjs` ≤ 5350 KB SIN subir el límite (la guía lo pide). Hoy 5354. Plan:
+5. [ ] Carga: `tests/carga-movil.mjs` ≤ 5350 KB SIN subir el límite (la guía lo pide). 13-dic con el inicio nuevo: **5519 KB** (+169).
+   Suben: 4 fotos -m a la vista en 390x664 (123 KB), Barlow 800 (22,6), inicio.js. Plan afinado (medido el 13-dic):
+   0. PODA de CSS heredado de contenedores que el rediseño deja SIEMPRE ocultos: css/mc12-diseno.css reparte así (KB): #m12Q 19,4 ·
+      #m12L 18,3 · #m12N 15,7 · #m12K 13,0 · #m12M 12,8 · #m12H 12,2 · #m12Club 8,6 · #m12K2 7,4 · #m12NC 5,9 · #m12T 5,9 (≈119 de 200);
+      etapa-b.css ≈11 más. Hacerlo al final (script con selector→contenedor oculto; comparar capturas antes/después + suite).
+      OJO #m12M (menú/partido en vivo) no está siempre oculto. Ver por área qué oculta cada render (reglas display:none de css/en/*.css).
+   (lo de abajo, si todavía falta)
    a. `js/fifa/<área>.js` de la carrera fuera del arranque: `FX.js(área)` (se piden al entrar a newcareer / con partida guardada / en reposo;
       stub que repinta al llegar; `.page.active` oculta mientras falta, para que no se vea el diseño viejo).
    b. borrar CSS muerto: bloque «HEREDADO 13.0» de css/fifa.css (~28 KB), css/inicio.css (8,5 KB) si el inicio nuevo no lo usa.
@@ -83,3 +90,12 @@ los arreglos se piden al mismo agente con SendMessage (conserva su contexto).
   «C» de capitán, botón «Restablecer» (no hay función; en su lugar «Alinear mejor once», que ya estaba). Mentalidad con los 5 niveles
   reales (la maqueta trae 3). «Guardar táctica» = xApply(). «Instrucciones por jugador» de la 12.x no va (se llega por la ficha del plantel).
 - Pedido a la base (tácticas): FX.revisar() solo llama a FXP.plantel (plantel.js pinta las dos; dejarlo así o llamar también a FXP.tacticas).
+
+- Inicio/Jugar · para el informe: enlace chico «Cargar partida» (único camino a go('saves') con carrera); sin hora del partido;
+  «Racha» = 5 puntos de forma (no se cuenta la racha «▲ 3»); Online sin «amigos conectados» (no hay presencia: va «N amigos · N competencias»
+  solo con sesión); subtítulo de cada liga = su nombre real; ligas en el orden del juego; en vertical 9 ligas (rediseno A exige ≥7 .lc);
+  la barra de arriba conserva el botón del escudo (lo exigen las pruebas) además de los de la maqueta.
+- Barra de abajo en vertical: rgba .94 igual que la maqueta (maqueta.css:183); lo que pasa por detrás se trasluce 6 %: es el diseño.
+- Carga en reposo: la base ya adelanta las hojas de área 5 s después de verse (cssReposo, fifa.js:251). Las fotos del inicio debajo del
+  pliegue: al primer gesto / IntersectionObserver (sin temporizador). Contarlo tal cual en el informe.
+- A los agentes nuevos: pedirles que anoten qué contenedores heredados quedan SIEMPRE ocultos (para la poda de CSS de la fase 5).

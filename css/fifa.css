@@ -441,7 +441,6 @@ html.mc-claro :is(.en-noche,.en-tile,.en-sh,.en-hero1,.en-prox,.en-sq,.en-seg,.e
 #miH .en-r .en-on-dot{display:inline-block;flex:none}
 /* el modo elegido cuando no es Modo carrera (13.0: el mosaico de ese modo pasa a ser la portada, con sus dos botones) */
 #miH .en-r .md.sel:not(.carrera) .en-row{margin-top:12px}
-#miH .en-r .md.sel:not(.carrera) .en-ab+.en-row{margin-top:12px}
 #miH .en-r .md.sel:not(.carrera) .en-ab{margin-top:auto}
 #miH .en-r .md.sel:not(.carrera) .en-ts{max-width:52%}
 #miH .en-r .md.sel:not(.carrera){box-shadow:var(--en-sombra),inset 0 0 0 1px rgba(242,194,48,.55)}
@@ -460,7 +459,7 @@ html.mc-claro :is(.en-noche,.en-tile,.en-sh,.en-hero1,.en-prox,.en-sq,.en-seg,.e
 #miH .en-r .en-sl0{font:800 15px/1 'Barlow Semi Condensed';color:#141414}
 #miH .en-r .en-lg b{display:block;font:800 14px/1 'Barlow Semi Condensed';text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #miH .en-r .en-lg small{display:block;font:600 11px/1.5 'Barlow Semi Condensed';color:var(--en-mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#miH .en-r .en-lg{min-width:0}
+#miH .en-r .en-lg{min-width:0;text-align:center;align-items:center}
 #miH .en-r .en-lg>span{max-width:100%}
 #miH .en-r .en-strip{display:flex;width:100%}
 #miH .en-r .en-strip .en-tt{font-size:20px}
@@ -479,7 +478,7 @@ html.mc-claro :is(.en-noche,.en-tile,.en-sh,.en-hero1,.en-prox,.en-sq,.en-seg,.e
  #miH .en-r .en-hero1 .en-tt{font-size:34px}
  #miH .en-r .en-hero1 .en-row .en-btn{flex:1;height:40px}
  #miH .en-r .en-hero1 .bts{position:static}
- #miH .en-r .en-hero1 .en-lnk{position:absolute;top:14px;right:14px;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+ #miH .en-r .en-hero1 .en-lnk{position:absolute;top:14px;right:14px;margin:0;color:var(--en-w);text-shadow:0 0 8px rgba(0,0,0,.95),0 1px 2px rgba(0,0,0,.9)}
  #miH .en-r .en-hero1 .en-kick{margin-bottom:2px}
  #miH .en-r .en-prox .en-tt{font-size:13px;letter-spacing:.1em;color:var(--en-mut)}
  #miH .en-r .en-prox .en-vs .badge-wrap{width:44px!important;height:44px!important}
@@ -497,12 +496,14 @@ html.mc-claro :is(.en-noche,.en-tile,.en-sh,.en-hero1,.en-prox,.en-sq,.en-seg,.e
  #miH .en-r .en-jcl .badge-wrap{width:48px!important;height:48px!important;flex:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
  #miH .en-s-jugar .en-j2{display:grid}
  #miH .en-r .en-jh .en-tt{font-size:30px}
- #miH .en-r .en-jh .en-ts{margin:6px 0 10px}
+ #miH .en-r .en-jcl>span,#miH .en-r .en-jcl .en-kick{display:block}
+ #miH .en-r .en-jh .en-ts{margin:6px 0 12px}
+ #miH .en-r .en-jh .en-kick{margin-bottom:0}
  #miH .en-r .en-jh .en-mt{flex:none;margin:0 0 12px}
  #miH .en-s-jugar .en-lb2{margin-top:6px}
  #miH .en-r button.en-busv{flex:none;height:38px;width:100%;font-size:14px;letter-spacing:0;text-transform:none}
  #miH .en-r .en-chf .en-chips{flex-wrap:nowrap;overflow:hidden}
- #miH .en-r .en-chf .en-chips button{font-size:12.5px;letter-spacing:0;text-transform:none;padding:7px 9px}
+ #miH .en-r .en-chf .en-chips button{font-size:12px;letter-spacing:0;text-transform:none;padding:6px 9px}
  #miH .en-s-jugar .en-lgs{grid-auto-rows:128px}
  #miH .en-r .en-lg img,#miH .en-r .en-sl0{width:40px;height:40px;padding:5px}
  #miH .en-r .en-lg b{font-size:13px}

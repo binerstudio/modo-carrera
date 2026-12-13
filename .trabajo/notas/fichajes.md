@@ -2,13 +2,13 @@
 
 ## Avance — pantalla FICHAJES
 - [x] 1. MAPA (abajo)
-- [ ] 2. Implementar (js/fifa/fichajes.js + css/en/fichajes.css)
-- [ ] 3. Comparar h y v
-- [ ] 4. Tamaños reales
-- [ ] 5. Lo que no se calcula
-- [ ] 6. Funciones con clic real
+- [x] 2. Implementar (js/fifa/fichajes.js + css/en/fichajes.css)
+- [x] 3. Comparar h y v
+- [x] 4. Tamaños reales
+- [x] 5. Lo que no se calcula
+- [x] 6. Funciones con clic real
 - [ ] 7. Movimiento
-- [ ] 8. Ficha del arnés
+- [x] 8. Ficha del arnés
 - [ ] 9. Modo claro
 - [ ] 10. Pruebas de comportamiento
 - [ ] 11. Cierre
@@ -50,3 +50,17 @@
 - tests/noche/fichajes.mjs (mía). tests/mercado.mjs usa #negos / #sheet / #e5* (no #market). etapa-b audita `go('market')` (auditoría).
   rediseno / etapa-a solo navegan. Nada toca con clic real el DOM de #m12K2.
 ### Enfoque: B (raíz `#enMk.en-r.en-main.en-s-fichajes` hija de #market; #m12K2 vivo y oculto; solo en buy y wish).
+
+## Registro
+- Paso 2: #enMk hecho (js/fifa/fichajes.js + tramo «FICHAJES · mercado» en css/en/fichajes.css, después de PORTADO:FIN).
+  Ojo: css/en/plantel.css trae `.en-sel{height:30px…}` sin prefijo de pantalla (se cuela): en fichajes se pisa con `.en-s-fichajes .en-fld.en-sel`.
+- Paso 3: medido con herramientas/fich-medir2.js (maqueta vs juego): h y v coinciden al píxel en cabecera, kpis, fila de búsqueda,
+  encabezado de lista, fila y cada celda (solo cambia el ancho de los kpis por el texto). Diferencias de dato: «€220 M» (mcMoney)
+  en vez de «$6,5M»; posiciones POR/DEF/MED/DEL; nombres «E. Haaland» (inicial + resto).
+- Paso 4: 664 / 550 / acostado OK (arnés sin fallas).
+- Paso 6: herramientas/fich-clics.mjs (clics reales h y v): buscador (filtra y conserva el foco), Filtros abre / cierra, posición,
+  liga, edad (el panel muestra 15-21), nacionalidad, equipo (conserva el foco), Limpiar filtros (vuelve todo), Agentes libres,
+  Ordenar por, estrella (marca y guarda en mc12_seguimiento_*), Mostrar más (30→60), Fichar (abre #m12N / negos; en v tocando
+  la fila), sub-pestañas Lista de deseos (#enMk con título «Lista de deseos»), Ventas / Ofertas / Historial (#enMk oculto,
+  #m12K2 a la vista como en la 13.0), vuelta a Mercado. 0 errores JS.
+- Paso 8: ficha tests/noche/fichajes.mjs con bloques y revisar (columnas por tamaño + clics). Arnés fichajes,negociacion en 5 tamaños: OK.

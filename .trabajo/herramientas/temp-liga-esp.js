@@ -1,0 +1,2 @@
+const p="Espa\u00f1a"; await crear(p, "Real Madrid" || CLUBS[p][0]); await jugar(4); limpiar(); go('league'); MC12.lg('table'); await esperar(400);
+const r=document.getElementById('enTp'); return {vis: r && !r.hidden, filas: r && r.querySelectorAll('tbody tr').length, tit: r && r.querySelector('.en-tph').textContent, leg: r && r.querySelector('.en-leg').textContent, sw: document.documentElement.scrollWidth, w: innerWidth};
