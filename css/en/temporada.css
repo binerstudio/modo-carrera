@@ -136,7 +136,7 @@ body.fx #league.en-tabla>#m12L:not(#_#_){display:none!important}
 .en-tph .en-tn{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .en-tph small{font:700 11px/1 'Barlow Semi Condensed';color:var(--en-mut);letter-spacing:.1em;white-space:nowrap;flex:none}
 .en-tbw{flex:0 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:rgb(var(--en-v) / .18) transparent}
-.en-s-temporada .en-tbw thead th{position:sticky;top:0;z-index:1;background:rgb(13,18,16)}
+.en-s-temporada .en-tbw thead th{position:sticky;top:0;z-index:1;background:rgb(var(--en-pc))}
 .en-tbw table.en-tb{font-size:13.5px;table-layout:fixed}
 .en-s-temporada .en-tbw th{box-sizing:border-box}
 /* anchos de columna de la maqueta (el club se queda con el resto y corta los nombres largos) */

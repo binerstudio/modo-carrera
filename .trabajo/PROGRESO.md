@@ -15,13 +15,13 @@ pocas llamadas: al terminar cada agente → commit WIP + lanzar el siguiente; la
    - [x] plantel (revisada por el orquestador: coincide en h y v)
    - [x] tacticas (área plantel) — hecha (opus) y revisada por el orquestador el 13-dic: coincide en h y v
    - [x] previa + alineaciones + menu (área partido) — hechas (opus) y revisadas por el orquestador el 13-dic: coinciden en h y v
-   - [ ] final (área partido) — lanzado 13-dic ~12:35 (opus)
+   - [x] final (área partido) — hecha (opus) y revisada el 13-dic: coincide en h y v (sin «Lo que cambió»)
    - [x] inicio + jugar — hechas (opus) y revisadas el 13-dic: coinciden en h y v. Retoques pedidos al mismo agente (centrado de
      nombres de liga, 4-6 px del título de jugar-v, chips 23 px, legibilidad de «Cargar partida», fotos diferidas sin temporizador)
    - [ ] fichajes (lanzado 13-dic ~12:50, opus) · [ ] negociacion (después)
    - [ ] temporada (lanzado 13-dic ~12:50, opus) · [ ] copas (después)
    - [ ] finanzas (oficina) — lanzado 13-dic (opus)
-   - [ ] noticias
+   - [ ] noticias — lanzado 13-dic (opus)
    - [ ] nuevacarrera
    - [ ] torneos · [ ] cuenta · [ ] federacion
 3. [ ] Resto de la app a los mismos componentes (inventario: `tests/noche/resto.mjs`, 22 pantallas; GUIA «pantallas sin objetivo propio» + tabla de cabeceras)
@@ -99,3 +99,14 @@ los arreglos se piden al mismo agente con SendMessage (conserva su contexto).
 - Carga en reposo: la base ya adelanta las hojas de área 5 s después de verse (cssReposo, fifa.js:251). Las fotos del inicio debajo del
   pliegue: al primer gesto / IntersectionObserver (sin temporizador). Contarlo tal cual en el informe.
 - A los agentes nuevos: pedirles que anoten qué contenedores heredados quedan SIEMPRE ocultos (para la poda de CSS de la fase 5).
+
+- Final · afuera: panel «LO QUE CAMBIÓ» (tabla antes/después, moral, confianza, caja): finishMatch (js/core/07-mc7-match.js:275-310) cambia
+  board / budget / moral / tabla sin guardar los valores previos. Fila PASES: el partido no guarda pases (conexion-v3.js:141-145) → va CÓRNERS.
+  Figura «4 tiros · 31 pases»: no hay tiros ni pases por jugador (m.pst: goles, asistencias, atajadas, tarjetas, minutos) → goles/asistencias/atajadas.
+  En h quedan 2 paneles centrados; en v la pestaña Resumen queda con la figura sola (espacio vacío debajo).
+- Final · decisiones: «Ver resumen» abre la página de partido 13.0 completa con una barra para volver (no se pierde ningún control);
+  el botón dice siempre «Continuar» (= mcMainAction(); la 13.0 decía «JUGAR SIGUIENTE FECHA» / «VER FINAL DE TEMPORADA» / «Volver»);
+  el final espera a que la vista 2D termine; en partidos sueltos (torneo, online) también aparece, debajo de #mcPartBarra.
+- Final · pendiente de mirar: el toast «Logro desbloqueado» y la conferencia de prensa (js/etapa-d/prensa.js) pueden tapar el final un momento (fase 3/4).
+- Inicio · modo elegido en vertical: pedido al agente que el mosaico elegido siga CUADRADO con los 2 botones apilados (sin hueco en la 2x2);
+  y le delegué actualizar las pruebas viejas del inicio (rediseno D, etapa-b mosaicos, escritorio:87) con criterios escritos. REVISAR su diff.

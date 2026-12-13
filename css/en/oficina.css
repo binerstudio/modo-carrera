@@ -28,12 +28,13 @@
 /* la oficina de la 13.0 queda viva y oculta (la leen pruebas: #e5Fin): solo se ve #enOf */
 body.fx #board>:not(#enOf){display:none!important}
 :where(.en-s-finanzas) button{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;letter-spacing:inherit;text-align:left;border:0;background:none;border-radius:0;min-width:0;cursor:pointer}
+.en-s-finanzas{letter-spacing:normal}
 .en-s-finanzas button:active{transform:none}
 .en-s-finanzas button:focus-visible{outline:2px solid var(--en-y);outline-offset:-2px}
-.en-s-finanzas .en-btn{border:1px solid rgb(var(--en-v) / .22);white-space:nowrap}
+.en-s-finanzas .en-btn{border:1px solid rgb(var(--en-v) / .22);white-space:nowrap;justify-content:center}
 /* enlace chico en la cabecera de un panel (Compromisos, Contratos) */
 .en-s-finanzas .en-hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.en-s-finanzas .en-lk{font:700 11px/1 'Barlow Semi Condensed';letter-spacing:.1em;text-transform:uppercase;color:var(--en-yx);padding:4px 0;flex:none}
+.en-s-finanzas .en-lk{font:700 11px/1 'Barlow Semi Condensed';letter-spacing:.1em;text-transform:uppercase;color:var(--en-yx);padding:8px 0;margin:-8px 0;flex:none}
 /* balance */
 .en-s-finanzas .en-br b{font-variant-numeric:tabular-nums}
 .en-s-finanzas .en-br.en-tot span{font-weight:800;color:var(--en-b)}

@@ -34,11 +34,11 @@ function oficina() {
   const tile = (img, t, n, ts, bt) => `<div class="en-p en-tile">${foto(img)}<div><div class="en-tt">${t}</div><div class="en-ts">Nivel ${+n || 1} · ${ts}</div></div><div class="en-row">${bt}</div></div>`;
   el.innerHTML = FX.cab('finanzas', 'Directiva y finanzas', dep ? 'Objetivo de la temporada: ' + dep[0].toLowerCase() + dep.slice(1) + '.' : '', kpi('CAJA', din(c.budget)) + kpi('SALARIOS / AÑO', din(r1(sal))) + kpi('CONFIANZA', conf + ' %', conf >= 70 ? 'en-g' : conf < 45 ? 'en-rd' : ''))
    + `<div class="en-g3c">
-   <div class="en-p en-bal"><div class="en-hd">Balance de la temporada${window.MCE5 && MCE5.panelHTML ? lk('FX.compromisos()', 'Compromisos') : ''}</div>${br('Ingresos', sg(ing), 'en-g')}${br('Gastos', sg(-gas), 'en-rd')}${br('Resultado', sg(ing - gas), ing - gas < 0 ? 'en-rd' : 'en-g', 1)}</div>
+   <div class="en-p en-bal"><div class="en-hd">Balance de la temporada${window.MCE5 && MCE5.panelHTML ? lk('FX.compromisos()', 'Compromisos') : ''}</div>${br('Ingresos', sg(ing), ing ? 'en-g' : '')}${br('Gastos', sg(-gas), gas ? 'en-rd' : '')}${br('Resultado', sg(ing - gas), ing - gas < 0 ? 'en-rd' : ing - gas ? 'en-g' : '', 1)}</div>
    <div class="en-p en-hx"><div class="en-hd">Salarios por línea${lk("setMarketTab('contracts');go('market')", 'Contratos')}</div><div class="en-bars">${G.map(g => `<div><span>${g[0]}<b>${din(r1(g[1]))}</b></span><div class="en-mt"><u style="--v:${Math.round(g[1] / mx * 100)}%;--c:var(--en-y)"></u></div></div>`).join('')}</div></div>
    <div class="en-p en-hx"><div class="en-hd">Objetivos de la directiva</div>${O.map(o => `<div class="en-ob ${EST[o[2]] || ''}"><i></i><div>${esc(o[0])}<small>${esc(o[2])} · ${esc(o[1])}</small></div></div>`).join('')}</div>
   </div>
-  <div class="en-c3 en-two">${tile('estadio-exterior', 'Estadio', c.stadium, 'más lugares y más ingresos', btn('stadium', 'Mejorar'))}${tile('academia', 'Academia', c.academy, 'mejores juveniles · entrenamiento nivel ' + (+c.training || 1), btn('academy', 'Mejorar') + btn('training', 'Entreno', 'Mejorar el centro de entrenamiento'))}</div>`;
+  <div class="en-c3 en-two">${tile('estadio-exterior', 'Estadio', c.stadium, 'más lugares y más ingresos', btn('stadium', 'Mejorar'))}${tile('academia', 'Academia', c.academy, 'mejores juveniles · entrenamiento nivel ' + (+c.training || 1), btn('training', 'Entreno', 'Mejorar el centro de entrenamiento') + btn('academy', 'Mejorar'))}</div>`;
   try { window.MCMov && MCMov.barras(el) } catch (e) { }
 }
 /* los compromisos del mercado (cuotas, bonos, cláusulas, recompras): el panel de js/mercado/finanzas.js, en la hoja */

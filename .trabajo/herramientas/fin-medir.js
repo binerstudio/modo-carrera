@@ -1,0 +1,11 @@
+await crear(); await jugar(3); go('board'); limpiar(); await esperar(700);
+const R = e => { if (!e) return null; const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)] };
+const H=document.getElementById('enOf'); const q = s => H.querySelector(s.replace(/\.(?=[a-z])/g,'.en-')), qa = s => [...H.querySelectorAll(s.replace(/\.(?=[a-z])/g,'.en-'))];
+const o = {};
+['main', '.sh', '.sh .tt', '.sh .ts', '.sh .rt', '.sh .ph', '.kpi', '.g3c', '.g3c>.p:nth-child(1)', '.g3c>.p:nth-child(1) .hd', '.br', '.br.tot', '.g3c>.p:nth-child(2)', '.bars', '.bars>div', '.bars .mt', '.g3c>.p:nth-child(3)', '.ob', '.ob i', '.ob div', '.ob small', '.c3', '.c3 .tile', '.c3 .tt', '.c3 .ts', '.c3 .btn', '.c3 .ph'].forEach(s => o[s] = R(q(s)));
+o.brs = qa('.br').map(R); o.obs = qa('.ob').map(R); o.tiles = qa('.c3 .tile').map(R); o.kpis=qa('.kpi').map(R);
+const f = s => { const e = q(s); if (!e) return null; const c = getComputedStyle(e); return [c.font, c.color, c.letterSpacing, c.textTransform, c.textAlign] };
+o.fonts = {}; ['.sh .tt', '.sh .ts', '.kpi small', '.kpi b', '.hd', '.br span', '.br b', '.br.tot span', '.bars div', '.bars b', '.ob div', '.ob small', '.c3 .tt', '.c3 .ts', '.c3 .btn'].forEach(s => o.fonts[s] = f(s));
+o.btn = (c => [c.height, c.padding, c.background, c.border])(getComputedStyle(q('.c3 .btn')));
+o.ph = getComputedStyle(q('.c3 .ph')).backgroundPosition + ' | ' + getComputedStyle(q('.sh .ph')).backgroundImage;
+return o;

@@ -487,11 +487,14 @@ html.mc-claro :is(.en-noche,.en-tile,.en-sh,.en-hero1,.en-prox,.en-sq,.en-seg,.e
  #miH .en-r .en-sq .en-tt{font-size:21px}
  #miH .en-r .en-sq .en-ts{font-size:12px;margin-top:3px}
  #miH .en-r .en-sq .en-on-dot{margin-right:6px;vertical-align:1px}
- /* el modo elegido en la grilla de 2x2 ocupa la fila entera (lleva sus dos botones) */
- #miH .en-r .en-g22 .md.sel{grid-column:1/-1}
- #miH .en-r .en-sq.sel .en-row{margin-top:10px}
- #miH .en-r .en-sq.sel .en-row .en-btn{flex:1;height:38px}
- #miH .en-s-inicio .en-g22{grid-auto-rows:minmax(181px,1fr)}
+ /* grilla de 2x2 de mosaicos cuadrados; el modo elegido sigue cuadrado y en su lugar, con sus dos botones apilados */
+ #miH .en-s-inicio .en-g22{grid-template-rows:none;grid-auto-rows:auto;align-content:start}
+ #miH .en-s-inicio .en-sq{aspect-ratio:1}
+ #miH .en-r .en-sq.sel .en-ts{display:none}
+ #miH .en-r .en-sq.sel{padding:10px}
+ #miH .en-r .en-sq.sel .en-tt{letter-spacing:0}
+ #miH .en-r .en-sq.sel .en-row{flex-direction:column;gap:6px;margin-top:8px}
+ #miH .en-r .en-sq.sel .en-row .en-btn{width:100%;height:40px;flex:none;padding:0 8px}
  /* JUGAR */
  #miH .en-r .en-jcl .badge-wrap{width:48px!important;height:48px!important;flex:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
  #miH .en-s-jugar .en-j2{display:grid}
