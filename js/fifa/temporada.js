@@ -79,11 +79,57 @@ function hGoleadores(c) {
   return `<div class="en-hd">Goleadores</div>${top.map(([n, v]) => `<div class="en-lr${v[0] === c.club ? ' en-yo' : ''}">${cara(n)}<span>${esc(corto(n))}</span>${badge(v[0], 24)}<b>${v[1]}</b></div>`).join('') || '<p class="en-vac">Se completa a medida que se juegan las fechas.</p>'}`;
 }
 
+/* ===== RESULTADOS (vista 'results': MC12.lg('results')) — sin objetivo propio: la misma composición de la Tabla (panel + Próximo
+   partido + Goleadores); en el panel, los partidos de la fecha que muestra el juego (la de resultsHTML, js/mc12-diseno.js:912: su
+   número se lee del #m12L oculto) con ‹ › → MC12.lgRound(∓1). Tocar un club abre su ficha (td.cl, js/plantel/ficha.js:180). */
+function hResultados(c) {
+  const L = c.league, b = document.querySelector('#m12L .nv b'), m = b && /(\d+)\s+de\s+(\d+)/.exec(b.textContent);
+  if (!L || !m || !L.rounds[m[1] - 1]) return null;
+  const r = m[1] - 1, n = +m[2], ui = L.teams.indexOf(c.club), T = i => L.teams[i];
+  const fl = f => { const pl = f[2] != null; return `<tr class="${f[0] === ui || f[1] === ui ? 'en-yo' : ''}"><td class="cl en-lo"><b>${esc(T(f[0]))}</b>${badge(T(f[0]), 18)}</td><td class="en-mk"><b${pl ? '' : ' class="en-pj"'}>${pl ? f[2] + ' - ' + f[3] : 'vs'}</b></td><td class="cl">${badge(T(f[1]), 18)}<b>${esc(T(f[1]))}</b></td></tr>` };
+  const bt = (d, i, t) => `<button type="button" class="en-nvb" onclick="MC12.lgRound(${d})" aria-label="${t}"${(d < 0 ? r <= 0 : r >= n - 1) ? ' disabled' : ''}>${F().I(i)}</button>`;
+  const jug = L.rounds[r].some(f => f[2] != null);
+  return [`<span class="en-tn">Resultados</span><span class="en-nv">${bt(-1, 'back', 'Fecha anterior')}<small>FECHA ${r + 1} DE ${n}</small>${bt(1, 'der', 'Fecha siguiente')}</span>`,
+    `<table class="en-tb en-rs"><tbody>${L.rounds[r].map(fl).join('')}</tbody></table>`, `<span>${jug ? 'Resultados de la fecha' : 'Fecha por jugar'}</span>`];
+}
+
+/* ===== CALENDARIO y ESTADÍSTICAS (vistas 'calendar' y 'scorers') — sin objetivo propio. Raíz #enLv antes del #m12L:
+   cabecera de sección (calendario / gol) con los enlaces Temporadas · Otras ligas · Internacional (estaban en la cabecera del #m12L).
+   Calendario: el DOM del juego (calHTML, js/mc12-diseno.js:917 + MCCal de js/etapa-c/competiciones.js) sigue a la vista, con su
+   cabecera vieja oculta y los componentes de la guía por CSS (las pruebas tocan #m12L .ci .sb, .ecSel .pri, .d.m). Estadísticas:
+   los mismos cuatro rankings de mcScorersHTML (js/mc10-ui.js:159) en paneles con filas de lista; el #m12L queda oculto. */
+function hStats(c) {
+  const B = seguro(() => (mcWorld().stats[c.season] || {}).liga, null) || { g: {}, a: {}, cs: {} };
+  const cara = n => { const u = seguro(() => F().cara(n), null); return u ? `<i class="en-th en-cara" style="background-image:url(${esc(u)})"></i>` : '<i class="en-th"></i>' };
+  const fila = (i, n, club, val, sub) => `<div class="en-lr${club === c.club ? ' en-yo' : ''}"><em>${i}</em>${cara(n)}<span><b>${esc(nom(n))}</b><small>${esc(sub)}</small></span>${badge(club, 22)}<b class="en-val">${val}</b></div>`;
+  const vac = '<p class="en-vac">Se completa a medida que se juegan las fechas.</p>';
+  const top = (t, o, u) => `<div class="en-p en-stq"><div class="en-hd">${t}</div>${Object.entries(o || {}).sort((a, b) => b[1][1] - a[1][1]).slice(0, 15).map(([n, v], i) => fila(i + 1, n, v[0], v[1], v[0] + (u ? ' · ' + u : ''))).join('') || vac}</div>`;
+  const pl = [...(c.players || [])].sort((a, b) => b.goals - a.goals).slice(0, 10);
+  return top('Goleadores de la liga', B.g, 'goles') + top('Asistidores', B.a, 'asistencias') + top('Vallas invictas', B.cs, '') +
+    `<div class="en-p en-stq"><div class="en-hd">Tu plantel</div>${pl.map((p, i) => fila(i + 1, p.name, c.club, p.goals, `${p.goals} goles · ${p.assists || 0} asist.`)).join('') || vac}</div>`;
+}
+function liga2() {
+  const sec = $('league'), c = CAR(); if (!sec || !c) return;
+  const v = sec.classList.contains('active') ? vista() : '', ok = v === 'calendar' || v === 'scorers';
+  let R = $('enLv');
+  sec.classList.toggle('en-cal', v === 'calendar'); sec.classList.toggle('en-est', v === 'scorers');
+  if (!ok) { if (R && !R.hidden) R.hidden = true; return }
+  if (!R) { R = document.createElement('div'); R.id = 'enLv'; R.setAttribute('data-tema', 'fijo'); R.innerHTML = '<div class="en-lvc"></div><div class="en-stg2"></div>' }
+  const m = $('m12L'); if (R.nextSibling !== m || R.parentNode !== sec) sec.insertBefore(R, m || sec.firstChild);
+  R.hidden = false; R.className = 'en-r en-lv en-s-' + (v === 'calendar' ? 'calendario' : 'estadisticas');
+  const n = seguro(() => LEAGUES[c.country].nombre, '') || seguro(() => String(MC12.lgName(c.country)), c.country);
+  const lk = (f, t) => `<button type="button" class="en-lk" onclick="${f}">${t}${F().I('der')}</button>`;
+  const der = lk('MCTemporadas.abrir()', 'Temporadas') + (window.MCOtras ? lk('MCOtras.abrir()', 'Otras ligas') : '') + (window.MCInter ? lk('MCInter.abrir()', 'Internacional') : '');
+  pinta(R.firstChild, v === 'calendar' ? F().cab('calendario', 'Calendario', `${n} · Temporada ${c.season}/${String(c.season + 1).slice(-2)}`, der)
+    : F().cab('gol', 'Estadísticas', `${n} · Temporada ${c.season}/${String(c.season + 1).slice(-2)}`, der, 'center 40%'));
+  pinta(R.lastChild, v === 'scorers' ? hStats(c) : '');
+}
+
 /* ===== TABLA ===== */
 function tabla() {
   const sec = $('league'), c = CAR(); if (!sec || !c) return;
   let R = $('enTp');
-  const li = sec.classList.contains('active') && vista() === 'table' ? seguro(() => MC12.leagueInfo(), null) : null;
+  const v = vista(), li = sec.classList.contains('active') && (v === 'table' || v === 'results') ? seguro(() => MC12.leagueInfo(), null) : null;
   if (!li || !li.t || !li.t.length) { if (R && !R.hidden) R.hidden = true; if (sec.classList.contains('en-tabla')) sec.classList.remove('en-tabla'); return }
   let nuevo = false;
   if (!R) {
@@ -94,10 +140,12 @@ function tabla() {
   }
   const visible = !R.hidden || nuevo;
   if (R.hidden) R.hidden = false; if (!sec.classList.contains('en-tabla')) sec.classList.add('en-tabla');
-  const q = s => R.querySelector(s);
-  pinta(q('.en-tph'), titulo(c, li));
+  const q = s => R.querySelector(s), res = v === 'results' && hResultados(c);
+  R.classList.toggle('en-s-resultados', !!res);
+  pinta(q('.en-tph'), res ? res[0] : titulo(c, li));
   const w = q('.en-tbw'), [tb, leg] = hTabla(c, li);
-  pinta(w, tb); pinta(q('.en-leg'), leg);
+  pinta(w, res ? res[1] : tb); pinta(q('.en-leg'), res ? res[2] + leg.slice(leg.indexOf('<span class="en-lks">')) : leg);
+  if (R.__v !== v) { R.__v = v; if (res) w.scrollTop = 0; else if (visible) nuevo = true }
   pinta(q('.en-npx'), hProximo(c));
   pinta(q('.en-gl'), hGoleadores(c));
   /* en horizontal la tabla desliza dentro de su panel: al llegar, la fila del equipo queda a la vista */
@@ -211,13 +259,30 @@ function copas() {
   R.classList.toggle('en-cpsk', !Rs.length);
 }
 
+/* ===== MUNDO (#world: renderWorld de js/mc10-ui.js + worldDecor de js/mc12-diseno.js). Se conserva su DOM (las pruebas leen
+   #world .mc4-club / .mc4-pl); se le pone la cabecera de sección con 'selecciones' (#enWc, en lugar del .m12-hero) y su fila de
+   pestañas (#mc10WTabs: Torneos … Traspasos → mc10World(k)) pasa a ser una fila de sub-pestañas (.en-subs). El resto, en el CSS. */
+function mundo() {
+  const s = $('world'), c = CAR(); if (!s || !c) return;
+  const t = $('mc10WTabs');
+  if (!s.__enW) { s.__enW = 1; const o = new MutationObserver(pedir); o.observe(s, { childList: true }); if (t) o.observe(t, { childList: true }) }
+  let R = $('enWc');
+  if (!R) { R = document.createElement('div'); R.id = 'enWc'; R.className = 'en-r en-s-mundo'; R.setAttribute('data-tema', 'fijo') }
+  if (s.firstChild !== R) s.insertBefore(R, s.firstChild);
+  pinta(R, F().cab('selecciones', 'Mundo', `Mundo del fútbol · Temporada ${c.season}/${String(c.season + 1).slice(-2)}`));
+  if (!t) return; t.classList.add('en-subs');
+  const on = t.querySelector('button.on'); if (on && t.__on !== on.textContent) { t.__on = on.textContent; t.scrollLeft = Math.max(0, on.offsetLeft - t.offsetLeft - 70) }
+}
+
 /* se repinta cuando el juego redibuja algo en #league (cambio de vista, fecha jugada) o la página se activa */
 let pend = 0;
-const pintar = () => { pend = 0; try { tabla() } catch (e) { console.warn('FX temporada', e) } try { copas() } catch (e) { console.warn('FX copas', e) } };
+const pintar = () => { pend = 0; try { tabla() } catch (e) { console.warn('FX temporada', e) } try { copas() } catch (e) { console.warn('FX copas', e) } try { liga2() } catch (e) { console.warn('FX liga', e) } try { mundo() } catch (e) { console.warn('FX mundo', e) } };
 const pedir = () => { if (!pend) pend = requestAnimationFrame(pintar) };
 function vigilar() {
   const sec = $('league'); if (!sec || sec.__enTp) return; sec.__enTp = 1;
-  new MutationObserver(ms => { if (ms.some(m => !(m.target.closest && m.target.closest('#enTp,#enCp')))) pedir() }).observe(sec, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(ms => { if (ms.some(m => !(m.target.closest && m.target.closest('#enTp,#enCp,#enLv')))) pedir() }).observe(sec, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+  /* #world se crea la primera vez que se entra (ensureWorldPage, js/mc10-ui.js:89) */
+  const m = sec.parentNode; if (m) new MutationObserver(() => { if ($('world') && !$('world').__enW) pedir() }).observe(m, { childList: true });
 }
 const FXP = window.FXP = window.FXP || {};
 FXP.temporada = pintar;

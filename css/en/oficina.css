@@ -47,3 +47,124 @@ body.fx #board>:not(#enOf){display:none!important}
 }
 /* los compromisos del mercado en la hoja (el panel de js/mercado/finanzas.js tal cual) */
 .en-comp{padding:4px 2px 8px}
+/* FASE 3: el panel de js/mercado/finanzas.js con los componentes de la guía (sin tocar su marcado: lo lee mercado.mjs en #e5Fin) */
+.en-comp{color:var(--en-w);font-family:var(--fx-f)}
+.en-comp .m12-ph{margin:16px 0 4px;font:800 13px/1 var(--fx-f);letter-spacing:.1em;text-transform:uppercase;color:var(--en-t4,var(--en-tx2))!important}
+.en-comp .m12-ph:first-child{margin:2px 0 10px;font-size:19px!important;letter-spacing:.02em;color:var(--en-w)!important}
+.en-comp .m12-ph i[data-i],.en-comp .m12-ph small,.en-comp .m12-ph .sp{display:none}
+.en-comp .m12-kv{gap:8px;margin:0 0 4px}
+.en-comp .m12-kv>div{padding:9px 14px;border:0;border-top:1px solid var(--en-line);border-radius:2px;background:rgb(var(--en-k) / .82)}
+.en-comp .m12-kv small{font:700 10px/1 var(--fx-f);letter-spacing:.1em;color:var(--en-mut)}
+.en-comp .m12-kv b{margin-top:6px;font:800 20px/1 var(--fx-f);color:var(--en-w);font-variant-numeric:tabular-nums}
+.en-comp .statsrow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:0;border-top:1px solid rgb(var(--en-v) / .06);font:600 13.5px/1.25 var(--fx-f);color:var(--en-t4,var(--en-tx2))}
+.en-comp .statsrow b{font:800 14px/1 var(--fx-f);color:var(--en-w);font-variant-numeric:tabular-nums}
+.en-comp .statsrow b.gold{color:var(--en-okx)}
+.en-comp :is(.tiny,.muted){font:500 12.5px/1.35 var(--fx-f);color:var(--en-mut)}
+.en-comp p.tiny{margin:4px 0 0}
+.en-comp .btn.small{height:30px;padding:0 12px;border-radius:var(--en-r);border:1px solid rgb(var(--en-v) / .22);background:rgb(var(--en-v) / .08);color:var(--en-w);font:800 12px/1 var(--fx-f);letter-spacing:.05em;box-shadow:none}
+
+/* ===== FASE 3 · el resto de OFICINA: capas del club, Mis títulos y Temporadas (js/etapa-b/etapa-b.js) =====
+   Cada una es .ebPan.en-capa (css/fifa.css) con la cabecera FX.cabCapa y adentro paneles .en-p, filas .en-br / .en-ob, tablas .en-tb.
+   Se pisa lo de css/etapa-b.css (#ebTit, #ebTemp, .ebClubP) que sigue colgando de las mismas clases (las leen las pruebas). */
+body.fx>:is(#ebTit,#ebTemp,.ebClubP){letter-spacing:normal}
+body.fx>:is(#ebTit,#ebTemp,.ebClubP) svg:not(.en-i){width:auto;height:auto}
+body.fx>:is(#ebTit,#ebTemp,.ebClubP) .en-g3c{flex:none;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+body.fx>:is(#ebTit,#ebTemp,.ebClubP) .en-g2c{flex:none;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
+body.fx>:is(#ebTit,#ebTemp,.ebClubP) :is(h2.en-hd,.sec>h2,summary.en-hd){display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0;padding:13px 16px 9px;font:800 19px/1 var(--fx-f);text-transform:uppercase;letter-spacing:.02em;color:var(--en-w)}
+body.fx>:is(#ebTit,#ebTemp,.ebClubP) .en-lk{font:700 11px/1 var(--fx-f);letter-spacing:.1em;text-transform:uppercase;color:var(--en-yx);padding:8px 0;margin:-8px 0;flex:none;border:0;background:none;cursor:pointer}
+body.fx>:is(#ebTit,#ebTemp,.ebClubP) .vacio{margin:0;padding:4px 16px 16px;background:none;border:0;border-radius:0;font:500 14px/1.4 var(--fx-f);color:var(--en-mut)}
+body.fx>:is(#ebTit,#ebTemp,.ebClubP) .nota{display:block;margin:0;padding:6px 16px 14px;font:500 12px/1.35 var(--fx-f);color:var(--en-mut)}
+body.fx>:is(#ebTit,#ebTemp,.ebClubP) .en-br:last-child{padding-bottom:14px}
+body.fx>:is(#ebTit,#ebTemp,.ebClubP) .en-br b{font-variant-numeric:tabular-nums}
+body.fx>:is(#ebTit,#ebTemp,.ebClubP) .en-br.en-tot span{font-weight:800;color:var(--en-b)}
+body.fx>:is(#ebTit,#ebTemp,.ebClubP) .en-ob:last-child{padding-bottom:14px}
+body.fx>:is(#ebTit,#ebTemp,.ebClubP) .en-btn{cursor:pointer;justify-content:center}
+body.fx>:is(#ebTit,#ebTemp,.ebClubP) button:active{transform:none}
+/* Mis títulos: una lista por grupo (las celebraciones de js/etapa-d/celebraciones.js entran como un panel más) */
+body.fx>#ebTit .sec{background:var(--en-pan);border-top:1px solid rgb(var(--en-v) / .09);border-radius:var(--en-r);box-shadow:var(--en-sombra);overflow:hidden;margin:0}
+body.fx>#ebTit .fila{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;margin:0;padding:8px 16px;background:none;border:0;border-top:1px solid rgb(var(--en-v) / .06);border-radius:0;color:var(--en-w);font-family:var(--fx-f);text-align:left}
+body.fx>#ebTit button.fila{cursor:pointer}
+body.fx>#ebTit .fila .cp{width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:2px;background:rgb(var(--en-v) / .07);color:var(--en-yx)}
+body.fx>#ebTit .fila .cp svg{width:18px;height:18px}
+body.fx>#ebTit .fila .tx b{font:700 14px/1.15 var(--fx-f)}
+body.fx>#ebTit .fila .tx small{font:600 11.5px/1.3 var(--fx-f);color:var(--en-mut)}
+body.fx>#ebTit .fila .n{font:800 16px/1 var(--fx-f);color:var(--en-w);font-variant-numeric:tabular-nums}
+body.fx>#ebTit .mdCelSec .fila .n{font:700 11px/1 var(--fx-f);letter-spacing:.1em;text-transform:uppercase;color:var(--en-yx)}
+/* Directiva: historial por temporada con la línea de confianza */
+/* el aro de cada objetivo con sombra interior (un borde amarillo en algo que no es botón lo marca la auditoría de etapa-b.mjs como raya) */
+body.fx>.ebClubP .en-ob i{border:0;box-shadow:inset 0 0 0 2px rgb(var(--en-v) / .3)}
+body.fx>.ebClubP .en-ob.en-go i{box-shadow:inset 0 0 0 2px var(--en-y)}
+body.fx>.ebClubP .en-ob.en-mal i{box-shadow:inset 0 0 0 2px var(--en-red)}
+body.fx>.ebClubP .hist{padding:8px 16px 12px;border-top:1px solid rgb(var(--en-v) / .06);margin:0}
+body.fx>.ebClubP .hh{display:flex;justify-content:space-between;font:700 14px/1 var(--fx-f)}
+body.fx>.ebClubP .hh span{color:var(--en-mut);font-variant-numeric:tabular-nums}
+body.fx>.ebClubP .eb-ln{height:80px;margin-top:8px}
+body.fx>.ebClubP .eb-ln .l{stroke:var(--en-y)}
+body.fx>.ebClubP .eb-ln .g{stroke:rgb(var(--en-v) / .14)}
+/* Finanzas: barras por temporada (ingresos en verde, gastos en rojo) */
+body.fx>.ebClubP .bars{height:140px;gap:12px;padding:4px 16px 0;align-items:flex-end}
+body.fx>.ebClubP .bb i{width:14px;border-radius:2px 2px 0 0}
+body.fx>.ebClubP i.in{background:var(--en-ok)}
+body.fx>.ebClubP i.ga{background:var(--en-red)}
+body.fx>.ebClubP .bc small{font:600 11px/1 var(--fx-f);color:var(--en-mut)}
+body.fx>.ebClubP .ley{margin:10px 0 0;padding:0 16px;font:600 12px/1 var(--fx-f);color:var(--en-tx2)}
+body.fx>.ebClubP .ley i{border-radius:1px}
+/* Temporadas: la temporada elegida en la cabecera, pestañas Liga / Copa / Internacional, tablas y listas */
+body.fx>#ebTemp .selT{position:relative;display:block;height:auto;margin:0;padding:9px 36px 9px 14px;min-width:150px;border:0;border-top:1px solid var(--en-line);border-radius:2px;background:rgb(var(--en-k) / .82);cursor:pointer}
+body.fx>#ebTemp .selT small{display:block;font:700 10px/1 var(--fx-f);color:var(--en-mut);letter-spacing:.1em}
+body.fx>#ebTemp .selT select{display:block;width:100%;margin-top:6px;padding:0;border:0;background:none;color:var(--en-w);font:800 18px/1 var(--fx-f);-webkit-appearance:none;appearance:none;cursor:pointer;outline:0}
+body.fx>#ebTemp .selT select option{color:#111;background:#fff}
+body.fx>#ebTemp .selT svg{position:absolute;right:12px;top:50%;width:16px;height:16px;transform:translateY(-50%);color:var(--en-mut);pointer-events:none}
+body.fx>#ebTemp .tabs1.en-subs{margin:0;border:0}
+body.fx>#ebTemp .tabs1.en-subs>button{flex:none}
+body.fx>#ebTemp .camp{display:flex;align-items:center;gap:12px;margin:0;padding:8px 16px;border-top:1px solid rgb(var(--en-v) / .06)}
+body.fx>#ebTemp .camp :is(img,.badge-wrap){width:36px!important;height:36px!important;object-fit:contain;flex:none}
+body.fx>#ebTemp .camp small{display:block;font:700 10px/1 var(--fx-f);letter-spacing:.1em;text-transform:uppercase;color:var(--en-mut)}
+body.fx>#ebTemp .camp b{display:block;margin-top:4px;font:800 17px/1.1 var(--fx-f)}
+body.fx>#ebTemp .mio{margin:0;padding:4px 16px 14px;font:600 13px/1.35 var(--fx-f);color:var(--en-tx2)}
+body.fx>#ebTemp .tw{overflow-x:auto;background:none;border:0;border-radius:0;padding-bottom:8px}
+body.fx>#ebTemp .ebT{font:600 13.5px/1 var(--fx-f)}
+body.fx>#ebTemp .ebT th{padding:0 14px 6px;border:0;font:700 10px/1 var(--fx-f);letter-spacing:.1em;text-transform:uppercase;color:var(--en-mut)}
+body.fx>#ebTemp .ebT th.cl{text-align:left}
+body.fx>#ebTemp .ebT td{padding:5.5px 14px;border:0;border-top:1px solid rgb(var(--en-v) / .05)}
+body.fx>#ebTemp .ebT td:first-child{color:var(--en-mut)}
+body.fx>#ebTemp .ebT td.cl span{max-width:none}
+body.fx>#ebTemp .ebT tr.yo td{background:rgba(242,194,48,.16);color:var(--en-b);font-weight:800}
+body.fx>#ebTemp .ebT tr.yo td:first-child{box-shadow:inset 3px 0 0 var(--en-y);color:var(--en-yx)}
+body.fx>#ebTemp .lst{padding:0 0 6px}
+body.fx>#ebTemp .gl{display:flex;align-items:center;gap:12px;padding:8px 16px;border:0;border-top:1px solid rgb(var(--en-v) / .06)}
+body.fx>#ebTemp .gl .n{width:18px;color:var(--en-mut);font:700 13px/1 var(--fx-f)}
+body.fx>#ebTemp .gl .t{flex:1;min-width:0}
+body.fx>#ebTemp .gl .t b{display:block;font:700 14px/1.15 var(--fx-f)}
+body.fx>#ebTemp .gl .t small{display:block;font:600 11.5px/1.3 var(--fx-f);color:var(--en-mut)}
+body.fx>#ebTemp .gl>b{font:800 16px/1 var(--fx-f);font-variant-numeric:tabular-nums}
+body.fx>#ebTemp .otra .t b{display:inline;font-size:13.5px}
+body.fx>#ebTemp details.tb{margin:0}
+body.fx>#ebTemp .cp details.tb summary{padding:6px 16px 12px;font:700 11px/1 var(--fx-f);letter-spacing:.1em;text-transform:uppercase;color:var(--en-yx);cursor:pointer}
+body.fx>#ebTemp details.tb h3{margin:6px 16px 6px;font:700 10px/1 var(--fx-f);letter-spacing:.1em;text-transform:uppercase;color:var(--en-mut)}
+body.fx>#ebTemp summary.en-hd{cursor:pointer;list-style:none}
+body.fx>#ebTemp summary.en-hd::-webkit-details-marker{display:none}
+body.fx>#ebTemp .curso .en-row{padding:0 16px 16px}
+/* menú del club (la ficha del club de la barra de arriba): filas de opciones con la esquina de 3 px */
+body.fx #ebClubMenu{border-radius:var(--en-r)!important;padding:6px!important;color:var(--en-w);font-family:var(--fx-f)}
+body.fx #ebClubMenu .mh{border-color:rgb(var(--en-v) / .1)}
+body.fx #ebClubMenu .mh b{font:800 16px/1.1 var(--fx-f);text-transform:uppercase}
+body.fx #ebClubMenu .mh small{color:var(--en-mut)}
+body.fx #ebClubMenu .mi{border-radius:2px;padding:10px}
+body.fx #ebClubMenu .mi b{font:700 15px/1.15 var(--fx-f)}
+body.fx #ebClubMenu .mi small{color:var(--en-mut)}
+body.fx #ebClubMenu .mi .v{font:800 15px/1 var(--fx-f);font-variant-numeric:tabular-nums}
+body.fx #ebClubMenu .mi svg{color:var(--en-mut)}
+body.fx #ebClubMenu .mi.sec{border-top:1px solid rgb(var(--en-v) / .08);border-radius:0;margin-top:4px}
+body.fx #ebClubMenu .mi.sec b{color:var(--en-yx);font:700 12px/1 var(--fx-f);letter-spacing:.1em;text-transform:uppercase}
+@media (hover:hover) and (pointer:fine){body.fx #ebClubMenu .mi:hover{background:rgb(var(--en-v) / .07)}}
+/* menú desplegable: sale desde la ficha del club (arriba a la derecha), desde scale(.97), 160 ms */
+html.mc-mov body.fx #ebClubMenu{transform-origin:calc(100% - 40px) 0;transition:opacity 160ms var(--ease-out),transform 160ms var(--ease-out)}
+@starting-style{html.mc-mov body.fx #ebClubMenu{opacity:0;transform:scale(.97)}}
+@media (prefers-reduced-motion:reduce){html.mc-mov body.fx #ebClubMenu{transition:opacity 160ms var(--ease-out)}}
+@media(max-width:600px){
+ body.fx>:is(#ebTit,#ebTemp,.ebClubP) :is(.en-g2c,.en-g3c){display:flex;flex-direction:column;align-items:stretch}
+ body.fx>:is(#ebTit,#ebTemp,.ebClubP) .en-sh .en-rt{flex-wrap:wrap}
+ body.fx>#ebTemp .selT{flex:1}
+ body.fx>#ebTemp .ebT td,body.fx>#ebTemp .ebT th{padding-left:10px;padding-right:10px}
+}

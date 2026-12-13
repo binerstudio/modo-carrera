@@ -98,28 +98,26 @@ window.MCTorneos={KEY,_plantelesDe:plantelesDe,listo,leer,crear,obtener,actualiz
 
 /* ---------- pantalla ---------- */
 const IC={
- copa:'<svg viewBox="0 0 24 24"><path d="M7 3h10v5a5 5 0 01-10 0zM7 5H3.5c0 3 1.6 5 4.2 5.3M17 5h3.5c0 3-1.6 5-4.2 5.3M11 13.5h2V17h-2zM8 18h8v3H8z" fill="currentColor"/></svg>',
- copaOro:'<svg viewBox="0 0 64 64"><defs><linearGradient id="tgO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset=".5" stop-color="#e7b43c"/><stop offset="1" stop-color="#9c6a0b"/></linearGradient></defs><path d="M22 8h20v14c0 7-4.5 12-10 12s-10-5-10-12z" fill="url(#tgO)"/><path d="M22 12h-7c0 6 3 10 8 10.5M42 12h7c0 6-3 10-8 10.5" fill="none" stroke="url(#tgO)" stroke-width="3"/><path d="M29 34h6v7h-6zM23 42h18v6H23z" fill="url(#tgO)"/><path d="M8 26c-3 9 1 19 11 24M56 26c3 9-1 19-11 24" fill="none" stroke="url(#tgO)" stroke-width="3" stroke-linecap="round"/><path d="M8 30l-4 2M7 37l-4 1M8 44l-3 2M56 30l4 2M57 37l4 1M56 44l3 2" stroke="url(#tgO)" stroke-width="3" stroke-linecap="round"/></svg>',
+ get copa(){return FXI('cup')},
  atras:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
- corona:'<svg viewBox="0 0 40 24"><defs><linearGradient id="tgC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset=".55" stop-color="#e7b43c"/><stop offset="1" stop-color="#b8820f"/></linearGradient></defs><path d="M2 8l8 7 10-13 10 13 8-7-3 14H5z" fill="url(#tgC)"/></svg>',
- cal:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M3.5 9.5h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.9"/><path d="M7 13h2v2H7zM11 13h2v2h-2zM15 13h2v2h-2zM7 16.5h2v2H7zM11 16.5h2v2h-2z" fill="currentColor"/></svg>',
- gente:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2" fill="currentColor"/><path d="M5.5 20c0-3.8 2.9-6.2 6.5-6.2s6.5 2.4 6.5 6.2z" fill="currentColor"/><circle cx="5.2" cy="9.5" r="2.4" fill="currentColor"/><circle cx="18.8" cy="9.5" r="2.4" fill="currentColor"/><path d="M.5 18.5c0-2.8 2-4.6 4.7-4.6.7 0 1.4.1 2 .4-1.2 1.2-2 2.6-2.2 4.2zM23.5 18.5c0-2.8-2-4.6-4.7-4.6-.7 0-1.4.1-2 .4 1.2 1.2 2 2.6 2.2 4.2z" fill="currentColor"/></svg>',
+ get cal(){return FXI('cal')},
+ get gente(){return FXI('team')},
  globo:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
- ajustes:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M19.4 13a7.7 7.7 0 000-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 00-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 00-1.7 1l-2.5-1-2 3.5L6.6 11a7.7 7.7 0 000 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z" transform="translate(-1 0)"/></svg>',
- play:'<svg viewBox="0 0 24 24"><path d="M7 4.5l13 7.5-13 7.5z" fill="currentColor"/></svg>',
- barras:'<svg viewBox="0 0 24 24"><path d="M4 14h4v6H4zM10 9h4v11h-4zM16 4h4v16h-4z" fill="currentColor"/></svg>',
+ get ajustes(){return FXI('gear')},
+ get play(){return FXI('play')},
+ barras:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20v-6M10 20V9M15 20v-8M20 20V4"/></svg>',
  ligaT:'<svg viewBox="0 0 24 24"><path d="M5 6h2M5 12h2M5 18h2M10 6h10M10 12h10M10 18h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
- gruposT:'<svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.6" fill="currentColor"/><circle cx="6" cy="12" r="2.6" fill="currentColor"/><circle cx="18" cy="12" r="2.6" fill="currentColor"/><path d="M2.5 20c0-2.6 1.6-4.4 3.5-4.4S9.5 17.4 9.5 20zM14.5 20c0-2.6 1.6-4.4 3.5-4.4s3.5 1.8 3.5 4.4zM8.5 13.5c0-2.6 1.6-4.4 3.5-4.4s3.5 1.8 3.5 4.4z" fill="currentColor"/></svg>',
+ get gruposT(){return FXI('board')},
  koT:'<svg viewBox="0 0 24 24"><path d="M3 4h5v4H3zM3 16h5v4H3zM8 6h3v12H8M11 12h3M14 10h5v4h-5z" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>',
  copaT:'<svg viewBox="0 0 24 24"><path d="M7 3h10v5a5 5 0 01-10 0zM7 5H3.5c0 3 1.6 5 4.2 5.3M17 5h3.5c0 3-1.6 5-4.2 5.3M11 13.5h2V17h-2zM8 18h8v3H8z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>',
- superT:'<svg viewBox="0 0 24 24"><path d="M7 3h10v5a5 5 0 01-10 0zM7 5H3.5c0 3 1.6 5 4.2 5.3M17 5h3.5c0 3-1.6 5-4.2 5.3M11 13.5h2V17h-2zM8 18h8v3H8z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 4.2l.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3z" fill="currentColor"/></svg>',
+ get superT(){return FXI('cup')},
  mixtoT:'<svg viewBox="0 0 24 24"><path d="M9.5 3h5v4h-5zM3 17h5v4H3zM16 17h5v4h-5zM12 7v4M5.5 17v-3h13v3M12 11v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
  sliders:'<svg viewBox="0 0 24 24"><path d="M3 6h12M19 6h2M3 12h4M11 12h10M3 18h14M21 18h0" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="17" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="9" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="19" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>',
  balanza:'<svg viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M4 7h16M6 7l-3 7h6zM18 7l-3 7h6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
  vueltas:'<svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  flechas:'<svg viewBox="0 0 24 24"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
- medalla:'<svg viewBox="0 0 24 24"><path d="M8 2h3l1 4 1-4h3l-2.5 7h-3z" fill="currentColor"/><circle cx="12" cy="15" r="5.5" fill="currentColor"/><text x="12" y="17.6" text-anchor="middle" font-size="7" font-weight="800" fill="#0b1527">$</text></svg>',
- silbato:'<svg viewBox="0 0 24 24"><path d="M3 11a5 5 0 005 5h4l9-5V7H8a5 5 0 00-5 4z" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="8" cy="11" r="1.8" fill="currentColor"/></svg>',
+ get medalla(){return FXI('cup')},
+ get silbato(){return FXI('whis')},
  bandera:'<svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>',
  lupa:'<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
  estrella:'<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
@@ -150,13 +148,12 @@ function listo(){const DR=window.MC_DIVR;return DR&&DR.cargarTodo?DR.cargarTodo(
 function cerrar(){const el=document.getElementById('mcTor');if(el)el.remove();pestJugar(false)}
 function render(){const el=document.getElementById('mcTor');if(!el)return;const y=el.scrollTop;
  const Zn=V.vista==='ver'&&window.MCTorneos._zona,Li=V.vista==='lista'&&!Zn;
- el.classList.toggle('zona',!!Zn);el.classList.toggle('en-lista',Li);
- el.innerHTML=Zn?`<div class="tbg"></div>${Zn.barra()}<div class="w zw">${ver()}</div>${V.menu?menuHTML():''}${V.modal||''}`
+ el.classList.toggle('zona',!!Zn);el.classList.toggle('en-lista',Li);el.classList.toggle('en-tor',!Li);
+ el.innerHTML=Zn?`${Zn.barra()}<div class="w zw en-r" data-tema="fijo">${ver()}</div>${V.menu?menuHTML():''}${V.modal||''}`
  :Li?lista()+(V.menu?menuHTML():'')+(V.modal||'')
- :`<div class="tbg"></div><div class="w"><div class="hdr"><button class="atr" onclick="MCTorneos._atras()" aria-label="Atrás">${IC.atras}</button><a class="lg" onclick="MCTorneos.cerrar();go('home')"><span class="cr mc-cr">${window.MCMarca?MCMarca.simbolo({px:32}):''}</span>${window.MCMarca?MCMarca.nombre({alto:16}):'<b>MODO</b><b>CARRERA</b>'}</a></div>
- ${V.vista==='nuevo'?asistente():ver()}</div>${V.menu?menuHTML():''}${V.modal||''}`;
- pestJugar(Li);
- if(Li){const r=el.firstElementChild,M=window.MCMov;try{if(M){if(V.entra&&M.entrar)M.entrar(r,{escalonado:true});if(M.barras)M.barras(r)}}catch(e){}V.entra=false}
+ :`<div class="w en-r" data-tema="fijo">${V.vista==='nuevo'?asistente():ver()}</div>${V.menu?menuHTML():''}${V.modal||''}`;
+ pestJugar(true);
+ {const r=Li?el.firstElementChild:el.querySelector('.w'),M=window.MCMov;try{if(M&&r){if(V.entra&&M.entrar)M.entrar(r,{escalonado:true});if(Li&&M.barras)M.barras(r)}}catch(e){}V.entra=false}
  if(Zn&&Zn.despues)Zn.despues();
  if(V.mantenerScroll)el.scrollTop=y;V.mantenerScroll=false;
  if(V.vista==='nuevo'&&V.paso===3)activarArrastre()}
@@ -175,11 +172,11 @@ function instDe(S){if(S.campeon)return'Terminado';const p=F().proximaFecha(S);if
  return S.fases[S.fi].tipo==='ko'?p.fase+(p.de>1?' · '+(p.fecha===1?'Ida':'Vuelta'):''):`Fecha ${p.fecha} de ${p.de}`}
 function pctDe(S){if(S.campeon)return 100;const n=jornadasDe(S.desc,S.equipos.length);return n?Math.min(99,Math.round(S.jugadas*100/n)):0}
 /* mientras se ve la lista, la pestaña JUGAR del inicio va encendida (sin cambiar la pestaña guardada del inicio) */
-function pestJugar(si){const p=document.querySelector('#miH .fx-tabs');if(!p)return;const k=si?'jugar':window.MCInicio&&MCInicio.tabActual?MCInicio.tabActual():'';
+function pestJugar(si){const p=document.querySelector('#miH .fx-tabs');if(!p)return;const k=si?(V.online?'online':'jugar'):window.MCInicio&&MCInicio.tabActual?MCInicio.tabActual():'';
  p.querySelectorAll('button[data-k]').forEach(b=>{const on=b.dataset.k===k;if(b.classList.contains('on')===on)return;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
  try{window.MCMov&&MCMov.marcador&&MCMov.marcador(p)}catch(e){}}
-/* con la lista abierta: las pestañas y el logo del inicio la cierran; Volver de la ayuda vuelve atrás */
-document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#miH .fx-tabs button,#miH .top .logo,#fxHelp .vo');if(!t||!document.querySelector('#mcTor.en-lista'))return;
+/* con torneos abierto: las pestañas y el logo del inicio la cierran; Volver de la ayuda vuelve atrás */
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#miH .fx-tabs button,#miH .top .logo,#fxHelp .vo');if(!t||!document.getElementById('mcTor'))return;
  if(t.matches('#fxHelp .vo')){e.stopPropagation();window.MCTorneos._atras()}else cerrar()},true);
 function tarjeta(t,i){const S=t.estado,v=pctDe(S),ac=(k,l)=>`<button type="button" onclick="MCTorneos._ver('${t.id}','${k}')">${l}</button>`;
  return `<div class="tcard" data-id="${t.id}"><div class="en-p en-tc acc"><button type="button" class="mn" onclick="MCTorneos._menu('${t.id}')" aria-label="Opciones">${IC.puntos}</button>
@@ -200,9 +197,10 @@ function lista(){const todos=leer().lista,L=todos.filter(t=>!t.archivado),Ar=tod
 function menuHTML(){const id=V.menu;if(V.vista==='ver'&&window.MCTorneos._zona)return window.MCTorneos._zona.menu(id);return `<div class="tmenu" onclick="if(event.target===this)MCTorneos._menu(null)"><div class="b"><button onclick="MCTorneos._renombrar('${id}')">✏️ Renombrar</button><button onclick="MCTorneos._duplicar('${id}')">⧉ Duplicar</button><button class="rojo" onclick="MCTorneos._borrar('${id}')">🗑 Borrar</button><button class="s" onclick="MCTorneos._menu(null)">Cancelar</button></div></div>`}
 
 /* ---------- asistente ---------- */
-function encabezado(){return `<div class="portada as"><div class="arte" aria-hidden="true"><i class="brillo"></i>${IC.copaOro}</div><div class="ic">${IC.copa}</div><h1><span>CREAR TORNEO</span><span class="oro">${V.online?'ONLINE':'PERSONALIZADO'}</span></h1><i class="raya"></i>
- <p>${V.online?'Armá tu liga o torneo, invitá a tus amigos con un código y jueguen por fechas.':'Configura tu torneo a tu medida. Elige el formato, los equipos, las reglas y más.'}</p></div>
- <div class="pasos">${['General','Equipos','Formato','Reglas'].map((n,i)=>{const k=i+1,est=k<V.paso?'ok':k===V.paso?'act':'';return `${i?`<i class="ln${k<=V.paso?' on':''}"></i>`:''}<button class="pz ${est}" onclick="MCTorneos._paso(${k})" aria-label="${n}"><span>${k<V.paso?IC.tilde:k}</span><small>${n}</small></button>`}).join('')}</div>`}
+/* cabecera de sección con la foto `torneo` (el paso actual de subtítulo) + los 4 pasos como fila de sub-pestañas (.pasos .pz) */
+function encabezado(){const P=['General','Equipos','Formato','Reglas'],der=`<button type="button" class="atr en-btn" onclick="MCTorneos._atras()" aria-label="Atrás">${FXI('back')}</button>`;
+ return (window.FX?FX.cab('torneo',V.online?'CREAR TORNEO ONLINE':'CREAR TORNEO',`Paso ${V.paso} de 4 · ${P[V.paso-1]}`,der,'right 30%'):'')+
+ `<div class="pasos en-subs">${P.map((n,i)=>{const k=i+1,est=k<V.paso?'ok':k===V.paso?'act en-on':'';return `<button type="button" class="pz ${est}" onclick="MCTorneos._paso(${k})" aria-label="${n}"><span>${k<V.paso?IC.tilde:k}</span><small>${n}</small></button>`}).join('')}</div>`}
 function asistente(){const f=V.f;return encabezado()+(V.paso===1?paso1(f):V.paso===2?paso2(f):V.paso===3?paso3(f):paso4(f))+(V.err?`<div class="err">${esc(V.err)}</div>`:'')+
  `<div class="nav2">${V.paso>1?`<button class="b2" onclick="MCTorneos._paso(${V.paso-1})">${IC.atras}<span>Atrás</span></button>`:''}${V.paso<4?`<button class="sig" onclick="MCTorneos._siguiente()">Siguiente ›</button>`:V.online?`<button class="sig fin" onclick="MCTorneos._crearOnline()">${IC.tilde} CREAR ONLINE E INVITAR</button>`:`<button class="sig fin" onclick="MCTorneos._crear()">${IC.tilde} CREAR TORNEO</button>`}</div>`}
 function regiones(){const s=new Set();ORD().forEach(k=>{const c=confDe(k);if(c)s.add(c)});return[...s].sort()}
@@ -253,7 +251,7 @@ function paso4(f){const jor=jornadasDe(descDe(f),f.n)||1;const fin=new Date(Date
  const fmt=s=>{try{return new Date(s+'T12:00:00').toLocaleDateString('es-AR',{day:'numeric',month:'short',year:'numeric'}).replace('.','')}catch(e){return s}};
  return `<div class="cardx"><div class="ct big">${IC.ajustes}<div><b>Reglas del torneo</b><small>Define los detalles finales de la competición.</small></div></div>
  <div class="dos"><button class="op2" onclick="MCTorneos._hoja('calendario')">${IC.cal}<span><b>Calendario</b><small>${f.calendario==='sorteo'?'Orden sorteado':'Orden de la lista'}</small></span>›</button><button class="op2" onclick="MCTorneos._hoja('sede')">${IC.flechas}<span><b>Sede de los partidos</b><small>${f.sede==='neutral'?'Cancha neutral':'Local y visitante'}</small></span>›</button></div></div>
- <div class="cardx premios"><div class="ct">${IC.copa}<b>Clasificación y premios</b></div><div class="pr2"><div>${['Campeón','Subcampeón','Tercer puesto'].map((l,i)=>`<div class="tg"><span>${i?IC.medalla:IC.copa}${l}</span><button class="sw${f.premiosOn[i]?' on':''}" onclick="MCTorneos._premioOn(${i})" role="switch" aria-checked="${!!f.premiosOn[i]}" aria-label="${l}"><i></i></button></div>${f.premiosOn[i]?`<input class="pin" value="${esc(f.premios[i]||'')}" placeholder="Premio (opcional)" oninput="MCTorneos._premio(${i},this.value)">`:''}`).join('')}</div><span class="pcopa">${IC.copaOro}</span></div></div>
+ <div class="cardx premios"><div class="ct">${IC.copa}<b>Clasificación y premios</b></div><div class="pr2"><div>${['Campeón','Subcampeón','Tercer puesto'].map((l,i)=>`<div class="tg"><span>${i?IC.medalla:IC.copa}${l}</span><button class="sw${f.premiosOn[i]?' on':''}" onclick="MCTorneos._premioOn(${i})" role="switch" aria-checked="${!!f.premiosOn[i]}" aria-label="${l}"><i></i></button></div>${f.premiosOn[i]?`<input class="pin" value="${esc(f.premios[i]||'')}" placeholder="Premio (opcional)" oninput="MCTorneos._premio(${i},this.value)">`:''}`).join('')}</div></div></div>
  <div class="cardx"><div class="ct">${IC.sliders}<b>Opciones adicionales</b></div>
  ${tg('fichajes',f.fichajes,'Permitir fichajes durante el torneo','flechas')}${tg('plantillas',f.plantillas,'Usar plantillas actuales','gente','Si está activado, tu club usa el plantel de tu carrera abierta (con tus fichajes). Si no, todos usan el plantel de la base del juego.')}
  ${tg('mostrarGRL',f.mostrarGRL,'Mostrar GRL de los equipos','barras')}${tg('arbitros',f.arbitros,'Árbitros realistas','silbato','A veces hay una tarjeta roja y ese equipo juega el partido con uno menos (se ve en los resultados).')}

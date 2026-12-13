@@ -186,3 +186,74 @@
 - js/fifa/fichajes.js creció ~6,5 KB (se carga al arranque, como el resto de js/fifa): si el peso aprieta, el render podría
   pasar a carga perezosa con el CSS del área.
 - La ventana de la negociación (#sheet de MCE5.abrirCompra, negociacion.js:138) sigue con el aspecto de la base: no tiene objetivo.
+
+---------------------------------------------------------------------------------------------------
+# FASE 3 · RESTO (Fichajes: Lista de deseos / Ventas / Ofertas / Historial; Negociaciones Renovaciones / Ventas / Cedidos / Seguimiento; hojas)
+## Avance
+- [ ] 1 mapa · [ ] 2 implementar · [ ] 5 tamaños · [ ] 4 clics · [ ] 7 claro · [ ] 9 pruebas · [ ] 10 cierre
+- Herramientas: tmp-fichajes/multi.mjs (crea carrera una vez y captura una lista de pasos: node multi.mjs <pre> <w> <h> pasos.mjs [--claro] [--full]).
+## 1. MAPA (resto)
+- FICHAJES Ventas / Ofertas / Historial: `mkt2` (mc12-diseno.js:1182) pinta #m12K2 con `#m12K2Other` y adentro mete `#mBody` de la 11.x,
+  que llena `renderMarket` (04-mc6-ui-js.js:53, sell: .x-pc con `toggleTransferListing(i)` + botón `generateClubBid()`) y `marketRender`
+  (mc12-diseno.js:379: deals `.m12-deal` + `generateClubBid()`; hist `.m12-deal` ALTA/BAJA). Datos: career.players / marketDeals / transferHistory.
+- NEGOCIACIONES otras pestañas: `negoRender` (mc12-diseno.js:705) → #m12N `.ebNg` (.nh Volver go('market'), .st role=tablist → MC12.negoTab(t)).
+  renov: .li2 + `renewPlayer(i)` (prompt nativo, 01-base-v4.js:234). ventas: `generateClubBid()`, `toggleTransferListing(i);MC12.negoRender()`,
+  texto de ofertas pendientes. cedidos: jugadores a préstamo + marketDeals de préstamo (sin acciones). seg: `MC12.nego(id)` Negociar, `MC12.seg(id)` Quitar.
+  fichajes sin jugador posible (targets vacío): `.em` «No hay jugadores al alcance…».
+- HOJAS (#modal>#sheet, openModal): MCE5.abrirCompra (negociacion.js:138: club → MCE5.uiOfertar / uiAceptarContra / uiClausula; jugador → uiJugador /
+  uiAceptarContraJ), jugadorRes (firmado / terminada), verOfertas (negociacion.js:229: uiVender / uiRechazarV / uiContraV), mc10Loan (mc10-ui.js:196).
+  Ya llevan el aspecto de la ventana de la base (#sheet.en-hoja): fondo carbón, primario amarillo, secundario con borde.
+- Mercado vivo de la Etapa C: no se dibuja en esta área (lo muestra central, «Red mundial de fichajes»).
+- Pruebas: etapa-b audita go('market') (filas role=tablist visibles, desbordes, dorados); etapa-b:221 lee #m12N .st (existe aunque oculto);
+  mercado.mjs:125 click() desde JS en #negos button.send (vista fichajes, no tocada). Nada de Playwright toca estas vistas → enfoque B.
+## Enfoque: raíces nuevas #enMo (hija de #market: Ventas/Ofertas/Historial) y #enNo (hija de #negos: Renovaciones/Ventas/Cedidos/Seguimiento),
+  clases en-r en-main en-s-fichajes (+ en-s-mkotros / en-s-negos); #m12K2 / #m12N vivos y ocultos.
+## Registro (resto)
+- Paso 2: hecho en js/fifa/fichajes.js (tramo «EL RESTO»: mercadoOtros → #enMo, negosOtros/negos → #enNo, FXP.ngRenov, FXP.negos) y
+  css/en/fichajes.css (tramo «FICHAJES · el resto»). mercado() y negociacion() ahora dejan que la clase en-mk / en-ng la decida quien se ve;
+  los observadores ignoran #enMo / #enNo. Lista de deseos vacía: sin encabezado de columnas.
+- Paso 4 (clics reales, tmp-fichajes/clics.mjs, 1280x720, 390x844 y claro): Publicar / Quitar (mercado y negociaciones), Consultar ofertas
+  (abre #sheet verOfertas o alert si nadie ofertó), Ofertas con filas, Historial con filas, Renovar (prompt → contrato 1→4; renewPlayer abre la
+  ficha #player como antes), pestañas propias Fichajes/Renovaciones/Ventas/Cedidos/Seguimiento (MC12.negoTab: .st on coincide), Negociar
+  (abre #enNg), Quitar (sale de seguimiento). 0 errores JS; scrollWidth = ancho.
+- Paso 5: arnés `--solo=resto-negociaciones-renovaciones --tam=h,v`: NOCHE · OK. `--solo=fichajes,negociacion --tam=h,v --sin-resto`: OK.
+  664 / 550 / acostado (tmp-fichajes/t664-*, t550-*, tac-*): se desliza, nada sale del ancho, botones a la vista.
+- Paso 7: claro 1280 (k-1280x720-claro-*): legible; la cabecera queda de noche.
+- Hojas: ya tienen la ventana de la base (#sheet.en-hoja: carbón, título, filas .statsrow con línea, campos, primario amarillo, secundario
+  con borde) en h y v (tmp-fichajes/s-h-*, s-v-*). Solo se agregó: casillas de bonos en amarillo. No se reescribe su HTML (negociacion.js no es mío).
+- Paso 9: mercado.mjs exit 0.
+## DOM heredado SIEMPRE oculto (resto)
+- `#market > #m12K2` entero con carrera (buy/wish → #enMk; sell/deals/hist → #enMo): .tb1 / .tl1 / .tabs1 / #m12K2Other con #mBody (.x-pc de
+  renderMarket, .m12-deal de marketRender). Se sigue leyendo (.tabs1 .on, .lst, .cnt…) y #mBody se sigue llenando.
+- `#negos > #m12N` entero con carrera en TODAS sus pestañas (#enNg en Fichajes con jugador, #enNo en el resto): .ebNg .nh, .st (role=tablist,
+  lo lee etapa-b:221 con querySelector), .li2 / .yr / .lst / .ph / .em.
+## PODA (css/mc12-diseno.css; lo hace el orquestador)
+- :1104-1234 · todas las reglas `#m12N …` (y su @container): #m12N nunca se ve con carrera (arriba). Sin carrera MC12.nego/negoTab van a newcareer.
+- :1654-1734 · las reglas `#m12K2 …` (container, .tl1, .tabs1, .srow, .qf, .flt, .cnt, .lst, .mc, .more…): #m12K2 nunca se ve. OJO: en ese
+  rango hay reglas sin prefijo (.tb1, .bud1, …) y la :1657 `body.m12-on #market>*:not(#m12K2){display:none!important}` (oculta la 11.x: NO es muerta).
+- :1240-1342 y :1438-1449 · las reglas `#m12K …` / `#m12KOther` (mktBuild de la 12.0: solo corre si falta M.mkt2, que siempre existe). En
+  ese rango hay reglas de #m12L y de header/main por página: NO son muertas.
+- :521-528 · `.m12-deal`, `.m12-stt` (solo los usa marketRender de Ofertas / Historial, que quedan en el #mBody oculto).
+- (`.x-pc` NO: lo usan js/fifa/sistema.js:100, pack.js:146, 05-mc9-datos.js:269.)
+## Bloques que quedaron afuera (resto)
+- Ninguno de datos: las listas muestran lo mismo que la 12.x. Ofertas / Historial no tienen fecha (marketDeals y transferHistory no la guardan:
+  negociacion.js:73, mc12-diseno.js:384-386) → sin columna de fecha.
+- «Mercado vivo» (Etapa C): no se dibuja en Fichajes; está en central (Red mundial de fichajes), de otra área.
+## Decisiones (resto)
+- Una raíz por página para el resto (#enMo / #enNo) con la misma clase en-s-fichajes: comparten botones, lista y etiquetas con el Mercado.
+- Pestañas propias de Negociaciones (Fichajes / Renovaciones / Ventas / Cedidos / Seguimiento) como fila `.en-subs` dentro de #enNo, debajo de
+  la cabecera (la vista objetivo #enNg sigue sin esa fila, como se decidió en la fase anterior). Es la única fila role=tablist visible en la página.
+- Estado en texto de color (EN VENTA amarillo, PENDIENTE naranja, ACEPTADA/ALTA verde, RECHAZADA rojo, 1 AÑO rojo, 2 AÑOS naranja), sin píldoras.
+- Botón «Consultar ofertas de clubes» en el encabezado del panel (Ventas y Ofertas). Ofertas pendientes de Ventas: renglón del panel.
+- En vertical: sin encabezado de columnas; valor / hasta van en el renglón chico; queda estado + botón.
+- Renovar sigue usando renewPlayer (prompt nativo + abre la ficha, como en la 13.0); FXP.ngRenov repinta la lista.
+- Hojas del mercado: se dejan con la ventana de la base (ya son la familia), solo casillas en amarillo.
+## Pedidos a la base (resto)
+- Ninguno.
+## Pendientes (resto)
+- (nada bloqueante)
+- etapa-b.mjs: exit 1 por fallas AJENAS (10-ficha-atributos dorado/rayas, 18-directiva rayas, 15-calendario rayas .cbx); 12-mercado y
+  negociación sin fallas; «7) negociación: Fichajes / Renovaciones / Ventas / Cedidos / Seguimiento» lee el #m12N oculto, OK.
+- Avance: [x] 1 [x] 2 [x] 4 [x] 5 [x] 7 [x] 9 (etapa-c corriendo) [x] 10
+- etapa-c.mjs: exit 1 solo por 01-calendario-marcado (rayas .cbx, área temporada). Arnés final fichajes,negociacion,resto-negociaciones-renovaciones h,v: ver informe.
+- (2do encargo) OJO: truncé por error js/fifa/fichajes.js con un script; lo reconstruí de HEAD + la cola guardada + las ediciones de la fase 3; copia buena en tmp-fichajes/copia-fichajes.js

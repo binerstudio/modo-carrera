@@ -31,6 +31,10 @@ export default {
         conFoto: cartas.filter(c => { const f = c.querySelector('.en-f'); return f && (f.querySelector('img') || /jugador-busto|blob:/.test(getComputedStyle(f).backgroundImage)) }).length,
         conBarra: cartas.filter(c => ve(c.querySelector('.en-fb'))).length, elegidas: qa('.en-card.en-on').filter(ve).length, pisan,
         fuera: cartas.filter(c => r(c).left < -1 || r(c).right > W + 1).length,
+        /* geometría de la tira: el rótulo arriba de la fila de cartas y la primera carta pegada al borde izquierdo interior del panel */
+        geo: (() => { const t = q('.en-p.en-subs'), k = t && t.querySelector('.en-kick'), c = t && t.querySelector('.en-rw .en-card'); if (!t || !k || !c) return null;
+          const T = r(t), K = r(k), C = r(c), pad = parseFloat(getComputedStyle(t).paddingLeft) || 0;
+          return { rotuloAbajo: Math.round(K.bottom), cartaArriba: Math.round(C.top), izq: Math.round(C.left - T.left), pad: Math.round(pad) } })(),
         tira: { cartas: qa('.en-subs .en-card').length, desliza: (() => { const t = q('.en-subs .en-rw'); return !!t && /auto|scroll/.test(getComputedStyle(t).overflowX) })(), cambia: ve(q('.en-subs .en-lk')) },
         ficha: { seVe: ve(fi), x: Math.round(rf.left), abajo: Math.round(rf.bottom), foto: !!q('.en-fi .en-hero .en-ph'), nombre: ((q('.en-fi h2') || {}).textContent || '').trim(), rombo: ((q('.en-fi .en-dia b') || {}).textContent || '').trim(),
           chips: qa('.en-fi .en-st3>div').length, atributos: qa('.en-fi .en-at>div').length, barras: qa('.en-fi .en-at i u').length, datos: qa('.en-fi .en-kv>div').length,
@@ -52,6 +56,9 @@ export default {
     if (P.elegidas !== 1) f.push(`plantel: hay ${P.elegidas} cartas elegidas a la vista (tiene que haber una)`);
     if (P.pisan.length) f.push(`plantel: cartas que se pisan en la cancha: ${P.pisan.slice(0, 4).join(', ')}`);
     if (P.fuera) f.push(`plantel: ${P.fuera} cartas se salen del ancho`);
+    if (!P.geo) f.push('plantel: la tira de suplentes no tiene rótulo o cartas');
+    else { if (P.geo.rotuloAbajo > P.geo.cartaArriba) f.push(`plantel: el rótulo «SUPLENTES» no está arriba de la fila de cartas (${JSON.stringify(P.geo)})`);
+      if (P.geo.izq > P.geo.pad + 2) f.push(`plantel: la primera carta de la tira no arranca en el borde izquierdo del panel (${JSON.stringify(P.geo)})`) }
     if (!P.tira.cartas || !P.tira.desliza || !P.tira.cambia) f.push(`plantel: la tira de suplentes no está completa (${JSON.stringify(P.tira)})`);
     if (P.ficha.ultimos5 || P.ficha.capitan) f.push('plantel: se dibuja un bloque que el juego no calcula (últimos 5 partidos / capitán)');
     const fichaOk = F => F.foto && F.nombre && /^\d{2}$/.test(F.rombo) && F.chips === 3 && F.atributos === 6 && F.barras === 6 && F.datos >= 6 && F.botones.join('|') === 'Cambiar|Detalles';
@@ -84,14 +91,14 @@ export default {
       } catch (e) { f.push('plantel: no se pudo hacer clic en una carta de la cancha (' + String(e.message || e).split('\n')[0].slice(0, 90) + ')') }
       await page.evaluate(ELEGIR); await ctx.esperar(150);
     }
-    /* la vista «Plantel» (lista) sigue estando: ahí se esconde el render nuevo y vuelve el #m12Q; en el equipo titular, al revés */
+    /* la vista «Plantel» (lista) sigue estando: ahí se esconde el render nuevo y se ve la lista nueva (#enPlL; el #m12Q queda oculto); en el equipo titular, al revés */
     const L = await page.evaluate(async () => {
       const esp = () => new Promise(r => setTimeout(r, 200)), ve = e => !!e && e.getBoundingClientRect().height > 0 && e.checkVisibility({ checkVisibilityCSS: true });
-      const mira = () => ({ nuevo: ve(document.getElementById('enPl')), viejo: ve(document.getElementById('m12Q')) });
+      const mira = () => ({ nuevo: ve(document.getElementById('enPl')), viejo: ve(document.getElementById('m12Q')), lista: ve(document.getElementById('enPlL')) });
       MC12.sqView('list'); await esp(); const lista = mira(); MC12.sqView('xi'); await esp(); return { lista, titular: mira() };
     });
-    if (L.lista.nuevo || !L.lista.viejo) f.push(`plantel: en la vista «Plantel» (lista) tiene que verse el #m12Q y no el render nuevo (${JSON.stringify(L.lista)})`);
-    if (!L.titular.nuevo || L.titular.viejo) f.push(`plantel: al volver al equipo titular tiene que verse el render nuevo y no el #m12Q (${JSON.stringify(L.titular)})`);
+    if (L.lista.nuevo || L.lista.viejo || !L.lista.lista) f.push(`plantel: en la vista «Plantel» tiene que verse la lista (#enPlL) y no el equipo titular ni el #m12Q (${JSON.stringify(L.lista)})`);
+    if (!L.titular.nuevo || L.titular.viejo || L.titular.lista) f.push(`plantel: al volver al equipo titular tiene que verse el render nuevo y no el #m12Q (${JSON.stringify(L.titular)})`);
     return f;
   }
 };

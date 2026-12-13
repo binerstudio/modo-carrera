@@ -14,7 +14,7 @@ PANTALLAS
 5. Academia / Reserva y juveniles (`MCCantera.abrir()`, js/etapa-c/cantera.js, capa `.ebPan`). Arnés: `resto-academia`. Es la primera capa
    a pasar al patrón `en-capa` + `FX.cabCapa('academia', …)` (BRIEF §8): tomala como piloto y anotá cualquier problema del patrón.
 ARCHIVOS TUYOS: js/fifa/plantel.js y css/en/plantel.css (perezosos: ahí va el dibujo nuevo), js/plantel/ficha.js y js/etapa-c/cantera.js
-(solo las funciones de dibujo; se cargan al abrir: no pueden engordar), y SOLO PARA BORRAR reglas muertas: css/etapa-c.css, css/etapa-a.css,
-los tramos `#m12Q` / ficha de css/mc12-diseno.css. No toques js/mc12-diseno.js salvo que sea imprescindible para un dibujo (y entonces solo dibujo).
+(solo las funciones de dibujo; se cargan al abrir: no pueden engordar). Las hojas compartidas (css/etapa-c.css, css/etapa-a.css, css/mc12-diseno.css)
+y js/mc12-diseno.js NO se editan: lo muerto va a tus notas bajo «PODA».
 NO ROMPER: las objetivo `plantel` y `tacticas` (corré el arnés de las dos al final).
 PRUEBAS QUE PASAN POR ACÁ: tests/ficha.mjs (arg 400), tests/rotacion.mjs, tests/etapa-c.mjs (cantera), tests/etapa-b.mjs (ficha por pestañas; dura ~4 min).

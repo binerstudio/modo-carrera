@@ -10,6 +10,8 @@ export default [
   { nombre: 'inicio-sin-partida', necesita: 'nada', pasos: ev(() => { go('home'); MCInicio.tab('inicio') }) },
   { nombre: 'personalizar', necesita: 'nada', pasos: ev(() => { go('home'); MCInicio.tab('personalizar') }), salir: page => page.evaluate(() => MCInicio.tab('inicio')) },
   { nombre: 'ajustes', necesita: 'nada', pasos: ev(() => { go('home'); MCCuenta.abrir('ajustes') }), salir: page => page.evaluate(() => MCCuenta.cerrar()) },
+  { nombre: 'gemas-desde-inicio', necesita: 'nada', pasos: ev(() => { go('home'); MCGemas.abrir('gratis') }, 450), salir: page => page.evaluate(() => MCGemas.cerrar()) },
+  { nombre: 'titulos-desde-inicio', necesita: 'nada', pasos: ev(() => { go('home'); MCTitulos.abrir() }, 450), salir: page => page.evaluate(() => MCTitulos.cerrar()) },
   /* ligas online por dentro: hace falta una sesión → se entra con un usuario de prueba contra el Supabase simulado del arnés (ctx.online) y al salir se cierra la sesión */
   { nombre: 'ligas-online', necesita: 'nada', online: true,
     async pasos(page, ctx) {
@@ -40,7 +42,25 @@ export default [
   { nombre: 'selecciones', necesita: 'carrera', pasos: ev(() => { go('league'); MCInter.abrir('comp') }, 500), salir: page => page.evaluate(() => MCInter.cerrar()) },
   /* (la pantalla de negociaciones con un fichaje abierto es la objetivo «negociacion»: acá va otra de sus pestañas) */
   { nombre: 'negociaciones-renovaciones', necesita: 'carrera', pasos: ev(() => { go('negos'); MC12.negoTab('renov') }), salir: page => page.evaluate(() => { try { MC12.negoTab('fichajes') } catch (e) { } }) },
+  { nombre: 'negociaciones-cedidos', necesita: 'carrera', pasos: ev(() => { go('negos'); MC12.negoTab('cedidos') }), salir: page => page.evaluate(() => { try { MC12.negoTab('fichajes') } catch (e) { } }) },
+  { nombre: 'negociaciones-seguimiento', necesita: 'carrera', pasos: ev(() => { go('negos'); MC12.negoTab('seg') }), salir: page => page.evaluate(() => { try { MC12.negoTab('fichajes') } catch (e) { } }) },
+  { nombre: 'fichajes-deseos', necesita: 'carrera', pasos: ev(() => { go('market'); MC12.k2Tab('wish') }), salir: page => page.evaluate(() => MC12.k2Tab('buy')) },
+  { nombre: 'fichajes-ventas', necesita: 'carrera', pasos: ev(() => { go('market'); MC12.k2Tab('sell') }), salir: page => page.evaluate(() => MC12.k2Tab('buy')) },
+  { nombre: 'fichajes-ofertas', necesita: 'carrera', pasos: ev(() => { go('market'); MC12.k2Tab('deals') }), salir: page => page.evaluate(() => MC12.k2Tab('buy')) },
+  { nombre: 'fichajes-historial', necesita: 'carrera', pasos: ev(() => { go('market'); MC12.k2Tab('hist') }), salir: page => page.evaluate(() => MC12.k2Tab('buy')) },
+  /* oficina: el menú del club y sus capas, la hoja de una noticia y los compromisos */
+  { nombre: 'club-menu', necesita: 'carrera', pasos: ev(() => { go('dashboard'); MCClub.menu() }), salir: page => page.evaluate(() => MCClub.cerrarMenu()) },
+  { nombre: 'club-directiva', necesita: 'carrera', pasos: ev(() => { go('dashboard'); MCClub.directiva() }), salir: page => page.evaluate(() => MCClub.cerrar()) },
+  { nombre: 'club-finanzas', necesita: 'carrera', pasos: ev(() => { go('dashboard'); MCClub.finanzas() }), salir: page => page.evaluate(() => MCClub.cerrar()) },
+  { nombre: 'mis-titulos', necesita: 'carrera', pasos: ev(() => { go('dashboard'); MCTitulos.abrir() }), salir: page => page.evaluate(() => MCTitulos.cerrar()) },
+  { nombre: 'temporadas', necesita: 'carrera', pasos: ev(() => { go('dashboard'); MCTemporadas.abrir() }), salir: page => page.evaluate(() => MCTemporadas.cerrar()) },
+  { nombre: 'noticia-hoja', necesita: 'carrera', sinBarras: true, sinReglas: { subPestanas: 'es una ventana con velo: tapa las barras y las sub-pestañas' }, pasos: ev(() => { go('news'); const v = MCNoticias.todas()[0]; if (v) MCNoticias.ver(v.id) }), salir: page => page.evaluate(() => MCNoticias.cerrarVer()) },
+  { nombre: 'compromisos', necesita: 'carrera', sinBarras: true, sinReglas: { subPestanas: 'es una ventana con velo: tapa las barras y las sub-pestañas' }, pasos: ev(() => { go('board'); FX.compromisos() }), salir: page => page.evaluate(() => { try { closeModal() } catch (e) { } }) },
+  /* sistema */
   { nombre: 'ajustes-carrera', necesita: 'carrera', pasos: ev(() => go('more')) },
-  { nombre: 'cargar-partida', necesita: 'carrera', pasos: ev(() => go('saves')), salir: page => page.evaluate(() => go('dashboard')) },
+  { nombre: 'cargar-partida', necesita: 'carrera', sinBarras: true, pasos: ev(() => go('saves')), salir: page => page.evaluate(() => go('dashboard')) },
+  { nombre: 'copia-seguridad', necesita: 'carrera', pasos: ev(() => go('backup'), 500), salir: page => page.evaluate(() => go('dashboard')) },
+  { nombre: 'editor-jugadores', necesita: 'carrera', pasos: ev(() => go('players'), 600), salir: page => page.evaluate(() => go('dashboard')) },
+  { nombre: 'pack-imagenes', necesita: 'carrera', pasos: ev(() => { go('dashboard'); MCPack.abrir() }, 450), salir: page => page.evaluate(() => MCPack.cerrar()) },
   { nombre: 'tienda-gemas', necesita: 'carrera', pasos: ev(() => { go('dashboard'); MCGemas.abrir('tienda') }, 450), salir: page => page.evaluate(() => MCGemas.cerrar()) }
 ];

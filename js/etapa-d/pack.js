@@ -1,11 +1,8 @@
 /* ===== MODO CARRERA 12.23 · ETAPA D · PACK DE IMÁGENES (opcional, armado por el usuario) =====
-   El pack NO viene con el juego ni está en el repositorio. Es un .zip que arma el usuario:
-     /clubes/<id-club>/1.jpg, 2.jpg ...   imágenes para las noticias de ese club
-     /jugadores/<id-jugador>.png          caras de jugadores
-     /manifest.json                       la lista (ver INFORME_ETAPA_D.md: formato exacto y ejemplo)
+   El pack NO viene con el juego ni está en el repositorio. Es un .zip que arma el usuario: clubes/<id-club>/1.jpg…,
+   jugadores/<id-jugador>.png y manifest.json (formato exacto en INFORME_ETAPA_D.md).
    Los ids salen de la lista que se exporta en Configuración › Pack de imágenes › Exportar lista.
-   Al importar, cada imagen se recorta y se achica en el dispositivo (caras cuadradas de 256 px; noticias de 800 px de
-   ancho; formato webp) y se guarda en IndexedDB. Con "Sincronizar con mi cuenta" también se sube a la cuenta (carpeta
+   Al importar, cada imagen se recorta y se achica a webp en el dispositivo y se guarda en IndexedDB. Con "Sincronizar con mi cuenta" también se sube a la cuenta (carpeta
    privada del usuario en Supabase Storage) y se baja en otro dispositivo.
    Uso: las noticias de un club con imágenes usan una al azar; la cara de un jugador aparece en su ficha, el plantel, el
    mercado, las estadísticas, los jugadores destacados y el resumen del partido (si no hay, el avatar genérico).
@@ -15,7 +12,7 @@
 const LS = window.localStorage, KSYNC = 'mc_pack_sync';
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 const L = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const IC = { atras: L('<path d="M15 5l-7 7 7 7"/>'), sube: L('<path d="M12 16V4M7 9l5-5 5 5M5 20h14"/>'), baja: L('<path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>'), tacho: L('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'), foto: L('<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/>') };
+const IC = { sube: L('<path d="M12 16V4M7 9l5-5 5 5M5 20h14"/>'), baja: L('<path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>'), tacho: L('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'), foto: L('<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/>') };
 const slug = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const fold = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 const badge = (n, z) => { try { return window.clubBadge ? clubBadge(n, z) : '' } catch (e) { return '' } };
@@ -183,19 +180,19 @@ function abrir() {
   const cl = [...CLUB.entries()].sort((a, b) => a[0].localeCompare(b[0])), ju = [...CARA.entries()].sort((a, b) => a[0].localeCompare(b[0]));
   const nomClub = id => { for (const n of clubNombres()) if (idClub(n) === id) return n; return id };
   const nomJug = id => { try { const o = (mcDB().list || []).find(x => (x.id || slug(x.name)) === id); return o ? o.name : id } catch (e) { return id } };
-  const el = document.createElement('div'); el.id = 'mdPack'; el.className = 'ebPan mdPan'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Pack de imágenes');
-  el.innerHTML = `<div class="ebIn"><header class="ebHd"><button class="bk" onclick="MCPack.cerrar()" aria-label="Volver">${IC.atras}</button><h1>Pack de imágenes</h1><span></span></header><div class="ebBody">
-   <p class="mdNota" style="margin-top:14px">Opcional. Un .zip armado por vos con imágenes de clubes (para las noticias) y caras de jugadores. No viene con el juego. Se guarda en este dispositivo.</p>
-   <div class="mdSaldo"><div><b>${cl.length} clubes · ${ju.length} jugadores</b><small>${meta ? esc(meta.nombre) + ' · ' + new Date(meta.fecha).toLocaleDateString('es-AR') : 'Sin pack importado'}</small></div></div>
-   <div class="mdAcc"><button type="button" class="pri" data-pri onclick="MCPack._elegirZip()">${IC.sube}Importar .zip</button><button type="button" class="sec" onclick="MCPack._exportar()">${IC.baja}Exportar lista</button>${cl.length || ju.length ? `<button type="button" class="sec" onclick="MCPack._borrar()">${IC.tacho}Borrar</button>` : ''}</div>
-   <div id="mdPackEstado" class="mdNota" role="status"></div>
-   <div class="mdIt"><div class="t"><b>Sincronizar con mi cuenta</b><small>${enCuenta() ? 'Sube las imágenes a tu cuenta (privadas) para verlas en otro dispositivo.' : 'Iniciá sesión para usarlo.'}</small></div><button type="button" class="sec" ${enCuenta() ? '' : 'disabled'} onclick="MCPack._sync(${sincroniza() ? 0 : 1})">${sincroniza() ? 'Activado' : 'Desactivado'}</button></div>
-   <h2>Clubes con imágenes</h2>${cl.length ? `<div class="mdLst">${cl.map(([id, l]) => `<div class="mdIt"><span class="mdGi">${badge(nomClub(id), 28)}</span><div class="t"><b>${esc(nomClub(id))}</b><small>${esc(id)} · ${l.length} ${l.length === 1 ? 'imagen' : 'imágenes'}</small></div><img class="mdMini" src="${l[0].u}" alt=""></div>`).join('')}</div>` : '<p class="vacio">Ninguno.</p>'}
-   <h2>Jugadores con cara</h2>${ju.length ? `<div class="mdLst">${ju.map(([id, x]) => `<div class="mdIt"><img class="mdCaraMini" src="${x.u}" alt=""><div class="t"><b>${esc(nomJug(id))}</b><small>${esc(id)}${x.propia ? ' · foto propia' : ''}</small></div></div>`).join('')}</div>` : '<p class="vacio">Ninguno.</p>'}
-   <h2>Formato del .zip</h2><pre class="mdPre">clubes/&lt;id-club&gt;/1.jpg, 2.jpg…
+  const el = document.createElement('div'); el.id = 'mdPack'; el.className = 'ebPan mdPan en-capa'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Pack de imágenes');
+  const F = window.FX, fl = (t, s, d, ic) => `<div class="en-opt">${ic || ''}<span class="en-tx"><h5>${t}</h5>${s ? `<p>${s}</p>` : ''}</span>${d || ''}</div>`, lbl = (t, n) => `<div class="en-lbl">${t}${n != null ? `<span>${n}</span>` : ''}</div>`, vac = '<p class="en-p en-vacio">Ninguno.</p>';
+  el.innerHTML = `<div class="ebIn en-r en-sys en-s-pack" data-tema="fijo">${F.cabCapa('vestuario', 'Pack de imágenes', 'Fotos de jugadores e imágenes de clubes.', 'MCPack.cerrar()', F.kpi('CLUBES', cl.length) + F.kpi('JUGADORES', ju.length))}<div class="en-pk"><div class="en-col">
+   <div class="en-p en-lst">${fl(meta ? esc(meta.nombre) + ' · ' + new Date(meta.fecha).toLocaleDateString('es-AR') : 'Sin pack importado', 'Opcional. Un .zip armado por vos con imágenes de clubes (para las noticias) y caras de jugadores. No viene con el juego. Se guarda en este dispositivo.')}
+   <div class="en-opt mdAcc"><button type="button" class="en-btn pri" data-pri onclick="MCPack._elegirZip()">${IC.sube}Importar .zip</button><button type="button" class="en-btn sec" onclick="MCPack._exportar()">${IC.baja}Exportar lista</button>${cl.length || ju.length ? `<button type="button" class="en-btn sec en-r2" onclick="MCPack._borrar()">${IC.tacho}Borrar</button>` : ''}</div>
+   <p id="mdPackEstado" class="en-nota" role="status"></p>
+   ${fl('Sincronizar con mi cuenta', enCuenta() ? 'Sube las imágenes a tu cuenta (privadas) para verlas en otro dispositivo.' : 'Iniciá sesión para usarlo.', `<button type="button" class="en-btn sec" ${enCuenta() ? '' : 'disabled'} onclick="MCPack._sync(${sincroniza() ? 0 : 1})">${sincroniza() ? 'Activado' : 'Desactivado'}</button>`)}</div>
+   ${lbl('Formato del .zip')}<div class="en-p en-lst"><pre class="en-pre">clubes/&lt;id-club&gt;/1.jpg, 2.jpg…
 jugadores/&lt;id-jugador&gt;.png
-manifest.json</pre><p class="mdNota">Los ids están en la lista que se exporta (columna id). Caras: se recortan cuadradas a 256 px; noticias: 800 px de ancho; todo en webp.</p></div></div>`;
-  document.body.appendChild(el); el.scrollTop = y }
+manifest.json</pre><p class="en-nota">Los ids están en la lista que se exporta (columna id). Caras: se recortan cuadradas a 256 px; noticias: 800 px de ancho; todo en webp.</p></div></div>
+   <div class="en-col">${lbl('Clubes con imágenes', cl.length)}${cl.length ? `<div class="en-p en-lst">${cl.map(([id, l]) => fl(esc(nomClub(id)), esc(id) + ' · ' + l.length + (l.length === 1 ? ' imagen' : ' imágenes'), `<img class="mdMini" src="${l[0].u}" alt="">`, `<span class="en-esc">${badge(nomClub(id), 28)}</span>`)).join('')}</div>` : vac}
+   ${lbl('Jugadores con cara', ju.length)}${ju.length ? `<div class="en-p en-lst">${ju.map(([id, x]) => fl(esc(nomJug(id)), esc(id) + (x.propia ? ' · foto propia' : ''), '', `<img class="mdCaraMini" src="${x.u}" alt="">`)).join('')}</div>` : vac}</div></div></div>`;
+  document.body.appendChild(el); el.scrollTop = y; window.MCGemas && MCGemas._css(el) }
 function clubNombres() { const s = new Set(); try { Object.values(CLUBS || {}).forEach(l => (l || []).forEach(n => s.add(n))) } catch (e) { } return s }
 function estado(t) { const e = document.getElementById('mdPackEstado'); if (e) e.textContent = t }
 function aviso(t) { if (window.MCAviso) return MCAviso(t); try { xToast(t) } catch (e) { } }

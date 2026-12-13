@@ -1,2 +1,130 @@
 /* «Estadio de noche» · SISTEMA: cargar partida, ajustes de la partida, copia de seguridad, editor de jugadores, pack de imágenes
    y tienda de gemas. Se arma solo con los componentes de la guía (css/fifa.css). Hoja perezosa: FX.css('sistema'). */
+
+/* ---------- común del área (raíces .en-sys) ---------- */
+/* el CSS viejo por etiqueta (button{}, button:active{scale}, label{letter-spacing}, h5{}) no se cuela en los componentes */
+.en-sys button{-webkit-appearance:none;appearance:none;font-family:'Barlow Semi Condensed';color:inherit;letter-spacing:inherit;min-height:0;min-width:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.en-sys button:active{transform:none}
+.en-sys button:disabled{cursor:default}
+.en-sys .en-btn{justify-content:center;white-space:nowrap;box-shadow:none}
+.en-sys .en-btn:disabled{opacity:.45}
+.en-sys .en-btn.en-r2{color:var(--en-redx);border-color:rgb(229 72 77 / .45);background:rgb(229 72 77 / .08)}
+.en-sys .en-btn svg{width:16px;height:16px}
+.en-sys .en-ancho{width:100%;height:40px}
+/* lista en filas: un panel con filas de opciones (rótulo + ayuda a la izquierda, control o dato a la derecha) */
+.en-sys .en-lst{flex:none}
+.en-sys .en-opt{min-height:56px}
+.en-sys .en-opt h5{font:800 15px/1.15 'Barlow Semi Condensed';color:var(--en-w);text-transform:none;letter-spacing:0;margin:0;overflow-wrap:anywhere}
+.en-sys .en-opt p{display:block;font:500 12.5px/1.3 'Barlow Semi Condensed';color:var(--en-mut);margin:3px 0 0}
+.en-sys .en-opt>svg{width:22px;height:22px;flex:none;color:var(--en-mut);fill:none;stroke:currentColor}
+.en-sys .en-dato{flex:none;min-width:44px;text-align:right;font:800 16px/1 'Barlow Semi Condensed';font-variant-numeric:tabular-nums;color:var(--en-w)}
+.en-sys .en-dato.neg{color:var(--en-mut)}
+.en-sys .en-dato.ok{color:var(--en-okx)}
+.en-sys .en-dato.al{color:var(--en-nar)}
+.en-sys .en-nota{font:500 13px/1.4 'Barlow Semi Condensed';color:var(--en-tx2);margin:0 2px;flex:none}
+.en-sys .en-vacio{padding:16px;font:500 14px/1.4 'Barlow Semi Condensed';color:var(--en-tx2);flex:none}
+.en-sys .en-sh .en-kpi b{font-variant-numeric:tabular-nums}
+/* capas del área (gemas, pack): el CSS de etapa-d (.mdPan h2, .mdPan .pri/.sec, botones de 10 px de radio) no va */
+body.fx>.en-capa .en-sys .en-btn.pri{background:var(--en-y);border-color:var(--en-y);color:#141414}
+body.fx>.en-capa .en-sys .en-btn.sec{background:rgb(var(--en-v) / .08);border:1px solid rgb(var(--en-v) / .22);color:var(--en-w)}
+body.fx>.en-capa .en-sys{padding-bottom:8px}
+/* css/en/plantel.css:10 (tramo portado) le pone a toda .en-subs el relleno de la fila de la maqueta de plantel: acá va alineada al borde */
+.en-sys .en-subs{padding:0;margin:0}
+.en-sys .en-lbl span{color:var(--en-mut);font-variant-numeric:tabular-nums}
+.en-sys .en-col{gap:var(--en-gap)}
+/* ---------- pack de imágenes (js/etapa-d/pack.js): dos columnas en horizontal, una en el celular ---------- */
+.en-s-pack .en-pk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--en-gap);align-items:start}
+.en-s-pack .mdAcc{flex-wrap:wrap;gap:8px;margin:0}
+.en-s-pack .mdAcc .en-btn{height:38px}
+.en-s-pack #mdPackEstado{padding:0 16px 12px}
+.en-s-pack #mdPackEstado:empty{display:none}
+.en-s-pack .en-pre{margin:0;padding:12px 16px 4px;font:13px/1.5 ui-monospace,monospace;color:var(--en-tx2);white-space:pre-wrap;overflow-wrap:anywhere;background:none;border:0}
+.en-s-pack .en-pre+.en-nota{padding:4px 16px 14px;margin:0}
+.en-s-pack .mdMini{width:64px;height:40px;object-fit:cover;border-radius:2px;flex:none}
+.en-s-pack .mdCaraMini{width:40px;height:40px;object-fit:cover;border-radius:2px;flex:none;background:var(--en-pan2)}
+.en-s-pack .en-esc{display:grid;place-items:center;width:28px;flex:none}
+@media(max-width:600px){.en-s-pack .en-pk{grid-template-columns:minmax(0,1fr)}}
+/* ---------- páginas del área (#saves, #more, #backup, #players): la raíz .en-sys reemplaza el dibujo viejo, que queda vivo y oculto ---------- */
+body.fx .page.en-sysp>:not(.en-sys){display:none!important}
+body.fx .page.en-sysp{padding:0!important;max-width:none!important}
+.en-sys .en-sh .en-rt .en-btn{height:38px}
+.en-sys .en-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.en-sys .en-acts>span{flex:1}
+.en-sys .en-lk{height:auto;padding:0;border:0;background:none;color:var(--en-yx);font-size:12px}
+.en-sys .en-ic{width:34px;height:34px;padding:0;flex:none}
+.en-sys .en-opt.en-al p{color:var(--en-nar)}
+.en-sys .en-g2c{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;flex:none}
+/* cargar partida: una carta por partida (2 columnas en horizontal) */
+.en-s-cargar .en-svs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--en-gap)}
+.en-s-cargar .en-sv{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.en-s-cargar .en-sv.en-on{outline:1px solid rgb(242 194 48 / .55);outline-offset:-1px}
+.en-s-cargar .en-svh{display:flex;align-items:center;gap:12px}
+.en-s-cargar .en-svh .en-tx{flex:1;min-width:0}
+.en-s-cargar .en-svh h5{font:800 18px/1.15 'Barlow Semi Condensed';color:var(--en-w);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.en-s-cargar .en-svh .en-tag{margin:0;font-style:normal}
+.en-s-cargar .en-svh p{font:600 13px/1.3 'Barlow Semi Condensed';color:var(--en-mut);margin-top:3px}
+.en-s-cargar .en-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.en-s-cargar .en-kpi{min-width:0}
+.en-s-cargar .en-acts .en-btn{flex:1;height:40px}
+/* ajustes: categorías como sub-pestañas; cada sección un panel de filas de opciones; los botones abajo */
+.en-s-ajustes .en-ajg{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--en-gap);align-items:start}
+.en-s-ajustes .en-ajg.en-2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.en-s-ajustes .en-opt{min-height:52px}
+.en-s-ajustes .en-tg{border:0;padding:0}
+.en-s-ajustes .en-stp button{width:34px;height:32px;padding:0;border:0;background:none;font:800 18px/32px 'Barlow Semi Condensed';color:var(--en-tx2)}
+.en-s-ajustes .en-stp b{min-width:150px;font-size:14px;white-space:nowrap}
+.en-s-ajustes .en-sg{flex:none}
+.en-s-ajustes .en-sg>button{padding:7px 12px;border:0;border-radius:2px;background:none;font:700 13px/1 'Barlow Semi Condensed';color:var(--en-tx2);white-space:nowrap}
+.en-s-ajustes .en-sg>button.en-on{background:var(--en-y);color:#141414}
+.en-s-ajustes .en-in{width:220px;max-width:50%;height:36px;padding:0 12px;background:rgb(var(--en-v) / .05);border:1px solid rgb(var(--en-v) / .16);border-radius:var(--en-r);color:var(--en-w);font:600 14px/1 'Barlow Semi Condensed';box-shadow:none}
+.en-s-ajustes .en-in:focus{outline:1px solid var(--en-y);outline-offset:-1px}
+.en-s-ajustes .en-opt .en-btn{height:34px}
+.en-s-ajustes .en-ajb{margin-top:auto;padding:4px 0 12px}
+.en-s-ajustes .en-ajb .en-btn{height:40px;min-width:130px}
+/* copia de seguridad */
+.en-s-copia .en-opt .en-btn{height:32px;font-size:12px;padding:0 12px}
+.en-s-copia .en-dato{font-size:15px}
+.en-s-copia .en-opt:has(.en-btn) .en-dato{min-width:0}
+.en-s-copia .en-vacio b{color:var(--en-w)}
+/* editor de jugadores: #mcPlayersBody (renderPlayersAdmin) con los componentes: campos, nota, lista en filas */
+.en-s-jugadores #mcPlayersBody{display:flex;flex-direction:column;gap:var(--en-gap)}
+.en-s-jugadores #mcPlayersBody>p:first-child,.en-s-jugadores #mcPlayersBody>.btn{display:none!important}
+.en-s-jugadores #mcPlBar{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.2fr);gap:var(--en-gap);margin:0;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+.en-s-jugadores #mcPlBar .grid2{display:contents}
+.en-s-jugadores #mcPlBar :is(input,select){width:100%;height:38px;margin:0!important;padding:0 12px;background-color:var(--en-pan)!important;border:1px solid rgb(var(--en-v) / .14)!important;border-radius:var(--en-r)!important;color:var(--en-tx2)!important;font:600 14px/1 'Barlow Semi Condensed'!important;box-shadow:none!important}
+.en-s-jugadores #mcPlayersBody>p.tiny{margin:0;font:500 13px/1.4 'Barlow Semi Condensed';color:var(--en-tx2)}
+.en-s-jugadores #mcPlList{background:var(--en-pan);border-top:1px solid rgb(var(--en-v) / .09);border-radius:var(--en-r);box-shadow:var(--en-sombra);overflow:hidden}
+.en-s-jugadores #mcPlList .mk-count{padding:10px 14px 8px;margin:0;font:700 10px/1 'Barlow Semi Condensed';letter-spacing:.1em;text-transform:uppercase;color:var(--en-mut);background:none;border:0}
+.en-s-jugadores .x-pc{display:grid!important;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:58px;margin:0!important;padding:8px 14px!important;background:none!important;border:0!important;border-top:1px solid rgb(var(--en-v) / .06)!important;border-radius:0!important;box-shadow:none!important}
+.en-s-jugadores .x-pc .ph{width:40px!important;height:40px!important;border:0!important;border-radius:2px!important;background:#0b0f0e!important;overflow:hidden}
+.en-s-jugadores .x-pc .ph img{width:100%;height:100%;object-fit:cover;object-position:center 8%;display:block}
+.en-s-jugadores .x-pc b{font:800 15px/1.15 'Barlow Semi Condensed'!important;color:var(--en-w)}
+.en-s-jugadores .x-pc .tag{margin-left:6px;padding:0;border:0;background:none;font:800 10px/1 'Barlow Semi Condensed';letter-spacing:.1em}
+.en-s-jugadores .x-pc .mt{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;font:600 12px/1.3 'Barlow Semi Condensed'!important;color:var(--en-mut)!important}
+.en-s-jugadores .x-pc .pp{padding:0!important;background:none!important;border:0!important;color:var(--en-yx)!important;font:800 12px/1.3 'Barlow Semi Condensed'!important;margin-right:2px}
+.en-s-jugadores .x-pc .rt{display:flex!important;flex-direction:row!important;align-items:center;gap:8px}
+.en-s-jugadores .x-pc .st{min-width:36px!important;padding:5px 0!important;border:1px solid var(--en-ok)!important;border-radius:2px!important;background:none!important;box-shadow:none!important;color:var(--en-w)!important;font:800 15px/1 'Barlow Semi Condensed'!important;text-align:center}
+.en-s-jugadores .x-pc .nb{height:30px;min-width:0!important;margin:0!important;padding:0 12px!important;border-radius:var(--en-r)!important;font:800 12px/1 'Barlow Semi Condensed'!important;letter-spacing:.05em;text-transform:uppercase;background:rgb(var(--en-v) / .08)!important;border:1px solid rgb(var(--en-v) / .22)!important;color:var(--en-w)!important;box-shadow:none!important}
+.en-s-jugadores .x-pc .nb+.nb{color:var(--en-redx)!important;border-color:rgb(229 72 77 / .45)!important;background:rgb(229 72 77 / .08)!important}
+.en-s-jugadores #mcPlList>.btn,.en-s-jugadores #mcPlList>.x-emp{display:flex;align-items:center;justify-content:center;width:calc(100% - 28px);height:38px;margin:8px 14px 12px!important;border-radius:var(--en-r)!important;background:rgb(var(--en-v) / .08)!important;border:1px solid rgb(var(--en-v) / .22)!important;color:var(--en-w)!important;font:800 13px/1 'Barlow Semi Condensed'!important;box-shadow:none!important}
+.en-s-jugadores #mcPlList>.x-emp{height:auto;padding:16px;background:none!important;border:0!important;color:var(--en-tx2)!important;font-weight:500!important}
+/* ---------- celular parado: una columna; nada se achica, la pantalla se desliza ---------- */
+@media(max-width:600px){
+ .en-sys .en-g2c,.en-s-cargar .en-svs,.en-s-ajustes .en-ajg.en-2{grid-template-columns:minmax(0,1fr)}
+ .en-sys .en-opt{flex-wrap:wrap;row-gap:8px}
+ .en-sys .en-opt .en-tx{flex:1 1 110px}
+ .en-sys .en-opt>:not(.en-tx){margin-left:auto}
+ .en-s-ajustes .en-stp b{min-width:120px}
+ .en-s-ajustes .en-in{max-width:none;width:100%;height:40px;font-size:16px}
+ .en-s-ajustes .en-opt:has(.en-in) .en-tx{flex-basis:100%}
+ .en-s-ajustes .en-ajb .en-btn{flex:1;min-width:0}
+ .en-s-ajustes .en-ajb>span{display:none}
+ .en-s-ajustes .en-ajb .en-r2{flex-basis:100%}
+ .en-s-cargar .en-kpi{padding:8px 10px}
+ .en-s-cargar .en-kpi b{font-size:19px}
+ .en-s-jugadores #mcPlBar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .en-s-jugadores #mcPlBar>input{grid-column:1/-1;font-size:16px!important}
+ .en-s-jugadores .x-pc{grid-template-columns:40px minmax(0,1fr);row-gap:8px;padding:10px 12px!important}
+ .en-s-jugadores .x-pc .rt{grid-column:2}
+ .en-s-copia .en-sh .en-rt .en-btn{flex:1}
+}

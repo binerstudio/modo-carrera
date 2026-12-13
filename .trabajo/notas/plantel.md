@@ -165,3 +165,71 @@
   capturas sacadas (cap/plantel-768.png, cap/plantel-880.png) que NO miré en detalle.
 - Modo claro: legible y sin nada roto, pero la franja del tirador de la hoja queda clara sobre la cabecera oscura (no lo ajusté).
 - Apellidos de 13 letras o más siguen cortados con «…» en la carta.
+
+# FASE 3 · RESTO (plantel lista, estadísticas, ficha, entrenamiento, academia)
+## Avance
+- [x] Leído: resto.md, resto-plantel.md, BRIEF, GUIA, MOVIMIENTO, cabecera fifa.js.
+- [x] Línea de base arnés (h,v): plantel-lista [h] panelesRectos (#m12Q div.kv 6.7px); academia [v] barraDeAbajo, [h] pestanasArriba; ficha y entrenamiento sin fallas.
+- Estadísticas del plantel: SUB.squad 'stats' → `MC12.lg('scorers')` (fifa.js:193) = la vista de goleadores de #league, que es del agente de TEMPORADA (`resto-estadisticas`, encargos/resto-temporada.md:6). No la toco.
+- Paso LISTA (borrador hecho): plantel.js `lista()` pinta `#enPlL.en-r.en-main.en-s-lista` (hijo de #squad) cuando `MC12.sqMode()==='list'`; `#squad.en-ls` oculta `#m12Q` (vivo). CSS en plantel.css, sección «RESTO DEL ÁREA» al final. Falta: arnés, tamaños, claro, clics.
+  Controles de la lista 12.x (mc12-diseno.js:1001-1027): fila → openPlayer(i) [se conserva]; suplente/reserva → mcPlayerMenu(i) [se conserva, panel lateral, solo h];
+  .hdr: ‹ go('dashboard') [= Volver de la barra de ayuda], «Temporada 2026-27» MCTemporadas.abrir() [= enlace «Temporadas» de la pantalla Temporada];
+  .bt: Equipo titular / Plantel completo [= sub-pestañas], Formaciones / Instrucciones go('tactics') [= sub-pestaña Tácticas], Alinear mejor once [= equipo titular],
+  Reserva y juveniles MCCantera.abrir() [se conserva como enlace en la cabecera de Suplentes; también está en el menú del escudo del club].
+- Paso FICHA (borrador hecho): enfoque A. plantel.js `fichaPag()` (lo llama area() desde FX.revisar) marca `#playerProfile .ebFi` con `en-s-ficha` + data-tema, mete la foto (FX.cara del pack o FX.foto('jugador-busto')) en `.fh` y le pone `en-dia` a `.fg`. CSS en plantel.css. Pestañas `.ftabs` = sub-pestañas; envoltura de MC12.fiTab → la elegida queda a la vista (70 px). Radar `.m12-radar` oculto (mismo dato que las barras). `.fh>.m12-av` oculto (vivo).
+  Controles: 5 pestañas (MC12.fiTab), «Cambiar foto» / «Quitar foto» (.mdFoto, pack.js), Acciones: Marcar fijo (mcToggleFijo), Poner transferible (listPlayerSale), Renovar contrato (renewPlayer), Entrenamiento (MCEntreno.abrir), Volver al plantel (go('squad')).
+- Paso ENTRENAMIENTO (borrador hecho): enfoque A. plantel.js `entreno()`: `#mcEnt.en-s-entreno` + data-tema; `.ea-top` += `en-p en-sh en-noche` + FX.foto('academia'); `.ea-list` += en-p; avatar 12.x de cada `.ea-pl` → `<span class="en-th">FX.figura</span>`. `.hdr` oculto.
+  Controles (etapa-a.js:430-470): Entrenar / Recuperar (MCEntreno._tab), por fila Entrenar (_ent) / Recuperar (_rec) / ★ Especial (_esp → ventana con VER VIDEO / USAR GEMAS / CANCELAR).
+- Paso ACADEMIA (borrador hecho, piloto en-capa): cantera.js 17623 → 17612 B (sin el svg `L`/`IC.atras`; FX perezoso `X=()=>window.FX`, cantera.js carga ANTES que fifa.js). `ebPan en-capa`, `.ebIn.en-s-academia[data-tema=fijo]` > FX.cabCapa('academia','Reserva y juveniles','Cantera nivel N','MCCantera.cerrar()', 3×FX.kpi) + `.en-subs[role=tablist]` + paneles `.en-p` con `.en-lh/.en-lr`.
+  Problemas del patrón: (1) en vertical con datos en `.en-rt` la cabecera crece y `.bk` (centrado al 50 %) cae sobre los datos → en mi hoja `.bk{top:12px}` y `.en-rt{margin-left:-42px}`; (2) `.en-subs{padding:8px 12px 10px}` del tramo PORTADO de plantel.css se cuela en toda fila `.en-subs` de capa → `.en-subs:not(.en-p){padding:0}` en mi hoja; (3) cantera.js se carga antes que fifa.js: FX hay que pedirlo al dibujar.
+- Arnés resto (plantel-lista, ficha-jugador, entrenamiento, academia) h,v: NOCHE · OK (academia ya no falla barras: patrón en-capa).
+- Tamaños 664 / 550 / acostado y claro h,v: capturas en tmp-plantel/t/ (script tmp-plantel/tam.mjs), miradas. Ajustes: ficha .fh += en-noche (en claro la cabecera con foto queda de noche); «Volver al plantel» medía 180 px de alto (flex-basis en columna) → corregido.
+- Ficha de jugador de otro club (#sheet .mc4-modal, mcFichaJugador): re-estilada en plantel.css (posición texto amarillo, media en recuadro, barras finas, sin radar). Ficha del club (mcFichaClubHTML) se ve dentro de Mundo → Clubes, que ya re-estiló TEMPORADA: no la toqué.
+- Paso CLICS hecho (tmp-plantel/clics.mjs, 1280x720 y 390x844, todo OK, 0 errores de JS): lista (sub-pestaña, fila → ficha, suplente → mcPlayerMenu, «Reserva y juveniles» → capa, volver a Equipo titular) · ficha (5 pestañas visibles de a una, foto + rombo, Cambiar foto clickeable, transferible, fijo, renovar, entrenamiento, volver) · entrenamiento (sub-pestaña, Entrenar 3/3→2/3, Especial → ventana VER VIDEO, Recuperar pestaña y fila 3/3→2/3) · academia (4 pestañas, juvenil → reserva, ceder → clubes, cancelar, ceder de verdad, primera ↔ reserva, barras del armazón a la vista, volver por barra de ayuda / flecha del celular, pestaña PLANTEL cierra y navega).
+- Pruebas de comportamiento (registros en tmp-plantel/pruebas/): ficha.mjs 400 → OK (14 s) · rotacion.mjs → OK (1 min 28 s) · etapa-c.mjs → 2 fallas AJENAS (01-calendario-marcado: rayas amarillas SPAN.cbx, 1280 oscuro y claro; calendario = TEMPORADA); las capturas 12-15 (juveniles, reserva, ceder, plantel) sin fallas (3 min 54 s) · etapa-b.mjs → (ver abajo).
+- Arnés objetivo plantel + tácticas (h, v, 664, 550, acostado): NOCHE · OK. Actualicé tests/noche/plantel.mjs (es la ficha de mi área): la vista lista ahora tiene que mostrar #enPlL (no #m12Q). Pedido del orquestador: sumé comprobación geométrica de la tira de suplentes (rótulo arriba de las cartas; primera carta pegada al borde izquierdo interior ≤ padding + 2).
+- Saqué de mi hoja dos reglas muertas del #m12Q (grilla de la lista 12.x y barra lima `.ft em.md`).
+
+## FASE 3 · Contenedores del DOM heredado SIEMPRE ocultos
+- `#m12Q` (lista y equipo titular): oculto en las dos vistas (`#squad.en-ls` / `#squad.en-xi`). Vivo: de él se leen elegido, suplentes/reservas, formaciones.
+- `#playerProfile .ebFi .fh>.m12-av` (avatar 12.x), `.m12-radar` (ficha propia y ventana de otro club), `.fg small`.
+- `#mcEnt .hdr`; en cada `.ea-pl` el avatar 12.x se reemplaza por `.en-th` (no queda).
+
+## FASE 3 · PODA (hojas compartidas; lo hace el orquestador)
+- css/mc12-diseno.css: todas las reglas que solo apuntan a `#m12Q …` (149 líneas con #m12Q; las compartidas `#m12Q,#m12T` también están muertas porque #m12T queda oculto por tácticas): la lista y el equipo titular 12.x nunca se ven. OJO: `body.m12-on #squad>*:not(#m12Q)` (:1460) oculta lo ajeno de #squad: revisar que no oculte #enPl/#enPlL (hoy se ven porque la base deja ver las raíces en-r).
+- css/fifa.css:648 `#m12Q .tt`, `#m12Q .tabs1`, `#mcEnt .tt`: #m12Q ya está oculto entero; `#mcEnt .tt` sigue sirviendo solo si .tt existe (no: el entrenamiento usa .hdr + M.TOP → .tt dentro de hdr(); se oculta con .hdr en mi hoja) → muerta.
+- css/etapa-b.css:247-266 (`.ea-top … .ea-pl.foco`, re-tema 12.x del entrenamiento con !important): pisado entero por plantel.css.
+- css/etapa-a.css:37-71 (pantalla de entrenamiento `.ea-top`…`.ea-b:disabled` + @media 520): pisado por plantel.css (mi hoja ya trae display/alto de lo que hace falta). NO podar 1-33 (ventana de cambios del partido) ni 73+ (video).
+- css/etapa-b.css:57-70 y 72-91 (`.ebFi` ficha 12.21): pisado por `.en-s-ficha`. CONSERVAR :71 `.ebFi .fp{display:none}.ebFi .fp.on{display:block}` (las pestañas dependen de eso).
+- css/etapa-c.css:92-95 (`.ecJ2`, `.ecJ2.cab`, `.ecJ2 .pt/.acs`, @media): solo los usaba cantera.js → muertos. `.ecKpi/.ecTabs/.ecJug/.ecBox/.ecNota/.ecLst/.ecIt/.ecBtn` siguen en uso (internacional.js, competiciones.js, federacion.js): no podar todavía.
+- js/plantel/ficha.js css() (estilo `#mc4css`): `.mc4-st`, `.mc4-est`, `.mc4-nota`, `.mc4-fijo` en colores 12.x quedan pisados en la ficha propia y en la ventana; siguen sirviendo en la ficha del club (Mundo). Sin podar.
+- etapa-b.mjs 1.ª corrida: fallaba la auditoría en 10-ficha-atributos (barras `.m12-bar i.a` naranja = «dorado» + «raya»). Arreglado: nivel medio en lima #b9cf45 (como la barra de las cartas). Reintento en curso.
+
+## FASE 3 · Bloques que quedaron afuera
+- Ninguno nuevo: las 4 pantallas muestran solo datos que ya mostraba la 12.x/13.0. (Lista: la columna POT no se agregó porque la lista vieja no la tenía; el dato existe.)
+
+## FASE 3 · Pedidos a la base
+- Patrón en-capa (academia, piloto): en vertical, si la cabecera FX.cabCapa lleva datos en `.en-rt`, crece y la flecha `.bk` (top:calc(50% - 16px)) cae sobre los datos → fijarla arriba (top:12–14px) y dejar que `.en-rt` use todo el ancho (hoy padding-left 56px). Lo resolví en mi hoja con `.en-s-academia`.
+- cantera.js (y otras capas de etapa-c) se cargan ANTES que js/fifa/fifa.js: FX hay que pedirlo al dibujar (`window.FX`), no al cargar.
+- css/en/plantel.css tramo PORTADO trae `.en-subs{padding:8px 12px 10px}` sin prefijo (la tira de suplentes de la maqueta): pisa toda fila `.en-subs` de capa. Lo neutralicé con `.en-subs:not(.en-p){padding:0}` (después de PORTADO:FIN); conviene renombrar la tira en la maqueta portada.
+- `.en-kpi small` no lleva mayúsculas en la base (en fichajes vienen escritas así): lo puse en mi hoja para la academia; quizás va en la base.
+- FX.cara/figura no usan las fotos de assets/jugadores (las del av() 12.x): la lista y el entrenamiento pasan a mostrar el busto si no hay pack (antes mostraban la foto real del archivo). Si se quiere conservar, es un cambio de FX.figura.
+
+## FASE 3 · Decisiones
+- Lista: tabla de la guía (foto, jugador + zona/lesión, POS en amarillo, edad, físico % en verde/naranja/rojo como texto, GRL en .en-ovb, valor). Panel lateral solo en horizontal: club + GRL del equipo + valor / edad promedio / salarios; Suplentes y Reservas (fila → mcPlayerMenu). En vertical el panel del club va arriba (3 datos en fila) y Suplentes no va (los mismos jugadores están en la lista con su zona; cambiarlos se hace desde Equipo titular).
+- Lista: de la barra .bt 12.x solo queda «Reserva y juveniles» (enlace en la cabecera de Suplentes); Formaciones / Instrucciones / Alinear / Equipo titular / Plantel completo ya están en las sub-pestañas y en Equipo titular. La cabecera .hdr 12.x (‹, «Temporada 2026-27») no va: Volver de la barra de ayuda y el enlace Temporadas de la pantalla Temporada.
+- Ficha: enfoque A (las pruebas exigen .ebFi .fp visibles y .mdFoto button clickeable). Sin radar (mismo dato que las barras). Barras: verde / lima / rojo.
+- Entrenamiento: enfoque A (etapa-a.js no es mío); cabecera = .ea-top re-estilada + FX.foto('academia'); Entrenar/Recuperar = sub-pestañas.
+- Academia: «Ceder» abre la lista de clubes dentro del mismo panel; la pestaña activa sigue marcada (como la 12.x).
+
+## FASE 3 · Pendientes
+- Ficha del club (mcFichaClubHTML, js/plantel/ficha.js) se ve en Mundo → Clubes (área TEMPORADA, ya re-estilada allá): no la toqué.
+- css/en/plantel.css creció ~28 KB (perezosa, no cuenta en el arranque).
+
+## FASE 3 · Cierre
+- en-subs: reglas PORTADO (css/en/plantel.css 10-14, 22-24) acotadas a `.en-p.en-subs`; parche `.en-subs:not(.en-p){padding:0}` borrado.
+- tests/noche/plantel.mjs: chequeo geométrico de la tira de suplentes (h y v) agregado.
+- Arnés --solo=plantel,alineaciones,tacticas --tam=h,v --sin-resto → NOCHE · OK; comparar-plantel-h/v.jpg revisado: SUPLENTES arriba, cartas a la izquierda, tamaño correcto.
+- Arnés resto (lista, ficha, entrenamiento, academia) h,v → NOCHE · OK.
+- etapa-b run2: auditorías OK; 1 error JS transitorio ajeno («Unexpected token '}'» 1280/oscuro).
+- Tamaños finales: plantel.js 27204, plantel.css 45096, cantera.js 17612, ficha.js 20806.

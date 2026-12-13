@@ -85,15 +85,43 @@ function ficha(c, i, lab, er) {
 
 const pinta = (el, html) => { if (el && el.__h !== html) { el.__h = html; el.innerHTML = html; return true } return false };
 function cerrarFicha() { document.body.classList.remove('fx-hoja') }
+const nivelF = f => f < 60 ? 'rd' : f < 80 ? 'o' : 'g';
+const plata = v => seguro(() => mcMoney(v), '$' + v + 'M');
+
+/* ===== PLANTEL · LISTA (vista «Plantel»: MC12.sqView('list')) =====
+   #enPlL (hijo directo de #squad): tabla del plantel (foto, jugador, posición, edad, estado físico, media, valor; la fila abre la ficha:
+   openPlayer) y al costado el club (GRL del equipo, valor, edad promedio, salarios) con suplentes y reservas (mcPlayerMenu), como la 12.x.
+   El #m12Q de la 12.x queda vivo y oculto. */
+function lista(sec, c, Q) {
+  let L = $('enPlL'); const on = !!(c && Q && seguro(() => MC12.sqMode(), 'xi') === 'list');
+  if (sec.classList.contains('en-ls') !== on) sec.classList.toggle('en-ls', on);
+  if (!on) { if (L && !L.hidden) L.hidden = true; return }
+  if (!L) { L = document.createElement('div'); L.id = 'enPlL'; L.className = 'en-r en-main en-s-lista'; L.setAttribute('data-tema', 'fijo'); sec.insertBefore(L, Q.nextSibling) }
+  if (L.hidden) L.hidden = false;
+  const P = c.players || [], I = F().I, zona = i => seguro(() => zoneOf(i), i < 11 ? 'xi' : 'bench'), zn = i => seguro(() => MC_ZN[zona(i)], '') || '';
+  const suma = k => P.reduce((a, p) => a + (+p[k] || 0), 0), edad = (suma('age') / Math.max(1, P.length)).toFixed(1).replace('.', ',');
+  const fila = (p, i) => { const f = Math.round(+p.fitness || 0), baja = (p.injury ? ' · lesionado' : '') + (p.suspended ? ' · suspendido' : '');
+    return `<button type="button" class="en-lr" onclick="openPlayer(${i})"><span class="en-th">${F().figura(p.name, c.club)}</span><span class="en-nm">${esc(m12('nm', p.name, p.name))}<small><b class="en-sv">${esc(p.pos)} · ${esc(p.age)} años · ${f}% · </b>${esc(zn(i))}${baja}</small></span>`
+      + `<span class="en-pos">${esc(p.pos)}</span><span class="en-ed">${esc(p.age)}</span><span class="en-fis en-${nivelF(f)}">${f}%</span><span class="en-ovb">${esc(p.rating)}</span><span class="en-val">${esc(plata(p.value))}</span></button>` };
+  const chica = i => `<button type="button" class="en-lr" onclick="mcPlayerMenu(${i})"><span class="en-th">${F().figura(P[i].name, c.club)}</span><span class="en-nm">${esc(m12('sur', P[i].name, P[i].name))}</span><span class="en-pos">${esc(P[i].pos)}</span><span class="en-ovb">${esc(P[i].rating)}</span></button>`;
+  const ban = P.map((p, i) => i).filter(i => zona(i) === 'bench'), res = P.map((p, i) => i).filter(i => zona(i) !== 'bench' && zona(i) !== 'xi');
+  pinta(L, `<div class="en-lsg"><div class="en-p en-lsm"><div class="en-hd">Plantel completo<small>${P.length} jugadores</small></div>
+ <div class="en-lh"><span></span><span>Jugador</span><span>Pos.</span><span>Edad</span><span>Físico</span><span>GRL</span><span class="en-der">Valor</span></div>${P.map(fila).join('')}</div>
+ <div class="en-lss"><div class="en-p en-lst"><div class="en-lc">${F().badge(c.club, 44)}<b>${esc(c.club)}</b><div class="en-grl">GRL DEL EQUIPO <b>${esc(seguro(() => avgRating(), 0))}</b></div></div>
+  <div class="en-kv"><div>Valor del plantel<b>${esc(plata(+suma('value').toFixed(2)))}</b></div><div>Edad promedio<b>${edad} años</b></div><div>Salarios<b>${esc(plata(+suma('wage').toFixed(2)))}</b></div></div></div>
+  <div class="en-p en-lsb"><div class="en-hd">Suplentes${window.MCCantera ? `<button type="button" class="en-lk" onclick="MCCantera.abrir()">Reserva y juveniles${I('der')}</button>` : ''}</div>${ban.map(chica).join('') || '<p class="en-vac">Sin suplentes.</p>'}
+  ${res.length ? `<div class="en-kick">Reservas (${res.length})</div>${res.map(chica).join('')}` : ''}</div></div></div>`);
+}
 
 function plantel() {
   const sec = $('squad'), c = CAR(); if (!sec || !c || !sec.classList.contains('active')) return;
   const Q = $('m12Q'); let R = $('enPl');
   const ob = Q && seguro(() => MC12.sqMode(), 'xi') !== 'list' && Q.querySelector('.pnq.sel .ob'), m = ob && /\((\d+)\)/.exec(ob.getAttribute('onclick') || '');
   const P = c.players || [], sel = m ? +m[1] : -1;
-  if (!m || !P[sel]) {   /* vista «Plantel» (lista) o sin equipo titular dibujado: se ve el #m12Q de siempre */
-    if (R && !R.hidden) R.hidden = true; if (sec.classList.contains('en-xi')) sec.classList.remove('en-xi'); cerrarFicha(); return;
+  if (!m || !P[sel]) {   /* vista «Plantel» (lista) o sin equipo titular dibujado */
+    if (R && !R.hidden) R.hidden = true; if (sec.classList.contains('en-xi')) sec.classList.remove('en-xi'); cerrarFicha(); lista(sec, c, Q); return;
   }
+  lista(sec);
   if (!R) {
     R = document.createElement('div'); R.id = 'enPl'; R.className = 'en-r en-main en-s-plantel'; R.setAttribute('data-tema', 'fijo');
     R.innerHTML = `<div class="en-pl"><div class="en-plL"><div class="en-p en-pbar"></div>
@@ -169,9 +197,36 @@ if (window.MC12 && MC12.q2Sel && !MC12.q2Sel.__fx) { const o = MC12.q2Sel; MC12.
 /* la cancha cambia de proporción entre parado y acostado / compu: al cruzar el corte se recolocan las cartas */
 try { window.matchMedia('(max-width:600px)').addEventListener('change', () => { cerrarFicha(); try { plantel() } catch (e) { } }) } catch (e) { }
 
+/* ===== FICHA DEL JUGADOR (página #player: la arma MC12.openPlayer12 en #playerProfile .ebFi; js/plantel/ficha.js le suma atributos,
+   PlayStyles y «Marcar fijo»; js/etapa-d/pack.js, «Cambiar foto»). Se re-estila el DOM de siempre (las pruebas lo leen y lo tocan) con
+   la cabecera de la ficha del plantel: foto del pack o busto fundida a la derecha y la media en el rombo. Las pestañas son sub-pestañas. */
+function fichaPag() {
+  const sec = $('player'), c = CAR(); if (!sec || !c || !sec.classList.contains('active')) return;
+  const E = sec.querySelector('#playerProfile .ebFi'), fh = E && E.querySelector('.fh'); if (!fh || fh.querySelector('.en-ph')) return;
+  E.classList.add('en-s-ficha'); E.setAttribute('data-tema', 'fijo'); fh.classList.add('en-noche');
+  const h = fh.querySelector('h1'), n = h ? h.textContent.trim() : '', p = (c.players || []).find(x => m12('nm', x.name, x.name) === n || x.name === n), u = p && F().cara(p.name);
+  fh.insertAdjacentHTML('afterbegin', u ? `<div class="en-ph en-cara"><img src="${esc(u)}" alt=""></div>` : F().foto('jugador-busto'));
+  const g = fh.querySelector('.fg'); if (g) g.classList.add('en-dia');
+  fiActiva(E);
+}
+/* pestañas: si la fila desborda (celular), la elegida queda a la vista (a 70 px del borde, como #enSub) */
+const fiActiva = E => { const t = E && E.querySelector('.ftabs'), b = t && t.querySelector('button.on'); if (b && t.scrollWidth > t.clientWidth) t.scrollLeft = Math.max(0, b.offsetLeft - t.offsetLeft - 70) };
+if (window.MC12 && MC12.fiTab && !MC12.fiTab.__fx) { const o = MC12.fiTab; MC12.fiTab = function () { const r = o.apply(this, arguments); try { fiActiva(document.querySelector('#playerProfile .ebFi')) } catch (e) { } return r }; MC12.fiTab.__fx = 1 }
+
+/* ===== ENTRENAMIENTO (#training > #mcEnt: lo arma js/carrera/etapa-a.js y lo rehace entero en cada acción). Se re-estila el DOM de
+   siempre (las pruebas leen #eaCntEnt, #eaCntRec y .ea-tabs): la cabecera .ea-top pasa a ser la cabecera de sección con la foto
+   `academia` y los contadores como datos; la lista, filas con la foto del pack o el busto. Los botones son los mismos. */
+function entreno() {
+  const sec = $('training'), c = CAR(); if (!sec || !c || !sec.classList.contains('active')) return;
+  const B = $('mcEnt'), top = B && B.querySelector('.ea-top'); if (!top) return;
+  if (!B.classList.contains('en-s-entreno')) { B.classList.add('en-s-entreno'); B.setAttribute('data-tema', 'fijo') }
+  if (!top.querySelector('.en-ph')) { top.classList.add('en-p', 'en-sh', 'en-noche'); top.insertAdjacentHTML('afterbegin', F().foto('academia')); const l = B.querySelector('.ea-list'); if (l) l.classList.add('en-p') }
+  B.querySelectorAll('.ea-pl').forEach(r => { const a = r.firstElementChild; if (!a || a.classList.contains('en-th') || a.classList.contains('ea-pi')) return; const p = (c.players || []).find(x => 'eaP' + x.id === r.id); if (p) a.outerHTML = `<span class="en-th">${F().figura(p.name, c.club)}</span>` });
+}
+
 const FXP = window.FXP = window.FXP || {};
-/* FX.revisar() llama solo a FXP.plantel: de acá salen las dos pantallas del área */
-const area = () => { plantel(); try { tacticas() } catch (e) { console.warn('FX tacticas', e) } };
+/* FX.revisar() llama solo a FXP.plantel: de acá salen las pantallas del área */
+const area = () => { plantel(); try { tacticas() } catch (e) { console.warn('FX tacticas', e) } try { fichaPag() } catch (e) { console.warn('FX ficha', e) } try { entreno() } catch (e) { console.warn('FX entreno', e) } };
 FXP.plantel = area; FXP.tacticas = tacticas; FXP.cerrarFicha = cerrarFicha;
 try { area() } catch (e) { }
 })();

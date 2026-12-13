@@ -18,7 +18,7 @@ PANTALLAS
    (hoy translúcida encima de la central) → `en-capa`, cabecera `gemas`.
 7. Inicio sin partida (`resto-inicio-sin-partida`): solo verificar que sigue bien.
 ARCHIVOS TUYOS: js/fifa/sistema.js, css/en/sistema.css; js/etapa-d/pack.js y js/etapa-d/gemas.js (solo dibujo; se cargan al abrir: no pueden engordar);
-las `<section>` de saves / more / backup / players de index.html SOLO si hace falta sumar una raíz `en-r` (mejor crearla desde sistema.js); y SOLO PARA
-BORRAR reglas muertas: css/etapa-d.css (pack, gemas), tramos de esas páginas en css/mc12-diseno.css. De js/inicio/inicio.js no toques nada (pedidos en tus notas).
+la raíz `en-r` de cada página (saves / more / backup / players) se crea desde sistema.js: index.html NO se edita. Las hojas compartidas (css/etapa-d.css,
+css/mc12-diseno.css) tampoco: lo muerto va a tus notas bajo «PODA». De js/inicio/inicio.js no toques nada (pedidos en tus notas).
 PRUEBAS QUE PASAN POR ACÁ: tests/etapa-d.mjs (pack, gemas), tests/rediseno.mjs (parte A: barra de abajo, cargar / nueva), tests/online-sin-cuenta.mjs,
 tests/etapa-b.mjs (inicio limpio; ~4 min). Las de guardado (`regresion`, `actualizacion`) no se corren acá: no cambies ids ni funciones de guardado.

@@ -621,17 +621,20 @@ body.fx nav.nav>[data-go].fx-on{background:var(--en-y)!important;color:#141414!i
 body.fx.home-mode>header,body.fx.home-mode nav.nav,body.fx.fx-sinbarra>header,body.fx.fx-sinbarra nav.nav,body.fx.mc-en-partido nav.nav{display:none!important}
 
 /* ---------- sub-pestañas: #enSub ---------- */
-:is(#enSub,.en-subs){display:flex;gap:22px;margin:2px 0 8px;flex:none;font-family:var(--fx-f)}
+/* .en-subs:not(.en-p): la tira de suplentes del plantel también se llama .en-subs (es un panel, .en-p.en-subs) y no es una fila de pestañas */
+:is(#enSub,.en-subs:not(.en-p)){display:flex;gap:22px;margin:2px 0 8px;flex:none;font-family:var(--fx-f)}
 #enSub[hidden]{display:none}
-:is(#enSub,.en-subs)>button{flex:none;-webkit-appearance:none;appearance:none;margin:0;padding:6px 0;min-height:0;height:auto;width:auto;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;box-shadow:none;color:var(--en-mut);font:700 13px/1 var(--fx-f);text-transform:uppercase;letter-spacing:.07em;white-space:nowrap;cursor:pointer}
-:is(#enSub,.en-subs)>button.en-on{color:var(--en-w);border-bottom-color:var(--en-y)}
+:is(#enSub,.en-subs:not(.en-p))>button{flex:none;-webkit-appearance:none;appearance:none;margin:0;padding:6px 0;min-height:0;height:auto;width:auto;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;box-shadow:none;color:var(--en-mut);font:700 13px/1 var(--fx-f);text-transform:uppercase;letter-spacing:.07em;white-space:nowrap;cursor:pointer}
+:is(#enSub,.en-subs:not(.en-p))>button.en-on{color:var(--en-w);border-bottom-color:var(--en-y)}
 /* las reglas heredadas de «toda fila de pestañas» (botón redondeado, activa con fondo amarillo) no valen acá */
-body.fx :is(#enSub,.en-subs)>button{border-radius:0!important}
-body.fx :is(#enSub,.en-subs)>button.en-on{background:none!important;color:var(--en-w)!important;border-color:transparent transparent var(--en-y)!important}
+body.fx :is(#enSub,.en-subs:not(.en-p))>button{border-radius:0!important}
+body.fx :is(#enSub,.en-subs:not(.en-p))>button.en-on{background:none!important;color:var(--en-w)!important;border-color:transparent transparent var(--en-y)!important}
 /* ---------- capas como una pantalla más: .en-capa (la marca cada área al portar su capa; cabecera = FX.cabCapa) ----------
    Ocupa el lugar de main, entre las barras del armazón: lo de atrás no se ve y el fondo fijo de la app sigue de largo.
    La flecha de volver de la cabecera solo se ve en el celular (parado o acostado): en horizontal «Volver» está en la barra de ayuda. */
-body.fx:has(>.en-capa) :is(main,#enVolver){visibility:hidden}
+body.fx:has(>.en-capa:not([data-en-sale])) :is(main,#enVolver),body.fx>.en-capa:has(~.en-capa:not([data-en-sale])){visibility:hidden}   /* lo de abajo no se ve: ni la pantalla ni otra capa (la que se está cerrando —[data-en-sale], js/movimiento.js— no cuenta) */
+/* las barras del inicio y la de las pantallas sin barras son fijas pero viven dentro de main: con una capa abierta desde ahí siguen a la vista (tocarlas la cierra: js/fifa/fifa.js) */
+body.fx:has(>.en-capa:not([data-en-sale])) :is(#miH,#enTopI) :is(.top,.fx-tabs){visibility:visible}
 body.fx>.en-capa{position:fixed!important;inset:var(--en-arriba) 0 var(--en-abajo)!important;z-index:37!important;background:none!important;animation:none!important;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;color:var(--en-w);font-family:var(--fx-f);padding:0 max(var(--en-px),env(safe-area-inset-right)) 12px max(var(--en-px),env(safe-area-inset-left))!important}
 body.fx>.en-capa::-webkit-scrollbar{display:none}
 html.en-acostado body.fx>.en-capa{zoom:var(--en-z)}
@@ -748,9 +751,9 @@ html.mc-claro body.fx #ebClubMenu{box-shadow:0 12px 32px rgba(15,23,42,.16)!impo
  body.fx nav.nav>[data-go]::after{font:700 10px/1 var(--fx-f);letter-spacing:.02em;padding:0;margin-top:5px}
  body.fx nav.nav>[data-go].fx-on{box-shadow:none!important}
  /* sub-pestañas: una fila que desliza hacia los costados */
- :is(#enSub,.en-subs){gap:18px;margin:0 0 6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;white-space:nowrap;-webkit-overflow-scrolling:touch}
- :is(#enSub,.en-subs)::-webkit-scrollbar{display:none}
- :is(#enSub,.en-subs)>button{font-size:12.5px}
+ :is(#enSub,.en-subs:not(.en-p)){gap:18px;margin:0 0 6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;white-space:nowrap;-webkit-overflow-scrolling:touch}
+ :is(#enSub,.en-subs:not(.en-p))::-webkit-scrollbar{display:none}
+ :is(#enSub,.en-subs:not(.en-p))>button{font-size:12.5px}
  #fxHelp{display:none!important}
  body.fx>.en-capa header.ebHd{height:auto;min-height:88px;padding:14px 14px 14px 56px}
  body.fx>.en-capa header.ebHd h1{font-size:25px!important}

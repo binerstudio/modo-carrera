@@ -55,3 +55,56 @@
 ## Pendientes
 - actualizacion.mjs sin correr. No probado en un celular de verdad.
 - Con un nombre de objetivo muy largo en 375 px no lo forcé (el panel de objetivos no va en vertical).
+
+# FASE 3 · RESTO
+## Avance
+- [x] Leído encargo, BRIEF, GUIA, MOVIMIENTO. Ninguna de mis pantallas está en tests/noche/resto.mjs (pasar entradas en el informe).
+- [ ] 1. Mapa
+- [x] 1. Mapa (resumen): etapa-b.js abrir() #ebTit (MCTitulos; celebraciones.js le agrega section.sec.mdCelSec en .ebIn), panel()/directiva()/finanzas()
+  #ebDir/#ebFin .ebClubP (MCClub, desde #ebClubMenu: menuClub), temporadas() #ebTemp (MCTemporadas.ver/tab, #ebTsel). noticias.js ver() #ndVer.ndHoja.
+  Bandeja = FX.bandeja() → go('news') (es la objetivo noticias: nada que hacer). Compromisos = FX.compromisos() (openModal, ya hoja de la base).
+  Pruebas: etapa-b.mjs 160-235 (#ebTit .fila con año y club; #ebDir texto Objetivos/%/Historial; #ebFin Ingresos/Gastos/fichajes/sueldos + `.bars>*`≥2;
+  #ebTemp #ebTsel, .ebT tbody tr, .camp b, .gl, section.cp h2, .otra small/b, .tabs1 ==1); etapa-d.mjs:133 #ebTit .mdCelSec; rediseno.mjs:81 click '#ebTit .ebHd button'.
+- [x] 2. Implementado (1ª pasada): capa() en etapa-b.js (ebPan en-capa + FX.cabCapa + MCMov.entrar), títulos/directiva/finanzas/temporadas con en-p/en-br/en-ob/en-tb/en-subs.
+  CSS en css/en/oficina.css (sección FASE 3). Hoja de la nota: pic()/tg() compartidos con el posteo; CSS en css/en/noticias.css (FASE 3).
+  Pesos: etapa-b.js 28262 → ~28198; noticias.js 33978 → 33955. Copias de los originales en tmp-oficina/*.orig.
+- [x] 3. Compromisos (hoja de FX.compromisos): reestilado solo por CSS en .en-comp (m12-ph/m12-kv/statsrow/btn.small; «ETAPA 5» e íconos 13.0 ocultos).
+- [x] 4. Tamaños mirados: 1280x720, 390x844, 390x664, 375x550, 844x390 (tmp-oficina/d1..d5) + claro h/v (d4). Acostado: la hoja de la nota con foto 140 px.
+- [x] 5. Clics reales: tmp-oficina/clics.mjs → 44/44 OK (1280x720 y 390x664), sin errores JS.
+- [x] noche --solo=finanzas,noticias --tam=h,v --sin-resto → NOCHE · OK.
+- [ ] 6. Pruebas de comportamiento: etapa-b, etapa-d, rediseno.
+- [x] 6. etapa-b.mjs (5m46): solo fallas ajenas (10-ficha-atributos I.a dorado/rayas; 15-calendario SPAN.cbx) + 18-directiva «rayas (I.,I.)» = aro de .en-ob con
+  borde amarillo → arreglado con box-shadow inset (sonda: «sin rayas»). Puntos 2, 5, 6 y carrera vieja OK. etapa-d.mjs OK (fallas []). rediseno.mjs OK.
+- Pesos: etapa-b.js 28262 → 28200 · noticias.js 33978 → 33955 · css/en/oficina.css 3329 → 14826 · css/en/noticias.css 6574 → 10601 (perezosas).
+
+## FASE 3 · Contenedores heredados siempre ocultos / muertos
+- Ninguno queda oculto: los marcados viejos ya no se dibujan (se reemplazó el HTML en el mismo lugar, con las clases que leen las pruebas).
+
+## FASE 3 · PODA (no tocado; lo hace el orquestador)
+- css/etapa-b.css:20-22 `#ebTit .res*` (ya no hay .res). :104-111 `.ebClubP .conf/.cn/.br/.lista/.obj/.est(.ok/.bad/.mid)`; :116-119 `.ebClubP .kpi/.dos/.pos/.neg`;
+  :126 `.ebBtn` (ningún js lo usa ya); :156-157 `#ebTemp .curso p`, `#ebTemp .bt2`. Pisadas por css/en/oficina.css (se pueden borrar): :23-28 `#ebTit .fila/.cp/.tx/.n`,
+  :112-114 `.ebClubP .hist/.hh/.nota`, `.eb-ln`, :120-125 `.ebClubP .bars/.bc/.bb/.ley`, :130-134 `#ebTemp .selT*`, :138-155 `#ebTemp .camp/.mio/.tw/.lst/.gl/details.tb`,
+  :142-150 `.ebT*` (solo #ebTemp la usa), :312-313 `#ebTemp .otra`, :94-102 `#ebClubMenu` (pisado en parte).
+- css/etapa-d.css:82 `.ndCaja .ndG` y :86-87 `.ndCaja .sec` muertos (la hoja ya no usa grafico ni .sec); :80-81,83-85,88-89 `.ndHoja/.ndCaja/.ndTx/.ndX` pisados por css/en/noticias.css.
+- css/fifa.css nada.
+
+## FASE 3 · Bloques que quedaron afuera
+- Ninguno nuevo. (Balance por mes / objetivos «Cumplido»: ya anotados arriba.)
+
+## FASE 3 · Pedidos a la base
+- Mis títulos abierto desde el INICIO sin carrera: la capa .en-capa esconde main y la barra del inicio (#miH .top / .fx-tabs) vive dentro de main →
+  la capa queda sin barra de arriba ni de abajo (se cierra con la flecha / «Volver»). Si se quiere la barra del inicio arriba, es de css/fifa.css (regla
+  `body.fx:has(>.en-capa) :is(main,#enVolver){visibility:hidden}`).
+- etapa-b.mjs: 10-ficha-atributos (I.a) y 15-calendario (SPAN.cbx) fallan por rayas/dorado: no son de oficina.
+
+## FASE 3 · Decisiones
+- Cabeceras: directiva y finanzas del club → `finanzas`; Mis títulos y Temporadas → `titulos` (encargo). KPIs reales en la cabecera.
+- Finanzas del club: el botón «Ver detalle e infraestructura» pasa a enlace «Oficina ›» en el panel Presupuestos. Se suma la fila «Resultado» (ingresos − gastos), como en la objetivo.
+- Temporadas: el selector de temporada va en la cabecera (a la derecha; en celular debajo del título). Pestañas = .tabs1.en-subs (una sola fila con role=tablist).
+- Menú del club: sigue siendo menú desplegable (no capa); sale desde la ficha con scale(.97) 160 ms por CSS (@starting-style).
+- Hoja de la nota: misma foto/etiqueta/marcador que el posteo (pic()/tg() compartidos en noticias.js); entrada por @starting-style + MCMov.hoja para arrastrarla.
+- Compromisos: solo CSS sobre el marcado de js/mercado/finanzas.js (no es mío; mercado.mjs lo lee en #e5Fin).
+
+## FASE 3 · Pendientes
+- Temporadas con temporada pasada y cuadro de copa mirados en 1280 y 390 (d2); no en 375/acostado.
+- No probado en celular de verdad.

@@ -63,7 +63,7 @@ export default {
     await ir(`${T} .en-lk >> nth=1`, () => !!document.getElementById('ecOtras'), 'el enlace Otras ligas');
     await ir(`${T} .en-lk >> nth=2`, () => !!document.getElementById('ecInter'), 'el enlace Internacional');
     await ir(`${T} .en-tb tbody tr:not(.en-yo) td.cl`, () => !!document.querySelector('#world.active'), 'el club de otra fila (→ su ficha)');
-    await ir('#enSub button[data-k="results"]', () => { const t = document.getElementById('enTp'); return (!t || t.hidden) && !!document.querySelector('#m12L .tt button.on[onclick*="results"]') }, 'la sub-pestaña Resultados (la tabla nueva se esconde)');
+    await ir('#enSub button[data-k="results"]', () => { const t = document.getElementById('enTp'); return !!t && !t.hidden && t.classList.contains('en-s-resultados') && !!t.querySelector('.en-rs tbody tr') && !!document.querySelector('#m12L .tt button.on[onclick*="results"]') }, 'la sub-pestaña Resultados (la misma composición, con los partidos de la fecha)');
     await ir('#enSub button[data-k="table"]', () => { const t = document.getElementById('enTp'); return !!t && !t.hidden }, 'la sub-pestaña Tabla');
     if (!ctx.vertical) {
       await ir(`${T} .en-gl`, () => !!document.querySelector('#m12L .tt button.on[onclick*="scorers"]'), 'Goleadores (→ estadísticas)');

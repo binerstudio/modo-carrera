@@ -169,7 +169,6 @@ let ultimaRev = '';
 function revisarSiHaceFalta() { const c = CAR(); if (!c) return; const k = c.season + ':' + c.round + ':' + (c.history || []).length + ':' + (c.transferHistory || []).length; if (k !== ultimaRev) { ultimaRev = k; revisar() } }
 function destacadas(n) { return todas().filter(v => v.imp >= 1).slice(0, n || 3) }
 
-/* ---------- portal (reemplaza al noticiero anterior en la misma sección) ---------- */
 const P = { tab: 'todo' };
 const TABS = [['todo', 'Portada'], ['res', 'Mi club'], ['mer', 'Mercado'], ['liga', 'Competiciones'], ['mun', 'Mundo']];
 const cuando = v => `${temp(v.s)}${v.r ? ' · fecha ' + v.r : ''}`;
@@ -178,8 +177,8 @@ function hoy() { try { const P = window.FX && FX.proximo ? FX.proximo() : null; 
 function hace(v) { const c = CAR() || {}; const dr = Math.max(0, (c.round || 0) - (v.r || 0)); if (v.s !== c.season) return 'temp. ' + temp(v.s); if (dr >= 1) return dr === 1 ? 'hace 1 sem' : `hace ${dr} sem`; return (1 + hash(v.id) % 11) + ' h' }
 function clubesDe(v) { const g = v.g || {}; return [...new Set([g.a, g.b, g.club, v.club].filter(Boolean))].slice(0, 3) }
 const num = n => n >= 1000 ? (Math.round(n / 100) / 10).toLocaleString('es-AR') + ' mil' : String(n);
-/* «Estadio de noche» (S.noticias de la maqueta; css/en/noticias.css): fecha, Avanzar, categorías, notas con la foto de su
-   tipo (o la del club en el pack) y el posteo destacado. Mismos datos y acciones que la 13.0. */
+/* «Estadio de noche» (css/en/noticias.css): fecha, Avanzar, categorías, notas con la foto de su tipo (o la del pack) y el
+   posteo; la hoja de la nota (ver) lleva la misma foto. */
 const FT = { T: 'fichajes', M: 'fichajes', X: 'fichajes', U: 'fichajes', I: 'lesion', C: 'victoria', L: 'victoria', N: 'selecciones', V: 'selecciones', O: 'calendario', F: 'derrota', P: 'prensa' };
 const TG = { I: 'r', F: 'r', P: 'b', N: 'b', V: 'b', T: '', M: '', X: '', U: '', C: '', L: '' };
 const malo = v => (v.t === 'A' && v.kick === 'Descenso') || (v.t === 'S' && v.kick === 'Racha' && /perdió/.test(v.tit));
@@ -187,13 +186,14 @@ function foto(v, m) { const g = v.g || {}, club = g.club || g.a || v.club, pk = 
   if (pk) return `<img class="en-ph en-pk" src="${pk}" alt="" loading="lazy">`;
   const f = malo(v) ? 'derrota' : v.t === 'A' ? 'victoria' : FT[v.t] || 'gol';
   return `<span class="en-ph" style="background-image:url(${FX.fotoUrl(f, { m })})"></span>` }
+const tg = v => malo(v) ? 'en-r' : TG[v.t] == null ? 'en-n' : TG[v.t] ? 'en-' + TG[v.t] : '';
+const pic = v => { const g = v.g || {}, cs = g.k === 'marcador' ? `${badge(g.a, 30)}<b>${g.x} - ${g.y}</b>${badge(g.b, 30)}` : clubesDe(v).map(x => badge(x, 30)).join(''); return `<div class="en-pic">${foto(v)}${cs ? `<div class="en-cs">${cs}</div>` : ''}</div>` };
 function render() {
   const sec = document.getElementById('news'); if (!sec) return; const c = CAR(); if (!c) return;
   const V = todas(), sel = P.tab === 'todo' ? V : V.filter(v => v.cat === P.tab);
   const lead = (P.sel && sel.find(v => v.id === P.sel)) || (P.tab === 'todo' ? (sel.find(v => v.imp >= 2) || sel[0]) : sel[0]);
   const resto = sel.filter(v => v !== lead), d = hoy(), i = lead ? sel.indexOf(lead) : -1, sig = sel.length > 1 ? sel[(i + 1) % sel.length] : null;
-  const nota = v => `<button type="button" class="en-p en-nc en-noche" onclick="MCNoticias.elegir('${v.id}')">${foto(v, true)}<span class="en-tx"><span class="en-tag ${malo(v) ? 'en-r' : TG[v.t] == null ? 'en-n' : TG[v.t] ? 'en-' + TG[v.t] : ''}">${esc(v.kick)}</span><h4>${esc(v.tit)}</h4><small><span>${esc(v.txt)}</span> · ${esc(hace(v))}</small></span></button>`;
-  const g = lead && lead.g || {}, cs = lead ? (g.k === 'marcador' ? `${badge(g.a, 30)}<b>${g.x} - ${g.y}</b>${badge(g.b, 30)}` : clubesDe(lead).map(x => badge(x, 30)).join('')) : '';
+  const nota = v => `<button type="button" class="en-p en-nc en-noche" onclick="MCNoticias.elegir('${v.id}')">${foto(v, true)}<span class="en-tx"><span class="en-tag ${tg(v)}">${esc(v.kick)}</span><h4>${esc(v.tit)}</h4><small><span>${esc(v.txt)}</span> · ${esc(hace(v))}</small></span></button>`;
   const h = lead ? hash(lead.id) : 0, imp = lead ? (lead.imp || 0) + 1 : 0, I = FX.I;
   sec.innerHTML = `<div class="en-r en-main en-s-noticias" data-tema="fijo"><div class="en-nt"><div class="en-ntL">
    <div class="en-date"><div><h1>${esc(DIAS[d.getDay()])} ${d.getDate()} de ${esc(MESES[d.getMonth()])}</h1><p>Temporada ${temp(c.season)} · Fecha ${c.round || 0} · ${esc(c.club)}</p></div><button type="button" class="en-btn en-y" onclick="FX.avanzar()">Avanzar</button></div>
@@ -202,16 +202,16 @@ function render() {
    ${lead ? `<div class="en-p en-post en-noche" role="button" tabindex="0" onclick="MCNoticias.ver('${lead.id}')" onkeydown="if(event.key==='Enter')this.click()">
     <div class="en-hd2"><span class="en-av2">${window.MCMarca ? MCMarca.simbolo({ px: 24 }) : ''}</span><div><b>Diario de la Carrera <i aria-label="cuenta verificada">✓</i></b><small>@DiarioCarrera · ${esc(lead.kick)}</small></div><time>${esc(hace(lead))}</time>${sig ? `<button type="button" class="en-sig" aria-label="Siguiente noticia" onclick="event.stopPropagation();MCNoticias.elegir('${sig.id}')">${I('der')}</button>` : ''}</div>
     <p><b>${esc(lead.tit)}</b>. ${esc(lead.txt)}</p>
-    <div class="en-pic">${foto(lead)}${cs ? `<div class="en-cs">${cs}</div>` : ''}</div>
+    ${pic(lead)}
     <div class="en-ft"><span>${I('msg')}${num(12 * imp + h % 90)}</span><span>${I('rep')}${num(8 * imp + h % 40)}</span><span>${I('heart')}${num(60 * imp * imp + h % 900)}</span><em>Red social</em></div></div>`
     : '<div class="en-p en-post en-vacio"><p>Todavía no hay noticias en esta sección. Se llena sola a medida que avanza la temporada.</p></div>'}</div></div>`;
   try { const k = sec.querySelector('.en-cats'); window.MCMov && MCMov.marcador(k) } catch (e) { } }
 function ver(id) {
   const v = todas().find(x => x.id === id); if (!v) return; cerrarVer();
   const el = document.createElement('div'); el.id = 'ndVer'; el.className = 'ndHoja'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Noticia');
-  el.innerHTML = `<div class="ndCaja"><button class="ndX" onclick="MCNoticias.cerrarVer()" aria-label="Cerrar">${IC.x}</button>${grafico(v, true)}<div class="ndTx"><span class="ndK">${esc(v.kick)}</span><h2>${esc(v.tit)}</h2><p>${esc(v.txt)}</p><small>${cuando(v)}</small>
-   ${v.go ? `<button class="sec" onclick="MCNoticias.cerrarVer();${esc(v.go)}">Ver más ${IC.der}</button>` : ''}</div></div>`;
-  el.addEventListener('click', e => { if (e.target === el) cerrarVer() }); document.body.appendChild(el) }
+  el.innerHTML = `<div class="ndCaja"><button class="ndX" onclick="MCNoticias.cerrarVer()" aria-label="Cerrar">${IC.x}</button>${pic(v)}<div class="ndTx"><span class="en-tag ${tg(v)}">${esc(v.kick)}</span><h2>${esc(v.tit)}</h2><p>${esc(v.txt)}</p><small>${cuando(v)}</small>
+   ${v.go ? `<button class="en-btn" onclick="MCNoticias.cerrarVer();${esc(v.go)}">Ver más ${IC.der}</button>` : ''}</div></div>`;
+  el.addEventListener('click', e => { if (e.target === el) cerrarVer() }); document.body.appendChild(el); window.MCMov && MCMov.hoja(el.firstChild, { cerrar: cerrarVer }) }
 function cerrarVer() { const e = document.getElementById('ndVer'); if (e) e.remove() }
 
 /* ---------- destacadas en el inicio de la carrera ---------- */

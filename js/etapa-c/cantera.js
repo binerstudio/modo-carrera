@@ -14,8 +14,6 @@ const fold = s => String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g
 const hash = s => window.mcHash ? mcHash(String(s)) : 7;
 const rng = seed => window.mcRng ? mcRng(seed) : Math.random;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const L = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const IC = { atras: L('<path d="M15 18l-6-6 6-6"/>') };
 const MAX1 = 30, MAXR = 30, MAXJ = 24, MIN1 = 18;
 
 function nac(c) { return String(c.country || 'Argentina').split(' · ')[0] }
@@ -89,24 +87,25 @@ function ceder(id, de, club) { const c = CAR(), L = de === 'p' ? c.players : de 
 function liberar(id, de) { const c = CAR(), L = de === 'j' ? (c.academyPlayers || []) : (c.reserva || []), i = L.findIndex(p => p.id === id); if (i < 0) return false; const p = L.splice(i, 1)[0]; c.inbox.unshift(`${p.name} quedó libre.`); guardar(); return true }
 
 /* ------------------------------------------------------------------ pantalla */
-const V = { tab: 'res', ced: null };
-const fila = (p, acc) => `<div class="ecJug ecJ2"><div class="n"><b>${esc(p.name)}</b><small>${p.age} años${p.nat ? ' · ' + esc(p.nat) : ''}${p.cantera ? ' · cantera ' + p.cantera : ''}</small></div><span class="ps">${esc(p.pos)}</span><span class="gr">${p.rating}</span><span class="ps pt" title="Potencial">${p.potential || ''}</span><span class="acs">${acc}</span></div>`;
-const b = (t, f) => `<button class="ac" onclick="${f}">${t}</button>`;
+/* dibujo: css/en/plantel.css */
+const V = { tab: 'res', ced: null }, X = () => window.FX, fig = p => `<span class="en-th">${X().figura(p.name)}</span>`;
+const fila = (p, acc) => `<div class="en-lr">${fig(p)}<span class="en-nm">${esc(p.name)}<small><b class="en-sv">${esc(p.pos)} · </b>${p.age} años${p.nat ? ' · ' + esc(p.nat) : ''}${p.cantera ? ' · cantera ' + p.cantera : ''}</small></span><span class="en-pos">${esc(p.pos)}</span><span class="en-ovb">${p.rating}</span><span class="en-ovb en-p">${p.potential || ''}</span><span class="en-acs">${acc}</span></div>`;
+const b = (t, f) => `<button class="en-btn" onclick="${f}">${t}</button>`, nota = t => `<p class="en-nt">${t}</p>`, vacio = t => `<div class="en-p"><p class="en-vac">${t}</p></div>`;
+const caja = (t, L) => `<div class="en-p"><div class="en-hd">${t}<small>${L.length} jugadores</small></div><div class="en-lh"><span></span><span>Jugador</span><span>Pos.</span><span>GRL</span><span>POT</span><span></span></div>${L.join('')}</div>`;
 function cuerpo(c) { const N = nivelCantera(c), R = c.reserva || [], J = c.academyPlayers || [], C = c.cedidos || [];
-  let h = `<div class="ecKpi"><div><small>Primer equipo</small><b>${c.players.length}</b></div><div><small>Reserva</small><b>${R.length}</b></div><div><small>Juveniles</small><b>${J.length}</b></div><div><small>Cantera</small><b>Nivel ${N.a}</b></div></div>`;
   const T = [['pri', 'Primera'], ['res', 'Reserva'], ['juv', 'Juveniles'], ['ced', 'Cedidos']];
-  h += `<div class="ecTabs" role="tablist">${T.map(t => `<button role="tab" class="${V.tab === t[0] ? 'on' : ''}" onclick="MCCantera.tab('${t[0]}')">${t[1]}</button>`).join('')}</div>`;
-  const cab = `<div class="ecJug ecJ2 cab"><span>Jugador</span><span>Pos</span><span class="gr">GRL</span><span class="pt">POT</span></div>`;
+  let h = `<div class="en-subs" role="tablist">${T.map(t => `<button role="tab"${V.tab === t[0] ? ' class="en-on"' : ''} onclick="MCCantera.tab('${t[0]}')">${t[1]}</button>`).join('')}</div>`;
   if (V.ced) { const L = V.ced.de === 'p' ? c.players : V.ced.de === 'j' ? J : R, p = L.find(x => x.id === V.ced.id); if (p) { const D = destinos(c, p);
-      return h + `<h2>Ceder a ${esc(p.name)}</h2><p class="ecNota">Clubes de menor nivel donde va a jugar. Vuelve al terminar la temporada.</p><div class="ecLst">${D.map(d => `<button class="ecIt" onclick="MCCantera.ceder(${p.id},'${V.ced.de}',${esc(JSON.stringify(d.club))})"><div class="t"><b>${esc(d.club)}</b><small>${esc(d.pais)} · nivel ${Math.round(d.s)}</small></div><span class="tag">Ceder</span></button>`).join('') || '<p class="vacio">No hay clubes disponibles.</p>'}</div><button class="ecBtn" onclick="MCCantera.noCeder()">Cancelar</button>` } V.ced = null }
-  if (V.tab === 'pri') h += `<p class="ecNota">Bajá a la reserva a los que no vas a usar (mínimo ${MIN1} en primera).</p><div class="ecBox">${cab}${c.players.slice().sort((a, b) => b.rating - a.rating).map(p => fila(p, b('A reserva', `MCCantera.bajar(${p.id})`) + b('Ceder', `MCCantera.elegir(${p.id},'p')`))).join('')}</div>`;
-  else if (V.tab === 'res') h += R.length ? `<div class="ecBox">${cab}${R.slice().sort((a, b) => b.rating - a.rating).map(p => fila(p, b('A primera', `MCCantera.subir(${p.id},'r')`) + b('Ceder', `MCCantera.elegir(${p.id},'r')`))).join('')}</div>` : '<p class="vacio">La reserva está vacía. Bajá jugadores del primer equipo o subí juveniles.</p>';
-  else if (V.tab === 'juv') h += `<p class="ecNota">Cada temporada llegan ${N.n} juveniles (nivel de la academia ${N.a}; mejorala en Instalaciones). A los 19 pasan a la reserva.</p>` + (J.length ? `<div class="ecBox">${cab}${J.slice().sort((a, b) => b.potential - a.potential).map(p => fila(p, b('A primera', `MCCantera.subir(${p.id},'j')`) + b('A reserva', `MCCantera.aReserva(${p.id})`) + b('Ceder', `MCCantera.elegir(${p.id},'j')`))).join('')}</div>` : '<p class="vacio">No hay juveniles.</p>');
-  else h += C.length ? `<div class="ecLst">${C.map(x => `<div class="ecIt"><div class="t"><b>${esc(x.p.name)}</b><small>${esc(x.p.pos)} · ${x.p.rating} · en ${esc(x.club)} hasta el final de ${x.hasta}/${String(x.hasta + 1).slice(-2)}</small></div></div>`).join('')}</div>` : '<p class="vacio">No tenés jugadores cedidos.</p>';
+      return h + `<div class="en-p"><div class="en-hd">Ceder a ${esc(p.name)}</div>${nota('Clubes de menor nivel donde va a jugar. Vuelve al terminar la temporada.')}${D.map(d => `<button class="en-lr" onclick="MCCantera.ceder(${p.id},'${V.ced.de}',${esc(JSON.stringify(d.club))})">${X().badge(d.club, 28)}<span class="en-nm">${esc(d.club)}<small>${esc(d.pais)} · nivel ${Math.round(d.s)}</small></span><span class="en-lk">Ceder</span></button>`).join('') || '<p class="en-vac">No hay clubes disponibles.</p>'}<div class="en-acts2">${b('Cancelar', 'MCCantera.noCeder()')}</div></div>` } V.ced = null }
+  if (V.tab === 'pri') h += nota(`Bajá a la reserva a los que no vas a usar (mínimo ${MIN1} en primera).`) + caja('Primer equipo', c.players.slice().sort((a, b) => b.rating - a.rating).map(p => fila(p, b('A reserva', `MCCantera.bajar(${p.id})`) + b('Ceder', `MCCantera.elegir(${p.id},'p')`))));
+  else if (V.tab === 'res') h += R.length ? caja('Reserva', R.slice().sort((a, b) => b.rating - a.rating).map(p => fila(p, b('A primera', `MCCantera.subir(${p.id},'r')`) + b('Ceder', `MCCantera.elegir(${p.id},'r')`)))) : vacio('La reserva está vacía. Bajá jugadores del primer equipo o subí juveniles.');
+  else if (V.tab === 'juv') h += nota(`Cada temporada llegan ${N.n} juveniles (nivel de la academia ${N.a}; mejorala en Instalaciones). A los 19 pasan a la reserva.`) + (J.length ? caja('Juveniles', J.slice().sort((a, b) => b.potential - a.potential).map(p => fila(p, b('A primera', `MCCantera.subir(${p.id},'j')`) + b('A reserva', `MCCantera.aReserva(${p.id})`) + b('Ceder', `MCCantera.elegir(${p.id},'j')`)))) : vacio('No hay juveniles.'));
+  else h += C.length ? `<div class="en-p"><div class="en-hd">Cedidos<small>${C.length} jugadores</small></div>${C.map(x => `<div class="en-lr en-cd">${fig(x.p)}<span class="en-nm">${esc(x.p.name)}<small>${esc(x.p.pos)} · ${x.p.rating} · en ${esc(x.club)} hasta el final de ${x.hasta}/${String(x.hasta + 1).slice(-2)}</small></span></div>`).join('')}</div>` : vacio('No tenés jugadores cedidos.');
   return h }
 function abrir() { const c = CAR(); if (!c) return; intake(c); let el = document.getElementById('ecCantera'); const y = el ? el.scrollTop : 0; if (el) el.remove();
-  el = document.createElement('div'); el.id = 'ecCantera'; el.className = 'ebPan'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Reserva y juveniles');
-  el.innerHTML = `<div class="ebIn"><header class="ebHd"><button class="bk" onclick="MCCantera.cerrar()" aria-label="Volver">${IC.atras}</button><h1>Reserva y juveniles</h1><span></span></header><div class="ebBody">${cuerpo(c)}</div></div>`;
+  el = document.createElement('div'); el.id = 'ecCantera'; el.className = 'ebPan en-capa'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Reserva y juveniles');
+  const N = nivelCantera(c), K = X().kpi, k = K('Primer equipo', c.players.length) + K('Reserva', (c.reserva || []).length) + K('Juveniles', (c.academyPlayers || []).length);
+  el.innerHTML = `<div class="ebIn en-s-academia" data-tema="fijo">${X().cabCapa('academia', 'Reserva y juveniles', 'Cantera nivel ' + N.a, 'MCCantera.cerrar()', k)}${cuerpo(c)}</div>`;
   document.body.appendChild(el); el.scrollTop = y }
 const re = r => { if (r !== false) abrir() };
 window.MCCantera = { abrir, cerrar() { const e = document.getElementById('ecCantera'); if (e) e.remove() }, tab(t) { V.tab = t; V.ced = null; abrir() },

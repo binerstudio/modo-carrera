@@ -137,7 +137,9 @@ const DE = { dashboard: 'dashboard', squad: 'squad', tactics: 'squad', training:
 /* sub-pestañas: solo destinos que existen en el juego (mapa completo en la cabecera de subir()) */
 const SUB = {
   squad: [['list', 'Plantel'], ['xi', 'Equipo titular'], ['tactics', 'Tácticas'], ['training', 'Entrenamiento'], ['stats', 'Estadísticas']],
-  market: [['buy', 'Mercado'], ['negos', 'Negociaciones'], ['wish', 'Lista de deseos'], ['sell', 'Ventas'], ['deals', 'Ofertas'], ['hist', 'Historial']],
+  /* las cinco de la maqueta, en su orden, y después lo que el juego tiene de más: Ofertas (del mercado) y Renovaciones y Cedidos
+     (pestañas de Negociaciones de la 12.x, que con una negociación abierta ya no tenían por dónde abrirse) */
+  market: [['buy', 'Mercado'], ['negos', 'Negociaciones'], ['wish', 'Lista de deseos'], ['sell', 'Ventas'], ['hist', 'Historial'], ['deals', 'Ofertas'], ['renov', 'Renovaciones'], ['cedidos', 'Cedidos']],
   board: [['board', 'Finanzas'], ['news', 'Noticias'], ['more', 'Ajustes']],
   m12cal: [['table', 'Tabla'], ['results', 'Resultados'], ['calendar', 'Calendario'], ['scorers', 'Estadísticas'], ['cup', 'Copas'], ['world', 'Mundo']]
 };
@@ -149,7 +151,10 @@ function vistaDe(sel, re, def) { const b = document.querySelector(sel), m = b &&
 function ligaVista() { let v = 'table'; try { v = leagueView } catch (e) { } return vistaDe('#m12L .tt button.on', /(?:lg|leagueTab)\('(\w+)'\)/, v) }
 function subActiva(id, t) {
   if (t === 'squad') { if (id === 'squad') { let m = 'xi'; try { m = MC12.sqMode() } catch (e) { } return m === 'list' ? 'list' : 'xi' } return id === 'tactics' || id === 'training' ? id : id === 'league' ? 'stats' : id === 'player' ? 'list' : null }
-  if (t === 'market') { if (id === 'negos') return 'negos'; if (id !== 'market') return null; let m = 'buy'; try { m = marketTab } catch (e) { } return vistaDe('#m12K2 .tabs1 button.on', /k2Tab\('(\w+)'\)/, m) }
+  if (t === 'market') {
+    /* Negociaciones de la 12.x tiene cinco vistas: Fichajes (la negociación), Renovaciones, Cedidos, y dos que son las mismas listas del mercado (Ventas y Seguimiento = Lista de deseos) */
+    if (id === 'negos') { const n = vistaDe('#m12N .st button.on', /negoTab\('(\w+)'\)/, 'fichajes'); return n === 'renov' || n === 'cedidos' ? n : n === 'ventas' ? 'sell' : n === 'seg' ? 'wish' : 'negos' }
+    if (id !== 'market') return null; let m = 'buy'; try { m = marketTab } catch (e) { } return vistaDe('#m12K2 .tabs1 button.on', /k2Tab\('(\w+)'\)/, m) }
   if (t === 'board') return id === 'board' || id === 'news' || id === 'more' ? id : null;
   if (t === 'm12cal') return id === 'world' ? 'world' : id === 'league' ? ligaVista() : null;
   return null;
@@ -186,12 +191,12 @@ function sub(id, t) {
   if (act && el.__on !== clave) { el.__on = clave; if (el.scrollWidth > el.clientWidth + 1) el.scrollLeft = Math.max(0, act.offsetLeft - 70); else if (el.scrollLeft) el.scrollLeft = 0 }
 }
 /* a dónde lleva cada sub-pestaña (funciones que ya existían): PLANTEL → MC12.sqView('list' | 'xi'), go('tactics' | 'training'),
-   MC12.lg('scorers') · FICHAJES → MC12.k2Tab(k), MC12.nego() · OFICINA → go(k) · TEMPORADA → MC12.lg(k), mc10World() */
+   MC12.lg('scorers') · FICHAJES → MC12.k2Tab(k), MC12.negoTab('fichajes' | 'renov' | 'cedidos') · OFICINA → go(k) · TEMPORADA → MC12.lg(k), mc10World() */
 function subir(k) {
   const t = tabOn;
   try {
     if (t === 'squad') { if (k === 'list' || k === 'xi') return MC12.sqView(k); if (k === 'stats') { MC12.lg('scorers'); viaPlantel = true; return tabs() } return go(k) }
-    if (t === 'market') { if (k === 'negos') return MC12.nego(); return MC12.k2Tab(k) }
+    if (t === 'market') { if (k === 'negos') { MC12.negoTab('fichajes'); return window.scrollTo(0, 0) } if (k === 'renov' || k === 'cedidos') return MC12.negoTab(k); return MC12.k2Tab(k) }
     if (t === 'm12cal') { if (k === 'world') return window.mc10World ? mc10World() : go('world'); return MC12.lg(k) }
     return go(k);
   } catch (e) { console.warn('FX sub', e) }
@@ -241,11 +246,11 @@ function ayuda() {
   if (mn && !$('enVolver')) { const b = document.createElement('button'); b.id = 'enVolver'; b.type = 'button'; b.innerHTML = I('back') + 'Volver'; b.onclick = volver; mn.insertBefore(b, mn.firstChild) }
 }
 function volver() {
-  const capas = document.querySelectorAll('.ebPan,#mcCta,#mcTor,#mcOn,#miPanel'), panel = capas[capas.length - 1];
+  const capas = document.querySelectorAll(':is(.ebPan,#mcCta,#mcTor,#mcOn,#miPanel):not([data-en-sale])'), panel = capas[capas.length - 1];   /* [data-en-sale]: una capa que ya se cerró y se está desvaneciendo (js/movimiento.js) */
   if (panel) { const bk = panel.classList.contains('ebPan') && panel.querySelector('.ebHd .bk'); if (bk) { bk.click(); return } try { MCCuenta.cerrar() } catch (e) { } try { MCTitulos.cerrar() } catch (e) { } return }
   hist.pop(); const p = hist.pop(); go(p && (CAR() || ['home', 'newcareer', 'saves', 'more', 'players', 'backup'].includes(p)) ? p : 'home') }
 document.addEventListener('click', e => { if (!(e.target.closest && e.target.closest('nav.nav [data-go],#miH .fx-tabs button,#miH .top .logo,body>header .m12-logo'))) return;
-  document.querySelectorAll('body>.en-capa').forEach(c => { const b = c.querySelector('.ebHd .bk'); try { b && b.click() } catch (x) { } }) }, true);
+  document.querySelectorAll('body>.en-capa:not([data-en-sale])').forEach(c => { const b = c.querySelector('.ebHd .bk'); try { b && b.click() } catch (x) { } }) }, true);
 function guardar() { const c = CAR(); if (!c) { toast('No hay una partida abierta para guardar'); return } try { save(); toast('Partida guardada') } catch (e) { toast('No se pudo guardar') } }
 
 /* ---------- celular acostado (ancho > 600 y alto < 620): la composición horizontal entra escalada ----------
@@ -306,8 +311,17 @@ function js() {
 function cssReposo() {
   const cola = AREAS.slice(), ocio = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 4000 }) : f => setTimeout(f, 600);
   const paso = () => { let a; while ((a = cola.shift()) && document.getElementById('en-css-' + a)); if (!a) { try { js() } catch (e) { } return } css(a); setTimeout(() => ocio(paso), 250) };
-  const visto = () => { if (document.documentElement.classList.contains('mc-cargando')) return setTimeout(visto, 500); setTimeout(() => ocio(paso), 5000) };
+  const visto = () => { if (document.documentElement.classList.contains('mc-cargando')) return setTimeout(visto, 500); mov('precargar', fotosAntes()); setTimeout(() => ocio(paso), 5000) };
   if (document.readyState === 'complete') visto(); else window.addEventListener('load', visto, { once: true });
+}
+/* fotos que van a pedir las próximas entradas (diseno/MOVIMIENTO.md, «Base de celular»: no aparecen de golpe en medio de una
+   entrada): los mosaicos de la central, las cabeceras de sección, el césped y los fondos del partido. MCMov.precargar las pide
+   en reposo, apenas se ve la app; no corre con el movimiento apagado por bandera, con «ahorro de datos» ni en redes 2G */
+function fotosAntes() {
+  const v = vert(), u = n => 'assets/ui/' + n + '.webp';
+  return [...new Set(['fichajes', 'tacticas', 'calendario', 'finanzas', 'academia', 'jugador-silueta-v', 'jugador-busto'].map(n => u(n + '-m'))
+    .concat(['tacticas', 'calendario', 'finanzas', 'fichajes', 'gol', 'selecciones', 'prensa', 'jugador-busto'].map(n => fotoUrl(n)),
+      [v ? 'cesped-v-m' : 'cesped-v', 'fondo-' + (v ? 'vertical' : 'horizontal') + '-previa', 'victoria-fondo', 'derrota-fondo'].map(u)))];
 }
 /* fondo de la pantalla: FX.fondo('previa' | 'victoria' | 'derrota') cambia la foto de body.fx::before; FX.fondo() vuelve al general */
 function fondo(nombre) {

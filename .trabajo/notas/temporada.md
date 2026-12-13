@@ -131,3 +131,28 @@ MC12.current().ev.compId es esa copa, si no «Ir al próximo partido» (misma ac
 
 ## Pendientes — COPAS
 - Peso (ver pedido). Ajuste fino de movimiento: otra etapa.
+
+# FASE 3 · RESTO (resultados, calendario, estadísticas, mundo, internacional, otras ligas)
+
+## Avance
+- [x] Paso 0: leídos encargos, BRIEF, GUIA, MOVIMIENTO, cabecera fifa.js. Línea de base del arnés (h,v): falla solo
+      resto-selecciones [v] barraDeAbajo + subPestanas. Pesos antes: internacional.js 53259 · competiciones.js 20991 ·
+      mc10-mundo.js 62071 · temporada.js 23367 (perezoso) · css/en/temporada.css 21001.
+- [x] Capas Internacional (#ecInter) y Otras ligas (#ecOtras): en-capa + FX.cabCapa('selecciones') + .en-subs (internacional.js abrir(),
+      competiciones.js otras() + helper pest()). Pesos: internacional 53259→53253, competiciones 20991→20808. CSS en temporada.css
+      («FASE 3 · RESTO: capas»). Capturado h/v de comp/detalle/selección/ranking y otras tabla/res/est/copa: bien.
+- [x] Mundo: mundo() en temporada.js (cabecera #enWc FX.cab('selecciones'), #mc10WTabs.en-subs, regla de 70 px) + CSS («MUNDO»).
+      Las 8 pestañas capturadas h/v.
+- [ ] Resultados / Calendario / Estadísticas (#league, vistas results/calendar/scorers).
+- [x] Resultados: dentro de tabla() (#enTp + clase en-s-resultados, hResultados): panel con los partidos de la fecha (ronda leída del
+      #m12L .nv b oculto) y ‹ › → MC12.lgRound; columna derecha = la de la Tabla. #m12L oculto (en-tabla).
+- [x] Calendario / Estadísticas: liga2() raíz #enLv (en-r en-lv en-s-calendario|en-s-estadisticas) antes del #m12L con FX.cab
+      ('calendario' | 'gol') + enlaces Temporadas/Otras ligas/Internacional. Calendario = DOM del juego a la vista restyleado
+      (#league.en-cal; ojo etapa-c.css:3,8 ponen grid-template-columns !important en .ci). Estadísticas = 4 paneles (hStats) y
+      #m12L oculto (#league.en-est). OJO: .en-stp ya existe en fifa.css (− / +): el panel de estadísticas es .en-stq.
+- [x] #ecRival (hoja del rival) con la ventana de la guía; arreglado: css/mc12-diseno.css oculta todo <header> en data-page=league
+      (la cabecera del rival no se veía, venía de antes).
+- [x] Capturas 390x664 / 375x550 / 844x390 y claro h/v de las 7 vistas: bien.
+- [x] Arnés: resto-resultados,calendario,estadisticas,mundo,selecciones h,v → NOCHE · OK. temporada+copas 5 tamaños → OK
+      (actualicé tests/noche/temporada.mjs:66: Resultados ahora es #enTp.en-s-resultados, no «la tabla se esconde»).
+- [x] Clics reales (tmp-temporada/clics.mjs) 1280x720 y 390x844: todos OK, sin errores JS.

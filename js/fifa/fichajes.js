@@ -96,7 +96,9 @@ function mercado() {
   const sec = $('market'), c = CAR(), K = $('m12K2'); let R = $('enMk');
   const tab = K && (/k2Tab\('(\w+)'\)/.exec((K.querySelector('.tabs1 button.on') || { getAttribute: () => '' }).getAttribute('onclick') || '') || [])[1];
   const ver = !!(sec && c && K && sec.classList.contains('active') && (tab === 'buy' || tab === 'wish') && K.querySelector('.lst'));
-  if (!ver) { if (R && !R.hidden) R.hidden = true; if (sec && sec.classList.contains('en-mk')) sec.classList.remove('en-mk'); return }
+  const otro = !ver && !!(sec && c && K && sec.classList.contains('active') && /^(sell|deals|hist)$/.test(tab || ''));
+  if (otro) mercadoOtros(sec, c, K, tab); else ocultar('enMo');
+  if (!ver) { if (R && !R.hidden) R.hidden = true; if (sec && sec.classList.contains('en-mk') !== otro) sec.classList.toggle('en-mk', otro); return }
   const I = F().I;
   if (!R) {
     R = document.createElement('div'); R.id = 'enMk'; R.className = 'en-r en-main en-s-fichajes'; R.setAttribute('data-tema', 'fijo');
@@ -137,7 +139,7 @@ function fav(id) {
 let pend = 0;
 const revisar = () => { pend = 0; try { mercado() } catch (e) { console.warn('FX mercado', e) } };
 const mirar = () => { const s = $('market'); if (!s || s.__fxObs) return; s.__fxObs = 1;
-  new MutationObserver(L => { if (pend) return; if (L.every(m => { const t = m.target; return t.nodeType === 1 && t.closest && t.closest('#enMk') })) return; pend = requestAnimationFrame(revisar) }).observe(s, { childList: true, subtree: true });
+  new MutationObserver(L => { if (pend) return; if (L.every(m => { const t = m.target; return t.nodeType === 1 && t.closest && t.closest('#enMk,#enMo') })) return; pend = requestAnimationFrame(revisar) }).observe(s, { childList: true, subtree: true });
   /* entrar o salir de la página (clase active) también */
   new MutationObserver(() => { if (!pend) pend = requestAnimationFrame(revisar) }).observe(s, { attributes: true, attributeFilter: ['class'] }) };
 
@@ -152,8 +154,8 @@ function negociacion() {
   const sec = $('negos'), c = CAR(), N = $('m12N'); let R = $('enNg');
   const on = N && N.querySelector('.st button.on'), tab = on && (/negoTab\('(\w+)'\)/.exec(on.getAttribute('onclick') || '') || [])[1];
   const sg = N && N.querySelector('.pc2 .sg'), id = sg && (/seg\((["'])(.+?)\1\)/.exec(sg.getAttribute('onclick') || '') || [])[2], p = id && jug(id);
-  if (!(sec && c && p && tab === 'fichajes' && sec.classList.contains('active'))) { if (R && !R.hidden) R.hidden = true; if (sec && sec.classList.contains('en-ng')) sec.classList.remove('en-ng'); return }
-  if (!R) { R = document.createElement('div'); R.id = 'enNg'; R.className = 'en-r en-main en-s-negociacion'; R.setAttribute('data-tema', 'fijo'); R.innerHTML = '<div class="en-g2c en-ng2"><div class="en-p en-fi"></div><div class="en-p en-of"></div></div>'; sec.insertBefore(R, N.nextSibling) }
+  if (!(sec && c && p && tab === 'fichajes' && sec.classList.contains('active'))) { if (R && !R.hidden) R.hidden = true; return }   /* la clase en-ng la decide negos() */
+  if (!R) { R = document.createElement('div'); R.id = 'enNg'; R.className = 'en-r en-main en-s-negociacion'; R.setAttribute('data-tema', 'fijo'); R.innerHTML = '<div class="en-g2c en-ng2"><div class="en-p en-fi"></div><div class="en-p en-of"></div></div><div class="en-p en-ngx"></div>'; sec.insertBefore(R, N.nextSibling) }
   if (R.hidden) R.hidden = false; if (!sec.classList.contains('en-ng')) sec.classList.add('en-ng');
   /* lo que el formulario de la 12.x tiene ahora (NG es privado): tipo, monto, años y salario */
   const v = s => (N.querySelector(s) || {}).value, def = v('select[onchange*="nType"]') !== 'loan';
@@ -164,12 +166,20 @@ function negociacion() {
   const deals = (c.marketDeals || []).filter(d => d.player === p.name && /Fichaje|Pr.stamo/i.test(d.kind || '')).slice(-3).reverse();
   const hist = (n && n.contra ? [`<div class="en-br"><span>Contraoferta de ${cl}: pide ${esc(plata(n.contra.monto))}</span><b class="en-o">Pendiente</b></div>`] : [])
     .concat(deals.map(d => `<div class="en-br"><span>${esc(d.kind)} · ${esc(d.detail || '')}</span><b class="en-${/ACEPT|ACUERDO/.test(d.status) ? 'g' : /RECHAZ/.test(d.status) ? 'rd' : 'o'}">${esc(String(d.status || '').charAt(0) + String(d.status || '').slice(1).toLowerCase())}</b></div>`));
+  /* lo de abajo de la ficha: informe del ojeador, historial y la lista de objetivos / sugeridos de la 12.x (sus botones .oi2, ocultos).
+     En horizontal va dentro de la ficha (.en-hx); en el celular, en un panel propio debajo de la oferta (.en-ngx). */
+  const obs = [...N.querySelectorAll('.ob2 .oi2')].map(b => { const i2 = (/nego\((["'])(.+?)\1\)/.exec(b.getAttribute('onclick') || '') || [])[2]; return i2 && [jug(i2), b.classList.contains('on')] }).filter(x => x && x[0]);
+  const sigo = seguro(() => JSON.parse(localStorage.getItem('mc12_seguimiento_' + (c.saveName || c.club || 'x')) || '[]'), []);   /* la lista que lee targets() de la 12.x: si los objetivos salen de ahí, son «Objetivos de Fichaje» */
+  const tObs = (obs.length && sigo.includes(obs[0][0].id) ? 'Objetivos de Fichaje' : 'Sugeridos por tus ojeadores') + ' (' + obs.length + ')';
+  const extra = `${cx ? `<div class="en-blk"><div class="en-kick">Informe del ojeador</div><div class="en-br"><span>Importancia en ${cl}</span><b>${esc(IMP[cx.imp] || cx.imp)}</b></div><div class="en-br"><span>Economía de ${cl}</span><b>${esc(seguro(() => MCReglas.ecoTexto(cx.eco.b, cx.eco.sv), ''))}</b></div><div class="en-br"><span>Cláusula de rescisión (estimada)</span><b>${esc(plata(cx.clausula))}</b></div></div>` : ''}
+ ${hist.length ? `<div class="en-blk"><div class="en-kick">Historial</div>${hist.join('')}</div>` : ''}
+ ${obs.length ? `<div class="en-blk en-obs"><div class="en-kick">${esc(tObs)}</div>${obs.map(([o, on]) => `<button type="button" class="en-oi${on ? ' en-on' : ''}"${on ? ' aria-current="true"' : ''} onclick="MC12.nego(${q(o.id)})">${F().badge(o.club, 20)}<span class="en-nm" title="${esc(o.name)}">${esc(nomCorto(o.name))}<small>${esc(o.pos)} · ${esc(o.age)} años · ${esc(o.club)}</small></span><span class="en-ovb">${esc(o.rating)}</span></button>`).join('')}</div>` : ''}`;
   pinta(R.querySelector('.en-fi'), `<div class="en-hero en-noche">${u ? `<div class="en-ph en-cara"><img src="${esc(u)}" alt=""></div>` : F().foto('jugador-busto')}<div class="en-kick">${esc(p.pos)} · ${esc(p.age)} años${p.free ? ' · Libre' : p.listed ? ' · Transferible' : ''}</div><h2 title="${esc(p.name)}">${esc(nomCorto(p.name))}</h2>
  <div class="en-meta">${p.nat && p.nat !== '—' ? `${band ? `<span class="en-bd">${band}</span>` : ''}${esc(p.nat)}` : ''}${F().badge(p.club, 20)}${cl}</div><div class="en-dia"><b>${esc(p.rating)}</b></div>
  <button type="button" class="en-st${seg ? ' en-on' : ''}" aria-pressed="${seg}" aria-label="${seg ? 'Dejar de seguir' : 'Seguir'}" title="${seg ? 'Dejar de seguir' : 'Seguir'}" onclick="FXP.ngSeg(${q(id)})">${ESTRELLA}</button></div>
  <div class="en-st3"><div><small>VALOR</small><b>${esc(plata(p.value))}</b></div><div><small>SALARIO ACTUAL</small><b>${esc(plata(p.wage))} / año</b></div><div><small>CONTRATO</small><b>${p.contract ? 'Jun ' + (c.season + (+p.contract)) : '—'}</b></div></div>
- ${cx ? `<div class="en-blk en-hx"><div class="en-kick">Informe del ojeador</div><div class="en-br"><span>Importancia en ${cl}</span><b>${esc(IMP[cx.imp] || cx.imp)}</b></div><div class="en-br"><span>Economía de ${cl}</span><b>${esc(seguro(() => MCReglas.ecoTexto(cx.eco.b, cx.eco.sv), ''))}</b></div><div class="en-br"><span>Cláusula de rescisión (estimada)</span><b>${esc(plata(cx.clausula))}</b></div></div>` : ''}
- ${hist.length ? `<div class="en-blk en-hx"><div class="en-kick">Historial</div>${hist.join('')}</div>` : ''}`);
+ <div class="en-hx">${extra}</div>`);
+  pinta(R.querySelector('.en-ngx'), extra);
   const te = (+c.budget || 0) - fee, adj = (k, d) => `FXP.ngAdj('${k}',${d})`;
   pinta(R.querySelector('.en-of'), `<div class="en-hd">Tu oferta</div>
  ${opc('Tipo de operación', '', `<div class="en-sg" role="group" aria-label="Tipo de operación"><button type="button"${def ? ' class="en-on" aria-pressed="true"' : ' aria-pressed="false"'} onclick="MC12.nType('def')">Compra</button><button type="button"${def ? ' aria-pressed="false"' : ' class="en-on" aria-pressed="true"'} onclick="MC12.nType('loan')">Préstamo</button></div>`)}
@@ -187,12 +197,129 @@ function paso(k, d, f) { f(); try { negociacion() } catch (e) { } const b = docu
 const ngAdj = (k, d) => paso(k, d, () => MC12.nAdj(k, d)), ngAnos = (a, d) => paso('anos', d, () => MC12.nYears(a));
 function ngSeg(id) { MC12.seg(id); try { negociacion() } catch (e) { } const b = document.querySelector('#enNg .en-hero .en-st'); if (b && window.MCMov) try { MCMov.rebote(b) } catch (e) { } }
 let pendN = 0, intentos = 0;
-const revisarN = () => { pendN = 0; try { negociacion() } catch (e) { console.warn('FX negociación', e) } };
+const revisarN = () => { pendN = 0; try { negociacion() } catch (e) { console.warn('FX negociación', e) } try { negos() } catch (e) { console.warn('FX negociaciones', e) } };
 const mirarN = () => { const s = $('negos'); if (!s) { if (intentos++ < 20) setTimeout(mirarN, 500); return } if (s.__fxObs) return; s.__fxObs = 1;
-  new MutationObserver(L => { if (pendN || L.every(m => m.target.closest && m.target.closest('#enNg'))) return; pendN = requestAnimationFrame(revisarN) }).observe(s, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(L => { if (pendN || L.every(m => m.target.closest && m.target.closest('#enNg,#enNo'))) return; pendN = requestAnimationFrame(revisarN) }).observe(s, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
   revisarN() };
 
+/* ================= EL RESTO: Ventas / Ofertas / Historial del mercado (#enMo, hijo de #market) y las otras pestañas de
+   Negociaciones (#enNo, hijo de #negos: Renovaciones / Ventas / Cedidos / Seguimiento). Cabecera `fichajes`, lista de la guía
+   (.en-lh / .en-lr con foto, nombre y su renglón chico), etiquetas de estado en texto de color y botones de la guía. Los datos son
+   los mismos que lee la 12.x (career.players / marketDeals / transferHistory; el seguimiento, de los botones del #m12N), y cada
+   botón llama a lo de siempre: toggleTransferListing, generateClubBid, renewPlayer, MC12.nego, MC12.seg, MC12.negoTab. ========== */
+const nom = n => String(seguro(() => window.mcShowName ? mcShowName(n) : n, n) || '');
+const et = (t, k) => `<span class="en-et${k ? ' en-' + k : ''}">${esc(t)}</span>`;
+const estDe = s => { s = String(s || ''); return et(s.charAt(0) + s.slice(1).toLowerCase(), /ACEPT|ACUERDO/.test(s) ? 'g' : /RECHAZ|CANCEL|FALL|DESCART|RETIR/.test(s) ? 'rd' : 'o') };
+const lr = (cls, p, small, celdas) => `<div class="en-lr ${cls}"><span class="en-th">${F().figura(p.name, p.club)}</span><div class="en-nm" title="${esc(nom(p.name))}">${esc(nom(p.name))}<small>${small}</small></div>${celdas}</div>`;
+const lt = (titulo, cuenta, der) => `<div class="en-lt"><span class="en-hd">${esc(titulo)}</span>${cuenta ? `<span class="en-kick">${esc(cuenta)}</span>` : ''}<i></i>${der || ''}</div>`;
+const lh = cols => `<div class="en-lh">${cols.map(c => `<span${c[1] ? ` class="${c[1]}"` : ''}>${esc(c[0])}</span>`).join('')}</div>`;
+const vac = t => `<p class="en-vac">${esc(t)}</p>`;
+const valorDe = p => p.value != null ? +p.value : Math.max(1, Math.round(p.rating * p.rating / 100));
+const BOT = (t, f, y, x) => `<button type="button" class="en-btn${y ? ' en-y' : ''}${x ? ' ' + x : ''}" onclick="${f}">${esc(t)}</button>`;
+const CONSULTAR = BOT('Consultar ofertas de clubes', 'generateClubBid()', 0, 'en-cons');
+/* lista de ventas (la misma en el mercado y en Negociaciones): primero los transferibles, después por valor (como la 12.x) */
+function ventas(c, rep, titulo) {
+  const L = c.players.map((p, i) => ({ p, i })).sort((a, b) => (b.p.transferListed ? 1 : 0) - (a.p.transferListed ? 1 : 0) || valorDe(b.p) - valorDe(a.p));
+  const pend = (c.marketDeals || []).filter(d => d.status === 'PENDIENTE'), n = c.players.filter(p => p.transferListed).length;
+  return lt(titulo || 'Ventas', `${n} ${n === 1 ? 'transferible' : 'transferibles'}`, CONSULTAR)
+    + (pend.length ? `<div class="en-br en-pend"><span>Ofertas pendientes</span><b>${pend.map(d => esc(nom(d.player)) + ' (' + esc(d.detail) + ')').join(' · ')}</b></div>` : '')
+    + lh([['', ''], ['Jugador'], ['Valor', 'en-der'], ['Estado'], ['']])
+    + L.map(({ p, i }) => lr('en-l-sell', p, `${esc(p.pos)} · ${esc(p.age)} años · GRL ${esc(p.rating)}<em> · ${esc(plata(valorDe(p)))}</em>`,
+      `<span class="en-val">${esc(plata(valorDe(p)))}</span>${p.transferListed ? et('En venta', 'y') : et('En plantilla')}${BOT(p.transferListed ? 'Quitar' : 'Publicar', `toggleTransferListing(${i})${rep ? ';' + rep : ''}`, !p.transferListed)}`)).join('');
+}
+const tarjetaDeal = d => lr('en-l-deal', { name: d.player, club: '' }, `${esc(d.kind)} · ${esc(d.detail)}`, estDe(d.status));
+/* una raíz del resto: cabecera con su foto y una lista en un panel */
+function raizResto(sec, id, cls, antes) {
+  let R = $(id);
+  if (!R) { R = document.createElement('div'); R.id = id; R.className = 'en-r en-main en-s-fichajes ' + cls; R.setAttribute('data-tema', 'fijo'); R.innerHTML = '<div class="en-p en-sh en-noche"></div><div class="en-p en-mk en-ls"></div>'; sec.insertBefore(R, antes ? antes.nextSibling : null) }
+  if (R.hidden) R.hidden = false;
+  return R;
+}
+const cabResto = (R, c, titulo, sub) => pinta(R.querySelector('.en-sh'), `${F().foto('fichajes')}<div class="en-tt">${esc(titulo)}</div>${sub ? `<div class="en-ts">${esc(sub)}</div>` : ''}<div class="en-rt">${F().kpi('PRESUPUESTO', plata(c.budget))}${F().kpi('MARGEN SALARIAL', plata(margen(c)))}</div>`);
+const ocultar = id => { const R = $(id); if (R && !R.hidden) R.hidden = true };
+
+/* Mercado: Ventas / Ofertas / Historial */
+function mercadoOtros(sec, c, K, tab) {
+  const R = raizResto(sec, 'enMo', 'en-s-mkotros', K), l = R.querySelector('.en-ls');
+  R.dataset.tab = tab;
+  if (tab === 'sell') {
+    const n = c.players.filter(p => p.transferListed).length;
+    cabResto(R, c, 'Ventas', `${c.players.length} jugadores · ${n} en venta.`);
+    pinta(l, ventas(c, '', 'Tu plantel'));
+  } else if (tab === 'deals') {
+    const D = (c.marketDeals || []).slice().reverse(), pend = D.filter(d => d.status === 'PENDIENTE').length;
+    cabResto(R, c, 'Ofertas', D.length ? `${D.length} ${D.length === 1 ? 'negociación' : 'negociaciones'}${pend ? ` · ${pend} ${pend === 1 ? 'pendiente' : 'pendientes'}` : ''}.` : '');
+    pinta(l, lt('Negociaciones', '', CONSULTAR) + (D.length ? lh([['', ''], ['Jugador'], ['Estado']]) + D.map(tarjetaDeal).join('') : vac('Todavía no hay negociaciones. Las ofertas que hagas o recibas aparecen acá con su estado.')));
+  } else {
+    const H = (c.transferHistory || []).slice().reverse();
+    cabResto(R, c, 'Historial', H.length ? `${H.length} ${H.length === 1 ? 'movimiento' : 'movimientos'}.` : '');
+    pinta(l, lt('Altas y bajas', '') + (H.length ? lh([['', ''], ['Jugador'], ['']]) + H.map(x => { const d = String(x.detail || ''), inn = /^ENTRADA|^PR.STAMO/.test(d); return lr('en-l-deal', { name: x.name, club: '' }, esc(d), inn ? et('Alta', 'g') : et('Baja', 'o')) }).join('') : vac('No hay movimientos registrados todavía.')));
+  }
+}
+
+/* Negociaciones: Renovaciones / Ventas / Cedidos / Seguimiento (y Fichajes cuando no hay a quién ofertar) */
+function negosOtros(sec, c, N, tab) {
+  const R = raizResto(sec, 'enNo', 'en-s-negos', $('enNg') || N), l = R.querySelector('.en-ls');   /* la pestaña la marca #enSub (base) */
+  R.dataset.tab = tab;
+  const SUB = { fichajes: 'Fichajes', renov: 'Renovaciones', ventas: 'Ventas', cedidos: 'Cedidos', seg: 'Seguimiento' };
+  if (tab === 'renov') {
+    const P = c.players.map((p, i) => ({ p, i })).sort((a, b) => (a.p.contract || 0) - (b.p.contract || 0) || b.p.rating - a.p.rating), vence = P.filter(x => (x.p.contract || 0) <= 1).length;
+    cabResto(R, c, SUB[tab], `${vence} ${vence === 1 ? 'contrato vence' : 'contratos vencen'} esta temporada.`);
+    pinta(l, lt('Renovaciones y contratos', `${P.length} jugadores`) + lh([['', ''], ['Jugador'], ['Salario', 'en-der'], ['Hasta'], ['Quedan'], ['']])
+      + P.map(({ p, i }) => { const y = p.contract || 0; return lr('en-l-renov', p, `${esc(p.pos)} · ${esc(p.age)} años · GRL ${esc(p.rating)}<em> · hasta Jun ${c.season + y}</em>`,
+        `<span class="en-val">${esc(plata(+p.wage || 0))}<small>/ año</small></span><span class="en-ed">Jun ${c.season + y}</span>${et(y + ' ' + (y === 1 ? 'año' : 'años'), y <= 1 ? 'rd' : y === 2 ? 'o' : '')}${BOT('Renovar', `FXP.ngRenov(${i})`)}`) }).join(''));
+  } else if (tab === 'ventas') {
+    { const n = c.players.filter(p => p.transferListed).length; cabResto(R, c, SUB[tab], `${n} ${n === 1 ? 'jugador' : 'jugadores'} en venta.`) }
+    pinta(l, ventas(c, 'MC12.negoRender()'));
+  } else if (tab === 'cedidos') {
+    const D = (c.marketDeals || []).filter(d => /Pr.stamo|Cesi/i.test(d.kind || '')).slice().reverse(), inn = c.players.filter(p => p.loan || p.onLoan || p.loanFrom);
+    cabResto(R, c, SUB[tab], inn.length ? `${inn.length} ${inn.length === 1 ? 'jugador' : 'jugadores'} a préstamo en tu plantel.` : 'Cedidos y préstamos.');
+    pinta(l, lt('Cedidos y préstamos', '') + (inn.length + D.length ? lh([['', ''], ['Jugador'], ['Estado']]) + inn.map(p => lr('en-l-deal', p, `${esc(p.pos)} · GRL ${esc(p.rating)} · a préstamo${p.loanFrom ? ' desde ' + esc(p.loanFrom) : ''}`, et('En tu plantel', 'g'))).join('') + D.map(tarjetaDeal).join('')
+      : vac('Todavía no hay préstamos. Podés pedir uno desde el mercado, eligiendo «Préstamo» en la oferta de cada jugador.')));
+  } else if (tab === 'seg') {
+    const ids = [...N.querySelectorAll('.li2 button[onclick*="MC12.seg("]')].map(b => (/seg\((["'])(.+?)\1\)/.exec(b.getAttribute('onclick')) || [])[2]).filter(Boolean), L = ids.map(jug).filter(Boolean);
+    cabResto(R, c, SUB[tab], `Seguís a ${L.length} ${L.length === 1 ? 'jugador' : 'jugadores'}.`);
+    pinta(l, lt('Seguimiento', `${L.length} ${L.length === 1 ? 'jugador' : 'jugadores'}`) + (L.length ? lh([['', ''], ['Jugador'], ['Club'], ['Valor', 'en-der'], ['GRL'], [''], ['']])
+      + L.map(p => lr('en-l-seg', p, `${esc(p.pos)} · ${esc(p.age)} años<em> · ${esc(p.club)} · ${esc(plata(p.value))}</em>`, `<span class="en-cl">${F().badge(p.club, 24)}<span>${esc(p.club)}</span></span><span class="en-val">${esc(plata(p.value))}</span><span class="en-ovb">${esc(p.rating)}</span>${BOT('Negociar', `MC12.nego(${q(p.id)})`, 1)}${BOT('Quitar', `MC12.seg(${q(p.id)})`)}`)).join('')
+      : vac('No seguís a ningún jugador. Abrí una negociación y tocá la estrella para agregarlo.')));
+  } else {
+    cabResto(R, c, 'Negociaciones', '');
+    pinta(l, lt('Fichajes', '') + vac(((N.querySelector('.em') || {}).textContent || 'No hay jugadores al alcance de tu presupuesto.').trim()));
+  }
+}
+function negos() {
+  const sec = $('negos'), c = CAR(), N = $('m12N'), ng = $('enNg');
+  const on = N && N.querySelector('.st button.on'), tab = on && (/negoTab\('(\w+)'\)/.exec(on.getAttribute('onclick') || '') || [])[1];
+  const nuevo = !!(ng && !ng.hidden), otro = !nuevo && !!(sec && c && N && tab && sec.classList.contains('active'));
+  if (otro) negosOtros(sec, c, N, tab); else ocultar('enNo');
+  if (sec && sec.classList.contains('en-ng') !== (nuevo || otro)) sec.classList.toggle('en-ng', nuevo || otro);
+}
+/* Renovar: lo de siempre (renewPlayer: pregunta los años y abre la ficha) y la lista se repinta con el contrato nuevo */
+function ngRenov(i) { try { renewPlayer(i) } finally { try { negos() } catch (e) { } } }
+
+/* ================= MOMENTO «FICHAJE CERRADO» (MOVIMIENTO.md: el tilde se dibuja y la tarjeta del jugador sube) =================
+   La hoja la abre la lógica (js/mercado/negociacion.js: openModal con «FICHAJE CONFIRMADO»). Acá solo se decora: arriba, un tilde de
+   línea en un círculo (.en-tilde) y la carta del jugador de la guía (.en-card, la del plantel) con su foto, media, posición y nombre;
+   el texto de la lógica queda entero debajo. El momento corre una vez por apertura (openModal reescribe la hoja). */
+const colorClub = club => seguro(() => MCEscudo.colores(club), []).find(h => { const n = parseInt(String(h).slice(1), 16), l = (.299 * (n >> 16) + .587 * (n >> 8 & 255) + .114 * (n & 255)) / 255; return l > .12 && l < .82 }) || '#C9CFCB';
+function fichajeCerrado() {
+  const sh = $('sheet'), ey = sh && sh.querySelector('.eyebrow'), c = CAR();
+  if (!ey || !/FICHAJE CONFIRMADO/.test(ey.textContent) || sh.querySelector('.en-fcm') || !c) return;
+  const nombre = ((sh.querySelector('h2') || {}).textContent || '').trim(), p = (c.players || []).find(x => x.name === nombre); if (!p) return;
+  const u = F().cara(p.name), fit = Math.max(0, Math.min(100, +p.fitness || 0)), box = document.createElement('div');
+  box.className = 'en-fcm'; box.setAttribute('data-tema', 'fijo');
+  box.innerHTML = `<div class="en-tilde" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><path d="M14.5 24.5l6.5 6.5 12.5-13"/></svg></div>`
+    + `<div class="en-card en-fc" data-en-tarjeta style="--k:${esc(colorClub(c.club))};--v:${fit}%"><span class="en-f">${u ? `<img src="${esc(u)}" alt="">` : ''}<span class="en-ov">${esc(p.rating)}</span><span class="en-po">${esc(p.pos)}</span></span><span class="en-nm">${esc(nomCorto(p.name))}</span><span class="en-fb"></span></div>`;
+  sh.insertBefore(box, ey);
+  if (window.MCMov) try { MCMov.momento('fichaje', box) } catch (e) { }
+}
+let pendH = 0;
+const mirarH = () => { const m = $('modal'); if (!m || m.__fxFc) return; m.__fxFc = 1;
+  new MutationObserver(() => { if (!pendH) pendH = requestAnimationFrame(() => { pendH = 0; try { fichajeCerrado() } catch (e) { console.warn('FX fichaje', e) } }) }).observe(m, { childList: true, subtree: true }) };
+
 const FXP = window.FXP = window.FXP || {};
+FXP.fichajeCerrado = fichajeCerrado;
+FXP.ngRenov = ngRenov; FXP.negos = negos;
 FXP.mercado = mercado; FXP.mkFav = fav; FXP.mkEdad = edad; FXP.negociacion = negociacion; FXP.ngAdj = ngAdj; FXP.ngAnos = ngAnos; FXP.ngSeg = ngSeg;
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { mirar(); revisar(); mirarN() }); else { mirar(); revisar(); mirarN() }
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { mirar(); revisar(); mirarN(); mirarH() }); else { mirar(); revisar(); mirarN(); mirarH() }
 })();

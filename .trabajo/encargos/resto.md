@@ -4,6 +4,8 @@ Antes que nada leé COMPLETO /tmp/claude-0/s/798034065334/scratchpad/BRIEF.md (r
 
 Trabajás en /home/user/modo-carrera, en el mismo árbol que otros agentes que hacen OTRAS áreas al mismo tiempo: tocá SOLO los archivos de tu encargo; no hagas commits ni uses git stash / checkout / reset / clean / restore. No dejes archivos temporales en el repo (sondas y copias, en el scratchpad). Sé económico: notas al día después de cada paso, Grep y tramos en vez de releer archivos enormes.
 
+ARCHIVOS COMPARTIDOS (varios agentes a la vez): `css/mc12-diseno.css`, `css/etapa-a.css`, `css/etapa-b.css`, `css/etapa-c.css`, `css/etapa-d.css`, `css/fifa.css`, `js/fifa/fifa.js`, `js/mc12-diseno.js`, `index.html`, `sw.js`, `tests/noche.mjs`, `tests/noche/resto.mjs`: NO los edites. Lo viejo que quede a la vista se pisa u oculta desde tu hoja de área, y los selectores / tramos que quedan MUERTOS en esas hojas los anotás en tus notas bajo el título «PODA» (archivo, selector o rango de líneas, y por qué está muerto): la poda la hace el orquestador al final, de una sola vez. En los archivos que sí son tuyos usá siempre ediciones puntuales (Edit), nunca reescribas un archivo entero.
+
 QUÉ DICE LA GUÍA (GUIA.md, «El resto de la app»): las pantallas que no tienen objetivo propio se arman SOLO con los componentes de la guía: cabecera de sección con su foto, paneles, sub-pestañas, tablas, listas, filas de opciones, cartas y botones. SIN estilos propios por pantalla. La foto de cada cabecera sale de la tabla de esa sección de la guía. Lo de «Qué se elimina de la 13.0» también vale acá (dibujos grandes, verde de fondo de paneles, camisetas lisas como imagen de jugador, píldoras verdes, etc.).
 
 CÓMO

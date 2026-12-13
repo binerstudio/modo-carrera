@@ -10,6 +10,6 @@ PANTALLAS
    segmentados, botones primario / secundario).
 4. Mercado vivo / avisos de mercado de la Etapa C si se dibujan en esta área.
 ARCHIVOS TUYOS: js/fifa/fichajes.js y css/en/fichajes.css (perezosos). De js/mercado/negociacion.js, js/core/08-mc7-market.js o js/mc12-diseno.js no
-toques nada salvo dibujo imprescindible. SOLO PARA BORRAR reglas muertas: tramos `#m12K`, `#m12K2`, `#m12N` de css/mc12-diseno.css.
+toques nada. css/mc12-diseno.css NO se edita: los tramos `#m12K`, `#m12K2`, `#m12N` que queden muertos van a tus notas bajo «PODA».
 NO ROMPER: las objetivo `fichajes` y `negociacion`.
 PRUEBAS QUE PASAN POR ACÁ: tests/mercado.mjs, tests/etapa-b.mjs (negociación simple; ~4 min), tests/etapa-c.mjs (mercado vivo).

@@ -11,7 +11,7 @@ Las objetivo `previa`, `alineaciones`, `menu` y `final` ya están hechas. Falta 
    del partido más de lo que ya hacían (nota pendiente de la pantalla `final`).
 4. Partidos sueltos (torneo, online, federación): la barra `#mcPartBarra` y lo que se vea distinto ahí.
 ARCHIVOS TUYOS: js/fifa/partido.js y css/en/partido.css (perezosos), js/etapa-d/celebraciones.js y js/etapa-d/prensa.js (solo dibujo; se cargan al
-abrir: no pueden engordar), y SOLO PARA BORRAR reglas muertas: css/etapa-d.css (celebraciones, prensa), tramo `#m12M` de css/mc12-diseno.css (OJO: `#m12M`
+abrir: no pueden engordar). Las hojas compartidas (css/etapa-d.css, css/mc12-diseno.css) NO se editan: lo muerto va a tus notas bajo «PODA» (OJO: `#m12M`
 no está siempre oculto). js/partido2d/* y js/core/* no se tocan.
 NO ROMPER: las objetivo `previa`, `alineaciones`, `menu`, `final`.
 PRUEBAS QUE PASAN POR ACÁ: tests/v3juego.mjs (OJO: reescribe tests/out/v3-juego-partido.png y tests/out/v3juego.json, que están en git: no importa, el

@@ -133,6 +133,7 @@ function selector(c) {
   return `<label class="ecSl"><span>Liga o competición</span><select onchange="MCOtras.ver(this.value)">${grp}${cgrp}</select></label>`;
 }
 const tablaHTML = (rows, club, zonas) => `<div class="tw"><table class="ebT ecT"><thead><tr><th>#</th><th class="cl">Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>DG</th><th>Pts</th></tr></thead><tbody>${rows.map((r, i) => `<tr class="${r.name === club ? 'yo' : ''}"><td>${i + 1}</td><td class="cl">${badge(r.name, 18)}<span>${esc(r.name)}</span></td><td>${r.pj}</td><td>${r.g}</td><td>${r.e}</td><td>${r.p}</td><td>${r.dg > 0 ? '+' : ''}${r.dg}</td><td><b>${r.pts}</b></td></tr>`).join('')}</tbody></table></div>`;
+const pest = tabs => `<div class="en-subs" role="tablist">${tabs.map(t => `<button role="tab" class="${OL.tab === t[0] ? 'en-on' : ''}" onclick="MCOtras.tab('${t[0]}')">${t[1]}</button>`).join('')}</div>`;
 const fila = (h, a, x, y, club) => `<div class="ecFx${h === club || a === club ? ' yo' : ''}"><span class="h">${esc(h)}${badge(h, 20)}</span><b class="${x == null ? 'p' : ''}">${x == null ? 'vs' : x + ' - ' + y}</b><span class="a">${badge(a, 20)}${esc(a)}</span></div>`;
 const ranking = (titulo, xs, club) => `<h2>${titulo}</h2>${xs.length ? `<ol class="ecRk">${xs.map((x, i) => `<li class="${x[1] === club ? 'yo' : ''}"><i>${i + 1}</i><span><b>${esc(x[0])}</b><small>${esc(x[1])}</small></span><em>${x[2]}</em></li>`).join('')}</ol>` : '<p class="vacio">Todavía no hay datos.</p>'}`;
 function ligaPropia(c) {
@@ -144,7 +145,7 @@ function vistaLiga(c, k) {
   const propia = k === c.country; let D;
   if (propia) D = ligaPropia(c); else { const s = ligaSim(k, c.season, fracR(c)); if (!s) return '<p class="vacio">Esta liga no tiene equipos cargados.</p>'; D = { tabla: s.tabla, fechas: s.fechas, jugadas: s.jugadas, st: null, n: s.fechas.length } }
   const tabs = [['tabla', 'Tabla'], ['res', 'Resultados'], ['est', 'Estadísticas']];
-  let h = `<div class="ecTabs" role="tablist">${tabs.map(t => `<button role="tab" class="${OL.tab === t[0] ? 'on' : ''}" onclick="MCOtras.tab('${t[0]}')">${t[1]}</button>`).join('')}</div>`;
+  let h = pest(tabs);
   if (OL.tab === 'tabla') h += `<p class="ecNota">${esc(lgName(k))} · ${D.jugadas >= D.n ? 'tabla final' : 'después de la fecha ' + D.jugadas + ' de ' + D.n}</p>` + tablaHTML(D.tabla, c.club);
   else if (OL.tab === 'res') { if (OL.f == null || OL.f >= D.n) OL.f = Math.max(0, Math.min(D.n - 1, D.jugadas - 1)); const r = OL.f;
     h += `<div class="ecNav"><button onclick="MCOtras.fecha(-1)" aria-label="Fecha anterior" ${r <= 0 ? 'disabled' : ''}>${IC.atras}</button><b>Fecha ${r + 1} de ${D.n}</b><button class="sig" onclick="MCOtras.fecha(1)" aria-label="Fecha siguiente" ${r >= D.n - 1 ? 'disabled' : ''}>${IC.atras}</button></div><div class="ecFxs">${(D.fechas[r] || []).map(f => fila(f[0], f[1], f[2], f[3], c.club)).join('')}</div>` }
@@ -156,7 +157,7 @@ function vistaCopa(c, id) {
   const grp = (cp.stages || []).filter(s => s.type === 'grp'), ko = (cp.stages || []).filter(s => s.type === 'ko');
   const tabs = [grp.length ? ['grupos', cp.stages.some(s => s.swiss) ? 'Fase liga' : 'Grupos'] : null, ['cuadro', 'Eliminatorias'], ['est', 'Estadísticas']].filter(Boolean);
   if (!tabs.some(t => t[0] === OL.tab)) OL.tab = tabs[0][0];
-  let h = `<div class="ecTabs" role="tablist">${tabs.map(t => `<button role="tab" class="${OL.tab === t[0] ? 'on' : ''}" onclick="MCOtras.tab('${t[0]}')">${t[1]}</button>`).join('')}</div>`;
+  let h = pest(tabs);
   if (cp.champ) h += `<div class="ebCard camp">${badge(cp.champ, 40)}<div><small>Campeón</small><b>${esc(cp.champ)}</b></div></div>`;
   if (OL.tab === 'grupos') grp.forEach(st => (st.groups || []).forEach((g, gi) => { const t = window.mcGrpTable ? mcGrpTable(st, gi) : []; h += `<h2>${esc(st.swiss ? (st.name || 'Fase liga') : (st.name || 'Grupo') + ' · ' + String.fromCharCode(65 + gi))}</h2>` + tablaHTML(t, c.club) }));
   else if (OL.tab === 'cuadro') { if (!ko.length) h += '<p class="vacio">Las eliminatorias todavía no empezaron.</p>';
@@ -174,8 +175,8 @@ function otras() {
   const c = CAR(); if (!c) return; if (!OL.k) OL.k = 'L:' + c.country;
   const body = OL.k.startsWith('C:') ? vistaCopa(c, OL.k.slice(2)) : vistaLiga(c, OL.k.slice(2));
   let el = document.getElementById('ecOtras'); const y = el ? el.scrollTop : 0; if (el) el.remove();
-  el = document.createElement('div'); el.id = 'ecOtras'; el.className = 'ebPan'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Otras ligas y competiciones');
-  el.innerHTML = `<div class="ebIn"><header class="ebHd"><button class="bk" onclick="MCOtras.cerrar()" aria-label="Volver">${IC.atras}</button><h1>Ligas y competiciones</h1><span></span></header><div class="ebBody">${selector(c)}${body}</div></div>`;
+  el = document.createElement('div'); el.id = 'ecOtras'; el.className = 'ebPan en-capa'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Otras ligas y competiciones');
+  el.innerHTML = `<div class="ebIn">${FX.cabCapa('selecciones', 'Ligas y competiciones', 'Ligas del mundo y copas', 'MCOtras.cerrar()')}<div class="ebBody">${selector(c)}${body}</div></div>`;
   document.body.appendChild(el); el.scrollTop = y;
 }
 window.MCOtras = { abrir(k) { OL.k = k || OL.k; OL.f = null; otras() }, ver(k) { OL.k = k; OL.f = null; OL.tab = 'tabla'; otras() }, tab(t) { OL.tab = t; otras() }, fecha(d) { OL.f = (OL.f || 0) + d; otras() }, cerrar() { const e = document.getElementById('ecOtras'); if (e) e.remove() }, ligaSim, statsLiga, reparto };

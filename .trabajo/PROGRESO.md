@@ -166,3 +166,55 @@ los arreglos se piden al mismo agente con SendMessage (conserva su contexto).
   `body.fx #miH .lr{margin…}`; federación oculta main / nav.nav con `body.fx:has(#mcFed.conNav)`.
 - Copia congelada para correr la suite sin que la contaminen los agentes: `scratchpad/snap` servida en :8090 con `herramientas/suite.sh`
   (resultados en `scratchpad/suite1/`). NO se copia a .trabajo/.
+
+## FASE 3 en marcha (13-dic ~14:00 UTC)
+Encargos: `encargos/resto.md` (común) + `encargos/resto-<área>.md`. Agentes opus en segundo plano (≤6 a la vez):
+- lanzados: plantel · temporada · fichajes · oficina · sistema · torneos
+- en cola (lanzar cuando termine alguno): cuenta · online · federacion · partido
+Base nueva para la fase 3: patrón de capas `.en-capa` + `FX.cabCapa()` + fila `.en-subs` (css/fifa.css, js/fifa/fifa.js), áreas `sistema` y `online`
+registradas (AREAS / JS_CARRERA / sw.js). `.ebPan` sin velo translúcido (fondo de la app). FX.volver() cierra cualquier `.ebPan` con su `.bk`.
+Los agentes NO editan hojas compartidas (mc12-diseno.css, etapa-*.css): anotan «PODA» en sus notas → fase 5c la hace el orquestador.
+Línea de base del arnés del resto (antes de la fase 3): 14 fallas en 7 pantallas (pestanasArriba / barraDeAbajo en ligas-online, torneo-asistente,
+academia, cargar-partida, tienda-gemas, selecciones; panelesRectos plantel-lista; subPestanas selecciones v; barraDeAyuda cargar-partida).
+`resto-cargar-partida` va `sinBarras` (pendiente de poner en el inventario cuando termine sistema).
+Suite sobre copia congelada (con el JS diferido, antes del patrón de capas): rediseno, escritorio, etapa-b, integracion, v3juego, mercado, ficha,
+rotacion, v3marcador, etapa-a, etapa-c → rc=0 (resto corriendo; ver suite1/resumen.txt).
+Mientras tanto el orquestador: fase 4 (movimiento fino con las skills) sobre css/movimiento.css + js/movimiento.js (archivos de la base).
+
+## Sesión del 13-dic (noche) · fase 4 en la base + cierre de áreas de la fase 3
+**Fase 3 — estado de los agentes**
+- TERMINADOS y revisados a ojo (hojas de contacto h y v): fichajes (1.ª vuelta), oficina, sistema.
+- CORRIENDO: plantel (acd467ce65544e832) · temporada (a324b9d24c84ce818) · torneos (a322446c128819838) · fichajes 2.ª vuelta (ad5952bf56f69caae:
+  saca la fila .en-subs de #enNo, lista de objetivos/sugeridos en la negociación, informe + historial debajo de la oferta en el celular, momento
+  «fichaje cerrado» sobre la hoja FICHAJE CONFIRMADO de js/mercado/negociacion.js:185).
+- EN COLA: cuenta · online · federacion · partido (encargos/resto-<área>.md). Sumar al lanzarlos: partido → gol/sorteo/campeón, aviso de logro,
+  conferencia (hoy tapa el final con estilo 12.x) y celebraciones; cuenta → marcador del segmentado + MCMov.ventana; federacion → MCMov.paso en −/+;
+  online/torneos → MCMov.ventana(caja, velo) solo al abrir. A todos: fantasmas [data-en-sale], regla de capas apiladas, .en-subs:not(.en-p).
+**Base (js/movimiento.js, css/movimiento.css, css/fifa.css, js/fifa/fifa.js, js/fifa/partido.js)**
+- Final simulado = un fundido de 200 ms (MOVIMIENTO regla 11): `momento('final', el, {rapido})`; partido.js marca los partidos simulados (envoltura
+  de presentación de mcSimEnd) y los que ya se vieron. Final visto = coreografía completa de la maqueta.
+- «Mejores jugadas»: el final asomaba un cuadro (mostraba el resultado antes de los goles) → previa() lo retiene un cuadro. Arreglado y probado.
+- Capas: al abrir, la pantalla de abajo se funde 170 ms y los bloques suben escalonados; al cerrar, el mismo nodo queda arriba 170 ms como fantasma
+  inerte `[data-en-sale]` (revive si el área lo repinta). `:not([data-en-sale])` en FX.volver, el cierre por pestañas y la regla que oculta main.
+- `MCMov.ventana(caja, velo)` para ventanas propias de un área; caja y gemas ruedan (400 ms, misma carrera); `MCMov.precargar(fotosAntes())` al quedar
+  visible la app (no bajo prueba, ni con saveData / 2G).
+- CHOQUE DE NOMBRES `.en-subs` (fila propia de sub-pestañas vs. tira de suplentes `.en-p.en-subs`): rompía el objetivo plantel y el arnés daba OK.
+  Base → `:is(#enSub,.en-subs:not(.en-p))` (8 reglas). Pedido a plantel: acotar su hoja a `.en-p.en-subs` y sumar control geométrico a su ficha.
+  ⇒ EL ARNÉS ES FLOJO: siempre mirar las comparar-*.jpg.
+- FICHAJES · funciones que se habían perdido: con una negociación abierta no se podía abrir Renovaciones ni Cedidos (negoFichajes() elige solo al
+  primer objetivo, así que #enNo casi nunca se veía). Ahora #enSub = Mercado · Negociaciones · Lista de deseos · Ventas · Historial · Ofertas ·
+  Renovaciones · Cedidos (las 5 de la maqueta en su orden + lo que el juego tiene de más). subActiva lee `#m12N .st button.on`.
+  Para el informe: la fila tiene 3 destinos más que la maqueta.
+- Capas abiertas desde el inicio sin carrera: se ven las barras del inicio (`:is(#miH,#enTopI) :is(.top,.fx-tabs){visibility:visible}`); tocarlas cierra.
+- Inventario (tests/noche/resto.mjs): +21 entradas (fichajes 6, oficina 7, sistema 4 + cargar-partida sinBarras, 2 desde el inicio).
+  `noticia-hoja` y `compromisos` son ventanas con velo: `sinBarras` + `sinReglas.subPestanas`.
+**Para el informe (nuevo)**
+- El menú del club (#ebClubMenu) SÍ es un menú desplegable anclado: sale de la ficha del club con scale(.97) (oficina.css) → fila «Menús desplegables».
+- Fichajes · afuera: fechas en Ofertas / Historial (no se guardan: negociacion.js:73, mc12-diseno.js:384-386); «Mercado vivo».
+- Ajustes: la «ayuda» bajo cada opción no va (el juego no tiene texto por opción, js/core/04-mc6-ui-js.js:68-73).
+- No verificable sin un celular real: hover pegado, :active en iPhone, gesto de la hoja, zonas seguras, teclado.
+- tests/movimiento.mjs: 25 pasos, 58 s con la máquina cargada (límite 60) → mirar en CI.
+**PODA anotada por los agentes** (fase 5c): notas/fichajes.md, notas/oficina.md («FASE 3 · PODA»), notas/sistema.md; resumen en sus informes
+(css/etapa-b.css, css/etapa-d.css, css/mc12-diseno.css).
+**Pruebas viejas de diseño a actualizar (fase 6)**: tests/logo.mjs (8), tests/escritorio.mjs, tests/etapa-b.mjs regla de rayas/dorado (10-ficha-atributos
+`I.a`, 15-calendario `SPAN.cbx`), tests/etapa-c.mjs 01-calendario-marcado — esperar a que terminen plantel y temporada (puede que lo arreglen ellos).

@@ -278,3 +278,328 @@ body.fx #league.en-copa>#m12L:not(#_#_){display:none!important}
  .en-s-copas .ea-copa :is(th,td):nth-child(n+4):nth-child(-n+8){display:none}
  .en-cpgr{padding:0 12px 12px}
 }
+
+/* ===== FASE 3 · RESTO: capas Internacional (#ecInter, MCInter) y Otras ligas y competiciones (#ecOtras, MCOtras) =====
+   .en-capa + FX.cabCapa('selecciones') (lo pone el módulo); adentro, el DOM de js/etapa-c con los componentes de la guía:
+   sub-pestañas (.en-subs), segmentado de fases (.ecSub), paneles (.ecFxs, .ecRk, .ecBox, .tw, .ebCard), mosaicos de lista
+   (.ecIt), botones (.ecBtn) y selector (.ecSl). Pisa css/etapa-c.css solo dentro de estas dos capas. */
+.en-capa:is(#ecInter,#ecOtras) .ebBody{display:flex;flex-direction:column;gap:var(--en-gap)}
+.en-capa:is(#ecInter,#ecOtras) .ebBody>*{margin:0}
+.en-capa:is(#ecInter,#ecOtras) .en-subs{margin:2px 0 0;overflow-x:auto;scrollbar-width:none}
+.en-capa:is(#ecInter,#ecOtras) .ebBody h2{margin:8px 0 0!important;font:800 17px/1 var(--fx-f)!important;text-transform:uppercase;letter-spacing:.02em;color:var(--en-w)}
+.en-capa:is(#ecInter,#ecOtras) .ecNota{margin:0;font:600 13px/1.35 var(--fx-f);color:var(--en-mut)}
+.en-capa:is(#ecInter,#ecOtras) .vacio{margin:0;padding:14px 16px;background:var(--en-pan);border-top:1px solid rgb(var(--en-v) / .09);border-radius:var(--en-r);font:600 14px/1.35 var(--fx-f);color:var(--en-tx2)}
+/* paneles */
+.en-capa:is(#ecInter,#ecOtras) :is(.ecFxs,.ecRk,.ecBox,.tw,.ebCard){background:var(--en-pan)!important;border:0!important;border-top:1px solid rgb(var(--en-v) / .09)!important;border-radius:var(--en-r)!important;box-shadow:var(--en-sombra);overflow:hidden}
+/* mosaicos de lista (competiciones, torneos, campeones, ofertas) */
+.en-capa:is(#ecInter,#ecOtras) .ecLst{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--en-gap);margin:0}
+.en-capa:is(#ecInter,#ecOtras) .ecIt{min-height:62px;margin:0;padding:12px 16px;gap:12px;background:var(--en-pan)!important;border:0!important;border-top:1px solid rgb(var(--en-v) / .09)!important;border-radius:var(--en-r)!important;box-shadow:var(--en-sombra);color:var(--en-w);text-align:left;font-family:var(--fx-f)}
+.en-capa:is(#ecInter,#ecOtras) button.ecIt{cursor:pointer;width:100%}
+.en-capa:is(#ecInter,#ecOtras) button.ecIt::after{content:"";flex:none;width:7px;height:7px;border:solid var(--en-mut);border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:4px}
+.en-capa:is(#ecInter,#ecOtras) .ecIt b{font:800 16px/1.1 var(--fx-f);text-transform:uppercase;letter-spacing:.01em}
+.en-capa:is(#ecInter,#ecOtras) .ecIt small{margin-top:4px;font:600 12.5px/1.2 var(--fx-f);color:var(--en-mut)}
+.en-capa:is(#ecInter,#ecOtras) .ecIt .tag{border-radius:var(--en-r);font:700 11px/1 var(--fx-f);text-transform:uppercase;letter-spacing:.06em;padding:5px 8px}
+.en-capa:is(#ecInter,#ecOtras) .ecIt .tag.ok{color:var(--en-okx)}
+.en-capa:is(#ecInter,#ecOtras) .ecFlag{font-size:22px}
+/* filas de partidos */
+.en-capa:is(#ecInter,#ecOtras) .ecFx{grid-template-columns:minmax(0,1fr) 58px minmax(0,1fr);min-height:37px;padding:6px 14px;border-bottom:0;border-top:1px solid rgb(var(--en-v) / .05);font:600 14px/1.2 var(--fx-f);color:var(--en-w)}
+.en-capa:is(#ecInter,#ecOtras) .ecFx:first-child{border-top:0}
+.en-capa:is(#ecInter,#ecOtras) .ecFx b{display:inline-flex;align-items:center;justify-content:center;flex-direction:column;min-height:24px;padding:0 6px;border-radius:2px;background:rgb(var(--en-v) / .06);font:800 14px/1 var(--fx-f);font-variant-numeric:tabular-nums}
+.en-capa:is(#ecInter,#ecOtras) .ecFx b.p{background:none;color:var(--en-mut);font-weight:700}
+.en-capa:is(#ecInter,#ecOtras) .ecFx .w{color:var(--en-b);font-weight:800}
+.en-capa:is(#ecInter,#ecOtras) :is(.ecFx,.ecRk li,.ecT tr).yo{background:rgba(242,194,48,.16)!important;box-shadow:inset 3px 0 0 var(--en-y);font-weight:800}
+.en-capa:is(#ecInter,#ecOtras) .ecFxs>.ecNota{padding:8px 14px 0!important}
+/* tablas */
+.en-capa:is(#ecInter,#ecOtras) .ecT{width:100%;border-collapse:collapse;font:600 14px/1.2 var(--fx-f)}
+.en-capa:is(#ecInter,#ecOtras) .ecT th{padding:10px 14px 6px;font:700 10px/1 var(--fx-f);color:var(--en-mut);letter-spacing:.1em;text-transform:uppercase;text-align:right;background:none;border:0}
+.en-capa:is(#ecInter,#ecOtras) .ecT td{padding:6px 14px;text-align:right;font-variant-numeric:tabular-nums;border:0;border-top:1px solid rgb(var(--en-v) / .05);color:var(--en-w)}
+.en-capa:is(#ecInter,#ecOtras) .ecT :is(th,td):first-child{width:34px;text-align:left;color:var(--en-mut)}
+.en-capa:is(#ecInter,#ecOtras) .ecT :is(th,td).cl{text-align:left}
+.en-capa:is(#ecInter,#ecOtras) .ecT td.cl{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.en-capa:is(#ecInter,#ecOtras) .ecT td.cl img{width:18px;height:18px;object-fit:contain}
+.en-capa:is(#ecInter,#ecOtras) .ecT tr.yo td:first-child{color:var(--en-yx)}
+/* rankings y jugadores */
+.en-capa:is(#ecInter,#ecOtras) .ecRk li{min-height:44px;padding:6px 14px;border-bottom:0;border-top:1px solid rgb(var(--en-v) / .05)}
+.en-capa:is(#ecInter,#ecOtras) .ecRk li:first-child{border-top:0}
+.en-capa:is(#ecInter,#ecOtras) .ecRk .ecFlag{flex:none}
+@media (min-width:601px){.en-capa:is(#ecInter,#ecOtras) .ecRk{columns:2;column-gap:0}.en-capa:is(#ecInter,#ecOtras) .ecRk li{break-inside:avoid}.en-capa:is(#ecInter,#ecOtras) .ecRk li:nth-child(n){border-top:1px solid rgb(var(--en-v) / .05)}}
+.en-capa:is(#ecInter,#ecOtras) .ecRk i{color:var(--en-mut);font:700 13px/1 var(--fx-f);font-variant-numeric:tabular-nums}
+.en-capa:is(#ecInter,#ecOtras) .ecRk b{font:700 14px/1.15 var(--fx-f)}
+.en-capa:is(#ecInter,#ecOtras) .ecRk small{font:600 11.5px/1.3 var(--fx-f);color:var(--en-mut)}
+.en-capa:is(#ecInter,#ecOtras) .ecRk em{font:800 15px/1 var(--fx-f);font-style:normal;font-variant-numeric:tabular-nums}
+.en-capa:is(#ecInter,#ecOtras) .ecJug{padding:6px 14px;border-bottom:0;border-top:1px solid rgb(var(--en-v) / .05);font:600 14px/1.2 var(--fx-f)}
+.en-capa:is(#ecInter,#ecOtras) .ecJug:first-child{border-top:0}
+.en-capa:is(#ecInter,#ecOtras) .ecJug small{color:var(--en-mut)}
+.en-capa:is(#ecInter,#ecOtras) .ecJug .ps{color:var(--en-yx);font-weight:800}
+.en-capa:is(#ecInter,#ecOtras) .ecJug .gr{font-weight:800}
+.en-capa:is(#ecInter,#ecOtras) .ecJug .ck{border-radius:2px;border-color:rgb(var(--en-v) / .35)}
+.en-capa:is(#ecInter,#ecOtras) .ecJug .ck.on{background:var(--en-y);border-color:var(--en-y);color:#141414}
+.en-capa:is(#ecInter,#ecOtras) .ecJug .ac{border-radius:var(--en-r);font:800 11px/1 var(--fx-f);text-transform:uppercase;letter-spacing:.05em;background:rgb(var(--en-v) / .08);border:1px solid rgb(var(--en-v) / .22)}
+/* datos (como .en-kpi) y tarjeta del campeón / selección */
+.en-capa:is(#ecInter,#ecOtras) .ecKpi{margin:0;grid-template-columns:repeat(auto-fit,minmax(108px,1fr))}
+.en-capa:is(#ecInter,#ecOtras) .ecKpi>div{background:rgb(var(--en-k) / .82);border:0;border-top:1px solid var(--en-line);border-radius:2px;padding:9px 14px}
+.en-capa:is(#ecInter,#ecOtras) .ecKpi small{font:700 10px/1 var(--fx-f);color:var(--en-mut);letter-spacing:.1em;text-transform:uppercase}
+.en-capa:is(#ecInter,#ecOtras) .ecKpi b{font:800 22px/1 var(--fx-f);margin-top:6px}
+.en-capa:is(#ecInter,#ecOtras) .ebCard{display:flex;align-items:center;gap:14px;padding:12px 16px}
+.en-capa:is(#ecInter,#ecOtras) .ebCard small{display:block;font:700 10px/1 var(--fx-f);color:var(--en-mut);letter-spacing:.1em;text-transform:uppercase}
+.en-capa:is(#ecInter,#ecOtras) .ebCard b{display:block;margin-top:5px;font:800 19px/1 var(--fx-f);text-transform:uppercase}
+.en-capa:is(#ecInter,#ecOtras) .ebCard img{width:40px;height:40px;object-fit:contain}
+/* botones (primario amarillo, secundario translúcido con borde) */
+.en-capa:is(#ecInter,#ecOtras) .ecBtn{width:auto;align-self:flex-start;height:40px;margin:0;padding:0 16px;border-radius:var(--en-r)!important;background:rgb(var(--en-v) / .08);border:1px solid rgb(var(--en-v) / .22);color:var(--en-w);font:800 14px/1 var(--fx-f);text-transform:uppercase;letter-spacing:.05em;box-shadow:none}
+.en-capa:is(#ecInter,#ecOtras) .ecBtn.pri{background:var(--en-y)!important;border-color:var(--en-y);color:#141414!important}
+.en-capa:is(#ecInter,#ecOtras) .ecBtn svg{width:16px;height:16px}
+/* selector y navegación de fechas */
+.en-capa:is(#ecInter,#ecOtras) .ecSl{display:flex;align-items:center;gap:12px;margin:0;padding:10px 16px;background:var(--en-pan);border-top:1px solid rgb(var(--en-v) / .09);border-radius:var(--en-r);box-shadow:var(--en-sombra)}
+.en-capa:is(#ecInter,#ecOtras) .ecSl span{flex:none;margin:0;font:700 10px/1 var(--fx-f);color:var(--en-mut);letter-spacing:.1em;text-transform:uppercase}
+.en-capa:is(#ecInter,#ecOtras) .ecSl select{flex:1;min-width:0;max-width:420px;height:38px;border-radius:var(--en-r)!important;border:1px solid rgb(var(--en-v) / .22);background-color:rgb(var(--en-v) / .06);color:var(--en-w);font:700 15px/1 var(--fx-f)}
+.en-capa:is(#ecInter,#ecOtras) .ecNav{margin:0;padding:8px 10px;background:var(--en-pan);border-top:1px solid rgb(var(--en-v) / .09);border-radius:var(--en-r)}
+.en-capa:is(#ecInter,#ecOtras) .ecNav b{font:800 16px/1 var(--fx-f);text-transform:uppercase}
+.en-capa:is(#ecInter,#ecOtras) .ecNav button{width:36px;height:36px;border-radius:var(--en-r)!important;border:1px solid rgb(var(--en-v) / .22);background:rgb(var(--en-v) / .08)}
+.en-capa:is(#ecInter,#ecOtras) .ecNav+.ecFxs{margin-top:calc(-1 * var(--en-gap) - 1px);border-top-left-radius:0!important;border-top-right-radius:0!important}
+/* fases de una competición: segmentado (la elegida en amarillo) */
+.en-capa:is(#ecInter,#ecOtras) .ecSub{display:flex;gap:4px;margin:0;padding:0;border:0;overflow-x:auto;scrollbar-width:none}
+.en-capa:is(#ecInter,#ecOtras) .ecSub button{flex:none;height:32px;padding:0 14px;border:0!important;border-radius:var(--en-r)!important;background:var(--en-pan);color:var(--en-tx2);font:700 13px/1 var(--fx-f);text-transform:uppercase;letter-spacing:.05em}
+.en-capa:is(#ecInter,#ecOtras) .ecSub button.on{background:var(--en-y)!important;color:#141414!important}
+@media (max-width:600px){
+ .en-capa:is(#ecInter,#ecOtras) .ecLst{grid-template-columns:1fr}
+ .en-capa:is(#ecInter,#ecOtras) .ecSl{flex-direction:column;align-items:stretch;gap:8px}
+ .en-capa:is(#ecInter,#ecOtras) .ecSl select{max-width:none}
+ .en-capa:is(#ecInter,#ecOtras) .ecT :is(th,td){padding-left:9px;padding-right:9px}
+ .en-capa:is(#ecInter,#ecOtras) .ecT :is(th,td):nth-child(n+4):nth-child(-n+6){display:none}
+ .en-capa:is(#ecInter,#ecOtras) .ecFx{padding:6px 10px;font-size:13px}
+}
+
+/* ===== FASE 3 · RESTO: MUNDO (#world, renderWorld de js/mc10-ui.js) =====
+   Cabecera de sección #enWc (FX.cab 'selecciones', la pone js/fifa/temporada.js) en lugar del .m12-hero; #mc10WTabs = sub-pestañas
+   (.en-subs); cada .card = panel; .statsrow = fila de lista; tablas como .en-tb; selects y chips con los componentes de la guía. */
+body.fx #world{display:none}
+body.fx #world.active{display:flex;flex-direction:column;gap:var(--en-gap);max-width:none!important;margin:0!important;padding:0!important;font-family:var(--fx-f);color:var(--en-w)}
+body.fx #world>:is(.m12-hero,.eyebrow,h1){display:none!important}
+body.fx #world>#enWc{display:block}
+#world #mc10WTabs.en-subs{display:flex;gap:22px;margin:2px 0 0;padding:0;border:0;overflow-x:auto;scrollbar-width:none;background:none;box-shadow:none}
+#world #mc10WTabs.en-subs::-webkit-scrollbar{display:none}
+body.fx #world #mc10WTabs.en-subs>button{flex:none;height:auto;min-height:0;margin:0;padding:6px 0;border:0;border-bottom:2px solid transparent;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--en-mut)!important;font:700 13px/1 var(--fx-f);text-transform:uppercase;letter-spacing:.07em;white-space:nowrap}
+body.fx #world #mc10WTabs.en-subs>button.on{color:var(--en-w)!important;border-bottom-color:var(--en-y)}
+body.fx #world #mc10WBody{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:var(--en-gap);align-items:start;margin:0;padding:0}
+body.fx #world #mc10WBody.m12-one,body.fx #world #mc10WBody>.m12-span{grid-template-columns:1fr;grid-column:1/-1}
+/* paneles */
+body.fx #world .card{margin:0!important;padding:0 0 6px!important;background:var(--en-pan)!important;border:0!important;border-top:1px solid rgb(var(--en-v) / .09)!important;border-radius:var(--en-r)!important;box-shadow:var(--en-sombra)!important;color:var(--en-w);overflow:hidden;min-width:0}
+body.fx #world .card .eyebrow{margin:0;padding:13px 16px 0;font:700 10px/1 var(--fx-f)!important;letter-spacing:.1em!important;color:var(--en-yx)!important;text-transform:uppercase}
+body.fx #world .card h2{margin:0!important;padding:13px 16px 9px!important;font:800 19px/1 var(--fx-f)!important;letter-spacing:.02em!important;text-transform:uppercase;color:var(--en-w)!important}
+body.fx #world .card .eyebrow+h2{padding-top:6px!important}
+body.fx #world .card .between{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-right:14px}
+body.fx #world .card .between .tag,body.fx #world .card .tag{flex:none;margin-top:12px;padding:5px 8px;border-radius:var(--en-r)!important;border:1px solid rgb(var(--en-v) / .22)!important;background:rgb(var(--en-v) / .06)!important;color:var(--en-tx2)!important;font:700 11px/1 var(--fx-f)!important;text-transform:uppercase;letter-spacing:.05em}
+body.fx #world .card :is(p.tiny,p:not([class])){margin:0;padding:0 16px 10px;font:600 13px/1.35 var(--fx-f)!important;color:var(--en-mut)!important}
+body.fx #world .card>select,body.fx #world .card>.between+select{display:block;width:calc(100% - 32px);max-width:460px;height:40px;margin:0 16px 12px!important;padding:0 12px;border-radius:var(--en-r)!important;border:1px solid rgb(var(--en-v) / .22)!important;background-color:rgb(var(--en-v) / .06)!important;color:var(--en-w)!important;font:700 15px/1 var(--fx-f)!important}
+/* filas de lista */
+body.fx #world .card .statsrow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:37px;margin:0!important;padding:6px 16px!important;border:0!important;border-top:1px solid rgb(var(--en-v) / .05)!important;border-radius:0!important;background:none!important;font:600 14px/1.25 var(--fx-f)!important;color:var(--en-w)}
+body.fx #world .card .statsrow>span{min-width:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+body.fx #world .card .statsrow>b{flex:none;font:800 15px/1.1 var(--fx-f)!important;font-variant-numeric:tabular-nums;text-align:right}
+body.fx #world .card .statsrow img{width:18px;height:18px;object-fit:contain}
+body.fx #world .card .muted,body.fx #world .card .tiny.muted{color:var(--en-mut)!important}
+body.fx #world .card .gold{color:var(--en-yx)!important}
+body.fx #world .card .pp{display:inline-block;min-width:30px;font:800 11px/1 var(--fx-f);color:var(--en-yx);background:none;border:0;padding:0}
+body.fx #world .card details{border-top:1px solid rgb(var(--en-v) / .05)}
+body.fx #world .card details>summary{padding:10px 16px;font:700 12px/1 var(--fx-f)!important;letter-spacing:.06em;text-transform:uppercase;color:var(--en-yx)!important;cursor:pointer}
+body.fx #world .card .btn{display:inline-flex;align-items:center;justify-content:center;height:36px;margin:0 16px 10px;width:auto!important;padding:0 16px;border-radius:var(--en-r)!important;background:rgb(var(--en-v) / .08)!important;border:1px solid rgb(var(--en-v) / .22)!important;color:var(--en-w)!important;font:800 14px/1 var(--fx-f)!important;text-transform:uppercase;letter-spacing:.05em;box-shadow:none!important}
+body.fx #world .card .btn.small{height:30px;margin:0;font-size:12px!important;padding:0 12px}
+body.fx #world .card>p:first-child{padding-top:14px}
+/* ficha del club (mcFichaClubHTML, js/plantel/ficha.js:147): filas de dato y del plantel; la media sin píldora verde */
+body.fx #world .card .mc4-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px;margin:0;padding:6px 16px;border:0;border-top:1px solid rgb(var(--en-v) / .05);font:600 14px/1.25 var(--fx-f)}
+body.fx #world .card .mc4-row>b{font:800 14px/1.2 var(--fx-f);text-align:right}
+body.fx #world .card .mc4-nota{margin:0;padding:8px 16px 10px;font:600 12.5px/1.35 var(--fx-f);color:var(--en-mut)}
+body.fx #world .card .between .m12-grl{margin:12px 0 0}
+body.fx #world .card .m12-grl{min-width:0;padding:0;background:none!important;border:0!important;box-shadow:none!important;color:var(--en-w)!important;font:800 18px/1 var(--fx-f);font-variant-numeric:tabular-nums}
+body.fx #world .card .mc4-pl{display:grid;grid-template-columns:38px minmax(0,1fr) auto 12px;align-items:center;gap:10px;width:100%;min-height:44px;margin:0;padding:6px 16px;border:0;border-top:1px solid rgb(var(--en-v) / .05);border-radius:0!important;background:none!important;box-shadow:none;color:var(--en-w);text-align:left;font:700 14px/1.15 var(--fx-f);cursor:pointer}
+body.fx #world .card .mc4-pl small{display:block;font:600 11.5px/1.3 var(--fx-f);color:var(--en-mut)}
+body.fx #world .card .mc4-pl>span:last-child{color:var(--en-mut)}
+body.fx #world .card .mc4-tag{margin-left:6px;padding:2px 5px;border-radius:2px;font:700 10px/1 var(--fx-f);text-transform:uppercase;letter-spacing:.05em;background:rgb(var(--en-v) / .08);color:var(--en-tx2)}
+body.fx #world .card .mc4-tag.les{color:var(--en-redx)}
+/* chips de confederación: segmentado, la elegida en amarillo */
+body.fx #world .mc10-chips{display:flex;flex-wrap:wrap;gap:4px;margin:0;padding:0 16px 10px}
+body.fx #world .mc10-chip{height:30px;margin:0;padding:0 12px;border:0!important;border-radius:var(--en-r)!important;background:rgb(var(--en-v) / .06)!important;color:var(--en-tx2)!important;font:700 12px/1 var(--fx-f)!important;text-transform:uppercase;letter-spacing:.05em;box-shadow:none!important}
+body.fx #world .mc10-chip.on{background:var(--en-y)!important;color:#141414!important}
+/* tablas (grupos de copa, ligas del mundo) */
+body.fx #world .mc-tw{margin:0;padding:0;border:0;background:none;overflow-x:auto}
+body.fx #world table.mc-tbl{width:100%;border-collapse:collapse;background:none;font:600 14px/1.2 var(--fx-f)}
+body.fx #world table.mc-tbl th{padding:8px 14px 6px;background:none!important;border:0!important;font:700 10px/1 var(--fx-f)!important;color:var(--en-mut)!important;letter-spacing:.1em;text-transform:uppercase;text-align:right}
+body.fx #world table.mc-tbl td{padding:5.5px 14px;text-align:right;font-variant-numeric:tabular-nums;border:0!important;border-top:1px solid rgb(var(--en-v) / .05)!important;background:none;color:var(--en-w)}
+body.fx #world table.mc-tbl :is(th,td):first-child{width:34px;text-align:left;color:var(--en-mut)!important;padding-right:0}
+body.fx #world table.mc-tbl :is(th,td).cl{text-align:left}
+body.fx #world table.mc-tbl tr.you td{background:rgba(242,194,48,.16)!important;font-weight:800}
+body.fx #world table.mc-tbl tr.you td:first-child{box-shadow:inset 3px 0 0 var(--en-y);color:var(--en-yx)!important}
+body.fx #world .mc-cl{display:inline-flex;align-items:center;gap:8px}
+/* cruces sueltos (.mc-fx) */
+body.fx #world .mc-fx{display:grid;grid-template-columns:minmax(0,1fr) 58px minmax(0,1fr);align-items:center;gap:8px;min-height:37px;margin:0;padding:6px 16px;border:0;border-top:1px solid rgb(var(--en-v) / .05);border-radius:0;background:none;font:600 14px/1.2 var(--fx-f)}
+body.fx #world .mc-fx.you{background:rgba(242,194,48,.16);box-shadow:inset 3px 0 0 var(--en-y);font-weight:800}
+body.fx #world .mc-fx .mc-s{text-align:center;font:800 14px/1 var(--fx-f);font-variant-numeric:tabular-nums}
+body.fx #world .mc10-step{margin:6px 16px 0;padding:8px 0 4px;border:0;background:none;font:700 10px/1 var(--fx-f)!important;letter-spacing:.1em;color:var(--en-mut)!important;text-transform:uppercase}
+@media (max-width:600px){
+ body.fx #world #mc10WBody{grid-template-columns:1fr}
+ body.fx #world .card h2{font-size:16px!important;padding:11px 14px 7px!important}
+ body.fx #world .card .statsrow,body.fx #world .mc-fx{padding:6px 14px!important}
+ body.fx #world table.mc-tbl :is(th,td){padding-left:10px;padding-right:10px}
+}
+
+/* ===== FASE 3 · RESTO: RESULTADOS (#enTp.en-s-resultados: la Tabla con los partidos de la fecha; js/fifa/temporada.js) ===== */
+.en-s-temporada .en-tph .en-nv{display:inline-flex;align-items:center;gap:10px;flex:none;align-self:center}
+.en-s-temporada .en-nvb{display:inline-grid;place-items:center;width:28px;height:28px;padding:0;border-radius:var(--en-r);border:1px solid rgb(var(--en-v) / .22);background:rgb(var(--en-v) / .06);cursor:pointer}
+.en-s-temporada .en-nvb .en-i{width:14px;height:14px}
+.en-s-temporada .en-nvb[disabled]{opacity:.35;cursor:default}
+.en-s-temporada .en-tb.en-rs{width:100%;table-layout:fixed;font-size:14px}
+.en-s-temporada .en-tb.en-rs td{padding:0 14px;height:33px;text-align:left}
+.en-s-temporada .en-tb.en-rs td:first-child{width:auto;color:inherit;padding-right:0}
+.en-s-temporada .en-tb.en-rs td.cl{display:table-cell;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.en-s-temporada .en-tb.en-rs td.cl>*{vertical-align:middle}
+.en-s-temporada .en-tb.en-rs td.cl b{font-weight:inherit}
+.en-s-temporada .en-tb.en-rs td.cl .badge-wrap,.en-s-temporada .en-tb.en-rs td.cl img{display:inline-flex;margin:0 8px}
+.en-s-temporada .en-tb.en-rs td.en-lo{text-align:right}
+.en-s-temporada .en-tb.en-rs td.en-mk{display:table-cell;width:76px;padding:0;text-align:center}
+.en-s-temporada .en-tb.en-rs td.en-mk b{display:inline-block;min-width:52px;padding:5px 0;border-radius:2px;background:rgb(var(--en-v) / .07);font:800 14px/1 'Barlow Semi Condensed';font-variant-numeric:tabular-nums}
+.en-s-temporada .en-tb.en-rs td.en-mk b.en-pj{background:none;color:var(--en-mut);font-weight:700}
+.en-s-temporada .en-tb.en-rs tr.en-yo td:first-child{color:var(--en-b)}
+.en-s-resultados .en-leg{justify-content:space-between}
+@media(max-width:600px){
+ .en-s-temporada .en-tb.en-rs td{padding:0 6px;font-size:13px}
+ .en-s-temporada .en-tb.en-rs td.cl .badge-wrap,.en-s-temporada .en-tb.en-rs td.cl img{margin:0 5px}
+ .en-s-temporada .en-tb.en-rs td.en-mk{width:58px}
+ .en-s-temporada .en-tb.en-rs td.en-mk b{min-width:44px}
+}
+
+/* ===== FASE 3 · RESTO: CALENDARIO y ESTADÍSTICAS (#enLv antes del #m12L; js/fifa/temporada.js liga2()) ===== */
+#enLv{display:flex;flex-direction:column;gap:var(--en-gap);margin:0 0 var(--en-gap)}
+#enLv[hidden]{display:none}
+#enLv .en-sh .en-rt{gap:16px}
+#enLv button{font-family:'Barlow Semi Condensed';margin:0;min-height:0;min-width:0;cursor:pointer}
+#enLv button:active{transform:none}
+#enLv .en-lk{display:inline-flex;align-items:center;gap:3px;margin:0;padding:8px 4px;border:0;background:none;font:700 10.5px/1 'Barlow Semi Condensed';letter-spacing:.1em;text-transform:uppercase;color:var(--en-w);white-space:nowrap}
+#enLv .en-lk .en-i{width:12px;height:12px}
+.en-s-estadisticas .en-stq{display:flex;flex-direction:column;padding-bottom:6px}
+.en-s-estadisticas .en-vac{padding:14px 16px;font:600 13px/1.3 'Barlow Semi Condensed';color:var(--en-mut)}
+/* estadísticas: el #m12L (cabecera vieja + #leagueContent con las .card) queda oculto */
+body.fx #league.en-est>#m12L:not(#_#_){display:none!important}
+.en-s-estadisticas .en-stg2{display:grid;grid-template-columns:1fr 1fr;gap:var(--en-gap);align-items:start}
+.en-s-estadisticas .en-stg2:empty{display:none}
+.en-s-estadisticas .en-stq .en-lr{display:flex;align-items:center;gap:10px;height:44px;padding:0 16px}
+.en-s-estadisticas .en-stq .en-lr em{width:20px;flex:none;font:700 13px/1 'Barlow Semi Condensed';font-style:normal;color:var(--en-mut);font-variant-numeric:tabular-nums}
+.en-s-estadisticas .en-stq .en-lr .en-th{width:32px;height:32px;flex:none}
+.en-s-estadisticas .en-stq .en-lr .en-th.en-cara{background-size:cover;background-position:center top}
+.en-s-estadisticas .en-stq .en-lr span{flex:1;min-width:0}
+.en-s-estadisticas .en-stq .en-lr span b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.en-s-estadisticas .en-stq .en-lr small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.en-s-estadisticas .en-stq .en-lr .badge-wrap{display:inline-flex;flex:none}
+.en-s-estadisticas .en-stq .en-lr .en-val{min-width:26px}
+.en-s-estadisticas .en-stq .en-lr.en-yo{background:rgba(242,194,48,.16);box-shadow:inset 3px 0 0 var(--en-y)}
+.en-s-estadisticas .en-stq .en-lr.en-yo em{color:var(--en-yx)}
+.en-s-estadisticas .en-stq:last-child .en-lr.en-yo{background:none;box-shadow:none}
+.en-s-estadisticas .en-stq:last-child .en-lr.en-yo em{color:var(--en-mut)}
+/* calendario: el DOM del juego con los componentes de la guía */
+body.fx #league.en-cal #m12L :is(.hdr,.ecOtl){display:none!important}
+body.fx #league.en-cal #m12L .w{max-width:none;margin:0;padding:0}
+body.fx #league.en-cal #m12L .g2.cal{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:var(--en-gap);align-items:start;margin:0}
+body.fx #league.en-cal #m12L .cl1,body.fx #league.en-cal #m12L .sd{display:flex;flex-direction:column;gap:var(--en-gap);min-width:0}
+body.fx #league.en-cal #m12L .pn{margin:0!important;padding:0 0 8px!important;background:var(--en-pan)!important;border:0!important;border-top:1px solid rgb(var(--en-v) / .09)!important;border-radius:var(--en-r)!important;box-shadow:var(--en-sombra)!important;color:var(--en-w)}
+body.fx #league.en-cal #m12L :is(.th2,.pn h3){display:flex;align-items:center;gap:8px;margin:0!important;padding:13px 16px 9px!important;border:0!important;background:none!important;font:800 19px/1 'Barlow Semi Condensed'!important;text-transform:uppercase;letter-spacing:.02em;color:var(--en-w)!important}
+body.fx #league.en-cal #m12L :is(.th2,.pn h3) svg{display:none}
+body.fx #league.en-cal #m12L .th2 b{font:inherit}
+body.fx #league.en-cal #m12L .ecAy{margin:0;padding:0 16px 10px;font:600 13px/1.35 'Barlow Semi Condensed';color:var(--en-mut)}
+body.fx #league.en-cal #m12L .ecSel{margin:0 16px 10px;padding:8px 10px 8px 14px;border-radius:var(--en-r)!important;background:rgba(242,194,48,.12)!important;box-shadow:inset 3px 0 0 var(--en-y);font:600 14px/1.2 'Barlow Semi Condensed'}
+body.fx #league.en-cal #m12L .ecSel button{height:36px;border-radius:var(--en-r)!important;font:800 13px/1 'Barlow Semi Condensed';text-transform:uppercase;letter-spacing:.05em}
+body.fx #league.en-cal #m12L .ecSel .sec{background:rgb(var(--en-v) / .08)!important;border:1px solid rgb(var(--en-v) / .22)!important;color:var(--en-w)!important}
+body.fx #league.en-cal #m12L .ecSel .pri{background:var(--en-y)!important;color:#141414!important}
+body.fx #league.en-cal #m12L :is(.mn,.mn2){display:flex;align-items:center;justify-content:space-between;gap:10px;width:auto;max-width:none;height:auto;margin:0 16px 8px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+body.fx #league.en-cal #m12L :is(.mn,.mn2) b{font:800 16px/1 'Barlow Semi Condensed'!important;text-transform:uppercase;letter-spacing:.04em}
+body.fx #league.en-cal #m12L :is(.mn,.mn2) button{display:inline-grid;place-items:center;width:32px!important;height:32px!important;min-height:0;padding:0;margin:0;border-radius:var(--en-r)!important;border:1px solid rgb(var(--en-v) / .22)!important;background:rgb(var(--en-v) / .06)!important;color:var(--en-w)!important;box-shadow:none!important}
+body.fx #league.en-cal #m12L :is(.mn,.mn2) button svg{width:14px;height:14px}
+/* filas de partidos del mes */
+body.fx #league.en-cal #m12L .ci{display:grid;grid-template-columns:62px 92px 26px minmax(0,1fr) 40px 58px 30px!important;align-items:center;gap:8px;min-height:44px;margin:0!important;padding:4px 16px!important;border:0!important;border-top:1px solid rgb(var(--en-v) / .05)!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--en-w);font:600 14px/1.2 'Barlow Semi Condensed';cursor:pointer}
+body.fx #league.en-cal #m12L .ci.nx{background:rgba(242,194,48,.16)!important;box-shadow:inset 3px 0 0 var(--en-y)!important}
+body.fx #league.en-cal #m12L .ci.sl{background:rgba(242,194,48,.08)!important}
+body.fx #league.en-cal #m12L .ci .dd{font:800 14px/1 'Barlow Semi Condensed';white-space:nowrap}
+body.fx #league.en-cal #m12L .ci .cp{font:600 12px/1.15 'Barlow Semi Condensed';color:var(--en-mut);min-width:0;overflow:hidden}
+body.fx #league.en-cal #m12L .ci .cp small{display:block;font:700 10px/1 'Barlow Semi Condensed';letter-spacing:.08em;color:var(--en-tx2);text-transform:uppercase;margin-bottom:2px}
+body.fx #league.en-cal #m12L .ci .badge-wrap,body.fx #league.en-cal #m12L .ci img{width:24px!important;height:24px!important;object-fit:contain}
+body.fx #league.en-cal #m12L .ci .op{display:block;font:700 15px/1.15 'Barlow Semi Condensed';white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.fx #league.en-cal #m12L .ci .lv{display:inline-flex;align-items:center;gap:4px;font:700 12px/1 'Barlow Semi Condensed';color:var(--en-mut)}
+body.fx #league.en-cal #m12L .ci .lv svg{width:13px;height:13px}
+body.fx #league.en-cal #m12L .ci .rs{display:inline-block;min-width:52px;padding:5px 0;border:0!important;border-radius:2px!important;background:rgb(var(--en-v) / .07)!important;color:var(--en-w)!important;text-align:center;font:800 14px/1 'Barlow Semi Condensed';font-variant-numeric:tabular-nums;box-shadow:none!important}
+body.fx #league.en-cal #m12L .ci .rs.W{box-shadow:inset 0 -2px 0 var(--en-ok)!important}
+body.fx #league.en-cal #m12L .ci .rs.L{box-shadow:inset 0 -2px 0 var(--en-red)!important}
+body.fx #league.en-cal #m12L .ci .rs.D{box-shadow:inset 0 -2px 0 var(--en-mut)!important}
+body.fx #league.en-cal #m12L .ci .rs:not(.W):not(.L):not(.D){background:none!important;color:var(--en-mut)!important}
+body.fx #league.en-cal #m12L .ci svg.ok{width:16px;height:16px;color:var(--en-okx)}
+body.fx #league.en-cal #m12L .ci .sb{display:inline-grid;place-items:center;width:28px!important;height:28px!important;min-height:0;padding:0;margin:0;border-radius:2px!important;border:1px solid rgb(var(--en-v) / .3)!important;background:none!important;color:transparent!important;box-shadow:none!important}
+body.fx #league.en-cal #m12L .ci .sb.on{background:var(--en-y)!important;border-color:var(--en-y)!important;color:#141414!important}
+body.fx #league.en-cal #m12L .ci .sb svg{width:15px;height:15px}
+body.fx #league.en-cal #m12L .ct>.em{margin:0;padding:14px 16px;color:var(--en-mut)}
+/* grilla del mes */
+body.fx #league.en-cal #m12L .gr .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin:0 16px;padding:0;background:none!important;border:0!important}
+body.fx #league.en-cal #m12L .gr .dn{padding:4px 0 6px;background:none!important;border:0!important;font:700 10px/1 'Barlow Semi Condensed';letter-spacing:.1em;text-transform:uppercase;color:var(--en-mut);text-align:center}
+body.fx #league.en-cal #m12L .gr .d{position:relative;min-height:54px;padding:5px 6px;border:0!important;border-radius:2px!important;background:rgb(var(--en-v) / .04)!important;box-shadow:none!important;font:700 12px/1 'Barlow Semi Condensed';color:var(--en-tx2)}
+body.fx #league.en-cal #m12L .gr .d.o{background:none!important;color:rgb(var(--en-v) / .25)}
+body.fx #league.en-cal #m12L .gr .d.m{cursor:pointer;background:rgb(var(--en-v) / .08)!important;color:var(--en-w)}
+body.fx #league.en-cal #m12L .gr .d.m .badge-wrap,body.fx #league.en-cal #m12L .gr .d.m img{position:absolute;right:6px;bottom:6px;width:22px!important;height:22px!important}
+body.fx #league.en-cal #m12L .gr .d.W{box-shadow:inset 0 -2px 0 var(--en-ok)!important}
+body.fx #league.en-cal #m12L .gr .d.L{box-shadow:inset 0 -2px 0 var(--en-red)!important}
+body.fx #league.en-cal #m12L .gr .d.D{box-shadow:inset 0 -2px 0 var(--en-mut)!important}
+body.fx #league.en-cal #m12L .gr .d.nx{background:rgba(242,194,48,.18)!important;box-shadow:inset 0 0 0 1px var(--en-y)!important}
+body.fx #league.en-cal #m12L .gr .d.sl{background:rgba(242,194,48,.1)!important}
+/* columna: próximo partido y competencias */
+body.fx #league.en-cal #m12L .nc .sub{padding:0 16px 6px;font:700 11px/1 'Barlow Semi Condensed';letter-spacing:.1em;text-transform:uppercase;color:var(--en-mut);text-align:left}
+body.fx #league.en-cal #m12L .nc .vs{display:flex;align-items:center;justify-content:center;gap:18px;padding:6px 16px}
+body.fx #league.en-cal #m12L .nc .vs>div{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+body.fx #league.en-cal #m12L .nc .vs b{font:800 13px/1.1 'Barlow Semi Condensed';text-transform:uppercase;text-align:center}
+body.fx #league.en-cal #m12L .nc .vs em{font:800 16px/1 'Barlow Semi Condensed';font-style:normal;color:var(--en-mut)}
+body.fx #league.en-cal #m12L .nc .vs .badge-wrap,body.fx #league.en-cal #m12L .nc .vs img{width:56px!important;height:56px!important}
+body.fx #league.en-cal #m12L .nc .inf{display:flex;flex-direction:column;gap:6px;margin:6px 16px 0;padding:0;border:0!important;background:none!important}
+body.fx #league.en-cal #m12L .nc .inf span{display:flex;align-items:center;gap:8px;font:600 13px/1.2 'Barlow Semi Condensed';color:var(--en-tx2)}
+body.fx #league.en-cal #m12L .nc .inf svg{width:14px;height:14px;color:var(--en-mut)}
+body.fx #league.en-cal #m12L .nc .pp{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 32px);height:40px;margin:12px 16px 4px;padding:0;border:0!important;border-radius:var(--en-r)!important;background:var(--en-y)!important;color:#141414!important;font:800 14px/1 'Barlow Semi Condensed';text-transform:uppercase;letter-spacing:.05em;box-shadow:none!important}
+body.fx #league.en-cal #m12L .nc .pp svg{width:16px;height:16px}
+body.fx #league.en-cal #m12L .cs .cm{display:flex;align-items:center;gap:10px;min-height:40px;margin:0;padding:4px 16px;border:0!important;border-top:1px solid rgb(var(--en-v) / .05)!important;background:none!important;font:600 14px/1.2 'Barlow Semi Condensed';letter-spacing:normal;cursor:pointer}
+body.fx #league.en-cal #m12L .cs .cm .ic{display:none}
+body.fx #league.en-cal #m12L .cs .cm .cbx{display:inline-grid;place-items:center;width:20px;height:20px;flex:none;border-radius:2px!important;border:0!important;box-shadow:inset 0 0 0 1px rgb(var(--en-v) / .3);background:none!important;color:transparent}
+body.fx #league.en-cal #m12L .cs .cm input:checked+.cbx{background:var(--en-y)!important;box-shadow:none;color:#141414}
+body.fx #league.en-cal #m12L .cs .cm .cbx svg{width:13px;height:13px}
+@media(max-width:600px){
+ #enLv .en-sh .en-rt{gap:14px}
+ .en-s-estadisticas .en-stg2{grid-template-columns:1fr}
+ .en-s-estadisticas .en-stq .en-lr{padding:0 12px}
+ body.fx #league.en-cal #m12L .g2.cal{grid-template-columns:1fr}
+ body.fx #league.en-cal #m12L .ci{grid-template-columns:50px 24px minmax(0,1fr) 30px 48px 28px!important;gap:6px;padding:4px 10px!important}
+ body.fx #league.en-cal #m12L .ci .cp{display:none}
+ body.fx #league.en-cal #m12L .ci .rs{min-width:44px}
+ body.fx #league.en-cal #m12L :is(.mn,.mn2){margin:0 10px 8px!important}
+ body.fx #league.en-cal #m12L .gr .grid{margin:0 10px}
+ body.fx #league.en-cal #m12L .gr .d{min-height:44px;padding:4px}
+ body.fx #league.en-cal #m12L .gr .d.m .badge-wrap,body.fx #league.en-cal #m12L .gr .d.m img{right:3px;bottom:3px;width:18px!important;height:18px!important}
+}
+body.fx #league.en-cal #m12L .ci :is(.lv,.sb) svg{position:static!important;inset:auto!important}
+#enLv .en-sh .en-rt{padding:2px 10px;border-radius:var(--en-r);background:rgb(var(--en-kb) / .72)}
+html.mc-claro #enLv .en-sh .en-rt{background:rgb(8 12 10 / .72)}
+
+/* ===== FASE 3 · RESTO: datos del rival (#ecRival.ecHoja, MCCal.rival de js/etapa-c/competiciones.js) = la ventana / hoja de la guía ===== */
+#ecRival .ecFondo{background:rgba(0,0,0,.62)}
+#ecRival .ecCaja{background:rgb(var(--en-pc))!important;color:var(--en-w);border:0!important;border-top:1px solid rgb(var(--en-v) / .09)!important;border-radius:var(--en-r) var(--en-r) 0 0!important;box-shadow:0 18px 48px rgba(0,0,0,.55);font-family:'Barlow Semi Condensed'}
+@media (min-width:700px){#ecRival .ecCaja{border-radius:var(--en-r)!important}}
+#ecRival .ecCaja header b{font:800 22px/1.05 'Barlow Semi Condensed';text-transform:uppercase;letter-spacing:.01em}
+#ecRival .ecCaja header small{font:700 10px/1.2 'Barlow Semi Condensed';letter-spacing:.1em;text-transform:uppercase;color:var(--en-mut)}
+#ecRival .ecCaja header span{font:600 13px/1.3 'Barlow Semi Condensed';color:var(--en-tx2)}
+#ecRival .ecCaja .x{border-radius:var(--en-r)!important;border:1px solid rgb(var(--en-v) / .22);background:rgb(var(--en-v) / .06)}
+#ecRival .ecCaja .kp>div{background:rgb(var(--en-k) / .82);border:0;border-top:1px solid var(--en-line);border-radius:2px!important;padding:9px 14px}
+#ecRival .ecCaja .kp small{font:700 10px/1 'Barlow Semi Condensed';letter-spacing:.1em;text-transform:uppercase;color:var(--en-mut)}
+#ecRival .ecCaja .kp b{font:800 26px/1 'Barlow Semi Condensed';margin-top:6px}
+#ecRival .ecCaja .kp span{font:600 12px/1.3 'Barlow Semi Condensed';color:var(--en-mut)}
+#ecRival .ecCaja h3{margin:16px 0 8px;font:700 10px/1 'Barlow Semi Condensed'!important;letter-spacing:.1em;text-transform:uppercase;color:var(--en-mut)}
+#ecRival .ecCaja .ecF{border-radius:2px!important;font:800 12px/1 'Barlow Semi Condensed'}
+#ecRival .ecCaja .go{background:var(--en-pan2);border:0;border-radius:2px!important}
+#ecRival .ecCaja .go li{border-bottom:0;border-top:1px solid rgb(var(--en-v) / .05);font:600 14px/1.2 'Barlow Semi Condensed'}
+#ecRival .ecCaja .go li:first-child{border-top:0}
+#ecRival .ecCaja .go li b{font-weight:800}
+#ecRival .ecCaja :is(.pri,.sec){height:42px;border-radius:var(--en-r)!important;font:800 14px/1 'Barlow Semi Condensed';text-transform:uppercase;letter-spacing:.05em}
+#ecRival .ecCaja .pri{background:var(--en-y)!important;color:#141414!important;border:0}
+#ecRival .ecCaja .sec{background:rgb(var(--en-v) / .08)!important;border:1px solid rgb(var(--en-v) / .22)!important;color:var(--en-w)!important}
+/* css/mc12-diseno.css oculta todo <header> con body[data-page=league] (!important): la cabecera del rival tiene que verse */
+body.fx #ecRival .ecCaja header{display:grid!important;position:static;z-index:auto;margin:0;padding:0;background:none;border:0;box-shadow:none}
+/* celular parado: el título de la cabecera de la capa con la medida de la cabecera de sección (.en-sh .en-tt, 25 px) */
+@media(max-width:600px){body.fx>.en-capa:is(#ecInter,#ecOtras) header.ebHd h1{font-size:25px!important}}

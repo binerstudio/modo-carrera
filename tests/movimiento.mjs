@@ -8,6 +8,9 @@
       previa (openMatch). En cada paso: una sola .page.active en todo momento, ningún id duplicado, 0 errores de JS y,
       700 ms después, ninguna animación finita corriendo, ningún clon y nada del armazón con opacity < 1.
       El marcador existe y está sobre la pestaña activa; el cambio de pestaña de verdad se mueve (vista vieja encima).
+      Caja de la barra de arriba: rueda hasta el valor nuevo y termina con el texto exacto del juego. Capa de pantalla
+      completa (.en-capa): lo de abajo se desvanece mientras entra; al cerrarla queda encima sin eventos y se va sola; un
+      repintado no la hace parpadear. Partido simulado: el final llega sin coreografía (regla 11) y nada lo espera.
    4) Celular 390x844: pestañas, hoja que se cierra arrastrándola y contrato de MCMov completo.
    5) Celular acostado 844x390 (la app escalada): la vista vieja queda en su lugar, sin saltar ni achicarse.
    Uso: node tests/movimiento.mjs [url]                                                                                */
@@ -64,8 +67,9 @@ async function pagina(vp, mov, tactil) {
       const vis = e => !!e && e.getClientRects().length > 0;
       const act = [...document.querySelectorAll('.page.active')], p = act[0];
       const mira = [...document.querySelectorAll('body>header,nav.nav,nav.nav>*,main,#enSub,#enSub>*,#fxHelp,#miH .fx-tabs,#miH .fx-tabs>*,#modal.open,#modal.open>#sheet'), ...act, ...(p ? [...p.children] : [])].filter(e => vis(e) && !e.classList.contains('en-ind'));
-      const fin = document.getAnimations().filter(a => { try { const t = a.effect.getComputedTiming(); return isFinite(t.endTime) && (a.playState === 'running' || a.pendingTask || a.pending) } catch (e) { return false } });
-      return { activas: act.map(e => e.id), dup: [...new Set(dup)], clones: document.querySelectorAll('.en-fantasma,.page.en-sale,.en-papeles').length,
+      const aviso = a => { const t = a.effect.target; return !!(t && t.closest && t.closest('.mcLogroToast,.x-toast,.ctoast')) };   // los avisos llegan cuando el juego quiere (un logro) y no frenan nada
+      const fin = document.getAnimations().filter(a => { try { const t = a.effect.getComputedTiming(); return isFinite(t.endTime) && (a.playState === 'running' || a.pendingTask || a.pending) && !aviso(a) } catch (e) { return false } });
+      return { activas: act.map(e => e.id), dup: [...new Set(dup)], clones: document.querySelectorAll('.en-fantasma,.page.en-sale,.en-papeles,[data-en-sale]').length,
         animaciones: fin.map(a => (a.animationName || a.transitionProperty || 'waapi') + '@' + ((a.effect.target || {}).id || (a.effect.target || {}).className || (a.effect.target || {}).nodeName)),
         opacos: mira.filter(e => +getComputedStyle(e).opacity < 1).map(e => e.id || e.className || e.nodeName), vig: { max: V.max, min: V.min, movio: V.movio } };
     };
@@ -113,13 +117,16 @@ const cerrarSorteo = async page => { for (let i = 0; i < 6; i++) { await page.ev
   /* apagado, cada función deja el estado final en el acto */
   const f = await page.evaluate(() => { const d = document.createElement('div'); document.body.appendChild(d); let pinto = 0; MCMov.cambio(d, () => { pinto++; d.textContent = 'x' }, { dir: 1 }); MCMov.contar(d, 1, 25, n => 'n' + Math.round(n)); const t = d.textContent; const a = MCMov.anim(d, [{ opacity: 0 }, { opacity: 1 }]); MCMov.entrar(d); MCMov.momento('final', d); MCMov.barras(d); MCMov.paso(d, true); MCMov.rebote(d); const m = MCMov.marcador(document.querySelector('nav.nav')); const n = document.getAnimations().filter(a => !a.animationName && !a.transitionProperty).length; d.remove(); return { pinto, t, a: a === null, m: m === null, n, fant: document.querySelectorAll('.en-fantasma,.en-ind').length } });
   ok(f.pinto === 1 && f.t === 'n25' && f.a && f.m && !f.n && !f.fant, 'apagado, MCMov no deja el estado final en el acto: ' + JSON.stringify(f));
+  /* apagado, una capa de pantalla completa se abre y se cierra en el acto, sin vista vieja */
+  const g = await page.evaluate(async () => { const c = document.createElement('div'); c.className = 'ebPan en-capa'; c.id = 'capaPrueba'; c.innerHTML = '<div class="ebIn"><div class="en-p">uno</div></div>'; document.body.appendChild(c); await new Promise(r => setTimeout(r, 60)); const oculto = getComputedStyle(document.querySelector('main')).visibility; c.remove(); await new Promise(r => setTimeout(r, 60)); return { oculto, queda: document.querySelectorAll('[data-en-sale],#capaPrueba').length, main: getComputedStyle(document.querySelector('main')).visibility, n: document.getAnimations().filter(a => !a.animationName && !a.transitionProperty).length } });
+  ok(g.oculto === 'hidden' && !g.queda && g.main === 'visible' && !g.n, 'apagado, una capa de pantalla completa deja algo o se anima: ' + JSON.stringify(g));
   await page.context().close();
 }
 
 /* ---------------- 3) recorrido con el movimiento prendido, 1280x720 ---------------- */
 {
   const page = await pagina({ width: 1280, height: 720 }, 0);
-  const b = await page.evaluate(() => ({ off: window.MC_MOV_OFF, clase: document.documentElement.classList.contains('mc-mov'), on: MCMov.on(), envuelto: !!go.__mov, api: ['on', 'reducido', 'marcador', 'cambio', 'entrar', 'anim', 'sube', 'hoja', 'barras', 'contar', 'paso', 'rebote', 'momento', 'precargar'].filter(k => typeof MCMov[k] !== 'function') }));
+  const b = await page.evaluate(() => ({ off: window.MC_MOV_OFF, clase: document.documentElement.classList.contains('mc-mov'), on: MCMov.on(), envuelto: !!go.__mov, api: ['on', 'reducido', 'marcador', 'cambio', 'entrar', 'anim', 'sube', 'hoja', 'ventana', 'barras', 'contar', 'paso', 'rebote', 'momento', 'precargar'].filter(k => typeof MCMov[k] !== 'function') }));
   res.prendido = b;
   ok(b.off === 0 && b.clase && b.on === true, 'con MC_MOV_OFF = 0 falta html.mc-mov o MCMov.on(): ' + JSON.stringify(b));
   ok(b.envuelto, 'go() no quedó envuelto');
@@ -200,12 +207,53 @@ const cerrarSorteo = async page => { for (let i = 0; i < 6; i++) { await page.ev
   await page.waitForTimeout(500);
   ok(await page.evaluate(() => { const n = document.querySelectorAll('.en-fantasma').length; window.__cajaPrueba.remove(); return n === 0 }), 'MCMov.cambio: el clon no se quitó solo');
 
+  /* caja de la barra de arriba: rueda hasta el valor nuevo y termina con el texto exacto que escribió el juego */
+  const caja = await page.evaluate(async () => {
+    const el = document.getElementById('homeCoins'), v0 = career.budget, t0 = el.textContent, vistos = new Set();
+    career.budget = v0 + 7; xTop(); const fin = el.textContent;   // el juego escribe el valor nuevo
+    await new Promise(r => { const t = performance.now(), f = () => { vistos.add(el.textContent); performance.now() - t < 600 ? requestAnimationFrame(f) : r() }; requestAnimationFrame(f) });
+    const r = { antes: t0, juego: fin, alFinal: el.textContent, pasos: vistos.size, intermedios: [...vistos].filter(x => x !== t0 && x !== fin).length };
+    career.budget = v0; xTop(); await new Promise(r => setTimeout(r, 500)); r.repuesto = el.textContent === t0; return r;
+  });
+  res.caja = caja; ok(caja.juego !== caja.antes && caja.alFinal === caja.juego && caja.intermedios >= 3 && caja.repuesto, 'la caja no rueda hasta el valor nuevo o no termina con el texto del juego: ' + JSON.stringify(caja));
+
+  /* capa de pantalla completa: lo de abajo se desvanece mientras entra; cerrada, queda encima sin eventos y se va sola */
+  const capa = await page.evaluate(async () => {
+    const esp = ms => new Promise(r => setTimeout(r, ms)), mn = document.querySelector('main'), V = () => getComputedStyle(mn).visibility;
+    const crear = () => { const c = document.createElement('div'); c.className = 'ebPan en-capa'; c.id = 'capaPrueba'; c.innerHTML = '<div class="ebIn">' + FX.cabCapa('academia', 'Capa de prueba', 'Movimiento', "document.getElementById('capaPrueba').remove()") + '<div class="ebBody"><div class="en-p" id="capaUno">uno</div><div class="en-p">dos</div><div class="en-p">tres</div></div></div>'; document.body.appendChild(c); return c };
+    let c = crear(), seVa = false, entra = 0; const t0 = performance.now();
+    await new Promise(r => { const f = () => { if (V() === 'visible' && +getComputedStyle(mn).opacity < 1) seVa = true; entra = Math.max(entra, document.getAnimations().filter(a => !a.animationName && !a.transitionProperty && c.contains(a.effect.target)).length); performance.now() - t0 < 120 ? requestAnimationFrame(f) : r() }; requestAnimationFrame(f) });
+    const r = { abajoSeVa: seVa, entra };
+    await esp(520); r.abajoOculto = V() === 'hidden'; r.quieta = document.getAnimations().filter(a => { try { return isFinite(a.effect.getComputedTiming().endTime) && a.playState === 'running' } catch (e) { return false } }).length === 0;
+    /* un repintado (la misma capa vuelta a crear) no deja vista vieja ni vuelve a entrar */
+    c.remove(); c = crear(); await esp(40); r.repintado = { viejas: document.querySelectorAll('[data-en-sale]').length, entra: document.getAnimations().filter(a => !a.animationName && !a.transitionProperty && c.contains(a.effect.target)).length };
+    c.remove(); await esp(40);
+    const g = document.querySelector('[data-en-sale]'), b = document.querySelector('nav.nav [data-go="squad"]'), q = b.getBoundingClientRect(), e = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2);
+    r.cerrada = { encima: !!g, inerte: g ? g.inert : null, eventos: g ? getComputedStyle(g).pointerEvents : null, abajoVisible: V() === 'visible', tocable: e === b || b.contains(e), ids: document.querySelectorAll('#capaUno').length };
+    await esp(400); r.despues = { viejas: document.querySelectorAll('[data-en-sale],#capaPrueba').length, abajoVisible: V() === 'visible' };
+    /* reabrirla mientras se va: la capa queda viva */
+    c = crear(); await esp(30); c.remove(); await esp(30); const fan = document.querySelector('[data-en-sale]'); if (fan) fan.querySelector('.ebBody').innerHTML = '<div class="en-p">otra vez</div>'; await esp(300);
+    r.revive = { sigue: !!fan && fan.isConnected && !fan.hasAttribute('data-en-sale') && !fan.inert && +getComputedStyle(fan).opacity === 1 }; if (fan) fan.remove(); await esp(300);
+    return r;
+  });
+  res.capa = capa;
+  ok(capa.abajoSeVa && capa.entra >= 2 && capa.abajoOculto && capa.quieta, 'capa: lo de abajo no se desvanece mientras entra, o no entra: ' + JSON.stringify(capa));
+  ok(!capa.repintado.viejas && !capa.repintado.entra, 'capa: un repintado deja vista vieja o vuelve a entrar: ' + JSON.stringify(capa.repintado));
+  ok(capa.cerrada.encima && capa.cerrada.inerte === true && capa.cerrada.eventos === 'none' && capa.cerrada.abajoVisible && capa.cerrada.tocable && capa.cerrada.ids === 1, 'capa: cerrada, no queda encima sin eventos mientras vuelve lo de abajo: ' + JSON.stringify(capa.cerrada));
+  ok(!capa.despues.viejas && capa.despues.abajoVisible, 'capa: la vista vieja no se fue sola: ' + JSON.stringify(capa.despues));
+  ok(capa.revive.sigue, 'capa: reabierta mientras se iba, no quedó viva: ' + JSON.stringify(capa.revive));
+  await paso(page, 'después de la capa', () => { });
+
   /* previa */
   const pre = await paso(page, 'previa (openMatch)', () => openMatch());
   ok(pre.fin.activas[0] === 'match', 'openMatch() no dejó la previa activa: ' + pre.fin.activas.join(','));
   /* simular no espera ninguna animación */
   const sim = await page.evaluate(() => { const t = performance.now(); mcSimEnd(); match.finished = true; try { finishMatch() } catch (e) { } return { ms: Math.round(performance.now() - t), terminado: !!(match && match.finished) } });
   res.simular = sim; ok(sim.terminado, 'simular el partido con el movimiento prendido no terminó');
+  await page.evaluate(() => { try { go('match') } catch (e) { } });   // como el menú del partido (js/partido2d/ver-partido.js)
+  await page.waitForTimeout(120);
+  const fin = await page.evaluate(() => { const f = document.getElementById('fxFin'), bt = f && f.querySelector('.en-fbt'); return { hay: !!f, coreografia: f ? document.getAnimations().filter(a => !a.animationName && !a.transitionProperty && a.effect.target !== f && f.contains(a.effect.target)).length : -1, boton: bt ? +getComputedStyle(bt).opacity : -1 } });
+  res.finalSimulado = fin; ok(fin.hay && fin.coreografia === 0 && fin.boton === 1, 'simular: el final llega con coreografía o hay que esperarlo (regla 11): ' + JSON.stringify(fin));
   await paso(page, 'después de simular', () => { });
   await page.context().close();
 }

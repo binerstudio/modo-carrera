@@ -40,7 +40,6 @@ const IC={
  cal:sv('<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15.5l2 1.5 3.5-4"/>'),
  gente:sv('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.8 2.9-6.3 6.5-6.3s6.5 2.5 6.5 6.3M16 4.6a3.5 3.5 0 010 6.8M18 14c2.2.6 3.5 2.8 3.5 6"/>'),
  engr:sv('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8l1.6 2.3 2.7-.7.7 2.7 2.6 1.1-.9 2.6 1.6 2.3-2.3 1.6.3 2.8-2.8.2-1.2 2.5-2.5-1.3-2.5 1.3-1.2-2.5-2.8-.2.3-2.8-2.3-1.6 1.6-2.3-.9-2.6 2.6-1.1.7-2.7 2.7.7z"/>'),
- capas:sv('<path d="M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 16.5l9 5 9-5"/>'),
  cuadro:sv('<rect x="2.5" y="3.5" width="6" height="5" rx="1.2"/><rect x="2.5" y="15.5" width="6" height="5" rx="1.2"/><rect x="15.5" y="3.5" width="6" height="5" rx="1.2"/><rect x="15.5" y="15.5" width="6" height="5" rx="1.2"/><path d="M8.5 6h2.5v12H8.5M15.5 6H13v12h2.5M11 12h2"/>'),
  lista:sv('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>'),
  lupa:sv('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/>'),
@@ -63,10 +62,7 @@ const IC={
  estrella:'<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9z" fill="currentColor"/></svg>',
  video:sv('<rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/><path d="M7.5 10v4l3-2z" fill="currentColor"/>'),
  pelota:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#fff" stroke="#111" stroke-width="1"/><path d="M12 7.5l3.6 2.6-1.4 4.3H9.8L8.4 10.1z" fill="#111"/><path d="M12 7.5V3M15.6 10.1l4.2-1.4M14.2 14.4l2.6 3.7M9.8 14.4l-2.6 3.7M8.4 10.1L4.2 8.7" stroke="#111" stroke-width="1"/></svg>',
- ojo:sv('<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
  mas:sv('<path d="M12 5v14M5 12h14"/>'),cambio:sv('<path d="M4 8h13l-3-3M20 16H7l3 3"/>'),
- copaOro:'<svg viewBox="0 0 64 64"><defs><linearGradient id="zgO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b3"/><stop offset=".45" stop-color="#f0bd3c"/><stop offset="1" stop-color="#9c6a0b"/></linearGradient></defs><path d="M20 7h24v13c0 8-5.3 14-12 14S20 28 20 20z" fill="url(#zgO)"/><path d="M20 11h-8c0 7 3.5 11.5 9.5 12M44 11h8c0 7-3.5 11.5-9.5 12" fill="none" stroke="url(#zgO)" stroke-width="3.2"/><path d="M28.5 33h7v8h-7zM22 41h20v4H22zM19 45h26v7H19z" fill="url(#zgO)"/><ellipse cx="32" cy="17" rx="5" ry="7" fill="#fff3c4" opacity=".35"/></svg>',
- laurel:'<svg viewBox="0 0 40 80"><g fill="#e2a72e">'+[0,1,2,3,4,5].map(i=>`<ellipse cx="${12+i*1.2}" cy="${68-i*11}" rx="4" ry="8" transform="rotate(${-35+i*6} ${12+i*1.2} ${68-i*11})"/>`).join('')+'</g><path d="M30 76C14 66 8 40 18 6" fill="none" stroke="#e2a72e" stroke-width="2.2"/></svg>'
 };
 const AVATAR='<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#22324f"/><circle cx="24" cy="19" r="8" fill="#9fb0cc"/><path d="M9 42c1.5-8 7.5-12 15-12s13.5 4 15 12" fill="#9fb0cc"/></svg>';
 /* foto del jugador: solo la que cargó el usuario (window.MC_FOTOS); si no, un avatar genérico. Nunca fotos de internet. */
@@ -186,15 +182,17 @@ function marcador(p){if(!p||p.gh==null)return null;let s=`${p.gh+(p.eh||0)} - ${
    PANTALLAS
    ================================================================================================= */
 function barra(){const z=Z();const sinMenu=z.ed||z.previa||z.res;
- return `<div class="zbar"><button class="zatr" onclick="MCTorneos._atras()" aria-label="Atrás">${IC.atras}</button><a class="zlg" onclick="MCTorneos.cerrar();go('home')"><span class="cr mc-cr">${window.MCMarca?MCMarca.simbolo({px:32}):''}</span>${window.MCMarca?MCMarca.nombre({alto:13}):'<b>MODO CARRERA</b>'}</a>${sinMenu&&!z.res?'<span></span>':`<button class="zdots" onclick="MCTorneos._z('menu')" aria-label="Más opciones">${IC.puntos}</button>`}</div>`}
-function logoT(T,cls){return `<button class="zlogo ${cls||''}" onclick="MCTorneos._z('imagen')" aria-label="Cambiar imagen del torneo">${T.logo?`<img src="${esc(T.logo)}" alt="">`:IC.copaOro}</button>`}
+ return `<div class="zbar"><button class="zatr" onclick="MCTorneos._atras()" aria-label="Atrás">${IC.atras}<span>Volver</span></button>${sinMenu&&!z.res?'<span></span>':`<button class="zdots" onclick="MCTorneos._z('menu')" aria-label="Más opciones">${IC.puntos}</button>`}</div>`}
+const zcamp=(S,c)=>`<div class="zcamp en-p en-noche ${c}">${window.FX?FX.foto('victoria'):''}<div><small>Campeón</small><b>${esc(S.campeon)}</b></div>${badge(S.campeon,52)}</div>`;
+function logoT(T,cls){return `<button class="zlogo ${cls||''}" onclick="MCTorneos._z('imagen')" aria-label="Cambiar imagen del torneo">${T.logo?`<img src="${esc(T.logo)}" alt="">`:IC.copa}</button>`}
 function encabezado(T,conResumen){const S=T.estado,d=S.desc,temp=T.temporada?`${T.temporada}/${+T.temporada+1}`:'2026/2027';
  let seg2;if(d.tipo==='grupos-ko')seg2=d.grupos.suizo?['1','Fase liga']:[d.grupos.cantidad,d.grupos.cantidad===1?'Grupo':'Grupos'];
  else if(d.tipo==='liga'||d.tipo==='liga-playoff')seg2=[jornadas(T).filter(x=>x.etapa==='liga').length,'Jornadas'];else seg2=[rondasKO(S).length,'Rondas'];
- const sub=V().sub;const tabs=[['partidos','Partidos',IC.play],['tabla','Tabla',IC.tabla],['calendario','Calendario',IC.cal],['equipos','Equipos',IC.gente],['ajustes','Ajustes',IC.engr]];
- return `<div class="zhead">${logoT(T)}<div class="zht"><small>Torneo Personalizado</small><h1>${esc(T.nombre)}</h1><span class="ztemp">${IC.cal}Temporada ${temp}</span></div></div>
- ${conResumen?`<div class="zres"><div>${IC.gente}<span><b>${S.equipos.length}</b>Equipos</span></div><i></i><div>${IC.capas}<span><b>${seg2[0]}</b>${seg2[1]}</span></div><i></i><div>${IC.cuadro}<span class="fm">${fmtLbl(d).replace(' ','<br>')}</span></div></div>`:''}
- <div class="ztabs">${tabs.map(([k,l,ic])=>`<button class="${sub===k?'on':''}" onclick="MCTorneos._sub('${k}')">${ic}<span>${l}</span></button>`).join('')}</div>`}
+ const sub=V().sub;const tabs=[['partidos','Partidos'],['tabla','Tabla'],['calendario','Calendario'],['equipos','Equipos'],['ajustes','Ajustes']];
+ const k=(l,v)=>`<div class="en-kpi"><small>${l}</small><b>${v}</b></div>`;
+ return `<div class="zhead en-p en-sh en-noche">${window.FX?FX.foto('torneo',{pos:'right 30%'}):''}${logoT(T)}<div class="zht"><h1 class="en-tt">${esc(T.nombre)}</h1><div class="en-ts ztemp">Torneo personalizado · Temporada ${temp}</div></div>
+ ${conResumen?`<div class="zres en-rt">${k('Equipos',S.equipos.length)}${k(seg2[1],seg2[0])}${k('Formato',fmtLbl(d))}</div>`:''}</div>
+ <div class="ztabs en-subs">${tabs.map(([k,l])=>`<button class="${sub===k?'on en-on':''}" onclick="MCTorneos._sub('${k}')"><span>${l}</span></button>`).join('')}</div>`}
 function ver(T){REG=[];const z=Z();
  if(z.ed)return editar(T);   // también desde la previa: al guardar o volver, se vuelve a la previa
  if(z.previa)return previa(T);
@@ -212,7 +210,7 @@ function filaPartido(T,x,p,cur){const me=T.club,d=detDe(T,x.j,p.h,p.a),sc=p.gh!=
   cur?`<button class="zpl" onclick="MCTorneos._z('previa',${i})" aria-label="Jugar ${esc(p.h)} vs ${esc(p.a)}">${IC.play}</button>`:`<span class="zlk">${IC.candado}</span>`;
  return `<div class="zfx${yo}${sc?' jug':''}"><span class="e">${badge(p.h,34)}<b>${esc(p.h)}</b></span><span class="vs">${sc&&!cur?'':'VS'}</span><span class="e">${badge(p.a,34)}<b>${esc(p.a)}</b></span>${der}</div>`}
 function partidos(T){const S=T.estado,z=Z(),J=jornadas(T),cur=curJ(T);let h='';
- if(S.campeon)h+=`<div class="zcamp sm">${IC.copaOro}<div><small>Campeón</small><b>${esc(S.campeon)}</b></div>${badge(S.campeon,52)}</div>`;
+ if(S.campeon)h+=zcamp(S,'sm');
  if(S.jugadas>0)h+=`<button class="zant" onclick="MCTorneos._z('anterior')">${IC.lista}<span>Ver resultados de la fecha anterior</span>${IC.der}</button>`;
  if(z.ant&&S.jugadas>0){const x=J[S.jugadas-1];h+=`<div class="zcard"><div class="zct">${IC.lista}<b>Resultados · ${esc(x.titulo||x.fase+' · Jornada '+x.n)}</b><span class="zchip">${IC.cal}${I.fechaDe(T,x.j)}</span></div>${x.ps.map(p=>filaPartido(T,x,p,false)).join('')}</div>`}
  if(z.ji==null||z.ji>=J.length)z.ji=Math.min(cur,J.length-1);const x=J[z.ji];if(!x)return h+'<div class="zcard muted">Sin partidos.</div>';
@@ -272,7 +270,7 @@ function cuadro(T){const S=T.estado,z=Z(),R=rondasKO(S),cz=z.cuadro;if(!R.length
    L.forEach((c,i)=>{const yc=U*k*(i+.5),fin=rd.n===2;const bh=fin?150:BH;cajas+=`<div class="zpos${fin?' f':''}" style="left:${x}px;top:${yc-bh/2}px;width:${CW}px">${caja(rd,c,fin)}</div>`;
     if(ri<R.length-1){const yn=U*k*2*(Math.floor(i/2)+.5),xm=x+CW+GAP/2;lin+=`<path d="M${x+CW} ${yc}H${xm}V${yn}H${x+CW+GAP}"/>`}})});
   h+=`<div class="zbrx"><div class="zrhd" style="width:${W-GAP}px">${R.map(r=>`<span style="width:${CW}px">${KO_C(r.nombre)}</span>`).join('')}</div><div class="zbr" style="width:${W-GAP}px;height:${H+10}px"><svg width="${W}" height="${H+10}">${lin}</svg>${cajas}</div></div>`}
- if(S.campeon)h+=`<div class="zcamp">${IC.laurel}<div><small>${IC.copa}Campeón</small><b>${esc(S.campeon)}</b></div>${badge(S.campeon,70)}<span class="lr">${IC.laurel}</span></div>`;
+ if(S.campeon)h+=zcamp(S,'');
  return h}
 /* nombre corto para el cuadro: "Atlético M.", "Bayern M." (como en la referencia) */
 const corto2=n=>{n=String(n).replace(/^(Club |CA |CD |FC |AC |SC |SL |CF |UD |RC |RCD |SK |FK |NK |AS |SS |SV |VfB |VfL |TSG |1\. )/,'').replace(/ (FC|CF|SC|AC|FK|SK)$/,'');if(n.length<=11)return n;const w=n.split(' ');

@@ -44,3 +44,17 @@
 ## Pendientes
 - tests/logo.mjs:139 exige el logo dentro de #mcTor en la lista: ahora está en #miH .top (a la vista, fuera de la capa). Actualizar la prueba (raíz 'body' o '#miH .top').
 - No corrí carga-movil (lo hace el orquestador): css/torneos.css −3,7 KB, torneos.js +2,5 KB.
+
+# FASE 3 · RESTO (asistente + zona del torneo)
+## Avance
+- [x] Leídos encargos, BRIEF, GUIA, MOVIMIENTO, cabecera fifa.js, mapa/pruebas.md (anexo #mcTor: 126 selectores, casi todos V → enfoque A: mismo DOM y clases, re-estilado desde css/en/torneos.css).
+- Tamaños antes: torneos.js 61811 · torneo-zona.js 75411 · css/torneos.css 16853 · css/torneo-zona.css 39200 · css/en/torneos.css 6051.
+- Decisión de enfoque: A (mismo DOM y clases; las pruebas tocan ~126 selectores). #mcTor en asistente y zona (clase nueva `en-tor`) queda FIJO ENTRE las barras del inicio (como .en-capa de la base: top --en-arriba, bottom --en-abajo, z 37, desliza por dentro; con .tmenu/.zmn abierto sube a 9000). Pestaña JUGAR (u ONLINE en el asistente online) encendida en todas las vistas; pestañas/logo del inicio cierran; Volver de la ayuda = _atras en todas las vistas.
+- Backups de mis 5 archivos antes de tocar: SCRATCH/tmp-torneos/orig/.
+- [x] torneos.js: IC rellenos → getters a FX.I (cup, cal, team, gear, play, board, whis); borrados copaOro y corona; render sin .tbg ni .hdr (atrás + logo); .w y .zw llevan en-r data-tema=fijo; encabezado() = FX.cab('torneo', 'Crear torneo', 'Paso N de 4 · X', .atr) + .pasos.en-subs (.pz); sin .pcopa. pestJugar(true) siempre; listener para cualquier #mcTor.
+- [x] torneo-zona.js: barra() sin .zlg (logo); .zatr lleva «Volver»; encabezado = .zhead.en-p.en-sh con FX.foto('torneo') + .zlogo chico (logo del usuario o ícono copa de línea) + .zres.en-rt con 3 en-kpi; .ztabs.en-subs sin íconos; zcamp() = panel con FX.foto('victoria'); borrados IC.copaOro, laurel, capas, ojo.
+- [x] CSS: todo lo de asistente y zona pasó a css/en/torneos.css (bloque «Ajustes al DOM real: asistente…», variables --en-*, valores de .en-p/.en-hd/.en-btn/.en-sg/.en-stp/.en-tg/.en-tb/.en-opt); css/torneos.css (233 B) y css/torneo-zona.css (108 B) quedan con un comentario. Capturas h/v de los 4 pasos y de las 10 pantallas de la zona miradas: SCRATCH/tmp-torneos/hoja*.png.
+- [ ] Arnés + pruebas de comportamiento + tamaños chicos + claro.
+- Arnés `--solo=resto-torneo-asistente,torneos --tam=h,v`: NOCHE · OK (antes fallaban pestanasArriba [h] / barraDeAbajo [v] en el asistente).
+- rediseno.mjs: OK. Arreglos que pidió: (1) el título del asistente va «CREAR TORNEO» en mayúsculas en el texto (A lo busca en textContent); (2) .nav2 es sticky al pie de la capa → `scroll-padding-bottom:76px` en #mcTor para que Playwright no clickee debajo de la barra; (3) paso 3: la tarjeta de desempates (order 1) antes que la del sistema (order 2): el arrastre de .ag (rediseno:145) usa coordenadas sin desplazar y tiene que quedar a la vista después de tocar .op .inf.
+- .zatr («Volver») visible también en horizontal (la ficha tests/noche/torneos.mjs:41 lo toca en h).

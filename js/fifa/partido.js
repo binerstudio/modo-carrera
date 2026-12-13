@@ -51,6 +51,10 @@ function cuerpo(m, c, S, v) {
 const FIN = new WeakMap(), TABS = [['res', 'Resumen'], ['est', 'Estadísticas'], ['pts', 'Puntajes']];
 const finE = m => { let e = FIN.get(m); if (!e) FIN.set(m, e = { tab: 'res', res: 0 }); return e };
 /* con el 2D: el final se muestra recién cuando terminaron las mejores jugadas y el marcador de la cancha llegó al del motor */
+/* MOVIMIENTO.md, regla 11: el partido que se simula (mcSimEnd) llega al final sin coreografía. Si después se miran las mejores
+   jugadas en la cancha (el final espera a que terminen: E.jug), el final sí trae su momento. Volver a entrar no lo repite (E.vio). */
+const SIM = new WeakSet();
+{ const o = window.mcSimEnd; if (typeof o === 'function' && !o.__fx) { const w = function () { const m = MAT(); if (m && !m.done) SIM.add(m); return o.apply(this, arguments) }; w.__fx = 1; window.mcSimEnd = w } }
 function visto(m) { const T = window.MC2D; if (!T) return true; return seg(() => !(T.etiqueta && T.etiqueta(m)) && (!T.marcador || String(T.marcador(m)) === String([m.h, m.a])), true) }
 const pl = (n, a, b) => n + ' ' + (n === 1 ? a : b);
 function finHTML(m, c) {
@@ -89,13 +93,18 @@ function final(m, c, sec) {
   if (!el.querySelector(`.en-f3>.en-${E.tab === 'est' ? 'fst' : E.tab === 'pts' ? 'fpt' : 'mvp'}`)) E.tab = el.querySelector('.en-mvp') ? 'res' : 'est';
   f3.dataset.tab = E.tab;
   tb.querySelectorAll('button').forEach(x => { const on = x.dataset.t === E.tab; x.classList.toggle('en-on', on); x.setAttribute('aria-selected', on) });
-  if (M && (nuevo || p)) { if (nuevo) M.momento('final', el, { resultado: H.res, derrota: H.res === 'derrota' }); M.marcador(tb); M.barras(f3) }
+  if (M && (nuevo || p)) { if (nuevo) { M.momento('final', el, { resultado: H.res, derrota: H.res === 'derrota', rapido: !!E.vio || SIM.has(m) && !E.jug }); E.vio = 1 } M.marcador(tb); M.barras(f3) }
 }
 function previa() {
   const sec = $('match'), m = MAT(), c = CAR(), B = D.body; let el = $('fxPrev');
-  const act = !!(sec && sec.classList.contains('active') && m && c), ver = act && m.phase === 'pre', fin = act && !!m.done && visto(m);
+  const act = !!(sec && sec.classList.contains('active') && m && c), ver = act && m.phase === 'pre', hecho = act && !!m.done, E = hecho ? finE(m) : null, v = hecho && visto(m);
+  let fin = v;
+  /* «Mejores jugadas»: el partido se simula y recién después arranca la cancha. El final espera un cuadro a que arranque:
+     si no, se vería el resultado antes que las jugadas */
+  if (fin && !E.jug && !E.esp && m.ver && m.ver.modo === 'mejores') { E.esp = 1; fin = false; requestAnimationFrame(previa) }
   try { final(fin ? m : null, c, sec) } catch (e) { console.warn('FX final', e) }
-  if (act && m.done && !fin && !finT) finT = setTimeout(() => { finT = 0; previa() }, 600);
+  if (hecho && !v) E.jug = 1;   /* se están mirando las jugadas en la cancha */
+  if (hecho && !fin && !finT) finT = setTimeout(() => { finT = 0; previa() }, 600);
   B.classList.toggle('fx-previa', ver || (fin && !finE(m).res));
   if (!ver) { if (el) el.remove(); if (B.dataset.enFondo === 'previa') F().fondo(); return }
   const ali = vis === 'ali', S = lados(m, c), M = window.MCMov, nuevo = !el;
