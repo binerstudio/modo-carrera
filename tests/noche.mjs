@@ -380,6 +380,7 @@ async function correr(tam) {
       if (f.necesita === 'carrera' && !hayCarrera) { info.carrera = await crearCarrera(page); hayCarrera = true; await limpiarAvisos(page) }
       await f.pasos(page, ctx);
       if (ANTES) await page.evaluate(ANTES);
+      await page.mouse.move(-10, -10);   // sin el mouse encima, como las capturas de diseno/objetivo: la respuesta al mouse (:hover) no entra en la comparación
       await quieto(page, st); await limpiarAvisos(page);
       const m = await medir(page, { vertical: ctx.vertical });
       aplicarReglas(m, ctx, f, reg);

@@ -276,7 +276,7 @@
 #m12N .ib .badge-wrap,#m12N .ib .club-badge-fallback{width:calc(20 * var(--p))!important;height:calc(20 * var(--p))!important;font-size:7px}
 #m12N .bw{flex:0 0 100%;display:flex;align-items:center;gap:calc(10 * var(--p));margin-top:calc(4 * var(--p))}
 #m12N .br{flex:1;height:calc(10 * var(--p));min-height:8px;border-radius:8px;background:rgba(120,135,160,.35);border:1px solid rgba(160,175,200,.35);overflow:hidden}
-#m12N .br i{display:block;height:100%;border-radius:8px;transition:width .3s}
+#m12N .br i{display:block;height:100%;border-radius:8px}
 #m12N .br i.g{background:linear-gradient(90deg,#1fbf4f,#4ae06f)}
 #m12N .br i.y{background:linear-gradient(90deg,#e0a810,#ffd84a)}
 #m12N .br i.b{background:linear-gradient(90deg,#2f6fd6,#62a6ff)}

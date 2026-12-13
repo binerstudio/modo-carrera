@@ -49,7 +49,7 @@ tests/out/ascensos/
 tests/out/fifa/
 tests/out/fifa.json
 
-# 13.1 «Estadio de noche»: salidas de tests/noche.mjs y tests/movimiento.mjs (el CI las sube a capturas-ci)
+# «Estadio de noche»: salidas de tests/noche.mjs y tests/movimiento.mjs (el CI las sube a capturas-ci)
 tests/out/noche/
 tests/out/noche.json
 tests/out/movimiento/

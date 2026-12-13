@@ -31,8 +31,9 @@
    Solo: touchstart vacío (iPhone), marcador de nav.nav / #miH .fx-tabs / #enSub, fundido cruzado al cambiar de pantalla
    (envuelve window.go; una pantalla que trae su entrada llama a entrar / momento dentro de su render, o lleva
    data-en-mov="propio"), hoja arrastrable en #sheet, avisos que se cierran deslizándolos (y, cuando los saca el juego, se van con un fundido corto), caja y gemas de la barra de
-   arriba que ruedan al cambiar, y capas de pantalla completa (body>.en-capa, #mcCta, #mcTor, #mcOn): entran como una
-   sección y, al cerrarse, quedan encima y se desvanecen mientras vuelve lo de abajo. */
+   arriba que ruedan al cambiar, capas de pantalla completa (body>.en-capa, #mcCta, #mcTor, #mcOn): entran como una
+   sección y, al cerrarse, quedan encima y se desvanecen mientras vuelve lo de abajo; y los interruptores ([role=switch])
+   que su área vuelve a pintar enteros: la perilla se desliza y el color cambia desde el estado anterior. */
 (() => {
 'use strict';
 const W = window, D = document, H = D.documentElement;
@@ -446,12 +447,32 @@ const M = {
   fichaje(r) { descubre(r.querySelector('.en-tilde,[data-en-tilde]'), { duration: 420 }); q(r, '.en-card,[data-en-tarjeta]').forEach((x, i) => sube(x, 220 + Math.min(i, 4) * 60, 360)) },
   sorteo(r, d) { const p = d && d.paso || 120; (d && d.bolillas || q(r, '.en-bol,[data-en-bolilla]')).forEach((x, i) => anim(x, [{ opacity: 0, transform: 'scale(.9)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: i * p })) },
   campeon(r, d) {
-    anim(d && d.trofeo || r.querySelector('.en-trofeo,[data-en-trofeo]'), [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 520, easing: POP });
+    anim(d && d.trofeo || r.querySelector('.en-trofeo,[data-en-trofeo]'), [{ opacity: 0, transform: 'scale(.8)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 520, easing: POP });   // la misma familia que el resultado del final (.8 + rebote)
     if (!RM.matches && !D.querySelector('.en-papeles')) papeles(d && d.colores);
   },
   logro(r) { if (RM.matches) return; if (getComputedStyle(r).position === 'static') r.style.position = 'relative'; r.classList.remove('en-brilla'); r.offsetWidth; r.classList.add('en-brilla') }
 };
 function momento(n, r, d) { marca++; if (r && M[n] && vivo()) try { M[n](r, d) } catch (e) { } }
+
+/* --- interruptor que su área vuelve a pintar entero (nodo nuevo): la perilla se desliza y el color cambia desde el estado
+   anterior, 180 ms. El que conserva su nodo se mueve con su transición (css/movimiento.css, 4) --- */
+function interruptores() {
+  const ROL = '[role=switch]', id = s => s.getAttribute('aria-label') || s.textContent.trim(), x0 = (p, s) => p.getBoundingClientRect().left - s.getBoundingClientRect().left;
+  D.addEventListener('click', e => {
+    const s = e.target.closest && e.target.closest(ROL); if (!s || s.disabled || RM.matches || !vivo()) return;
+    const k = id(s), est = s.getAttribute('aria-checked'), r = s.getBoundingClientRect(), p = s.firstElementChild, cp = getComputedStyle(p || s, p ? null : '::after'),
+      c0 = getComputedStyle(s).backgroundColor, v = { x: p ? x0(p, s) : 0, t: cp.transform, c: cp.backgroundColor };
+    requestAnimationFrame(() => {
+      if (s.isConnected) return;  // el mismo nodo: lo mueve su transición
+      const n = q(D, ROL).find(x => { const b = x.getBoundingClientRect(); return id(x) === k && Math.abs(b.top - r.top) < 3 && Math.abs(b.left - r.left) < 3 });
+      if (!n || n.getAttribute('aria-checked') === est) return;
+      const np = n.firstElementChild, cn = getComputedStyle(np || n, np ? null : '::after'), fin = cn.transform === 'none' ? '' : ' ' + cn.transform, o = { duration: 180, fill: 'none' };
+      anim(n, [{ backgroundColor: c0 }, { backgroundColor: getComputedStyle(n).backgroundColor }], { duration: 180, easing: 'ease', fill: 'none' });
+      if (np) anim(np, [{ transform: 'translateX(' + (v.x - x0(np, n)) + 'px)' + fin, backgroundColor: v.c }, { transform: cn.transform, backgroundColor: cn.backgroundColor }], o);
+      else anim(n, [{ transform: v.t, backgroundColor: v.c }, { transform: cn.transform, backgroundColor: cn.backgroundColor }], Object.assign({ pseudoElement: '::after' }, o));
+    });
+  }, true);
+}
 
 /* --- fotos listas antes de que hagan falta (no aparecen de golpe en medio de una entrada) --- */
 function precargar(l) {
@@ -470,7 +491,7 @@ function instalar() {
   if (OFF) return;
   envolver();
   if (listo || !D.body) return; listo = 1;
-  teclado();
+  teclado(); interruptores();
   hoja(D.getElementById('sheet'), { cerrar: () => W.closeModal() });
   new MutationObserver(ms => { for (const m of ms) { const t = m.target, c = m.type === 'attributes' ? t.parentElement && t.parentElement.matches(CONT) : t.closest && t.closest('#home,nav.nav,#enSub'); if (c) return pedir() } })
     .observe(D.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'aria-selected'] });

@@ -102,7 +102,7 @@
 #mcLig .l3op svg{width:17px;height:17px;color:#f3c84b}#mcLig .l3op b{display:block;font:700 10.5px/1.05 var(--ff)}#mcLig .l3op small{display:block;font:500 10.5px/1.15 var(--ff);color:#c3cde0;margin-top:1px}
 #mcLig .l3op span{min-width:0;flex:1}
 #mcLig .lsw{position:relative;width:34px;height:19px;border-radius:10px;background:#3a4a68!important;flex:none;transition:background .15s}
-#mcLig .lsw i{position:absolute;left:2px;top:2px;width:15px;height:15px;border-radius:50%;background:#fff;transition:left .15s}
+#mcLig .lsw i{position:absolute;left:2px;top:2px;width:15px;height:15px;border-radius:50%;background:#fff}
 #mcLig .lsw.on{background:var(--oro)!important}#mcLig .lsw.on i{left:17px}
 #mcLig .l3op .lsw{width:28px;height:16px}#mcLig .l3op .lsw i{width:12px;height:12px}#mcLig .l3op .lsw.on i{left:14px}
 #mcLig .lfld.tu{margin-top:9px}

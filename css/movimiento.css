@@ -30,6 +30,10 @@ html:not(.mc-mov){scroll-behavior:auto!important}
 
 /* 1. respuesta al toque: todo lo que se aprieta se achica un poco */
 :where(html.mc-mov) :where(button,.btn,[role=button],[role=tab]){transition:scale var(--t-press) var(--ease-out)}
+/* la 12.x ya achicaba los botones (css/mc12-diseno.css:23-24: `transform .14s` y `scale(.975)`). Con el movimiento prendido manda
+   `scale`, con los valores de la guía, y no se suman los dos (mismo peso que aquella regla: lo más específico sigue ganando) */
+:where(html.mc-mov) button:where(:not(.m2d-wrap *)){transition:scale var(--t-press) var(--ease-out),filter .16s,box-shadow .2s,border-color .2s,background-color .2s}
+:where(html.mc-mov) button:where(:not(.m2d-wrap *)):active{transform:none}
 :where(html.mc-mov) :where(button,.btn,[role=button],[role=tab]):where(:not(.m2d-wrap *)):active{scale:.97}
 html.mc-mov :is(.en-btn,.en-chip,.en-leer,.en-day,.en-chips span,.en-tile,.en-sq,.en-hero1,.en-prox,.en-ck,.en-lg,.en-tc,.en-ct,.en-nc,.en-card,.en-av,.en-mo,.en-kpi,.en-lr,.en-opt,.en-bm2),
 html.mc-mov :is(.en-stp,.en-cats,.en-tabs,.en-sub,.en-bnav,.en-dock,.en-rb,.en-sg,.en-ptabs)>:is(a,button),
@@ -40,10 +44,16 @@ html.mc-mov :is(nav.nav [data-go],#miH .fx-tabs button,#enSub button,#fxHelp but
 html.mc-mov :is(.en-tile,.en-sq,.en-hero1,.en-prox,.en-ck,.en-lg,.en-tc,.en-ct,.en-nc,.en-card,.en-mo):active{scale:.98}
 html.mc-mov :is(.en-av,.en-lr,.en-opt,.en-bm2):active{scale:.99}
 
-/* 2. con mouse: la foto del mosaico se acerca y se aclara */
+/* 2. con mouse: la foto del mosaico se acerca y se aclara; botones, filas, cartas y pestañas responden con el color
+   (eso no es movimiento: vale siempre; la transición del color cuelga de html.mc-mov, en 1) */
 @media (hover:hover) and (pointer:fine){
- html.mc-mov :is(.en-tile,.en-sq,.en-hero1,.en-nc,.en-ct,.en-sh) .en-ph{transition:scale var(--t-base) var(--ease-out),filter var(--t-base) ease}
+ html.mc-mov :is(.en-tile,.en-sq,.en-hero1,.en-nc,.en-ct,.en-sh) .en-ph{transition:scale var(--t-base) var(--ease-out),filter 200ms ease}
  html.mc-mov :is(.en-tile,.en-sq,.en-hero1,.en-nc,.en-ct):hover .en-ph{scale:1.03;filter:brightness(1.12)}
+ .en-btn:not(:disabled):hover{filter:brightness(1.1)}
+ /* un velo del 5 % encima del fondo que tengan (:not(#_#_): le gana a los `background` de cada área, que lo borrarían) */
+ :is(.en-lr,.en-opt):is(a,button,label,[onclick],[role=button]):not(.en-on,#_#_):hover,:is(.en-ck,.en-lg):not(.en-on,#_#_):hover{background-image:linear-gradient(rgb(var(--en-v) / .05),rgb(var(--en-v) / .05))}
+ :is(.en-tabs,.en-sub,.en-bnav)>:is(a,button):not(.en-on,.on,.active,[aria-selected=true]):hover,#enSub :is(a,button):not(.en-on,.on,.active,[aria-selected=true]):hover{color:var(--en-w)}
+ body.fx nav.nav>[data-go]:not(.fx-on):hover{color:var(--en-w)!important}   /* las pestañas de la carrera fijan su color con !important (css/fifa.css) */
 }
 
 /* 3. el marcador se desliza hasta la pestaña activa (lo crea y lo viste MCMov.marcador) */
@@ -130,6 +140,7 @@ html.mc-mov :is(.mcLogroToast,.en-brilla)::after{content:"";position:absolute;in
  html.mc-mov .en-ind:not(#_#_)~*{transition:none!important}
  html.mc-mov :active{scale:none!important}
  html.mc-mov .en-ph{scale:none!important}
+ html.mc-mov{scroll-behavior:auto!important}   /* el desplazamiento suave de la 13.0 también es movimiento */
  /* con «reducir movimiento» la app apaga todas las transiciones (html.md-sinanim): los fundidos se devuelven acá */
  html.mc-mov #modal{transition:opacity 160ms ease,display 160ms allow-discrete!important}
  html.mc-mov #modal.open{transition:opacity 200ms ease!important}

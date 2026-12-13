@@ -389,7 +389,7 @@ body.m12-on #dashboard .card>.grid2.m12-old{display:none}
 .m12-ar{display:grid;grid-template-columns:86px minmax(0,1fr) 30px;gap:9px;align-items:center;padding:4px 0;font:600 13px var(--f)}
 .m12-ar b{text-align:right;font:900 15px var(--f)}
 .m12-bar{height:8px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
-.m12-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#1fa85a,#5cf09a);box-shadow:0 0 8px rgba(58,210,124,.5);transition:width .5s var(--m-ease)}
+.m12-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#1fa85a,#5cf09a);box-shadow:0 0 8px rgba(58,210,124,.5)}
 .m12-bar i.a{background:linear-gradient(90deg,#c98f1a,#ffe27a);box-shadow:0 0 8px rgba(243,197,82,.5)}
 .m12-bar i.r{background:linear-gradient(90deg,#a3202b,#ff6b76);box-shadow:0 0 8px rgba(239,80,96,.5)}
 .m12-pacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
@@ -882,7 +882,7 @@ body[data-page=match] main{padding-bottom:16px}
 #m12M .ln.ga{top:37%;bottom:37%;width:5%}#m12M .ln.ga.l{left:2%;border-left:0}#m12M .ln.ga.r{right:2%;border-right:0}
 #m12M .gl{position:absolute;top:43%;bottom:43%;width:2%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.8) 0 1px,transparent 1px 3px),repeating-linear-gradient(0deg,rgba(255,255,255,.8) 0 1px,transparent 1px 3px)}
 #m12M .gl.l{left:0}#m12M .gl.r{right:0}
-#m12M .pl{position:absolute;transform:translate(-50%,-50%) rotateX(-52deg);transform-origin:50% 100%;transition:left 1s linear,top 1s linear;z-index:2}
+#m12M .pl{position:absolute;transform:translate(-50%,-50%) rotateX(-52deg);transform-origin:50% 100%;z-index:2}
 #m12M .pl i{display:block;width:calc(9 * var(--p));height:calc(20 * var(--p));border-radius:calc(4 * var(--p)) calc(4 * var(--p)) calc(2 * var(--p)) calc(2 * var(--p));background:linear-gradient(180deg,#f3d2b4 0 22%,#fff 22% 62%,#1b1b1b 62%);box-shadow:0 calc(3 * var(--p)) calc(3 * var(--p)) rgba(0,0,0,.45)}
 #m12M .pl.h i{background:linear-gradient(180deg,#f3d2b4 0 22%,#f5f5f5 22% 40%,#d3212f 40% 46%,#f5f5f5 46% 62%,#111 62%)}
 #m12M .pl.a i{background:linear-gradient(180deg,#e8c19c 0 22%,#1546a8 22% 40%,#f1c62a 40% 46%,#1546a8 46% 62%,#1546a8 62%)}
@@ -891,7 +891,7 @@ body[data-page=match] main{padding-bottom:16px}
 #m12M .pl .tg{position:absolute;bottom:calc(100% + 14 * var(--p));left:50%;transform:translateX(-50%);padding:calc(2 * var(--p)) calc(8 * var(--p));border-radius:calc(4 * var(--p));background:rgba(4,8,20,.92);font:600 max(9px,calc(11 * var(--p))) var(--f);white-space:nowrap}
 #m12M .pl .ar{position:absolute;bottom:calc(100% + 4 * var(--p));left:50%;transform:translateX(-50%);border-left:calc(5 * var(--p)) solid transparent;border-right:calc(5 * var(--p)) solid transparent;border-top:calc(7 * var(--p)) solid #e02a2a}
 #m12M .pl .ring{position:absolute;left:50%;bottom:calc(-4 * var(--p));width:calc(22 * var(--p));height:calc(8 * var(--p));transform:translateX(-50%);border-radius:50%;border:calc(2 * var(--p)) solid #f5e14a;box-shadow:0 0 8px #f5e14a}
-#m12M .bal{position:absolute;width:calc(6 * var(--p));height:calc(6 * var(--p));border-radius:50%;background:#fff;box-shadow:0 0 4px #fff,0 2px 2px rgba(0,0,0,.6);transform:translate(-50%,-50%);transition:left 1s linear,top 1s linear;z-index:3}
+#m12M .bal{position:absolute;width:calc(6 * var(--p));height:calc(6 * var(--p));border-radius:50%;background:#fff;box-shadow:0 0 4px #fff,0 2px 2px rgba(0,0,0,.6);transform:translate(-50%,-50%);z-index:3}
 #m12M .lev{position:relative;padding:calc(8 * var(--p)) calc(14 * var(--p)) calc(10 * var(--p));text-align:center;background:linear-gradient(180deg,rgba(4,10,26,.6),rgba(4,10,26,.95));border-bottom:1px solid rgba(100,150,240,.45)}
 #m12M .le{display:flex;align-items:center;justify-content:center;gap:calc(10 * var(--p));font:600 calc(15 * var(--p)) var(--f)}
 #m12M .le strong{font:italic 800 calc(16 * var(--p)) var(--f);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

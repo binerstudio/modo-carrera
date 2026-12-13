@@ -64,7 +64,7 @@ body.mc-en-partido #match{padding-bottom:84px}
 .ea-pi em.les{background:#b3202c;color:#fff}.ea-pi em.top{background:#5c4a12;color:#ffd55a}.ea-pi em.ok{background:#1d8a3a;color:#fff}
 .ea-pi .pp{font-weight:800;font-size:11px;padding:1px 5px;border-radius:5px;background:#1d3a75;color:#fff}
 .ea-prog{height:7px;border-radius:5px;background:rgba(255,255,255,.1);margin:6px 0 3px;overflow:hidden}
-.ea-prog i{display:block;height:100%;background:linear-gradient(90deg,#2f7bff,#4ae06f);border-radius:5px;transition:width .3s}
+.ea-prog i{display:block;height:100%;background:linear-gradient(90deg,#2f7bff,#4ae06f);border-radius:5px}
 .ea-prog.en i{background:#4ae06f}.ea-prog.en.md i{background:#ffc83d}.ea-prog.en.lo i{background:#e5484d}
 .ea-pt{font-size:11.5px!important}
 .ea-bt{display:flex;flex-direction:column;gap:5px}
