@@ -202,7 +202,7 @@ table.en-tb{width:100%;border-collapse:collapse;font:600 13.5px/1 'Barlow Semi C
 .en-sh .en-ph{inset:0 0 0 38%}
 .en-sh .en-rt{position:absolute!important;right:18px;top:50%;transform:translateY(-50%);display:flex;gap:8px;align-items:center}
 .en-kpi{background:rgb(var(--en-k) / .82);border-top:1px solid var(--en-line);border-radius:2px;padding:9px 14px;min-width:108px}
-.en-kpi small{display:block;font:700 10px/1 'Barlow Semi Condensed';color:var(--en-mut);letter-spacing:.1em}
+.en-kpi small{display:block;font:700 10px/1 'Barlow Semi Condensed';color:var(--en-mut);letter-spacing:.1em;text-transform:uppercase}
 .en-kpi b{display:block;font:800 22px/1 'Barlow Semi Condensed';margin-top:6px}
 .en-lbl{font:800 13px/1 'Barlow Semi Condensed';letter-spacing:.1em;text-transform:uppercase;color:var(--en-t4);display:flex;justify-content:space-between;flex:none;margin:3px 0 -1px}
 .en-lbl a{color:var(--en-yx);font-size:12px}
@@ -757,7 +757,8 @@ html.mc-claro body.fx #ebClubMenu{box-shadow:0 12px 32px rgba(15,23,42,.16)!impo
  #fxHelp{display:none!important}
  body.fx>.en-capa header.ebHd{height:auto;min-height:88px;padding:14px 14px 14px 56px}
  body.fx>.en-capa header.ebHd h1{font-size:25px!important}
- body.fx>.en-capa header.ebHd .bk{display:inline-flex}
+ body.fx>.en-capa header.ebHd .bk{display:inline-flex;top:12px}   /* a la altura del título: centrada en todo el alto caía sobre los datos */
+ body.fx>.en-capa header.ebHd .en-rt{align-self:stretch;margin-left:-42px}   /* los datos usan todo el ancho, por debajo de la flecha */
  body.fx.fx-sinbarra:not([data-page=newcareer]):not(.fx-previa) #enVolver{display:inline-flex}
  /* inicio: símbolo + gemas + campana + usuario + engranaje + escudo; las pestañas, fijas abajo */
  :is(#miH,#enTopI) .top,:is(#miH,#enTopI) .st{gap:6px}

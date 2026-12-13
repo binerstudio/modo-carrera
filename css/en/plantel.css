@@ -423,16 +423,13 @@ body.fx #mcEnt.en-s-entreno .ea-b:disabled{opacity:.35;cursor:default}
 @media(max-width:600px){
  .en-s-academia .en-lh{display:none}
  .en-s-academia .en-lr:not(.en-cd):not(button){grid-template-columns:36px minmax(0,1fr) 36px 36px;grid-template-areas:"f n g p" "f a a a";gap:6px 10px;height:auto;padding:10px 12px}
- .en-s-academia .en-lr>.en-th{grid-area:f;align-self:start}
- .en-s-academia .en-lr>.en-nm{grid-area:n}
+ /* solo las filas de jugador tienen esas zonas: las de un cedido (.en-cd) y las de elegir club (button) son de una línea */
+ .en-s-academia .en-lr:not(.en-cd):not(button)>.en-th{grid-area:f;align-self:start}
+ .en-s-academia .en-lr:not(.en-cd):not(button)>.en-nm{grid-area:n}
  .en-s-academia .en-lr>.en-pos{display:none}
- .en-s-academia .en-lr>.en-ovb{grid-area:g}.en-s-academia .en-lr>.en-ovb.en-p{grid-area:p}
+ .en-s-academia .en-lr:not(.en-cd):not(button)>.en-ovb{grid-area:g}.en-s-academia .en-lr:not(.en-cd):not(button)>.en-ovb.en-p{grid-area:p}
  .en-s-academia .en-acs{grid-area:a;justify-content:flex-start;flex-wrap:wrap}
  .en-s-academia .en-sv{display:inline;font-weight:inherit;color:var(--en-yx)}
- /* cabecera con datos (.en-rt) en el celular: crece hacia abajo; la flecha de volver queda a la altura del título (la base la centra
-    en todo el alto y caía sobre los datos) y los datos usan todo el ancho */
- body.fx>.en-capa .en-s-academia header.ebHd .bk{top:12px}
- body.fx>.en-capa .en-s-academia header.ebHd .en-rt{align-self:stretch;margin-left:-42px}
 }
 .en-s-academia .en-kpi small{text-transform:uppercase}
 

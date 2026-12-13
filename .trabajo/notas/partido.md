@@ -160,3 +160,28 @@ Archivos míos: `js/fifa/partido.js`, `css/en/partido.css`, `tests/noche/{previa
 ## Pendientes (FINAL)
 - review-animations sobre el momento final (etapa de movimiento).
 - El aviso «Logro desbloqueado» (del juego) tapa en el celular los botones fijos unos segundos (es de otra capa).
+
+---------------------------------------------------------------------------------------------------------------------
+# FASE 3 · RESTO DEL ÁREA (partido en vivo + momentos) — corrida 4
+Archivos: js/fifa/partido.js, css/en/partido.css (perezosos), js/etapa-d/celebraciones.js, js/etapa-d/prensa.js (al abrir: no engordan).
+wc -c ANTES: partido.js 16916 · partido.css 32461 · celebraciones.js 17875 · prensa.js 16578
+Temporales: SCRATCH/tmp-partido/
+## Avance
+- [x] Lectura (BRIEF §9, resto.md, resto-partido.md, GUIA, MOVIMIENTO, contrato MCMov)
+- [x] Capturas de base (tmp-partido/a-*.png, escenas.mjs: vivo, panel, cambios, ht, prensa, celeb, flash, sorteo, logro, cierre, torneo)
+## MAPA (resto)
+| Pantalla / momento | Dibuja (archivo, ¿mío?) | DOM | Controles → acción |
+|---|---|---|---|
+| partido en vivo | matchBuild js/mc12-diseno.js:637 (NO mío; se repinta entero en cada renderMatch) | #m12M .w > .top(.sbg foto vieja estadio_banda.jpg, logo, .cp, .sb2 .cr/.np/.cl) + #m2dHost (2D, no se toca) + .lev; .ctl; .tbs; .g2 .pn | .pz toggleMatchPause / mcMainAction · .spd x1/x2/x4 mcSpeed · .sim mcSimEnd / mcMainAction («JUGAR EL 2º TIEMPO») · .tbs MC12.mTab(stats/form/tac/ev) · en «tac»: .gb openMatchSubs, .gh MCPartidoPanel.abrir · cámaras [data-c] y [data-fs] (2D) |
+| barra del partido | js/carrera/etapa-a.js:1288 (NO mío) | body>#eaMatchBar .ea-mt / .ea-ms | MCPartidoPanel.abrir / .simular |
+| tácticas y cambios | etapa-a.js:1369 panelAbrir (NO mío) | body>#eaPanel.on > .ea-pn | select formación/estilo/mentalidad (MCPartidoPanel.set), 6 instrucciones (.ins), ⇄ Hacer cambios (.cambios → openMatchSubs), ✕ y Volver al partido (.cerrar) |
+| cambios | openMatchSubs / mcPickSubIn js/core/07-mc7-match.js:222 (NO mío) | #sheet: .between h2 «Cambios» / «Entra por …», .statsrow + .btn.small | CERRAR, SACAR → mcPickSubIn, VOLVER, INGRESAR → mcConfirmSub |
+| entretiempo | sin pantalla propia: fase 'ht' (2D muestra ENTRETIEMPO y sigue solo); .sim = «JUGAR EL 2º TIEMPO» | #m12M | — |
+| conferencia | js/etapa-d/prensa.js pintar() (MÍO) | body>#mdPrensa.ebPan.mdPan | opciones .mdPrQ .mdPrOp button (MCPrensa._elegir), Saltear (.sec), Responder (.pri) |
+| campeón | js/etapa-d/celebraciones.js celebrar() (MÍO) | body>#mdCel.mdCel (canvas confeti propio + trofeo SVG) | Mis títulos, Continuar |
+| ascenso / clasificación | celebraciones.js flash() (MÍO) | body>.mdFlash | — (se va sola) |
+| sorteo | js/carrera/etapa-a.js:913 (NO mío) | body>#eaSorteo.on .es-box (.es-h con 🎱, .es-bombos .bol, .es-dest .slot(.in), .es-reg, .es-bt) | Saltar animación (.es-skip), Siguiente sorteo / Continuar (.es-next) |
+| logro | js/cuenta/datos.js:150 cartel() (NO mío) | body>.mcLogroToast (texto con 🏆) | — |
+| cierre de temporada | mcSeasonEndModal js/mc10-liga.js:236 (NO mío) | #sheet: .eyebrow «FIN DE TEMPORADA», h2 🏆, .statsrow, .btn / .btn.ghost | INICIAR TEMPORADA → mcNewSeason, SEGUIR VIENDO LA TABLA → closeModal |
+| partido suelto | js/partido2d/partido-aparte.js | #mcPartBarra button | volver al torneo / liga |
+Despido del DT del usuario: NO EXISTE en el juego (solo despidos de otros clubes como noticia: js/mc10-mundo.js:428). Descenso: solo como renglón del cierre de temporada (js/divisiones/divisiones.js:200).

@@ -72,3 +72,13 @@
   marcador no se desliza y los − / + no usan MCMov.paso: eso queda para la etapa de movimiento (pintar en el lugar).
 - El resto del editor usa el marco nuevo pero su contenido sigue con el estilo etapa B (otra etapa). Los ayudantes oTx/oFila/oStep/oSw/oSg
   de editor.js sirven para pasar sus filas a en-opt.
+
+# FASE 3 · resto del modo (13-dic noche)
+## Antes (wc -c)
+editor.js 65977 · federacion.js 49399 · ligas.js 66013 (motor, sin dibujo: no se toca) · nucleo.js 44194 (no se toca) · css/federacion.css 22451 · css/en/federacion.css 9665
+## Plan
+- Piezas comunes de federacion.js a componentes: hd → FX.cabCapa (foto federacion / selecciones / derrota), tabs → .en-subs, seg → .en-sg.fdSeg, barra → .en-mt (data-en-barra).
+- Marco de capa (fdMarco) también para presentación / asistente / formularios (barra de arriba a la vista; Volver de #fxHelp).
+- Re-estilo del DOM fd* con los valores de los componentes en css/en/federacion.css; css/federacion.css queda casi vacía.
+- Principal y presentación re-armadas (cabecera con foto + en-kpi, agenda, mosaicos con foto + lista).
+- Capturas: SCRATCH/tmp-federacion/capfed.mjs <dir> <tams> [filtro] [--claro]  (antes/ = estado previo)

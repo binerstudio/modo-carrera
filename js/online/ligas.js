@@ -55,9 +55,6 @@ const IC = {
 };
 const AVATAR = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#22324f"/><circle cx="24" cy="19" r="8" fill="#9fb0cc"/><path d="M9 42c1.5-8 7.5-12 15-12s13.5 4 15 12" fill="#9fb0cc"/></svg>';
 const foto = n => { try { const f = window.MC_FOTOS && MC_FOTOS[n]; if (f && !/^https?:/i.test(f)) return `<img src="${esc(f)}" alt="">` } catch (e) { } return AVATAR };
-/* ícono "online" de la portada (wifi y personas) */
-const ONLINE = `<svg viewBox="0 0 100 90" aria-hidden="true">${ORO('lgO')}<path d="M22 30a40 40 0 0156 0M32 40a26 26 0 0136 0M42 50a12 12 0 0116 0" fill="none" stroke="url(#lgO)" stroke-width="6" stroke-linecap="round"/>
- <circle cx="50" cy="60" r="8" fill="url(#lgO)"/><circle cx="26" cy="64" r="7" fill="url(#lgO)"/><circle cx="74" cy="64" r="7" fill="url(#lgO)"/><path d="M36 88c0-10 6-16 14-16s14 6 14 16zM12 88c0-8 5-13 12-13 3 0 5 .8 7 2-2.5 3-4 6.5-4 11zM88 88c0-8-5-13-12-13-3 0-5 .8-7 2 2.5 3 4 6.5 4 11z" fill="url(#lgO)"/></svg>`;
 /* galería de logos (SVG dorado) */
 const GAL = {
   copa: '<path d="M30 18h40v20c0 13-9 22-20 22S30 51 30 38zM30 24H18c0 12 6 19 15 20M70 24h12c0 12-6 19-15 20M44 60h12v12H44zM34 72h32v8H34z"/>',
@@ -193,22 +190,34 @@ function validarPaso(k) { const f = V.f;
 function render() {
   const el = host(); if (!el) return; const y = el.scrollTop;
   const P = { principal, unirse, crear: asistente, creada, liga, gestionar, historial, elegir: elegirClub, previa }[V.p] || principal;
-  el.className = 'lv-' + V.p;
-  el.innerHTML = `<div class="lbg"><i class="lz l1"></i><i class="lz l2"></i><i class="lf f1"></i><i class="lf f2"></i></div>
-  <div class="lbar"><button class="lat" onclick="MCLigas._atras()" aria-label="Atrás">${IC.atras}</button><span class="llg"><i class="mc-cr">${window.MCMarca?MCMarca.simbolo({px:28}):''}</i>${window.MCMarca?MCMarca.nombre({alto:12}):'<b>MODO CARRERA</b>'}</span><button class="ldt" onclick="MCLigas._hoja('menu')" aria-label="Más opciones">${IC.puntos}</button></div>
-  <div class="lw">${V.err ? `<div class="lerr">${esc(V.err)} <button onclick="MCLigas._reintentar()">Reintentar</button></div>` : ''}${P()}</div>${V.hoja ? hoja() : ''}${V.cargando ? `<div class="lcarga"><div><i></i>${esc(V.cargando)}</div></div>` : ''}`;
+  el.className = 'lv-' + V.p + ' ebPan en-capa';
+  el.innerHTML = `<div class="lw ebIn">${cab()}${V.err ? `<div class="lerr">${esc(V.err)} <button onclick="MCLigas._reintentar()">Reintentar</button></div>` : ''}${P()}</div>${V.hoja ? hoja() : ''}${V.cargando ? `<div class="lcarga"><div><i></i>${esc(V.cargando)}</div></div>` : ''}`;
   if (V.mantener !== false) el.scrollTop = y; V.mantener = true;
+  /* movimiento: marcador en pestañas y segmentados; la hoja entra solo al abrirse (no en cada respuesta del servidor) */
+  const M = window.MCMov, hj = el.querySelector('.lhj>.b');
+  if (M) try { el.querySelectorAll('.ltabs,.lseg,.ljt').forEach(M.marcador); if (hj) { if (V.hoja !== HOJA) M.ventana(hj, hj.parentNode); M.hoja(hj, { cerrar: () => MCLigas._hoja(null) }) } } catch (e) { }
+  HOJA = V.hoja;
 }
-const secc = (ic, t, sub) => `<div class="lhd sm"><span class="lic">${ic}</span><div><h1>${esc(t)}</h1>${sub ? `<p>${esc(sub)}</p>` : ''}</div></div>`;
-const cabezaOnline = (t, sub) => `<div class="lhd"><span class="lic">${ONLINE}</span><div><h1>${esc(t)}</h1>${sub ? `<p>${esc(sub)}</p>` : ''}</div></div>`;
+/* «Estadio de noche»: cabecera de sección con la foto `online` (FX.cabCapa); «⋮» (más opciones) a la derecha y la flecha
+   de volver (solo en el celular) que vuelve un paso. La capa (.en-capa) deja a la vista las barras del armazón */
+let HOJA = null;
+const CABS = { principal: ['Ligas online', 'Creá o uníte a una liga y competí con otros jugadores en tiempo real.'], historial: ['Historial', 'Tus ligas terminadas, con el campeón y tu puesto.'],
+  unirse: ['Unirse a una liga', 'Ingresá el código de invitación o elegí una liga pública.'], crear: ['Crear liga online', 'Configurá tu liga paso a paso y jugá con tus amigos.'],
+  creada: ['¡Liga creada con éxito!', 'Tu liga online ya está activa y lista para invitar jugadores.'], elegir: ['Elegí tu equipo', 'Los que ya tienen dueño no se pueden elegir.'], gestionar: ['Gestionar liga', 'Editá la configuración y reglas de tu liga.'] };
+function cab() { const c = D.liga, F = window.FX; let [t, s] = CABS[V.p] || ['Ligas online', ''], der = '';
+  if (c && V.p === 'previa') { t = 'Jugar mi partido'; s = 'Jornada ' + (c.fecha + 1) + ' · ' + c.nombre }
+  if (c && V.p === 'liga') { if (V.solo) { t = (TABS.find(x => x[0] === V.tab) || [0, 'Liga'])[1]; s = c.nombre }
+    else { const [k, e] = estadoLiga(c); t = c.nombre; s = `Temporada ${tempTxt(c)}${c.temporada_n > 1 ? ' (' + c.temporada_n + 'ª)' : ''} · ${c.tipo === 'liga' ? 'Liga' : 'Torneo'} (${c.equipos.length} equipos)`;
+      der = `<span class="lg">${logoHTML(c.logo, c.liga_base)}</span>${F ? F.kpi('Estado', k === 'espera' ? 'Activa' : e, 'lk-' + k) + F.kpi('Jugadores', c.miembros.length + '/' + c.equipos.length) : ''}` } }
+  der += `<button type="button" class="ldt" onclick="MCLigas._hoja('menu')" aria-label="Más opciones">${IC.puntos}</button>`;
+  return F && F.cabCapa ? F.cabCapa('online', t, s, 'MCLigas._atras()', der).replace('aria-label="Volver"', 'aria-label="Atrás"') : `<h1>${esc(t)}</h1>${der}` }
 const estadoLiga = c => c.estado === 'terminada' ? ['fin', 'Finalizada'] : c.pausada ? ['pausa', 'Pausada'] : c.estado === 'en_juego' ? ['curso', 'En curso'] : ['espera', 'Esperando jugadores'];
 const tempTxt = c => c.temporada ? (c.temporada + '/' + (c.temporada + 1)) : '—';
 
 /* ---------- 1) principal ---------- */
 function principal() {
   const L = (D.mias || []).filter(c => c.estado !== 'terminada'), T = (D.mias || []).filter(c => c.estado === 'terminada');
-  return `${cabezaOnline('Modo Carrera Online', 'Creá o uníte a una liga y competí con otros jugadores en tiempo real.')}
-  <div class="l2b"><button class="lbig oro" onclick="MCLigas._crear()"><span class="mas">${IC.mas}</span><span><b>Crear liga online</b><small>Configurá tu liga, invitá amigos y empezá a jugar.</small></span></button>
+  return `  <div class="l2b"><button class="lbig oro" onclick="MCLigas._crear()"><span class="mas">${IC.mas}</span><span><b>Crear liga online</b><small>Configurá tu liga, invitá amigos y empezá a jugar.</small></span></button>
    <button class="lbig" onclick="MCLigas._ir('unirse')"><span class="ig">${IC.gente}</span><span><b>Unirse a una liga</b><small>Ingresá el código de invitación para unirte.</small></span></button></div>
   <div class="lsep"></div>
   <div class="lsec"><span class="ic">${IC.joy}</span><b>Mis ligas online</b><button class="lhist" onclick="MCLigas._ir('historial')">${IC.reloj}<span>Historial</span></button></div>
@@ -220,8 +229,7 @@ function filaLiga(c) { const [k, t] = estadoLiga(c), n = c.miembros.length, N2 =
   <span class="lest ${k}">${k === 'curso' ? IC.play : k === 'fin' ? IC.check : k === 'pausa' ? IC.pausa : IC.reloj}${t}</span>${IC.der}</button>` }
 function historial() {
   const T = (D.mias || []).filter(c => c.estado === 'terminada');
-  return `${cabezaOnline('Historial', 'Tus ligas terminadas, con el campeón y tu puesto.')}
-  ${D.mias == null ? '<div class="lvac">Cargando…</div>' : T.length ? T.map(c => { const mc = (c.miembros.find(m => m.usuario === yo()) || {}).club; let pos = '—';
+  return `  ${D.mias == null ? '<div class="lvac">Cargando…</div>' : T.length ? T.map(c => { const mc = (c.miembros.find(m => m.usuario === yo()) || {}).club; let pos = '—';
     try { const tb = F().tablas(c.estado_juego)[0]; if (tb && mc) { const L = tb.grupos.flat ? tb.grupos.flat() : [].concat(...tb.grupos); const i = L.findIndex(r => r.name === mc); if (i >= 0) pos = (i + 1) + 'º' } } catch (e) { }
     if (c.estado_juego && c.estado_juego.campeon === mc) pos = '🏆 Campeón';
     return `<button class="lfila" onclick="MCLigas._abrirLiga('${c.id}')"><span class="lg">${logoHTML(c.logo, c.liga_base)}</span><span class="tx"><b>${esc(c.nombre)}</b><small>${IC.copa}Campeón: ${esc((c.estado_juego || {}).campeon || '—')} <i>|</i> Tu puesto: ${esc(pos)}${mc ? ' (' + esc(mc) + ')' : ''}</small></span><span class="lest fin">${IC.check}Finalizada</span>${IC.der}</button>` }).join('') : '<div class="lvac">Todavía no terminaste ninguna liga.</div>'}`;
@@ -230,8 +238,7 @@ function historial() {
 /* ---------- unirse: código o lista de públicas ---------- */
 function unirse() {
   const v = D.ver, lib = v ? (v.equipos || []).filter(c => !(v.tomados || []).some(t => t.club === c)) : [];
-  return `${cabezaOnline('Unirse a una liga', 'Ingresá el código de invitación o elegí una liga pública.')}
-  <div class="lcard"><div class="lct">${IC.candado}<b>Código de invitación</b></div>
+  return `  <div class="lcard"><div class="lct">${IC.candado}<b>Código de invitación</b></div>
    <div class="lcod"><input id="lCod" maxlength="7" autocomplete="off" autocapitalize="characters" placeholder="Ej: PRM27A6" value="${esc(V.codigo || '')}" oninput="MCLigas._v('codigo',this.value.toUpperCase())"><button class="lbtn" onclick="MCLigas._buscar()">${IC.lupa}<span>Buscar</span></button></div>
    ${V.errCod ? `<div class="lerr">${esc(V.errCod)}</div>` : ''}
    ${v ? `<div class="lver"><span class="lg">${logoHTML(v.logo, v.liga_base)}</span><div><b>${esc(v.nombre)}</b><small>de ${esc(v.creador)} · ${(v.tomados || []).length}/${(v.equipos || []).length} jugadores · ${v.publica ? 'Pública' : 'Privada'} · Temporada ${esc(v.temporada || '—')}</small>${v.descripcion ? `<p>${esc(v.descripcion)}</p>` : ''}</div></div>
@@ -246,8 +253,7 @@ function unirse() {
 /* ---------- 2) asistente ---------- */
 function asistente() { const f = V.f, k = V.paso;
   const pasos = ['General', 'Equipos', 'Formato', 'Reglas', 'Confirmar'];
-  return `${cabezaOnline('Crear Liga Online', 'Configurá tu liga paso a paso y jugá con tus amigos.')}
-  <div class="lpasos">${pasos.map((n, i) => { const j = i + 1, e = j < k ? 'ok' : j === k ? 'act' : ''; return `${i ? `<i class="ln${j <= k ? ' on' : ''}"></i>` : ''}<button class="pz ${e}" onclick="MCLigas._paso(${j})" aria-label="Paso ${j}: ${n}"><span>${j < k ? IC.check : j}</span><small>${n}</small></button>` }).join('')}</div>
+  return `  <div class="lpasos">${pasos.map((n, i) => { const j = i + 1, e = j < k ? 'ok' : j === k ? 'act' : ''; return `${i ? `<i class="ln${j <= k ? ' on' : ''}"></i>` : ''}<button class="pz ${e}" onclick="MCLigas._paso(${j})" aria-label="Paso ${j}: ${n}"><span>${j < k ? IC.check : j}</span><small>${n}</small></button>` }).join('')}</div>
   ${[0, paso1, paso2, paso3, paso4, paso5][k]()}${V.errPaso ? `<div class="lerr">${esc(V.errPaso)}</div>` : ''}
   ${k === 5 ? `<button class="lbtn grande" onclick="MCLigas._confirmar()">${IC.check}<span>Crear liga online</span></button><button class="lbtn2 ancho" onclick="MCLigas._paso(4)">${IC.izq}<span>Anterior: Reglas</span></button>`
    : `<div class="lnav">${k > 1 ? `<button class="lbtn2" onclick="MCLigas._paso(${k - 1})">${IC.izq}<span>Anterior: ${pasos[k - 2]}</span></button>` : '<span></span>'}<button class="lbtn${k === 1 ? ' grande' : ''}" onclick="MCLigas._paso(${k + 1})"><span>Siguiente: ${pasos[k]}</span>${IC.der}</button></div>`}` }
@@ -319,8 +325,7 @@ function paso5() { const f = V.f, r = f.reglas, d = descDe(f);
 
 /* ---------- 3) liga creada ---------- */
 function creada() { const c = D.liga; if (!c) return '<div class="lvac">Cargando…</div>'; const r = c.reglas || {}, [k, t] = estadoLiga(c);
-  return `<div class="lok"><span class="ck">${IC.check}</span><div><h1>¡Liga creada con éxito!</h1><p>Tu liga online ya está activa y lista para invitar jugadores.</p></div></div>
-  <div class="lcab"><span class="lg">${logoHTML(c.logo, c.liga_base)}</span><div><b>${esc(c.nombre)}</b><span class="lest ${k === 'espera' ? 'act' : k} sm">${k === 'espera' ? 'Activa' : t}</span><small>Temporada ${tempTxt(c)} | ${FMT_LBL[(c.reglas || {}).formatoUI] || (c.tipo === 'liga' ? 'Liga' : 'Torneo')} (${c.equipos.length} equipos)</small></div>${c.admin ? `<button class="lgear" onclick="MCLigas._ir('gestionar')" aria-label="Gestionar liga">${IC.engr}</button>` : ''}</div>
+  return `  <div class="lcab"><span class="lg">${logoHTML(c.logo, c.liga_base)}</span><div><b>${esc(c.nombre)}</b><span class="lest ${k === 'espera' ? 'act' : k} sm">${k === 'espera' ? 'Activa' : t}</span><small>Temporada ${tempTxt(c)} | ${FMT_LBL[(c.reglas || {}).formatoUI] || (c.tipo === 'liga' ? 'Liga' : 'Torneo')} (${c.equipos.length} equipos)</small></div>${c.admin ? `<button class="lgear" onclick="MCLigas._ir('gestionar')" aria-label="Gestionar liga">${IC.engr}</button>` : ''}</div>
   <div class="l5d">${[[IC.gente, 'Equipos', c.equipos.length], [IC.cal, 'Frecuencia', r.horario === 'fijo' ? 'Cada ' + r.frecuencia + ' h' : r.horario === 'votacion' ? 'Votación' : 'Anfitrión'], [IC.reloj, 'Horario (UTC)', r.horario === 'fijo' ? String(r.hora).padStart(2, '0') + ':00' : '—'], [IC.cambio, 'Fichajes', r.ventana === 'cerrada' ? 'Cerrados' : 'Activada'], [IC.monedas, 'Presupuesto', PRES_LBL[r.presupuesto] ? PRES_LBL[r.presupuesto].split(' (')[0] : c.presupuesto + ' M']].map(([i, l, v]) => `<div>${i}<small>${l}</small><b>${esc(v)}</b></div>`).join('')}</div>
   <div class="lcard linv"><div class="lct c">${IC.gente}<b>Invitar jugadores</b></div><p>Compartí el código de tu liga para que otros se unan.</p>
    <div class="linv2"><div class="lcodbox"><small>Código de la liga</small><b id="lCodigo">${esc(c.codigo)}</b><button onclick="MCLigas._copiar()" aria-label="Copiar código">${IC.copiar}</button></div><button class="lbtn" onclick="MCLigas._compartir()">${IC.compartir}<span>Compartir invitación</span></button></div></div>
@@ -332,10 +337,8 @@ function creada() { const c = D.liga; if (!c) return '<div class="lvac">Cargando
 const TABS = [['resumen', 'Resumen', IC.casa], ['tabla', 'Tabla', IC.tabla], ['calendario', 'Calendario', IC.cal], ['plantilla', 'Plantilla', IC.camiseta], ['mercado', 'Mercado', IC.cambio], ['estadisticas', 'Estadísticas', IC.barras], ['participantes', 'Participantes', IC.gente]];
 function liga() { const c = D.liga; if (!c) return D.liga === null ? '<div class="lvac">Esa liga ya no existe o no sos parte.</div>' : '<div class="lvac">Cargando…</div>'; const [k, t] = estadoLiga(c);
   const cuerpo = ({ resumen, tabla: tablaV, calendario, plantilla, mercado, estadisticas, participantes })[V.tab]();
-  if (V.solo) return cuerpo;
-  return `<div class="lcab ligah"><span class="lg">${logoHTML(c.logo, c.liga_base)}</span><div><b>${esc(c.nombre)}</b><small>Temporada ${tempTxt(c)}${c.temporada_n > 1 ? ' (' + c.temporada_n + 'ª)' : ''} | ${c.tipo === 'liga' ? 'Liga' : 'Torneo'} (${c.equipos.length} equipos)</small></div>
-  <span class="lder"><span class="lest ${k === 'espera' ? 'act' : k} sm">${k === 'espera' ? 'Activa' : t}</span><span class="lcnt">${IC.persona}${c.miembros.length}/${c.equipos.length}</span></span></div>
-  <div class="ltabs">${TABS.map(([k2, l, i]) => `<button class="${V.tab === k2 ? 'on' : ''}" onclick="MCLigas._tab('${k2}')">${i}<span>${l}</span></button>`).join('')}</div>
+  if (V.solo) return cuerpo;   /* el nombre, la temporada y el estado van en la cabecera (cab); las pestañas, como sub-pestañas */
+  return `<div class="ltabs en-subs">${TABS.map(([k2, l]) => `<button type="button" class="${V.tab === k2 ? 'on en-on' : ''}" onclick="MCLigas._tab('${k2}')">${l}</button>`).join('')}</div>
   ${cuerpo}` }
 function proximos(c) { const S = c.estado_juego; if (!S || c.estado !== 'en_juego') return []; try { return F().partidosProximos(S) } catch (e) { return [] } }
 function fechaJornada(c, k) { const r = c.reglas || {}, f = +r.frecuencia || 24;

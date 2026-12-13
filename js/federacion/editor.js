@@ -2,11 +2,11 @@
    Pantallas de Ligas del País sobre js/federacion/ligas.js (MCFedLigas): pirámide (agregar, quitar, reordenar, fusionar,
    dividir en zonas), formato de cada división, ascensos y descensos entre niveles, copas, cupos, calendario, reglas,
    economía, identidad e historia, clubes (crear, editar, borrar, fusionar, refundar, mover, sancionar), plantillas
-   y la pantalla de cambios pendientes (con la votación de los clubes). Mismo diseño que el resto (etapa B). */
+   y la pantalla de cambios pendientes (con la votación de los clubes). Componentes «Estadio de noche» (css/en/federacion.css). */
 (function () {
 'use strict';
 if (!window.MCFedUI || !MCFedUI._ext) return;
-const U = MCFedUI._ext, { V, VISTAS, T, LIGV, hd, tabs, seg, barra, escudo, fila, vacio, IC, esc, num, plata, temp, ref, aviso, res, pintar, ir, F, M, fold } = U;
+const U = MCFedUI._ext, { V, VISTAS, T, LIGV, hd, tabs, seg, barra, escudo, fila, vacio, oFila, pan, IC, esc, num, plata, temp, ref, aviso, res, pintar, ir, F, M, fold } = U;
 const L = () => window.MCFedLigas;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const cl = o => JSON.parse(JSON.stringify(o));
@@ -26,9 +26,10 @@ function logo(ide, size) { ide = ide || {}; size = size || 32; const c1 = ide.c1
     : ide.forma === 'banda' ? `<rect x="6" y="10" width="52" height="44" rx="8" fill="${c1}" stroke="${c2}" stroke-width="4"/><path d="M6 40L58 22" stroke="${c2}" stroke-width="6"/>` : `<path d="M32 4 L57 12 V30 C57 45 46 55 32 60 C18 55 7 45 7 30 V12 Z" fill="${c1}" stroke="${c2}" stroke-width="4"/>`;
   return `<svg class="fdLg" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true">${f}<text x="32" y="39" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="${s.length > 2 ? 15 : 19}" fill="${tx}">${s}</text></svg>` }
 const tempL = (X, s) => X.cal && X.cal.tipo === 'anual' ? String(s + 1) : temp(s);
-const step = (k, c, v, min, max, p, txt) => `<span class="fdStep"><button type="button" aria-label="Menos" ${v - p < min ? 'disabled' : ''} onclick="MCFedUI.edSet('${k}','${c}',${Math.round((v - p) * 100) / 100})">−</button><b>${txt != null ? txt : v}</b><button type="button" aria-label="Más" ${v + p > max ? 'disabled' : ''} onclick="MCFedUI.edSet('${k}','${c}',${Math.round((v + p) * 100) / 100})">+</button></span>`;
-const lab = (t, h, d) => `<div class="fdCampo"><span class="et"><b>${esc(t)}</b>${d ? `<small>${esc(d)}</small>` : ''}</span>${h}</div>`;
-const sw = (t, k, c, v, d) => `<div class="fdRow fdSwR"><span class="tx"><b>${esc(t)}</b>${d ? `<small>${esc(d)}</small>` : ''}</span><span class="de"><button type="button" role="switch" aria-checked="${!!v}" aria-label="${esc(t)}" class="fdSwB${v ? ' on' : ''}" onclick="MCFedUI.edSet('${k}','${c}',${v ? 0 : 1})"><i></i></button></span></div>`;
+const oBt = (k, c, l, s, v, off) => `<button type="button" aria-label="${l}" ${off ? 'disabled' : ''} onclick="MCFedUI.edSet('${k}','${c}',${Math.round(v * 100) / 100})">${s}</button>`;
+const step = (k, c, v, min, max, p, txt) => `<span class="en-stp">${oBt(k, c, 'Menos', '−', v - p, v - p < min)}<b>${txt != null ? txt : v}</b>${oBt(k, c, 'Más', '+', v + p, v + p > max)}</span>`;
+const lab = (t, h, d) => oFila(t, d, h);
+const sw = (t, k, c, v, d) => oFila(t, d, `<button type="button" role="switch" aria-checked="${!!v}" aria-label="${esc(t)}" class="en-tg${v ? ' en-on' : ''}" onclick="MCFedUI.edSet('${k}','${c}',${v ? 0 : 1})"></button>`, 'en-sw');
 const sg = (k, c, l, cur) => seg(l, cur, `MCFedUI.edSet('${k}','${c}',`);
 const pendDe = (X, clave) => (X.pend || []).find(p => p.clave === clave && (p.est === 'pend' || p.est === 'conf' || p.est === 'forz'));
 const chipPend = (X, clave) => { const p = pendDe(X, clave); return p ? `<p class="fdNota">${IC.info}<span>Hay un cambio pendiente: ${esc(p.txt)}. Rige desde ${tempL(X, X.season + 1)}.</span></p>` : '' };
@@ -63,9 +64,9 @@ function vLigas() { const X = F(), lvs = L().niveles(X), t = V.tab.ligas || 'pir
   else if (t === 'cupos') b = vCupos(X);
   else if (t === 'cal') b = vCal(X);
   else b = vPlant(X);
-  return `${hd(T.ligas, "MCFedUI.ir('main')")}
+  return `${tabs('ligas', [['pir', 'Pirámide'], ['copas', 'Copas'], ['cupos', 'Cupos'], ['cal', 'Calendario'], ['plant', 'Plantillas']])}${hd(T.ligas, "MCFedUI.ir('main')")}
     <button type="button" class="fdPendB${np || nr ? ' hay' : ''}" onclick="MCFedUI.ir('pend')">${IC.lapiz}<span><b>Cambios pendientes</b><small>${np ? np + ' para la temporada ' + tempL(X, X.season + 1) : 'No hay cambios anotados'}${nr ? ' · ' + nr + ' rechazado' + (nr > 1 ? 's' : '') : ''}</small></span>${IC.der}</button>
-    ${tabs('ligas', [['pir', 'Pirámide'], ['copas', 'Copas'], ['cupos', 'Cupos'], ['cal', 'Calendario'], ['plant', 'Plantillas']])}<div class="fdBody">${b}</div>` }
+    <div class="fdBody">${b}</div>` }
 function copaPart(X, c) { if (c.eq && c.eq.length) return c.eq.length + ' clubes elegidos'; if (c.niveles === 'todas' || !c.niveles || !c.niveles.length) return 'Todas las divisiones'; return 'Niveles ' + c.niveles.join(', ') }
 
 /* cupos */
@@ -100,12 +101,7 @@ function vPlant(X) { return `<h2>Exportar</h2><p class="fdSub">La estructura (di
 /* ---------- frontera entre dos niveles ---------- */
 /* «Ascensos y descensos» (diseno/objetivo/federacion): marcado «Estadio de noche» (en-, css/en/federacion.css) con las clases que
    leen las pruebas (.fdCampo .et b, botones Más / Menos, .fdSeg, [data-resumen], [data-tamanos], [data-limite], [data-pri], .fdResFr) */
-const oTx = (t, d) => `<span class="en-tx et"><b>${esc(t)}</b>${d ? `<small>${esc(d)}</small>` : ''}</span>`;
-const oFila = (t, d, h, cls) => `<div class="en-opt ${cls || 'fdCampo'}">${oTx(t, d)}${h}</div>`;
-const oBt = (k, c, l, s, v, off) => `<button type="button" aria-label="${l}" ${off ? 'disabled' : ''} onclick="MCFedUI.edSet('${k}','${c}',${Math.round(v * 100) / 100})">${s}</button>`;
-const oStep = (k, c, v, min, max, txt) => `<span class="en-stp">${oBt(k, c, 'Menos', '−', v - 1, v - 1 < min)}<b>${txt != null ? txt : v}</b>${oBt(k, c, 'Más', '+', v + 1, v + 1 > max)}</span>`;
-const oSw = (t, k, c, v, d) => oFila(t, d, `<button type="button" role="switch" aria-checked="${!!v}" aria-label="${esc(t)}" class="en-tg${v ? ' en-on' : ''}" onclick="MCFedUI.edSet('${k}','${c}',${v ? 0 : 1})"></button>`, 'en-sw');
-const oSg = (k, c, l, cur) => `<div class="en-sg fdSeg" role="group">${l.map(([v, n]) => `<button type="button" class="${String(cur) === String(v) ? 'en-on' : ''}" aria-pressed="${String(cur) === String(v)}" onclick="MCFedUI.edSet('${k}','${c}','${v}')">${esc(n)}</button>`).join('')}</div>`;
+const oStep = (k, c, v, min, max, txt) => step(k, c, v, min, max, 1, txt), oSw = (t, k, c, v, d) => sw(t, k, c, v, d), oSg = (k, c, l, cur) => sg(k, c, l, cur);
 /* nivel de la pirámide: nombre (el común de sus zonas), zonas y equipos */
 function nivelFr(X, l) { const zs = L().zonas(X, l), n = zs.map(d => d.n.split(' · ')[0]).filter((x, i, a) => a.indexOf(x) === i), eq = zs.map(d => d.eq.length), tot = eq.reduce((a, b) => a + b, 0);
   return `<div><em>NIVEL ${l}</em><span>${esc(n.join(' · '))}<small>${zs.length > 1 ? zs.length + ' zonas' + (eq.every(x => x === eq[0]) ? ' de ' + eq[0] : '') : esc(L().TIPOS[zs[0].fmt.tipo] || '')}</small></span><b>${tot}</b></div>` }
@@ -205,7 +201,7 @@ function vDiv() { const X = F(), d = X.divs.find(x => x.id === V.div); if (!d) {
     <div class="fdAcc fila"><button type="button" class="sec" ${d.lv === lvs[0] ? 'disabled' : ''} onclick="MCFedUI.estr('subir','${d.id}')">${IX.arriba}<span>Subir de nivel</span></button><button type="button" class="sec" ${d.lv === lvs[lvs.length - 1] ? 'disabled' : ''} onclick="MCFedUI.estr('bajar','${d.id}')">${IX.abajo}<span>Bajar de nivel</span></button></div>
     <div class="fdForm"><label>Fusionar con<select id="fdFus">${mismo.map(o => `<option value="${o.id}">${esc(o.n)} (nivel ${o.lv})</option>`).join('')}</select></label><button type="button" class="sec" ${mismo.length ? '' : 'disabled'} onclick="MCFedUI.estr('fusion','${d.id}')">${IC.manos}<span>Fusionar</span></button></div>
     <button type="button" class="sec fdAncho peligro" onclick="MCFedUI.estr('borrar','${d.id}')">${IC.basura}<span>Eliminar división</span></button>` : '';
-  return `${hd(d.n, "MCFedUI.ir('ligas')", `<span class="fdHdLg">${logo(d.ide, 30)}</span>`)}${tabs('div', [['tabla', 'Tabla'], ['fx', 'Fixture'], ['eq', 'Clubes'], ['fmt', 'Formato'], ['reg', 'Reglas'], ['eco', 'Economía'], ['ide', 'Identidad'], ['hist', 'Historia']])}<div class="fdBody">${b}${acc}</div>` }
+  return `${tabs('div', [['tabla', 'Tabla'], ['fx', 'Fixture'], ['eq', 'Clubes'], ['fmt', 'Formato'], ['reg', 'Reglas'], ['eco', 'Economía'], ['ide', 'Identidad'], ['hist', 'Historia']])}${hd(d.n, "MCFedUI.ir('ligas')", `<span class="fdHdLg">${logo(d.ide, 44)}</span>`, `Nivel ${d.lv} · ${d.eq.length} equipos · ${L().TIPOS[d.fmt.tipo]}`)}<div class="fdBody">${b}${acc}</div>` }
 const FM = () => window.MCFormatos;
 
 /* ---------- club ---------- */
@@ -294,8 +290,10 @@ Object.assign(MCFedUI, {
   deshacer(k) { delete V.ed[k]; pintar() },
   div(id) { V.div = id; V.tab.div = V.tab.div || 'tabla'; ir('div') }, club(i) { V.club = U.deRef(i); ir('club') }, fr(lv) { V.lv = lv; ir('fr') },
   copa(id) { V.copa = id; if (id === 'nueva') { V.copaNueva = L().nuevoId(F(), 'c'); delete V.ed['copa:' + V.copaNueva] } ir('copa') }, fxIr(id, i) { V.fx[id] = i; pintar() },
-  edSet(k, c, v) { const e = draft(k); if (k.startsWith('copa:') && c === 'niveles') e.niveles = v === 'todas' ? 'todas' : L().niveles(F()).slice(0, 2); else setPath(e, c, v);
-    if (k.startsWith('fmt:') && c === 'tipo' && v === 'cortos') e.ruedas = 1; pintar() },
+  edSet(k, c, v) { const e = draft(k), o = c.split('.').reduce((x, p) => x && x[p], e); if (k.startsWith('copa:') && c === 'niveles') e.niveles = v === 'todas' ? 'todas' : L().niveles(F()).slice(0, 2); else setPath(e, c, v);
+    if (k.startsWith('fmt:') && c === 'tipo' && v === 'cortos') e.ruedas = 1; pintar();
+    /* − / +: el número nuevo entra desde abajo si sube y desde arriba si baja */
+    if (window.MCMov && typeof v === 'number') try { const b = document.querySelector(`#mcFed .en-stp>button[onclick^="MCFedUI.edSet('${k}','${c}',"]`); if (b) MCMov.paso(b.parentNode.querySelector('b'), v > o) } catch (x) { } },
   copaNivel(k, lv, on) { const e = draft(k); let l = Array.isArray(e.niveles) ? e.niveles.slice() : []; l = on ? [...new Set(l.concat(lv))].sort((a, b) => a - b) : l.filter(x => x !== lv); e.niveles = l; pintar() },
   des(id, i, m) { const f = draft('fmt:' + id), l = f.des; if (m === 2) { const c = g('fdDesN'); if (c && !l.includes(c)) l.push(c) } else if (m === 0) l.splice(i, 1); else { const j = i + m; [l[i], l[j]] = [l[j], l[i]] } pintar() },
   cupo(i, c, v) { const C = draft('cupos'), X = F(); if (c === '+') C.push({ id: 'q' + Date.now().toString(36), comp: 'Copa internacional', via: 'liga', div: X.divs[0].id, desde: 1, hasta: 1, rep: 0 }); else if (c === '-') C.splice(i, 1);

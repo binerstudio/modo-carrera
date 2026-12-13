@@ -17,22 +17,27 @@ let V = { tab: 'cuenta', modo: 'entrar', msg: '', err: '', comp: null, sub: 'par
 
 /* ---------- abrir / cerrar ---------- */
 function abrir(tab, o) {
-  o = o || {}; if (!document.getElementById('mcOnCss')) { const s = document.createElement('style'); s.id = 'mcOnCss'; s.textContent = CSS; document.head.appendChild(s) }
-  let el = document.getElementById('mcOn'); if (!el) { el = document.createElement('div'); el.id = 'mcOn'; document.body.appendChild(el) }
+  o = o || {}; let el = document.getElementById('mcOn');
+  if (!el) { el = document.createElement('div'); el.id = 'mcOn'; el.className = 'ebPan en-capa'; document.body.appendChild(el); hojaCss(el) }
   V = Object.assign({ tab: tab || (N() && N().sesion() ? 'online' : 'cuenta'), modo: 'entrar', msg: '', err: '', comp: null, sub: 'partido' }, o.comp ? { comp: o.comp, tab: 'online' } : {}, o.recuperar ? { modo: 'nueva' } : {}, { soloCuenta: !!o.cuenta && !o.comp });
   D = {}; render(); cargar(); clearInterval(timer); timer = setInterval(() => { if (V.comp && document.getElementById('mcOn')) cargar(true) }, 30000);
 }
+/* «Estadio de noche»: capa entre las barras (.en-capa, css/fifa.css) con la cabecera de sección (FX.cabCapa). Su estilo es perezoso
+   (css/en/online.css): la capa espera oculta hasta que llega la hoja (2,5 s como mucho) */
+function hojaCss(el) { const l = window.FX && FX.css && FX.css('online'); if (!l || l.sheet) return; const ya = () => { el.style.visibility = '' };
+  el.style.visibility = 'hidden'; l.addEventListener('load', ya, { once: true }); l.addEventListener('error', ya, { once: true }); setTimeout(ya, 2500) }
 function cerrar() { clearInterval(timer); const el = document.getElementById('mcOn'); if (el) el.remove() }
 function render() { const el = document.getElementById('mcOn'); if (!el) return;
   /* 12.15: desde el ícono de persona del inicio se abre como panel de CUENTA (sesión, nube y amigos); desde el modo Online, con las ligas */
-  const ses = N() && N().sesion(), tabs = [['cuenta', 'Cuenta'], ['nube', 'Nube'], ['amigos', 'Amigos']].concat(V.soloCuenta && V.tab !== 'online' ? [] : [['online', 'Ligas y torneos']]);
-  el.innerHTML = `<div class="w"><div class="top"><h1>${V.soloCuenta && V.tab !== 'online' ? 'CUENTA' : 'MODO CARRERA <span class="oro">ONLINE</span>'}</h1><button class="x" onclick="MCOnline.cerrar()" title="Cerrar">✕</button></div>
+  const ses = N() && N().sesion(), cu = V.soloCuenta && V.tab !== 'online', tabs = [['cuenta', 'Cuenta'], ['nube', 'Nube'], ['amigos', 'Amigos']].concat(cu ? [] : [['online', 'Ligas y torneos']]), F = window.FX;
+  el.innerHTML = `<div class="w ebIn">${F && F.cabCapa ? F.cabCapa(cu ? 'cuenta' : 'online', cu ? 'Cuenta' : 'Online', cu ? 'Sesión, nube y amigos' : 'Ligas y torneos con amigos', 'MCOnline.cerrar()') : `<h1>${cu ? 'Cuenta' : 'Online'} <button class="x" onclick="MCOnline.cerrar()">✕</button></h1>`}
   ${!N() || !N().configurado() ? '<div class="card">El online no está configurado en esta versión. El juego funciona igual.</div>' :
     `${!N().enLinea() ? '<div class="aviso">Sin conexión. El juego sigue funcionando igual; lo online vuelve cuando haya internet.</div>' : ''}
-  <div class="tabs">${tabs.map(([k, l]) => `<button class="${V.tab === k ? 'on' : ''}" onclick="MCOnline._tab('${k}')">${l}</button>`).join('')}</div>
+  <div class="en-subs">${tabs.map(([k, l]) => `<button type="button" class="${V.tab === k ? 'en-on' : ''}" onclick="MCOnline._tab('${k}')">${l}</button>`).join('')}</div>
   ${V.msg ? `<div class="ok">${esc(V.msg)}</div>` : ''}${V.err ? `<div class="err">${esc(V.err)}</div>` : ''}
   ${V.tab === 'cuenta' ? cuenta(ses) : !ses ? `<div class="card"><p>Para usar esto necesitás una cuenta (es gratis y opcional).</p><button class="btn" onclick="MCOnline._tab('cuenta')">Crear cuenta o entrar</button></div>` :
       V.tab === 'nube' ? nube() : V.tab === 'amigos' ? amigos() : V.comp ? comp() : online()}`}</div>`;
+  if (window.MCMov) try { el.querySelectorAll('.en-subs,.tabs').forEach(MCMov.marcador) } catch (e) { }
 }
 function hecho(m) { V.msg = m || ''; V.err = ''; render() }
 function fallo(e) { V.err = (e && e.message) || String(e); V.msg = ''; render() }
@@ -222,7 +227,7 @@ function relato(l, v, f, vivo) {
   const el = document.createElement('div'); el.id = 'mcOnRel';
   el.innerHTML = `<div class="b"><div class="vs">${badge(p.local, 30)}<b>${esc(p.local)}</b><span id="rlMar">0 - 0</span><b>${esc(p.visitante)}</b>${badge(p.visitante, 30)}</div><div class="rl" id="rlMin">0'</div><div class="ev" id="rlEv"></div>
   <div class="bt"><button class="btn2" id="rlX">x2</button><button class="btn2" id="rlFin">Ver el final</button><button class="btn" id="rlCerrar">Cerrar</button></div><div id="rlSt" class="muted"></div></div>`;
-  document.body.appendChild(el); let min = 0, i = 0, g = [0, 0], vel = 1, t = null;
+  document.body.appendChild(el); if (window.MCMov) try { const b = el.querySelector('.b'); MCMov.ventana(b, el); MCMov.hoja(b, { cerrar: () => el.querySelector('#rlCerrar').click() }) } catch (e) { } let min = 0, i = 0, g = [0, 0], vel = 1, t = null;
   const vivoEl = () => document.body.contains(el);
   const pintar = () => { if (!vivoEl()) { clearInterval(t); return } document.getElementById('rlMin').textContent = (min > 90 ? '90+' : min) + "'"; document.getElementById('rlMar').textContent = g[0] + ' - ' + g[1] };
   const fin = () => { clearInterval(t); if (!vivoEl()) return; while (i < ev.length) paso(ev[i++]); min = 90; g = [p.gl, p.gv]; pintar(); const s = p.stats || {};
@@ -296,20 +301,4 @@ const MO = window.MCOnline = {
 if (N()) N().alCambiar(() => { if (document.getElementById('mcOn')) render() });
 
 /* (12.15: el botón ☁️ del inicio se reemplazó por el ícono de persona del inicio nuevo: js/inicio/inicio.js) */
-const CSS = `#mcOn{position:fixed;inset:0;z-index:2147483000;background:#08111e;color:#eaf1ff;overflow:auto;font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-#mcOn .w{max-width:720px;margin:0 auto;padding:14px 16px 60px}#mcOn .top{display:flex;align-items:center;justify-content:space-between}#mcOn h1{font-size:20px;margin:6px 0}#mcOn h2{font-size:15px;margin:16px 0 6px;opacity:.9}
-#mcOn .x{background:#1b2a44;border:0;color:#fff;border-radius:10px;width:36px;height:36px;font-size:16px}#mcOn .card{background:#0f1b2e;border:1px solid #20365a;border-radius:12px;padding:12px;margin:8px 0}
-#mcOn .muted{opacity:.72;font-size:13px}#mcOn label{display:block;font-size:12px;opacity:.8;margin:8px 0 3px}#mcOn input,#mcOn select{width:100%;box-sizing:border-box;background:#14243d;border:1px solid #2b4a78;color:#fff;border-radius:9px;padding:9px;font-size:14px}
-#mcOn .btn,#mcOn .btn2{border:0;border-radius:10px;padding:10px 14px;font-weight:700;font-size:14px;margin:8px 6px 0 0;cursor:pointer}#mcOn .btn{background:#2f6bff;color:#fff}#mcOn .btn2{background:#1e3354;color:#dbe7ff}#mcOn .btn2.c{padding:6px 9px;font-size:12px;margin:0 0 0 4px}
-#mcOn .tabs{display:flex;gap:6px;overflow-x:auto;margin:8px 0}#mcOn .tabs button{flex:0 0 auto;background:#13223a;border:1px solid #23406a;color:#cfe0ff;border-radius:20px;padding:7px 12px;font-weight:600}#mcOn .tabs button.on{background:#2f6bff;color:#fff;border-color:#2f6bff}#mcOn .tabs.s button{padding:5px 10px;font-size:13px}
-#mcOn .ok{background:#123a26;border:1px solid #1f7a49;border-radius:10px;padding:9px;margin:8px 0}#mcOn .err{background:#3a1616;border:1px solid #8a2b2b;border-radius:10px;padding:9px;margin:8px 0}#mcOn .aviso{background:#3a2f12;border:1px solid #8a6b1f;border-radius:10px;padding:9px;margin:8px 0}
-#mcOn .li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0}#mcOn .card.li{cursor:pointer}#mcOn .bt{display:flex;flex-wrap:wrap;align-items:center;gap:4px}#mcOn .bt input{width:auto;flex:1}
-#mcOn .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}#mcOn .tag{background:#23406a;border-radius:6px;padding:1px 6px;font-size:11px}#mcOn .cod{font-size:22px;letter-spacing:.15em;color:#ffd54a}
-#mcOn .est{font-size:12px;margin-top:3px}#mcOn .est.conflicto{color:#ffb04a}#mcOn .est.bajar{color:#7fc4ff}#mcOn .est.subir{color:#ffd54a}#mcOn .est.igual{color:#6be39a}
-#mcOn .vs{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0 10px;text-align:center}#mcOn .vs span{font-size:22px;font-weight:800;min-width:70px}
-#mcOn .plantel{display:grid;grid-template-columns:1fr 1fr;gap:4px;max-height:340px;overflow:auto}#mcOn .jg{display:flex;align-items:center;gap:6px;background:#13223a;border-radius:8px;padding:6px;margin:0;font-size:13px;opacity:1}#mcOn .jg.on{background:#1d3e72}#mcOn .jg input{width:auto}#mcOn .jg b{margin-left:auto}#mcOn .ps{font-size:10px;background:#2b4a78;border-radius:5px;padding:1px 4px}
-#mcOn table{width:100%;border-collapse:collapse;margin-top:6px;font-size:13px}#mcOn td,#mcOn th{padding:5px 4px;text-align:center;border-bottom:1px solid #1a2d4b}#mcOn tr.me td{background:#1d3e72}#mcOn .rd{margin-top:8px}#mcOn .cr{font-size:13px;padding:3px 0}#mcOn .camp{font-size:16px}#mcOn .top2{display:flex;align-items:center;gap:10px}#mcOn .rs{font-size:13px;border-bottom:1px solid #1a2d4b}
-#mcOnRel{position:fixed;inset:0;z-index:2147483100;background:rgba(3,8,18,.86);display:flex;align-items:center;justify-content:center;padding:16px;font:14px/1.4 system-ui,sans-serif;color:#eaf1ff}#mcOnRel .b{background:#0f1b2e;border:1px solid #2b4a78;border-radius:14px;max-width:460px;width:100%;padding:16px}#mcOnRel .vs{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}#mcOnRel .vs span{font-size:26px;font-weight:800;min-width:80px}
-#mcOnRel .rl{text-align:center;font-size:18px;color:#ffd54a;margin:4px 0}#mcOnRel .ev{height:240px;overflow:auto;background:#0a1424;border-radius:10px;padding:8px;font-size:13px}#mcOnRel .e{padding:3px 0;border-bottom:1px solid #15243c}#mcOnRel .e.gol{font-weight:800;color:#7dffb0}#mcOnRel .bt{display:flex;gap:6px;margin-top:10px}#mcOnRel button{flex:1;border:0;border-radius:10px;padding:10px;font-weight:700;background:#1e3354;color:#fff}#mcOnRel button.btn{background:#2f6bff}
-`;
 })();

@@ -1,8 +1,7 @@
 /* ===== MODO CARRERA 12.24 · MODO FEDERACIÓN · PANTALLAS =====
-   Presentación, asistente de 4 pasos, pantalla principal (8 tarjetas y barra de abajo) y cada sección.
-   Diseño de la etapa B: paneles planos, íconos de línea fina, una sola fila de pestañas, poco texto, sin brillos ni líneas
-   decorativas; el dorado solo en la acción principal de cada pantalla. Celular (390/430) y compu (1280/1440/1920),
-   modo oscuro y claro. Todo con CSS y SVG (sin imágenes). La lógica está en js/federacion/nucleo.js (MCFed). */
+   Presentación, asistente de 4 pasos, pantalla principal y cada sección. «Estadio de noche»: solo los componentes de la guía
+   (cabecera con foto FX.cabCapa, en-kpi, paneles, listas, filas de opciones, .en-subs, .en-sg, .en-mt); el estilo está en
+   css/en/federacion.css. La lógica está en js/federacion/nucleo.js (MCFed). */
 (function () {
 'use strict';
 const M = () => window.MCFed;
@@ -44,10 +43,16 @@ function aviso(t) { const o = document.getElementById('fdAviso'); if (o) o.remov
 const res = e => { if (e) aviso(typeof e === 'string' ? e : e.error || 'No se pudo'); pintar() };
 
 /* ---------- piezas ---------- */
-const hd = (t, atras, der) => `<header class="ebHd fdHd"><button class="bk" onclick="${atras || 'MCFedUI.atras()'}" aria-label="Volver">${IC.atras}</button><h1>${esc(t)}</h1>${der || '<span></span>'}</header>`;
-const tabs = (k, l) => `<div class="ecTabs fdTabs" role="tablist">${l.map(([id, n]) => `<button role="tab" aria-selected="${(V.tab[k] || l[0][0]) === id}" class="${(V.tab[k] || l[0][0]) === id ? 'on' : ''}" onclick="MCFedUI.tab('${k}','${id}')">${esc(n)}</button>`).join('')}</div>`;
-const seg = (l, cur, fn) => `<div class="fdSeg" role="group">${l.map(([v, n]) => `<button type="button" class="${String(cur) === String(v) ? 'on' : ''}" aria-pressed="${String(cur) === String(v)}" onclick="${/,$/.test(fn) ? fn + "'" + v + "')" : fn + "('" + v + "')"}">${esc(n)}</button>`).join('')}</div>`;
-const barra = (p, cls) => `<span class="fdBar ${cls || ''}" role="progressbar" aria-valuenow="${Math.round(p)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.max(0, Math.min(100, p))}%"></i></span>`;
+/* cabecera de sección con foto (guía: federacion; selección: selecciones; despido: derrota); la flecha .bk se ve en el celular */
+const FOTO = () => V.v === 'sel' ? 'selecciones' : V.v === 'main' && F() && F().fin === 'despido' ? 'derrota' : 'federacion';
+const hd = (t, atras, der, sub) => window.FX ? FX.cabCapa(FOTO(), t, sub, atras || 'MCFedUI.atras()', der, 'right 80%') : `<header class="ebHd"><button class="bk" onclick="${atras || 'MCFedUI.atras()'}" aria-label="Volver">${IC.atras}</button><h1>${esc(t)}</h1></header>`;
+const tabs = (k, l) => `<div class="en-subs fdTabs" role="tablist">${l.map(([id, n]) => { const on = (V.tab[k] || l[0][0]) === id; return `<button type="button" role="tab" aria-selected="${on}" class="${on ? 'en-on' : ''}" onclick="MCFedUI.tab('${k}','${id}')">${esc(n)}</button>` }).join('')}</div>`;
+const seg = (l, cur, fn) => `<div class="en-sg fdSeg" role="group">${l.map(([v, n]) => { const on = String(cur) === String(v); return `<button type="button" class="${on ? 'en-on' : ''}" aria-pressed="${on}" onclick="${fn}${/,$/.test(fn) ? '' : '('}'${v}')">${esc(n)}</button>` }).join('')}</div>`;
+const barra = (p, cls) => `<span class="en-mt fdBar ${cls || ''}" role="progressbar" aria-valuenow="${Math.round(p)}" aria-valuemin="0" aria-valuemax="100"><u style="--v:${Math.max(0, Math.min(100, p))}%"></u></span>`;
+/* fila de opciones (rótulo y ayuda a la izquierda, control a la derecha) y panel con título */
+const oTx = (t, d) => `<span class="en-tx et"><b>${esc(t)}</b>${d ? `<small>${esc(d)}</small>` : ''}</span>`;
+const oFila = (t, d, h, cls) => `<div class="en-opt ${cls || 'fdCampo'}">${oTx(t, d)}${h}</div>`;
+const pan = (t, h, cls) => `<div class="en-p fdList ${cls || ''}">${t ? `<div class="en-hd">${esc(t)}</div>` : ''}${h}</div>`;
 const estrellas = n => `<span class="fdStars" aria-label="${num(n)} de 5">${[1, 2, 3, 4, 5].map(i => `<i class="${n >= i ? 'on' : n >= i - .5 ? 'mid' : ''}">${IC.estrella}</i>`).join('')}</span>`;
 const bandera = p => `<span class="fdFlag">${esc(M().flag(p))}</span>`;
 function escudo(n, size) { size = size || 28; const X = F(), x0 = X && X.nuevos[n], cr = X && X.colores && X.colores[n], x = x0 || (cr ? { col: cr } : null);
@@ -59,35 +64,32 @@ const vacio = t => `<p class="vacio">${esc(t)}</p>`;
 const fila = (izq, centro, der, click, cls) => `<${click ? 'button type="button"' : 'div'} class="fdRow ${cls || ''}" ${click ? `onclick="${click}"` : ''}>${izq ? `<span class="iz">${izq}</span>` : ''}<span class="tx">${centro}</span>${der != null ? `<span class="de">${der}</span>` : ''}</${click ? 'button' : 'div'}>`;
 
 /* ---------- 1) presentación ---------- */
-const FUNCIONES = [['camiseta', 'Selección Nacional', 'La mayor y las juveniles (Sub-23, Sub-20 y Sub-17).'], ['sube', 'Desarrollo del fútbol', 'Infraestructura, formación y nivel de las ligas.'],
-  ['manos', 'Relación con clubes', 'Calendario, cesiones y proyectos compartidos.'], ['lupa', 'Detección de talentos', 'Academias y juveniles en todo el país.'],
-  ['copa', 'Torneos de selecciones', 'Eliminatorias, copas continentales y el Mundial.'], ['monedas', 'Gestión y presupuesto', 'Ingresos, gastos e inversiones.'],
-  ['barras', 'Reputación del país', 'Ranking mundial y prestigio de la federación.'], ['diana', 'Objetivos a largo plazo', 'Metas por temporada que evalúa la junta.']];
+const FUNCIONES = [['Selección Nacional', 'La mayor y las juveniles (Sub-23, Sub-20 y Sub-17).'], ['Desarrollo del fútbol', 'Infraestructura, formación y nivel de las ligas.'],
+  ['Relación con clubes', 'Calendario, cesiones y proyectos compartidos.'], ['Detección de talentos', 'Academias y juveniles en todo el país.'],
+  ['Torneos de selecciones', 'Eliminatorias, copas continentales y el Mundial.'], ['Gestión y presupuesto', 'Ingresos, gastos e inversiones.'],
+  ['Reputación del país', 'Ranking mundial y prestigio de la federación.'], ['Objetivos a largo plazo', 'Metas por temporada que evalúa la junta.']];
 function vPres() { const l = M().lista(), ult = M().ultima(), u = l.find(x => x.id === ult) || l[0];
-  return `${hd('Modo Federación', 'MCFedUI.cerrar()')}
-  <section class="fdHero"><span class="fdHeroIc">${IC.escudo}</span><div><small>Nuevo modo de juego</small><h2>Federación</h2><p>Dirigí la federación de fútbol de un país y hacelo crecer en el mundo.</p></div></section>
-  <div class="fdCard fdQue">${IC.info}<p>Gestioná la selección, las ligas y divisiones, los juveniles, la infraestructura y el presupuesto. La junta evalúa tu proyecto cada temporada.</p></div>
-  <h2>Principales funciones</h2><div class="fdFun">${FUNCIONES.map(([i, t, d]) => `<div class="fdFn">${IC[i]}<div><b>${esc(t)}</b><small>${esc(d)}</small></div></div>`).join('')}</div>
-  <div class="fdAcc">${u ? `<button type="button" class="pri" data-pri onclick="MCFedUI.continuar('${esc(u.id)}')">${IC.play}<span>Continuar · ${esc(u.pais)} ${temp(u.season)}</span></button><button type="button" class="sec" onclick="MCFedUI.nueva()">${IC.mas}<span>Nueva federación</span></button>` : `<button type="button" class="pri" data-pri onclick="MCFedUI.nueva()">${IC.play}<span>Comenzar modo Federación</span></button>`}</div>
-  ${l.length ? `<h2>Partidas guardadas</h2><div class="fdList">${l.map(x => `<div class="fdRow"><span class="iz">${bandera(x.pais)}</span><span class="tx"><b>${esc(x.nombre)}</b><small>Temporada ${temp(x.season)} · ${esc((M().DIF[x.dif] || {}).n || '')}${x.fin ? ' · terminada' : ''}</small></span><span class="de fdBtns"><button type="button" class="ic" aria-label="Abrir" onclick="MCFedUI.continuar('${esc(x.id)}')">${IC.der}</button><button type="button" class="ic" aria-label="Borrar" onclick="MCFedUI.borrar('${esc(x.id)}')">${IC.basura}</button></span></div>`).join('')}</div>` : ''}
-  ${M().enCuenta() ? `<h2>En la nube</h2>${V.nube == null ? `<button type="button" class="sec fdAncho" onclick="MCFedUI.verNube()">${IC.nube}<span>Ver mis federaciones en la nube</span></button>` : V.nube.length ? `<div class="fdList">${V.nube.map(x => fila(bandera(x.pais), `<b>${esc(x.nombre)}</b><small>Temporada ${temp(x.temporada)}</small>`, `<span class="fdLink">Bajar</span>`, `MCFedUI.bajar('${esc(x.partida)}')`)).join('')}</div>` : vacio('No hay federaciones en la nube.')}` : ''}` }
+  return `${hd('Modo Federación', 'MCFedUI.cerrar()', '', 'Dirigí la federación de fútbol de un país y hacelo crecer en el mundo. La junta evalúa tu proyecto cada temporada.')}
+  <div class="fdAcc fila">${u ? `<button type="button" class="pri" data-pri onclick="MCFedUI.continuar('${esc(u.id)}')">${IC.play}<span>Continuar · ${esc(u.pais)} ${temp(u.season)}</span></button><button type="button" class="sec" onclick="MCFedUI.nueva()">${IC.mas}<span>Nueva federación</span></button>` : `<button type="button" class="pri" data-pri onclick="MCFedUI.nueva()">${IC.play}<span>Comenzar modo Federación</span></button>`}</div>
+  <div class="fdDos">${l.length || M().enCuenta() ? `<div class="en-col">${l.length ? pan('Partidas guardadas', l.map(x => `<div class="fdRow"><span class="iz">${bandera(x.pais)}</span><span class="tx"><b>${esc(x.nombre)}</b><small>Temporada ${temp(x.season)} · ${esc((M().DIF[x.dif] || {}).n || '')}${x.fin ? ' · terminada' : ''}</small></span><span class="de fdBtns"><button type="button" class="ic" aria-label="Abrir" onclick="MCFedUI.continuar('${esc(x.id)}')">${IC.der}</button><button type="button" class="ic" aria-label="Borrar" onclick="MCFedUI.borrar('${esc(x.id)}')">${IC.basura}</button></span></div>`).join('')) : ''}
+  ${M().enCuenta() ? pan('En la nube', V.nube == null ? fila('', '<b>Ver mis federaciones en la nube</b>', IC.nube, 'MCFedUI.verNube()') : V.nube.length ? V.nube.map(x => fila(bandera(x.pais), `<b>${esc(x.nombre)}</b><small>Temporada ${temp(x.temporada)}</small>`, `<span class="fdLink">Bajar</span>`, `MCFedUI.bajar('${esc(x.partida)}')`)).join('') : vacio('No hay federaciones en la nube.')) : ''}</div>` : ''}
+  ${pan('Principales funciones', FUNCIONES.map(([t, d]) => fila('', `<b>${esc(t)}</b><small>${esc(d)}</small>`)).join(''), 'fdFun')}</div>` }
 
 /* ---------- 2) asistente ---------- */
 function vAsis() { const f = V.f, p = V.paso, D = M();
   let cuerpo = '', sigue = true;
   if (p === 1) { const q = fold(V.q), l = D.paises().filter(x => !q || fold(x).includes(q) || fold((LEAGUES[x] || {}).nombre).includes(q)); sigue = !!f.pais;
     cuerpo = `<h3>Elegí la federación que vas a dirigir</h3><label class="fdBusca">${IC.lupa}<input id="fdQ" type="search" placeholder="Buscar país…" value="${esc(V.q)}" oninput="MCFedUI.buscar(this.value)" aria-label="Buscar país"></label>
-      <div class="fdList fdPaises" id="fdPaises">${listaPaises(l)}</div>` }
-  else if (p === 2) cuerpo = `<h3>Configuración del modo</h3>
-    <div class="fdCard fdOpc"><span class="oi">${IC.calendario}</span><div><b>Duración del proyecto</b><small>Temporadas</small>${seg(D.DUR.map(d => [d, d ? d : '∞']), f.dur, 'MCFedUI.dur')}</div></div>
-    <div class="fdCard fdOpc"><span class="oi">${IC.barras}</span><div><b>Dificultad</b><small>${esc(['Más presupuesto y metas suaves', 'Equilibrado', 'Menos presupuesto, metas exigentes', 'El máximo desafío'][Object.keys(D.DIF).indexOf(f.dif)])}</small>${seg(Object.entries(D.DIF).map(([k, v]) => [k, v.n]), f.dif, 'MCFedUI.dif')}</div></div>
-    <div class="fdCard fdOpc"><span class="oi">${IC.ajustes}</span><div><b>Nivel de desarrollo inicial</b><small>Estado actual del fútbol del país</small>${seg(Object.entries(D.DES).map(([k, v]) => [k, v.n]), f.des, 'MCFedUI.des')}</div></div>`;
-  else if (p === 3) { sigue = f.obj.length > 0; const ic = { ranking: 'copa', mundial: 'globo', divisiones: 'grupo', juvenil: 'lupa', infra: 'estadio' };
-    cuerpo = `<h3>Objetivos iniciales</h3><p class="fdSub">Elegí los objetivos principales del proyecto.</p><div class="fdList">${Object.entries(D.OBJ).map(([k, n]) => `<button type="button" class="fdRow fdChk${f.obj.includes(k) ? ' on' : ''}" aria-pressed="${f.obj.includes(k)}" onclick="MCFedUI.obj('${k}')"><span class="ck">${f.obj.includes(k) ? IC.check : ''}</span><span class="iz">${IC[ic[k]]}</span><span class="tx"><b>${esc(n)}</b></span></button>`).join('')}</div>` }
+      <div class="en-p fdList fdPaises" id="fdPaises">${listaPaises(l)}</div>` }
+  else if (p === 2) cuerpo = pan('Configuración del modo', oFila('Duración del proyecto', 'Temporadas', seg(D.DUR.map(d => [d, d ? d : '∞']), f.dur, 'MCFedUI.dur'))
+    + oFila('Dificultad', ['Más presupuesto y metas suaves', 'Equilibrado', 'Menos presupuesto, metas exigentes', 'El máximo desafío'][Object.keys(D.DIF).indexOf(f.dif)], seg(Object.entries(D.DIF).map(([k, v]) => [k, v.n]), f.dif, 'MCFedUI.dif'))
+    + oFila('Nivel de desarrollo inicial', 'Estado actual del fútbol del país', seg(Object.entries(D.DES).map(([k, v]) => [k, v.n]), f.des, 'MCFedUI.des')));
+  else if (p === 3) { sigue = f.obj.length > 0;
+    cuerpo = pan('Objetivos iniciales', `<p class="fdSub">Elegí los objetivos principales del proyecto.</p>${Object.entries(D.OBJ).map(([k, n]) => `<button type="button" class="fdRow fdChk${f.obj.includes(k) ? ' on' : ''}" aria-pressed="${f.obj.includes(k)}" onclick="MCFedUI.obj('${k}')"><span class="ck">${f.obj.includes(k) ? IC.check : ''}</span><span class="tx"><b>${esc(n)}</b></span></button>`).join('')}`) }
   else { const lg = LEAGUES[f.pais] || {};
-    cuerpo = `<h3>Resumen del proyecto</h3><div class="fdCard fdRes">${[['escudo', 'Federación', `${M().flag(f.pais)} ${esc(f.pais)}`], ['cancha', 'Liga', esc(lg.nombre || f.pais)], ['calendario', 'Duración', f.dur ? f.dur + ' temporadas' : 'Sin límite'],
-      ['barras', 'Dificultad', esc(D.DIF[f.dif].n)], ['ajustes', 'Desarrollo inicial', esc(D.DES[f.des].n)], ['diana', 'Objetivos', f.obj.map(o => esc(D.OBJ[o])).join('<br>')]].map(([i, k, v]) => `<div class="r">${IC[i]}<span>${k}</span><b>${v}</b></div>`).join('')}</div>` }
-  return `${hd('Modo Federación', 'MCFedUI.pasoAtras()')}<div class="fdPaso"><small>Paso ${p} de 4</small>${barra(p * 25, 'fina')}</div>${cuerpo}
+    cuerpo = pan('Resumen del proyecto', [['Federación', `${M().flag(f.pais)} ${esc(f.pais)}`], ['Liga', esc(lg.nombre || f.pais)], ['Duración', f.dur ? f.dur + ' temporadas' : 'Sin límite'],
+      ['Dificultad', esc(D.DIF[f.dif].n)], ['Desarrollo inicial', esc(D.DES[f.des].n)], ['Objetivos', f.obj.map(o => esc(D.OBJ[o])).join('<br>')]].map(([k, v]) => fila('', `<small>${k}</small>`, `<b>${v}</b>`)).join(''), 'fdRes') }
+  return `${hd('Nueva federación', 'MCFedUI.pasoAtras()', '', 'Paso ' + p + ' de 4')}<div class="fdPaso">${barra(p * 25)}</div>${cuerpo}
     <div class="fdAcc fdPie"><button type="button" class="pri" data-pri ${sigue ? '' : 'disabled'} onclick="${p < 4 ? 'MCFedUI.paso(' + (p + 1) + ')' : 'MCFedUI.comenzar()'}">${p < 4 ? `<span>Continuar</span>${IC.der}` : `${IC.play}<span>Comenzar proyecto</span>`}</button></div>` }
 function listaPaises(l) { const f = V.f; return l.length ? l.map(x => `<button type="button" class="fdRow${f.pais === x ? ' on' : ''}" aria-pressed="${f.pais === x}" onclick="MCFedUI.pais(${ref(x)})"><span class="iz">${bandera(x)}</span><span class="tx"><b>${esc(x)}</b><small>${esc((LEAGUES[x] || {}).nombre || '')}</small></span><span class="de">${f.pais === x ? IC.check : IC.der}</span></button>`).join('') : vacio('No hay países con ese nombre.') }
 
@@ -106,21 +108,20 @@ function agenda(X, tb) {
 function compNombre(X, id) { try { const c = M().competiciones(X).vivas.find(x => x.id === id); return c ? c.name : 'Selección' } catch (e) { return 'Selección' } }
 function vMain() { const X = F(), tb = M().tablero(X), D = M();
   const nDiv = X.divs.length, nCl = D.todos(X).length, act = X.infra.act.length, hechos = X.infra.hechos.length, vivos = X.obj.filter(o => o.ok == null), ultH = X.hist[0];
-  const cards = [['sel', 'camiseta', 'Selección Nacional', `${X.sel.pj || 0} PJ · ${X.sel.g || 0} G · ${X.sel.e || 0} E esta temporada`],
-    ['ligas', 'estadio', 'Ligas del País', `${nDiv} ${nDiv === 1 ? 'división' : 'divisiones'} · ${nCl} clubes`],
-    ['juv', 'grupo', 'Fútbol Juvenil', `${X.juv.lista.length} juveniles · academias nivel ${X.juv.acad}`],
-    ['infra', 'cancha', 'Infraestructura', act ? `${act} en marcha · ${hechos} terminados` : `${hechos} terminados`],
-    ['comp', 'calendario', 'Competiciones', ultH && ultH.copa ? `Copa: ${ultH.copa.campeon}` : 'Copa nacional, supercopa y torneos'],
-    ['clubes', 'manos', 'Relación con Clubes', `Satisfacción ${tb.satisfaccion} %`],
-    ['obj', 'diana', 'Proyectos y Objetivos', `${vivos.length} en curso · junta ${X.junta} %`],
-    ['rank', 'globo', 'Ranking y Reputación', `Puesto ${tb.ranking} del ranking mundial`]];
-  return `<header class="fdTop"><button class="bk" onclick="MCFedUI.salir()" aria-label="Salir">${IC.atras}</button><span class="fdLogo">Modo Federación</span><button class="bk" onclick="MCFedUI.ir('presu')" aria-label="Presupuesto">${IC.monedas}</button></header>
-  <section class="fdCab"><span class="fdFlagG">${esc(tb.flag)}</span><div class="n"><h1>${esc(tb.nombre)}</h1><small>Modo Federación</small></div><span class="fdTemp">${IC.calendario}<span><b>Temporada ${tb.t}</b><small>${temp(tb.temporada)}</small></span></span></section>
-  <div class="fdStats">${[['barras', 'Ranking mundial', 'N.º ' + tb.ranking, "MCFedUI.ir('rank')"], ['copa', 'Reputación', estrellas(tb.estrellas), "MCFedUI.ir('rank')"], ['grupo', 'Desarrollo', esc(tb.desarrollo), "MCFedUI.ir('juv')"], ['monedas', 'Presupuesto', `<span class="${tb.presupuesto < 0 ? 'fdNeg' : ''}">${plata(tb.presupuesto)}</span>`, "MCFedUI.ir('presu')"]]
-    .map(([i, k, v, c]) => `<button type="button" class="fdStat" onclick="${c}">${IC[i]}<span><small>${k}</small><b>${v}</b></span></button>`).join('')}</div>
+  /* accesos: 4 mosaicos con foto (la de cada sección en la guía) y el resto en una lista */
+  const mos = [['sel', 'selecciones', 'Selección Nacional', `${X.sel.pj || 0} PJ · ${X.sel.g || 0} G · ${X.sel.e || 0} E esta temporada`],
+    ['ligas', 'calendario', 'Ligas del País', `${nDiv} ${nDiv === 1 ? 'división' : 'divisiones'} · ${nCl} clubes`],
+    ['juv', 'academia', 'Fútbol Juvenil', `${X.juv.lista.length} juveniles · academias nivel ${X.juv.acad}`],
+    ['infra', 'estadio-exterior', 'Infraestructura', act ? `${act} en marcha · ${hechos} terminados` : `${hechos} terminados`]];
+  const lst = [['comp', 'Competiciones', ultH && ultH.copa ? `Copa: ${ultH.copa.campeon}` : 'Copa nacional, supercopa y torneos'],
+    ['clubes', 'Relación con Clubes', `Satisfacción ${tb.satisfaccion} %`], ['obj', 'Proyectos y Objetivos', `${vivos.length} en curso · junta ${X.junta} %`],
+    ['rank', 'Ranking y Reputación', `Puesto ${tb.ranking} del ranking mundial`]];
+  const kpi = (k, v, c) => `<button type="button" class="en-kpi" onclick="MCFedUI.ir('${c}')"><small>${k}</small><b>${v}</b></button>`;
+  return `${hd(tb.nombre, 'MCFedUI.salir()', kpi('Ranking mundial', 'N.º ' + tb.ranking, 'rank') + kpi('Reputación', estrellas(tb.estrellas), 'rank') + kpi('Desarrollo', esc(tb.desarrollo), 'juv') + kpi('Presupuesto', `<span class="${tb.presupuesto < 0 ? 'fdNeg' : ''}">${plata(tb.presupuesto)}</span>`, 'presu'), `${tb.flag} Temporada ${tb.t} · ${temp(tb.temporada)}`).replace('class="ebHd', 'class="ebHd fdTop')}
   ${agenda(X, tb)}
-  <div class="fdGrid">${cards.map(([v, i, t, d]) => `<button type="button" class="fdTile" onclick="MCFedUI.ir('${v}')"><span class="ti">${IC[i]}</span><span class="tx"><b>${esc(t)}</b><small>${esc(d)}</small></span>${IC.der}</button>`).join('')}</div>
-  ${X.inbox.length ? `<h2>Novedades</h2><div class="fdList fdNov">${X.inbox.slice(0, 4).map(t => `<div class="fdRow"><span class="tx"><small>${esc(t)}</small></span></div>`).join('')}</div>` : ''}` }
+  <div class="fdMos">${mos.map(([v, f, t, d]) => `<button type="button" class="en-p en-tile en-noche" onclick="MCFedUI.ir('${v}')">${window.FX ? FX.foto(f, { m: true }) : ''}<span class="en-tt">${t}</span><span class="en-ts">${esc(d)}</span></button>`).join('')}</div>
+  <div class="fdDos">${pan('', lst.map(([v, t, d]) => fila('', `<b>${t}</b><small>${esc(d)}</small>`, IC.der, `MCFedUI.ir('${v}')`)).join(''))}
+  ${X.inbox.length ? pan('Novedades', X.inbox.slice(0, 4).map(t => `<div class="fdRow"><span class="tx"><small>${esc(t)}</small></span></div>`).join(''), 'fdNov') : ''}</div>` }
 
 /* ---------- selección nacional ---------- */
 function vSel() { const X = F(), t = V.tab.sel || 'conv';
@@ -135,7 +136,7 @@ function vSel() { const X = F(), t = V.tab.sel || 'conv';
       ${tot > P.length ? `<button type="button" class="sec fdAncho" onclick="MCFedUI.mas()">Mostrar más (${tot - P.length})</button>` : ''}` }
   else if (t === 'once') { const once = M().onceDe(X), cv = M().convocados(X), en = new Set(once.map(p => fold(p.name))), FORMS = ['4-3-3', '4-2-3-1', '4-4-2', '4-1-4-1', '3-5-2', '3-4-3', '5-3-2'], EST = ['Equilibrado', 'Ofensivo', 'Defensivo', 'Posesión', 'Contraataque', 'Presión alta'];
     const ord = { POR: 0, DEF: 1, MED: 2, DEL: 3 };
-    b = `<h2>Formación</h2>${seg(FORMS.map(f => [f, f]), X.sel.form || '4-3-3', 'MCFedUI.form')}<h2>Estilo</h2>${seg(EST.map(f => [f, f]), X.sel.estilo || 'Equilibrado', 'MCFedUI.estilo')}
+    b = `${pan('Táctica', oFila('Formación', '', seg(FORMS.map(f => [f, f]), X.sel.form || '4-3-3', 'MCFedUI.form')) + oFila('Estilo', '', seg(EST.map(f => [f, f]), X.sel.estilo || 'Equilibrado', 'MCFedUI.estilo')))}
       <h2>Titulares</h2><div class="fdList">${once.slice().sort((a, b) => ord[a.pos] - ord[b.pos]).map(p => fila(`<span class="fdPos ${p.pos}">${p.pos}</span>`, `<b>${esc(p.name)}</b><small>${esc(p.club || '')}</small>`, `<b class="fdGrl">${p.rating}</b>`)).join('')}</div>
       <h2>Suplentes</h2><p class="fdSub">Tocá un suplente para que entre por el titular más flojo de su puesto.</p><div class="fdList">${cv.filter(p => !en.has(fold(p.name))).map(p => fila(`<span class="fdPos ${p.pos}">${p.pos}</span>`, `<b>${esc(p.name)}</b><small>${esc(p.club || '')}</small>`, `<b class="fdGrl">${p.rating}</b>`, `MCFedUI.titular(${ref(p.name)})`)).join('')}</div>` }
   else if (t === 'part') { const cal = M().calendario(X), tb = M().tablero(X), SL = M().SL;
@@ -151,7 +152,7 @@ function vSel() { const X = F(), t = V.tab.sel || 'conv';
     if (V.cmp) { const html = M().vistaComp(X, V.cmp, V.fase, 'MCFedUI.fase'); b = `<button type="button" class="sec chico" onclick="MCFedUI.verComp(null)">${IC.atras}<span>Todas las competiciones</span></button>${html ? html.replace(/class="ecTabs"/g, 'class="ecTabs ecSub"').replace(/role="tablist"/g, 'role="group"') : vacio('Esa competición ya terminó.')}` }
     else b = `<h2>En curso</h2><div class="fdList">${c.vivas.map(x => fila(IC.copa, `<b>${esc(x.name)}</b><small>${x.champ ? 'Campeón: ' + esc(x.champ) : x.yo ? 'Juega tu selección' : 'Sin tu selección'}</small>`, IC.der, `MCFedUI.verComp('${esc(x.id)}')`)).join('') || vacio('Todavía no empezó ninguna competición.')}</div>
       <h2>Terminadas</h2><div class="fdList">${c.hechas.map(x => fila(IC.copa, `<b>${esc(x.name)}</b><small>Campeón: ${esc(x.champ)}${x.runner ? ' · Final ante ' + esc(x.runner) : ''}</small>`, x.champ === X.pais ? '<span class="fdTag ok">Campeón</span>' : (x.teams || []).includes(X.pais) ? '<span class="fdTag">Participó</span>' : '')).join('') || vacio('Todavía no terminó ninguna.')}</div>` }
-  return `${hd(T.sel)}${tabs('sel', [['conv', 'Convocatoria'], ['once', 'Alineación'], ['part', 'Partidos'], ['juv', 'Juveniles'], ['tor', 'Torneos']])}<div class="fdBody">${b}</div>` }
+  return `${tabs('sel', [['conv', 'Convocatoria'], ['once', 'Alineación'], ['part', 'Partidos'], ['juv', 'Juveniles'], ['tor', 'Torneos']])}${hd(T.sel)}<div class="fdBody">${b}</div>` }
 
 /* ---------- ligas del país ---------- */
 /* ---------- juvenil, infraestructura, competiciones, clubes ---------- */
@@ -199,27 +200,24 @@ function vHist() { const X = F(), tit = X.hist.flatMap(h => (h.nt || []).filter(
     <div class="fdList">${h.camp.map(c => fila(IC.copa, `<b>${esc(c[1])}</b><small>${esc(c[0])}</small>`, '')).join('')}${h.copa ? fila(IC.copa, `<b>${esc(h.copa.campeon)}</b><small>Copa nacional</small>`, '') : ''}${h.super ? fila(IC.copa, `<b>${esc(h.super.campeon)}</b><small>Supercopa</small>`, '') : ''}${(h.torneos || []).map(t => fila(IC.copa, `<b>${esc(t[1])}</b><small>${esc(t[0])}</small>`, '')).join('')}
     ${(h.nt || []).map(x => fila(IC.globo, `<b>${esc(x[1])}</b><small>Selección</small>`, `<span class="fdTag ${x[0] === 'Campeón' ? 'ok' : ''}">${esc(x[0])}</span>`)).join('')}${(h.juv || []).map(j => fila(IC.grupo, `<b>${esc(j.n)}</b><small>Campeón: ${esc(j.campeon)}</small>`, esc(j.yo))).join('')}</div>
     <small class="fdSub">${h.movs.length} ascensos y descensos · ${(h.obj || []).filter(o => o[1]).length} de ${(h.obj || []).length} objetivos cumplidos · saldo ${plata(h.pres)}</small></div>`).join('') || vacio('Todavía no terminó ninguna temporada.')}</div>` }
-function vResumen() { const X = F(), h = X.hist[0]; if (!h) { V.v = 'main'; return vMain() } const sube = h.movs.filter(m => m[2] < m[1]).length;
-  return `${hd('Temporada ' + temp(h.s), "MCFedUI.ir('main')")}<div class="fdBody"><div class="fdStats">${[['barras', 'Ranking mundial', 'N.º ' + h.rk], ['copa', 'Reputación', h.rep + ' / 100'], ['diana', 'Junta', h.junta + ' %'], ['monedas', 'Saldo', plata(h.pres)]].map(([i, k, v]) => `<div class="fdStat">${IC[i]}<span><small>${k}</small><b>${v}</b></span></div>`).join('')}</div>
-  <h2>Campeones</h2><div class="fdList">${h.camp.slice(0, 8).map(c => fila(IC.copa, `<b>${esc(c[1])}</b><small>${esc(c[0])}</small>`, '')).join('')}${h.copa ? fila(IC.copa, `<b>${esc(h.copa.campeon)}</b><small>Copa nacional</small>`, '') : ''}</div>
-  <h2>Ascensos y descensos</h2><p class="fdSub">${sube} ascensos y ${h.movs.length - sube} descensos.</p><div class="fdList">${h.movs.slice(0, 12).map(m => fila(m[2] < m[1] ? IC.sube : IC.der, `<b>${esc(m[0])}</b>`, `Nivel ${m[1]} → ${m[2]}`)).join('')}</div>
-  <h2>Objetivos</h2><div class="fdList">${(h.obj || []).map(o => fila(o[1] ? IC.check : IC.x, `<b>${esc(o[0])}</b>`, `<span class="fdTag ${o[1] ? 'ok' : 'mal'}">${o[1] ? 'Cumplido' : 'No cumplido'}</span>`)).join('') || vacio('No había objetivos para evaluar.')}</div>
-  <div class="fdAcc"><button type="button" class="pri" data-pri onclick="MCFedUI.ir('main')">${IC.der}<span>Seguir a ${temp(X.season)}</span></button></div></div>` }
 
 /* ---------- pintar ---------- */
-const VISTAS = { pres: vPres, asis: vAsis, main: vMain, sel: vSel, juv: vJuv, infra: vInfra, clubes: vClubes, obj: vObj, rank: vRank, presu: vPresu, hist: vHist, resumen: vResumen };
-let ultV = '';
+const VISTAS = { pres: vPres, asis: vAsis, main: vMain, sel: vSel, juv: vJuv, infra: vInfra, clubes: vClubes, obj: vObj, rank: vRank, presu: vPresu, hist: vHist };
+let ultV = '', ultW = '';
 function pintar() { if (!M()) return; REF = []; if (!['pres', 'asis'].includes(V.v) && !F()) V.v = 'pres';
   let el = document.getElementById('mcFed'); const y = el && ultV === V.v + (V.tab[V.v] || '') ? el.scrollTop : 0;
-  if (!el) { el = document.createElement('div'); el.id = 'mcFed'; el.className = 'ebPan fdPan'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Modo Federación'); document.body.appendChild(el) }
+  if (!el) { el = document.createElement('div'); el.id = 'mcFed'; el.setAttribute('data-tema', 'fijo'); el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Modo Federación'); document.body.appendChild(el) }
   let html = ''; try { html = (VISTAS[V.v] || vPres)() } catch (e) { console.error('Federación', e); html = hd('Modo Federación', 'MCFedUI.ir("main")') + vacio('No se pudo mostrar esta pantalla.') }
   const conNav = !['pres', 'asis', 'nuevoClub', 'nuevaDiv', 'nuevaCopa'].includes(V.v) && F();
-  const nuevo = ultV !== V.v + (V.tab[V.v] || ''); estilo(el);
-  el.className = 'ebPan fdPan' + (conNav ? ' conNav' : '') + ' v-' + V.v; el.innerHTML = `<div class="ebIn fdIn">${html}</div>${conNav ? nav() : ''}`; el.scrollTop = y; ultV = V.v + (V.tab[V.v] || '');
-  const mv = window.MCMov, r = el.querySelector('.en-r'), s = el.querySelector('.fdSubs .en-on');
+  const nuevo = ultV !== V.v + (V.tab[V.v] || ''), vista = V.v !== ultW, mv = window.MCMov, on = mv && mv.on(), FI = '.fdNav,.en-subs,.en-sg', an = on && [...el.querySelectorAll(FI)]; estilo(el);
+  el.className = 'ebPan fdPan fdMarco' + (conNav ? ' conNav' : '') + ' v-' + V.v; el.innerHTML = `<div class="ebIn fdIn">${html}</div>${conNav ? nav() : ''}`; el.scrollTop = y; ultV = V.v + (V.tab[V.v] || ''); ultW = V.v;
+  /* movimiento: las filas de pestañas y segmentados que siguen iguales conservan su nodo (el marcador se desliza en vez de aparecer) */
+  if (an) [...el.querySelectorAll(FI)].forEach((n, i) => { const o = an[i], k = o && [...o.children].filter(x => !x.classList.contains('en-ind')), t = l => l.map(x => x.textContent).join('|');
+    if (!k || k.length !== n.children.length || t(k) !== t([...n.children])) return; [...n.children].forEach((x, j) => { [...k[j].attributes].forEach(a => k[j].removeAttribute(a.name)); [...x.attributes].forEach(a => k[j].setAttribute(a.name, a.value)) }); n.replaceWith(o) });
+  const r = el.querySelector('.en-r'), s = el.querySelector(':is(.fdSubs,.en-subs) .en-on');
   /* la sub-pestaña activa queda a 70 px del borde, como en diseno/movimiento.js:143 (igual que #enSub en js/fifa/fifa.js) */
-  if (s && s.parentNode.scrollWidth > s.parentNode.clientWidth) s.parentNode.scrollLeft = Math.max(0, s.getBoundingClientRect().left - s.parentNode.getBoundingClientRect().left + s.parentNode.scrollLeft + s.parentNode.offsetLeft - 70);
-  if (mv) { el.querySelectorAll('.fdNav,.en-r .en-sg').forEach(c => mv.marcador(c)); if (r && nuevo) mv.entrar(r, { escalonado: true }) }
+  if (s && s.parentNode.scrollWidth > s.parentNode.clientWidth) s.parentNode.scrollLeft = Math.max(0, s.getBoundingClientRect().left - s.parentNode.getBoundingClientRect().left + s.parentNode.scrollLeft - 70);
+  if (on) try { el.querySelectorAll(FI).forEach(c => mv.marcador(c)); if (nuevo) mv.entrar(r || el.firstChild, { escalonado: vista }); mv.barras(el) } catch (e) { }
   if (V.v === 'nuevoClub' || V.v === 'club') prevEsc() }
 /* las hojas de la capa (css/federacion.css y css/en/federacion.css) se piden al abrir: hasta que lleguen la capa no se ve
    (así no aparece un cuadro sin estilo la primera vez) */
@@ -228,8 +226,8 @@ function estilo(el) { const l = [window.FX && FX.css('federacion'), document.que
   l.forEach(x => { x.addEventListener('load', listo, { once: true }); x.addEventListener('error', listo, { once: true }) }); setTimeout(() => { el.style.visibility = '' }, 3000) }
 /* con la capa abierta, la barra de ayuda (#fxHelp, horizontal) obra sobre la federación: Volver, Guardar y Bandeja (Novedades) */
 document.addEventListener('click', e => { const b = e.target && e.target.closest && e.target.closest('#fxHelp button'), el = document.getElementById('mcFed');
-  if (!b || !el || !el.classList.contains('conNav')) return; e.preventDefault(); e.stopImmediatePropagation();
-  if (b.classList.contains('vo')) { if (V.v === 'main') MCFedUI.salir(); else MCFedUI.atras() } else if (b.classList.contains('gu')) { M().guardar(F()); aviso('Federación guardada') } else ir('main') }, true);
+  if (!b || !el || el.hasAttribute('data-en-sale')) return; e.preventDefault(); e.stopImmediatePropagation(); const U = MCFedUI;
+  if (b.classList.contains('vo')) V.v === 'pres' ? U.cerrar() : V.v === 'asis' ? U.pasoAtras() : V.v === 'main' ? U.salir() : U.atras(); else if (!F()) return; else if (b.classList.contains('gu')) { M().guardar(F()); aviso('Federación guardada') } else ir('main') }, true);
 function prevEsc() { const p = document.getElementById('fdPrev'); if (!p) return; const a = (document.getElementById('fdC1') || {}).value || '#1f4e9a', b = (document.getElementById('fdC2') || {}).value || '#ffffff';
   p.innerHTML = `<svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 L57 12 V30 C57 45 46 55 32 60 C18 55 7 45 7 30 V12 Z" fill="${a}" stroke="${b}" stroke-width="4"/></svg>` }
 function ir(v) { if (v === 'main' || NAV.some(n => n[0] === v)) V.previo = []; else if (V.v !== v) V.previo.push(V.v); V.v = v; if (v !== 'sel') { V.cmp = null } pintar(); const el = document.getElementById('mcFed'); if (el) el.scrollTop = 0 }
@@ -269,6 +267,6 @@ window.MCFedUI = {
   cal(v) { res(M().politica(F(), 'cal', v)) }, ces() { res(M().politica(F(), 'ces', !F().pol.ces)) }, financiar(k) { const e = M().financiar(F(), k); if (!e) aviso('Proyecto financiado'); res(e) },
   prevEsc, _V: V,
   /* para js/federacion/editor.js (Ligas del País): sus pantallas y acciones se suman acá */
-  _ext: { V, VISTAS, T, LIGV, hd, tabs, seg, barra, escudo, fila, vacio, IC, esc, num, plata, temp, ref, deRef: i => REF[i], aviso, res, pintar, ir, F, M, fold }
+  _ext: { V, VISTAS, T, LIGV, hd, tabs, seg, barra, escudo, fila, vacio, oTx, oFila, pan, IC, esc, num, plata, temp, ref, deRef: i => REF[i], aviso, res, pintar, ir, F, M, fold }
 };
 })();

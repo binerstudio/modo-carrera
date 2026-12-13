@@ -5,6 +5,9 @@ import { federacionDeEjemplo } from './_ayudas.mjs';
 const ev = (fn, espera = 350) => async (page, ctx) => { await page.evaluate(fn); await ctx.esperar(espera) };
 const fed = fn => async (page, ctx) => { await federacionDeEjemplo(page); await page.evaluate(() => { go('home'); MCFedUI.abrir(); MCFedUI._V.ed = {} }); await page.evaluate(fn); await page.evaluate(() => { const el = document.getElementById('mcFed'); if (el) el.scrollTop = 0 }); await ctx.esperar(350) };
 const salirFed = page => page.evaluate(() => { try { MCFedUI.cerrar() } catch (e) { } });
+/* la zona de un torneo: se crea uno de prueba (grupos + eliminatoria, 16 equipos), se abre en una pestaña y al salir se borra, así la lista de torneos queda como estaba */
+const zona = (pest, jugar) => async (page, ctx) => { await page.evaluate(async ([pest, jugar]) => { go('home'); await MCTorneos.listo(); const ar = CLUBS.Argentina, T = MCTorneos.crear({ nombre: 'Copa Mixta', tipo: 'grupos-ko', grupos: 4, clasifican: 2, equipos: ar.slice(0, 16), club: ar[0] }); if (jugar) MCTorneos.jugarFecha(T.id); MCTorneos.abrir(); MCTorneos._ver(T.id, pest) }, [pest, jugar]); await ctx.esperar(600) };
+const salirZona = page => page.evaluate(() => { try { MCTorneos.cerrar() } catch (e) { } MCTorneos.leer().lista.filter(t => t.nombre === 'Copa Mixta').forEach(t => MCTorneos.borrar(t.id)) });
 export default [
   /* ---- sin carrera ---- */
   { nombre: 'inicio-sin-partida', necesita: 'nada', pasos: ev(() => { go('home'); MCInicio.tab('inicio') }) },
@@ -26,6 +29,10 @@ export default [
       if (ctx.online) ctx.online.activo = false;
     } },
   { nombre: 'torneo-asistente', necesita: 'nada', pasos: ev(() => { go('home'); MCTorneos.abrir(); MCTorneos._nuevo() }, 500), salir: page => page.evaluate(() => MCTorneos.cerrar()) },
+  { nombre: 'torneo-asistente-online', necesita: 'nada', pasos: ev(() => { go('home'); MCTorneos.abrir(); MCTorneos._online(true); MCTorneos._nuevo() }, 500), salir: page => page.evaluate(() => { MCTorneos._online(false); MCTorneos.cerrar() }) },
+  { nombre: 'torneo-zona', necesita: 'nada', pasos: zona('partidos', true), salir: salirZona },
+  { nombre: 'torneo-zona-tabla', necesita: 'nada', pasos: zona('tabla', true), salir: salirZona },
+  { nombre: 'torneo-zona-ajustes', necesita: 'nada', pasos: zona('ajustes', false), salir: salirZona },
   { nombre: 'federacion-principal', necesita: 'nada', pasos: fed(() => MCFedUI.ir('main')), salir: salirFed },
   { nombre: 'federacion-piramide', necesita: 'nada', pasos: fed(() => { MCFedUI.tab('ligas', 'pir'); MCFedUI.ir('ligas') }), salir: salirFed },
   { nombre: 'federacion-division-formato', necesita: 'nada', pasos: fed(() => { MCFedUI.div(MCFed.actual().divs[0].id); MCFedUI.tab('div', 'fmt') }), salir: salirFed },
@@ -34,12 +41,22 @@ export default [
   { nombre: 'plantel-lista', necesita: 'carrera', pasos: ev(() => { go('squad'); MC12.sqView('list') }), salir: page => page.evaluate(() => MC12.sqView('xi')) },
   { nombre: 'ficha-jugador', necesita: 'carrera', pasos: ev(() => { go('squad'); MC12.openPlayer12(3) }, 450), salir: page => page.evaluate(() => { try { closeModal() } catch (e) { } go('squad') }) },
   { nombre: 'entrenamiento', necesita: 'carrera', pasos: ev(() => go('training')) },
+  { nombre: 'entrenamiento-recuperar', necesita: 'carrera', pasos: ev(() => { go('training'); MCEntreno._tab('rec') }), salir: page => page.evaluate(() => MCEntreno._tab('ent')) },
+  { nombre: 'ficha-atributos', necesita: 'carrera', pasos: ev(() => { go('squad'); MC12.openPlayer12(3); MC12.fiTab('atr') }, 450), salir: page => page.evaluate(() => { MC12.fiTab('res'); go('squad') }) },
+  { nombre: 'ficha-otro-club', necesita: 'carrera', sinBarras: true, sinReglas: { subPestanas: 'es una ventana con velo: tapa las barras y las sub-pestañas' }, pasos: ev(() => { go('market'); mcFichaJugador(mcDB().list.find(o => o.club !== career.club && o.rating > 80 && o.pos !== 'POR')) }, 450), salir: page => page.evaluate(() => { try { closeModal() } catch (e) { } }) },
+  { nombre: 'academia-ceder', necesita: 'carrera', pasos: ev(() => { go('dashboard'); MCCantera.abrir(); MCCantera.elegir(career.players[20].id, 'p') }, 450), salir: page => page.evaluate(() => { MCCantera.noCeder(); MCCantera.cerrar() }) },
   { nombre: 'academia', necesita: 'carrera', pasos: ev(() => { go('dashboard'); MCCantera.abrir(); MCCantera.tab('juv') }, 450), salir: page => page.evaluate(() => MCCantera.cerrar()) },
   { nombre: 'estadisticas', necesita: 'carrera', pasos: ev(() => { go('league'); MC12.lg('scorers') }) },
   { nombre: 'resultados', necesita: 'carrera', pasos: ev(() => { go('league'); MC12.lg('results') }) },
   { nombre: 'calendario', necesita: 'carrera', pasos: ev(() => { go('league'); MC12.lg('calendar') }), salir: page => page.evaluate(() => MC12.lg('table')) },
-  { nombre: 'mundo', necesita: 'carrera', pasos: ev(() => go('world'), 500) },
+  /* la pestaña de Mundo queda donde la dejó lo anterior (tocar un club en la Tabla lleva a «Clubes»): se entra por la primera */
+  { nombre: 'mundo', necesita: 'carrera', pasos: ev(() => mc10World('comps'), 500) },
   { nombre: 'selecciones', necesita: 'carrera', pasos: ev(() => { go('league'); MCInter.abrir('comp') }, 500), salir: page => page.evaluate(() => MCInter.cerrar()) },
+  { nombre: 'selecciones-competicion', necesita: 'carrera', pasos: ev(() => { go('league'); MCInter.abrir('comp'); MCInter.ver(MCInter.estado().comps[0].id) }, 500), salir: page => page.evaluate(() => { MCInter.ver(null); MCInter.cerrar() }) },
+  { nombre: 'otras-ligas', necesita: 'carrera', pasos: ev(() => { go('league'); MCOtras.abrir() }, 500), salir: page => page.evaluate(() => MCOtras.cerrar()) },
+  { nombre: 'otras-ligas-copa', necesita: 'carrera', pasos: ev(() => { go('league'); MCOtras.ver('C:' + mcWorld().comps.list.find(c => c.kind === 'cont').id) }, 500), salir: page => page.evaluate(() => MCOtras.cerrar()) },
+  { nombre: 'mundo-clubes', necesita: 'carrera', pasos: ev(() => mc10World('clubs'), 500), salir: page => page.evaluate(() => mc10World('comps')) },
+  { nombre: 'calendario-rival', necesita: 'carrera', sinBarras: true, sinReglas: { subPestanas: 'es una ventana con velo: tapa las barras y las sub-pestañas' }, pasos: ev(() => { go('league'); MC12.lg('calendar'); const E = MC12.calEvents(); MCCal.rival(E.findIndex(e => !e.played) + 2) }, 450), salir: page => page.evaluate(() => { MCCal.cerrar(); MC12.lg('table') }) },
   /* (la pantalla de negociaciones con un fichaje abierto es la objetivo «negociacion»: acá va otra de sus pestañas) */
   { nombre: 'negociaciones-renovaciones', necesita: 'carrera', pasos: ev(() => { go('negos'); MC12.negoTab('renov') }), salir: page => page.evaluate(() => { try { MC12.negoTab('fichajes') } catch (e) { } }) },
   { nombre: 'negociaciones-cedidos', necesita: 'carrera', pasos: ev(() => { go('negos'); MC12.negoTab('cedidos') }), salir: page => page.evaluate(() => { try { MC12.negoTab('fichajes') } catch (e) { } }) },

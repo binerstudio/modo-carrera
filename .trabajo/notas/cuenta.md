@@ -65,3 +65,18 @@
 
 ## Pendientes
 - Ninguno propio. Movimiento fino de la capa (salida al cerrar, cambio de vista) para la etapa de movimiento.
+
+# FASE 3 · resto del área (todas las vistas de #mcCta)
+## Avance
+- [x] Leído encargo; línea de base tests/cuenta.mjs OK (66 botones, 0 muertos; tmp-cuenta/base-cuenta.txt).
+- Tamaños antes: js/cuenta/cuenta.js 66 894 · css/cuenta.css 22 349 (ambos al abrir) · css/en/cuenta.css 8 640 (perezosa).
+- [ ] cuenta.js: dibujo nuevo de cuenta, perfil, nube, stats, logros, ajustes, acerca, privacidad, texto, hojas, cargando.
+- [ ] css/en/cuenta.css: reglas nuevas debajo de #mcCta; css/cuenta.css: queda solo la base de la capa, .ctoast y tema/texto.
+## Mapa (fase 3)
+- Restricciones de tests/cuenta.mjs: #mcCta.className === 'cv-<vista>' EXACTO (no se le puede sumar en-capa); barrido
+  '#mcCta .cw button, label.cpais, label.cpais2' (cada botón visible sin .on tiene que cambiar el innerHTML) → la activa de
+  pestañas / temas / opciones conserva .on; :has-text es por subcadena sin mayúsculas: el orden de filas de Ajustes importa
+  («Modo» no puede aparecer antes de la fila Modo; «Perfil» primero en Mi cuenta).
+- Ganchos que se conservan: .cat .cav .lap .cav img .cnom b .cfila .csw .csync .cpart .pm .cdat button .cpais select
+  .cpais2 select .ctab4 button .c4t b .c4 b .cperf .pi b .c3.rec b svg.cgraf .ccat .clist .cl .cprog p .ctem button
+  .chj button(.ok/.rojo) #cPw1 #cPw2 #cBor #cNEm #cNUs #cRen .cbtn/.cbtn2 con sus textos, .cap img.mc-app (logo.mjs).

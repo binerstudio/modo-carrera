@@ -257,3 +257,22 @@
 - Avance: [x] 1 [x] 2 [x] 4 [x] 5 [x] 7 [x] 9 (etapa-c corriendo) [x] 10
 - etapa-c.mjs: exit 1 solo por 01-calendario-marcado (rayas .cbx, área temporada). Arnés final fichajes,negociacion,resto-negociaciones-renovaciones h,v: ver informe.
 - (2do encargo) OJO: truncé por error js/fifa/fichajes.js con un script; lo reconstruí de HEAD + la cola guardada + las ediciones de la fase 3; copia buena en tmp-fichajes/copia-fichajes.js
+
+# SEGUNDO ENCARGO (orquestador): accesos de Negociaciones + momento «fichaje cerrado»
+- 1) Fuera la fila .en-subs de #enNo (raizResto, negosOtros, CSS). Títulos de #enNo = la pestaña (Renovaciones / Ventas / Cedidos / Seguimiento).
+- 2) Objetivos / sugeridos en #enNg: lee #m12N .ob2 .oi2 (con jugador, la 12.x dibuja .ob2/.oi2 sin título; .ob con título es solo sin jugador).
+  Título como la 12.x: «Objetivos de Fichaje (N)» si el primero está en la lista de seguimiento (localStorage mc12_seguimiento_<saveName|club>,
+  la misma que lee targets()), si no «Sugeridos por tus ojeadores (N)». Filas .en-oi (escudo, nombre corto, «pos · edad · club», GRL), la actual
+  .en-on (fondo amarillo 12 % + barra inset), clic → MC12.nego(id). Horizontal: dentro de .en-fi (.en-hx) y la ficha se desliza sola
+  (contain:size + overflow-y:auto, solo ≥601 px).
+- 3) Vertical: panel .en-ngx (ojo: .en-nx ya existe en css/en/temporada.css) debajo de .en-ng2 con Informe, Historial y objetivos; el primer
+  pantallazo queda como la objetivo.
+- 4) fichajeCerrado(): observador sobre #modal; si la hoja trae .eyebrow «FICHAJE CONFIRMADO» (negociacion.js:185) y no está decorada,
+  inserta .en-fcm (tilde .en-tilde en círculo + carta .en-card.en-fc[data-en-tarjeta] del jugador fichado, de career.players por nombre)
+  antes del eyebrow y llama MCMov.momento('fichaje', caja) una vez. El préstamo cerrado (mc10LoanSubmit, mc10-ui.js:207) no abre hoja
+  (solo un aviso) → sin momento.
+- 5) tests/noche/negociacion.mjs: el informe se busca en .en-fi (h) o en .en-ngx debajo de la oferta (v); #enSub Renovaciones / Cedidos →
+  #enNo con su lista; Negociaciones → #enNg; objetivos = filas de .oi2 y un clic cambia de jugador.
+- 6) tmp-fichajes/flujo.mjs (1280x720, 390x844, 1280 --mov): Fichar → Renovaciones → Renovar → Cedidos → Negociaciones → otro objetivo
+  (Haaland→Mbappé) → Enviar → cláusula → Mbappé rechaza (club chico) → segundo intento con un jugador de 68-74 (F. Cambeses) → FICHAJE
+  CONFIRMADO real con tilde y carta → LISTO cierra. 0 errores JS. Capturas f-*.png.

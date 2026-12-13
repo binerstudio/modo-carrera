@@ -2,7 +2,8 @@
    Se abren desde el ícono de persona del inicio (sin sesión: Iniciar sesión / Crear cuenta; con sesión: Mi cuenta) y
    el engranaje abre Ajustes. Conectado a la etapa 7 (js/online/nube.js → Supabase con la clave pública; RLS en todo).
    Sin cuenta y sin internet el juego sigue igual: Ajustes, Estadísticas y Logros funcionan con los datos del dispositivo.
-   Todo el dibujo (fondos, luces de estadio, laureles, íconos y escudos de logros) es CSS y SVG: sin imágenes. */
+   «Estadio de noche»: cada vista es una raíz en-r (cabecera de sección con foto, paneles, filas de opciones, listas, botones;
+   estilo en css/en/cuenta.css, perezosa). Las clases viejas (.cfila, .csw, .cpart, .ctab4…) quedan como ganchos de las pruebas. */
 (function () {
 'use strict';
 const N = () => window.MCNube, D = () => window.MCDatos;
@@ -19,63 +20,19 @@ const fecha = (t, hora) => { if (!t) return '—'; const d = new Date(t); if (is
 const toast = t => { const d = document.createElement('div'); d.className = 'ctoast'; d.setAttribute('role', 'status'); d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2800) };   // en el body: no lo borra el redibujo
 const version = () => { try { return (window.MCStore && MCStore.APP_VERSION) || window.APP_VERSION || '' } catch (e) { return '' } };
 
-/* ---------- íconos (SVG de línea y dorados) ---------- */
-const sv = (p, vb) => `<svg viewBox="${vb || '0 0 24 24'}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-const ORO = id => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".45" stop-color="#f3c84b"/><stop offset="1" stop-color="#a8740c"/></linearGradient></defs>`;
+/* ---------- íconos: la familia de línea de la guía (FX.I) + los pocos que no tiene ---------- */
+const sv = p => `<svg class="en-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I = n => window.FX ? FX.I(n) : '';
 const IC = {
-  atras: sv('<path d="M15 4l-8 8 8 8"/>'), der: sv('<path d="M9 5l7 7-7 7"/>'), abajo: sv('<path d="M6 9l6 6 6-6"/>'),
-  persona: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.5 21c0-4.6 3.8-7.6 8.5-7.6s8.5 3 8.5 7.6z" fill="currentColor"/></svg>',
-  personaMas: sv('<circle cx="10" cy="8" r="4"/><path d="M2.5 21c0-4.2 3.4-7 7.5-7 1.6 0 3 .4 4.2 1.1M18 14v6M15 17h6"/>'),
-  mail: sv('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/>'), candado: sv('<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/>'),
+  abajo: sv('<path d="M6 9l6 6 6-6"/>'), check: sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), lapiz: sv('<path d="M4 20l1-5L16 4l4 4L9 19zM13.5 6.5l4 4"/>'),
+  candado: sv('<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/>'), puntos: sv('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.2"/>'),
   ojo: sv('<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'), ojoNo: sv('<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/>'),
-  entrar: sv('<path d="M10 4H6a2 2 0 00-2 2v12a2 2 0 002 2h4M14 8l4 4-4 4M18 12H8"/>'), salir: sv('<path d="M14 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4M10 8l-4 4 4 4M6 12h10"/>'),
-  nube: sv('<path d="M7 18a5 5 0 01-.6-9.96A6 6 0 0118 9a4.5 4.5 0 01-.5 9z"/>'), nubeSube: sv('<path d="M7 18a5 5 0 01-.6-9.96A6 6 0 0118 9a4.5 4.5 0 01-.5 9H15"/><path d="M12 20v-8M9 15l3-3 3 3"/>'),
-  nubeBaja: sv('<path d="M7 17a5 5 0 01-.6-9.96A6 6 0 0118 8a4.5 4.5 0 01-.5 9"/><path d="M12 11v9M9 17l3 3 3-3"/>'), nubeOk: sv('<path d="M7 18a5 5 0 01-.6-9.96A6 6 0 0118 9a4.5 4.5 0 01-.5 9z"/><path d="M9 13.5l2 2 4-4"/>'),
-  gente: sv('<circle cx="12" cy="7.5" r="3"/><circle cx="5" cy="9" r="2.4"/><circle cx="19" cy="9" r="2.4"/><path d="M6.5 19c0-3.2 2.4-5.4 5.5-5.4s5.5 2.2 5.5 5.4M1.5 17.5c0-2.2 1.4-3.8 3.5-3.8M22.5 17.5c0-2.2-1.4-3.8-3.5-3.8"/>'),
-  copa: sv('<path d="M7 3.5h10v5a5 5 0 01-10 0zM7 5.5H4c0 3 1.6 5 4 5.3M17 5.5h3c0 3-1.6 5-4 5.3M12 13.5v3.5M8 20.5h8M9.5 17h5v3.5h-5z"/>'),
-  corona: sv('<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>'), barras: sv('<path d="M5 20v-6M10 20V9M15 20v-8M20 20V4"/>'), engr: sv('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8l1.6 2.3 2.7-.7.7 2.7 2.6 1.1-.9 2.6 1.6 2.3-2.3 1.6.3 2.8-2.8.2-1.2 2.5-2.5-1.3-2.5 1.3-1.2-2.5-2.8-.2.3-2.8-2.3-1.6 1.6-2.3-.9-2.6 2.6-1.1.7-2.7 2.7.7z"/>'),
-  info: sv('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'), lapiz: sv('<path d="M4 20l1-5L16 4l4 4L9 19zM13.5 6.5l4 4"/>'), escudo: sv('<path d="M12 3l8 3v6c0 5-3.5 8-8 9.5C7.5 20 4 17 4 12V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/>'),
-  joy: sv('<rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4M15.5 11.5h.01M17.5 13.5h.01"/>'), monitor: sv('<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/>'),
-  sliders: sv('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.3"/><circle cx="9" cy="17" r="2.3"/><path d="M4 12h3M11 12h9"/><circle cx="9" cy="12" r="2.3"/>'),
-  tactica: sv('<path d="M4 5l3 3M7 5L4 8M17 17l3 3M17 20l3-3"/><circle cx="6" cy="18" r="2.2"/><path d="M8 16.5c4-1 7-4.5 8.5-9.5M14 7.5l2.5-.5.5 2.5"/>'),
-  pincel: sv('<path d="M20 4l-9 9M9 13c-2 0-4 1.5-4 4 0 1.5-1 2.5-2 3 3 1 7 0 8-3"/>'), paleta: sv('<path d="M12 3a9 9 0 100 18c1.4 0 1.8-1.2 1.2-2.3-.7-1.2.1-2.7 1.6-2.7H17a4 4 0 004-4c0-5-4-9-9-9z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>'),
-  sol: sv('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'), aa: '<svg viewBox="0 0 24 24" aria-hidden="true"><text x="1" y="18" font-size="15" font-weight="700" fill="currentColor" font-family="Arial">Aa</text></svg>',
-  parlante: sv('<path d="M4 9h4l5-4v14l-5-4H4zM16.5 9a4 4 0 010 6M19 6.5a7.5 7.5 0 010 11"/>'), nota: sv('<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>'),
-  globo: sv('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>'), pin: sv('<path d="M12 21s-7-6.3-7-11.5a7 7 0 0114 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),
-  doc: sv('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>'), libro: sv('<path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/>'),
-  pregunta: sv('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.5M12 17v.2"/>'), estrella: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9z" fill="currentColor"/></svg>',
-  estrellaL: sv('<path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9z"/>'), reloj: sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'), capas: sv('<path d="M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 16.5l9 5 9-5"/>'),
-  grilla: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5" fill="currentColor"/><rect x="13" y="3" width="8" height="8" rx="1.5" fill="currentColor"/><rect x="3" y="13" width="8" height="8" rx="1.5" fill="currentColor"/><rect x="13" y="13" width="8" height="8" rx="1.5" fill="currentColor"/></svg>',
-  cal: sv('<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 13.5h2M11 13.5h2M14.5 13.5h2M7.5 17h2M11 17h2"/>'), curva: sv('<path d="M3 17l5-5 4 3 8-8M15 7h5v5"/>'),
-  medalla: sv('<circle cx="12" cy="15" r="5"/><path d="M8.5 3h7l-1.5 7.5M8.5 3L10 10.5"/><path d="M12 12.8l.8 1.6 1.7.3-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.3z" fill="currentColor"/>'),
-  dobles: sv('<path d="M4 12h16M10 6l-6 6 6 6"/>'), puntos: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg>',
-  disp: sv('<rect x="2.5" y="6" width="6" height="12" rx="1.2"/><rect x="10.5" y="4" width="11" height="9" rx="1"/><path d="M14 17h4M16 13v4"/>'), sinc: sv('<path d="M20 7a8 8 0 00-14-1.5M4 17a8 8 0 0014 1.5M20 3v4h-4M4 21v-4h4"/>'),
-  mano: sv('<path d="M2 11l4-4 4 2 3-2 4 1 5 4-5 5-3-1-2 2-3-1-2 1-2-2-2 1-1-3z"/>'), rayo: sv('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'), check: sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), tacho: sv('<path d="M4 6.5h16M9 6.5V4h6v2.5M6 6.5l1 14h10l1-14"/>'),
+  curva: sv('<path d="M3 17l5-5 4 3 8-8M15 7h5v5"/>'), escudo: sv('<path d="M12 3l8 3v6c0 5-3.5 8-8 9.5C7.5 20 4 17 4 12V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/>'),
+  nube: sv('<path d="M7 18a5 5 0 01-.6-9.96A6 6 0 0118 9a4.5 4.5 0 01-.5 9z"/>'), estrella: sv('<path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9z"/>')
 };
-/* laureles dorados (izquierdo; el derecho es el mismo dado vuelta) */
-const LAUREL = (id) => `<svg viewBox="0 0 30 60" aria-hidden="true">${ORO(id)}<path d="M24 58C10 50 4 34 9 6" fill="none" stroke="url(#${id})" stroke-width="2.2" stroke-linecap="round"/>${[0, 1, 2, 3, 4, 5].map(i => { const y = 52 - i * 8.6, x = 13 - i * .4 + (i > 3 ? 1.5 : 0); return `<ellipse cx="${x - 3.5}" cy="${y}" rx="3.4" ry="6.5" transform="rotate(${-38 + i * 6} ${x - 3.5} ${y})" fill="url(#${id})"/><ellipse cx="${x + 4.5}" cy="${y - 3}" rx="3" ry="6" transform="rotate(${42 - i * 5} ${x + 4.5} ${y - 3})" fill="url(#${id})"/>` }).join('')}</svg>`;
-const laureles = (id, cont) => `<div class="clau"><span class="l">${LAUREL(id + 'L')}</span>${cont}<span class="l r">${LAUREL(id + 'R')}</span></div>`;
-const CORONA = id => `<svg viewBox="0 0 40 26" aria-hidden="true">${ORO(id)}<path d="M3 9l8 7 9-13 9 13 8-7-3 15H6z" fill="url(#${id})"/><circle cx="20" cy="3" r="2.4" fill="url(#${id})"/><circle cx="3" cy="8.5" r="2" fill="url(#${id})"/><circle cx="37" cy="8.5" r="2" fill="url(#${id})"/></svg>`;
-/* logo "MODO CARRERA": símbolo MC (js/marca.js) y nombre */
-const LOGO = () => `<div class="clogo" aria-label="Modo Carrera"><span class="cr mc-cr">${window.MCMarca?MCMarca.simbolo({px:40}):''}</span>${window.MCMarca?MCMarca.nombre({alto:18,sub:1}):'<b>MODO</b><b>CARRERA</b><small>MANAGER DE FÚTBOL</small>'}</div>`;
-/* escudos de logros (SVG): forma según categoría, dorado si está desbloqueado */
-const ESC_COL = { carrera: ['#ffe9a3', '#e7b43c', '#8a5a06'], online: ['#cfe3ff', '#5b8fd8', '#183a78'], especiales: ['#ffd2b0', '#d9773a', '#6e2d0b'], trayectoria: ['#e9eef8', '#9aa7bc', '#3a4458'] };
-const SIMB = {
-  copa: '<path d="M22 18h20v9c0 7-4.5 12-10 12s-10-5-10-12zM22 21h-5c0 5 2.5 8 6 8.5M42 21h5c0 5-2.5 8-6 8.5M29 39h6v5h-6zM25 44h14v4H25z"/>',
-  pelota: '<circle cx="32" cy="32" r="12"/><path d="M32 25l5 3.6-1.9 5.9h-6.2L27 28.6z" fill="#0b1527" stroke="none"/>', racha: '<path d="M18 44l8-10 7 5 12-15M38 24h7v7"/><path d="M18 44h28" />',
-  escudo: '<path d="M32 18l12 4.5v9c0 8-5.5 12.5-12 15-6.5-2.5-12-7-12-15v-9z"/>', medalla: '<circle cx="32" cy="36" r="9"/><path d="M26 18h12l-3 10h-6z"/>', globo: '<circle cx="32" cy="32" r="12"/><path d="M20 32h24M32 20c5 4 5 20 0 24M32 20c-5 4-5 20 0 24"/>',
-  flecha: '<path d="M32 46V20M22 30l10-10 10 10"/>', mano: '<path d="M16 32l6-6 6 3 5-3 6 2 9 6-8 8-5-2-3 3-5-2-3 2-3-3-3 1z"/>', persona: '<circle cx="32" cy="26" r="6"/><path d="M20 46c0-7 5.5-11 12-11s12 4 12 11z"/>',
-  nube: '<path d="M24 42a8 8 0 01-1-15.9 10 10 0 0119.4 2.4A7 7 0 0141 42z"/>', gente: '<circle cx="32" cy="26" r="5"/><circle cx="21" cy="29" r="4"/><circle cx="43" cy="29" r="4"/><path d="M23 44c0-6 4-9 9-9s9 3 9 9M14 43c0-4 2.5-7 6-7M50 43c0-4-2.5-7-6-7"/>',
-  cuadro: '<path d="M18 20h8v8h-8zM18 36h8v8h-8zM38 28h8v8h-8zM26 24h6v16h-6M32 32h6"/>', calendario: '<rect x="20" y="22" width="24" height="22" rx="3"/><path d="M20 29h24M26 18v6M38 18v6"/>',
-  corona: '<path d="M18 26l7 6 7-11 7 11 7-6-3 16H21z"/><path d="M24 46h16"/>'
-};
-function escudoLogro(l, tam) {
-  const on = !!l.fecha, c = ESC_COL[l.cat] || ESC_COL.carrera, id = 'eg' + l.id + (tam || '');
-  const forma = l.cat === 'especiales' ? 'M32 4l24 14v28L32 60 8 46V18z' : l.cat === 'online' ? 'M32 4l25 9v17c0 15-10 24-25 30C17 54 7 45 7 30V13z' : 'M32 4l24 10v18c0 14-10 23-24 28C18 55 8 46 8 32V14z';
-  return `<svg viewBox="0 0 64 64" class="esl${on ? '' : ' no'}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${on ? c[0] : '#5d6a80'}"/><stop offset=".5" stop-color="${on ? c[1] : '#3a4559'}"/><stop offset="1" stop-color="${on ? c[2] : '#1d2535'}"/></linearGradient></defs>
-  <path d="${forma}" fill="url(#${id})"/><path d="${forma}" fill="none" stroke="${on ? '#fff7d6' : '#7c879b'}" stroke-opacity=".55" stroke-width="1.5" transform="translate(32 32) scale(.86) translate(-32 -32)"/>
-  <g fill="none" stroke="${on ? '#1b1203' : '#9aa5b8'}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${SIMB[l.ic] || SIMB.copa}</g></svg>`
-}
+/* ícono de cada logro (el `ic` de js/cuenta/datos.js → la familia de línea); amarillo si está desbloqueado */
+const LIC = { copa: 'cup', pelota: 'ball', medalla: 'cup', globo: 'globe', mano: 'swap', persona: 'user', gente: 'team', cuadro: 'board', calendario: 'cal' };
+const lg = l => `<span class="clg${l.fecha ? ' on' : ''}">${LIC[l.ic] ? I(LIC[l.ic]) : IC[{ racha: 'curva', flecha: 'curva', corona: 'estrella' }[l.ic] || l.ic] || I('cup')}</span>`;
 
 /* ---------- estado de la pantalla ---------- */
 let V = { p: 'login', pila: [], tab: 'entrar', hoja: null, ver: {} }, PROV = null;
@@ -86,9 +43,10 @@ function abrir(p, o) {
   if (!p) p = ses() ? 'cuenta' : 'login';
   if (!ses() && ['cuenta', 'perfil', 'nube', 'privacidad'].includes(p)) p = 'login';
   V = { p, pila: [], tab: o.crear ? 'crear' : 'entrar', hoja: null, ver: {}, msg: o.msg || '', prov: PROV || V.prov, volver: o.volver || null };
-  render(); el.scrollTop = 0; refrescar();
-  const g = el.querySelector('.en-cu'); if (g && window.MCMov) MCMov.entrar(g, { escalonado: true });
+  render(); el.scrollTop = 0; refrescar(); entrar(1);
 }
+/* entrada de la vista (abrir, ir: escalonada; volver: sin escalonado). La de la capa entera la pone la base (js/movimiento.js) */
+const entrar = e => { const g = host() && host().querySelector('.cw>.en-r .en-cu,.cw>.en-ct'); if (g && window.MCMov) try { MCMov.entrar(g, { escalonado: !!e }) } catch (x) { } };
 /* «Estadio de noche»: la capa deja a la vista las barras del inicio / de la carrera (css/en/cuenta.css). Su hoja es perezosa:
    si todavía no llegó, la capa espera oculta (como mucho 2,5 s) para no verse sin estilo. Tocar una pestaña o el logo la cierra. */
 function esperarHoja(el) {
@@ -98,8 +56,8 @@ function esperarHoja(el) {
 }
 document.addEventListener('click', e => { const el = host(); if (el && !el.querySelector('.chj') && e.target.closest && e.target.closest('#miH .fx-tabs button,#miH .top .logo,nav.nav button,body>header .m12-logo')) cerrar() }, true);
 function cerrar() { const el = host(); if (el) el.remove(); V.p = ''; pestana(); try { if (window.MCInicio && document.querySelector('#home.active')) MCInicio.build() } catch (e) { } }
-function ir(p, extra) { V.pila.push(V.p); V.p = p; V.hoja = null; V.msg = ''; Object.assign(V, extra || {}); render(); const el = host(); if (el) el.scrollTop = 0; refrescar() }
-function atras() { if (V.hoja) { V.hoja = null; render(); return } if (V.pila.length) { V.p = V.pila.pop(); V.msg = ''; render(); const el = host(); if (el) el.scrollTop = 0; return } cerrar() }
+function ir(p, extra) { V.pila.push(V.p); V.p = p; V.hoja = null; V.msg = ''; Object.assign(V, extra || {}); render(); const el = host(); if (el) el.scrollTop = 0; entrar(1); refrescar() }
+function atras() { if (V.hoja) { V.hoja = null; render(); return } if (V.pila.length) { V.p = V.pila.pop(); V.msg = ''; render(); const el = host(); if (el) el.scrollTop = 0; entrar(0); return } cerrar() }
 /* datos del servidor (si hay sesión y conexión): perfil, nube, estadísticas online y logros */
 async function refrescar() {
   const s = ses(); if (!s || !N()) return;
@@ -114,11 +72,19 @@ async function alEntrar() {
   try { const a = await N().ajustesNube(); if (a && a.ajustes && Object.keys(a.ajustes).length) { const loc = ajustes(); if (!loc._t || Date.parse(a.actualizado) > loc._t) { W(KA, Object.assign({}, a.ajustes, { _t: Date.parse(a.actualizado) })); aplicar() } } else guardarAjustes(ajustes()) } catch (e) { }
 }
 function render() {
-  const el = host(); if (!el) return; const y = el.scrollTop;
+  const el = host(); if (!el) return; const y = el.scrollTop, M = window.MCMov, vj = {};
+  if (M && M.on()) el.querySelectorAll('[data-mk]').forEach(n => { vj[n.dataset.mk] = n });
   const P = { login, cuenta, perfil: pPerfil, nube: pNube, stats, logros, ajustes: pAjustes, acerca, privacidad, texto }[V.p] || login;
   el.className = 'cv-' + V.p;
-  el.innerHTML = `<div class="cw">${P()}</div>${V.hoja ? hoja() : ''}${cargando ? `<div class="ccarga"><div><i></i>${esc(cargando)}</div></div>` : ''}`;
+  el.innerHTML = `<div class="cw">${P === login ? P() : `<div class="en-r en-ct" data-tema="fijo">${P()}</div>`}</div>${V.hoja ? hoja() : ''}${cargando ? `<div class="ccarga"><div class="en-p"><i></i>${esc(cargando)}</div></div>` : ''}`;
   if (V.mantener) el.scrollTop = y; V.mantener = false; pestana();
+  /* movimiento: pestañas, segmentados e interruptores [data-mk] conservan su nodo entre repintados (el marcador se desliza y la
+     perilla corre); la hoja se arrastra en el celular. Sin movimiento no pasa nada de esto */
+  el.querySelectorAll('.en-subs').forEach(s => { const a = s.querySelector('.on'); if (a && s.scrollWidth > s.clientWidth) s.scrollLeft = Math.max(0, a.offsetLeft - 70) });
+  if (M) try {
+    el.querySelectorAll('[data-mk]').forEach(n => { const o = vj[n.dataset.mk]; if (o) { [...o.attributes].forEach(a => n.hasAttribute(a.name) || o.removeAttribute(a.name)); [...n.attributes].forEach(a => o.setAttribute(a.name, a.value)); o.innerHTML = n.innerHTML; n.replaceWith(o); n = o } if (!n.matches('.en-tg')) M.marcador(n) });
+    const b = el.querySelector('.chj>.b'); if (b) M.hoja(b, { cerrar: () => MCCuenta._hoja(null) });
+  } catch (e) { }
 }
 /* la cuenta es parte de ONLINE: mientras está abierta, esa es la pestaña marcada del inicio (al cerrar, MCInicio.build la repone) */
 function pestana() {
@@ -128,13 +94,22 @@ function pestana() {
   t.querySelectorAll('button[data-k]').forEach(b => { const s = b.dataset.k === k; b.classList.toggle('on', s); b.setAttribute('aria-selected', s) });
   window.MCMov && MCMov.marcador(t);
 }
-const volver = () => `<button class="cat" onclick="MCCuenta._atras()" aria-label="Atrás">${IC.atras}</button>`;
-const tituloCorona = (t) => `<div class="ctop">${volver()}<div class="ccor"><span class="cr mc-cr">${window.MCMarca?MCMarca.simbolo({px:40}):''}</span><h1>${esc(t)}</h1>${window.MCMarca?MCMarca.nombre({alto:11}):'<small>MODO CARRERA</small>'}</div></div>`;
-const cabeza = (ic, t, sub, laurel) => `<div class="ctop">${volver()}${LOGO()}</div>${laurel !== false ? laureles('h' + V.p, `<h1 class="ch">${ic ? `<span class="hi">${ic}</span>` : ''}${esc(t)}</h1>`) : `<h1 class="ch">${esc(t)}</h1>`}${sub ? `<p class="csub">${esc(sub)}</p>` : ''}`;
-const avatar = (p, ed) => { const url = p && p.avatar && N() ? N().urlAvatar(p.avatar) : ''; return `<div class="cav${ed ? ' ed' : ''}">${url ? `<img src="${esc(url)}" alt="Tu foto">` : `<span class="vac">${IC.persona}</span>`}${ed ? `<button class="lap" onclick="MCCuenta._foto()" aria-label="Cambiar foto">${IC.lapiz}</button>` : ''}</div>` };
+const volver = () => `<button type="button" class="cat" onclick="MCCuenta._atras()" aria-label="Atrás">${I('back')}</button>`;
+/* piezas de la guía: cabecera de sección con su foto (la flecha se ve en el celular y, en compu, si hay a dónde volver), panel con
+   título, rótulo, fila de opciones (botón si lleva a algún lado), interruptor, sub-pestañas y dato */
+const cab = (f, t, sub, der) => `<header class="en-p en-sh en-noche ccab${V.pila.length ? ' cpila' : ''}">${window.FX ? FX.foto(f) : ''}${volver()}<h1 class="en-tt">${esc(t)}</h1>${sub ? `<div class="en-ts">${esc(sub)}</div>` : ''}${der ? `<div class="en-rt">${der}</div>` : ''}</header>`;
+const pan = (t, cuerpo, cls, der) => `<section class="en-p${cls ? ' ' + cls : ''}"><div class="en-hd">${t}${der || ''}</div>${cuerpo}</section>`;
+const rot = t => `<div class="en-lbl">${t}</div>`;
+const kpi = (r, v, c) => `<div class="en-kpi"><small>${r}</small><b${c ? ` class="${c}"` : ''}>${v}</b></div>`;
+const tx = (t, s) => `<span class="en-tx"><h5>${t}</h5>${s ? `<p>${s}</p>` : ''}</span>`;
+const fila = (t, s, on, extra, cls) => `<button type="button" class="en-opt cfila${cls ? ' ' + cls : ''}" onclick="${on}">${tx(t, s)}${extra || ''}${I('der')}</button>`;
+const sw = (on, l, k, f) => `<button type="button" class="en-tg csw${on ? ' en-on on' : ''}" role="switch" aria-checked="${!!on}" aria-label="${l}" data-mk="${k}" onclick="${f}"></button>`;
+const subs = (k, L, t, f) => `<div class="en-subs ctab4" role="tablist" data-mk="${k}">${L.map(([c, l]) => `<button type="button" role="tab" aria-selected="${t === c}" class="${t === c ? 'en-on on' : ''}" onclick="MCCuenta.${f}('${c}')">${l}</button>`).join('')}</div>`;
+const avatar = (p, ed) => { const url = p && p.avatar && N() ? N().urlAvatar(p.avatar) : ''; return `<div class="cav${ed ? ' ed' : ''}">${url ? `<img src="${esc(url)}" alt="Tu foto">` : `<span class="vac">${I('user')}</span>`}${ed ? `<button type="button" class="lap" onclick="MCCuenta._foto()" aria-label="Cambiar foto">${IC.lapiz}</button>` : ''}</div>` };
 const nombre = () => (perfil && perfil.usuario) || (ses() && ses().user && (ses().user.usuario || (ses().user.email || '').split('@')[0])) || 'Manager';
 const idCorto = () => ((ses() && ses().user && ses().user.id) || '').replace(/-/g, '').slice(0, 8);
-const fila = (ic, t, s, on, extra, cls) => `<button class="cfila${cls ? ' ' + cls : ''}" onclick="${on}"><span class="fi">${ic}</span><span class="ft"><b>${t}</b>${s ? `<small>${s}</small>` : ''}</span>${extra || ''}<span class="fd">${IC.der}</span></button>`;
+/* quién: foto, usuario e ID (Mi cuenta, Mi perfil) */
+const quien = (ed, mas) => `<div class="en-p cqn">${avatar(perfil, ed)}<div class="cnom"><b>${esc(nombre())}</b><small>ID: ${esc(idCorto())}</small></div>${mas || ''}</div>`;
 
 /* ---------- 1) INICIAR SESIÓN / CREAR CUENTA ---------- */
 /* «Estadio de noche» (diseno/objetivo/cuenta-h|v): foto `cuenta` con «Jugá online» y las ventajas + el formulario (css/en/cuenta.css).
@@ -145,7 +120,7 @@ function login() {
   const prov = (k, l) => { const on = !!P[k]; return `<button type="button" class="en-btn cprov${on ? '' : ' pr'}" onclick="MCCuenta._oauth('${k}')">${l}${on ? '' : '<em>Próximamente</em>'}</button>` };
   return `<div class="en-r en-main en-s-cuenta" data-tema="fijo"><div class="en-g2c en-cu">
   <div class="en-p en-cuh en-noche">${F ? F.foto('cuenta') : ''}${volver()}<h1 class="en-tt">JUEGA ONLINE</h1><ul><li>Guardá tu progreso en la nube</li><li>Ligas y torneos con amigos</li><li>Tus títulos en todos tus dispositivos</li></ul></div>
-  <div class="en-p en-fm2"><div class="en-sg ctabs2" role="tablist">${tab('entrar', 'Iniciar Sesión', !cr)}${tab('crear', 'Crear Cuenta', cr)}</div>
+  <div class="en-p en-fm2"><div class="en-sg ctabs2" role="tablist" data-mk="lt">${tab('entrar', 'Iniciar Sesión', !cr)}${tab('crear', 'Crear Cuenta', cr)}</div>
   ${cr ? `<label class="en-fld cin">${I('user')}<input id="cUsr" placeholder="Nombre de usuario" autocomplete="username" maxlength="20" value="${esc(V.ver.usr || '')}" oninput="MCCuenta._v('usr',this.value)"></label>` : ''}
   <label class="en-fld cin">${I('mail')}<input id="cEm" type="email" placeholder="Correo electrónico" autocomplete="email" value="${esc(V.ver.em || '')}" oninput="MCCuenta._v('em',this.value)"></label>
   <label class="en-fld cin">${I('gear')}<input id="cPw" type="${V.ver.ojo ? 'text' : 'password'}" placeholder="Contraseña" autocomplete="${cr ? 'new-password' : 'current-password'}" value="${esc(V.ver.pw || '')}" oninput="MCCuenta._v('pw',this.value)"><button type="button" class="ojo" onclick="event.preventDefault();MCCuenta._ojo()" aria-label="${V.ver.ojo ? 'Ocultar' : 'Mostrar'} contraseña">${V.ver.ojo ? IC.ojo : IC.ojoNo}</button></label>
@@ -159,12 +134,11 @@ function login() {
 
 /* ---------- 2) MI CUENTA ---------- */
 function cuenta() {
-  const lista = [['corona', 'Perfil', 'Edita tu nombre, foto y datos', "MCCuenta._ir('perfil')", 'des'], ['nubeSube', 'Guardado en la nube', 'Respalda y sincroniza tus partidas', "MCCuenta._ir('nube')"],
-    ['barras', 'Estadísticas', 'Tu progreso y logros', "MCCuenta._ir('stats')"], ['copa', 'Logros', 'Desafíos y recompensas', "MCCuenta._ir('logros')"],
-    ['engr', 'Ajustes', 'Idioma, sonido y preferencias', "MCCuenta._ir('ajustes')"], ['info', 'Acerca de', 'Versión, novedades y soporte', "MCCuenta._ir('acerca')"]];
-  return `${tituloCorona('Mi Cuenta')}${avatar(perfil, true)}${laureles('mc', `<div class="cnom"><b>${esc(nombre())}</b><small>ID: ${esc(idCorto())}</small></div>`)}
-  <div class="cfilas">${lista.map(([i, t, s, on, c]) => fila(IC[i], t, s, on, '', c)).join('')}</div>
-  <button class="cbtn2" onclick="MCCuenta._hoja('salir')">${IC.salir}<span>Cerrar Sesión</span></button>`;
+  const L = [['Perfil', 'Editá tu nombre, foto y datos', 'perfil'], ['Guardado en la nube', 'Respaldá y sincronizá tus partidas', 'nube'], ['Estadísticas', 'Tu progreso y logros', 'stats'],
+    ['Logros', 'Desafíos y recompensas', 'logros'], ['Ajustes', 'Idioma, sonido y preferencias', 'ajustes'], ['Acerca de', 'Versión, novedades y soporte', 'acerca']];
+  return cab('cuenta', 'Mi cuenta', 'Tu perfil, la nube, tus estadísticas y tus logros.') + `<div class="en-g2c cg2">
+  ${quien(true, `<button type="button" class="en-btn cbtn2" onclick="MCCuenta._hoja('salir')">Cerrar Sesión</button>`)}
+  <div class="en-p en-lst">${L.map(([t, s, p]) => fila(t, s, `MCCuenta._ir('${p}')`)).join('')}</div></div>`;
 }
 
 /* ---------- 3) MI PERFIL ---------- */
@@ -172,70 +146,58 @@ function pPerfil() {
   const s = ses() || {}, u = s.user || {}, O = D().online(), L = D().lista().filter(l => l.id !== 'leyenda');
   const rec = L.filter(l => l.fecha).sort((a, b) => b.fecha - a.fecha).concat(L.filter(l => !l.fecha)).slice(0, 4);
   const pais = (perfil && perfil.pais) || '', pa = PAISES.find(x => x[1] === pais);
-  return `${tituloCorona('Mi Perfil')}${avatar(perfil, true)}${laureles('pf', `<div class="cnom"><b>${esc(nombre())}</b><small>ID: ${esc(idCorto())}</small></div>`)}
-  <div class="ccard"><div class="cct"><span class="ci">${IC.persona}</span><b>Datos de la cuenta</b></div><div class="cdat">
-   <button onclick="MCCuenta._hoja('email')">${IC.mail}<span>${esc(u.email || '—')}</span>${IC.lapiz}</button>
-   <button onclick="MCCuenta._hoja('usuario')">${IC.persona}<span>${esc(nombre())}</span>${IC.lapiz}</button>
-   <label class="cpais"><span class="fl">${pa ? bandera(pa[0]) : IC.globo}</span><span>${esc(pais || 'Elegí tu país')}</span>${IC.abajo}<select onchange="MCCuenta._pais(this.value)" aria-label="País">${['<option value="">— País —</option>'].concat(PAISES.map(([c, n]) => `<option value="${esc(n)}"${n === pais ? ' selected' : ''}>${bandera(c)} ${esc(n)}</option>`)).join('')}</select></label></div></div>
-  <div class="ccard"><div class="cct"><span class="ci">${IC.barras}</span><b>Estadísticas Online</b></div><div class="c3">
-   <div>${IC.joy}<b>${O.partidas}</b><span>Partidas Online</span></div><i></i><div>${IC.copa}<b>${O.victorias}</b><span>Victorias</span></div><i></i><button onclick="MCCuenta._amigos()">${IC.mano}<b>${O.amigos}</b><span>Amigos</span></button></div></div>
-  <div class="ccard"><div class="cct"><span class="ci">${IC.copa}</span><b>Logros</b><button class="cvt" onclick="MCCuenta._ir('logros')">Ver todos ${IC.der}</button></div>
-   <div class="cesc4">${rec.map(l => `<button onclick="MCCuenta._ir('logros')" title="${esc(l.nombre + (l.fecha ? ' · desbloqueado' : ' · bloqueado'))}">${escudoLogro(l, 'p')}</button>`).join('')}</div></div>`;
+  return cab('cuenta', 'Mi perfil', 'Tu foto, tus datos y tu país.') + `<div class="en-g2c cg2"><div class="en-col">${quien(true)}
+  ${pan('Datos de la cuenta', `<div class="cdat">
+   <button type="button" class="en-opt" onclick="MCCuenta._hoja('email')">${tx('Correo', esc(u.email || '—'))}${IC.lapiz}</button>
+   <button type="button" class="en-opt" onclick="MCCuenta._hoja('usuario')">${tx('Nombre de usuario', esc(nombre()))}${IC.lapiz}</button>
+   <label class="en-opt cpais">${tx('País', pa ? bandera(pa[0]) + ' ' + esc(pais) : 'Elegí tu país')}${IC.abajo}<select onchange="MCCuenta._pais(this.value)" aria-label="País">${['<option value="">— País —</option>'].concat(PAISES.map(([c, n]) => `<option value="${esc(n)}"${n === pais ? ' selected' : ''}>${bandera(c)} ${esc(n)}</option>`)).join('')}</select></label></div>`, 'en-lst')}</div>
+  <div class="en-col">${pan('Estadísticas online', `<div class="c3 ckp">${kpi('Partidas online', O.partidas)}${kpi('Victorias', O.victorias)}<button type="button" class="en-kpi" onclick="MCCuenta._amigos()"><small>Amigos</small><b>${O.amigos}</b></button></div>`)}
+  ${pan('Logros', `<div class="cesc4">${rec.map(l => `<button type="button" class="en-opt" onclick="MCCuenta._ir('logros')">${lg(l)}${tx(esc(l.nombre), l.fecha ? 'Desbloqueado · ' + fecha(l.fecha) : 'Bloqueado')}</button>`).join('')}</div>`, 'en-lst', `<button type="button" class="cvt" onclick="MCCuenta._ir('logros')">Ver todos</button>`)}</div></div>`;
 }
 
 /* ---------- 4) GUARDADO EN LA NUBE ---------- */
 function estadoFila(r) { const loc = N().local(r.carrera), k = N().clasificar(loc, r, N().metas()[r.carrera]);
-  return k === 'igual' ? ['ok', IC.nubeOk, 'Sincronizada'] : k === 'subir' ? ['sube', IC.nubeSube, 'Hay cambios en este dispositivo'] : k === 'bajar' ? ['baja', IC.nubeBaja, loc ? 'Más nueva en la nube' : 'Solo en la nube'] : ['conf', IC.nube, 'Cambió en los dos lados'] }
+  return k === 'igual' ? ['ok', 'Sincronizada'] : k === 'subir' ? ['sube', 'Hay cambios en este dispositivo'] : k === 'bajar' ? ['baja', loc ? 'Más nueva en la nube' : 'Solo en la nube'] : ['conf', 'Cambió en los dos lados'] }
 function pNube() {
   const on = N().auto(), L = nube || [];
-  const ilus = `<svg viewBox="0 0 120 80" class="cnube" aria-hidden="true">${ORO('cNb')}<path d="M32 66a20 20 0 01-2.4-39.8 25 25 0 0148.6 6A18 18 0 0188 66z" fill="none" stroke="url(#cNb)" stroke-width="7" stroke-linejoin="round"/><path d="M60 72V38M48 50l12-12 12 12" fill="none" stroke="url(#cNb)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  return `<div class="ctop">${volver()}${LOGO()}</div>${ilus}${laureles('nb', '<h1 class="ch">Guardado en la Nube</h1>')}<p class="csub">Sincronizá tus partidas y progresos para no perder nada y jugá en cualquier dispositivo.</p>
-  <div class="ccard csync"><span class="ic${on ? ' on' : ''}">${IC.nubeOk}</span><div><b>${on ? 'Sincronización activa' : 'Sincronización apagada'}</b><small>${on ? 'Tu cuenta está conectada y tus partidas se guardan automáticamente.' : 'Tus partidas se suben solo cuando tocás "Subir partida".'}</small></div>
-   <button class="csw${on ? ' on' : ''}" role="switch" aria-checked="${on}" aria-label="Sincronización automática" onclick="MCCuenta._auto()"><i></i></button></div>
-  <div class="ccard"><div class="cct"><span class="ci">${IC.doc}</span><b>Partidas Guardadas en la Nube</b><span class="cnum">${L.length}</span></div>
-   ${V.errNube ? `<div class="cmsg">${esc(V.errNube)}</div>` : ''}${nube == null ? '<div class="cvac">Cargando…</div>' : L.length ? L.map(r => { const [k, ic, t] = estadoFila(r);
-     return `<div class="cpart">${badge(r.club, 40)}<span class="pt"><b>${esc(r.club || r.nombre || r.carrera)}</b><small>${esc(r.nombre && r.nombre !== r.club ? r.nombre + ' · ' : 'Modo Carrera · ')}Temporada ${r.temporada || '—'}</small></span><span class="pf">${fecha(r.actualizado, true)}</span><span class="pe ${k}" title="${t}" aria-label="${t}">${ic}</span><button class="pm" onclick="MCCuenta._menuNube('${esc(r.carrera)}')" aria-label="Opciones de ${esc(r.club)}">${IC.puntos}</button></div>` }).join('') : '<div class="cvac">Todavía no subiste ninguna partida.</div>'}</div>
-  <button class="cbtn" onclick="MCCuenta._hoja('subir')">${IC.nubeSube}<span>Subir Partida a la Nube</span></button>
-  <button class="cbtn2 az" onclick="MCCuenta._hoja('bajar')">${IC.nubeBaja}<span>Descargar Partida de la Nube</span></button>
-  <div class="ccard cbenf"><div class="cct c"><span class="ci">${IC.escudo}</span><b class="oro">Beneficios</b></div><div class="c3">
-   <div>${IC.nube}<span>No perdés<br>tus partidas</span></div><i></i><div>${IC.disp}<span>Jugá en<br>otros dispositivos</span></div><i></i><div>${IC.sinc}<span>Sincronización<br>automática</span></div></div></div>`;
+  return cab('cuenta', 'Guardado en la nube', 'Sincronizá tus partidas y progresos para no perder nada y jugá en cualquier dispositivo.', nube == null ? '' : kpi('En la nube', L.length)) + `<div class="en-g2c cg2"><div class="en-col">
+  <div class="en-p en-lst"><div class="en-opt csync">${tx(on ? 'Sincronización activa' : 'Sincronización apagada', on ? 'Tu cuenta está conectada y tus partidas se guardan automáticamente.' : 'Tus partidas se suben solo cuando tocás «Subir partida».')}${sw(on, 'Sincronización automática', 'auto', 'MCCuenta._auto()')}</div></div>
+  ${pan('Partidas guardadas en la nube', `${V.errNube ? `<div class="cmsg">${esc(V.errNube)}</div>` : ''}${nube == null ? '<p class="cvac">Cargando…</p>' : L.length ? L.map(r => { const [k, t] = estadoFila(r);
+     return `<div class="en-lr cpart">${badge(r.club, 32)}<span class="pt"><b>${esc(r.club || r.nombre || r.carrera)}</b><small>${esc(r.nombre && r.nombre !== r.club ? r.nombre + ' · ' : 'Modo Carrera · ')}Temporada ${r.temporada || '—'} · ${fecha(r.actualizado, true)}</small><small class="pe ${k}">${t}</small></span><button type="button" class="en-btn pm" onclick="MCCuenta._menuNube('${esc(r.carrera)}')" aria-label="Opciones de ${esc(r.club)}">${IC.puntos}</button></div>` }).join('') : '<p class="cvac">Todavía no subiste ninguna partida.</p>'}`, 'cnb')}
+  <div class="en-acts cacts"><button type="button" class="en-btn en-y cbtn" onclick="MCCuenta._hoja('subir')">Subir Partida a la Nube</button><button type="button" class="en-btn cbtn2" onclick="MCCuenta._hoja('bajar')">Descargar Partida de la Nube</button></div></div>
+  <div class="en-col">${pan('Beneficios', ['No perdés tus partidas', 'Jugá en otros dispositivos', 'Sincronización automática'].map(t => `<div class="en-opt">${IC.check}${tx(t)}</div>`).join(''), 'en-lst')}</div></div>`;
 }
 
 /* ---------- 5) ESTADÍSTICAS ---------- */
 function stats() {
   const E = D().estadisticas(), t = V.st || 'general', s = ses(), O = E.online;
-  const tabs = [['general', 'General', IC.copa], ['carrera', 'Modo Carrera', IC.barras], ['online', 'Online', IC.joy], ['logros', 'Logros', IC.medalla]];
   const desde = (perfil && perfil.creado) || (s && s.user && s.user.creado) || (isFinite(E.carrera.desde) ? E.carrera.desde : null);
   const G = t === 'online' ? { pj: O.partidas, w: O.victorias, d: O.empates, l: O.derrotas } : t === 'carrera' ? { pj: E.carrera.pj, w: E.carrera.w, d: E.carrera.d, l: E.carrera.l } : E.general;
-  const ef = G.pj ? Math.round(100 * (3 * G.w + G.d) / (3 * G.pj)) : 0;
-  let h = `${cabeza(IC.barras, 'Estadísticas', 'Tu rendimiento como manager en MODO CARRERA')}
-  <div class="ctab4">${tabs.map(([k, l, i]) => `<button class="${t === k ? 'on' : ''}" onclick="MCCuenta._st('${k}')">${i}<span>${l}</span></button>`).join('')}</div>
-  <div class="cperf"><div class="pa">${avatar(s ? perfil : null)}<span class="crw">${CORONA('cSt')}</span><b>${esc(s ? nombre() : 'Sin cuenta')}</b><small>${s ? 'ID: ' + esc(idCorto()) : 'Datos de este dispositivo'}</small></div>
-   <div class="pi"><p>${IC.cal}<span>Miembro desde</span><b>${desde ? fecha(desde) : '—'}</b></p><p>${IC.joy}<span>Partidas jugadas</span><b>${t === 'online' ? O.partidas : t === 'carrera' ? E.carrera.pj : E.general.pj}</b></p><p>${IC.copa}<span>${t === 'online' ? 'Competencias online' : 'Temporadas completadas'}</span><b>${t === 'online' ? O.competencias : E.carrera.temporadas}</b></p></div></div>`;
+  const ef = G.pj ? Math.round(100 * (3 * G.w + G.d) / (3 * G.pj)) : 0, dato = (t2, v) => `<div class="en-opt">${tx(t2)}<b class="en-dato">${v}</b></div>`;
+  const yo = `<section class="en-p cperf"><div class="pa">${avatar(s ? perfil : null)}${tx(esc(s ? nombre() : 'Sin cuenta'), s ? 'ID: ' + esc(idCorto()) : 'Datos de este dispositivo')}</div>
+   <div class="pi">${dato('Miembro desde', desde ? fecha(desde) : '—')}${dato('Partidas jugadas', t === 'online' ? O.partidas : t === 'carrera' ? E.carrera.pj : E.general.pj)}${dato(t === 'online' ? 'Competencias online' : 'Temporadas completadas', t === 'online' ? O.competencias : E.carrera.temporadas)}</div></section>`;
+  const h = cab('cuenta', 'Estadísticas', 'Tu rendimiento como manager en MODO CARRERA') + subs('st', [['general', 'General'], ['carrera', 'Modo Carrera'], ['online', 'Online'], ['logros', 'Logros']], t, '_st');
+  const arriba = (k4, mas) => `<div class="en-g2c cg2">${yo}<div class="en-col"><div class="c4t">${k4}</div>${mas || ''}</div></div>`;
   if (t === 'logros') { const L = D().lista(), n = L.filter(l => l.fecha).length;
-    return h + `<div class="c4t">${[['#3ddc84', IC.copa, n, 'Obtenidos'], ['#9fb0cc', IC.candado, L.length - n, 'Bloqueados'], ['#f3c84b', IC.barras, Math.round(100 * n / L.length) + '%', 'Progreso'], ['#79b6ff', IC.reloj, L.filter(l => l.fecha && Date.now() - l.fecha < 30 * 864e5).length, 'Este mes']].map(([c, i, v, l]) => `<div><span style="color:${c}">${i}</span><b>${v}</b><small>${l}</small></div>`).join('')}</div>
-    <button class="cbtn" onclick="MCCuenta._ir('logros')">${IC.medalla}<span>Ver todos los logros</span></button>` }
-  h += `<div class="c4t">${[['#3ddc84', IC.copa, G.w, 'Victorias'], ['#f3c84b', IC.mano, G.d, 'Empates'], ['#ff5a5a', '<i class="x">✕</i>', G.l, 'Derrotas'], ['#f3c84b', IC.barras, ef + '%', 'Efectividad']].map(([c, i, v, l]) => `<div><span style="color:${c}">${i}</span><b>${v}</b><small>${l}</small></div>`).join('')}</div>`;
-  if (t === 'online') return h + `<div class="ccard"><div class="cct"><span class="ci">${IC.globo}</span><b>Online</b></div><div class="c3"><div>${IC.copa}<b>${O.titulos}</b><span>Títulos online</span></div><i></i><div>${IC.pelota || IC.joy}<b>${O.goles}</b><span>Goles</span></div><i></i><div>${IC.mano}<b>${O.amigos}</b><span>Amigos</span></div></div>
-   ${s ? '' : '<p class="cnota c">Iniciá sesión para ver tus partidos online.</p>'}</div>`;
-  const T = E.titulos, otros = t === 'carrera' ? 0 : T.otros, tot = T.ligas + T.copas + T.intl + otros;
-  h += `<div class="ccard"><div class="cct"><span class="ci">${IC.copa}</span><b>Títulos Obtenidos</b><span class="ctot">Total: ${tot}</span></div><div class="c4">
-   ${[[T.ligas, 'Ligas', 'copa'], [T.copas, 'Copas<br>Nacionales', 'copa'], [T.intl, 'Copas<br>Internacionales', 'globo'], [otros, 'Otros Torneos', 'escudo']].map(([v, l, i], k) => `${k ? '<i></i>' : ''}<div>${escudoLogro({ id: 't' + k, cat: ['carrera', 'trayectoria', 'online', 'especiales'][k], ic: i, fecha: v ? 1 : 0 }, 't')}<b>${v}</b><span>${l}</span></div>`).join('')}</div></div>`;
-  const ev = E.carrera.evolucion.slice(-12);
-  h += `<div class="ccard"><div class="cct"><span class="ci">${IC.curva}</span><b>Evolución de Rendimiento</b></div>${ev.length ? grafico(ev) : '<div class="cvac">Todavía no hay datos: jugá partidos en Modo Carrera.</div>'}</div>`;
-  const C = E.carrera;
-  h += `<div class="ccard"><div class="cct"><span class="ci">${IC.estrella}</span><b>Récords Personales</b></div><div class="c3 rec">
-   <div>${IC.joy}<span>Mayor victoria</span><b>${C.mayor ? C.mayor.gf + ' - ' + C.mayor.gc : '—'}</b></div><i></i><div>${IC.curva}<span>Mayor racha</span><b>${C.racha ? C.racha + ' victoria' + (C.racha > 1 ? 's' : '') : '—'}</b></div><i></i><div>${IC.gente}<span>Mejor temporada</span><b>${C.mejor ? C.mejor.pts + ' puntos' : '—'}</b></div></div></div>`;
-  return h;
+    return h + arriba(kpi('Obtenidos', n, 'ok') + kpi('Bloqueados', L.length - n) + kpi('Progreso', Math.round(100 * n / L.length) + '%', 'y') + kpi('Este mes', L.filter(l => l.fecha && Date.now() - l.fecha < 30 * 864e5).length),
+      `<button type="button" class="en-btn cbtn" onclick="MCCuenta._ir('logros')">Ver todos los logros</button>`) }
+  const k4 = kpi('Victorias', G.w, 'ok') + kpi('Empates', G.d) + kpi('Derrotas', G.l, 'red') + kpi('Efectividad', ef + '%', 'y');
+  if (t === 'online') return h + arriba(k4, pan('Online', `<div class="c3">${kpi('Títulos online', O.titulos)}${kpi('Goles', O.goles)}${kpi('Amigos', O.amigos)}</div>${s ? '' : '<p class="cnota">Iniciá sesión para ver tus partidos online.</p>'}`));
+  const T = E.titulos, otros = t === 'carrera' ? 0 : T.otros, tot = T.ligas + T.copas + T.intl + otros, ev = E.carrera.evolucion.slice(-12), C = E.carrera;
+  return h + arriba(k4) + `<div class="en-g2c cg2"><div class="en-col">
+  ${pan('Títulos obtenidos', `<div class="c4">${[[T.ligas, 'Ligas', 'cup'], [T.copas, 'Copas nacionales', 'cup'], [T.intl, 'Copas internacionales', 'globe'], [otros, 'Otros torneos', 'board']].map(([v, l, i]) => `<div class="en-kpi${v ? ' on' : ''}">${I(i)}<small>${l}</small><b>${v}</b></div>`).join('')}</div>`, '', `<span class="ctot">Total: ${tot}</span>`)}
+  ${pan('Récords personales', `<div class="c3 rec">${kpi('Mayor victoria', C.mayor ? C.mayor.gf + ' - ' + C.mayor.gc : '—')}${kpi('Mayor racha', C.racha ? C.racha + ' victoria' + (C.racha > 1 ? 's' : '') : '—')}${kpi('Mejor temporada', C.mejor ? C.mejor.pts + ' puntos' : '—')}</div>`)}</div>
+  ${pan('Evolución de rendimiento', ev.length ? grafico(ev) : '<p class="cvac">Todavía no hay datos: jugá partidos en Modo Carrera.</p>', 'cevo')}</div>`;
 }
+/* efectividad por temporada: línea amarilla sobre la grilla (los colores, en css/en/cuenta.css) */
 function grafico(ev) {
   const W2 = 320, H2 = 130, x0 = 34, y0 = 10, w = W2 - x0 - 10, hh = H2 - y0 - 24, n = ev.length, X = i => x0 + (n === 1 ? w / 2 : i * w / (n - 1)), Y = v => y0 + hh * (1 - v / 100);
   const pts = ev.map((e, i) => `${X(i).toFixed(1)},${Y(e.ef).toFixed(1)}`).join(' '), u = ev[n - 1];
-  return `<svg viewBox="0 0 ${W2} ${H2}" class="cgraf" role="img" aria-label="Efectividad por temporada">${ORO('cGr')}<defs><linearGradient id="cGa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c84b" stop-opacity=".45"/><stop offset="1" stop-color="#f3c84b" stop-opacity="0"/></linearGradient></defs>
-  ${[0, 25, 50, 75, 100].map(v => `<text x="${x0 - 6}" y="${Y(v) + 3}" text-anchor="end">${v}%</text>`).join('')}<path d="M${x0} ${y0}V${y0 + hh}H${x0 + w}" stroke="#4a5872" fill="none"/>
-  <polygon points="${X(0)},${y0 + hh} ${pts} ${X(n - 1)},${y0 + hh}" fill="url(#cGa)"/><polyline points="${pts}" fill="none" stroke="url(#cGr)" stroke-width="2.4"/>
-  ${ev.map((e, i) => `<circle cx="${X(i)}" cy="${Y(e.ef)}" r="3" fill="#f3c84b"/><text x="${X(i)}" y="${H2 - 6}" text-anchor="middle">T${i + 1}</text>`).join('')}
-  <g transform="translate(${Math.min(X(n - 1), W2 - 26)} ${Math.max(14, Y(u.ef) - 12)})"><rect x="-20" y="-12" width="40" height="17" rx="4" fill="#f3c84b"/><text y="1" text-anchor="middle" class="tg">${u.ef}%</text></g></svg>`
+  return `<svg viewBox="0 0 ${W2} ${H2}" class="cgraf" role="img" aria-label="Efectividad por temporada">
+  ${[0, 25, 50, 75, 100].map(v => `<text x="${x0 - 6}" y="${Y(v) + 3}" text-anchor="end">${v}%</text><path class="gl" d="M${x0} ${Y(v)}H${x0 + w}"/>`).join('')}
+  <polygon class="ga" points="${X(0)},${y0 + hh} ${pts} ${X(n - 1)},${y0 + hh}"/><polyline class="gp" points="${pts}"/>
+  ${ev.map((e, i) => `<circle class="gc" cx="${X(i)}" cy="${Y(e.ef)}" r="3"/><text x="${X(i)}" y="${H2 - 6}" text-anchor="middle">T${i + 1}</text>`).join('')}
+  <g transform="translate(${Math.min(X(n - 1), W2 - 26)} ${Math.max(14, Y(u.ef) - 12)})"><rect class="gc" x="-20" y="-12" width="40" height="17" rx="2"/><text y="1" text-anchor="middle" class="tg">${u.ef}%</text></g></svg>`
 }
 
 /* ---------- 6) LOGROS ---------- */
@@ -243,18 +205,15 @@ function logros() {
   const L = D().lista(), t = V.lt || 'todos', ley = L.find(l => l.id === 'leyenda'), base = L.filter(l => l.id !== 'leyenda');
   const vis = t === 'todos' ? base : base.filter(l => l.cat === t), n = base.filter(l => l.fecha).length, pc = Math.round(100 * n / base.length);
   const rec = base.filter(l => l.fecha).sort((a, b) => b.fecha - a.fecha).slice(0, 3);
-  const tabs = [['todos', 'Todos', IC.grilla], ['carrera', 'Modo Carrera', IC.copa], ['online', 'Online', IC.joy], ['especiales', 'Especiales', IC.estrellaL]];
-  const cats = (t === 'todos' ? ['carrera', 'online', 'especiales', 'trayectoria'] : [t]);
-  let h = `${cabeza(IC.medalla, 'Logros', 'Completa desafíos, alcanza metas y demuestra tu habilidad como manager.')}
-  <div class="ctab4">${tabs.map(([k, l, i]) => `<button class="${t === k ? 'on' : ''}" onclick="MCCuenta._lt('${k}')">${i}<span>${l}</span></button>`).join('')}</div>
-  <div class="ccard cprog">${escudoLogro({ id: 'pg', cat: 'carrera', ic: 'copa', fecha: n ? 1 : 0 }, 'g')}<div><b>Progreso general</b><p><span>${n}</span> / ${base.length} logros</p><div class="cbar"><i style="width:${pc}%"></i></div></div><em>${pc}%</em></div>
-  <div class="ccard"><div class="cct"><span class="ci">${IC.reloj}</span><b>Logros Recientes</b></div>${rec.length ? `<div class="crec3">${rec.map(l => `<div>${escudoLogro(l, 'r')}<i class="ok">${IC.check}</i><b>${esc(l.nombre)}</b><small>${esc(l.desc)}</small></div>`).join('<i></i>')}</div>` : '<div class="cvac">Todavía no desbloqueaste logros: ¡jugá un partido!</div>'}</div>
-  <div class="ccard"><div class="cct"><span class="ci">${IC.capas}</span><b>Categorías</b></div>${cats.map(c => { const X = base.filter(l => l.cat === c), k = X.filter(l => l.fecha).length, p = X.length ? Math.round(100 * k / X.length) : 0, ab = V.cat === c;
-    return `<button class="ccat${ab ? ' ab' : ''}" onclick="MCCuenta._cat('${c}')"><span class="fi">${{ carrera: IC.copa, online: IC.joy, especiales: IC.estrella, trayectoria: IC.cal }[c]}</span><span class="cb"><b>${D().CAT[c]}</b><span class="cbar"><i style="width:${p}%"></i></span></span><span class="cn"><b>${k} / ${X.length}</b><small>${p}%</small></span><span class="fd">${ab ? IC.abajo : IC.der}</span></button>
-    ${ab ? `<div class="clist">${X.map(l => `<div class="cl${l.fecha ? '' : ' no'}">${escudoLogro(l, 'l')}<span><b>${esc(l.nombre)}</b><small>${esc(l.desc)}</small></span><em>${l.fecha ? fecha(l.fecha) : IC.candado}</em></div>`).join('')}</div>` : ''}` }).join('')}
-   ${t !== 'todos' ? `<div class="clist">${vis.map(l => `<div class="cl${l.fecha ? '' : ' no'}">${escudoLogro(l, 'v')}<span><b>${esc(l.nombre)}</b><small>${esc(l.desc)}</small></span><em>${l.fecha ? fecha(l.fecha) : IC.candado}</em></div>`).join('')}</div>` : ''}</div>
-  <div class="ccard cdest">${escudoLogro(ley, 'd')}<div><small>Logro Destacado</small><b>${esc(ley.nombre)}</b><p>${esc(ley.desc)}</p></div><span class="cdl">${ley.fecha ? IC.check : IC.candado}<em>${ley.fecha ? '100' : pc}%</em></span></div>`;
-  return h;
+  const cats = (t === 'todos' ? ['carrera', 'online', 'especiales', 'trayectoria'] : [t]), bar = p => `<span class="en-bar cbar"><i style="width:${p}%"></i></span>`;
+  const fl = l => `<div class="en-opt cl${l.fecha ? '' : ' no'}">${lg(l)}${tx(esc(l.nombre), esc(l.desc))}<em>${l.fecha ? fecha(l.fecha) : IC.candado}</em></div>`;
+  return cab('titulos', 'Logros', 'Completá desafíos, alcanzá metas y demostrá tu habilidad como manager.', kpi('Obtenidos', n + ' / ' + base.length)) + subs('lt', [['todos', 'Todos'], ['carrera', 'Modo Carrera'], ['online', 'Online'], ['especiales', 'Especiales']], t, '_lt') + `<div class="en-g2c cg2"><div class="en-col">
+  ${pan('Progreso general', `<div class="cpg"><p><span>${n}</span> / ${base.length} logros</p>${bar(pc)}<em>${pc}%</em></div>`, 'cprog')}
+  ${pan('Logros recientes', rec.length ? `<div class="crec3">${rec.map(fl).join('')}</div>` : '<p class="cvac">Todavía no desbloqueaste logros: ¡jugá un partido!</p>', 'en-lst')}
+  ${pan('Logro destacado', `<div class="en-opt cl${ley.fecha ? '' : ' no'}">${lg(ley)}${tx(esc(ley.nombre), esc(ley.desc))}<em>${ley.fecha ? '100' : pc}%</em></div>`, 'en-lst cdest')}</div>
+  ${pan('Categorías', cats.map(c => { const X = base.filter(l => l.cat === c), k = X.filter(l => l.fecha).length, p = X.length ? Math.round(100 * k / X.length) : 0, ab = V.cat === c;
+    return `<button type="button" class="en-opt ccat${ab ? ' ab' : ''}" onclick="MCCuenta._cat('${c}')"><span class="en-tx"><h5>${D().CAT[c]}</h5>${bar(p)}</span><b class="en-dato">${k} / ${X.length}</b>${ab ? IC.abajo : I('der')}</button>
+    ${ab ? `<div class="clist">${X.map(fl).join('')}</div>` : ''}` }).join('') + (t !== 'todos' ? `<div class="clist">${vis.map(fl).join('')}</div>` : ''), 'en-lst')}</div>`;
 }
 
 /* ---------- 7) AJUSTES ---------- */
@@ -283,31 +242,29 @@ function aplicar() {
 const oCM = window.createMatch; if (typeof oCM === 'function') window.createMatch = function () { const r = oCM.apply(this, arguments); try { const v = +ajustes().velocidad; if ([1, 2, 4].includes(v)) matchSpeed = v } catch (e) { } return r };
 function pAjustes() {
   const a = ajustes(), s = ses(), sinc = s ? (N().auto() ? 'Sincronizado' : 'Manual') : 'Sin cuenta';
-  const op = (ic, t, k) => fila(ic, t, '', `MCCuenta._opc('${k}')`, `<span class="fv">${esc(lbl(k, a[k]))}</span>`, 'fl');
-  const tg = (ic, t, k) => `<div class="cfila fl"><span class="fi">${ic}</span><span class="ft"><b>${t}</b></span><button class="csw${a[k] ? ' on' : ''}" role="switch" aria-checked="${!!a[k]}" aria-label="${t}" onclick="MCCuenta._aj('${k}',${!a[k]})"><i></i></button></div>`;
-  return `${cabeza(IC.engr, 'Ajustes', 'Personalizá tu experiencia de juego.')}
-  <div class="ccard cgr"><div class="cct"><span class="ci">${IC.persona}</span><b>Cuenta</b></div>
-   ${fila(IC.persona, 'Perfil', '', s ? "MCCuenta._ir('perfil')" : "MCCuenta._ir('login')", s ? '' : '<span class="fv">Iniciar sesión</span>', 'fl')}
-   ${fila(IC.nubeBaja, 'Guardado en la nube', '', s ? "MCCuenta._ir('nube')" : "MCCuenta._ir('login')", `<span class="fv ${s && N().auto() ? 'ok' : ''}">${s && N().auto() ? IC.check : ''}${sinc}</span>`, 'fl')}
-   ${fila(IC.escudo, 'Privacidad y seguridad', '', s ? "MCCuenta._ir('privacidad')" : "MCCuenta._texto('privacidad')", '', 'fl')}</div>
-  <div class="ccard cgr"><div class="cct"><span class="ci">${IC.joy}</span><b>Juego</b></div>${op(IC.monitor, 'Dificultad', 'dificultad')}${op(IC.sliders, 'Velocidad de simulación', 'velocidad')}${op(IC.tactica, 'Estilo de simulación', 'estilo')}
-   ${fila(IC.engr, 'Más opciones del juego', 'Moneda, duración, lesiones y gestión del club', 'MCCuenta._mas()', '', 'fl')}</div>
-  <div class="ccard cgr"><div class="cct"><span class="ci">${IC.pincel}</span><b>Apariencia</b></div>
-   <div class="cfila fl"><span class="fi">${IC.paleta}</span><span class="ft"><b>Tema</b></span><span class="ctem">${[['dorado', '#f3c84b'], ['grafito', '#2c3038'], ['blanco', '#eef1f6']].map(([k, c]) => `<button class="${a.tema === k ? 'on' : ''}" style="--c:${c}" onclick="MCCuenta._aj('tema','${k}')" aria-label="Tema ${k}">${a.tema === k ? IC.check : ''}</button>`).join('')}</span></div>
-   ${op(IC.sol, 'Modo', 'modo')}${op(IC.aa, 'Tamaño de texto', 'texto')}</div>
-  <div class="ccard cgr"><div class="cct"><span class="ci">${IC.parlante}</span><b>Sonido</b></div>${tg(IC.nota, 'Música de fondo', 'musica')}${tg(IC.parlante, 'Efectos de sonido', 'efectos')}<p class="cnota">El juego todavía no tiene sonidos: tu preferencia queda guardada para cuando los tenga.</p></div>
-  <div class="ccard cgr"><div class="cct"><span class="ci">${IC.globo}</span><b>Idioma y región</b></div>${op('<span class="fl2">' + bandera({ es: 'ES', en: 'GB', he: 'IL' }[a.idioma] || 'ES') + '</span>', 'Idioma', 'idioma')}
-   <label class="cfila fl cpais2"><span class="fi">${IC.pin}</span><span class="ft"><b>Región</b></span><span class="fv">${esc(a.region)}</span><span class="fd">${IC.der}</span><select onchange="MCCuenta._aj('region',this.value)" aria-label="Región">${PAISES.map(([c, n]) => `<option${n === a.region ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label></div>
-  <div class="cbt2"><button class="cbtn2" onclick="MCCuenta._ir('acerca')">${IC.info}<span>Acerca de</span></button>${s ? `<button class="cbtn2 rojo" onclick="MCCuenta._hoja('salir')">${IC.entrar}<span>Cerrar sesión</span></button>` : `<button class="cbtn2" onclick="MCCuenta._ir('login')">${IC.entrar}<span>Iniciar sesión</span></button>`}</div>`;
+  const v = t => `<span class="fv">${t}</span>`, op = (t, k, pre) => fila(t, '', `MCCuenta._opc('${k}')`, v((pre || '') + esc(lbl(k, a[k]))));
+  const tg = (t, k) => `<div class="en-opt cfila">${tx(t)}${sw(a[k], t, 'aj-' + k, `MCCuenta._aj('${k}',${!a[k]})`)}</div>`;
+  return cab('cuenta', 'Ajustes', 'Personalizá tu experiencia de juego.') + `<div class="en-g2c cg2"><div class="en-col">
+  ${rot('Cuenta')}<div class="en-p en-lst">${fila('Perfil', '', s ? "MCCuenta._ir('perfil')" : "MCCuenta._ir('login')", s ? '' : v('Iniciar sesión'))}
+   ${fila('Guardado en la nube', '', s ? "MCCuenta._ir('nube')" : "MCCuenta._ir('login')", `<span class="fv${s && N().auto() ? ' ok' : ''}">${s && N().auto() ? IC.check : ''}${sinc}</span>`)}
+   ${fila('Privacidad y seguridad', '', s ? "MCCuenta._ir('privacidad')" : "MCCuenta._texto('privacidad')")}</div>
+  ${rot('Juego')}<div class="en-p en-lst">${op('Dificultad', 'dificultad')}${op('Velocidad de simulación', 'velocidad')}${op('Estilo de simulación', 'estilo')}
+   ${fila('Más opciones del juego', 'Moneda, duración, lesiones y gestión del club', 'MCCuenta._mas()')}</div>
+  ${rot('Sonido')}<div class="en-p en-lst">${tg('Música de fondo', 'musica')}${tg('Efectos de sonido', 'efectos')}<p class="en-opt cnota">El juego todavía no tiene sonidos: tu preferencia queda guardada para cuando los tenga.</p></div></div>
+  <div class="en-col">${rot('Apariencia')}<div class="en-p en-lst">
+   <div class="en-opt cfila">${tx('Tema')}<div class="en-sg ctem" role="group" aria-label="Tema" data-mk="tema">${[['dorado', '#F2C230', 'Dorado'], ['grafito', '#2c3038', 'Grafito'], ['blanco', '#eef1f6', 'Blanco']].map(([k, c, l]) => `<button type="button" class="${a.tema === k ? 'en-on on' : ''}" aria-pressed="${a.tema === k}" onclick="MCCuenta._aj('tema','${k}')" aria-label="Tema ${k}"><i style="background:${c}"></i>${l}</button>`).join('')}</div></div>
+   ${op('Modo', 'modo')}${op('Tamaño de texto', 'texto')}</div>
+  ${rot('Idioma y región')}<div class="en-p en-lst">${op('Idioma', 'idioma', bandera({ es: 'ES', en: 'GB', he: 'IL' }[a.idioma] || 'ES') + ' ')}
+   <label class="en-opt cfila cpais2">${tx('Región')}${v(esc(a.region))}${I('der')}<select onchange="MCCuenta._aj('region',this.value)" aria-label="Región">${PAISES.map(([c, n]) => `<option${n === a.region ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label></div>
+  <div class="en-acts cbt2"><button type="button" class="en-btn cbtn2" onclick="MCCuenta._ir('acerca')">Acerca de</button>${s ? `<button type="button" class="en-btn cbtn2 rojo" onclick="MCCuenta._hoja('salir')">Cerrar sesión</button>` : `<button type="button" class="en-btn en-y cbtn2" onclick="MCCuenta._ir('login')">Iniciar sesión</button>`}</div></div></div>`;
 }
 function privacidad() {
-  return `${tituloCorona('Privacidad y seguridad')}
-  <div class="ccard"><div class="cct"><span class="ci">${IC.candado}</span><b>Cambiar contraseña</b></div>
-   <label class="cin">${IC.candado}<input id="cPw1" type="password" placeholder="Contraseña nueva" autocomplete="new-password"></label><label class="cin">${IC.candado}<input id="cPw2" type="password" placeholder="Repetí la contraseña" autocomplete="new-password"></label>
-   <button class="cbtn" onclick="MCCuenta._clave()">${IC.check}<span>Guardar contraseña</span></button></div>
-  <div class="ccard"><div class="cct"><span class="ci">${IC.doc}</span><b>Tus datos</b></div>${fila(IC.escudo, 'Política de privacidad', 'Qué guardamos y para qué', "MCCuenta._texto('privacidad')", '', 'fl')}${fila(IC.doc, 'Términos y condiciones', '', "MCCuenta._texto('terminos')", '', 'fl')}</div>
-  <div class="ccard crojo"><div class="cct"><span class="ci">${IC.tacho}</span><b>Borrar mi cuenta</b></div><p class="cnota">Se borran tu cuenta, tu perfil, tu foto, tus partidas en la nube, tus logros de la cuenta, tus amistades y tus ligas online. Las carreras guardadas en este dispositivo no se tocan.</p>
-   <button class="cbtn2 rojo" onclick="MCCuenta._hoja('borrar')">${IC.tacho}<span>Borrar mi cuenta</span></button></div>${V.msg ? `<div class="cmsg${V.msgOk ? ' ok' : ''}" role="status">${esc(V.msg)}</div>` : ''}`;
+  const pw = (id, ph) => `<label class="en-fld cin">${IC.candado}<input id="${id}" type="password" placeholder="${ph}" autocomplete="new-password"></label>`;
+  return cab('cuenta', 'Privacidad y seguridad', 'Tu contraseña, tus datos y tu cuenta.') + `${V.msg ? `<div class="cmsg${V.msgOk ? ' ok' : ''}" role="status">${esc(V.msg)}</div>` : ''}<div class="en-g2c cg2"><div class="en-col">
+  ${pan('Cambiar contraseña', `<div class="cfm">${pw('cPw1', 'Contraseña nueva')}${pw('cPw2', 'Repetí la contraseña')}<button type="button" class="en-btn en-y cbtn" onclick="MCCuenta._clave()">Guardar contraseña</button></div>`)}
+  ${pan('Tus datos', fila('Política de privacidad', 'Qué guardamos y para qué', "MCCuenta._texto('privacidad')") + fila('Términos y condiciones', '', "MCCuenta._texto('terminos')"), 'en-lst')}</div>
+  ${pan('Borrar mi cuenta', `<div class="cfm"><p class="cnota">Se borran tu cuenta, tu perfil, tu foto, tus partidas en la nube, tus logros de la cuenta, tus amistades y tus ligas online. Las carreras guardadas en este dispositivo no se tocan.</p>
+   <button type="button" class="en-btn cbtn2 rojo" onclick="MCCuenta._hoja('borrar')">Borrar mi cuenta</button></div>`, 'crojo')}</div>`;
 }
 
 /* ---------- 8) ACERCA DE ---------- */
@@ -327,7 +284,7 @@ const TEXTOS = {
     ['¿Cómo sigo mi carrera en otro dispositivo?', 'Entrá con la misma cuenta, abrí Guardado en la nube y tocá Descargar partida.'], ['¿Qué pasa si jugué en dos dispositivos?', 'El juego te pregunta cuál versión conservar; la otra queda como respaldo en el dispositivo.'],
     ['¿Cómo se actualiza el juego?', 'Solo: cuando hay una versión nueva se carga sola en el inicio o te avisa con un botón para actualizar.'], ['¿Cómo borro mi cuenta?', 'Ajustes → Privacidad y seguridad → Borrar mi cuenta.']].map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')],
   contacto: ['Contacto y soporte', () => `<p class="cbor">BORRADOR para revisar: falta completar el canal oficial de soporte de Biner Studio (correo o formulario).</p><p>Si algo no funciona, contanos qué pasó y en qué pantalla. Para ayudarte, copiá esta información y mandala junto con tu consulta:</p>
-   <pre class="cpre">Versión ${esc(version())}\n${esc(navigator.userAgent)}</pre><button class="cbtn2" onclick="MCCuenta._copiarInfo()">${IC.doc}<span>Copiar información</span></button>`],
+   <pre class="cpre">Versión ${esc(version())}\n${esc(navigator.userAgent)}</pre><button type="button" class="en-btn cbtn2" onclick="MCCuenta._copiarInfo()">Copiar información</button>`],
   terminos: ['Términos y condiciones', () => `<p class="cbor">BORRADOR para revisar por un profesional antes de publicarlo.</p>
    <h3>1. El juego</h3><p>MODO CARRERA es un juego de gestión de fútbol desarrollado por Biner Studio. Los nombres de clubes, ligas y jugadores se usan con fines de simulación; los planteles generados no corresponden a personas reales.</p>
    <h3>2. Cuenta</h3><p>La cuenta es opcional. Sos responsable de la seguridad de tu contraseña y de lo que se haga con tu cuenta. Tu nombre de usuario no puede ser ofensivo ni hacerse pasar por otra persona.</p>
@@ -343,18 +300,19 @@ const TEXTOS = {
 };
 function acerca() {
   const MC = `<img class="mc-app" src="assets/marca/icono-redondeado.svg" width="88" height="88" alt="">`;
-  const it = [['estrella', 'Novedades de esta versión', 'novedades'], ['libro', 'Manual del juego', 'manual'], ['pregunta', 'Preguntas frecuentes (FAQ)', 'faq'], ['mail', 'Contacto y soporte', 'contacto'], ['doc', 'Términos y condiciones', 'terminos'], ['escudo', 'Política de privacidad', 'privacidad']];
-  return `<div class="ctop">${volver()}${LOGO()}</div>${laureles('ac', `<span class="cinfo">${IC.info}</span>`)}<h1 class="ch">Acerca de</h1><p class="csub">Información del juego, versión y créditos.</p>
-  <div class="ccard cap"><div class="ap">${MC}<div><b>MODO CARRERA</b><small>Manager de Fútbol</small><span class="cver">Versión ${esc(version() || '—')}</span></div></div>
-   <p>Vive la experiencia completa de ser un manager de fútbol. Dirige tu club, gestiona fichajes, entrena tu plantilla, compite en ligas de todo el mundo y construye tu propia historia.</p></div>
-  <div class="ccard clst">${it.map(([i, t, k]) => `<button class="cfila fl" onclick="MCCuenta._texto('${k}')"><span class="fi">${IC[i]}</span><span class="ft"><b>${t}</b></span><span class="fd">${IC.der}</span></button>`).join('')}</div>
-  <div class="cdev"><small>Desarrollado por</small><b><span class="bs">B<i>.</i></span>Biner Studio</b><p>© ${new Date().getFullYear()} Biner Studio. Todos los derechos reservados.</p></div>`;
+  const it = [['Novedades de esta versión', 'novedades'], ['Manual del juego', 'manual'], ['Preguntas frecuentes (FAQ)', 'faq'], ['Contacto y soporte', 'contacto'], ['Términos y condiciones', 'terminos'], ['Política de privacidad', 'privacidad']];
+  return cab('cuenta', 'Acerca de', 'Información del juego, versión y créditos.') + `<div class="en-g2c cg2"><div class="en-col">
+  <section class="en-p cap"><div class="ap">${MC}${tx('MODO CARRERA', 'Manager de Fútbol')}<span class="en-tag cver">Versión ${esc(version() || '—')}</span></div>
+   <p>Viví la experiencia completa de ser un manager de fútbol. Dirigí tu club, gestioná fichajes, entrená tu plantilla, competí en ligas de todo el mundo y construí tu propia historia.</p></section>
+  <section class="en-p cdev">${tx('Desarrollado por Biner Studio', `© ${new Date().getFullYear()} Biner Studio. Todos los derechos reservados.`)}</section></div>
+  <div class="en-p en-lst clst">${it.map(([t, k]) => fila(t, '', `MCCuenta._texto('${k}')`)).join('')}</div></div>`;
 }
-function texto() { const T = TEXTOS[V.doc] || TEXTOS.novedades; return `${tituloCorona(T[0])}<div class="ccard ctexto">${T[1]()}</div>` }
+function texto() { const T = TEXTOS[V.doc] || TEXTOS.novedades; return cab('cuenta', T[0], '') + `<section class="en-p ctexto">${T[1]()}</section>` }
 
 /* ---------- hojas (confirmaciones, edición, elegir) ---------- */
 function hoja() {
-  const k = V.hoja, B = (t, body) => `<div class="chj" onclick="if(event.target===this)MCCuenta._hoja(null)"><div class="b" role="dialog" aria-label="${esc(t)}"><h3>${esc(t)}</h3>${body}<button class="s" onclick="MCCuenta._hoja(null)">Cancelar</button></div></div>`;
+  /* ventana centrada en compu y hoja que sube (y se arrastra) en el celular: la caja .b lleva el tirador de la guía */
+  const k = V.hoja, B = (t, body) => `<div class="chj" data-tema="fijo" onclick="if(event.target===this)MCCuenta._hoja(null)"><div class="b en-hoja" role="dialog" aria-label="${esc(t)}"><i class="en-grab"></i><h3>${esc(t)}</h3>${body}<button type="button" class="s" onclick="MCCuenta._hoja(null)">Cancelar</button></div></div>`;
   if (k === 'salir') return B('¿Cerrar sesión?', `<p>Tus carreras siguen guardadas en este dispositivo. Para volver a sincronizar, iniciá sesión de nuevo.</p><button class="ok" onclick="MCCuenta._salir()">Cerrar sesión</button>`);
   if (k === 'borrar') return B('¿Borrar tu cuenta?', `<p>Se borra todo lo de tu cuenta y no se puede deshacer. Escribí <b>BORRAR</b> para confirmar.</p><input id="cBor" autocomplete="off" placeholder="BORRAR"><button class="rojo" onclick="MCCuenta._borrarCuenta()">Borrar mi cuenta</button>`);
   if (k === 'email') return B('Cambiar correo', `<input id="cNEm" type="email" placeholder="Correo nuevo" value="${esc((ses() || {}).user ? ses().user.email : '')}"><p class="cnota">Te mandamos un mail al correo nuevo para confirmar el cambio.</p><button class="ok" onclick="MCCuenta._email()">Guardar</button>`);
@@ -399,7 +357,8 @@ window.MCCuenta = {
   async _olvido() { const em = (V.ver.em || (document.getElementById('cEm') || {}).value || '').trim(); if (!em) return msg('Escribí tu correo arriba y tocá de nuevo "¿Olvidaste tu contraseña?".');
     try { await ocupado('Enviando…', () => N().recuperar(em)); msg('📧 Si hay una cuenta con ' + em + ', te llegó un mail para elegir una contraseña nueva.', true) } catch (e) { msg(e.message) } },
   async _oauth(p) { const P = await N().proveedores().catch(() => ({})); V.prov = PROV = P; if (!P[p]) { toast((p === 'google' ? 'Google' : 'Apple') + ': próximamente'); render(); return } N().oauth(p) },
-  _hoja(k) { V.hoja = k; V.mantener = true; render(); setTimeout(() => { const i = document.querySelector('#mcCta .chj input'); if (i) i.focus() }, 50) },
+  _hoja(k) { const ab = k && !V.hoja; V.hoja = k; V.mantener = true; render();
+    if (ab && window.MCMov) try { const b = document.querySelector('#mcCta .chj>.b'); MCMov.ventana(b, b.parentNode) } catch (e) { } setTimeout(() => { const i = document.querySelector('#mcCta .chj input'); if (i) i.focus() }, 50) },
   async _salir() { V.hoja = null; await ocupado('Cerrando sesión…', () => N().salir()); perfil = null; nube = null; V.pila = []; V.p = 'login'; V.msg = ''; render(); toast('Cerraste sesión') },
   _foto() { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.id = 'cFoto'; inp.style.display = 'none';
     inp.onchange = async () => { const f = inp.files && inp.files[0]; inp.remove(); if (!f) return; try { const { b, t } = await achicar(f); perfil = await ocupado('Subiendo tu foto…', () => N().subirAvatar(b, t)); render(); toast('📷 Foto actualizada') } catch (e) { toast(e.message) } };

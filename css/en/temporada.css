@@ -451,7 +451,8 @@ body.fx #world .mc10-step{margin:6px 16px 0;padding:8px 0 4px;border:0;backgroun
 .en-s-temporada .en-tb.en-rs td:first-child{width:auto;color:inherit;padding-right:0}
 .en-s-temporada .en-tb.en-rs td.cl{display:table-cell;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .en-s-temporada .en-tb.en-rs td.cl>*{vertical-align:middle}
-.en-s-temporada .en-tb.en-rs td.cl b{font-weight:inherit}
+/* el nombre se corta solo (con puntos) y le deja su lugar al escudo: un nombre largo lo aplastaba */
+.en-s-temporada .en-tb.en-rs td.cl b{display:inline-block;max-width:calc(100% - 36px);overflow:hidden;text-overflow:ellipsis;font-weight:inherit}
 .en-s-temporada .en-tb.en-rs td.cl .badge-wrap,.en-s-temporada .en-tb.en-rs td.cl img{display:inline-flex;margin:0 8px}
 .en-s-temporada .en-tb.en-rs td.en-lo{text-align:right}
 .en-s-temporada .en-tb.en-rs td.en-mk{display:table-cell;width:76px;padding:0;text-align:center}
@@ -462,6 +463,7 @@ body.fx #world .mc10-step{margin:6px 16px 0;padding:8px 0 4px;border:0;backgroun
 @media(max-width:600px){
  .en-s-temporada .en-tb.en-rs td{padding:0 6px;font-size:13px}
  .en-s-temporada .en-tb.en-rs td.cl .badge-wrap,.en-s-temporada .en-tb.en-rs td.cl img{margin:0 5px}
+ .en-s-temporada .en-tb.en-rs td.cl b{max-width:calc(100% - 30px)}
  .en-s-temporada .en-tb.en-rs td.en-mk{width:58px}
  .en-s-temporada .en-tb.en-rs td.en-mk b{min-width:44px}
 }

@@ -218,3 +218,28 @@ Mientras tanto el orquestador: fase 4 (movimiento fino con las skills) sobre css
 (css/etapa-b.css, css/etapa-d.css, css/mc12-diseno.css).
 **Pruebas viejas de diseño a actualizar (fase 6)**: tests/logo.mjs (8), tests/escritorio.mjs, tests/etapa-b.mjs regla de rayas/dorado (10-ficha-atributos
 `I.a`, 15-calendario `SPAN.cbx`), tests/etapa-c.mjs 01-calendario-marcado — esperar a que terminen plantel y temporada (puede que lo arreglen ellos).
+
+## Sesión del 13-dic (noche, 2.ª parte) · cierre de Plantel, Torneos y Temporada
+
+**Agentes de la fase 3**
+- TERMINADOS y revisados a ojo (hojas h y v): fichajes (2 vueltas), oficina, sistema, plantel, torneos, temporada.
+- CORRIENDO: partido (`aa339a6a0a68e8add`), cuenta (`a3c411ce0ad275da9`), federación (`ac6ae644a460802cf`), online (`a51b6c083b8e708ad`).
+
+**Arreglos míos sobre lo entregado (los tres eran de celular y el arnés no los veía)**
+- Plantel · «Ceder a…» y Cedidos: las zonas de la grilla del celular solo valen para las filas de jugador (`css/en/plantel.css`, `:not(.en-cd):not(button)`).
+- Torneos · zona: el dato «Formato» se cortaba («Eliminación …») → se queda con el ancho que sobra (`css/en/torneos.css`).
+- Temporada · Resultados: con un nombre largo el escudo del local se aplastaba → el nombre se corta solo (`css/en/temporada.css`).
+- Base: flecha de las capas en el celular a la altura del título y datos a todo el ancho; `.en-kpi small` en mayúsculas; BRIEF §9.
+
+**Inventario (`tests/noche/resto.mjs`)**: sumadas plantel (4), torneos (4, con `zona()` que crea y borra el torneo de prueba), temporada (5). «mundo» entra por `mc10World('comps')` (la pestaña quedaba en Clubes por lo anterior).
+
+**Pedidos a la base contestados**
+- temporada 1 (título de capa 25 px en el celular): ya estaba en la base (css/fifa.css, bloque de 600 px). Su regla propia sobra (inofensiva).
+- temporada 2 (css/mc12-diseno.css oculta todo `header` en league|market): mirar en la poda.
+- torneos (FX.volver no cierra #mcTor; cabecera con datos): resuelto en su área; queda así.
+
+**Peso de arranque**: 5404 KB (límite 5350). Torneos ya bajó 56 KB (sus dos hojas de arranque son un comentario). Falta ≥ 54 KB: cuenta/federación/online están achicando lo suyo; el resto sale de podar css/mc12-diseno.css (200 KB) y css/etapa-*.css con una herramienta (regla muerta = ninguna clase/id suya aparece en js/html, o su contenedor está siempre oculto según las notas «PODA»).
+
+**Pruebas viejas de diseño a actualizar (fase 6)**: se suman `tests/logo.mjs:156` (logo en `#mcTor .zbar`, ya no está), `:103`, `:139`; `tests/zona-torneo.mjs:164/:186` nombran `a.zlg` (pasa igual).
+
+**Para el informe**: Resultados en vertical no muestra la columna derecha (igual que la Tabla objetivo); la hora del próximo partido no existe (js/mc12-diseno.js:879); formato del torneo mixto dice «Eliminación directa» (así lo da la 13.0: `fmtLbl`).

@@ -1,2 +1,93 @@
 /* «Estadio de noche» · ONLINE: ligas online por dentro y partidas online. Se arma solo con los componentes de la guía
    (css/fifa.css). Hoja perezosa: FX.css('online'). */
+
+/* ========== PARTIDAS ONLINE · #mcOn (MCOnline, js/online/online.js) ==========
+   La capa es .ebPan.en-capa (css/fifa.css la pone entre las barras); acá van sus piezas con los valores de los componentes.
+   «body.fx #mcOn» le gana a las reglas viejas de css/inicio.css («body #mcOn …»). */
+body.fx #mcOn{font:500 14px/1.35 var(--fx-f);letter-spacing:0}
+body.fx #mcOn .ebIn{padding-bottom:6px}
+body.fx #mcOn .en-subs{padding:0;margin:0}
+body.fx #mcOn :is(button,label,input,select){letter-spacing:inherit;font-family:var(--fx-f)}
+body.fx #mcOn button{transform:none}
+body.fx #mcOn h2{margin:6px 0 -2px;font:800 13px/1 var(--fx-f);letter-spacing:.1em;text-transform:uppercase;color:var(--en-t4);opacity:1}
+body.fx #mcOn p{margin:0 0 8px}
+body.fx #mcOn .muted{color:var(--en-mut);font-size:13px;opacity:1}
+body.fx #mcOn b{font-weight:800}
+/* paneles (.card) y avisos: panel de la guía; el aviso lleva su color en una barra interior */
+body.fx #mcOn :is(.card,.ok,.err,.aviso){margin:0;padding:14px 16px;background:var(--en-pan);border:0;border-top:1px solid rgb(var(--en-v) / .09);border-radius:var(--en-r);box-shadow:var(--en-sombra);color:var(--en-w)}
+body.fx #mcOn .ok{box-shadow:inset 3px 0 0 var(--en-ok),var(--en-sombra)}
+body.fx #mcOn .err{box-shadow:inset 3px 0 0 var(--en-red),var(--en-sombra);color:var(--en-redx)}
+body.fx #mcOn .aviso{box-shadow:inset 3px 0 0 var(--en-nar),var(--en-sombra)}
+/* filas de lista (.li): en un panel, la fila de lista de la guía */
+body.fx #mcOn .li{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:47px;padding:6px 0;font:700 14px/1.2 var(--fx-f)}
+body.fx #mcOn .card .li+.li{border-top:1px solid rgb(var(--en-v) / .06)}
+body.fx #mcOn .card.li{padding:8px 16px;cursor:pointer}
+body.fx #mcOn .li .muted{font:600 12px/1.3 var(--fx-f);margin-top:3px}
+body.fx #mcOn .li>span:last-child:not(.bt){color:var(--en-mut)}
+body.fx #mcOn .bt{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+body.fx #mcOn .bt>*{margin:0}
+body.fx #mcOn .bt input{width:auto;flex:1;min-width:120px}
+body.fx #mcOn .tag{display:inline-block;padding:4px 7px;border-radius:2px;background:rgb(var(--en-v) / .16);color:var(--en-b);font:800 10px/1 var(--fx-f);letter-spacing:.1em;text-transform:uppercase;vertical-align:2px}
+/* campos: los del formulario de la guía (16 px: el celular no hace zoom) */
+body.fx #mcOn label{display:block;margin:12px 0 6px;font:700 10.5px/1.2 var(--fx-f);letter-spacing:.1em;text-transform:uppercase;color:var(--en-mut);opacity:1}
+body.fx #mcOn :is(input:not([type=checkbox]),select){display:block;width:100%;max-width:560px;height:42px;padding:0 12px;margin:0;background:var(--en-pan2);border:1px solid rgb(var(--en-v) / .14);border-radius:var(--en-r);color:var(--en-w);font:600 16px/1 var(--fx-f);box-shadow:none}
+body.fx #mcOn :is(input,select):focus{outline:0;border-color:var(--en-y)}
+/* botones: primario amarillo, secundario translúcido */
+body.fx #mcOn :is(.btn,.btn2){display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;margin:12px 8px 0 0;border-radius:var(--en-r);border:1px solid rgb(var(--en-v) / .16);background:rgb(var(--en-v) / .08);color:var(--en-w);font:800 14px/1 var(--fx-f);text-transform:uppercase;letter-spacing:.05em;cursor:pointer;box-shadow:none}
+body.fx #mcOn .btn{background:var(--en-y);border-color:var(--en-y);color:#141414}
+body.fx #mcOn .btn2.c{height:30px;padding:0 12px;margin:0 0 0 6px;font-size:12px}
+body.fx #mcOn .bt :is(.btn,.btn2),body.fx #mcOn .li :is(.btn,.btn2){margin:0}
+/* segmentado (Entrar / Crear cuenta / Olvidé y las vistas de una liga): la elegida en amarillo */
+body.fx #mcOn .tabs{position:relative;display:flex;gap:0;margin:4px 0 2px;padding:3px;overflow-x:auto;scrollbar-width:none;border-radius:var(--en-r);background:var(--en-pan);border-top:1px solid rgb(var(--en-v) / .09);box-shadow:var(--en-sombra)}
+body.fx #mcOn .tabs::-webkit-scrollbar{display:none}
+body.fx #mcOn .tabs button{position:relative;z-index:1;flex:1 0 auto;height:34px;padding:0 14px;margin:0;border:0;border-radius:2px;background:none;color:var(--en-tx2);font:700 13px/1 var(--fx-f);text-transform:uppercase;letter-spacing:.06em;box-shadow:none}
+body.fx #mcOn .tabs button.on{background:var(--en-y);color:#141414}
+body.fx #mcOn .card .tabs{box-shadow:none;background:rgb(var(--en-k) / .5);margin:0 0 4px}
+/* una competencia: cabecera de la liga, código, partido y plantel */
+body.fx #mcOn .top2{display:flex;align-items:center;gap:12px;font:800 19px/1.1 var(--fx-f);text-transform:uppercase}
+body.fx #mcOn .top2 .btn2{margin:0;height:36px}
+body.fx #mcOn .cod{font:800 24px/1 var(--fx-f);letter-spacing:.15em;color:var(--en-yx);vertical-align:-2px}
+body.fx #mcOn .est{margin-top:4px;font:700 11px/1 var(--fx-f);letter-spacing:.06em;text-transform:uppercase;color:var(--en-mut)}
+body.fx #mcOn .est.conflicto{color:var(--en-nar)}body.fx #mcOn .est.bajar{color:var(--en-infox)}body.fx #mcOn .est.subir{color:var(--en-yx)}body.fx #mcOn .est.igual{color:var(--en-okx)}
+:is(body.fx #mcOn,#mcOnRel) .vs{display:flex;align-items:center;justify-content:center;gap:12px;margin:4px 0 12px;text-align:center;font:800 16px/1.1 var(--fx-f);text-transform:uppercase}
+:is(body.fx #mcOn,#mcOnRel) .vs span{min-width:76px;font:800 30px/1 var(--fx-f);font-variant-numeric:tabular-nums;color:var(--en-b)}
+body.fx #mcOn .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px}
+body.fx #mcOn .plantel{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 14px;max-height:360px;overflow:auto;scrollbar-width:thin}
+body.fx #mcOn .plantel .jg{display:flex;align-items:center;gap:10px;height:40px;margin:0;padding:0 6px;border-top:1px solid rgb(var(--en-v) / .06);font:700 14px/1 var(--fx-f);letter-spacing:0;text-transform:none;color:var(--en-w);cursor:pointer}
+body.fx #mcOn .plantel .jg.on{background:rgba(242,194,48,.16);box-shadow:inset 3px 0 0 var(--en-y)}
+body.fx #mcOn .jg input{width:18px;height:18px;margin:0;accent-color:var(--en-y)}
+body.fx #mcOn .jg b{margin-left:auto;font-variant-numeric:tabular-nums}
+body.fx #mcOn .ps{min-width:34px;padding:3px 0;border-radius:2px;background:rgb(var(--en-v) / .12);text-align:center;font:800 10px/1 var(--fx-f);letter-spacing:.06em;color:var(--en-tx2)}
+/* tablas: la tabla de la guía; la fila del usuario en amarillo suave con barra */
+body.fx #mcOn table{width:100%;margin-top:8px;border-collapse:collapse;font:600 13.5px/1 var(--fx-f)}
+body.fx #mcOn th{padding:0 10px 6px;font:700 10px/1 var(--fx-f);letter-spacing:.1em;text-transform:uppercase;color:var(--en-mut);text-align:right;border:0}
+body.fx #mcOn td{padding:6px 10px;text-align:right;font-variant-numeric:tabular-nums;border:0;border-top:1px solid rgb(var(--en-v) / .05)}
+body.fx #mcOn :is(td,th):first-child{width:34px;text-align:left;color:var(--en-mut)}
+body.fx #mcOn td[style*="left"] .badge-wrap{vertical-align:middle;margin-right:6px}
+body.fx #mcOn tr.me td{background:rgba(242,194,48,.16);color:var(--en-b);font-weight:800}
+body.fx #mcOn tr.me td:first-child{box-shadow:inset 3px 0 0 var(--en-y);color:var(--en-yx)}
+body.fx #mcOn .rd{margin-top:10px}body.fx #mcOn .rd small{font:700 10.5px/1 var(--fx-f);letter-spacing:.1em;text-transform:uppercase;color:var(--en-mut)}
+body.fx #mcOn .cr,body.fx #mcOn .rs{padding:6px 0;font:600 13.5px/1.3 var(--fx-f);border-top:1px solid rgb(var(--en-v) / .06)}
+body.fx #mcOn .cr.pen{color:var(--en-tx2)}
+body.fx #mcOn .camp{font:800 17px/1.2 var(--fx-f);box-shadow:inset 3px 0 0 var(--en-y),var(--en-sombra)}
+
+/* resultado de un partido online (relato): la ventana de la guía (en el celular, hoja que sube desde abajo: MCMov.ventana) */
+#mcOnRel{position:fixed;inset:0;z-index:2147483100;display:flex;align-items:center;justify-content:center;padding:16px;background:rgb(var(--en-kb) / .78);color:var(--en-w);font:500 14px/1.35 var(--fx-f)}
+#mcOnRel .b{width:100%;max-width:480px;padding:18px;background:rgb(var(--en-kv));border-top:1px solid rgb(var(--en-v) / .09);border-radius:var(--en-r);box-shadow:0 18px 48px rgba(0,0,0,.55)}
+#mcOnRel .rl{margin:2px 0 8px;text-align:center;font:800 18px/1 var(--fx-f);color:var(--en-yx);font-variant-numeric:tabular-nums}
+#mcOnRel .ev{height:240px;overflow:auto;padding:4px 12px;background:rgb(var(--en-k) / .6);border-radius:var(--en-r);font:600 13.5px/1.3 var(--fx-f)}
+#mcOnRel .e{padding:7px 0;border-bottom:1px solid rgb(var(--en-v) / .06)}
+#mcOnRel .e.gol{font-weight:800;color:var(--en-okx)}
+#mcOnRel .bt{display:flex;gap:8px;margin-top:12px}
+#mcOnRel button{flex:1;height:40px;border:1px solid rgb(var(--en-v) / .16);border-radius:var(--en-r);background:rgb(var(--en-v) / .08);color:var(--en-w);font:800 14px/1 var(--fx-f);text-transform:uppercase;letter-spacing:.05em}
+#mcOnRel button.btn{background:var(--en-y);border-color:var(--en-y);color:#141414}
+#mcOnRel #rlSt{margin-top:10px;color:var(--en-mut);font-size:13px}
+@media(max-width:600px){
+ #mcOnRel{align-items:flex-end;padding:0}
+ #mcOnRel .b{max-width:none;padding:16px 14px calc(16px + env(safe-area-inset-bottom));border-radius:var(--en-r) var(--en-r) 0 0}
+ body.fx #mcOn .card.li{padding:8px 14px}
+ body.fx #mcOn :is(.card,.ok,.err,.aviso){padding:12px 14px}
+ body.fx #mcOn .plantel{grid-template-columns:1fr}
+}
+/* con la cuenta abierta debajo (Cuenta → Amigos), la capa la tapa: lo de atrás no se ve */
+body.fx:has(>#mcOn.en-capa:not([data-en-sale]))>#mcCta{visibility:hidden}

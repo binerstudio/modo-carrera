@@ -156,3 +156,53 @@ MC12.current().ev.compId es esa copa, si no «Ir al próximo partido» (misma ac
 - [x] Arnés: resto-resultados,calendario,estadisticas,mundo,selecciones h,v → NOCHE · OK. temporada+copas 5 tamaños → OK
       (actualicé tests/noche/temporada.mjs:66: Resultados ahora es #enTp.en-s-resultados, no «la tabla se esconde»).
 - [x] Clics reales (tmp-temporada/clics.mjs) 1280x720 y 390x844: todos OK, sin errores JS.
+- [x] Comportamiento: etapa-c OK (tras arreglar raya amarilla: .cs .cbx con borde amarillo → sombra interior), etapa-b OK,
+      etapa-a 5 OK (169 s; una primera corrida cortó a los 17 s en etapa-a.mjs:88 sin falla de mi dibujo, la segunda pasó).
+- Pesos (al abrir): internacional.js 53259→53253, competiciones.js 20991→20808, mc10-mundo.js y mc10-ui.js sin tocar.
+  Perezosos: js/fifa/temporada.js 23367→30264, css/en/temporada.css 21001→59189.
+
+## Contenedores heredados SIEMPRE ocultos — FASE 3
+- Resultados: #league.en-tabla > #m12L entero (.hdr, .tt, .g2 > .pn.tb .nv/.fxs/.em, .sd .nc).
+- Calendario: #m12L .hdr, #m12L .ecOtl (el resto del #m12L a la vista, restyleado).
+- Estadísticas: #league.en-est > #m12L entero (.hdr, .tt, .ecOtl, #m12LOld > #leagueContent con las .card de mcScorersHTML).
+- Mundo: #world > .m12-hero / .eyebrow / h1 (cabecera vieja).
+- Capas: el <header class="ebHd"> viejo ya no se crea (FX.cabCapa); .ecTabs de las pestañas principales → .en-subs.
+
+## PODA (FASE 3; selectores que quedaron muertos en hojas compartidas)
+- css/etapa-c.css:18-20 `#m12L .ecOtl…` (la fila de botones Otras ligas / Internacional siempre oculta: los enlaces están en la
+  cabecera / leyenda).
+- css/mc12-diseno.css:1251,1260,1443 solo la parte `#m12L .hdr…` (#m12K .hdr sigue vivo: plantel).
+- css/mc12-diseno.css:1394-1400 `#m12L .fxs`, `#m12L .fx…` (resultados viejos, siempre ocultos).
+- css/mc12-diseno.css:1388,1390,1391,1393 solo la parte `#m12L .nv` (`.mn/.mn2` siguen vivos en el calendario).
+- css/mc12-diseno.css:1364 `#m12L .me`, :1373 `#m12L .rf h3`, :1384-1387 `#m12L .rf…` (tabla vieja, oculta desde la objetivo).
+- css/mc12-diseno.css:122-126 solo `.mc10-tabs` dentro de las listas (la única fila .mc10-tabs es #mc10WTabs, ahora .en-subs con
+  su estilo en css/en/temporada.css).
+- js/mc12-diseno.js:373 worldDecor → M.heroize('world',…) arma un .m12-hero que queda siempre oculto (se puede sacar la llamada).
+- (NO muertos: .ecTabs / .ecTabs.ecSub en css/etapa-c.css:50-53,96 — los usa la vista de competición de MCInter, también desde
+  Federación con MCInter.vista; .ebHd de etapa-c sigue: cabCapa la lleva.)
+
+## Bloques que quedaron afuera — FASE 3
+- Ninguno con dato inventado: todo sale de L.rounds (resultados), MC12.calEvents/MCCal (calendario), mcWorld().stats (estadísticas),
+  renderWorld (mundo), MCInter / MCOtras (capas). La «hora» del próximo partido sigue sin existir (ver arriba).
+
+## Decisiones — FASE 3
+- Resultados no tiene foto de cabecera: es la misma composición que la Tabla (objetivo), con el panel de partidos; la columna
+  derecha (Próximo partido con 'calendario' + Goleadores) es la de la Tabla. «Preparar Partido» del 13.0 = el mosaico Próximo
+  partido (FX.avanzar → openMatch). En vertical, como la Tabla, sin columna derecha (Preparar partido sigue en Calendario y Central).
+- Calendario y Estadísticas: cabecera de sección (calendario / gol) con los enlaces Temporadas · Otras ligas · Internacional a la
+  derecha (sobre una franja oscura para leerse sobre la foto). El selector «Temporada 2026-27 ⌄» del 13.0 = enlace Temporadas.
+- Estadísticas: 4 paneles (Goleadores, Asistidores, Vallas invictas, Tu plantel) con filas de lista: foto del pack o busto, nombre,
+  club · unidad, escudo y número; el club del usuario resaltado (no en «Tu plantel», que es todo del club).
+- Mundo: el DOM del juego (lo leen pruebas y la ficha del club) con los componentes por CSS: .card = panel, .statsrow = fila,
+  chips = segmentado, tablas como .en-tb, media sin píldora verde. Pestañas internas = .en-subs (regla de 70 px).
+- Capas: subtítulo real («Seleccionador de X» / «Selecciones nacionales»; «Ligas del mundo y copas»). Fases de una competición =
+  segmentado amarillo; listas de competiciones = mosaicos en grilla (h) / apilados (v).
+
+## Pedidos a la base — FASE 3
+- body.fx>.en-capa header.ebHd h1 va a 32 px también en el celular (la cabecera de sección usa 25 px): lo pisé en mi hoja para
+  #ecInter/#ecOtras; convendría en css/fifa.css para todas las capas.
+- css/mc12-diseno.css oculta todo `header` con body[data-page=league|market] (!important): pisa cabeceras de hojas como #ecRival
+  (lo resolví en mi hoja). Lo mismo puede pasarle a otras ventanas abiertas desde esas páginas.
+
+## Pendientes — FASE 3
+- Entradas nuevas para tests/noche/resto.mjs (en el informe): otras-ligas, otras-ligas-copa, selecciones-competicion, mundo-clubes.

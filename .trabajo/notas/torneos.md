@@ -58,3 +58,30 @@
 - Arnés `--solo=resto-torneo-asistente,torneos --tam=h,v`: NOCHE · OK (antes fallaban pestanasArriba [h] / barraDeAbajo [v] en el asistente).
 - rediseno.mjs: OK. Arreglos que pidió: (1) el título del asistente va «CREAR TORNEO» en mayúsculas en el texto (A lo busca en textContent); (2) .nav2 es sticky al pie de la capa → `scroll-padding-bottom:76px` en #mcTor para que Playwright no clickee debajo de la barra; (3) paso 3: la tarjeta de desempates (order 1) antes que la del sistema (order 2): el arrastre de .ag (rediseno:145) usa coordenadas sin desplazar y tiene que quedar a la vista después de tocar .op .inf.
 - .zatr («Volver») visible también en horizontal (la ficha tests/noche/torneos.mjs:41 lo toca en h).
+- [x] Tamaños chicos (390x664, 375x550, 844x390 acostado) y claro (h y v, asistente y zona) mirados: nada tapado por las barras, sin desborde horizontal, claro legible. Menú ⋮ de la zona (.zmn) en h y v, asistente ONLINE (pestaña ONLINE encendida, título «CREAR TORNEO ONLINE») mirados.
+- Pruebas finales: noche --solo=torneos --tam=h,v --sin-resto OK · noche --solo=resto-torneo-asistente OK · rediseno OK · zona-torneo OK (263 vivos/287, 0 muertos, 0 desbordes) · integracion OK · etapa6 OK · escritorio OK · logo 9 fallas (mías: solo logo.mjs:156 «celular oscuro · torneo»; las 4 de «torneos» son de la lista, logo.mjs:139, ya anotadas; inicio/carrera ajenas).
+- Tamaños después: torneos.js 58218 (-3593) · torneo-zona.js 74054 (-1357) · css/torneos.css 233 · css/torneo-zona.css 108 · css/en/torneos.css 62035 (perezosa).
+
+## Contenedores viejos que ya no se dibujan
+.hdr (atrás + logo .lg) y .tbg del asistente · .pcopa del paso 4 · .zlg (logo) de la barra de la zona · íconos de .ztabs · .portada (ya no existía en la lista).
+
+## Bloques que quedaron afuera
+Ninguno. Todos los datos que se muestran son reales (nombre, temporada, cantidad de equipos, grupos/segunda cifra, formato fmtLbl, campeón).
+
+## Pedidos a la base
+- FX.volver / Volver de la ayuda no cierra #mcTor: lo resolví con un listener propio en torneos.js (clic en pestañas/logo del inicio → cerrar; #fxHelp .vo → _atras). Sería mejor un gancho común para capas fijas.
+- Un FX.cab con lugar para KPI (la zona arma .zres.en-rt a mano dentro de .zhead.en-sh).
+
+## Decisiones
+- #mcTor.en-tor fijo entre las barras del inicio (como .en-capa), z 37; con .tmenu/.zmn/.zcarga sube a 9000.
+- .zatr («Volver») visible en h y v (ficha tests/noche/torneos.mjs:41 lo toca en h); .zbar arriba a la derecha sobre la cabecera en h, fila propia en v.
+- .nav2 sticky al pie + scroll-padding-bottom 76px; paso 3: desempates antes que sistema (order) para el arrastre de rediseno:145.
+- zcamp usa FX.foto('victoria'); tabla en v muestra #, Equipo, PJ, DG, PTS (columnas 4–8 ocultas).
+
+## Pendientes
+- Actualizar logo.mjs:156 (busca logo en #mcTor .zbar) y logo.mjs:103 (.zlg/#mcTor .lg en la lista de corona: inofensivo).
+
+## PODA
+- css/fifa.css:542-547 y :555 (#mcTor .portada…): la lista ya no dibuja .portada.
+- css/marca.css:15 (#mcTor .lg .mc-cr, #mcTor .zlg .mc-cr): ya no hay .lg ni .zlg en #mcTor.
+- tests/zona-torneo.mjs:164/186 nombran `a.zlg` (inofensivo, ya no existe).

@@ -1,6 +1,6 @@
 /* ===== MODO CARRERA · INICIO · lo que queda de 12.21 =====
    El dibujo del inicio (#miH) está en css/fifa.css (sección «INICIO», «Estadio de noche»). Acá quedan: #miH a la vista
-   dentro de #home, el panel de competiciones internacionales (#miPanel) y el panel online (#mcOn). */
+   dentro de #home y el panel de competiciones internacionales (#miPanel). El panel online (#mcOn) va en css/en/online.css. */
 body.m12-on #home>#miH,#home>#miH{display:block!important}
 body.m12-on #home{max-width:none}
 @media (max-width:759px){
@@ -15,18 +15,4 @@ body.m12-on #home{max-width:none}
 #miPanel summary{padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px;list-style:none}#miPanel summary b{font-size:17px}#miPanel summary small{opacity:.75}
 #miPanel .eq{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}#miPanel .eq span{display:inline-flex;align-items:center;gap:5px;background:#14243f;border-radius:7px;padding:4px 7px;font-size:13px}
 #miPanel .btg{width:100%;margin-top:10px;height:48px;border-radius:10px;border:0;font:italic 900 18px inherit;font-family:inherit;color:#140e02;background:linear-gradient(180deg,#ffe58f,#f3c84b 45%,#d99d1e)}
-/* --- panel de Cuenta / Online con el estilo dorado del rediseño --- */
-body #mcOn{background:radial-gradient(120% 50% at 70% 0,#132a52 0,#0a1527 45%,#07101f 100%);font-family:'Barlow Semi Condensed',system-ui,sans-serif;font-size:15px}
-body #mcOn h1{font:italic 900 28px/1 'Barlow Semi Condensed',sans-serif;letter-spacing:-.3px}
-body #mcOn h1 .oro,body #mcOn .oro{background:linear-gradient(180deg,#ffe58f,#f3c84b 45%,#d99d1e);-webkit-background-clip:text;background-clip:text;color:transparent}
-body #mcOn h2{font:italic 800 18px 'Barlow Semi Condensed',sans-serif;letter-spacing:.02em}
-body #mcOn .card{background:linear-gradient(180deg,#0f1d35,#0b1629);border:1px solid #23395f;border-radius:12px}
-body #mcOn .btn{background:linear-gradient(180deg,#ffe58f,#f3c84b 45%,#d99d1e);color:#160f02;font:italic 900 16px 'Barlow Semi Condensed',sans-serif;letter-spacing:.02em;box-shadow:0 3px 12px rgba(243,200,75,.3)}
-body #mcOn .btn2{background:rgba(6,11,22,.8);color:#fff;border:1.5px solid #f3c84b;font:700 15px 'Barlow Semi Condensed',sans-serif}
-body #mcOn .tabs button{background:#0f1c33;border-color:#2a4068;color:#dfe7f7;font:700 15px 'Barlow Semi Condensed',sans-serif}
-body #mcOn .tabs button.on{background:linear-gradient(180deg,#ffe58f,#f3c84b 45%,#d99d1e);border-color:#fff0b0;color:#160f02}
-body #mcOn .x{background:#14223a;border:1px solid #2a4068}
-body #mcOn input,body #mcOn select{background:#0c182c;border-color:#2b4573;font-family:'Barlow Semi Condensed',sans-serif;font-size:16px}
-body #mcOn .cod{color:#f3c84b}
-
 /* reglas viejas genéricas (.hero, .page h1) que no van en la portada nueva */

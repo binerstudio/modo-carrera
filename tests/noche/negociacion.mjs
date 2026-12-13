@@ -33,7 +33,10 @@ export default {
     if (ctx.memo.nego && !N.nombre.toLowerCase().includes(String(ctx.memo.nego.nombre).split(' ').pop().toLowerCase())) f.push(`negociacion: no muestra al jugador (${ctx.memo.nego.nombre} / ${N.nombre})`);
     if (!/^\d{2}$/.test(N.media) || !N.foto) f.push(`negociacion: la ficha no tiene media en rombo o foto (${N.media}, ${N.foto})`);
     if (N.st3.join('|') !== 'VALOR|SALARIO ACTUAL|CONTRATO' || N.st3b !== 3) f.push(`negociacion: los tres datos son ${N.st3.join(', ')}`);
-    if (N.informe === ctx.vertical) f.push(`negociacion: el informe ${ctx.vertical ? 'se ve en vertical' : 'no se ve en horizontal'}`);
+    /* el informe del ojeador: en horizontal, dentro de la ficha; en el celular parado, en el panel de abajo de la oferta (.en-ngx) */
+    const inf = await page.evaluate(() => { const R = document.getElementById('enNg'), ve = e => !!e && e.checkVisibility({ checkVisibilityCSS: true }), fi = R.querySelector('.en-fi .en-blk'), nx = R.querySelector('.en-ngx .en-blk'), of = R.querySelector('.en-of');
+      return { fi: ve(fi), nx: ve(nx), debajo: !!nx && !!of && nx.getBoundingClientRect().top >= of.getBoundingClientRect().bottom - 1, alto: document.documentElement.scrollHeight - innerHeight } });
+    if (ctx.vertical ? !(inf.nx && inf.debajo && !inf.fi) : !(inf.fi && !inf.nx)) f.push(`negociacion: el informe del ojeador no está donde va (${JSON.stringify(inf)})`);
     if (N.campos.join('|') !== 'Tipo de operación|Monto|Contrato|Salario anual') f.push(`negociacion: los campos de la oferta son ${N.campos.join(', ')}`);
     if (N.prob.length !== 2 || !N.prob.every(t => /\d+ %$/.test(t))) f.push(`negociacion: la probabilidad no es club y jugador (${N.prob.join(' / ')})`);
     if (!/Pagás/.test(N.sum) || !/Te queda/.test(N.sum)) f.push('negociacion: el resumen no dice lo que se paga y lo que queda');
@@ -54,6 +57,25 @@ export default {
     await page.click('#enNg .en-acts2 .en-btn:not(.en-y)'); await page.waitForTimeout(200);
     if (await page.evaluate(() => (document.querySelector('.page.active') || {}).id) !== 'market') f.push('negociacion: Cancelar no vuelve al mercado');
     await page.evaluate(id => { MC12.nego(id) }, ctx.memo.nego && ctx.memo.nego.id); await page.waitForTimeout(250);
+    /* las otras vistas de Negociaciones se abren desde #enSub (Renovaciones, Cedidos) y «Negociaciones» vuelve a #enNg */
+    const vis = s => page.evaluate(s => { const e = document.querySelector(s); return !!e && !e.hidden && e.checkVisibility({ checkVisibilityCSS: true }) }, s);
+    for (const [t, fila] of [['Renovaciones', '.en-l-renov'], ['Cedidos', '.en-hd']]) {
+      const b = page.locator('#enSub button', { hasText: t }).first();
+      if (!await b.count()) { f.push(`negociacion: #enSub no tiene ${t}`); continue }
+      await b.scrollIntoViewIfNeeded(); await b.click(); await page.waitForTimeout(300);
+      if (!await vis('#enNo') || await vis('#enNg') || !await vis('#enNo ' + fila)) f.push(`negociacion: ${t} (#enSub) no muestra su lista en #enNo`);
+    }
+    { const b = page.locator('#enSub button', { hasText: 'Negociaciones' }).first(); await b.scrollIntoViewIfNeeded(); await b.click(); await page.waitForTimeout(350);
+      if (!await vis('#enNg') || await vis('#enNo')) f.push('negociacion: «Negociaciones» (#enSub) no vuelve a la negociación') }
+    /* la lista de objetivos / sugeridos de la 12.x (#m12N .oi2): existe y un clic cambia de jugador */
+    const ob = await page.evaluate(() => document.querySelectorAll('#m12N .ob2 .oi2').length);
+    if (ob) {
+      const s = ctx.vertical ? '#enNg .en-ngx .en-oi' : '#enNg .en-fi .en-oi', n = await page.locator(s).count();
+      if (n !== ob) f.push(`negociacion: la lista de objetivos tiene ${n} filas y la 12.x ${ob}`);
+      const otra = page.locator(s + ':not(.en-on)').first(), antes = (await leer()).nombre;
+      if (await otra.count()) { await otra.scrollIntoViewIfNeeded(); await otra.click(); await page.waitForTimeout(350); const d = await leer(); if (!d.ve || d.nombre === antes) f.push('negociacion: un clic en otro objetivo no cambia de jugador') }
+      await page.evaluate(id => { MC12.nego(id); scrollTo(0, 0) }, ctx.memo.nego && ctx.memo.nego.id); await page.waitForTimeout(250);
+    }
     return f;
   }
 };
