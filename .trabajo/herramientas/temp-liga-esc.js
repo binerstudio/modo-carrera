@@ -1,2 +1,0 @@
-await crear('Escocia', CLUBS['Escocia'][0]); let n=0; while (career.league && career.league.stage!=='G' && n<45) { await jugar(1); n++ } limpiar(); go('league'); MC12.lg('table'); await esperar(500);
-const r=document.getElementById('enTp'); return {n, stage: career.league.stage, filas: r.querySelectorAll('tbody tr').length, cortes: r.querySelectorAll('tr.en-gcut').length, tit: r.querySelector('.en-tph').textContent};

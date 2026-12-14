@@ -1,4 +1,0 @@
-await crear(); await jugar(3); go('market'); MC12.k2Tab('buy'); limpiar(); await esperar(500);
-const R = e => { if (!e) return null; const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)] };
-const q = s => document.querySelector(s), cs = (s, ps) => { const e = q(s); if (!e) return null; const c = getComputedStyle(e); return ps.map(p => p + ':' + c[p]).join(' | ') };
-return { sel: R(q('#enMk .en-fpos')), selcs: cs('#enMk .en-fpos', ['height','font','color','padding','border','display','lineHeight','boxSizing','minHeight','maxHeight']), span: cs('#enMk .en-fpos span',['font','color']), bus: R(q('#enMk .en-bus')), fb: R(q('#enMk .en-fb')), sh: R(q('#enMk .en-sh')), mk: R(q('#enMk .en-mk')), lr: R(q('#enMk .en-lr')), lh: R(q('#enMk .en-lh')) };

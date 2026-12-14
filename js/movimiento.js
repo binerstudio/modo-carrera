@@ -512,6 +512,7 @@ function instalar() {
     .observe(D.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'aria-selected'] });
   new MutationObserver(() => { gen++; sinc(); pedir() }).observe(H, { attributes: true, attributeFilter: ['class'] });
   addEventListener('resize', () => { gen++; pedir() });
+  if (D.fonts && D.fonts.addEventListener) D.fonts.addEventListener('loadingdone', () => { gen++; pedir() });   // la letra llega después (font-display:swap) y las pestañas cambian de ancho: el marcador se vuelve a medir, sin deslizar
   D.addEventListener('change', () => setTimeout(sinc, 0), true);
   D.addEventListener('pointerdown', avisos);
   new MutationObserver(capas).observe(D.body, { childList: true });

@@ -97,9 +97,16 @@ const out = { url: URL0, tamanos: {}, pantallas: {}, resto: {}, comparaciones: [
 const AVISOS = '.ctoast,.mcLogroToast,.x-toast,#ndAviso,#ecAviso,.ndAviso,.mdFlash,.toast,#fdAviso,.ztoast';
 const limpiarAvisos = page => page.evaluate(sel => document.querySelectorAll(sel).forEach(x => x.remove()), AVISOS);
 /* espera a que no haya pedidos en curso (fotos y CSS que se cargan al entrar a un área), a las fuentes y a dos cuadros */
-async function quieto(page, st, max = 3000) {
+async function quieto(page, st, max = 8000) {
   const t0 = Date.now(); let calma = 0;
   while (Date.now() - t0 < max) { if (st.pend <= 0) { if (++calma >= 3) break } else calma = 0; await page.waitForTimeout(40) }
+  /* los dibujos (js/fifa/<área>.js) y las hojas (css/en/<área>.css) se piden al entrar a un área: mientras llegan la pantalla está
+     oculta (html.en-js-falta) o sin vestir. Con la máquina cargada tardan más que la espera general: se los espera aparte, hasta 15 s */
+  await page.waitForFunction(() => {
+    if (document.documentElement.classList.contains('en-js-falta')) return false;
+    const hechos = new Set(performance.getEntriesByType('resource').map(e => e.name));
+    return [...document.querySelectorAll('script[id^="mc-fifa-"]')].every(x => !x.src || hechos.has(x.src)) && [...document.querySelectorAll('link[rel=stylesheet][id^="en-css-"]')].every(l => l.sheet);
+  }, null, { timeout: 15000 }).catch(() => { });
   await page.evaluate(() => Promise.race([Promise.all([document.fonts.ready, ...[...document.images].filter(i => !i.complete && i.getBoundingClientRect().width).map(i => new Promise(r => { i.addEventListener('load', r); i.addEventListener('error', r) }))]), new Promise(r => setTimeout(r, 1500))]).then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))));
   /* las fotos de fondo (assets/ui) terminan de bajar antes de estar decodificadas: con la máquina cargada la captura salía con el
      panel todavía vacío. Se espera a que cada una que esté a la vista se pueda pintar */

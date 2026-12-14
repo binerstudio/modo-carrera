@@ -1,5 +1,0 @@
-await crear(); await jugar(3); limpiar(); go('league'); MC12.lg('table'); await esperar(400);
-const L = career.league, li = MC12.leagueInfo();
-const clic = [...document.querySelectorAll('#league [onclick], #league button, #league a, #league [role=button]')].filter(e=>e.offsetParent||getComputedStyle(e).display!=='none').map(e => (e.id?'#'+e.id:'')+e.tagName+'.'+e.className+' :: '+(e.getAttribute('onclick')||'').slice(0,80)+' :: '+e.textContent.trim().slice(0,30));
-const lis = []; document.querySelectorAll('#league tr').forEach(()=>{});
-return { fmt: L.fmt, kinds: [...new Set(L.kinds)], stage: L.stage, n: L.teams.length, rounds: L.rounds.length, total: L.total, round: career.round, lg: LEAGUES[career.country] && {nombre: LEAGUES[career.country].nombre, formato: LEAGUES[career.country].formato}, zonas: mcZonasLiga(career, li.t), form: li.t.slice(0,3).map(r=>r.form), clic, cur: MC12.current(), m12L: document.getElementById('m12L').innerHTML.length, userComps: MC12.userComps().map(c=>c.id+':'+c.name) };

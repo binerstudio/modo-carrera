@@ -1,4 +1,0 @@
-const P = window.__p || '';
-const r = s => { const e = document.querySelector(s); if (!e) return null; const b = e.getBoundingClientRect(), c = getComputedStyle(e); return [Math.round(b.x), Math.round(b.y), Math.round(b.width), Math.round(b.height), c.fontSize + '/' + c.fontWeight].join(' ') };
-const S = ['main', '.sh', '.sh .tt', '.sh .ts', '.frow', '.frow .fld', '.frow .fld:nth-child(2)', '.frow .fld:nth-child(3)', '.lrow', '.chips span', '.chips span:nth-child(2)', '.chips img', '.ord', '.nc2', '.cks', '.ck', '.ck:nth-child(2)', '.ck:nth-child(7)', '.ck img', '.ck b', '.ck small', '.clb', '.clb>img', '.clb h2', '.clb>small', '.clb .kv', '.clb .kv div', '.clb .btn', '.selb', '.selb img', '.selb b', '.selb small', '.selb .btn', 'footer.help'];
-return Object.fromEntries(S.map(s => [s, r(s)]));

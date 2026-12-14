@@ -47,10 +47,11 @@ const ok = (c, m) => { if (!c) fallas.push(m); return !!c };
 }
 
 const browser = await chromium.launch();
-async function pagina(vp, mov, tactil) {
+async function pagina(vp, mov, tactil, prep) {
   const ctx = await browser.newContext({ viewport: vp, hasTouch: !!tactil });
   const page = await ctx.newPage();
   await ctx.route(u => !u.href.startsWith(new globalThis.URL(URL).origin), r => r.abort());
+  if (prep) await prep(ctx, page);
   page.on('pageerror', e => errores.push('pageerror: ' + e.message));
   page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|ERR_FAILED/.test(m.text())) errores.push('console: ' + m.text()) });
   page.on('dialog', d => d.accept());
@@ -363,12 +364,29 @@ const cerrarSorteo = async page => { for (let i = 0; i < 6; i++) { await page.ev
   await page.context().close();
 }
 
+/* ---------------- 6) la letra llega tarde (primera visita con la red lenta): las pestañas cambian de ancho y el marcador se vuelve a medir ---------------- */
+{
+  let tarde = false;
+  const page = await pagina({ width: 1280, height: 720 }, 0, false, (ctx, page) => ctx.route(/\/assets\/fuentes\//, async r => {
+    const t = Date.now();   // la letra no llega hasta que el marcador del inicio ya está puesto (medido con la letra de reserva)
+    while (Date.now() - t < 20000) { if (await page.evaluate(() => !!document.querySelector('#miH .fx-tabs>.en-ind')).catch(() => false)) { tarde = true; break } await new Promise(s => setTimeout(s, 50)) }
+    await new Promise(s => setTimeout(s, 300)); await r.continue().catch(() => { });
+  }));
+  await page.waitForFunction(() => document.fonts.status === 'loaded' && [...document.fonts].some(f => f.status === 'loaded'), null, { timeout: 20000 }).catch(() => { });
+  await page.waitForTimeout(250);
+  res.letraTarde = await page.evaluate(() => Object.assign(window.__marc('#miH .fx-tabs'), { letras: [...document.fonts].filter(f => f.status === 'loaded').length }));
+  res.letraTarde.tarde = tarde;
+  ok(tarde && res.letraTarde.letras > 0, 'no se pudo armar el caso de la letra que llega después del marcador: ' + JSON.stringify(res.letraTarde));
+  ok(res.letraTarde.hay && res.letraTarde.dif < 1.5, 'la letra llegó después y el marcador del inicio quedó corrido de su pestaña: ' + JSON.stringify(res.letraTarde));
+  await page.context().close();
+}
+
 await browser.close();
 res.errores = errores; res.fallas = fallas; res.segundos = +((Date.now() - t0) / 1000).toFixed(1);
 ok(!errores.length, 'errores de JS: ' + errores.slice(0, 5).join(' · '));
 ok(res.segundos < 150, `la prueba tardó ${res.segundos} s (máximo 150: en una máquina sin carga tarda unos 45)`);
 mkdirSync('tests/out', { recursive: true }); writeFileSync('tests/out/movimiento.json', JSON.stringify(res, null, 1));
-console.log(JSON.stringify({ apagado: res.apagado, prendido: res.prendido, marcadorCentral: res.marcadorCentral, pestañas: res.pestañas, pestañasConVistaViejaEncima: res.pestañasConVistaViejaEncima, aMitad: res.aMitad, subPestaña: res.subPestaña, ventana: res.ventana, cambio: res.cambio, hoja: res.hoja, acostado: res.acostado, pasos: res.pasos.length, segundos: res.segundos }, null, 1));
+console.log(JSON.stringify({ apagado: res.apagado, prendido: res.prendido, marcadorCentral: res.marcadorCentral, letraTarde: res.letraTarde, pestañas: res.pestañas, pestañasConVistaViejaEncima: res.pestañasConVistaViejaEncima, aMitad: res.aMitad, subPestaña: res.subPestaña, ventana: res.ventana, cambio: res.cambio, hoja: res.hoja, acostado: res.acostado, pasos: res.pasos.length, segundos: res.segundos }, null, 1));
 [...new Set(fallas)].forEach(f => console.log('✗ ' + f));
 console.log(fallas.length ? '✗ movimiento con problemas' : `✓ movimiento OK (${res.pasos.length} pasos, ${res.segundos} s)`);
 process.exit(fallas.length ? 1 : 0);

@@ -1,6 +1,0 @@
-NOCHE · 5 pantallas · tamaños h, v, 664, 550, acostado · 10 comparaciones · 31.3 s
-NOCHE · 5 FALLAS (1 distintas) en 1 pantallas:
-jugar
-  [h v 664 550 acostado] mosaicosConFoto: mosaicos sin foto de assets/ui/: Modo Carrera, Torneo
-capturas y comparaciones en tests/out/noche/ · detalle en tests/out/noche.json
-exit 1
