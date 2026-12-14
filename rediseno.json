@@ -1,0 +1,512 @@
+{
+ "A": {
+  "modos": {
+   "carrera": {
+    "portada": true,
+    "b1": true,
+    "b2": true
+   },
+   "torneos": {
+    "portada": true,
+    "b1": true,
+    "b2": true
+   },
+   "online": {
+    "portada": true,
+    "b1": true,
+    "b2": true
+   },
+   "federacion": {
+    "portada": true,
+    "b1": true,
+    "b2": true
+   }
+  },
+  "ligas": {
+   "n": 9,
+   "Argentina": {
+    "p": "newcareer",
+    "c": "Argentina",
+    "clubes": 30
+   },
+   "Inglaterra": {
+    "p": "newcareer",
+    "c": "Inglaterra",
+    "clubes": 20
+   },
+   "España": {
+    "p": "newcareer",
+    "c": "España",
+    "clubes": 20
+   },
+   "Italia": {
+    "p": "newcareer",
+    "c": "Italia",
+    "clubes": 20
+   },
+   "Alemania": {
+    "p": "newcareer",
+    "c": "Alemania",
+    "clubes": 18
+   },
+   "Francia": {
+    "p": "newcareer",
+    "c": "Francia",
+    "clubes": 18
+   },
+   "Portugal": {
+    "p": "newcareer",
+    "c": "Portugal",
+    "clubes": 18
+   },
+   "Países Bajos": {
+    "p": "newcareer",
+    "c": "Países Bajos",
+    "clubes": 18
+   },
+   "Brasil": {
+    "p": "newcareer",
+    "c": "Brasil",
+    "clubes": 20
+   }
+  },
+  "nav": {
+   "dashboard": {
+    "aviso": true,
+    "pagina": "home"
+   },
+   "m12cal": {
+    "aviso": true,
+    "pagina": "home"
+   },
+   "squad": {
+    "aviso": true,
+    "pagina": "home"
+   },
+   "market": {
+    "aviso": true,
+    "pagina": "home"
+   },
+   "m12comp": {
+    "aviso": true,
+    "pagina": "home"
+   },
+   "dashboardConCarrera": "dashboard",
+   "squadConCarrera": "squad",
+   "marketConCarrera": "market",
+   "m12calConCarrera": "league",
+   "m12compConCarrera": "league"
+  },
+  "cuenta": {
+   "abierta": true,
+   "pantalla": "cv-login",
+   "titulo": "JUEGA ONLINE",
+   "tabs": [
+    "Iniciar Sesión",
+    "Crear Cuenta"
+   ],
+   "form": true,
+   "registro": true,
+   "olvido": true,
+   "cerro": true
+  },
+  "engranaje": "cv-ajustes",
+  "logo": "home",
+  "verTodas": {
+   "p": "newcareer",
+   "buscador": true
+  },
+  "titulos": {
+   "abierta": true,
+   "txt": "Mis títulosModo carrera, torneos personalizados y onlineCARRERA0TORNEOS0ONLINE0\n   Modo carreraTodavía no ganaste títulos en el modo carrera. Se suman al terminar cada temporada.\n   Torneos personalizadosNingún torneo ganado con tu equipo.\n   OnlineTodavía no ganaste títulos online."
+  },
+  "nuevos": {
+   "tab-inicio": true,
+   "tab-jugar": true,
+   "tab-online": true,
+   "tab-federacion": true,
+   "tab-personalizar": true,
+   "opciones": 6,
+   "gemas": true,
+   "noti": {
+    "aviso": true,
+    "pagina": "home"
+   },
+   "escudo": "newcareer",
+   "rapido": {
+    "aviso": true,
+    "pagina": "home"
+   },
+   "proximo": "saves"
+  },
+  "botones": 18,
+  "continuar": true
+ },
+ "B": {
+  "region": "conf:CONMEBOL",
+  "paso2": true,
+  "bloqueo": true,
+  "tabLigas": 30,
+  "tabPaíses": 153,
+  "tabBuscar": 3,
+  "tabMis equipos": 1,
+  "ligaSel": "Argentina",
+  "desempates": {
+   "antes": [
+    "dg",
+    "gf",
+    "dir",
+    "pp"
+   ],
+   "despues": [
+    "gf",
+    "dir",
+    "dg",
+    "pp"
+   ]
+  },
+  "interruptores": 7,
+  "tuEquipo": "Deportivo Cali",
+  "creado": true
+ },
+ "C": {
+  "liga": {
+   "id": "tmxnm4f5m1ju",
+   "tipo": "liga",
+   "equipos": 10,
+   "jugadas": 1,
+   "puntos": [
+    3,
+    2,
+    1
+   ],
+   "sede": "neutral",
+   "reglas": {
+    "calendario": "lista",
+    "sede": "neutral",
+    "fichajes": true,
+    "plantillas": true,
+    "mostrarGRL": true,
+    "arbitros": true
+   },
+   "planteles": 10,
+   "resultados": 5,
+   "ultimos": true,
+   "tabla": [
+    {
+     "n": "Manchester City",
+     "pts": 3,
+     "g": 1,
+     "e": 0,
+     "p": 0
+    },
+    {
+     "n": "Tottenham",
+     "pts": 3,
+     "g": 1,
+     "e": 0,
+     "p": 0
+    },
+    {
+     "n": "Real Madrid",
+     "pts": 3,
+     "g": 1,
+     "e": 0,
+     "p": 0
+    },
+    {
+     "n": "Celta",
+     "pts": 3,
+     "g": 1,
+     "e": 0,
+     "p": 0
+    },
+    {
+     "n": "Athletic Club",
+     "pts": 3,
+     "g": 1,
+     "e": 0,
+     "p": 0
+    },
+    {
+     "n": "FSV Mainz 05",
+     "pts": 1,
+     "g": 0,
+     "e": 0,
+     "p": 1
+    },
+    {
+     "n": "Aston Villa",
+     "pts": 1,
+     "g": 0,
+     "e": 0,
+     "p": 1
+    },
+    {
+     "n": "RB Leipzig",
+     "pts": 1,
+     "g": 0,
+     "e": 0,
+     "p": 1
+    },
+    {
+     "n": "Celtic",
+     "pts": 1,
+     "g": 0,
+     "e": 0,
+     "p": 1
+    },
+    {
+     "n": "Galatasaray",
+     "pts": 1,
+     "g": 0,
+     "e": 0,
+     "p": 1
+    }
+   ]
+  },
+  "grupos": {
+   "id": "tmxnm4g3v1kc",
+   "tipo": "grupos-ko",
+   "equipos": 16,
+   "jugadas": 1,
+   "puntos": [
+    2,
+    1,
+    0
+   ],
+   "sede": "local",
+   "reglas": {
+    "calendario": "lista",
+    "sede": "local",
+    "fichajes": true,
+    "plantillas": true,
+    "mostrarGRL": true,
+    "arbitros": true
+   },
+   "planteles": 16,
+   "resultados": 8,
+   "ultimos": true,
+   "tabla": [
+    {
+     "n": "Celtic",
+     "pts": 2,
+     "g": 1,
+     "e": 0,
+     "p": 0
+    },
+    {
+     "n": "Aston Villa",
+     "pts": 1,
+     "g": 0,
+     "e": 1,
+     "p": 0
+    },
+    {
+     "n": "Inter",
+     "pts": 1,
+     "g": 0,
+     "e": 1,
+     "p": 0
+    },
+    {
+     "n": "Borussia Dortmund",
+     "pts": 0,
+     "g": 0,
+     "e": 0,
+     "p": 1
+    }
+   ]
+  },
+  "ko": {
+   "id": "tmxnm4h6s2at",
+   "tipo": "ko",
+   "equipos": 12,
+   "jugadas": 1,
+   "puntos": [
+    3,
+    1,
+    0
+   ],
+   "sede": "local",
+   "reglas": {
+    "calendario": "lista",
+    "sede": "local",
+    "fichajes": true,
+    "plantillas": true,
+    "mostrarGRL": true,
+    "arbitros": true
+   },
+   "planteles": 12,
+   "resultados": 4,
+   "ultimos": true,
+   "tabla": []
+  },
+  "playoff": {
+   "id": "tmxnm4if83l4",
+   "tipo": "liga-playoff",
+   "equipos": 8,
+   "jugadas": 1,
+   "puntos": [
+    3,
+    1,
+    0
+   ],
+   "sede": "local",
+   "reglas": {
+    "calendario": "lista",
+    "sede": "local",
+    "fichajes": true,
+    "plantillas": true,
+    "mostrarGRL": true,
+    "arbitros": false
+   },
+   "planteles": 8,
+   "resultados": 4,
+   "ultimos": true,
+   "tabla": [
+    {
+     "n": "Liverpool",
+     "pts": 3,
+     "g": 1,
+     "e": 0,
+     "p": 0
+    },
+    {
+     "n": "RB Leipzig",
+     "pts": 3,
+     "g": 1,
+     "e": 0,
+     "p": 0
+    },
+    {
+     "n": "Arsenal",
+     "pts": 3,
+     "g": 1,
+     "e": 0,
+     "p": 0
+    },
+    {
+     "n": "Borussia Dortmund",
+     "pts": 1,
+     "g": 0,
+     "e": 1,
+     "p": 0
+    },
+    {
+     "n": "AZ",
+     "pts": 1,
+     "g": 0,
+     "e": 1,
+     "p": 0
+    },
+    {
+     "n": "Atlético de Madrid",
+     "pts": 0,
+     "g": 0,
+     "e": 0,
+     "p": 1
+    },
+    {
+     "n": "Palmeiras",
+     "pts": 0,
+     "g": 0,
+     "e": 0,
+     "p": 1
+    },
+    {
+     "n": "Fluminense",
+     "pts": 0,
+     "g": 0,
+     "e": 0,
+     "p": 1
+    }
+   ]
+  },
+  "rojas": [
+   8,
+   0,
+   "Manchester City",
+   "Liverpool"
+  ],
+  "botonContinuar": true,
+  "botonTabla": true,
+  "botonCalendario": true,
+  "botonEquipos": true,
+  "botonAjustes": true,
+  "renombrar": "Renombrado",
+  "duplicar": 6,
+  "borrar": 5,
+  "fichajes": {
+   "antes": [
+    86.0909090909091,
+    73.9090909090909
+   ],
+   "despues": [
+    85.72727272727273,
+    75,
+    1
+   ]
+  }
+ },
+ "escala": {
+  "390": {
+   "carrera": {
+    "mal": [],
+    "hero": 236,
+    "h1": 34,
+    "ligas": 9
+   },
+   "torneos": {
+    "mal": [],
+    "hero": 236,
+    "h1": 21,
+    "ligas": 9
+   },
+   "online": {
+    "mal": [],
+    "hero": 236,
+    "h1": 21,
+    "ligas": 9
+   },
+   "federacion": {
+    "mal": [],
+    "hero": 236,
+    "h1": 21,
+    "ligas": 9
+   },
+   "tapa": 4
+  },
+  "430": {
+   "carrera": {
+    "mal": [],
+    "hero": 236,
+    "h1": 34,
+    "ligas": 9
+   },
+   "torneos": {
+    "mal": [],
+    "hero": 236,
+    "h1": 21,
+    "ligas": 9
+   },
+   "online": {
+    "mal": [],
+    "hero": 236,
+    "h1": 21,
+    "ligas": 9
+   },
+   "federacion": {
+    "mal": [],
+    "hero": 236,
+    "h1": 21,
+    "ligas": 9
+   },
+   "tapa": 4
+  }
+ },
+ "desborde": 0,
+ "comparadas": 10,
+ "fallas": [],
+ "ok": true
+}

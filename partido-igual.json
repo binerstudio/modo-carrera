@@ -1,0 +1,273 @@
+{
+ "out": {
+  "carrera": {
+   "menu": [
+    "▶ Partido completo",
+    "⭐ Mejores jugadas",
+    "⏭ Simular partido"
+   ],
+   "reloj": [
+    0,
+    0,
+    27,
+    28,
+    48,
+    58,
+    58,
+    76,
+    80,
+    93,
+    94
+   ],
+   "pantalla": {
+    "pagina": "match",
+    "m12M": true,
+    "host": true,
+    "lienzo": {
+     "w": 373,
+     "h": 178
+    },
+    "camaras": [
+     "tv",
+     "cen",
+     "seg",
+     "tac"
+    ],
+    "pantallaCompleta": true,
+    "velocidades": [
+     "x1",
+     "x2",
+     "x4",
+     "x1",
+     "x2",
+     "x4"
+    ],
+    "pestanas": [
+     "ESTADÍSTICAS",
+     "FORMACIONES",
+     "TÁCTICAS",
+     "EVENTOS"
+    ],
+    "v3": true,
+    "puntitos": false,
+    "visorViejo": false
+   },
+   "cam_tv": true,
+   "cam_seg": true,
+   "cam_cen": true,
+   "cam_tac": true,
+   "fin": {
+    "min": 94,
+    "lbl": "90+4",
+    "fase": "done",
+    "fin": true,
+    "h": 0,
+    "a": 2
+   }
+  },
+  "torneo": {
+   "par": [
+    "Bournemouth",
+    "Inter Miami"
+   ],
+   "previaSinModos": true,
+   "estado": {
+    "club": "Bournemouth",
+    "rival": "Inter Miami",
+    "propio": "local",
+    "res": null,
+    "forzado": false
+   },
+   "titulo": "Copa de Prueba",
+   "menu": [
+    "▶ Partido completo",
+    "⭐ Mejores jugadas",
+    "⏭ Simular partido"
+   ],
+   "reloj": [
+    0,
+    0,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    41,
+    42,
+    45,
+    68,
+    89,
+    93,
+    94,
+    94
+   ],
+   "pantalla": {
+    "pagina": "match",
+    "m12M": true,
+    "host": true,
+    "lienzo": {
+     "w": 373,
+     "h": 178
+    },
+    "camaras": [
+     "tv",
+     "cen",
+     "seg",
+     "tac"
+    ],
+    "pantallaCompleta": true,
+    "velocidades": [
+     "x1",
+     "x2",
+     "x4",
+     "x1",
+     "x2",
+     "x4"
+    ],
+    "pestanas": [
+     "ESTADÍSTICAS",
+     "FORMACIONES",
+     "TÁCTICAS",
+     "EVENTOS"
+    ],
+    "v3": true,
+    "puntitos": false,
+    "visorViejo": false
+   },
+   "cam_tv": true,
+   "cam_seg": true,
+   "cam_cen": true,
+   "cam_tac": true,
+   "fin": {
+    "min": 94,
+    "lbl": "90+4",
+    "fase": "done",
+    "fin": true,
+    "h": 2,
+    "a": 1
+   },
+   "res": {
+    "gl": 2,
+    "gv": 1,
+    "minuto": 94,
+    "v3": [
+     2,
+     1
+    ]
+   },
+   "guardado": {
+    "m": "v3",
+    "gh": 2,
+    "ga": 1,
+    "vivo": 1
+   },
+   "vuelta": {
+    "torneo": true,
+    "resumen": true,
+    "career": null,
+    "match": null,
+    "barra": false
+   },
+   "clavesNuevas": [
+    "mc_torneos_v1"
+   ]
+  },
+  "online": {
+   "srv": {
+    "gl": 2,
+    "gv": 1
+   },
+   "estado": {
+    "club": "Betis",
+    "rival": "Sevilla",
+    "propio": "local",
+    "res": null,
+    "forzado": true
+   },
+   "menu": [
+    "▶ Partido completo",
+    "⭐ Mejores jugadas",
+    "⏭ Simular partido"
+   ],
+   "reloj": [
+    0,
+    0,
+    45,
+    53,
+    54,
+    58,
+    58,
+    64,
+    73,
+    73,
+    76,
+    93,
+    99,
+    99
+   ],
+   "pantalla": {
+    "pagina": "match",
+    "m12M": true,
+    "host": true,
+    "lienzo": {
+     "w": 373,
+     "h": 178
+    },
+    "camaras": [
+     "tv",
+     "cen",
+     "seg",
+     "tac"
+    ],
+    "pantallaCompleta": true,
+    "velocidades": [
+     "x1",
+     "x2",
+     "x4",
+     "x1",
+     "x2",
+     "x4"
+    ],
+    "pestanas": [
+     "ESTADÍSTICAS",
+     "FORMACIONES",
+     "TÁCTICAS",
+     "EVENTOS"
+    ],
+    "v3": true,
+    "puntitos": false,
+    "visorViejo": false
+   },
+   "cam_tv": true,
+   "cam_seg": true,
+   "cam_cen": true,
+   "cam_tac": true,
+   "fin": {
+    "min": 99,
+    "lbl": "90+9",
+    "fase": "done",
+    "fin": true,
+    "h": 2,
+    "a": 1
+   },
+   "vivo": {
+    "gl": 2,
+    "gv": 1
+   },
+   "vuelta": {
+    "verificado": true,
+    "hoja": "partido",
+    "career": null
+   }
+  }
+ },
+ "fallas": [],
+ "errores": []
+}

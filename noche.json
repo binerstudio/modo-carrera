@@ -1,0 +1,9219 @@
+{
+ "url": "http://localhost:8080/index.html",
+ "tamanos": {
+  "550": {
+   "ancho": 375,
+   "alto": 550,
+   "pantallas": 19,
+   "carrera": {
+    "club": "River Plate",
+    "fecha": 4,
+    "partidos": 4
+   },
+   "ms": 118395,
+   "memo": {
+    "torneos": {
+     "liga": "tmxnnjkrb46r",
+     "copa": "tmxnnjkvl4c4",
+     "total": 2
+    },
+    "federacion": {
+     "pais": "Argentina",
+     "temporada": 2026
+    },
+    "nego": {
+     "id": "erling-haaland",
+     "nombre": "Erling Haaland",
+     "club": "Manchester City"
+    },
+    "previa": {
+     "previa": true,
+     "fase": "pre",
+     "local": "River Plate",
+     "rival": "Vélez Sarsfield"
+    },
+    "final": {
+     "resultado": "victoria",
+     "h": 2,
+     "a": 0,
+     "visitante": false,
+     "rival": "Vélez Sarsfield",
+     "partidos": 1,
+     "intentos": [
+      "2-0 contra Vélez Sarsfield"
+     ]
+    }
+   }
+  },
+  "664": {
+   "ancho": 390,
+   "alto": 664,
+   "pantallas": 19,
+   "carrera": {
+    "club": "River Plate",
+    "fecha": 4,
+    "partidos": 4
+   },
+   "ms": 112428,
+   "memo": {
+    "torneos": {
+     "liga": "tmxnnh74z46r",
+     "copa": "tmxnnh77b4c4",
+     "total": 2
+    },
+    "federacion": {
+     "pais": "Argentina",
+     "temporada": 2026
+    },
+    "nego": {
+     "id": "erling-haaland",
+     "nombre": "Erling Haaland",
+     "club": "Manchester City"
+    },
+    "previa": {
+     "previa": true,
+     "fase": "pre",
+     "local": "River Plate",
+     "rival": "Atlético Tucumán"
+    },
+    "final": {
+     "resultado": "victoria",
+     "h": 3,
+     "a": 1,
+     "visitante": false,
+     "rival": "Atlético Tucumán",
+     "partidos": 1,
+     "intentos": [
+      "3-1 contra Atlético Tucumán"
+     ]
+    }
+   }
+  },
+  "v": {
+   "ancho": 390,
+   "alto": 844,
+   "pantallas": 104,
+   "carrera": {
+    "club": "River Plate",
+    "fecha": 4,
+    "partidos": 4
+   },
+   "ms": 299646,
+   "memo": {
+    "torneos": {
+     "liga": "tmxnnh6l946r",
+     "copa": "tmxnnh6ns4c4",
+     "total": 2
+    },
+    "federacion": {
+     "pais": "Argentina",
+     "temporada": 2026
+    },
+    "nego": {
+     "id": "erling-haaland",
+     "nombre": "Erling Haaland",
+     "club": "Manchester City"
+    },
+    "previa": {
+     "previa": true,
+     "fase": "pre",
+     "local": "River Plate",
+     "rival": "Universidad Católica"
+    },
+    "final": {
+     "resultado": "victoria",
+     "h": 2,
+     "a": 1,
+     "visitante": false,
+     "rival": "Universidad Católica",
+     "partidos": 1,
+     "intentos": [
+      "2-1 contra Universidad Católica"
+     ]
+    }
+   }
+  },
+  "h": {
+   "ancho": 1280,
+   "alto": 720,
+   "pantallas": 104,
+   "carrera": {
+    "club": "River Plate",
+    "fecha": 4,
+    "partidos": 4
+   },
+   "ms": 285994,
+   "memo": {
+    "torneos": {
+     "liga": "tmxnnh6bp46r",
+     "copa": "tmxnnh6f44c4",
+     "total": 2
+    },
+    "federacion": {
+     "pais": "Argentina",
+     "temporada": 2026
+    },
+    "nego": {
+     "id": "erling-haaland",
+     "nombre": "Erling Haaland",
+     "club": "Manchester City"
+    },
+    "previa": {
+     "previa": true,
+     "fase": "pre",
+     "local": "River Plate",
+     "rival": "Olimpia"
+    },
+    "final": {
+     "resultado": "victoria",
+     "h": 4,
+     "a": 1,
+     "visitante": false,
+     "rival": "Olimpia",
+     "partidos": 1,
+     "intentos": [
+      "4-1 contra Olimpia"
+     ]
+    }
+   }
+  },
+  "acostado": {
+   "ancho": 844,
+   "alto": 390,
+   "pantallas": 19,
+   "carrera": {
+    "club": "River Plate",
+    "fecha": 4,
+    "partidos": 4
+   },
+   "ms": 100103,
+   "memo": {
+    "torneos": {
+     "liga": "tmxnnm3r446r",
+     "copa": "tmxnnm3ub4c4",
+     "total": 2
+    },
+    "federacion": {
+     "pais": "Argentina",
+     "temporada": 2026
+    },
+    "nego": {
+     "id": "erling-haaland",
+     "nombre": "Erling Haaland",
+     "club": "Manchester City"
+    },
+    "previa": {
+     "previa": true,
+     "fase": "pre",
+     "local": "River Plate",
+     "rival": "Unión"
+    },
+    "final": {
+     "resultado": "victoria",
+     "h": 3,
+     "a": 0,
+     "visitante": false,
+     "rival": "Unión",
+     "partidos": 1,
+     "intentos": [
+      "3-0 contra Unión"
+     ]
+    }
+   }
+  }
+ },
+ "pantallas": {
+  "nuevacarrera": {
+   "550": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "newcareer",
+     "altoPagina": 1953,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#enNC .en-sh": [
+       74,
+       74
+      ],
+      "#enNC .en-frow": [
+       84,
+       84
+      ],
+      "#enNC .en-lrow": [
+       50,
+       50
+      ],
+      "#enNC .en-cks": [
+       1417,
+       1417
+      ],
+      "#enNC .en-ck": [
+       134.5,
+       134.5
+      ]
+     }
+    },
+    "ms": 2644
+   },
+   "664": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "newcareer",
+     "altoPagina": 1953,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#enNC .en-sh": [
+       74,
+       74
+      ],
+      "#enNC .en-frow": [
+       84,
+       84
+      ],
+      "#enNC .en-lrow": [
+       50,
+       50
+      ],
+      "#enNC .en-cks": [
+       1417,
+       1417
+      ],
+      "#enNC .en-ck": [
+       134.5,
+       134.5
+      ]
+     }
+    },
+    "ms": 3388
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "newcareer",
+     "altoPagina": 1953,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2841
+   },
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "newcareer",
+     "altoPagina": 1005,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2829
+   },
+   "acostado": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "newcareer",
+     "altoPagina": 553,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim en-acostado"
+    },
+    "ms": 2340
+   }
+  },
+  "cuenta": {
+   "550": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 829,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE*",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#mcCta .en-cuh": [
+       176,
+       176
+      ],
+      "#mcCta .en-fm2": [
+       344,
+       344
+      ],
+      "#mcCta .ctabs2": [
+       35,
+       35
+      ],
+      "#mcCta #cEm": [
+       44,
+       44
+      ],
+      "#mcCta #cPw": [
+       44,
+       44
+      ],
+      "#mcCta .crec": [
+       16,
+       16
+      ],
+      "#mcCta .cbtn": [
+       46,
+       46
+      ],
+      "#mcCta .en-soc": [
+       42,
+       42
+      ]
+     }
+    },
+    "ms": 1570
+   },
+   "664": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE*",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#mcCta .en-cuh": [
+       176,
+       176
+      ],
+      "#mcCta .en-fm2": [
+       344,
+       344
+      ],
+      "#mcCta .ctabs2": [
+       35,
+       35
+      ],
+      "#mcCta #cEm": [
+       44,
+       44
+      ],
+      "#mcCta #cPw": [
+       44,
+       44
+      ],
+      "#mcCta .crec": [
+       16,
+       16
+      ],
+      "#mcCta .cbtn": [
+       46,
+       46
+      ],
+      "#mcCta .en-soc": [
+       42,
+       42
+      ]
+     }
+    },
+    "ms": 2057
+   },
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE*",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1161
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE*",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1506
+   },
+   "acostado": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 390,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE*",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim en-acostado"
+    },
+    "ms": 1272
+   }
+  },
+  "torneos": {
+   "550": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 959,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR*",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#mcTor .en-s-torneos .en-sh": [
+       143.5,
+       143.5
+      ],
+      "#mcTor .en-s-torneos .en-lbl": [
+       13,
+       13
+      ],
+      "#mcTor .tcard": [
+       227,
+       227
+      ],
+      "#mcTor .tcard .en-tag": [
+       18,
+       18
+      ],
+      "#mcTor .tcard .en-crs": [
+       26,
+       26
+      ],
+      "#mcTor .tcard .en-mt": [
+       6,
+       6
+      ],
+      "#mcTor .tcard .cont": [
+       36,
+       36
+      ],
+      "#mcTor .en-tc.en-new": [
+       74,
+       74
+      ],
+      "#mcTor .en-fq": [
+       116,
+       116
+      ]
+     }
+    },
+    "ms": 1590
+   },
+   "664": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 959,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR*",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#mcTor .en-s-torneos .en-sh": [
+       143.5,
+       143.5
+      ],
+      "#mcTor .en-s-torneos .en-lbl": [
+       13,
+       13
+      ],
+      "#mcTor .tcard": [
+       227,
+       227
+      ],
+      "#mcTor .tcard .en-tag": [
+       18,
+       18
+      ],
+      "#mcTor .tcard .en-crs": [
+       26,
+       26
+      ],
+      "#mcTor .tcard .en-mt": [
+       6,
+       6
+      ],
+      "#mcTor .tcard .cont": [
+       36,
+       36
+      ],
+      "#mcTor .en-tc.en-new": [
+       74,
+       74
+      ],
+      "#mcTor .en-fq": [
+       116,
+       116
+      ]
+     }
+    },
+    "ms": 1459
+   },
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR*",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 3913
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 959,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR*",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 4164
+   },
+   "acostado": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 390,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR*",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim en-acostado"
+    },
+    "ms": 1190
+   }
+  },
+  "federacion": {
+   "550": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 829,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#mcFed nav.fdNav",
+      "items": [
+       "INICIO",
+       "SELECCIÓN",
+       "LIGAS*",
+       "PROYECTOS",
+       "HISTORIAL"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#mcFed .en-sh": [
+       152.5,
+       152.5
+      ],
+      "#mcFed .fdOps": [
+       353,
+       353
+      ],
+      "#mcFed .fdOps .fdCampo": [
+       53,
+       53
+      ],
+      "#mcFed .fdPyr .en-acts2": [
+       40,
+       40
+      ]
+     }
+    },
+    "ms": 4396
+   },
+   "664": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#mcFed nav.fdNav",
+      "items": [
+       "INICIO",
+       "SELECCIÓN",
+       "LIGAS*",
+       "PROYECTOS",
+       "HISTORIAL"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#mcFed .en-sh": [
+       152.5,
+       152.5
+      ],
+      "#mcFed .fdOps": [
+       353,
+       353
+      ],
+      "#mcFed .fdOps .fdCampo": [
+       53,
+       53
+      ],
+      "#mcFed .fdPyr .en-acts2": [
+       40,
+       40
+      ]
+     }
+    },
+    "ms": 5016
+   },
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#mcFed nav.fdNav",
+      "items": [
+       "INICIO",
+       "SELECCIÓN",
+       "LIGAS*",
+       "PROYECTOS",
+       "HISTORIAL"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 3933
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#mcFed nav.fdNav",
+      "items": [
+       "INICIO",
+       "SELECCIÓN",
+       "LIGAS*",
+       "PROYECTOS",
+       "HISTORIAL"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 4028
+   },
+   "acostado": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 390,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#mcFed nav.fdNav",
+      "items": [
+       "INICIO",
+       "SELECCIÓN",
+       "LIGAS*",
+       "PROYECTOS",
+       "HISTORIAL"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim en-acostado"
+    },
+    "ms": 4600
+   }
+  },
+  "inicio": {
+   "550": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 829,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO*",
+       "JUGAR",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#miH .md.carrera": [
+       236,
+       236
+      ],
+      "#miH .prx": [
+       104,
+       104
+      ],
+      "#miH .rap": [
+       174.5,
+       174.5
+      ],
+      "#miH .md.torneos": [
+       174.5,
+       174.5
+      ],
+      "#miH .md.online": [
+       174.5,
+       174.5
+      ],
+      "#miH .md.federacion": [
+       174.5,
+       174.5
+      ]
+     }
+    },
+    "ms": 14999
+   },
+   "664": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO*",
+       "JUGAR",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#miH .md.carrera": [
+       236,
+       236
+      ],
+      "#miH .prx": [
+       104,
+       104
+      ],
+      "#miH .rap": [
+       182,
+       182
+      ],
+      "#miH .md.torneos": [
+       182,
+       182
+      ],
+      "#miH .md.online": [
+       182,
+       182
+      ],
+      "#miH .md.federacion": [
+       182,
+       182
+      ]
+     }
+    },
+    "ms": 14078
+   },
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO*",
+       "JUGAR",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 6,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 13753
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO*",
+       "JUGAR",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 14254
+   },
+   "acostado": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 390,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO*",
+       "JUGAR",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 6,
+     "clasesHtml": "md-sinanim en-acostado"
+    },
+    "ms": 16158
+   }
+  },
+  "jugar": {
+   "550": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 981,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR*",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#miH .md.carrera": [
+       226,
+       226
+      ],
+      "#miH .md.torneos": [
+       116,
+       116
+      ],
+      "#miH .lc": [
+       129,
+       129
+      ]
+     }
+    },
+    "ms": 6458
+   },
+   "664": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 981,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR*",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#miH .md.carrera": [
+       226,
+       226
+      ],
+      "#miH .md.torneos": [
+       116,
+       116
+      ],
+      "#miH .lc": [
+       129,
+       129
+      ]
+     }
+    },
+    "ms": 5787
+   },
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR*",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 3,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 5084
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 981,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR*",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 5882
+   },
+   "acostado": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 390,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR*",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 3,
+     "clasesHtml": "md-sinanim en-acostado"
+    },
+    "ms": 5920
+   }
+  },
+  "central": {
+   "550": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "dashboard",
+     "altoPagina": 771,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL*",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 4,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#fxHub.en-s-central .en-av": [
+       122.4,
+       122.4
+      ],
+      "#fxHub.en-s-central .en-days": [
+       62.4,
+       62.4
+      ],
+      "#fxHub.en-s-central .en-mail": [
+       42,
+       42
+      ],
+      "#fxHub.en-s-central .en-cnw": [
+       150.8,
+       150.8
+      ],
+      "#fxHub.en-s-central .en-ctb": [
+       167.5,
+       167.5
+      ],
+      "#fxHub.en-s-central .en-c3": [
+       140,
+       140
+      ],
+      "#fxHub.en-s-central .en-c3 .en-tile": [
+       66,
+       66
+      ]
+     }
+    },
+    "ms": 10717
+   },
+   "664": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "dashboard",
+     "altoPagina": 771,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL*",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 2,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#fxHub.en-s-central .en-av": [
+       122.4,
+       122.4
+      ],
+      "#fxHub.en-s-central .en-days": [
+       62.4,
+       62.4
+      ],
+      "#fxHub.en-s-central .en-mail": [
+       42,
+       42
+      ],
+      "#fxHub.en-s-central .en-cnw": [
+       150.8,
+       150.8
+      ],
+      "#fxHub.en-s-central .en-ctb": [
+       167.5,
+       167.5
+      ],
+      "#fxHub.en-s-central .en-c3": [
+       140,
+       140
+      ],
+      "#fxHub.en-s-central .en-c3 .en-tile": [
+       66,
+       66
+      ]
+     }
+    },
+    "ms": 9871
+   },
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "dashboard",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL*",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 4,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 10309
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "dashboard",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL*",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 4,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 8867
+   },
+   "acostado": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "dashboard",
+     "altoPagina": 390,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL*",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 4,
+     "clasesHtml": "md-sinanim en-acostado"
+    },
+    "ms": 11205
+   }
+  },
+  "plantel": {
+   "550": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "squad",
+     "altoPagina": 738,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp",
+      "assets/ui/cesped-v-m.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL*",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 5,
+      "filas": 1,
+      "activa": "EQUIPO TITULAR",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#enPl .en-pbar": [
+       45,
+       45
+      ],
+      "#enPl .en-pitch": [
+       430,
+       430
+      ],
+      "#enPl .en-cards .en-card": [
+       67.5,
+       67.5
+      ],
+      "#enPl .en-subs": [
+       98.5,
+       98.5
+      ],
+      "#enPl .en-subs .en-card": [
+       61.5,
+       61.5
+      ]
+     }
+    },
+    "ms": 4678
+   },
+   "664": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "squad",
+     "altoPagina": 738,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL*",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 5,
+      "filas": 1,
+      "activa": "EQUIPO TITULAR",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#enPl .en-pbar": [
+       45,
+       45
+      ],
+      "#enPl .en-pitch": [
+       430,
+       430
+      ],
+      "#enPl .en-cards .en-card": [
+       67.5,
+       67.5
+      ],
+      "#enPl .en-subs": [
+       98.5,
+       98.5
+      ],
+      "#enPl .en-subs .en-card": [
+       61.5,
+       61.5
+      ]
+     }
+    },
+    "ms": 3922
+   },
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "squad",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL*",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 5,
+      "filas": 1,
+      "activa": "EQUIPO TITULAR",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 3010
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "squad",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL*",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 5,
+      "filas": 1,
+      "activa": "EQUIPO TITULAR",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 3410
+   },
+   "acostado": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "squad",
+     "altoPagina": 390,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL*",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 5,
+      "filas": 1,
+      "activa": "EQUIPO TITULAR",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim en-acostado"
+    },
+    "ms": 3173
+   }
+  },
+  "tacticas": {
+   "550": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "tactics",
+     "altoPagina": 1066,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL*",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 5,
+      "filas": 1,
+      "activa": "TÁCTICAS",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#enTa .en-pbar": [
+       50,
+       50
+      ],
+      "#enTa .en-pitch": [
+       430,
+       430
+      ],
+      "#enTa .en-cards .en-card": [
+       57,
+       57
+      ],
+      "#enTa .en-car": [
+       69.2,
+       69.2
+      ],
+      "#enTa .en-sg": [
+       35,
+       35
+      ],
+      "#enTa .en-sl": [
+       29,
+       29
+      ],
+      "#enTa .en-chips": [
+       54,
+       54
+      ],
+      "#enTa .en-acts2": [
+       58,
+       58
+      ]
+     }
+    },
+    "ms": 6133
+   },
+   "664": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "tactics",
+     "altoPagina": 1066,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL*",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 5,
+      "filas": 1,
+      "activa": "TÁCTICAS",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#enTa .en-pbar": [
+       50,
+       50
+      ],
+      "#enTa .en-pitch": [
+       430,
+       430
+      ],
+      "#enTa .en-cards .en-card": [
+       57,
+       57
+      ],
+      "#enTa .en-car": [
+       69.2,
+       69.2
+      ],
+      "#enTa .en-sg": [
+       35,
+       35
+      ],
+      "#enTa .en-sl": [
+       29,
+       29
+      ],
+      "#enTa .en-chips": [
+       54,
+       54
+      ],
+      "#enTa .en-acts2": [
+       58,
+       58
+      ]
+     }
+    },
+    "ms": 5650
+   },
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "tactics",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL*",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 5,
+      "filas": 1,
+      "activa": "TÁCTICAS",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 4460
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "tactics",
+     "altoPagina": 1066,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL*",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 5,
+      "filas": 1,
+      "activa": "TÁCTICAS",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 5244
+   },
+   "acostado": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "tactics",
+     "altoPagina": 390,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL*",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 5,
+      "filas": 1,
+      "activa": "TÁCTICAS",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim en-acostado"
+    },
+    "ms": 4589
+   }
+  },
+  "fichajes": {
+   "550": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "market",
+     "altoPagina": 1944,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES*",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 8,
+      "filas": 1,
+      "activa": "MERCADO",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#enMk .en-sh": [
+       136.3,
+       136.3
+      ],
+      "#enMk .en-sh .en-kpi": [
+       51,
+       51
+      ],
+      "#enMk .en-frow": [
+       38,
+       38
+      ],
+      "#enMk .en-bus": [
+       38,
+       38
+      ],
+      "#enMk .en-fb": [
+       38,
+       38
+      ],
+      "#enMk .en-mk": [
+       1605,
+       1605
+      ],
+      "#enMk .en-lr": [
+       52,
+       52
+      ],
+      "#enMk .en-lr .en-th": [
+       36,
+       36
+      ],
+      "#enMk .en-lr .en-ovb": [
+       27,
+       27
+      ]
+     }
+    },
+    "ms": 7117
+   },
+   "664": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "market",
+     "altoPagina": 1944,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES*",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 8,
+      "filas": 1,
+      "activa": "MERCADO",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#enMk .en-sh": [
+       136.3,
+       136.3
+      ],
+      "#enMk .en-sh .en-kpi": [
+       51,
+       51
+      ],
+      "#enMk .en-frow": [
+       38,
+       38
+      ],
+      "#enMk .en-bus": [
+       38,
+       38
+      ],
+      "#enMk .en-fb": [
+       38,
+       38
+      ],
+      "#enMk .en-mk": [
+       1605,
+       1605
+      ],
+      "#enMk .en-lr": [
+       52,
+       52
+      ],
+      "#enMk .en-lr .en-th": [
+       36,
+       36
+      ],
+      "#enMk .en-lr .en-ovb": [
+       27,
+       27
+      ]
+     }
+    },
+    "ms": 6890
+   },
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "market",
+     "altoPagina": 1827,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES*",
+       "OFICINA",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 8,
+      "filas": 1,
+      "activa": "MERCADO",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 6702
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "market",
+     "altoPagina": 1944,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES*",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 8,
+      "filas": 1,
+      "activa": "MERCADO",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 6934
+   },
+   "acostado": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "market",
+     "altoPagina": 1025,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES*",
+       "OFICINA",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 8,
+      "filas": 1,
+      "activa": "MERCADO",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim en-acostado"
+    },
+    "ms": 6231
+   }
+  },
+  "negociacion": {
+   "550": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "negos",
+     "altoPagina": 1158,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES*",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 8,
+      "filas": 1,
+      "activa": "NEGOCIACIONES",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#enNg .en-hero": [
+       128,
+       128
+      ],
+      "#enNg .en-st3": [
+       47,
+       47
+      ],
+      "#enNg .en-of .en-hd": [
+       34,
+       34
+      ],
+      "#enNg .en-opt": [
+       54,
+       54
+      ],
+      "#enNg .en-stp": [
+       34,
+       34
+      ],
+      "#enNg .en-of .en-blk": [
+       66,
+       66
+      ],
+      "#enNg .en-sum": [
+       57,
+       57
+      ],
+      "#enNg .en-acts2": [
+       62,
+       62
+      ]
+     }
+    },
+    "ms": 10127
+   },
+   "664": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "negos",
+     "altoPagina": 1158,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES*",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 8,
+      "filas": 1,
+      "activa": "NEGOCIACIONES",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#enNg .en-hero": [
+       128,
+       128
+      ],
+      "#enNg .en-st3": [
+       47,
+       47
+      ],
+      "#enNg .en-of .en-hd": [
+       34,
+       34
+      ],
+      "#enNg .en-opt": [
+       54,
+       54
+      ],
+      "#enNg .en-stp": [
+       34,
+       34
+      ],
+      "#enNg .en-of .en-blk": [
+       66,
+       66
+      ],
+      "#enNg .en-sum": [
+       57,
+       57
+      ],
+      "#enNg .en-acts2": [
+       62,
+       62
+      ]
+     }
+    },
+    "ms": 9665
+   },
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "negos",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES*",
+       "OFICINA",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 8,
+      "filas": 1,
+      "activa": "NEGOCIACIONES",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 9226
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "negos",
+     "altoPagina": 1158,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES*",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 8,
+      "filas": 1,
+      "activa": "NEGOCIACIONES",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 9322
+   },
+   "acostado": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "negos",
+     "altoPagina": 390,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES*",
+       "OFICINA",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 8,
+      "filas": 1,
+      "activa": "NEGOCIACIONES",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim en-acostado"
+    },
+    "ms": 7948
+   }
+  },
+  "finanzas": {
+   "550": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "board",
+     "altoPagina": 578,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA*",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 3,
+      "filas": 1,
+      "activa": "FINANZAS",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": null,
+     "mosaicos": 2,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#enOf.en-s-finanzas .en-sh": [
+       152.5,
+       152.5
+      ],
+      "#enOf.en-s-finanzas .en-kpi": [
+       51,
+       51
+      ],
+      "#enOf.en-s-finanzas .en-bal": [
+       129,
+       129
+      ],
+      "#enOf.en-s-finanzas .en-bal .en-br": [
+       29,
+       29
+      ],
+      "#enOf.en-s-finanzas .en-c3": [
+       132,
+       132
+      ],
+      "#enOf.en-s-finanzas .en-c3 .en-tile": [
+       62,
+       62
+      ],
+      "#enOf.en-s-finanzas .en-c3 .en-btn": [
+       32,
+       32
+      ]
+     }
+    },
+    "ms": 3024
+   },
+   "664": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "board",
+     "altoPagina": 664,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA*",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 3,
+      "filas": 1,
+      "activa": "FINANZAS",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": null,
+     "mosaicos": 2,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#enOf.en-s-finanzas .en-sh": [
+       136.3,
+       136.3
+      ],
+      "#enOf.en-s-finanzas .en-kpi": [
+       51,
+       51
+      ],
+      "#enOf.en-s-finanzas .en-bal": [
+       129,
+       129
+      ],
+      "#enOf.en-s-finanzas .en-bal .en-br": [
+       29,
+       29
+      ],
+      "#enOf.en-s-finanzas .en-c3": [
+       132,
+       132
+      ],
+      "#enOf.en-s-finanzas .en-c3 .en-tile": [
+       62,
+       62
+      ],
+      "#enOf.en-s-finanzas .en-c3 .en-btn": [
+       32,
+       32
+      ]
+     }
+    },
+    "ms": 2890
+   },
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "board",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA*",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 3,
+      "filas": 1,
+      "activa": "FINANZAS",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 2,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2079
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "board",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA*",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 3,
+      "filas": 1,
+      "activa": "FINANZAS",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": null,
+     "mosaicos": 2,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2634
+   },
+   "acostado": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "board",
+     "altoPagina": 390,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA*",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 3,
+      "filas": 1,
+      "activa": "FINANZAS",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": null,
+     "mosaicos": 2,
+     "clasesHtml": "md-sinanim en-acostado"
+    },
+    "ms": 2081
+   }
+  },
+  "noticias": {
+   "550": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "news",
+     "altoPagina": 1108,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA*",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 3,
+      "filas": 1,
+      "activa": "NOTICIAS",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#news .en-s-noticias .en-date": [
+       92.6,
+       92.6
+      ],
+      "#news .en-s-noticias .en-date .en-btn": [
+       38,
+       38
+      ],
+      "#news .en-s-noticias .en-post": [
+       355,
+       355
+      ],
+      "#news .en-s-noticias .en-post .en-pic": [
+       210,
+       210
+      ],
+      "#news .en-s-noticias .en-ng": [
+       496,
+       496
+      ],
+      "#news .en-s-noticias .en-nc": [
+       76,
+       76
+      ]
+     }
+    },
+    "ms": 2523
+   },
+   "664": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "news",
+     "altoPagina": 1108,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA*",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 3,
+      "filas": 1,
+      "activa": "NOTICIAS",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#news .en-s-noticias .en-date": [
+       92.6,
+       92.6
+      ],
+      "#news .en-s-noticias .en-date .en-btn": [
+       38,
+       38
+      ],
+      "#news .en-s-noticias .en-post": [
+       355,
+       355
+      ],
+      "#news .en-s-noticias .en-post .en-pic": [
+       210,
+       210
+      ],
+      "#news .en-s-noticias .en-ng": [
+       496,
+       496
+      ],
+      "#news .en-s-noticias .en-nc": [
+       76,
+       76
+      ]
+     }
+    },
+    "ms": 2522
+   },
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "news",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA*",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 3,
+      "filas": 1,
+      "activa": "NOTICIAS",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1707
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "news",
+     "altoPagina": 1360,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA*",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 3,
+      "filas": 1,
+      "activa": "NOTICIAS",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2149
+   },
+   "acostado": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "news",
+     "altoPagina": 390,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA*",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 3,
+      "filas": 1,
+      "activa": "NOTICIAS",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim en-acostado"
+    },
+    "ms": 1440
+   }
+  },
+  "temporada": {
+   "550": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "league",
+     "altoPagina": 1255,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA*"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 6,
+      "filas": 1,
+      "activa": "TABLA",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#enTp .en-tbp": [
+       1106.5,
+       1106.5
+      ],
+      "#enTp .en-tph": [
+       34,
+       34
+      ],
+      "#enTp .en-tb tbody tr": [
+       33,
+       33
+      ],
+      "#enTp .en-tb tr.en-yo": [
+       33,
+       33
+      ],
+      "#enTp .en-leg": [
+       65,
+       65
+      ]
+     }
+    },
+    "ms": 8698
+   },
+   "664": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "league",
+     "altoPagina": 1255,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA*"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 6,
+      "filas": 1,
+      "activa": "TABLA",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#enTp .en-tbp": [
+       1106.5,
+       1106.5
+      ],
+      "#enTp .en-tph": [
+       34,
+       34
+      ],
+      "#enTp .en-tb tbody tr": [
+       33,
+       33
+      ],
+      "#enTp .en-tb tr.en-yo": [
+       33,
+       33
+      ],
+      "#enTp .en-leg": [
+       65,
+       65
+      ]
+     }
+    },
+    "ms": 8323
+   },
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "league",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA*"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 6,
+      "filas": 1,
+      "activa": "TABLA",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 1,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 9456
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "league",
+     "altoPagina": 1255,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA*"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 6,
+      "filas": 1,
+      "activa": "TABLA",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 7733
+   },
+   "acostado": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "league",
+     "altoPagina": 390,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA*"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 6,
+      "filas": 1,
+      "activa": "TABLA",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": null,
+     "mosaicos": 1,
+     "clasesHtml": "md-sinanim en-acostado"
+    },
+    "ms": 8267
+   }
+  },
+  "copas": {
+   "550": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "league",
+     "altoPagina": 816,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA*"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 6,
+      "filas": 1,
+      "activa": "COPAS",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#enCp .en-nx": [
+       122,
+       122
+      ],
+      "#enCp .en-cpr": [
+       375,
+       375
+      ],
+      "#enCp .en-stg": [
+       24.5,
+       24.5
+      ],
+      "#enCp .en-bk2": [
+       262,
+       262
+      ],
+      "#enCp .en-bm2": [
+       60,
+       60
+      ],
+      "#enCp .en-bfin2": [
+       86,
+       86
+      ]
+     }
+    },
+    "ms": 9432
+   },
+   "664": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "league",
+     "altoPagina": 816,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA*"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 6,
+      "filas": 1,
+      "activa": "COPAS",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#enCp .en-nx": [
+       122,
+       122
+      ],
+      "#enCp .en-cpr": [
+       375,
+       375
+      ],
+      "#enCp .en-stg": [
+       24.5,
+       24.5
+      ],
+      "#enCp .en-bk2": [
+       262,
+       262
+      ],
+      "#enCp .en-bm2": [
+       60,
+       60
+      ],
+      "#enCp .en-bfin2": [
+       86,
+       86
+      ]
+     }
+    },
+    "ms": 8071
+   },
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "league",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA*"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 6,
+      "filas": 1,
+      "activa": "COPAS",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 2,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 6192
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "league",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA*"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 6,
+      "filas": 1,
+      "activa": "COPAS",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 7813
+   },
+   "acostado": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "league",
+     "altoPagina": 390,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA*"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 6,
+      "filas": 1,
+      "activa": "COPAS",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": null,
+     "mosaicos": 2,
+     "clasesHtml": "md-sinanim en-acostado"
+    },
+    "ms": 5921
+   }
+  },
+  "previa": {
+   "550": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "match",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-previa.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#fxPrev nav.en-dock",
+      "items": [
+       "CAMISETA",
+       "ESTADIO",
+       "¡A JUGAR!",
+       "PLAN DE JUEGO",
+       "AJUSTES"
+      ],
+      "alto": 84
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#fxPrev.en-s-previa .en-band": [
+       42,
+       42
+      ],
+      "#fxPrev.en-s-previa .en-ptabs": [
+       24,
+       24
+      ],
+      "#fxPrev.en-s-previa .en-mid .en-cr": [
+       84,
+       84
+      ],
+      "#fxPrev.en-s-previa .en-mid h3": [
+       16,
+       16
+      ],
+      "#fxPrev.en-s-previa .en-figs": [
+       476,
+       476.5
+      ],
+      "#fxPrev.en-s-previa .en-fig": [
+       476,
+       476.5
+      ],
+      "#fxPrev.en-s-previa .en-dock .en-go": [
+       95,
+       95
+      ]
+     }
+    },
+    "ms": 7819
+   },
+   "664": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "match",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-previa.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#fxPrev nav.en-dock",
+      "items": [
+       "CAMISETA",
+       "ESTADIO",
+       "¡A JUGAR!",
+       "PLAN DE JUEGO",
+       "AJUSTES"
+      ],
+      "alto": 84
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#fxPrev.en-s-previa .en-band": [
+       42,
+       42
+      ],
+      "#fxPrev.en-s-previa .en-ptabs": [
+       24,
+       24
+      ],
+      "#fxPrev.en-s-previa .en-mid .en-cr": [
+       84,
+       84
+      ],
+      "#fxPrev.en-s-previa .en-mid h3": [
+       16,
+       16
+      ],
+      "#fxPrev.en-s-previa .en-figs": [
+       476,
+       476.5
+      ],
+      "#fxPrev.en-s-previa .en-fig": [
+       476,
+       476.5
+      ],
+      "#fxPrev.en-s-previa .en-dock .en-go": [
+       95,
+       95
+      ]
+     }
+    },
+    "ms": 7413
+   },
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "match",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-previa.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 8707
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "match",
+     "altoPagina": 860,
+     "fondos": [
+      "assets/ui/fondo-vertical-previa.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#fxPrev nav.en-dock",
+      "items": [
+       "CAMISETA",
+       "ESTADIO",
+       "¡A JUGAR!",
+       "PLAN DE JUEGO",
+       "AJUSTES"
+      ],
+      "alto": 84
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 7496
+   },
+   "acostado": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "match",
+     "altoPagina": 390,
+     "fondos": [
+      "assets/ui/fondo-horizontal-previa.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim en-acostado"
+    },
+    "ms": 6417
+   }
+  },
+  "alineaciones": {
+   "550": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "match",
+     "altoPagina": 789,
+     "fondos": [
+      "assets/ui/fondo-vertical-previa.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#fxPrev nav.en-dock",
+      "items": [
+       "CAMISETA",
+       "ESTADIO",
+       "¡A JUGAR!",
+       "PLAN DE JUEGO",
+       "AJUSTES"
+      ],
+      "alto": 84
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#fxPrev.en-s-alineaciones .en-band": [
+       42,
+       42
+      ],
+      "#fxPrev.en-s-alineaciones .en-ptabs": [
+       24,
+       24
+      ],
+      "#fxPrev.en-s-alineaciones .en-lus": [
+       339,
+       339
+      ],
+      "#fxPrev.en-s-alineaciones .en-lu": [
+       339,
+       339
+      ],
+      "#fxPrev.en-s-alineaciones .en-cmp": [
+       167,
+       167
+      ],
+      "#fxPrev.en-s-alineaciones .en-inf4": [
+       46.5,
+       46.5
+      ],
+      "#fxPrev.en-s-alineaciones .en-dock .en-go": [
+       95,
+       95
+      ]
+     }
+    },
+    "ms": 3281
+   },
+   "664": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "match",
+     "altoPagina": 789,
+     "fondos": [
+      "assets/ui/fondo-vertical-previa.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#fxPrev nav.en-dock",
+      "items": [
+       "CAMISETA",
+       "ESTADIO",
+       "¡A JUGAR!",
+       "PLAN DE JUEGO",
+       "AJUSTES"
+      ],
+      "alto": 84
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#fxPrev.en-s-alineaciones .en-band": [
+       42,
+       42
+      ],
+      "#fxPrev.en-s-alineaciones .en-ptabs": [
+       24,
+       24
+      ],
+      "#fxPrev.en-s-alineaciones .en-lus": [
+       339,
+       339
+      ],
+      "#fxPrev.en-s-alineaciones .en-lu": [
+       339,
+       339
+      ],
+      "#fxPrev.en-s-alineaciones .en-cmp": [
+       167,
+       167
+      ],
+      "#fxPrev.en-s-alineaciones .en-inf4": [
+       46.5,
+       46.5
+      ],
+      "#fxPrev.en-s-alineaciones .en-dock .en-go": [
+       95,
+       95
+      ]
+     }
+    },
+    "ms": 3040
+   },
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "match",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-previa.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2778
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "match",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-previa.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#fxPrev nav.en-dock",
+      "items": [
+       "CAMISETA",
+       "ESTADIO",
+       "¡A JUGAR!",
+       "PLAN DE JUEGO",
+       "AJUSTES"
+      ],
+      "alto": 84
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2815
+   },
+   "acostado": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "match",
+     "altoPagina": 390,
+     "fondos": [
+      "assets/ui/fondo-horizontal-previa.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim en-acostado"
+    },
+    "ms": 2271
+   }
+  },
+  "menu": {
+   "550": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "match",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-previa.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#sheet .vp h2": [
+       51,
+       51
+      ],
+      "#sheet .vp-op": [
+       105.5,
+       105.5
+      ],
+      "#sheet .vp-op.on": [
+       105.5,
+       105.5
+      ],
+      "#sheet .vp-bt": [
+       64,
+       64
+      ],
+      "#sheet #vpJugar": [
+       40,
+       40
+      ]
+     }
+    },
+    "ms": 4384
+   },
+   "664": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "match",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-previa.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#sheet .vp h2": [
+       51,
+       51
+      ],
+      "#sheet .vp-op": [
+       105.5,
+       105.5
+      ],
+      "#sheet .vp-op.on": [
+       105.5,
+       105.5
+      ],
+      "#sheet .vp-bt": [
+       64,
+       64
+      ],
+      "#sheet #vpJugar": [
+       40,
+       40
+      ]
+     }
+    },
+    "ms": 3944
+   },
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "match",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-previa.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 4018
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "match",
+     "altoPagina": 860,
+     "fondos": [
+      "assets/ui/fondo-vertical-previa.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 3642
+   },
+   "acostado": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "match",
+     "altoPagina": 390,
+     "fondos": [
+      "assets/ui/fondo-horizontal-previa.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim en-acostado"
+    },
+    "ms": 3133
+   }
+  },
+  "final": {
+   "550": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "match",
+     "altoPagina": 550,
+     "fondos": [
+      "assets/ui/victoria-fondo.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#fxFin.en-s-final .en-fin>.en-kick": [
+       15.4,
+       15.4
+      ],
+      "#fxFin.en-s-final .en-fin h1": [
+       52,
+       52
+      ],
+      "#fxFin.en-s-final .en-sco": [
+       72,
+       72
+      ],
+      "#fxFin.en-s-final .en-ftab": [
+       35,
+       35
+      ],
+      "#fxFin.en-s-final .en-mvp": [
+       168,
+       168
+      ],
+      "#fxFin.en-s-final .en-fbt .en-y": [
+       44,
+       44
+      ]
+     }
+    },
+    "ms": 6454
+   },
+   "664": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "match",
+     "altoPagina": 664,
+     "fondos": [
+      "assets/ui/victoria-fondo.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim",
+     "bloques": {
+      "#fxFin.en-s-final .en-fin>.en-kick": [
+       15.4,
+       15.4
+      ],
+      "#fxFin.en-s-final .en-fin h1": [
+       52,
+       52
+      ],
+      "#fxFin.en-s-final .en-sco": [
+       72,
+       72
+      ],
+      "#fxFin.en-s-final .en-ftab": [
+       35,
+       35
+      ],
+      "#fxFin.en-s-final .en-mvp": [
+       168,
+       168
+      ],
+      "#fxFin.en-s-final .en-fbt .en-y": [
+       44,
+       44
+      ]
+     }
+    },
+    "ms": 5831
+   },
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "match",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/victoria-fondo.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 4827
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "match",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/victoria-fondo.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 6166
+   },
+   "acostado": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "match",
+     "altoPagina": 390,
+     "fondos": [
+      "assets/ui/victoria-fondo.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim en-acostado"
+    },
+    "ms": 3507
+   }
+  }
+ },
+ "resto": {
+  "inicio-sin-partida": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO*",
+       "JUGAR",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 6,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 948
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO*",
+       "JUGAR",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1009
+   }
+  },
+  "personalizar": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR*"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 910
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR*"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 955
+   }
+  },
+  "ajustes": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO*",
+       "JUGAR",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1070
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO*",
+       "JUGAR",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1324
+   }
+  },
+  "gemas-desde-inicio": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO*",
+       "JUGAR",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1220
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO*",
+       "JUGAR",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1120
+   }
+  },
+  "titulos-desde-inicio": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO*",
+       "JUGAR",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1049
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO*",
+       "JUGAR",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1092
+   }
+  },
+  "ligas-online": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE*",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1264
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE*",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1206
+   }
+  },
+  "ligas-online-asistente": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE*",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1511
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE*",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1616
+   }
+  },
+  "liga-online-resumen": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE*",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2232
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE*",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2253
+   }
+  },
+  "liga-online-plantilla": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE*",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2119
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE*",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2266
+   }
+  },
+  "liga-online-mercado": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE*",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2119
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE*",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2297
+   }
+  },
+  "liga-online-participantes": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE*",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2066
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE*",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2288
+   }
+  },
+  "online-sala": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE*",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1536
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE*",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1773
+   }
+  },
+  "online-amigos": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE*",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1599
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE*",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1579
+   }
+  },
+  "cuenta-mi-cuenta": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE*",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1179
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE*",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1180
+   }
+  },
+  "cuenta-perfil": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE*",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1120
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE*",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1279
+   }
+  },
+  "cuenta-nube": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE*",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1094
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE*",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1274
+   }
+  },
+  "cuenta-estadisticas": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE*",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1109
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE*",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1337
+   }
+  },
+  "cuenta-logros": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE*",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1231
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE*",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1208
+   }
+  },
+  "cuenta-acerca": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO*",
+       "JUGAR",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1000
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO*",
+       "JUGAR",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 969
+   }
+  },
+  "cuenta-hoja-opcion": {
+   "h": {
+    "fallas": [],
+    "salteadas": {
+     "subPestanas": "es una ventana sobre Ajustes"
+    },
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 938
+   },
+   "v": {
+    "fallas": [],
+    "salteadas": {
+     "subPestanas": "es una ventana sobre Ajustes"
+    },
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 960
+   }
+  },
+  "torneo-asistente": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR*",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1034
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR*",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1144
+   }
+  },
+  "torneo-asistente-online": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE*",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1017
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR",
+       "ONLINE*",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1263
+   }
+  },
+  "torneo-zona": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR*",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1221
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR*",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1279
+   }
+  },
+  "torneo-zona-tabla": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR*",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1254
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR*",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1349
+   }
+  },
+  "torneo-zona-ajustes": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR*",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1172
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#miH div.fx-tabs",
+      "items": [
+       "INICIO",
+       "JUGAR*",
+       "ONLINE",
+       "FEDERACIÓN",
+       "PERSONALIZAR"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1306
+   }
+  },
+  "federacion-principal": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#mcFed nav.fdNav",
+      "items": [
+       "INICIO*",
+       "SELECCIÓN",
+       "LIGAS",
+       "PROYECTOS",
+       "HISTORIAL"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 4,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1570
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#mcFed nav.fdNav",
+      "items": [
+       "INICIO*",
+       "SELECCIÓN",
+       "LIGAS",
+       "PROYECTOS",
+       "HISTORIAL"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 4,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1612
+   }
+  },
+  "federacion-piramide": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#mcFed nav.fdNav",
+      "items": [
+       "INICIO",
+       "SELECCIÓN",
+       "LIGAS*",
+       "PROYECTOS",
+       "HISTORIAL"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1438
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#mcFed div.en-subs.fdTabs",
+      "items": [
+       "PIRÁMIDE*",
+       "COPAS",
+       "CUPOS",
+       "CALENDARIO",
+       "PLANTILLAS"
+      ]
+     },
+     "abajo": {
+      "quien": "#mcFed nav.fdNav",
+      "items": [
+       "INICIO",
+       "SELECCIÓN",
+       "LIGAS*",
+       "PROYECTOS",
+       "HISTORIAL"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1579
+   }
+  },
+  "federacion-division-formato": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#mcFed nav.fdNav",
+      "items": [
+       "INICIO",
+       "SELECCIÓN",
+       "LIGAS*",
+       "PROYECTOS",
+       "HISTORIAL"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1477
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#mcFed div.en-subs.fdTabs",
+      "items": [
+       "TABLA",
+       "FIXTURE",
+       "CLUBES",
+       "FORMATO*",
+       "REGLAS",
+       "ECONOMÍA",
+       "IDENTIDAD",
+       "HISTORIA"
+      ]
+     },
+     "abajo": {
+      "quien": "#mcFed nav.fdNav",
+      "items": [
+       "INICIO",
+       "SELECCIÓN",
+       "LIGAS*",
+       "PROYECTOS",
+       "HISTORIAL"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1788
+   }
+  },
+  "federacion-seleccion": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#mcFed nav.fdNav",
+      "items": [
+       "INICIO",
+       "SELECCIÓN*",
+       "LIGAS",
+       "PROYECTOS",
+       "HISTORIAL"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1435
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#mcFed div.en-subs.fdTabs",
+      "items": [
+       "CONVOCATORIA*",
+       "ALINEACIÓN",
+       "PARTIDOS",
+       "JUVENILES",
+       "TORNEOS"
+      ]
+     },
+     "abajo": {
+      "quien": "#mcFed nav.fdNav",
+      "items": [
+       "INICIO",
+       "SELECCIÓN*",
+       "LIGAS",
+       "PROYECTOS",
+       "HISTORIAL"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1510
+   }
+  },
+  "federacion-presentacion": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1404
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1471
+   }
+  },
+  "federacion-asistente": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1483
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1678
+   }
+  },
+  "federacion-alineacion": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#mcFed nav.fdNav",
+      "items": [
+       "INICIO",
+       "SELECCIÓN*",
+       "LIGAS",
+       "PROYECTOS",
+       "HISTORIAL"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1444
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#mcFed div.en-subs.fdTabs",
+      "items": [
+       "CONVOCATORIA",
+       "ALINEACIÓN*",
+       "PARTIDOS",
+       "JUVENILES",
+       "TORNEOS"
+      ]
+     },
+     "abajo": {
+      "quien": "#mcFed nav.fdNav",
+      "items": [
+       "INICIO",
+       "SELECCIÓN*",
+       "LIGAS",
+       "PROYECTOS",
+       "HISTORIAL"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1767
+   }
+  },
+  "federacion-ligas-copas": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#mcFed nav.fdNav",
+      "items": [
+       "INICIO",
+       "SELECCIÓN",
+       "LIGAS*",
+       "PROYECTOS",
+       "HISTORIAL"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1551
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#mcFed div.en-subs.fdTabs",
+      "items": [
+       "PIRÁMIDE",
+       "COPAS*",
+       "CUPOS",
+       "CALENDARIO",
+       "PLANTILLAS"
+      ]
+     },
+     "abajo": {
+      "quien": "#mcFed nav.fdNav",
+      "items": [
+       "INICIO",
+       "SELECCIÓN",
+       "LIGAS*",
+       "PROYECTOS",
+       "HISTORIAL"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1568
+   }
+  },
+  "federacion-division-tabla": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#mcFed nav.fdNav",
+      "items": [
+       "INICIO",
+       "SELECCIÓN",
+       "LIGAS*",
+       "PROYECTOS",
+       "HISTORIAL"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1699
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#mcFed div.en-subs.fdTabs",
+      "items": [
+       "TABLA*",
+       "FIXTURE",
+       "CLUBES",
+       "FORMATO",
+       "REGLAS",
+       "ECONOMÍA",
+       "IDENTIDAD",
+       "HISTORIA"
+      ]
+     },
+     "abajo": {
+      "quien": "#mcFed nav.fdNav",
+      "items": [
+       "INICIO",
+       "SELECCIÓN",
+       "LIGAS*",
+       "PROYECTOS",
+       "HISTORIAL"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1519
+   }
+  },
+  "federacion-division-economia": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#mcFed nav.fdNav",
+      "items": [
+       "INICIO",
+       "SELECCIÓN",
+       "LIGAS*",
+       "PROYECTOS",
+       "HISTORIAL"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1509
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#mcFed div.en-subs.fdTabs",
+      "items": [
+       "TABLA",
+       "FIXTURE",
+       "CLUBES",
+       "FORMATO",
+       "REGLAS",
+       "ECONOMÍA*",
+       "IDENTIDAD",
+       "HISTORIA"
+      ]
+     },
+     "abajo": {
+      "quien": "#mcFed nav.fdNav",
+      "items": [
+       "INICIO",
+       "SELECCIÓN",
+       "LIGAS*",
+       "PROYECTOS",
+       "HISTORIAL"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1463
+   }
+  },
+  "federacion-copa": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#mcFed nav.fdNav",
+      "items": [
+       "INICIO",
+       "SELECCIÓN",
+       "LIGAS*",
+       "PROYECTOS",
+       "HISTORIAL"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1487
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#mcFed nav.fdNav",
+      "items": [
+       "INICIO",
+       "SELECCIÓN",
+       "LIGAS*",
+       "PROYECTOS",
+       "HISTORIAL"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1421
+   }
+  },
+  "federacion-nuevo-club": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1403
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1495
+   }
+  },
+  "federacion-ranking": {
+   "h": {
+    "fallas": [],
+    "salteadas": {
+     "pestanasArriba": "vista que se abre desde el inicio de la federación: no es una de las 5 secciones (igual que en la 13.0)",
+     "barraDeAbajo": "ídem"
+    },
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#mcFed nav.fdNav",
+      "items": [
+       "INICIO",
+       "SELECCIÓN",
+       "LIGAS",
+       "PROYECTOS",
+       "HISTORIAL"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1370
+   },
+   "v": {
+    "fallas": [],
+    "salteadas": {
+     "pestanasArriba": "vista que se abre desde el inicio de la federación: no es una de las 5 secciones (igual que en la 13.0)",
+     "barraDeAbajo": "ídem"
+    },
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#mcFed nav.fdNav",
+      "items": [
+       "INICIO",
+       "SELECCIÓN",
+       "LIGAS",
+       "PROYECTOS",
+       "HISTORIAL"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1768
+   }
+  },
+  "federacion-presupuesto": {
+   "h": {
+    "fallas": [],
+    "salteadas": {
+     "pestanasArriba": "vista que se abre desde el inicio de la federación: no es una de las 5 secciones (igual que en la 13.0)",
+     "barraDeAbajo": "ídem"
+    },
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#mcFed nav.fdNav",
+      "items": [
+       "INICIO",
+       "SELECCIÓN",
+       "LIGAS",
+       "PROYECTOS",
+       "HISTORIAL"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1377
+   },
+   "v": {
+    "fallas": [],
+    "salteadas": {
+     "pestanasArriba": "vista que se abre desde el inicio de la federación: no es una de las 5 secciones (igual que en la 13.0)",
+     "barraDeAbajo": "ídem"
+    },
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#mcFed nav.fdNav",
+      "items": [
+       "INICIO",
+       "SELECCIÓN",
+       "LIGAS",
+       "PROYECTOS",
+       "HISTORIAL"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1710
+   }
+  },
+  "federacion-historial": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#mcFed nav.fdNav",
+      "items": [
+       "INICIO",
+       "SELECCIÓN",
+       "LIGAS",
+       "PROYECTOS",
+       "HISTORIAL*"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1470
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "home",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "#mcFed nav.fdNav",
+      "items": [
+       "INICIO",
+       "SELECCIÓN",
+       "LIGAS",
+       "PROYECTOS",
+       "HISTORIAL*"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1738
+   }
+  },
+  "plantel-lista": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "squad",
+     "altoPagina": 1423,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL*",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 5,
+      "filas": 1,
+      "activa": "PLANTEL",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1699
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "squad",
+     "altoPagina": 1615,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL*",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 5,
+      "filas": 1,
+      "activa": "PLANTEL",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2206
+   }
+  },
+  "ficha-jugador": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "player",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL*",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 5,
+      "filas": 1,
+      "activa": "PLANTEL",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1833
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "player",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL*",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 5,
+      "filas": 1,
+      "activa": "PLANTEL",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2176
+   }
+  },
+  "entrenamiento": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "training",
+     "altoPagina": 1768,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL*",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 5,
+      "filas": 1,
+      "activa": "ENTRENAMIENTO",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1612
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "training",
+     "altoPagina": 2577,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL*",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 5,
+      "filas": 1,
+      "activa": "ENTRENAMIENTO",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1799
+   }
+  },
+  "entrenamiento-recuperar": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "training",
+     "altoPagina": 1768,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL*",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 5,
+      "filas": 1,
+      "activa": "ENTRENAMIENTO",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1705
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "training",
+     "altoPagina": 2577,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL*",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 5,
+      "filas": 1,
+      "activa": "ENTRENAMIENTO",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2091
+   }
+  },
+  "ficha-atributos": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "player",
+     "altoPagina": 920,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL*",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 5,
+      "filas": 1,
+      "activa": "PLANTEL",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2442
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "player",
+     "altoPagina": 1516,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL*",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 5,
+      "filas": 1,
+      "activa": "PLANTEL",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2127
+   }
+  },
+  "ficha-otro-club": {
+   "h": {
+    "fallas": [],
+    "salteadas": {
+     "subPestanas": "es una ventana con velo: tapa las barras y las sub-pestañas"
+    },
+    "medidas": {
+     "pagina": "market",
+     "altoPagina": 1827,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 8,
+      "filas": 1,
+      "activa": "MERCADO",
+      "activaALaVista": false,
+      "desliza": false
+     },
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2031
+   },
+   "v": {
+    "fallas": [],
+    "salteadas": {
+     "subPestanas": "es una ventana con velo: tapa las barras y las sub-pestañas"
+    },
+    "medidas": {
+     "pagina": "market",
+     "altoPagina": 1944,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 8,
+      "filas": 1,
+      "activa": "MERCADO",
+      "activaALaVista": false,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1983
+   }
+  },
+  "academia-ceder": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "dashboard",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL*",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1964
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "dashboard",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL*",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2251
+   }
+  },
+  "academia": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "dashboard",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL*",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1942
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "dashboard",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL*",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2071
+   }
+  },
+  "estadisticas": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "league",
+     "altoPagina": 1722,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA*"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 6,
+      "filas": 1,
+      "activa": "ESTADÍSTICAS",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1967
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "league",
+     "altoPagina": 2898,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA*"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 6,
+      "filas": 1,
+      "activa": "ESTADÍSTICAS",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1884
+   }
+  },
+  "resultados": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "league",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA*"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 6,
+      "filas": 1,
+      "activa": "RESULTADOS",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 1,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1708
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "league",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA*"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 6,
+      "filas": 1,
+      "activa": "RESULTADOS",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1961
+   }
+  },
+  "calendario": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "league",
+     "altoPagina": 1137,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA*"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 6,
+      "filas": 1,
+      "activa": "CALENDARIO",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2280
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "league",
+     "altoPagina": 1532,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA*"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 6,
+      "filas": 1,
+      "activa": "CALENDARIO",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2499
+   }
+  },
+  "mundo": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "world",
+     "altoPagina": 2770,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA*"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 6,
+      "filas": 1,
+      "activa": "MUNDO",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1782
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "world",
+     "altoPagina": 2726,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA*"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 6,
+      "filas": 1,
+      "activa": "MUNDO",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2002
+   }
+  },
+  "selecciones": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "league",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA*"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1894
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "league",
+     "altoPagina": 1255,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#ecInter div.en-subs",
+      "items": [
+       "COMPETICIONES*",
+       "MI SELECCIÓN",
+       "RANKING"
+      ]
+     },
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA*"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1971
+   }
+  },
+  "selecciones-competicion": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "league",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA*"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1908
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "league",
+     "altoPagina": 1255,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": {
+      "quien": "#ecInter div.en-subs",
+      "items": [
+       "COMPETICIONES*",
+       "MI SELECCIÓN",
+       "RANKING"
+      ]
+     },
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA*"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2247
+   }
+  },
+  "otras-ligas": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "league",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA*"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1815
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "league",
+     "altoPagina": 1255,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA*"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2055
+   }
+  },
+  "otras-ligas-copa": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "league",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA*"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2003
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "league",
+     "altoPagina": 1255,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA*"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2010
+   }
+  },
+  "mundo-clubes": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "world",
+     "altoPagina": 1953,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA*"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 6,
+      "filas": 1,
+      "activa": "MUNDO",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2103
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "world",
+     "altoPagina": 1955,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA*"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 6,
+      "filas": 1,
+      "activa": "MUNDO",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2378
+   }
+  },
+  "calendario-rival": {
+   "h": {
+    "fallas": [],
+    "salteadas": {
+     "subPestanas": "es una ventana con velo: tapa las barras y las sub-pestañas"
+    },
+    "medidas": {
+     "pagina": "league",
+     "altoPagina": 1137,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 6,
+      "filas": 1,
+      "activa": "CALENDARIO",
+      "activaALaVista": false,
+      "desliza": false
+     },
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2383
+   },
+   "v": {
+    "fallas": [],
+    "salteadas": {
+     "subPestanas": "es una ventana con velo: tapa las barras y las sub-pestañas"
+    },
+    "medidas": {
+     "pagina": "league",
+     "altoPagina": 1532,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 6,
+      "filas": 1,
+      "activa": "CALENDARIO",
+      "activaALaVista": false,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2824
+   }
+  },
+  "negociaciones-renovaciones": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "negos",
+     "altoPagina": 1679,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES*",
+       "OFICINA",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 8,
+      "filas": 1,
+      "activa": "RENOVACIONES",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1873
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "negos",
+     "altoPagina": 1640,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES*",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 8,
+      "filas": 1,
+      "activa": "RENOVACIONES",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2086
+   }
+  },
+  "negociaciones-cedidos": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "negos",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES*",
+       "OFICINA",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 8,
+      "filas": 1,
+      "activa": "CEDIDOS",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1884
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "negos",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES*",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 8,
+      "filas": 1,
+      "activa": "CEDIDOS",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1903
+   }
+  },
+  "negociaciones-seguimiento": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "negos",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES*",
+       "OFICINA",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 8,
+      "filas": 1,
+      "activa": "LISTA DE DESEOS",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1797
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "negos",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES*",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 8,
+      "filas": 1,
+      "activa": "LISTA DE DESEOS",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2092
+   }
+  },
+  "fichajes-deseos": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "market",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES*",
+       "OFICINA",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 8,
+      "filas": 1,
+      "activa": "LISTA DE DESEOS",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2200
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "market",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES*",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 8,
+      "filas": 1,
+      "activa": "LISTA DE DESEOS",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2344
+   }
+  },
+  "fichajes-ventas": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "market",
+     "altoPagina": 1679,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES*",
+       "OFICINA",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 8,
+      "filas": 1,
+      "activa": "VENTAS",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2228
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "market",
+     "altoPagina": 1640,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES*",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 8,
+      "filas": 1,
+      "activa": "VENTAS",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2264
+   }
+  },
+  "fichajes-ofertas": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "market",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES*",
+       "OFICINA",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 8,
+      "filas": 1,
+      "activa": "OFERTAS",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1959
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "market",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES*",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 8,
+      "filas": 1,
+      "activa": "OFERTAS",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2035
+   }
+  },
+  "fichajes-historial": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "market",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES*",
+       "OFICINA",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 8,
+      "filas": 1,
+      "activa": "HISTORIAL",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2094
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "market",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES*",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 8,
+      "filas": 1,
+      "activa": "HISTORIAL",
+      "activaALaVista": true,
+      "desliza": true
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2237
+   }
+  },
+  "club-menu": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "dashboard",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL*",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 4,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1858
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "dashboard",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL*",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 4,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2083
+   }
+  },
+  "club-directiva": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "dashboard",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL*",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1527
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "dashboard",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL*",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1802
+   }
+  },
+  "club-finanzas": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "dashboard",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL*",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1957
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "dashboard",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL*",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2021
+   }
+  },
+  "mis-titulos": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "dashboard",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL*",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1728
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "dashboard",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL*",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1848
+   }
+  },
+  "temporadas": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "dashboard",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL*",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1569
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "dashboard",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL*",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1817
+   }
+  },
+  "noticia-hoja": {
+   "h": {
+    "fallas": [],
+    "salteadas": {
+     "subPestanas": "es una ventana con velo: tapa las barras y las sub-pestañas"
+    },
+    "medidas": {
+     "pagina": "news",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 3,
+      "filas": 1,
+      "activa": "NOTICIAS",
+      "activaALaVista": false,
+      "desliza": false
+     },
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1756
+   },
+   "v": {
+    "fallas": [],
+    "salteadas": {
+     "subPestanas": "es una ventana con velo: tapa las barras y las sub-pestañas"
+    },
+    "medidas": {
+     "pagina": "news",
+     "altoPagina": 1360,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 3,
+      "filas": 1,
+      "activa": "NOTICIAS",
+      "activaALaVista": false,
+      "desliza": false
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1646
+   }
+  },
+  "compromisos": {
+   "h": {
+    "fallas": [],
+    "salteadas": {
+     "subPestanas": "es una ventana con velo: tapa las barras y las sub-pestañas"
+    },
+    "medidas": {
+     "pagina": "board",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 3,
+      "filas": 1,
+      "activa": "FINANZAS",
+      "activaALaVista": false,
+      "desliza": false
+     },
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1794
+   },
+   "v": {
+    "fallas": [],
+    "salteadas": {
+     "subPestanas": "es una ventana con velo: tapa las barras y las sub-pestañas"
+    },
+    "medidas": {
+     "pagina": "board",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 3,
+      "filas": 1,
+      "activa": "FINANZAS",
+      "activaALaVista": false,
+      "desliza": false
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1803
+   }
+  },
+  "ajustes-carrera": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "more",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA*",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": {
+      "quien": "#enSub",
+      "items": 3,
+      "filas": 1,
+      "activa": "AJUSTES",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1747
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "more",
+     "altoPagina": 862,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA*",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": {
+      "quien": "#enSub",
+      "items": 3,
+      "filas": 1,
+      "activa": "AJUSTES",
+      "activaALaVista": true,
+      "desliza": false
+     },
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1952
+   }
+  },
+  "cargar-partida": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "saves",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1885
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "saves",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1979
+   }
+  },
+  "copia-seguridad": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "backup",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA*",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2121
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "backup",
+     "altoPagina": 955,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA*",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2307
+   }
+  },
+  "editor-jugadores": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "players",
+     "altoPagina": 3284,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL*",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2554
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "players",
+     "altoPagina": 5107,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL",
+       "PLANTEL*",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2609
+   }
+  },
+  "pack-imagenes": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "dashboard",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL*",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1879
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "dashboard",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL*",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2357
+   }
+  },
+  "tienda-gemas": {
+   "h": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "dashboard",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL*",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ]
+     },
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 1931
+   },
+   "v": {
+    "fallas": [],
+    "medidas": {
+     "pagina": "dashboard",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": {
+      "quien": "nav.nav",
+      "items": [
+       "CENTRAL*",
+       "PLANTEL",
+       "FICHAJES",
+       "OFICINA",
+       "TEMPORADA"
+      ],
+      "alto": 62
+     },
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2163
+   }
+  },
+  "sorteo": {
+   "h": {
+    "fallas": [],
+    "salteadas": {
+     "subPestanas": "es una ventana"
+    },
+    "medidas": {
+     "pagina": "dashboard",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2121
+   },
+   "v": {
+    "fallas": [],
+    "salteadas": {
+     "subPestanas": "es una ventana"
+    },
+    "medidas": {
+     "pagina": "dashboard",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2709
+   }
+  },
+  "campeon": {
+   "h": {
+    "fallas": [],
+    "salteadas": {
+     "subPestanas": "es una pantalla de festejo"
+    },
+    "medidas": {
+     "pagina": "dashboard",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp",
+      "assets/ui/victoria-fondo.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2511
+   },
+   "v": {
+    "fallas": [],
+    "salteadas": {
+     "subPestanas": "es una pantalla de festejo"
+    },
+    "medidas": {
+     "pagina": "dashboard",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp",
+      "assets/ui/victoria-fondo.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2440
+   }
+  },
+  "cierre-temporada": {
+   "h": {
+    "fallas": [],
+    "salteadas": {
+     "subPestanas": "es una ventana"
+    },
+    "medidas": {
+     "pagina": "dashboard",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": [
+      "Volver",
+      "Guardar",
+      "Bandeja de entrada"
+     ],
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2350
+   },
+   "v": {
+    "fallas": [],
+    "salteadas": {
+     "subPestanas": "es una ventana"
+    },
+    "medidas": {
+     "pagina": "dashboard",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 2808
+   }
+  },
+  "partido-vivo": {
+   "h": {
+    "fallas": [],
+    "salteadas": {
+     "subPestanas": "el partido tiene sus propias pestañas"
+    },
+    "medidas": {
+     "pagina": "match",
+     "altoPagina": 1152,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 10537
+   },
+   "v": {
+    "fallas": [],
+    "salteadas": {
+     "subPestanas": "el partido tiene sus propias pestañas"
+    },
+    "medidas": {
+     "pagina": "match",
+     "altoPagina": 847,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 10045
+   }
+  },
+  "partido-tacticas": {
+   "h": {
+    "fallas": [],
+    "salteadas": {
+     "subPestanas": "es una ventana"
+    },
+    "medidas": {
+     "pagina": "match",
+     "altoPagina": 1152,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 10484
+   },
+   "v": {
+    "fallas": [],
+    "salteadas": {
+     "subPestanas": "es una ventana"
+    },
+    "medidas": {
+     "pagina": "match",
+     "altoPagina": 847,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 10440
+   }
+  },
+  "partido-cambios": {
+   "h": {
+    "fallas": [],
+    "salteadas": {
+     "subPestanas": "es una ventana"
+    },
+    "medidas": {
+     "pagina": "match",
+     "altoPagina": 1152,
+     "fondos": [
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 10709
+   },
+   "v": {
+    "fallas": [],
+    "salteadas": {
+     "subPestanas": "es una ventana"
+    },
+    "medidas": {
+     "pagina": "match",
+     "altoPagina": 847,
+     "fondos": [
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 10410
+   }
+  },
+  "conferencia": {
+   "h": {
+    "fallas": [],
+    "salteadas": {
+     "subPestanas": "es una pantalla aparte"
+    },
+    "medidas": {
+     "pagina": "match",
+     "altoPagina": 720,
+     "fondos": [
+      "assets/ui/victoria-fondo.webp",
+      "assets/ui/fondo-horizontal-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 11584
+   },
+   "v": {
+    "fallas": [],
+    "salteadas": {
+     "subPestanas": "es una pantalla aparte"
+    },
+    "medidas": {
+     "pagina": "match",
+     "altoPagina": 844,
+     "fondos": [
+      "assets/ui/victoria-fondo.webp",
+      "assets/ui/fondo-vertical-suave.webp"
+     ],
+     "arriba": null,
+     "abajo": null,
+     "sub": null,
+     "ayuda": null,
+     "mosaicos": 0,
+     "clasesHtml": "md-sinanim"
+    },
+    "ms": 11637
+   }
+  }
+ },
+ "comparaciones": [
+  "comparar-nuevacarrera-h.jpg",
+  "comparar-cuenta-h.jpg",
+  "comparar-torneos-h.jpg",
+  "comparar-federacion-h.jpg",
+  "comparar-inicio-h.jpg",
+  "comparar-jugar-h.jpg",
+  "comparar-central-h.jpg",
+  "comparar-plantel-h.jpg",
+  "comparar-tacticas-h.jpg",
+  "comparar-fichajes-h.jpg",
+  "comparar-negociacion-h.jpg",
+  "comparar-finanzas-h.jpg",
+  "comparar-noticias-h.jpg",
+  "comparar-temporada-h.jpg",
+  "comparar-copas-h.jpg",
+  "comparar-previa-h.jpg",
+  "comparar-alineaciones-h.jpg",
+  "comparar-menu-h.jpg",
+  "comparar-final-h.jpg",
+  "comparar-nuevacarrera-v.jpg",
+  "comparar-cuenta-v.jpg",
+  "comparar-torneos-v.jpg",
+  "comparar-federacion-v.jpg",
+  "comparar-inicio-v.jpg",
+  "comparar-jugar-v.jpg",
+  "comparar-central-v.jpg",
+  "comparar-plantel-v.jpg",
+  "comparar-tacticas-v.jpg",
+  "comparar-fichajes-v.jpg",
+  "comparar-negociacion-v.jpg",
+  "comparar-finanzas-v.jpg",
+  "comparar-noticias-v.jpg",
+  "comparar-temporada-v.jpg",
+  "comparar-copas-v.jpg",
+  "comparar-previa-v.jpg",
+  "comparar-alineaciones-v.jpg",
+  "comparar-menu-v.jpg",
+  "comparar-final-v.jpg"
+ ],
+ "fallas": [],
+ "avisos": [],
+ "segundos": 335.8
+}

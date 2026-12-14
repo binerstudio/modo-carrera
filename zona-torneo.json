@@ -1,0 +1,499 @@
+{
+ "A": {
+  "id": "tmxnm58374s1",
+  "equipos": 32,
+  "tipo": "grupos-ko",
+  "grupos": 8,
+  "clasifican": 2,
+  "motor": "v2",
+  "club": "Atlanta United",
+  "vista": "ver"
+ },
+ "B": {
+  "club": "Atlanta United",
+  "entra": "Steven Alzate",
+  "sale": "Fafà Picault",
+  "penales": "Steven Alzate",
+  "guardado": {
+   "form": "4-4-2",
+   "estilo": "Contraataque",
+   "mentalidad": 80,
+   "presion": 50,
+   "ancho": 50,
+   "profundidad": 50,
+   "ritmo": 50,
+   "capitan": "Lucas Hoyos",
+   "penales": "Steven Alzate",
+   "libres": "",
+   "corners": "",
+   "xi": [
+    "Lucas Hoyos",
+    "Júnior Alonso",
+    "Paulo Díaz",
+    "Enea Mihaj",
+    "Elías Báez",
+    "Miguel Almirón",
+    "Alexey Miranchuk",
+    "Giuliano Galoppo",
+    "Breel Embolo",
+    "Sergio Santos",
+    "Steven Alzate"
+   ]
+  },
+  "otro": "4-3-3",
+  "v2": {
+   "k": "0|AZ|Atlanta United",
+   "motor": "v2",
+   "form": "4-4-2",
+   "xi": [
+    "Lucas Hoyos",
+    "Júnior Alonso",
+    "Paulo Díaz",
+    "Enea Mihaj",
+    "Elías Báez",
+    "Miguel Almirón",
+    "Alexey Miranchuk",
+    "Giuliano Galoppo",
+    "Breel Embolo",
+    "Sergio Santos",
+    "Steven Alzate"
+   ]
+  },
+  "equipoV3": {
+   "form": "4-4-2",
+   "estilo": "Contraataque",
+   "mentalidad": 80,
+   "pen": "Steven Alzate"
+  }
+ },
+ "C": {
+  "jugadosV3": [
+   {
+    "par": [
+     "Benfica",
+     "Newcastle"
+    ],
+    "modo": "completo",
+    "r": {
+     "m": "v3",
+     "gh": 2,
+     "ga": 4,
+     "vivo": 1,
+     "form": [
+      "4-3-3",
+      "4-3-3"
+     ]
+    }
+   },
+   {
+    "par": [
+     "Vitória",
+     "Vancouver Whitecaps"
+    ],
+    "modo": "mejores",
+    "r": {
+     "m": "v3",
+     "gh": 1,
+     "ga": 0,
+     "vivo": 1,
+     "form": [
+      "4-3-3",
+      "4-3-3"
+     ]
+    }
+   },
+   {
+    "par": [
+     "Bayern München",
+     "Manchester City"
+    ],
+    "modo": "simular",
+    "r": {
+     "m": "v3",
+     "gh": 2,
+     "ga": 0,
+     "vivo": 1,
+     "form": [
+      "4-3-3",
+      "4-3-3"
+     ]
+    }
+   },
+   {
+    "par": [
+     "Al-Ittihad",
+     "Inter Miami"
+    ],
+    "modo": "simular",
+    "r": {
+     "m": "v3",
+     "gh": 3,
+     "ga": 3,
+     "vivo": 1,
+     "form": [
+      "4-3-3",
+      "4-3-3"
+     ]
+    }
+   },
+   {
+    "par": [
+     "Al-Ittihad",
+     "Paris Saint-Germain"
+    ],
+    "modo": "simular",
+    "r": {
+     "m": "v3",
+     "gh": 1,
+     "ga": 3,
+     "vivo": 1,
+     "form": [
+      "4-3-3",
+      "4-3-3"
+     ]
+    }
+   },
+   {
+    "par": [
+     "Paris Saint-Germain",
+     "Arsenal"
+    ],
+    "modo": "simular",
+    "r": {
+     "m": "v3",
+     "gh": 5,
+     "ga": 5,
+     "vivo": 1,
+     "form": [
+      "4-3-3",
+      "4-3-3"
+     ]
+    }
+   },
+   {
+    "par": [
+     "Paris Saint-Germain",
+     "Newcastle"
+    ],
+    "modo": "simular",
+    "r": {
+     "m": "v3",
+     "gh": 1,
+     "ga": 0,
+     "vivo": 1,
+     "form": [
+      "4-3-3",
+      "4-3-3"
+     ]
+    }
+   }
+  ],
+  "fechas": 6,
+  "ultimo": {
+   "titulares": [
+    [
+     0,
+     "Matvey Safonov"
+    ],
+    [
+     0,
+     "Achraf Hakimi"
+    ],
+    [
+     0,
+     "Nuno Mendes"
+    ],
+    [
+     0,
+     "Marquinhos (Paris Saint-Germain)"
+    ],
+    [
+     0,
+     "João Neves"
+    ],
+    [
+     0,
+     "Vitinha (Paris Saint-Germain)"
+    ],
+    [
+     0,
+     "Fabián Ruiz"
+    ],
+    [
+     0,
+     "Khvicha Kvaratskhelia"
+    ],
+    [
+     0,
+     "Ousmane Dembélé"
+    ],
+    [
+     0,
+     "Désiré Doué"
+    ],
+    [
+     1,
+     "Nick Pope"
+    ],
+    [
+     1,
+     "Malick Thiaw"
+    ],
+    [
+     1,
+     "Sven Botman"
+    ],
+    [
+     1,
+     "Fabian Schär"
+    ],
+    [
+     1,
+     "Jacob Ramsey"
+    ],
+    [
+     1,
+     "Harvey Barnes"
+    ],
+    [
+     1,
+     "Anthony Elanga"
+    ],
+    [
+     1,
+     "Lewis Hall"
+    ],
+    [
+     0,
+     "Willian Pacho"
+    ],
+    [
+     1,
+     "Joelinton"
+    ],
+    [
+     1,
+     "Yoane Wissa"
+    ],
+    [
+     1,
+     "Nico González"
+    ]
+   ],
+   "estado": "Paris Saint-Germain"
+  },
+  "v3Club": {
+   "m": "v3",
+   "form": "4-4-2",
+   "xi": [
+    "Lucas Hoyos",
+    "Júnior Alonso",
+    "Paulo Díaz",
+    "Enea Mihaj",
+    "Elías Báez",
+    "Miguel Almirón",
+    "Alexey Miranchuk",
+    "Giuliano Galoppo",
+    "Breel Embolo",
+    "Sergio Santos",
+    "Steven Alzate"
+   ],
+   "pen": "Steven Alzate",
+   "estilo": "Contraataque",
+   "jugo": [
+    "Lucas Hoyos",
+    "Júnior Alonso",
+    "Paulo Díaz",
+    "Enea Mihaj",
+    "Miguel Almirón",
+    "Alexey Miranchuk",
+    "Giuliano Galoppo",
+    "Breel Embolo",
+    "Sergio Santos",
+    "Steven Alzate",
+    "Elías Báez"
+   ]
+  },
+  "partido_completo": {
+   "min": 31,
+   "v3": true,
+   "cv": true
+  },
+  "preAntes": 4,
+  "consumidos": {
+   "pre": 0,
+   "v3": 4
+  },
+  "tabEstadísticas": true,
+  "tabAlineaciones": true,
+  "tabEventos": true,
+  "tabComentarios": true,
+  "tabResumen": true,
+  "cinta": {
+   "rt": "coment",
+   "puntitos": false,
+   "visorViejo": false
+  },
+  "capElim": 1,
+  "campeon": "Paris Saint-Germain",
+  "jugadas": 7,
+  "campeonEnPantalla": true,
+  "totales": {
+   "partidos": 63,
+   "v3": 8,
+   "v2": 55,
+   "conGoles": 61,
+   "conStats": 63,
+   "conDest": 63
+  }
+ },
+ "D": {
+  "pantallas": {
+   "1 Partidos": {
+    "botones": 29,
+    "vivos": 28,
+    "activos": 1,
+    "deshab": 0
+   },
+   "Previa": {
+    "botones": 5,
+    "vivos": 5,
+    "activos": 0,
+    "deshab": 0
+   },
+   "2 Tabla": {
+    "botones": 14,
+    "vivos": 12,
+    "activos": 2,
+    "deshab": 0
+   },
+   "3 Calendario": {
+    "botones": 13,
+    "vivos": 11,
+    "activos": 2,
+    "deshab": 0
+   },
+   "4 Equipos": {
+    "botones": 20,
+    "vivos": 18,
+    "activos": 1,
+    "deshab": 1
+   },
+   "5 Editar equipo": {
+    "botones": 6,
+    "vivos": 6,
+    "activos": 0,
+    "deshab": 0
+   },
+   "5a Alineación": {
+    "botones": 27,
+    "vivos": 26,
+    "activos": 1,
+    "deshab": 0
+   },
+   "5b Plantilla": {
+    "botones": 2,
+    "vivos": 2,
+    "activos": 0,
+    "deshab": 0
+   },
+   "5c Tácticas": {
+    "botones": 15,
+    "vivos": 13,
+    "activos": 2,
+    "deshab": 0
+   },
+   "5d Capitán y roles": {
+    "botones": 2,
+    "vivos": 2,
+    "activos": 0,
+    "deshab": 0
+   },
+   "6 Ajustes": {
+    "botones": 14,
+    "vivos": 13,
+    "activos": 1,
+    "deshab": 0
+   },
+   "6 Gestionar equipos": {
+    "botones": 68,
+    "vivos": 68,
+    "activos": 0,
+    "deshab": 0
+   },
+   "6 Hoja Editar nombre": {
+    "botones": 2,
+    "vivos": 2,
+    "activos": 0,
+    "deshab": 0
+   },
+   "6 Hoja Editar temporada": {
+    "botones": 4,
+    "vivos": 4,
+    "activos": 0,
+    "deshab": 0
+   },
+   "6 Hoja Reglas de simulación": {
+    "botones": 12,
+    "vivos": 6,
+    "activos": 6,
+    "deshab": 0
+   },
+   "6 Hoja Eliminar torneo": {
+    "botones": 2,
+    "vivos": 2,
+    "activos": 0,
+    "deshab": 0
+   },
+   "7 Eliminatorias": {
+    "botones": 16,
+    "vivos": 13,
+    "activos": 3,
+    "deshab": 0
+   },
+   "8 Resumen del partido": {
+    "botones": 12,
+    "vivos": 10,
+    "activos": 1,
+    "deshab": 1
+   },
+   "9 Cuadro": {
+    "botones": 3,
+    "vivos": 3,
+    "activos": 0,
+    "deshab": 0
+   },
+   "10 Menú ⋮": {
+    "botones": 5,
+    "vivos": 5,
+    "activos": 0,
+    "deshab": 0
+   },
+   "10 Compartir": {
+    "botones": 4,
+    "vivos": 4,
+    "activos": 0,
+    "deshab": 0
+   },
+   "Partidos (terminado)": {
+    "botones": 12,
+    "vivos": 10,
+    "activos": 1,
+    "deshab": 1
+   }
+  },
+  "muertos": [],
+  "selGrupo": true,
+  "puntoGrupo": true,
+  "porRonda": true,
+  "total": 287,
+  "vivos": 263
+ },
+ "E": {
+  "desborde": 0,
+  "comparadas": 10,
+  "peso": 125942
+ },
+ "fallas": [],
+ "ok": true
+}

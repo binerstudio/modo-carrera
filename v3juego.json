@@ -1,0 +1,138 @@
+{
+ "ok": true,
+ "carrera": {
+  "motor": "v2",
+  "v3": true,
+  "opcionMotor": false,
+  "filaMotor": false,
+  "esV3": true,
+  "version": "3.0.0-e6"
+ },
+ "previo": {
+  "v3": true,
+  "v2": true,
+  "previa": true,
+  "aviso": true
+ },
+ "vivo": {
+  "minuto": 11,
+  "fase": "first",
+  "h": 1,
+  "a": 1,
+  "tiros": [
+   4,
+   2
+  ],
+  "pos": 62
+ },
+ "cambio": {
+  "hecho": true,
+  "entra": "Santiago Beltrán",
+  "clave": "o12"
+ },
+ "fin": {
+  "done": true,
+  "h": 5,
+  "a": 1,
+  "golesRelato": [
+   5,
+   1
+  ],
+  "tiros": [
+   13,
+   8
+  ],
+  "alArco": [
+   7,
+   4
+  ],
+  "pos": 57,
+  "ratings": 15,
+  "historial": 1,
+  "ultimo": {
+   "result": "W",
+   "h": 5,
+   "a": 1,
+   "opp": "Newell's Old Boys",
+   "venue": "h",
+   "season": 2026,
+   "round": 1,
+   "shots": [
+    13,
+    8
+   ],
+   "pos": 57
+  },
+  "minuto": 97,
+  "tiposGol": [
+   "rebote",
+   "area",
+   "area",
+   "area",
+   "individual",
+   "pen"
+  ],
+  "entroCambio": true,
+  "eventos": 48
+ },
+ "fechas": {
+  "res": [
+   [
+    "River Plate",
+    "Aldosivi",
+    0,
+    0
+   ],
+   [
+    "River Plate",
+    "Unión",
+    1,
+    0
+   ],
+   [
+    "River Plate",
+    "Talleres",
+    0,
+    1
+   ],
+   [
+    "River Plate",
+    "Estudiantes de La Plata",
+    2,
+    0
+   ],
+   [
+    "River Plate",
+    "Atlético Tucumán",
+    2,
+    2
+   ]
+  ],
+  "v3": 5,
+  "round": 6,
+  "jugados": 90,
+  "porFecha": 15,
+  "id": "cmxnlg0fxybze",
+  "points": 11
+ },
+ "recarga": {
+  "id": "cmxnlg0fxybze",
+  "round": 6,
+  "points": 11,
+  "v3": true,
+  "motor": "v2"
+ },
+ "vuelta": {
+  "partidoV3": false,
+  "v2": true,
+  "aviso": true,
+  "con2D": false,
+  "termino": true,
+  "marcadorOk": true,
+  "siguienteV3": true,
+  "v3career": true,
+  "motor": "v2"
+ },
+ "errores": [],
+ "fallas": []
+}

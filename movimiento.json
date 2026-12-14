@@ -1,0 +1,576 @@
+{
+ "url": "http://localhost:8080/index.html",
+ "pasos": [
+  {
+   "paso": "inicio",
+   "activa": "home",
+   "enElActo": {
+    "activas": 1,
+    "clones": 0,
+    "animaciones": 0
+   },
+   "despues": {
+    "animaciones": [],
+    "clones": 0,
+    "opacos": []
+   }
+  },
+  {
+   "paso": "nueva carrera (River Plate)",
+   "activa": "dashboard",
+   "enElActo": {
+    "activas": 1,
+    "clones": 1,
+    "animaciones": 6
+   },
+   "despues": {
+    "animaciones": [],
+    "clones": 0,
+    "opacos": []
+   }
+  },
+  {
+   "paso": "central",
+   "activa": "dashboard",
+   "enElActo": {
+    "activas": 1,
+    "clones": 0,
+    "animaciones": 0
+   },
+   "despues": {
+    "animaciones": [],
+    "clones": 0,
+    "opacos": []
+   }
+  },
+  {
+   "paso": "pestaña squad",
+   "activa": "squad",
+   "enElActo": {
+    "activas": 1,
+    "clones": 1,
+    "animaciones": 16
+   },
+   "despues": {
+    "animaciones": [],
+    "clones": 0,
+    "opacos": []
+   }
+  },
+  {
+   "paso": "pestaña market",
+   "activa": "market",
+   "enElActo": {
+    "activas": 1,
+    "clones": 1,
+    "animaciones": 9
+   },
+   "despues": {
+    "animaciones": [],
+    "clones": 0,
+    "opacos": []
+   }
+  },
+  {
+   "paso": "pestaña board",
+   "activa": "board",
+   "enElActo": {
+    "activas": 1,
+    "clones": 1,
+    "animaciones": 13
+   },
+   "despues": {
+    "animaciones": [],
+    "clones": 0,
+    "opacos": []
+   }
+  },
+  {
+   "paso": "pestaña m12cal",
+   "activa": "league",
+   "enElActo": {
+    "activas": 1,
+    "clones": 1,
+    "animaciones": 67
+   },
+   "despues": {
+    "animaciones": [],
+    "clones": 0,
+    "opacos": []
+   }
+  },
+  {
+   "paso": "pestaña dashboard",
+   "activa": "dashboard",
+   "enElActo": {
+    "activas": 1,
+    "clones": 1,
+    "animaciones": 61
+   },
+   "despues": {
+    "animaciones": [],
+    "clones": 0,
+    "opacos": []
+   }
+  },
+  {
+   "paso": "después de cambios seguidos",
+   "activa": "dashboard",
+   "enElActo": {
+    "activas": 1,
+    "clones": 1,
+    "animaciones": 11
+   },
+   "despues": {
+    "animaciones": [],
+    "clones": 0,
+    "opacos": []
+   }
+  },
+  {
+   "paso": "clic después del teclado",
+   "activa": "dashboard",
+   "enElActo": {
+    "activas": 1,
+    "clones": 1,
+    "animaciones": 9
+   },
+   "despues": {
+    "animaciones": [],
+    "clones": 0,
+    "opacos": []
+   }
+  },
+  {
+   "paso": "sub-pestaña",
+   "activa": "negos",
+   "enElActo": {
+    "activas": 1,
+    "clones": 1,
+    "animaciones": 11
+   },
+   "despues": {
+    "animaciones": [],
+    "clones": 0,
+    "opacos": []
+   }
+  },
+  {
+   "paso": "abrir ventana",
+   "activa": "negos",
+   "enElActo": {
+    "activas": 1,
+    "clones": 0,
+    "animaciones": 2
+   },
+   "despues": {
+    "animaciones": [],
+    "clones": 0,
+    "opacos": []
+   }
+  },
+  {
+   "paso": "cerrar ventana",
+   "activa": "negos",
+   "enElActo": {
+    "activas": 1,
+    "clones": 0,
+    "animaciones": 3
+   },
+   "despues": {
+    "animaciones": [],
+    "clones": 0,
+    "opacos": []
+   }
+  },
+  {
+   "paso": "después de la capa",
+   "activa": "dashboard",
+   "enElActo": {
+    "activas": 1,
+    "clones": 0,
+    "animaciones": 4
+   },
+   "despues": {
+    "animaciones": [],
+    "clones": 0,
+    "opacos": []
+   }
+  },
+  {
+   "paso": "después de la hoja y el interruptor",
+   "activa": "dashboard",
+   "enElActo": {
+    "activas": 1,
+    "clones": 0,
+    "animaciones": 0
+   },
+   "despues": {
+    "animaciones": [],
+    "clones": 0,
+    "opacos": []
+   }
+  },
+  {
+   "paso": "previa (openMatch)",
+   "activa": "match",
+   "enElActo": {
+    "activas": 1,
+    "clones": 1,
+    "animaciones": 17
+   },
+   "despues": {
+    "animaciones": [],
+    "clones": 0,
+    "opacos": []
+   }
+  },
+  {
+   "paso": "después de simular",
+   "activa": "match",
+   "enElActo": {
+    "activas": 1,
+    "clones": 0,
+    "animaciones": 1
+   },
+   "despues": {
+    "animaciones": [],
+    "clones": 0,
+    "opacos": []
+   }
+  },
+  {
+   "paso": "celular · nueva carrera",
+   "activa": "dashboard",
+   "enElActo": {
+    "activas": 1,
+    "clones": 1,
+    "animaciones": 7
+   },
+   "despues": {
+    "animaciones": [],
+    "clones": 0,
+    "opacos": []
+   }
+  },
+  {
+   "paso": "celular · central",
+   "activa": "dashboard",
+   "enElActo": {
+    "activas": 1,
+    "clones": 0,
+    "animaciones": 0
+   },
+   "despues": {
+    "animaciones": [],
+    "clones": 0,
+    "opacos": []
+   }
+  },
+  {
+   "paso": "celular · plantel",
+   "activa": "squad",
+   "enElActo": {
+    "activas": 1,
+    "clones": 1,
+    "animaciones": 10
+   },
+   "despues": {
+    "animaciones": [],
+    "clones": 0,
+    "opacos": []
+   }
+  },
+  {
+   "paso": "celular · central otra vez",
+   "activa": "dashboard",
+   "enElActo": {
+    "activas": 1,
+    "clones": 1,
+    "animaciones": 9
+   },
+   "despues": {
+    "animaciones": [],
+    "clones": 0,
+    "opacos": []
+   }
+  },
+  {
+   "paso": "celular · abrir hoja",
+   "activa": "dashboard",
+   "enElActo": {
+    "activas": 1,
+    "clones": 0,
+    "animaciones": 2
+   },
+   "despues": {
+    "animaciones": [],
+    "clones": 0,
+    "opacos": []
+   }
+  },
+  {
+   "paso": "celular · hoja cerrada",
+   "activa": "dashboard",
+   "enElActo": {
+    "activas": 1,
+    "clones": 0,
+    "animaciones": 3
+   },
+   "despues": {
+    "animaciones": [],
+    "clones": 0,
+    "opacos": []
+   }
+  },
+  {
+   "paso": "celular · hoja que vuelve",
+   "activa": "dashboard",
+   "enElActo": {
+    "activas": 1,
+    "clones": 0,
+    "animaciones": 1
+   },
+   "despues": {
+    "animaciones": [],
+    "clones": 0,
+    "opacos": []
+   }
+  },
+  {
+   "paso": "acostado · nueva carrera",
+   "activa": "dashboard",
+   "enElActo": {
+    "activas": 1,
+    "clones": 1,
+    "animaciones": 6
+   },
+   "despues": {
+    "animaciones": [],
+    "clones": 0,
+    "opacos": []
+   }
+  },
+  {
+   "paso": "acostado · central",
+   "activa": "dashboard",
+   "enElActo": {
+    "activas": 1,
+    "clones": 0,
+    "animaciones": 0
+   },
+   "despues": {
+    "animaciones": [],
+    "clones": 0,
+    "opacos": []
+   }
+  },
+  {
+   "paso": "acostado · fichajes",
+   "activa": "market",
+   "enElActo": {
+    "activas": 1,
+    "clones": 1,
+    "animaciones": 10
+   },
+   "despues": {
+    "animaciones": [],
+    "clones": 0,
+    "opacos": []
+   }
+  }
+ ],
+ "reglasCss": 83,
+ "apagado": {
+  "webdriver": true,
+  "off": 1,
+  "clase": false,
+  "on": false,
+  "envuelto": false,
+  "marcadores": 0,
+  "clones": 0,
+  "animaciones": 0
+ },
+ "prendido": {
+  "off": 0,
+  "clase": true,
+  "on": true,
+  "envuelto": true,
+  "api": []
+ },
+ "marcadorInicio": {
+  "hay": true,
+  "cont": true,
+  "activa": true,
+  "dif": 0.0625,
+  "fondo": "rgb(242, 194, 48) | rgba(0, 0, 0, 0) 0px 0px 22px 0px"
+ },
+ "marcadorCentral": {
+  "hay": true,
+  "cont": true,
+  "activa": true,
+  "dif": 0.421875,
+  "fondo": "rgb(242, 194, 48) | rgba(0, 0, 0, 0) 0px 0px 22px 0px"
+ },
+ "pestañas": [
+  "dashboard",
+  "squad",
+  "market",
+  "board",
+  "m12cal"
+ ],
+ "pestañasConVistaViejaEncima": 5,
+ "aMitad": {
+  "corrida": 0,
+  "activas": 1,
+  "vieja": "dashboard",
+  "viejaActiva": false,
+  "eventos": "none",
+  "corriendo": 10,
+  "marcadorEnViaje": true,
+  "tocable": true,
+  "viejas": 1,
+  "activas2": 1
+ },
+ "teclado": {
+  "activa": "squad",
+  "gesto": true,
+  "viejas": 0,
+  "marcador": {
+   "hay": true,
+   "cont": true,
+   "activa": true,
+   "dif": 0.421875,
+   "fondo": "rgb(242, 194, 48) | rgba(0, 0, 0, 0) 0px 0px 22px 0px"
+  },
+  "corriendo": [],
+  "movio": 0,
+  "gestoDespues": false
+ },
+ "subPestaña": "fila",
+ "marcadorSub": {
+  "hay": true,
+  "cont": true,
+  "activa": true,
+  "dif": 0.375,
+  "fondo": "rgba(0, 0, 0, 0) | rgb(242, 194, 48) 0px -2px 0px 0px inset"
+ },
+ "ventana": {
+  "abierta": true,
+  "display": "flex",
+  "opacidad": "1",
+  "transform": "none"
+ },
+ "ventanaPropia": {
+  "queda": true,
+  "eventos": "none",
+  "sale": [
+   160,
+   160
+  ],
+  "despues": 0
+ },
+ "cambio": {
+  "clon": true,
+  "ids": 0,
+  "eventos": "none",
+  "inerte": true,
+  "repetidos": 1,
+  "nuevo": "dos"
+ },
+ "caja": {
+  "antes": "$15M",
+  "juego": "$22M",
+  "alFinal": "$22M",
+  "pasos": 8,
+  "intermedios": 6,
+  "repuesto": true
+ },
+ "capa": {
+  "abajoSeVa": true,
+  "entra": 4,
+  "abajoOculto": true,
+  "quieta": true,
+  "repintado": {
+   "viejas": 0,
+   "entra": 0
+  },
+  "cerrada": {
+   "encima": true,
+   "inerte": true,
+   "eventos": "none",
+   "abajoVisible": true,
+   "tocable": true,
+   "ids": 1
+  },
+  "despues": {
+   "viejas": 0,
+   "abajoVisible": true
+  },
+  "revive": {
+   "sigue": true
+  }
+ },
+ "hojaQueLlega": {
+  "reposo": false,
+  "alPedir": true,
+  "alLlegar": true,
+  "despues": false,
+  "durMientras": "0s",
+  "durDespues": "0.16s, 0.16s, 0.2s, 0.2s, 0.2s"
+ },
+ "interruptor": {
+  "x0": 0,
+  "medio": 18.1235,
+  "anim": 2,
+  "on": "true",
+  "fin": 20
+ },
+ "simular": {
+  "ms": 962,
+  "terminado": true
+ },
+ "finalSimulado": {
+  "hay": true,
+  "coreografia": 0,
+  "boton": 1
+ },
+ "marcadorCelular": {
+  "hay": true,
+  "cont": true,
+  "activa": true,
+  "dif": 0,
+  "fondo": "rgb(242, 194, 48) | none"
+ },
+ "hoja": {
+  "arrastrando": "matrix(1, 0, 0, 1, 0, 154)",
+  "abiertaAlSoltar": false
+ },
+ "acostado": {
+  "acostado": true,
+  "mide": true,
+  "antes": [
+   48,
+   58,
+   748
+  ],
+  "vieja": [
+   48,
+   58,
+   748
+  ],
+  "corrida": 0
+ },
+ "letraTarde": {
+  "hay": true,
+  "cont": true,
+  "activa": true,
+  "dif": 0.0625,
+  "fondo": "rgb(242, 194, 48) | rgba(0, 0, 0, 0) 0px 0px 22px 0px",
+  "letras": 4,
+  "tarde": true
+ },
+ "errores": [],
+ "fallas": [],
+ "segundos": 53.2
+}

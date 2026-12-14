@@ -1,0 +1,1342 @@
+{
+ "cal": {
+  "marcadas": 3,
+  "barra": "3 fechas marcadasCancelarSimular 3 fechas",
+  "antes": 0,
+  "despues": 3,
+  "jugadas3": true,
+  "siguiente": true
+ },
+ "rival": {
+  "txt": " Premier League · Fecha 6Liverpooldomingo, 6 de septiembre · Local Posición8ºde 20 · Premier LeagueGRL86Tu equipo: 86 FormaGPG GoleadoresAlexander Isak2Bradley Barcola2Florian Wirtz1 Simular hasta esta fechaCerrar",
+  "d": {
+   "pos": 8,
+   "de": 20,
+   "liga": "Premier League",
+   "forma": [
+    "W",
+    "L",
+    "W"
+   ],
+   "gol": [
+    [
+     "Alexander Isak",
+     2
+    ],
+    [
+     "Bradley Barcola",
+     2
+    ],
+    [
+     "Florian Wirtz",
+     1
+    ]
+   ],
+   "grl": 86
+  },
+  "pend": 5,
+  "j": 7,
+  "hasta": true,
+  "noMas": true,
+  "page": "league"
+ },
+ "otras": {
+  "filas": 20,
+  "primero": "Betis",
+  "ftPrimero": "Betis",
+  "res": 10,
+  "conRes": 10,
+  "gol": 30,
+  "opts": 279,
+  "copa": "Ligas y competicionesLigas del mundo y copasLiga o competiciónLiga Profesional ArgentinaDivisión ProfesionalBrasileirão Série ALiga de PrimeraLiga BetPlayLigaPr",
+  "copaFilas": 36
+ },
+ "sel": {
+  "round": 19,
+  "of": [
+   "Inglaterra",
+   "Portugal"
+  ],
+  "rep": 92,
+  "nat": "Portugal",
+  "acepto": true,
+  "conv": [
+   "David Raya",
+   "Ezri Konsa",
+   "Martín Zubimendi",
+   "Martin Ødegaard",
+   "Mikel Merino",
+   "Riccardo Calafiori",
+   "Christos Tzolis",
+   "Ben White",
+   "Declan Rice",
+   "Jurriën Timber",
+   "William Saliba",
+   "Bukayo Saka",
+   "Eberechi Eze",
+   "Viktor Gyökeres"
+  ],
+  "ausente": 0,
+  "iaFuera": {
+   "club": "Manchester City",
+   "quit": 12
+  },
+  "usa": true,
+  "nuevo": "Jota"
+ },
+ "selPartido": {
+  "pend": {
+   "c": "nl2026",
+   "si": 4,
+   "ref": 20,
+   "a": "Portugal",
+   "b": "Bélgica",
+   "ko": 0,
+   "k": "2026:mar",
+   "r": 28
+  },
+  "round": 28
+ },
+ "selJuego": {
+  "ok": true,
+  "activo": true,
+  "club": "Portugal",
+  "home": "Portugal",
+  "away": "Bélgica",
+  "nat": "Portugal",
+  "v3": true,
+  "p": {
+   "c": "nl2026",
+   "si": 4,
+   "ref": 20,
+   "a": "Portugal",
+   "b": "Bélgica",
+   "ko": 0,
+   "k": "2026:mar",
+   "r": 28
+  }
+ },
+ "selRes": {
+  "club": "Arsenal",
+  "res": {
+   "gl": 4,
+   "gv": 1,
+   "v3": true
+  },
+  "guardado": [
+   4,
+   1,
+   null,
+   null
+  ],
+  "grupo": false,
+  "pj": 1,
+  "otroPend": {
+   "c": "nl2026",
+   "si": 4,
+   "ref": 21,
+   "a": "Bélgica",
+   "b": "Portugal",
+   "ko": 0,
+   "k": "2026:mar",
+   "r": 28
+  }
+ },
+ "cant": {
+  "juv": 2,
+  "fake": 0,
+  "ej": [
+   "Adam Gee DEF 52/71",
+   "Ewan Jones MED 48/62"
+  ],
+  "enRes": true,
+  "fuera1": true,
+  "vuelve": true,
+  "subio": true,
+  "cedido": "Nathan White",
+  "a": "Ipswich Town",
+  "enClub": true,
+  "cedidos": 1
+ },
+ "cantVuelta": {
+  "vuelve": true,
+  "cedidos": 0,
+  "nuevos": 4
+ },
+ "mundo": {
+  "brecha": [
+   2.241,
+   2.35,
+   2.212,
+   2.995
+  ],
+  "temporadas": [
+   {
+    "s": 2026,
+    "verano": {
+     "total": 781,
+     "tipos": {
+      "vuelve de préstamo": 31,
+      "traspaso": 660,
+      "préstamo": 90
+     },
+     "debiles": {
+      "n": 916,
+      "mejoran": 303,
+      "suben": 597,
+      "brecha": [
+       2.393,
+       2.217
+      ]
+     }
+    },
+    "invierno": {
+     "total": 166,
+     "tipos": {
+      "traspaso": 135,
+      "préstamo": 31
+     },
+     "debiles": {
+      "n": 945,
+      "mejoran": 68,
+      "suben": 151,
+      "brecha": [
+       2.407,
+       2.399
+      ]
+     }
+    },
+    "hist": [
+     {
+      "name": "Copa Oro de la CONCACAF 2027",
+      "teams": 16,
+      "champ": "Costa Rica",
+      "runner": "México",
+      "final": [
+       "México",
+       "Costa Rica",
+       2,
+       3,
+       null
+      ]
+     },
+     {
+      "name": "Copa Africana de Naciones 2027",
+      "teams": 24,
+      "champ": "RD Congo",
+      "runner": "Costa de Marfil",
+      "final": [
+       "Costa de Marfil",
+       "RD Congo",
+       1,
+       2,
+       null
+      ]
+     },
+     {
+      "name": "UEFA Nations League 2026-27",
+      "teams": 54,
+      "champ": "Países Bajos",
+      "runner": "Francia",
+      "final": [
+       "Francia",
+       "Países Bajos",
+       0,
+       1,
+       null
+      ]
+     },
+     {
+      "name": "Copa Asiática 2027",
+      "teams": 24,
+      "champ": "Australia",
+      "runner": "Tayikistán",
+      "final": [
+       "Tayikistán",
+       "Australia",
+       0,
+       4,
+       null
+      ]
+     }
+    ],
+    "clas": {},
+    "comps": [
+     {
+      "id": "eleuro2028",
+      "fases": [
+       "UEFA · Grupos:96/176"
+      ]
+     }
+    ],
+    "juv": 4,
+    "juvFake": 0,
+    "noticias": [
+     "660 traspasos entre clubes y 90 préstamos",
+     "Deniz Gül pasa a Vélez Sarsfield",
+     "Gabriel Mec pasa a Vélez Sarsfield",
+     "Nicolas Bolcato pasa a Yunnan Yukun",
+     "Santiago Arzamendia pasa a Cremonese",
+     "Alan Barrionuevo pasa a Qarabağ",
+     "Jacobo Ortega pasa a Lanús",
+     "Williams Alarcón pasa a Girona",
+     "Maksim Voronov pasa a Banfield"
+    ],
+    "euro": null,
+    "brecha": 2.35
+   },
+   {
+    "s": 2027,
+    "verano": {
+     "total": 1087,
+     "tipos": {
+      "vuelve de préstamo": 118,
+      "libre": 170,
+      "retiro": 47,
+      "traspaso": 661,
+      "préstamo": 91
+     },
+     "debiles": {
+      "n": 1008,
+      "mejoran": 297,
+      "suben": 567,
+      "brecha": [
+       2.468,
+       2.324
+      ]
+     }
+    },
+    "invierno": {
+     "total": 165,
+     "tipos": {
+      "traspaso": 135,
+      "préstamo": 30
+     },
+     "debiles": {
+      "n": 1055,
+      "mejoran": 74,
+      "suben": 158,
+      "brecha": [
+       2.517,
+       2.476
+      ]
+     }
+    },
+    "hist": [
+     {
+      "name": "Copa de Naciones de la OFC 2028",
+      "teams": 8,
+      "champ": "Nueva Caledonia",
+      "runner": "Papúa Nueva Guinea",
+      "final": [
+       "Nueva Caledonia",
+       "Papúa Nueva Guinea",
+       4,
+       1,
+       null
+      ]
+     },
+     {
+      "name": "Copa América 2028",
+      "teams": 16,
+      "champ": "Argentina",
+      "runner": "Venezuela",
+      "final": [
+       "Venezuela",
+       "Argentina",
+       1,
+       5,
+       null
+      ]
+     },
+     {
+      "name": "Eurocopa 2028",
+      "teams": 24,
+      "champ": "España",
+      "runner": "Alemania",
+      "final": [
+       "España",
+       "Alemania",
+       2,
+       2,
+       [
+        5,
+        4
+       ]
+      ]
+     },
+     {
+      "name": "Copa Oro de la CONCACAF 2027",
+      "teams": 16,
+      "champ": "Costa Rica",
+      "runner": "México",
+      "final": [
+       "México",
+       "Costa Rica",
+       2,
+       3,
+       null
+      ]
+     },
+     {
+      "name": "Copa Africana de Naciones 2027",
+      "teams": 24,
+      "champ": "RD Congo",
+      "runner": "Costa de Marfil",
+      "final": [
+       "Costa de Marfil",
+       "RD Congo",
+       1,
+       2,
+       null
+      ]
+     },
+     {
+      "name": "UEFA Nations League 2026-27",
+      "teams": 54,
+      "champ": "Países Bajos",
+      "runner": "Francia",
+      "final": [
+       "Francia",
+       "Países Bajos",
+       0,
+       1,
+       null
+      ]
+     },
+     {
+      "name": "Copa Asiática 2027",
+      "teams": 24,
+      "champ": "Australia",
+      "runner": "Tayikistán",
+      "final": [
+       "Tayikistán",
+       "Australia",
+       0,
+       4,
+       null
+      ]
+     }
+    ],
+    "clas": {
+     "euro2028": 22
+    },
+    "comps": [
+     {
+      "id": "elwc2030",
+      "fases": [
+       "CONMEBOL · Todos contra todos:30/42",
+       "UEFA · Grupos:0/176",
+       "AFC · Grupos:0/90",
+       "CAF · Grupos:0/240",
+       "CONCACAF · Grupos:0/36",
+       "OFC · Semifinales:0/2"
+      ]
+     }
+    ],
+    "juv": 4,
+    "juvFake": 0,
+    "noticias": [
+     "661 traspasos entre clubes y 91 préstamos",
+     "Sergio Carreira pasa a Atalanta",
+     "Fabricio Pérez pasa a Crvena Zvezda",
+     "Ignacio Vazquez pasa a Widzew Łódź",
+     "Alexandro Maidana pasa a Pafos FC",
+     "Ignacio Abraham pasa a Al Shamal",
+     "Franco Cristaldo pasa a Tigres UANL",
+     "Martin Ortega pasa a HNK Rijeka",
+     "Elías Ingenthron pasa a Ceramica Cleopatra"
+    ],
+    "euro": {
+     "id": "euro",
+     "name": "Eurocopa 2028",
+     "year": 2028,
+     "teams": [
+      "Alemania",
+      "Turquía",
+      "Grecia",
+      "Chipre",
+      "Francia",
+      "Suecia",
+      "Ucrania",
+      "Kosovo",
+      "España",
+      "Bélgica",
+      "Escocia",
+      "Rusia",
+      "Inglaterra",
+      "Suiza",
+      "Polonia",
+      "Azerbaiyán",
+      "Italia",
+      "Serbia",
+      "Dinamarca",
+      "Eslovenia",
+      "Portugal",
+      "Países Bajos",
+      "Noruega",
+      "Irlanda"
+     ],
+     "champ": "España",
+     "runner": "Alemania",
+     "final": [
+      "España",
+      "Alemania",
+      2,
+      2,
+      [
+       5,
+       4
+      ]
+     ],
+     "tercero": null,
+     "ec": 1
+    },
+    "brecha": 2.212
+   },
+   {
+    "s": 2028,
+    "verano": {
+     "total": 1073,
+     "tipos": {
+      "vuelve de préstamo": 120,
+      "retiro": 31,
+      "libre": 170,
+      "traspaso": 661,
+      "préstamo": 91
+     },
+     "debiles": {
+      "n": 1246,
+      "mejoran": 357,
+      "suben": 695,
+      "brecha": [
+       2.727,
+       2.535
+      ]
+     }
+    },
+    "invierno": {
+     "total": 165,
+     "tipos": {
+      "traspaso": 135,
+      "préstamo": 30
+     },
+     "debiles": {
+      "n": 1331,
+      "mejoran": 80,
+      "suben": 147,
+      "brecha": [
+       2.759,
+       2.724
+      ]
+     }
+    },
+    "hist": [
+     {
+      "name": "Copa Oro de la CONCACAF 2029",
+      "teams": 16,
+      "champ": "Jamaica",
+      "runner": "Estados Unidos",
+      "final": [
+       "Jamaica",
+       "Estados Unidos",
+       3,
+       1,
+       null
+      ]
+     },
+     {
+      "name": "Copa Africana de Naciones 2029",
+      "teams": 24,
+      "champ": "Senegal",
+      "runner": "Ghana",
+      "final": [
+       "Senegal",
+       "Ghana",
+       2,
+       1,
+       null
+      ]
+     },
+     {
+      "name": "UEFA Nations League 2028-29",
+      "teams": 54,
+      "champ": "Francia",
+      "runner": "España",
+      "final": [
+       "Francia",
+       "España",
+       2,
+       1,
+       null
+      ]
+     },
+     {
+      "name": "Copa de Naciones de la OFC 2028",
+      "teams": 8,
+      "champ": "Nueva Caledonia",
+      "runner": "Papúa Nueva Guinea",
+      "final": [
+       "Nueva Caledonia",
+       "Papúa Nueva Guinea",
+       4,
+       1,
+       null
+      ]
+     },
+     {
+      "name": "Copa América 2028",
+      "teams": 16,
+      "champ": "Argentina",
+      "runner": "Venezuela",
+      "final": [
+       "Venezuela",
+       "Argentina",
+       1,
+       5,
+       null
+      ]
+     },
+     {
+      "name": "Eurocopa 2028",
+      "teams": 24,
+      "champ": "España",
+      "runner": "Alemania",
+      "final": [
+       "España",
+       "Alemania",
+       2,
+       2,
+       [
+        5,
+        4
+       ]
+      ]
+     },
+     {
+      "name": "Copa Oro de la CONCACAF 2027",
+      "teams": 16,
+      "champ": "Costa Rica",
+      "runner": "México",
+      "final": [
+       "México",
+       "Costa Rica",
+       2,
+       3,
+       null
+      ]
+     },
+     {
+      "name": "Copa Africana de Naciones 2027",
+      "teams": 24,
+      "champ": "RD Congo",
+      "runner": "Costa de Marfil",
+      "final": [
+       "Costa de Marfil",
+       "RD Congo",
+       1,
+       2,
+       null
+      ]
+     },
+     {
+      "name": "UEFA Nations League 2026-27",
+      "teams": 54,
+      "champ": "Países Bajos",
+      "runner": "Francia",
+      "final": [
+       "Francia",
+       "Países Bajos",
+       0,
+       1,
+       null
+      ]
+     },
+     {
+      "name": "Copa Asiática 2027",
+      "teams": 24,
+      "champ": "Australia",
+      "runner": "Tayikistán",
+      "final": [
+       "Tayikistán",
+       "Australia",
+       0,
+       4,
+       null
+      ]
+     }
+    ],
+    "clas": {
+     "euro2028": 22
+    },
+    "comps": [
+     {
+      "id": "elwc2030",
+      "fases": [
+       "CONMEBOL · Todos contra todos:42/42",
+       "UEFA · Grupos:96/176",
+       "AFC · Grupos:90/90",
+       "CAF · Grupos:240/240",
+       "CONCACAF · Grupos:0/36",
+       "OFC · Semifinales:2/2",
+       "OFC · Final:1/1"
+      ]
+     }
+    ],
+    "juv": 4,
+    "juvFake": 0,
+    "noticias": [
+     "661 traspasos entre clubes y 91 préstamos",
+     "David León pasa a Kalamata",
+     "Michael Kayode pasa a Inter",
+     "Ethan Nwaneri pasa a Real Madrid",
+     "Konstantinos Karetsas pasa a Inter",
+     "Charlie Cresswell pasa a Como",
+     "Pedro Lima pasa a Galatasaray",
+     "Oscar Bobb pasa a Real Sociedad",
+     "Vanderson pasa a Chelsea"
+    ],
+    "euro": {
+     "id": "euro",
+     "name": "Eurocopa 2028",
+     "year": 2028,
+     "teams": [
+      "Alemania",
+      "Turquía",
+      "Grecia",
+      "Chipre",
+      "Francia",
+      "Suecia",
+      "Ucrania",
+      "Kosovo",
+      "España",
+      "Bélgica",
+      "Escocia",
+      "Rusia",
+      "Inglaterra",
+      "Suiza",
+      "Polonia",
+      "Azerbaiyán",
+      "Italia",
+      "Serbia",
+      "Dinamarca",
+      "Eslovenia",
+      "Portugal",
+      "Países Bajos",
+      "Noruega",
+      "Irlanda"
+     ],
+     "champ": "España",
+     "runner": "Alemania",
+     "final": [
+      "España",
+      "Alemania",
+      2,
+      2,
+      [
+       5,
+       4
+      ]
+     ],
+     "tercero": null,
+     "ec": 1
+    },
+    "brecha": 2.995
+   }
+  ],
+  "juveniles": [
+   4,
+   4,
+   4,
+   4
+  ]
+ },
+ "torneos": {
+  "wc": {
+   "name": "Copa Mundial de la FIFA 2030",
+   "teams": 48,
+   "grupos": 12,
+   "fases": [
+    "Fase de grupos",
+    "Dieciseisavos de final",
+    "Octavos de final",
+    "Cuartos de final",
+    "Semifinales",
+    "Final"
+   ],
+   "partidos": 104,
+   "champ": "Francia",
+   "runner": "Suiza",
+   "tercero": "Bélgica"
+  },
+  "ca": {
+   "name": "Copa América 2028",
+   "teams": 16,
+   "grupos": 4,
+   "fases": [
+    "Fase de grupos",
+    "Cuartos de final",
+    "Semifinales",
+    "Final"
+   ],
+   "partidos": 32,
+   "champ": "México",
+   "runner": "Argentina",
+   "tercero": "Uruguay"
+  }
+ },
+ "kb": 1080,
+ "pantallas": {
+  "390-oscuro": {
+   "01-calendario-marcado": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "02-rival": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "03-otras-ligas-tabla": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "04-otras-ligas-resultados": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "05-otras-ligas-estadisticas": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "06-copa-continental": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "07-internacional": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "08-nations-league": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "09-ranking": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "10-ofertas-seleccion": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "11-mi-seleccion": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "12-juveniles": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "13-reserva": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "14-ceder": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "15-plantel": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   }
+  },
+  "390-claro": {
+   "01-calendario-marcado": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "02-rival": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "03-otras-ligas-tabla": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "04-otras-ligas-resultados": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "05-otras-ligas-estadisticas": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "06-copa-continental": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "07-internacional": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "08-nations-league": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "09-ranking": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "10-ofertas-seleccion": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "11-mi-seleccion": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "12-juveniles": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "13-reserva": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "14-ceder": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "15-plantel": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   }
+  },
+  "1280-oscuro": {
+   "01-calendario-marcado": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "02-rival": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "03-otras-ligas-tabla": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "04-otras-ligas-resultados": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "05-otras-ligas-estadisticas": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "06-copa-continental": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "07-internacional": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "08-nations-league": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "09-ranking": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "10-ofertas-seleccion": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "11-mi-seleccion": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "12-juveniles": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "13-reserva": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "14-ceder": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "15-plantel": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   }
+  },
+  "1280-claro": {
+   "01-calendario-marcado": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "02-rival": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "03-otras-ligas-tabla": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "04-otras-ligas-resultados": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "05-otras-ligas-estadisticas": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "06-copa-continental": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "07-internacional": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "08-nations-league": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "09-ranking": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "10-ofertas-seleccion": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "11-mi-seleccion": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "12-juveniles": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "13-reserva": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "14-ceder": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 1,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   },
+   "15-plantel": {
+    "fuera": [],
+    "nFuera": 0,
+    "ancho": false,
+    "filas": 0,
+    "dorados": [],
+    "nDorados": 0,
+    "rayas": []
+   }
+  }
+ },
+ "fallas": [],
+ "errores": [],
+ "ok": true
+}
