@@ -16,6 +16,7 @@ export default {
         chips: [...document.querySelectorAll('#enNC .en-chips button')].map(b => b.textContent.trim()), chipOn: t('#enNC .en-chips .en-on'), logo: !!q('#enNC .en-chips button:first-child img'),
         orden: t('#enNC .en-ord'), elegido: t('#enNC .en-ck.en-on b'), viejoElegido: t('#m12NC .cgr > .on b'), grl: t('#enNC .en-ck.en-on small'),
         panel: ve(q('#enNC .en-clb h2')) ? t('#enNC .en-clb h2') : '', empezar: ve(q('#enNC .en-clb .en-btn')) || ve(q('#enNC .en-selb .en-btn')),
+        altoEscudo: q('#enNC .en-ck') ? +q('#enNC .en-ck').getBoundingClientRect().height.toFixed(2) : 0, altoPanel: ve(q('#enNC .en-clb')) && !(selb && ve(selb)) ? +q('#enNC .en-clb').getBoundingClientRect().height.toFixed(2) : null,
         selb: selb && ve(selb) ? { b: t('#enNC .en-selb b'), abajo: Math.round(innerHeight - sr.bottom), fija: getComputedStyle(selb).position } : null,
         volver: ve(q('#enTopI .top .vo')) || ve(q('#fxHelp .vo')),
         barra: { logo: ve(q('#enTopI .top .logo')), gemas: ve(q('#enTopI .st .gm')), campana: ve(q('#enTopI .st .nt')), cuenta: ve(q('#enTopI .st .usr')), escudo: ve(q('#enTopI .st .esc')),
@@ -32,6 +33,10 @@ export default {
     if (!/\d+ equipos/.test(N.orden) || !/Ordenar/.test(N.orden)) f.push(`nuevacarrera: falta la cantidad de equipos y el orden («${N.orden}»)`);
     if (N.elegido !== 'River Plate' || N.viejoElegido !== 'River Plate') f.push(`nuevacarrera: River Plate no queda marcado (nuevo «${N.elegido}», 13.0 «${N.viejoElegido}»)`);
     if (!/^\d+ GRL/.test(N.grl)) f.push(`nuevacarrera: el escudo no muestra la media («${N.grl}»)`);
+    /* las filas de escudos miden lo de la guía: 134,67 px en horizontal (tres y sus separaciones = los 420 px del panel del elegido) y 134,5 en el celular
+       (en el celular acostado la composición va escalada: ahí no se mide) */
+    if (!ctx.acostado) { const va = ctx.vertical ? 134.5 : 134.67; if (Math.abs(N.altoEscudo - va) > .2) f.push(`nuevacarrera: los escudos miden ${N.altoEscudo} px de alto (van ${va})`) }
+    if (!ctx.vertical && !ctx.acostado && N.altoPanel != null && Math.abs(N.altoPanel - 420) > .2) f.push(`nuevacarrera: el panel del elegido mide ${N.altoPanel} px de alto (van 420)`);
     if (!N.empezar) f.push('nuevacarrera: no se ve Empezar');
     if (!N.volver) f.push('nuevacarrera: no hay cómo volver');
     /* la barra de arriba del inicio (objetivo: logo, gemas, notificaciones y cuenta), pegada arriba y sin el escudo; la cabecera empieza donde termina */

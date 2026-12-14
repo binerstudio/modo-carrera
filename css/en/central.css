@@ -110,6 +110,9 @@ body.fx #dashboard>#m12Club,body.fx #dashboard>:not(#fxHub){display:none!importa
  /* los días de AVANZAR miden lo que su contenido, como en la objetivo (62 px). El `height:84px` portado no vale en Chromium
     (flex:1 en una columna sin alto fijo), pero el motor de Safari sí lo aplicaba y el bloque salía 22 px más alto */
  .en-days{height:auto}
+ /* el brillo de AVANZAR no sube sobre la barra de arriba: en la objetivo el bloque corta justo en su borde superior (ahí empieza
+    main, que en vertical recorta lo que sobresale). A los costados lo recorta la raíz (css/fifa.css); hacia abajo sigue */
+ .en-av{clip-path:inset(0 -40px -40px)}
  .en-nw button{margin:0 14px 7px}
  .en-nw button:nth-child(3){display:none}
  .en-ctb .en-tb td:nth-child(2)>span:last-child{max-width:calc(100cqw - 172px)}

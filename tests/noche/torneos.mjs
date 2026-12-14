@@ -17,7 +17,7 @@ export default {
         tapaTop: (() => { const t = document.querySelector('#miH .top'); if (!t) return 'sin #miH .top'; const r = R(t), x = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return x && t.contains(x) ? '' : (x && (x.id || x.className)) })(),
         acciones: c0 ? ['Continuar', 'Tabla', 'Calendario', 'Equipos', 'Ajustes'].filter(t => ![...c0.querySelectorAll('.acc button')].some(b => ve(b) && b.textContent.includes(t))) : ['(sin tarjeta)'],
         pie: !!c0 && ve(c0.querySelector('.pie')), mn: !!c0 && ve(c0.querySelector('.mn')), escudos: c0 ? c0.querySelectorAll('.en-crs img').length : 0,
-        pct: c0 ? (c0.querySelector('.en-tcl small') || {}).textContent : '', fq: fq.length, nuevo: ve(el && el.querySelector('.en-tc.en-new')) } });
+        pct: c0 ? (c0.querySelector('.en-tcl small') || {}).textContent : '', altoPct: c0 && c0.querySelector('.en-tcl') ? +c0.querySelector('.en-tcl').getBoundingClientRect().height.toFixed(1) : null, fq: fq.length, nuevo: ve(el && el.querySelector('.en-tc.en-new')) } });
     if (ctx.memo.torneos && ctx.memo.torneos.error) f.push('torneos: no se pudieron crear los torneos de ejemplo: ' + ctx.memo.torneos.error);
     if (!T.abierto || !T.lista) f.push('torneos: no se abrió la lista de #mcTor');
     if (T.tarjetas < 2) f.push(`torneos: se ven ${T.tarjetas} tarjetas de «Mis torneos» (van 2)`);
@@ -31,6 +31,7 @@ export default {
     if (!T.pie || !T.mn) f.push('torneos: falta la instancia (.pie) o el menú (.mn) de la tarjeta');
     if (T.escudos < 4) f.push(`torneos: la tarjeta muestra ${T.escudos} escudos (van 4)`);
     if (!/^\d+ % jugado$/.test(T.pct || '')) f.push(`torneos: el avance dice «${T.pct}»`);
+    if (!ctx.acostado && T.altoPct != null && Math.abs(T.altoPct - 20) > .2) f.push(`torneos: el renglón del avance mide ${T.altoPct} px de alto (van 20, como en la guía: si no, corre el botón de la tarjeta)`);
     if (T.fq !== 4) f.push(`torneos: hay ${T.fq} formatos rápidos (van 4)`);
     if (!T.nuevo) f.push('torneos: no se ve la tarjeta punteada Nuevo torneo');
     /* clics reales (solo en h y v: en los otros tamaños es la misma pantalla) */

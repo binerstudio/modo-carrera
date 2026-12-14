@@ -20,7 +20,7 @@ export default {
       return {
         raiz: h.className, tema: h.getAttribute('data-tema'),
         mail: ve(mail) && /LEER/.test(mail.textContent) && /Bandeja de entrada/i.test(mail.textContent), leer: cs(q('.en-leer'), 'color'),
-        avanzar: ve(av) && /Avanzar/i.test(av.textContent), avFondo: cs(av, 'backgroundImage'), mes: (q('.en-av .en-h small') || {}).textContent || '',
+        avanzar: ve(av) && /Avanzar/i.test(av.textContent), avFondo: cs(av, 'backgroundImage'), avRecorte: cs(av, 'clipPath'), mes: (q('.en-av .en-h small') || {}).textContent || '',
         dias: dias.length, on: on.length, onPrimero: !!dias[0] && dias[0].classList.contains('en-on'), onFondo: cs(on[0], 'backgroundColor'),
         /* AVANZAR por dentro: de dónde a dónde van el renglón del título, el mes y la fila de días (lo que se estira dentro del botón).
            R(av).w / av.offsetWidth es la escala de la pantalla: 1, salvo con el celular acostado (FX.encajar) */
@@ -59,6 +59,8 @@ export default {
       if (C.seguir || C.red) f.push('central: en vertical «Para seguir de cerca» (el grande) y la red de fichajes no van');
       if (C.seguirV) f.push('central: en vertical no va ninguna franja de «Para seguir de cerca» (GUIA.md, 2. Central)');
       if (!C.orden.every((y, i) => y >= 0 && (!i || y > C.orden[i - 1]))) f.push(`central: en vertical el orden es AVANZAR, correo, noticias, tabla, accesos (${C.orden.map(Math.round).join()})`);
+      /* el brillo de AVANZAR no sube sobre la barra de arriba: en la objetivo el bloque corta justo en su borde superior */
+      if (!/^inset\(0px/.test(C.avRecorte)) f.push(`central: en vertical el brillo de AVANZAR sube sobre la barra de arriba (clip-path: ${C.avRecorte})`);
     } else {
       if (C.noticias !== 3) f.push(`central: van 3 noticias (hay ${C.noticias})`);
       if (C.tabla !== 6 || C.yo !== 1) f.push(`central: la tabla lleva 6 filas alrededor del equipo (${C.tabla} filas, ${C.yo} del equipo)`);

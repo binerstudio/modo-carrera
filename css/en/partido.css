@@ -379,7 +379,8 @@ body.fx main #fxFin{margin:0}
 .en-finres b{margin-left:auto;font:800 18px/1 'Barlow Semi Condensed';font-variant-numeric:tabular-nums}
 @media(max-width:600px){
  #fxFin .en-fin h1{font-size:52px;margin-top:8px}
- #fxFin .en-fin>.en-kick{line-height:1.4;margin:-2px 0;letter-spacing:.1em}
+ /* el renglón de 1,4 (por si el nombre del torneo ocupa dos) ocupa lo mismo que el de 11 px de la guía: 15,4 - 2 x 2,2 */
+ #fxFin .en-fin>.en-kick{line-height:1.4;margin:-2.2px 0;letter-spacing:.1em}
  .en-sco img{width:72px!important;height:72px!important}
  .en-f3{padding:0}
  .en-f3>*{display:none!important}

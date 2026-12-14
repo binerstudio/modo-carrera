@@ -209,15 +209,17 @@ function pintar() { if (!M()) return; REF = []; if (!['pres', 'asis'].includes(V
   /* movimiento: las filas de pestañas y segmentados que siguen iguales conservan su nodo (el marcador se desliza en vez de aparecer) */
   if (an) [...el.querySelectorAll(FI)].forEach((n, i) => { const o = an[i], k = o && [...o.children].filter(x => !x.classList.contains('en-ind')), t = l => l.map(x => x.textContent).join('|');
     if (!k || k.length !== n.children.length || t(k) !== t([...n.children])) return; [...n.children].forEach((x, j) => { [...k[j].attributes].forEach(a => k[j].removeAttribute(a.name)); [...x.attributes].forEach(a => k[j].setAttribute(a.name, a.value)) }); n.replaceWith(o) });
-  const r = el.querySelector('.en-r'), s = el.querySelector(':is(.fdSubs,.en-subs) .en-on');
-  /* la sub-pestaña activa queda a 70 px del borde, como en diseno/movimiento.js:143 (igual que #enSub en js/fifa/fifa.js) */
-  if (s && s.parentNode.scrollWidth > s.parentNode.clientWidth) s.parentNode.scrollLeft = Math.max(0, s.getBoundingClientRect().left - s.parentNode.getBoundingClientRect().left + s.parentNode.scrollLeft - 70);
+  const r = el.querySelector('.en-r'); subA70(el);
   if (on) try { el.querySelectorAll(FI).forEach(c => mv.marcador(c)); if (nuevo) mv.entrar(r || el.firstChild, { escalonado: vista }); mv.barras(el) } catch (e) { }
   if (V.v === 'nuevoClub' || V.v === 'club') prevEsc() }
+/* la sub-pestaña activa queda a 70 px del borde de la pantalla, como en diseno/movimiento.js:143 (igual que #enSub en js/fifa/fifa.js);
+   medida desde el borde de la fila quedaba 10 px más adentro que en la guía */
+function subA70(el) { const s = el.querySelector(':is(.fdSubs,.en-subs) .en-on'), b = s && s.parentNode; if (b && b.scrollWidth > b.clientWidth) b.scrollLeft = Math.max(0, s.getBoundingClientRect().left + b.scrollLeft - 70) }
 /* las hojas de la capa (css/federacion.css y css/en/federacion.css) se piden al abrir: hasta que lleguen la capa no se ve
-   (así no aparece un cuadro sin estilo la primera vez) */
+   (así no aparece un cuadro sin estilo la primera vez). Cuando llegan se vuelve a ubicar la sub-pestaña activa: sin sus hojas las
+   pestañas miden otra cosa y la activa quedaba 12 px corrida */
 function estilo(el) { const l = [window.FX && FX.css('federacion'), document.querySelector('link[href*="css/federacion.css"]')].filter(x => x && !x.sheet);
-  if (!l.length) return; el.style.visibility = 'hidden'; let n = l.length; const listo = () => { if (--n <= 0) el.style.visibility = '' };
+  if (!l.length) return; el.style.visibility = 'hidden'; let n = l.length; const listo = () => { if (--n <= 0) { el.style.visibility = ''; subA70(el) } };
   l.forEach(x => { x.addEventListener('load', listo, { once: true }); x.addEventListener('error', listo, { once: true }) }); setTimeout(() => { el.style.visibility = '' }, 3000) }
 /* con la capa abierta, la barra de ayuda (#fxHelp, horizontal) obra sobre la federación: Volver, Guardar y Bandeja (Novedades) */
 document.addEventListener('click', e => { const b = e.target && e.target.closest && e.target.closest('#fxHelp button'), el = document.getElementById('mcFed');

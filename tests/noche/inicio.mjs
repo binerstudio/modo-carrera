@@ -23,7 +23,9 @@ export default {
       return { tabs: [...document.querySelectorAll('#miH .fx-tabs button')].filter(ve).map(b => b.textContent.trim().toUpperCase()),
         mosaicos: tiles.map(t => { const r = t.getBoundingClientRect(), ph = t.querySelector('.en-ph'); return { t: ((t.querySelector('.en-tt') || {}).textContent || '').trim().toUpperCase(), x: Math.round(r.left), y: Math.round(r.top + scrollY), w: Math.round(r.width), h: Math.round(r.height), foto: ph ? (ph.style.backgroundImage || ph.dataset.enBg || '') : '' } }),
         continuar: ve(document.querySelector('#miH .cont')), nueva: ve(document.querySelector('#miH .md.carrera .b2')), club: typeof career !== 'undefined' && career ? career.club : '',
-        texto: (document.querySelector('#miH .md.carrera') || {}).innerText || '', W: document.documentElement.clientWidth, h1: ((document.querySelector('#miH h1') || {}).textContent || '').trim() };
+        texto: (document.querySelector('#miH .md.carrera') || {}).innerText || '', W: document.documentElement.clientWidth, h1: ((document.querySelector('#miH h1') || {}).textContent || '').trim(),
+        pagina: document.scrollingElement.scrollHeight, alto: innerHeight,
+        rotulo: (() => { const k = document.querySelector(`${R} .en-hero1 .en-kick`), t = document.querySelector(`${R} .en-hero1 .en-tt`); return ve(k) && ve(t) ? +(t.getBoundingClientRect().top - k.getBoundingClientRect().bottom).toFixed(1) : null })() };
     }, R);
     if (I.tabs.join() !== 'INICIO,JUGAR,ONLINE,FEDERACIÓN,PERSONALIZAR') f.push(`inicio: las secciones son ${I.tabs.join() || '(ninguna)'}`);
     const M = I.mosaicos;
@@ -41,6 +43,14 @@ export default {
       if (o.length && o[0].t !== 'MODO CARRERA') f.push(`inicio: vertical no arranca con Modo carrera (${o[0].t})`);
       if (o[0] && Math.abs(o[0].h - 236) > 2) f.push(`inicio: Modo carrera mide ${o[0].h} px de alto (van 236)`);
       if (o[1] && Math.abs(o[1].h - 104) > 2) f.push(`inicio: Próximo partido mide ${o[1].h} px de alto (van 104)`);
+      /* los cuatro de abajo: cuadrados (1 px más altos que anchos, como en la guía) en todos los tamaños y, en 390x844, de 182 px como la
+         objetivo, con la pantalla justa (medían 181 y un margen repetido dejaba la página 2 px más alta que la pantalla) */
+      const noCuad = o.slice(2).filter(m => m.h < m.w - 1 || m.h > m.w + 2); if (noCuad.length) f.push(`inicio: mosaicos de la grilla que no son cuadrados: ${noCuad.map(m => `${m.t} ${m.w}x${m.h}`).join(', ')}`);
+      if (ctx.tam === 'v') {
+        const mal = o.slice(2).filter(m => m.h !== 182); if (mal.length) f.push(`inicio: en 390x844 los mosaicos de la grilla miden ${mal.map(m => m.h).join(', ')} px de alto (van 182)`);
+        if (I.pagina > I.alto) f.push(`inicio: en 390x844 la página mide ${I.pagina} px y la pantalla ${I.alto}: tiene que entrar justa, sin deslizarse`);
+      }
+      if (I.rotulo == null || Math.abs(I.rotulo) > .6) f.push(`inicio: el rótulo de Modo carrera no va pegado arriba del título como en la guía (${I.rotulo} px)`);
     }
     /* la lógica no cambia: cada mosaico lleva adonde llevaba (clic real) */
     const ir = async (sel, llego, que) => {

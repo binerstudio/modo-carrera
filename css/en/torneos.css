@@ -63,7 +63,8 @@ body.fx:has(>#mcTor) #miH>.w>.en-r{display:none}
 #mcTor .en-s-torneos .en-tc .en-tag{border:0;font:800 10px/1 'Barlow Semi Condensed';letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;color:#141414}
 .en-s-torneos .en-crs .badge-wrap{flex:none;display:inline-flex}
 .en-s-torneos .en-crs img{width:26px;height:26px;object-fit:contain}
-.en-s-torneos .en-tcl{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+/* el renglón del avance mide los 20 px de la guía: alineados por la línea de base, sus accesos lo estiraban 0,3 px y corrían el botón */
+.en-s-torneos .en-tcl{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:20px}
 .en-s-torneos .en-tcl small{font:600 12.5px/1.6 'Barlow Semi Condensed';color:var(--en-mut);white-space:nowrap}
 .en-s-torneos .en-tcl span{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 #mcTor .en-s-torneos .en-tcl button{background:none;border:0;padding:2px 0;font:700 11px/1.3 'Barlow Semi Condensed';letter-spacing:.06em;text-transform:uppercase;color:var(--en-tx2)}

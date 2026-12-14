@@ -11,7 +11,8 @@ export default {
       const ph = q('.en-cuh .en-ph'), t = document.querySelector('#miH .fx-tabs button.on');
       return { abierto: ve(el), correo: ve(q('#cEm')), clave: ve(q('#cPw')), modos: el ? [...el.querySelectorAll('.ctabs2 button')].filter(ve).map(b => b.textContent.trim()) : [], boton: ve(q('.cbtn')),
         foto: ph ? getComputedStyle(ph).backgroundImage : '', titulo: (q('.en-cuh h1') || {}).textContent || '', ventajas: el ? el.querySelectorAll('.en-cuh li').length : 0,
-        prox: el ? [...el.querySelectorAll('.cprov em')].filter(ve).length : 0, pestana: t ? t.dataset.k : '', cuh: R('.en-cuh'), fm2: R('.en-fm2'), boton2: q('.cbtn') && getComputedStyle(q('.cbtn')).backgroundColor };
+        prox: el ? [...el.querySelectorAll('.cprov em')].filter(ve).length : 0, pestana: t ? t.dataset.k : '', desliza: !!el && el.hasAttribute('data-desliza'),
+        barra: (() => { const b = [...document.querySelectorAll('#miH .top,body>header')].find(ve); if (!b) return null; const c = getComputedStyle(b); return { color: c.backgroundColor, img: c.backgroundImage } })(), cuh: R('.en-cuh'), fm2: R('.en-fm2'), boton2: q('.cbtn') && getComputedStyle(q('.cbtn')).backgroundColor };
     });
     if (!C.abierto) f.push('cuenta: no se abrió #mcCta');
     if (!C.correo || !C.clave) f.push('cuenta: no se ven los campos de correo y contraseña');
@@ -22,6 +23,8 @@ export default {
     if (!/ONLINE/.test(C.titulo) || C.ventajas !== 3) f.push('cuenta: falta el título o las 3 ventajas');
     if (C.prox !== 2) f.push('cuenta: Google y Apple no dicen «Próximamente»');
     if (C.pestana !== 'online') f.push(`cuenta: la pestaña marcada es ${C.pestana || '(ninguna)'}, no ONLINE`);
+    /* quieta arriba de todo, la barra de arriba es transparente como en la objetivo (toma el velo recién cuando la capa desliza) */
+    if (ctx.vertical && C.barra && !C.desliza && (C.barra.img !== 'none' || !/^rgba\(\d+, \d+, \d+, 0\)$|^transparent$/.test(C.barra.color))) f.push(`cuenta: en vertical, sin deslizar, la barra de arriba lleva velo (${C.barra.color} ${C.barra.img.slice(0, 60)})`);
     if (C.cuh && C.fm2) {
       if (ctx.vertical && !(C.fm2.top >= C.cuh.bottom - 1)) f.push('cuenta: en vertical el formulario no va debajo de la foto');
       if (!ctx.vertical && !(C.fm2.left >= C.cuh.right - 1 && Math.abs(C.fm2.top - C.cuh.top) < 2)) f.push('cuenta: en horizontal el formulario no va a la derecha de la foto');

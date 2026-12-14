@@ -20,7 +20,7 @@ export default {
         cols: qa('.en-tb thead th').map(e => e.textContent.trim()), yo: r.querySelectorAll('.en-tb tr.en-yo').length,
         yoTexto: (q('.en-tb tr.en-yo') || {}).textContent || '', club: career.club, yoFondo: cs(q('.en-tb tr.en-yo td'), 'backgroundColor'),
         barras: [...r.querySelectorAll('.en-tb tbody td:first-child')].map(td => cs(td, 'boxShadow')).filter(s => /inset/.test(s)).length,
-        zonas: r.querySelectorAll('.en-tb td[class*="en-z"]').length, leyenda: qa('.en-leg i').length,
+        zonas: r.querySelectorAll('.en-tb td[class*="en-z"]').length, leyenda: qa('.en-leg i').length, altoLeyenda: q('.en-leg') ? +q('.en-leg').getBoundingClientRect().height.toFixed(1) : 0,
         puntos: qa('.en-fm i').length, titulo: (q('.en-tph') || {}).textContent || '',
         proximo: ve(q('.en-npx')), proxFoto: cs(q('.en-npx .en-ph'), 'backgroundImage'), gol: ve(q('.en-gl')), gols: qa('.en-gl .en-lr').length,
         tablist: document.querySelectorAll('.page.active [role=tablist]').length
@@ -38,6 +38,8 @@ export default {
     if (C.yoFondo !== 'rgba(242, 194, 48, 0.16)') f.push(`temporada: la fila del equipo no va con fondo amarillo al 16 % (${C.yoFondo})`);
     if (!C.zonas || C.barras < C.zonas) f.push(`temporada: zonas sin barra de color (${C.zonas} zonas, ${C.barras} barras)`);
     if (!C.leyenda) f.push('temporada: falta la leyenda de zonas');
+    /* en horizontal la leyenda va en un renglón de 27 px, como en la guía (los accesos de la derecha la dejaban en 28) */
+    if (!ctx.vertical && !ctx.acostado && C.leyenda && Math.abs(C.altoLeyenda - 27) > .2) f.push(`temporada: la leyenda mide ${C.altoLeyenda} px de alto (van 27)`);
     if (!/FECHA \d+ DE \d+/.test(C.titulo)) f.push(`temporada: la cabecera no lleva la fecha («${C.titulo}»)`);
     if (C.tablist > 1) f.push(`temporada: ${C.tablist} filas role=tablist en la página`);
     if (ctx.vertical) {

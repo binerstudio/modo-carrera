@@ -36,8 +36,9 @@
 /* la capa #mcCta (todas sus vistas) deja a la vista las barras: arriba las del inicio / la carrera, abajo la ayuda (horizontal)
    o la barra de secciones (vertical). Las barras suben por encima de la capa salvo cuando hay una hoja o un «cargando». */
 body.fx #mcCta{padding:var(--en-arriba) 0 var(--en-abajo);overscroll-behavior:contain}
-/* lo que desliza adentro de la capa pasa por debajo de la barra de arriba: en el celular la barra lleva el velo */
-@media(max-width:600px){body.fx:has(>#mcCta) :is(#miH .top,body>header){background:var(--en-velo)!important}}
+/* lo que desliza adentro de la capa pasa por debajo de las barras de arriba: toman el velo cuando la capa está deslizada
+   (#mcCta[data-desliza], js/cuenta/cuenta.js), igual que con la página (html.en-desliza). Quieta arriba de todo, la barra es
+   transparente como en la objetivo; en el celular llevaba el velo siempre y la franja de arriba salía más clara que el fondo */
 html.en-acostado body.fx:has(>#mcCta) :is(#miH .top,#miH .fx-tabs,body>header,nav.nav),body.fx:has(>#mcCta[data-desliza]) :is(#miH .top,#miH .fx-tabs,#enTopI .top,body>header,nav.nav){background:var(--en-velo)!important}
 html.en-acostado body.fx #mcCta{padding-top:calc(var(--en-arriba) * var(--en-z))}
 body.fx:has(>#mcCta):not(:has(>#mcCta>.chj,>#mcCta>.ccarga)) :is(#miH .top,#miH .fx-tabs,body>header,nav.nav,#fxHelp){z-index:9110!important}

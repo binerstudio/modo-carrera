@@ -176,7 +176,8 @@ const medir = (page, opc) => page.evaluate(async opc => {
     if (rend) capa(e, c, ruta(e), r.width, r.height, areaV(r), () => visible() && enVista(r));
     for (const ps of ['::before', '::after']) { const p = cs(e, ps); if (p.content === 'none' || p.content === 'normal' || p.display === 'none') continue; if (p.backgroundImage === 'none' && !desenfoca(p)) continue;
       let w = parseFloat(p.width), h = parseFloat(p.height); if (!(w > 0)) w = r.width; if (!(h > 0)) h = r.height;
-      const fija = p.position === 'fixed', ar = fija ? Math.min(w, W) * Math.min(h, H) : Math.min(w * h, areaV(r) || w * h);
+      /* una capa recortada (la barra de ayuda repite el fondo de la pantalla, recortado a su franja) no es el fondo de la pantalla */
+      const fija = p.position === 'fixed', ar = p.clipPath && p.clipPath !== 'none' ? 0 : fija ? Math.min(w, W) * Math.min(h, H) : Math.min(w * h, areaV(r) || w * h);
       capa(e, p, ruta(e) + ps, w, h, ar, () => e === DE || e === B || fija ? e.checkVisibility() : visible() && enVista(r)) }
     if (e === DE || e === B || !rend) continue;
     if (e.tagName === 'IMG' && areaV(r) >= .6 * W * H && visible()) fondos.push({ quien: ruta(e), fotos: [corto(e.currentSrc || e.src)] });
@@ -227,6 +228,18 @@ const medir = (page, opc) => page.evaluate(async opc => {
   let sub = null; if (subEl) { const its = [...subEl.querySelectorAll(ITEMS)].filter(seVe), act = its.find(activo), ra = act && R(act); sub = { quien: ruta(subEl), items: its.length, filas: new Set(its.map(b => Math.round(R(b).top / 6))).size, activa: act ? texto(act) : '', activaALaVista: !!ra && ra.left >= -1 && ra.right <= W + 1 && !tapado(act), desliza: subEl.scrollWidth > subEl.clientWidth + 1 } }
   const ay = D.getElementById('fxHelp'); let ayuda = { existe: !!ay, seVe: false };
   if (ay && seVe(ay) && enVista(R(ay))) { const r = R(ay); ayuda = { existe: true, seVe: true, arriba: Math.round(r.top), abajo: Math.round(r.bottom), textos: [...ay.querySelectorAll('button,a,[onclick]')].filter(seVe).map(b => (b.innerText || '').replace(/\s+/g, ' ').trim()), todo: (ay.innerText || '').replace(/\s+/g, ' ').trim() } }
+  /* el fondo de la barra de ayuda: sin fondo propio, repite las dos capas del fondo de la pantalla (foto y viñeta) recortadas a su franja */
+  if (ayuda.seVe) { const c0 = cs(ay), col = rgba(c0.backgroundColor), capaAy = ps => { const q = cs(ay, ps); return { fija: q.position === 'fixed' && q.display !== 'none' && q.content !== 'none', fotos: urls(q.backgroundImage).map(corto), degrade: /gradient/.test(q.backgroundImage), recorte: q.clipPath } };
+    ayuda.fondo = { propio: c0.backgroundImage !== 'none' || !!(col && col[3] > .02), antes: capaAy('::before'), despues: capaAy('::after'), pantalla: urls(cs(B, '::before').backgroundImage).map(corto),
+      liso: DE.classList.contains('mc-claro') && !B.hasAttribute('data-en-fondo') } }
+  /* vertical: sombras y brillos de los paneles de la columna de contenido que llegan a los márgenes de 10 px sin que nada los recorte */
+  const alMargen = [];
+  if (W <= 600) { const PX = 10, alcance = t => { let mx = 0; for (const x of t.split(/,(?![^(]*\))/)) { if (/inset/.test(x)) continue; const n = (x.replace(/rgba?\([^)]*\)/, '').match(/-?[\d.]+px/g) || []).map(parseFloat); mx = Math.max(mx, (n[2] || 0) + (n[3] || 0) + Math.abs(n[0] || 0)) } return mx };
+    for (const e of todos) { const c = cs(e); if (c.boxShadow === 'none' || c.display === 'none') continue; const al = alcance(c.boxShadow); if (al < 4) continue;
+      const r = R(e); if (r.width < 40 || r.height < 20 || !enVista(r) || !seVe(e)) continue;
+      if (!(r.left - al < PX - .5 || r.right + al > W - PX + .5) || r.left < PX - .6 || r.right > W - PX + .6) continue;   /* no llega al margen, o el elemento mismo lo ocupa (banda, barra, hoja) */
+      let rec = false; for (let n = e.parentElement; n && n !== B; n = n.parentElement) { const nc = cs(n), nr = R(n); if (nc.overflowX !== 'visible' && nr.left >= PX - .6 && nr.right <= W - PX + .6) { rec = true; break } if (nc.position === 'fixed') break }
+      if (!rec && !tapado(e)) alMargen.push(ruta(e)) } }
   /* letras de joystick: .fx-key a la vista, o una B / X / Y / A suelta dibujada como tecla (chica, con borde o fondo) */
   const teclas = [];
   D.querySelectorAll('.fx-key,.en-key').forEach(k => { if (seVe(k) && enVista(R(k)) && !tapado(k)) teclas.push(ruta(k) + ' «' + (k.textContent || '').trim() + '»') });
@@ -253,7 +266,7 @@ const medir = (page, opc) => page.evaluate(async opc => {
   }
   return { ancho: W, alto: H, altoPagina: DE.scrollHeight, pagina: (D.querySelector('.page.active') || {}).id || '', clasesHtml: DE.className, clasesBody: B.className,
     fuera, fueraLejos, scrollX: DE.scrollWidth > W + 1, anchoPagina: DE.scrollWidth, fondos, estadio: [...new Set(estadio)], estadioCargado: cargado, borrosos: borrosos.slice(0, 6), redondos, verdes,
-    arriba: arr ? arr.f : null, abajo: abj ? abj.f : null, pegada, sub, ayuda, teclas, mosaicos, acostado: DE.classList.contains('en-acostado') };
+    arriba: arr ? arr.f : null, abajo: abj ? abj.f : null, pegada, sub, ayuda, alMargen: [...new Set(alMargen)], recorta: CSS.supports('overflow-x', 'clip') && CSS.supports('selector(:has(a))'), teclas, mosaicos, acostado: DE.classList.contains('en-acostado') };
 }, opc);
 
 /* ====================================================================================================================
@@ -297,6 +310,16 @@ const REGLAS = {
   /* vertical: sin pestañas arriba (las 5 secciones van en la barra de abajo) */
   sinPestanasArriba(m, c) { if (!c.vertical || !m.arriba) return; const p = m.arriba, iguales = m.abajo && p.items.map(i => i.t).join() === m.abajo.items.map(i => i.t).join();
     if (/nav\.nav|#miH .*fx-tabs/.test(p.quien) || iguales) return `hay pestañas arriba (${p.quien}: ${lista(p.items.map(i => i.t), 5)})` },
+  /* la barra de ayuda no lleva fondo propio (en la guía la fila de ayuda no tiene fondo): repite la foto y la viñeta de la pantalla, recortadas a su franja.
+     Con un velo propio la franja salía unos 10 niveles más clara que la objetivo. En claro, donde el fondo es liso, sí lleva el velo */
+  ayudaConElFondo(m) { const a = m.ayuda, f = a.fondo; if (!a.seVe || !f || f.liso) return; const r = [];
+    if (f.propio) r.push('la barra de ayuda lleva fondo propio: su franja sale de otro tono que el fondo de la pantalla');
+    if (!f.antes.fija || !f.pantalla.length || f.antes.fotos.join() !== f.pantalla.join() || !/^inset\(/.test(f.antes.recorte)) r.push(`la barra de ayuda no repite la foto de la pantalla recortada a su franja (la suya: ${f.antes.fotos.join() || 'ninguna'}; la de la pantalla: ${f.pantalla.join() || 'ninguna'}; recorte: ${f.antes.recorte})`);
+    if (!f.despues.fija || !f.despues.degrade || !/^inset\(/.test(f.despues.recorte)) r.push(`la barra de ayuda no repite la viñeta de la pantalla recortada a su franja (recorte: ${f.despues.recorte})`);
+    return r },
+  /* vertical, en las 19 pantallas de la guía: las sombras y los brillos de los paneles no caen sobre los márgenes de 10 px (en la maqueta, en vertical,
+     main recorta lo que sobresale de la columna). Los navegadores sin overflow:clip o sin :has() quedan como antes: ahí no se exige */
+  margenSinSombras(m, c, f) { if (!c.vertical || RESTO.includes(f) || !m.recorta) return; if (m.alMargen.length) return `sombras o brillos de paneles sobre los márgenes de 10 px: ${lista(m.alMargen, 3)}` },
   /* vertical: la barra de ayuda (Volver / Guardar / Bandeja) va solo en horizontal */
   sinAyudaEnVertical(m, c) { if (c.vertical && m.ayuda.seVe) return 'se ve la barra de ayuda (#fxHelp), que va solo en horizontal' },
   /* vertical: barra fija abajo con 5 secciones, cada una con ícono y nombre, la activa en amarillo */

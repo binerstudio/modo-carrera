@@ -19,9 +19,13 @@ export default {
       return { vista: window.MCFedUI && MCFedUI.vista ? MCFedUI.vista() : '', campos, resumen: (el.querySelector('[data-resumen]') || {}).textContent || '', guardar: !!g && !g.disabled && ve(g), deshacer: !!d && !d.disabled && ve(d),
         masMenos: el.querySelectorAll('button[aria-label="Más"],button[aria-label="Menos"]').length, kpis: [...el.querySelectorAll('.en-sh .en-kpi')].map(k => k.textContent.trim()),
         sub: ((el.querySelector('.fdSubs .en-on') || {}).textContent || '').trim(), nav: ((el.querySelector('.fdNav .on') || {}).textContent || '').trim(), foto: /assets\/ui\/federacion/.test(((el.querySelector('.en-sh .en-ph') || {}).style || {}).backgroundImage || ''),
-        tam: ve(el.querySelector('[data-tamanos]')), pyr: el.querySelectorAll('.en-pyr div').length, pyrVe: ve(el.querySelector('.en-pyr')) } });
+        tam: ve(el.querySelector('[data-tamanos]')), pyr: el.querySelectorAll('.en-pyr div').length, pyrVe: ve(el.querySelector('.en-pyr')), marco: el.classList.contains('fdMarco'), fondo: getComputedStyle(el).backgroundImage,
+        dato: (() => { const k = el.querySelector('.en-sh .en-kpi'), s = k && k.querySelector('small'), b = k && k.querySelector('b'); return s && b ? { rotulo: getComputedStyle(s).fontSize, abajo: b.getBoundingClientRect().top >= s.getBoundingClientRect().bottom - 1 } : null })(),
+        subs: (() => { const b = el.querySelector('.fdSubs'), on = b && b.querySelector('.en-on'); return b && on ? { alto: +b.getBoundingClientRect().height.toFixed(1), x: Math.round(on.getBoundingClientRect().left), desliza: b.scrollWidth > b.clientWidth + 1, tope: b.scrollLeft >= b.scrollWidth - b.clientWidth - 1 } : null })() } });
     const F = await leer();
     if (ctx.memo.federacion && ctx.memo.federacion.error) f.push('federacion: no se pudo crear la federación de ejemplo: ' + ctx.memo.federacion.error);
+    /* la capa con marco va entre las barras: con su propia copia de la foto, la foto y la viñeta salían corridas respecto del fondo de la pantalla */
+    if (F.marco && F.fondo !== 'none') f.push(`federacion: la capa con marco pinta su propio fondo (${F.fondo.slice(0, 90)})`);
     if (!F) return f.concat('federacion: no se abrió #mcFed');
     const a = F.campos.findIndex(c => c.startsWith('Ascensos directos')), d = F.campos.findIndex(c => c.startsWith('Descensos'));
     if (a < 0 || d < 0 || a > d) f.push(`federacion: «Ascensos directos» no está arriba de «Descensos» (${F.campos.join(', ')})`);
@@ -30,7 +34,14 @@ export default {
     if (!F.guardar || !F.deshacer) f.push('federacion: con un cambio sin guardar, Guardar cambios y Deshacer tienen que verse habilitados');
     if (!/^SUBEN\s*4$/.test(F.kpis[0] || '') || !/^BAJAN\s*\d+$/.test(F.kpis[1] || '')) f.push(`federacion: la cabecera no muestra Suben / Bajan (${F.kpis.join(' / ')})`);
     if (!F.foto) f.push('federacion: la cabecera no lleva la foto federacion');
+    /* los datos de la cabecera son los de la guía: rótulo de 10 px y el valor abajo (también en el celular) */
+    if (!F.dato || F.dato.rotulo !== '10px' || !F.dato.abajo) f.push(`federacion: los datos de la cabecera no van como en la guía, con el rótulo de 10 px arriba y el valor abajo (${JSON.stringify(F.dato)})`);
     if (!/^Niveles 1 y 2$/i.test(F.sub) || !/Ligas/i.test(F.nav)) f.push(`federacion: sub-pestaña «${F.sub}» / sección «${F.nav}»`);
+    /* en el celular la fila de sub-pestañas mide 26,5 px (letra de 12,5) y la activa queda a 70 px del borde de la pantalla, como en la guía */
+    if (ctx.vertical && F.subs) {
+      if (Math.abs(F.subs.alto - 26.5) > .2) f.push(`federacion: en el celular la fila de sub-pestañas mide ${F.subs.alto} px de alto (van 26,5)`);
+      if (F.subs.desliza && !F.subs.tope && Math.abs(F.subs.x - 70) > 1) f.push(`federacion: la sub-pestaña activa queda a ${F.subs.x} px del borde de la pantalla (van 70)`);
+    }
     if (!F.tam) f.push('federacion: no se ve el aviso de cambio de tamaño');
     if (ctx.horizontal && (!F.pyrVe || F.pyr < 2)) f.push('federacion: no se ve la pirámide');
     /* clics de verdad: + en Descensos, el interruptor, una opción del segmentado, Deshacer y una sub-pestaña */

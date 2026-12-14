@@ -58,20 +58,24 @@ html.mc-claro{
  --fx-r:3px;--fx-gap:var(--en-gap);--fx-f:'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif;--fx-top:var(--en-top);--fx-tabs:calc(var(--en-tabs) + var(--en-gap));--fx-help:var(--en-help);--eb-r:3px}
 @supports (height:100dvh){:root{--en-alto:100dvh}}
 
-/* ---------- 2. FONDO: foto fija (ya viene desenfocada y oscurecida) + viñeta ---------- */
+/* ---------- 2. FONDO: foto fija (ya viene desenfocada y oscurecida) + viñeta ----------
+   --en-foto es la foto de cada caso. La barra de ayuda (#fxHelp, sección 5) repite las dos capas del fondo, recortadas a su
+   franja: quieta no se distingue del fondo (en la guía la fila de ayuda no lleva fondo propio) y lo que desliza por debajo de
+   ella no se ve. Van en las mismas reglas que las del body: así no pueden salir distintas. */
 html{background:var(--en-fondo)}
-body.fx{background:var(--en-fondo)!important;isolation:isolate}
-body.fx::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:url(../assets/ui/fondo-horizontal-suave.webp) center/cover no-repeat}
-body.fx::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 38%,transparent 30%,rgba(0,0,0,.72) 100%)}
-body.fx[data-en-fondo=previa]::before{background-image:url(../assets/ui/fondo-horizontal-previa.webp)}
-body.fx[data-en-fondo=victoria]::before{background-image:url(../assets/ui/victoria-fondo.webp)}
-body.fx[data-en-fondo=derrota]::before{background-image:url(../assets/ui/derrota-fondo.webp)}
+body.fx{background:var(--en-fondo)!important;isolation:isolate;--en-foto:url(../assets/ui/fondo-horizontal-suave.webp)}
+body.fx[data-en-fondo=previa]{--en-foto:url(../assets/ui/fondo-horizontal-previa.webp)}
+body.fx[data-en-fondo=victoria]{--en-foto:url(../assets/ui/victoria-fondo.webp)}
+body.fx[data-en-fondo=derrota]{--en-foto:url(../assets/ui/derrota-fondo.webp)}
 @media(max-width:600px){
- body.fx::before{background-image:url(../assets/ui/fondo-vertical-suave.webp)}
- body.fx[data-en-fondo=previa]::before{background-image:url(../assets/ui/fondo-vertical-previa.webp)}
+ body.fx{--en-foto:url(../assets/ui/fondo-vertical-suave.webp)}
+ body.fx[data-en-fondo=previa]{--en-foto:url(../assets/ui/fondo-vertical-previa.webp)}
 }
+body.fx::before,#fxHelp::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:var(--en-fondo) var(--en-foto) center/cover no-repeat}
+body.fx::after,#fxHelp::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 38%,transparent 30%,rgba(0,0,0,.72) 100%)}
+#fxHelp::before,#fxHelp::after{clip-path:inset(calc(100% - var(--en-help) - env(safe-area-inset-bottom)) 0 0)}
 /* claro: fondo liso, sin foto (la previa y el final quedan de noche: ver variables) */
-html.mc-claro body.fx:not([data-en-fondo])::before,html.mc-claro body.fx:not([data-en-fondo])::after{display:none}
+html.mc-claro body.fx:not([data-en-fondo])::before,html.mc-claro body.fx:not([data-en-fondo])::after,html.mc-claro body.fx:not([data-en-fondo]) #fxHelp::before,html.mc-claro body.fx:not([data-en-fondo]) #fxHelp::after{display:none}
 body.fx .x-bg,body.fx .m12-bg{display:none!important}
 body.fx main,body.fx .page,body.fx #home,body.fx #miH,body.fx #home>#miH{background:transparent!important}
 body.fx,body.fx main,body.fx .page{font-family:var(--fx-f)}
@@ -432,6 +436,7 @@ html.mc-claro :is(.en-noche,.en-tile,.en-sh,.en-hero1,.en-prox,.en-sq,.en-seg,.e
 #miH .en-r .en-stat{color:var(--en-t2)}
 #miH .en-r .en-stat .en-w,#miH .en-r .en-ts b{color:var(--en-w)}
 #miH .en-r .en-club{margin-top:10px}
+#miH .en-s-jugar .en-club{margin-top:8px}
 #miH .en-r .en-stat .badge-wrap{width:30px!important;height:30px!important;flex:none}
 #miH .en-r .en-stat .badge-wrap img,#miH .en-r .en-vs .badge-wrap img,#miH .en-r .en-jcl .badge-wrap img{width:100%;height:100%;object-fit:contain}
 #miH .en-r .en-vs .badge-wrap{width:58px!important;height:58px!important;flex:none;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))}
@@ -465,7 +470,9 @@ html.mc-claro :is(.en-noche,.en-tile,.en-sh,.en-hero1,.en-prox,.en-sq,.en-seg,.e
 #miH .en-r .en-lg>span{display:block}
 #miH .en-r .en-lg img,#miH .en-r .en-sl0{display:grid;place-items:center;width:58px;height:58px;object-fit:contain;background:#F5F5F0;border-radius:3px;padding:7px;flex:none}
 #miH .en-r .en-sl0{font:800 15px/1 'Barlow Semi Condensed';color:#141414}
-#miH .en-r .en-lg b{display:block;font:800 14px/1 'Barlow Semi Condensed';text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* el renglón del nombre ocupa 19 px, como en la guía (allá el nombre va en línea y toma el renglón de su caja): con 14 px el bloque
+   quedaba 5 px más bajo y el logo salía 2,5 px más abajo que en la objetivo */
+#miH .en-r .en-lg b{display:block;font:800 14px/19px 'Barlow Semi Condensed';text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #miH .en-r .en-lg small{display:block;font:600 11px/1.5 'Barlow Semi Condensed';color:var(--en-mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #miH .en-r .en-lg{min-width:0;text-align:center;align-items:center}
 #miH .en-r .en-lg>span{max-width:100%}
@@ -487,7 +494,6 @@ html.mc-claro :is(.en-noche,.en-tile,.en-sh,.en-hero1,.en-prox,.en-sq,.en-seg,.e
  #miH .en-r .en-hero1 .en-row .en-btn{flex:1;height:40px}
  #miH .en-r .en-hero1 .bts{position:static}
  #miH .en-r .en-hero1 .en-lnk{position:absolute;top:14px;right:14px;margin:0;color:var(--en-w);text-shadow:0 0 8px rgba(0,0,0,.95),0 1px 2px rgba(0,0,0,.9)}
- #miH .en-r .en-hero1 .en-kick{margin-bottom:2px}
  #miH .en-r .en-prox .en-tt{font-size:13px;letter-spacing:.1em;color:var(--en-mut)}
  #miH .en-r .en-prox .en-vs .badge-wrap{width:44px!important;height:44px!important}
  #miH .en-r .en-vt{display:block;font:700 14px/1.25 'Barlow Semi Condensed';color:var(--en-w)}
@@ -495,11 +501,12 @@ html.mc-claro :is(.en-noche,.en-tile,.en-sh,.en-hero1,.en-prox,.en-sq,.en-seg,.e
  #miH .en-r .en-sq .en-tt{font-size:21px}
  #miH .en-r .en-sq .en-ts{font-size:12px;margin-top:3px}
  #miH .en-r .en-sq .en-on-dot{margin-right:6px;vertical-align:1px}
- /* grilla de 2x2 de mosaicos cuadrados; el modo elegido sigue cuadrado y en su lugar: título arriba y sus dos botones
-    abajo, lado a lado (el centro del mosaico queda libre: tests/rediseno.mjs:52 vuelve a tocar el mosaico elegido en el centro) */
- #miH .en-s-inicio .en-g22{grid-template-rows:none;grid-auto-rows:auto;align-content:start}
- #miH .en-s-inicio .en-sq{aspect-ratio:1}
- #miH .en-s-inicio .en-vgrid{margin-bottom:4px}
+ /* grilla de 2x2 de mosaicos cuadrados: cada fila mide lo que mide de ancho un mosaico más 1 px, que es la medida de la guía (181 de ancho
+    por 182 de alto en 390x844, donde la grilla ocupa justo lo que queda de la pantalla; cuadrados exactos quedaban de 181 y, con un margen
+    repetido abajo, la página medía 2 px más que la pantalla). El alto sale solo del ancho: en una pantalla más baja nada se achica y la
+    página se desliza. El modo elegido sigue en su lugar: título arriba y sus dos botones abajo, lado a lado (el centro del mosaico queda
+    libre: tests/rediseno.mjs:52 vuelve a tocar el mosaico elegido en el centro) */
+ #miH .en-s-inicio .en-g22{grid-template-rows:none;grid-auto-rows:calc((100vw - 2*var(--en-px) - var(--en-gap))/2 + 1px);align-content:start}
  #miH .en-r .en-sq.sel .en-ts{display:none}
  #miH .en-r .en-sq.sel{padding:10px}
  #miH .en-r .en-sq.sel .en-tt{letter-spacing:0}
@@ -519,7 +526,7 @@ html.mc-claro :is(.en-noche,.en-tile,.en-sh,.en-hero1,.en-prox,.en-sq,.en-seg,.e
  #miH .en-r button.en-busv{flex:none;height:38px;width:100%;font-size:14px;letter-spacing:0;text-transform:none}
  #miH .en-r .en-chf .en-chips{flex-wrap:nowrap;overflow:hidden}
  #miH .en-r .en-chf .en-chips button{font-size:12px;letter-spacing:0;text-transform:none;padding:6px 9px}
- #miH .en-s-jugar .en-lgs{grid-auto-rows:128px}
+ #miH .en-s-jugar .en-lgs{grid-auto-rows:129px}
  #miH .en-r .en-lg img,#miH .en-r .en-sl0{width:40px;height:40px;padding:5px}
  #miH .en-r .en-lg b{font-size:13px}
  #miH .en-t2{grid-template-columns:1fr;height:auto}
@@ -662,7 +669,9 @@ body.fx #m12Q .tt,body.fx #m12T .tt,body.fx #mcEnt .tt,body.fx #m12L .tt,body.fx
 html.en-acostado body.fx.fx-sinbarra:not([data-page=newcareer]):not(.fx-previa) #enVolver{display:inline-flex}
 
 /* ---------- barra de ayuda ---------- */
-#fxHelp{position:fixed;left:0;right:0;bottom:0;z-index:38;height:calc(var(--en-help) + env(safe-area-inset-bottom));padding:0 max(var(--en-px),env(safe-area-inset-right)) env(safe-area-inset-bottom) max(var(--en-px),env(safe-area-inset-left));display:flex;align-items:center;background:linear-gradient(0deg,rgb(var(--en-kb) / .97) 62%,rgb(var(--en-kb) / .8));font:600 14px/1 var(--fx-f);color:var(--en-t5)}
+#fxHelp{position:fixed;left:0;right:0;bottom:0;z-index:38;height:calc(var(--en-help) + env(safe-area-inset-bottom));padding:0 max(var(--en-px),env(safe-area-inset-right)) env(safe-area-inset-bottom) max(var(--en-px),env(safe-area-inset-left));display:flex;align-items:center;font:600 14px/1 var(--fx-f);color:var(--en-t5)}
+/* su fondo son las dos capas del fondo de la app (sección 2); en claro, donde el fondo es liso, lleva el velo */
+html.mc-claro body.fx:not([data-en-fondo]) #fxHelp{background:linear-gradient(0deg,rgb(var(--en-kb) / .97) 62%,rgb(var(--en-kb) / .8))}
 #fxHelp .in{width:100%;display:flex;align-items:center;gap:26px}
 #fxHelp button{display:flex;align-items:center;gap:8px;height:var(--en-help);margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
 #fxHelp .en-i{width:16px;height:16px}
@@ -740,6 +749,14 @@ html.mc-claro body.fx #ebClubMenu{box-shadow:0 12px 32px rgba(15,23,42,.16)!impo
  /* los bloques viejos que sangran 13-16 px a cada lado (css/mc12-diseno.css, css/inicio.css): con el margen de 10 px se salían del ancho */
  body.fx main .m12-hero,body.fx main .m12-pcard,body.fx main .x-title,body.fx main .m12-std,body.fx #dashboard>.between,body.fx #miH .lr{margin-left:calc(-1 * var(--en-px));margin-right:calc(-1 * var(--en-px))}
  body.fx.fx-sinbarra{--en-arriba:calc(10px + env(safe-area-inset-top));--en-abajo:calc(12px + env(safe-area-inset-bottom))}
+ /* lo que sobresale de la columna de contenido no se pinta (las sombras y los brillos de los paneles caían sobre los márgenes de 10 px),
+    como en la guía (maqueta.css: en vertical main lleva overflow:hidden). Solo a lo ancho: debajo del último panel la sombra sigue.
+    `clip` no vuelve deslizable a la raíz (la página sigue deslizando entera) ni recorta lo fijo (hojas, avisos, barras). En la previa
+    la banda va de borde a borde: ahí recorta el bloque de debajo de las pestañas. El asistente y la zona de torneos (.w) quedan
+    como estaban: el asistente lleva su barra de pasos pegada abajo de borde a borde.
+    Con el foco del teclado a la vista no se recorta: el aro de un botón pegado al borde de la columna sale 4 px hacia el margen y
+    quedaba sin los costados (ventana angosta en la computadora, teclado en el celular). Los desplegables dibujan el aro en su marco */
+ :is(.en-r.en-main:not(#fxPrev),.en-r.en-cta,.ebIn.en-r,#enLv,#enWc,#fxPrev>.en-pvc):not(:has(:focus-visible,:is(.en-sel,.en-osel):focus-within)){overflow-x:clip}
  body.fx.mc-en-partido{--en-abajo:env(safe-area-inset-bottom)}
  /* barra superior: símbolo + caja + gemas + campana + escudo */
  body.fx>header{gap:6px}

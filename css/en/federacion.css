@@ -26,6 +26,10 @@ body.fx:has(#mcFed.fdMarco:not([data-en-sale])) main,body.fx:has(#mcFed.fdMarco:
 body.fx:has(#mcFed.fdMarco:not([data-en-sale])) #miH .top{visibility:visible}
 body.fx #mcFed.fdMarco{top:calc(var(--en-top) + env(safe-area-inset-top));bottom:var(--en-abajo);padding:10px max(var(--en-px),env(safe-area-inset-right)) 0 max(var(--en-px),env(safe-area-inset-left));scrollbar-width:none}
 body.fx #mcFed.conNav{top:calc(var(--en-top) + var(--en-tabs) + env(safe-area-inset-top))}
+/* …y por eso la capa con marco no pinta fondo: sigue de largo el de la app, como en las demás capas (.en-capa). Con su propia copia
+   de la foto (css/fifa.css se la pone a las capas a pantalla completa) la foto y la viñeta salían corridas respecto de la objetivo,
+   porque la caja de esta capa no es la ventana entera: empieza debajo de las barras y termina arriba de la ayuda */
+body.fx #mcFed.fdMarco{background:none!important}
 body.fx #mcFed.fdMarco::-webkit-scrollbar{display:none}
 body.fx #mcFed.fdMarco::before{display:none}
 #mcFed .fdNav{position:fixed;top:calc(var(--en-top) + env(safe-area-inset-top));left:0;right:0;bottom:auto;z-index:3;height:var(--en-tabs);display:flex;align-items:flex-start;gap:2px;padding:0 max(var(--en-px),env(safe-area-inset-right)) 0 max(var(--en-px),env(safe-area-inset-left));background:none;border:0;border-radius:0;transform:none;width:auto}
@@ -86,7 +90,7 @@ html.mc-claro #mcFed .en-s-federacion .en-warn:not(.en-mal){color:var(--en-yx)}
 #mcFed .en-s-federacion .en-acts2 .en-btn.en-y{background:var(--en-y);border-color:var(--en-y);color:#141414}
 #mcFed .en-s-federacion .en-acts2 .en-btn:disabled{opacity:.45}
 @media(max-width:600px){
- #mcFed .fdSubs{gap:18px;margin:0 0 -2px}
+ #mcFed .fdSubs{gap:18px;margin:0 0 -2px;height:26.5px}
  #mcFed .fdSubs button{font-size:12.5px}
  #mcFed .en-s-federacion .en-opt{min-height:0}
  #mcFed .en-s-federacion .en-opt .et small{display:none}
@@ -132,6 +136,9 @@ html.mc-claro #mcFed .en-s-federacion .en-warn:not(.en-mal){color:var(--en-yx)}
 #mcFed header.ebHd .en-rt{gap:8px}
 #mcFed .en-rt .en-kpi{display:block;text-align:left;color:var(--en-w);cursor:pointer;border:0;border-top:1px solid var(--en-line);border-radius:2px}
 #mcFed .en-kpi b{white-space:nowrap}
+/* el rótulo de los datos es el de la guía (10 px en negrita, maqueta.css:242): la regla general de `small` de esta capa lo dejaba en 12 px
+   y cada dato salía 5,6 px más alto que en la objetivo */
+#mcFed .en-kpi small{font:700 10px/1 'Barlow Semi Condensed';letter-spacing:.1em}
 #mcFed .fdHdLg{display:flex}
 html.en-acostado #mcFed header.ebHd{padding-left:58px}
 html.en-acostado #mcFed header.ebHd .bk{display:inline-flex}
@@ -343,13 +350,13 @@ html.mc-claro #mcFed :is(select,input){color-scheme:light}
  #mcFed header.ebHd h1{max-width:none;font-size:25px!important;white-space:normal}
  #mcFed header.ebHd .bk{display:inline-flex;top:12px}
  #mcFed header.ebHd .en-ts{max-width:none}
- #mcFed header.ebHd .en-rt{position:relative!important;right:auto;top:auto;transform:none;align-self:stretch;margin:10px 0 0 -42px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ #mcFed header.ebHd .en-rt{position:relative!important;right:auto;top:auto;transform:none;align-self:stretch;margin:10px 0 0 -42px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
  #mcFed header.ebHd .en-rt:has(.fdHdLg){position:absolute!important;right:14px;top:14px;margin:0;display:flex}
- #mcFed .en-rt .en-kpi{min-width:0;padding:7px 8px}
- #mcFed .en-rt .en-kpi b{font-size:15px;overflow:hidden;text-overflow:ellipsis}
- #mcFed .en-rt .en-kpi{display:flex!important;align-items:center;justify-content:space-between;gap:6px}
- #mcFed .en-rt .en-kpi small{letter-spacing:.06em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
- #mcFed .en-rt .en-kpi b{margin:0}
+ /* los datos de la cabecera, como en la guía (maqueta.css:374): el rótulo arriba y el valor abajo, de 18 px. Iban en un renglón
+    (rótulo a la izquierda, valor a la derecha) y la cabecera salía 20 px más baja que la objetivo */
+ #mcFed .en-rt .en-kpi{min-width:0;padding:8px 10px}
+ #mcFed .en-rt .en-kpi b{font-size:18px;overflow:hidden;text-overflow:ellipsis}
+ #mcFed .en-rt .en-kpi small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  #mcFed .en-rt .fdStars svg{width:11px;height:11px}
  #mcFed .fdDos{grid-template-columns:1fr}
  #mcFed .fdMos{grid-template-columns:1fr 1fr}

@@ -90,15 +90,16 @@ body.fx #newcareer>:not(#enNC){display:none!important}
 #enNC .en-chips img{width:16px;height:16px;object-fit:contain;background:#F5F5F0;border-radius:2px;padding:1px;margin-right:6px}
 .en-s-nuevacarrera .en-osel{position:relative;display:inline-flex;align-items:center;gap:4px;cursor:pointer;font:inherit;color:inherit}
 .en-s-nuevacarrera .en-ord>.en-i{pointer-events:none}
-/* grilla de escudos: filas de 135 px (las de la maqueta); con más de 18 equipos la pantalla se desliza */
+/* grilla de escudos: filas del alto de la guía, donde tres filas y sus dos separaciones ocupan los 420 px del panel del elegido (134,67 px cada
+   una; en el celular, 134,5: allá son cuatro en 562 px). Con más de 18 equipos la pantalla se desliza */
 .en-s-nuevacarrera .en-nc2{flex:none;align-items:start}
-.en-s-nuevacarrera .en-cks{grid-auto-rows:135px}
+.en-s-nuevacarrera .en-cks{grid-auto-rows:calc((420px - var(--en-gap) * 2) / 3)}
 #enNC .en-ck{height:100%;border:0;color:var(--en-w);cursor:pointer;min-width:0}
 #enNC .en-ck .badge-wrap{width:46px!important;height:46px!important;flex:none;display:grid;place-items:center}
 #enNC .en-ck .badge-wrap img,#enNC .en-ck>img{width:46px;height:46px;object-fit:contain}
 #enNC .en-ck b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* el elegido: a la derecha, del alto de tres filas, y queda a la vista al deslizar */
-.en-s-nuevacarrera .en-clb{position:sticky;top:var(--en-arriba);height:calc(135px * 3 + var(--en-gap) * 2);min-height:0}
+.en-s-nuevacarrera .en-clb{position:sticky;top:var(--en-arriba);height:420px;min-height:0}
 #enNC .en-clb>.badge-wrap{width:96px!important;height:96px!important;display:grid;place-items:center;flex:none}
 #enNC .en-clb>.badge-wrap img{width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.6))}
 .en-s-nuevacarrera .en-clb h2{letter-spacing:normal;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -109,7 +110,7 @@ body.fx #newcareer>:not(#enNC){display:none!important}
 .en-s-nuevacarrera .en-in input::placeholder{color:var(--en-mut);opacity:1}
 .en-s-nuevacarrera .en-clb .en-btn{flex:none}
 @media(max-width:600px){
- .en-s-nuevacarrera .en-cks{grid-auto-rows:135px;flex:none}
+ .en-s-nuevacarrera .en-cks{grid-auto-rows:134.5px;flex:none}
  .en-s-nuevacarrera .en-fsel .en-fld{flex:1 1 40%!important}
  #enNC .en-ck .badge-wrap,#enNC .en-ck .badge-wrap img{width:42px!important;height:42px!important}
  .en-s-nuevacarrera .en-nc2{flex:none}

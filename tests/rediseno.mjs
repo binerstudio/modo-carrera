@@ -273,10 +273,12 @@ for (const w of [390, 430]) { const E = await nueva({ width: w, height: Math.rou
     if (!j.tit) mal.push('falta "Mis títulos"');
     (out.escala[w] = out.escala[w] || {})[md] = { mal, hero: m.hero && Math.round(m.hero.h), h1: m.h1, ligas: j.ligas };
     ok(!mal.length, `D: inicio ${md} en ${w} px: ${mal.join(' · ')}`) }
-  /* el final del inicio no queda tapado por la barra de pestañas de abajo */
+  /* el final del inicio no queda tapado por la barra de pestañas de abajo: queda la separación de la guía, 4 px (diseno/maqueta.css:182-183: el
+     contenido reserva 66 px abajo y la barra mide 62; acá son --en-nav + 4px, css/fifa.css). Se pedían los 6 px del diseño anterior, que con
+     la grilla de la guía (mosaicos de 182 px, página de 844 que no desliza en 390x844) ya no pueden darse */
   await E.page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' })); await E.page.waitForTimeout(300);
   const tapa = await E.page.evaluate(() => { const t = [...document.querySelectorAll('#miH .en-g22>.en-sq')].pop(); return t ? Math.round(document.querySelector('#miH .fx-tabs').getBoundingClientRect().top - t.getBoundingClientRect().bottom) : -999 });
-  ok(tapa >= 6, `D: en ${w} px la barra de pestañas de abajo tapa el final del inicio (${tapa})`); out.escala[w].tapa = tapa;
+  ok(tapa >= 4, `D: en ${w} px la barra de pestañas de abajo tapa el final del inicio (${tapa})`); out.escala[w].tapa = tapa;
   const recortes = pedidos.filter(u => /assets\/inicio\/(carrera|torneos|online|federacion|internacionales|torlista|asistente|tarjeta)\.webp/.test(u)); ok(!recortes.length, 'D: se siguen pidiendo recortes de las capturas: ' + recortes.join(' '));
   await E.ctx.close() }
 { const cp = await (await browser.newContext({ viewport: { width: 1260, height: 760 } })).newPage(); const ref = { carrera: '01-inicio-carrera.jpg', torneos: '02-inicio-torneos.jpg', online: '03-inicio-online.jpg', federacion: '04-inicio-federacion.jpg' };

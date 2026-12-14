@@ -18,6 +18,8 @@ export default {
         notas: nc.length, conFoto: nc.filter(n => /assets\/ui\/|blob:/.test(cs(n.querySelector('.en-ph'), 'backgroundImage') + (n.querySelector('img.en-ph') || {}).src)).length, conTag: nc.filter(n => ve(n.querySelector('.en-tag'))).length,
         cols: new Set(nc.slice(0, 4).map(n => Math.round(n.getBoundingClientRect().left))).size,
         post: p ? { cuenta: /Diario de la Carrera/.test((p.querySelector('.en-hd2 b') || {}).textContent), hace: (p.querySelector('time') || {}).textContent || '', foto: /assets\/ui\/|blob:/.test(cs(p.querySelector('.en-pic .en-ph'), 'backgroundImage') + (p.querySelector('.en-pic img') || {}).src), cont: [...p.querySelectorAll('.en-ft span')].filter(s => /\d/.test(s.textContent) && s.querySelector('svg')).length } : null,
+        /* aire entre el título y el renglón de abajo del primer mosaico (la letra, no la caja) */
+        aire: (() => { const n = nc[0], h = n && n.querySelector('h4'), s = n && n.querySelector('small'), t = s && document.createTreeWalker(s, NodeFilter.SHOW_TEXT).nextNode(); if (!h || !t) return null; const g = document.createRange(); g.selectNodeContents(t); const b = g.getClientRects()[0]; return b ? +(b.top - h.getBoundingClientRect().bottom).toFixed(1) : null })(),
         orden: [y(q('.en-date')), y(p), y(q('.en-ng'))] };
     });
     if (!N) return ['noticias: no está la raíz #news .en-s-noticias'];
@@ -26,6 +28,9 @@ export default {
     if (N.avanzar !== 'rgb(242, 194, 48)') f.push(`noticias: Avanzar amarillo (${N.avanzar})`);
     if (!N.post || !N.post.cuenta || !/\d/.test(N.post.hace) || !N.post.foto || N.post.cont < 3) f.push(`noticias: posteo destacado (cuenta, hace cuánto, foto y contadores): ${JSON.stringify(N.post)}`);
     if (N.notas < 1 || N.conFoto !== N.notas || N.conTag !== N.notas) f.push(`noticias: notas con foto y etiqueta (${N.notas} notas, ${N.conFoto} con foto, ${N.conTag} con etiqueta)`);
+    /* el renglón de abajo de cada nota, como en la guía: 5 px bajo el título en la grilla (va en línea, en el renglón del mosaico) y 2 px en la lista */
+    if (ctx.horizontal && !(N.aire >= 4 && N.aire <= 6)) f.push(`noticias: el renglón de abajo de las notas no deja los 5 px de la guía bajo el título (${N.aire} px)`);
+    if (ctx.vertical && !(N.aire >= 1 && N.aire <= 3)) f.push(`noticias: en vertical el renglón de abajo de las notas no deja los 2 px de la guía bajo el título (${N.aire} px)`);
     if (ctx.vertical) {
       if (N.cats.length) f.push('noticias: en vertical no van las categorías');
       if (N.cols !== 1) f.push('noticias: en vertical las notas van en lista');

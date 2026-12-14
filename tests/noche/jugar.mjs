@@ -17,7 +17,9 @@ export default {
       return { ligas: L.length, cols: new Set(L.map(e => Math.round(r(e).left))).size, logos: L.filter(e => e.querySelector('img')).length,
         titulos: ve(document.querySelector('#miH .tit')), activa: ((document.querySelector('#miH .fx-tabs .on') || {}).textContent || '').trim().toUpperCase(),
         filtros: [...document.querySelectorAll(`${R} .en-chips button`)].filter(ve).map(b => b.textContent.trim()), buscador: ve(document.querySelector(`${R} .en-fld`)), verTodas: ve(document.querySelector('#miH .lh a')),
-        barra: ve(document.querySelector(`${R} .en-jh .en-mt`)), cont: ve(document.querySelector('#miH .cont')) };
+        barra: ve(document.querySelector(`${R} .en-jh .en-mt`)), cont: ve(document.querySelector('#miH .cont')),
+        altoLiga: L[0] ? +r(L[0]).height.toFixed(1) : 0,
+        club: (() => { const c = document.querySelector(`${R} .en-tile .en-club`), t = c && c.parentNode.querySelector('.en-tt'); return ve(c) && ve(t) ? +(r(c).top - r(t).bottom).toFixed(1) : null })() };
     }, R);
     if (J.activa !== 'JUGAR') f.push(`jugar: la sección activa es ${J.activa || '(ninguna)'}`);
     const cols = ctx.vertical ? 3 : 7;
@@ -29,6 +31,10 @@ export default {
     if (!J.titulos) f.push('jugar: falta «Mis títulos»');
     if (!J.cont) f.push('jugar: Modo carrera no lleva Continuar');
     if (ctx.vertical && !J.barra) f.push('jugar: vertical sin la barra de avance de la temporada');
+    /* medidas de la guía: en el celular las ligas miden 129 px de alto (eran 128); en horizontal el club de Modo carrera va 8 px bajo el título (iba a 10).
+       En el celular acostado la composición va escalada: ahí no se mide */
+    if (ctx.vertical && Math.abs(J.altoLiga - 129) > .6) f.push(`jugar: en el celular las ligas miden ${J.altoLiga} px de alto (van 129)`);
+    if (!ctx.vertical && !ctx.acostado && J.club != null && Math.abs(J.club - 8) > .6) f.push(`jugar: el club de Modo carrera queda ${J.club} px bajo el título (van 8)`);
     /* la lógica no cambia (clic real) */
     const ir = async (sel, llego, que) => {
       await casa(page, ctx); const loc = page.locator(sel).first(); let err = '';

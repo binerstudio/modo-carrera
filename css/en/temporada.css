@@ -159,7 +159,8 @@ body.fx #league.en-tabla>#m12L:not(#_#_){display:none!important}
 .en-s-temporada .en-leg i.en-z3{background:var(--en-red)}
 .en-s-temporada .en-leg i.en-zt{opacity:.5}
 .en-s-temporada .en-lks{margin-left:auto;display:inline-flex;gap:14px}
-:is(.en-s-temporada,.en-s-copas) .en-lk{display:inline-flex;align-items:center;gap:3px;margin:-9px -4px;padding:9px 4px;border:0;background:none;font:700 10.5px/1 'Barlow Semi Condensed';letter-spacing:.1em;text-transform:uppercase;color:var(--en-t6,var(--en-mut));white-space:nowrap;cursor:pointer}
+/* el margen descuenta el relleno y el medio píxel que le saca el ícono de 12 px al renglón de 11: la leyenda queda de 27 px, como en la guía */
+:is(.en-s-temporada,.en-s-copas) .en-lk{display:inline-flex;align-items:center;gap:3px;margin:-9.5px -4px;padding:9px 4px;border:0;background:none;font:700 10.5px/1 'Barlow Semi Condensed';letter-spacing:.1em;text-transform:uppercase;color:var(--en-t6,var(--en-mut));white-space:nowrap;cursor:pointer}
 :is(.en-s-temporada,.en-s-copas) .en-lk .en-i{width:12px;height:12px}
 /* columna derecha: próximo partido (botón) y goleadores */
 .en-s-temporada .en-npx{text-align:left;border:0;border-top:1px solid rgb(var(--en-v) / .09);cursor:pointer;align-items:flex-start}
