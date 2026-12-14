@@ -79,6 +79,7 @@ html.mc-mov :is(.en-rb,.en-dock) .en-go:is(:active,:focus-visible) span::after{a
 
 /* 6. cambio de pantalla: la vista vieja queda encima mientras entra la nueva (js/movimiento.js) */
 html.mc-mov main>.page.active{animation:none}
+html.mc-mov #mcFed{animation:none}   /* la capa de Federación entra y sale como las demás (js/movimiento.js, capas), no con el fundido de .ebPan (css/etapa-d.css) */
 html.mc-mov .page.en-sale:not(#_#_){position:fixed!important;margin:0!important;z-index:37;pointer-events:none!important}
 html.mc-mov .en-fantasma{position:absolute!important;left:0;right:0;margin:0!important;z-index:6;overflow:hidden;box-sizing:border-box;pointer-events:none!important}
 /* la capa de pantalla completa que se cerró queda encima, sin eventos, mientras se desvanece */
@@ -154,3 +155,7 @@ html.mc-mov :is(.mcLogroToast,.en-brilla)::after{content:"";position:absolute;in
    su estado final en el acto (:not(#_#_#_) para ganarle a cualquier transición de la app, con o sin !important) */
 html.mc-mov[data-en-tecla]:not(#_#_#_) *,html.mc-mov[data-en-tecla]:not(#_#_#_) *::before,html.mc-mov[data-en-tecla]:not(#_#_#_) *::after{transition:none!important;animation-duration:0s!important;animation-delay:0s!important}
 html.mc-mov[data-en-tecla]:not(#_#_#_) :active{scale:none!important}
+
+/* mientras llega la hoja de un área pedida al entrar (js/movimiento.js pone html[data-en-css]) lo ya dibujado toma sus colores de
+   una vez: sin esto los botones funden 200 ms desde el color que tenían sin la hoja */
+html.mc-mov[data-en-css]:not(#_#_#_) *,html.mc-mov[data-en-css]:not(#_#_#_) *::before,html.mc-mov[data-en-css]:not(#_#_#_) *::after{transition:none!important}

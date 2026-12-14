@@ -22,8 +22,8 @@
    que quedan a la vista) y deja libre la barra de ayuda (#fxHelp; sus botones obran sobre la federación, ver federacion.js).
    Las 5 secciones (.fdNav) son las pestañas de arriba en horizontal y la barra fija de abajo en vertical. Lo de la página
    de abajo (main, nav.nav) se oculta mientras la capa está abierta: se ve el fondo de la app, no un velo. */
-body.fx:has(#mcFed.fdMarco) main,body.fx:has(#mcFed.fdMarco) nav.nav{visibility:hidden}
-body.fx:has(#mcFed.fdMarco) #miH .top{visibility:visible}
+body.fx:has(#mcFed.fdMarco:not([data-en-sale])) main,body.fx:has(#mcFed.fdMarco:not([data-en-sale])) nav.nav{visibility:hidden}
+body.fx:has(#mcFed.fdMarco:not([data-en-sale])) #miH .top{visibility:visible}
 body.fx #mcFed.fdMarco{top:calc(var(--en-top) + env(safe-area-inset-top));bottom:var(--en-abajo);padding:10px max(var(--en-px),env(safe-area-inset-right)) 0 max(var(--en-px),env(safe-area-inset-left));scrollbar-width:none}
 body.fx #mcFed.conNav{top:calc(var(--en-top) + var(--en-tabs) + env(safe-area-inset-top))}
 body.fx #mcFed.fdMarco::-webkit-scrollbar{display:none}

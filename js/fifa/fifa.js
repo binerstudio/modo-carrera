@@ -285,11 +285,12 @@ function hoja() {
    (después de css/fifa.css y antes de css/movimiento.css), así no cambia qué regla gana según por dónde se entró. */
 const AREAS = ['carrera', 'central', 'plantel', 'partido', 'noticias', 'fichajes', 'oficina', 'temporada', 'sistema', 'nuevacarrera', 'torneos', 'cuenta', 'federacion', 'online'];
 const DE_CARRERA = AREAS.slice(0, 9);
-function css(area) {
+function css(area, reposo) {
   area = String(area || '').toLowerCase(); if (!/^[a-z0-9-]+$/.test(area) || area === 'inicio') return null;   /* el inicio va en css/fifa.css */
   let l = document.getElementById('en-css-' + area); if (l) return l;
   const base = document.querySelector('link[href*="css/fifa.css"]'), v = base ? (base.getAttribute('href').split('?')[1] || '') : '';
   l = document.createElement('link'); l.id = 'en-css-' + area; l.rel = 'stylesheet'; l.setAttribute('data-tema', 'fijo'); l.href = 'css/en/' + area + '.css' + (v ? '?' + v : '');
+  if (reposo === true) l.setAttribute('data-en-reposo', '');   /* js/movimiento.js: la que se adelanta en reposo no apaga las transiciones mientras llega */
   let ant = base; const n = AREAS.indexOf(area);
   AREAS.forEach((a, i) => { if (n < 0 || i < n) { const x = document.getElementById('en-css-' + a); if (x) ant = x } });
   if (ant && ant.parentNode) ant.parentNode.insertBefore(l, ant.nextSibling); else document.head.appendChild(l);
@@ -298,10 +299,11 @@ function css(area) {
 /* css/mc12-carrera.css: el dibujo de la 12.x de las pantallas que hoy dibuja «Estadio de noche» (contenedores que quedan ocultos).
    Salió de css/mc12-diseno.css para no pesar al abrir la app; va detrás de ella —gana lo mismo que antes— y sin data-tema, como
    ella. Queda de respaldo: si un dibujo nuevo no llega, la pantalla se ve con el de la 12.x */
-function cssViejo() {
+function cssViejo(reposo) {
   if (document.getElementById('en-css-v12')) return;
   const ls = document.querySelectorAll('link[href*="css/mc12-diseno.css"]'), ant = ls[ls.length - 1]; if (!ant || !ant.parentNode) return;
   const l = document.createElement('link'); l.id = 'en-css-v12'; l.rel = 'stylesheet'; l.href = ant.getAttribute('href').replace('mc12-diseno.css', 'mc12-carrera.css');
+  if (reposo === true) l.setAttribute('data-en-reposo', '');
   ant.parentNode.insertBefore(l, ant.nextSibling);
 }
 /* al salir del inicio entra todo lo de la carrera de una vez (lo común de la carrera + sus 7 áreas, y lo que queda de la 12.x) */
@@ -326,7 +328,7 @@ function js() {
 /* con el juego ya a la vista y quieto se adelantan todas las hojas, de a una, para que entrar a un área no espere a la red */
 function cssReposo() {
   const cola = AREAS.slice(), ocio = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 4000 }) : f => setTimeout(f, 600);
-  const paso = () => { let a; while ((a = cola.shift()) && document.getElementById('en-css-' + a)); if (!a) { try { cssViejo(); js() } catch (e) { } return } css(a); setTimeout(() => ocio(paso), 250) };
+  const paso = () => { let a; while ((a = cola.shift()) && document.getElementById('en-css-' + a)); if (!a) { try { cssViejo(true); js() } catch (e) { } return } css(a, true); setTimeout(() => ocio(paso), 250) };
   const visto = () => { if (document.documentElement.classList.contains('mc-cargando')) return setTimeout(visto, 500); mov('precargar', fotosAntes()); setTimeout(() => ocio(paso), 5000) };
   if (document.readyState === 'complete') visto(); else window.addEventListener('load', visto, { once: true });
 }

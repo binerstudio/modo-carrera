@@ -31,7 +31,7 @@
    Solo: touchstart vacío (iPhone), marcador de nav.nav / #miH .fx-tabs / #enSub, fundido cruzado al cambiar de pantalla
    (envuelve window.go; una pantalla que trae su entrada llama a entrar / momento dentro de su render, o lleva
    data-en-mov="propio"), hoja arrastrable en #sheet, avisos que se cierran deslizándolos (y, cuando los saca el juego, se van con un fundido corto), caja y gemas de la barra de
-   arriba que ruedan al cambiar, capas de pantalla completa (body>.en-capa, #mcCta, #mcTor, #mcOn): entran como una
+   arriba que ruedan al cambiar, capas de pantalla completa (body>.en-capa, #mcCta, #mcTor, #mcOn, #mcFed): entran como una
    sección y, al cerrarse, quedan encima y se desvanecen mientras vuelve lo de abajo; y los interruptores ([role=switch])
    que su área vuelve a pintar enteros: la perilla se desliza y el color cambia desde el estado anterior. */
 (() => {
@@ -81,7 +81,7 @@ const lado = (el, dir, fundido) => { const a = { transform: 'translateX(' + dir 
 const sale = dir => [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: dir && !RM.matches ? 'translateX(' + -dir * 18 + 'px)' : 'none' }];
 
 /* --- marcador que se desliza --- */
-const CAPA = '.en-capa,#mcCta,#mcTor,#mcOn';  // capas de pantalla completa (hijas de body)
+const CAPA = '.en-capa,#mcCta,#mcTor,#mcOn,#mcFed';  // capas de pantalla completa (hijas de body)
 const CONT = 'nav.nav,#miH .fx-tabs,#enSub', ORD = ['.en-on', '.fx-on', '.on', '[aria-selected="true"]', '.active'];
 const MK = new WeakMap(); let gen = 0, pend = 0;
 const hijos = c => [...c.children].filter(x => !x.classList.contains('en-ind') && !x.classList.contains('en-fantasma') && vis(x));
@@ -481,6 +481,21 @@ function precargar(l) {
   W.requestIdleCallback ? requestIdleCallback(f, { timeout: 3000 }) : setTimeout(f, 600);
 }
 
+/* --- la hoja de un área que llega ---
+   Las hojas de cada área se piden al entrar (FX.css, js/inicio/inicio.js, index.html). Si lo ya dibujado hiciera transición al
+   llegar la hoja, los botones fundirían 200 ms desde el color que tenían sin ella. Mientras viaja una hoja pedida al entrar,
+   html[data-en-css] apaga las transiciones (css/movimiento.css) y todo toma sus colores de una vez. Las que se adelantan en
+   reposo ([data-en-reposo], js/fifa/fifa.js) no cuentan: su área no está a la vista */
+let viajan = 0;
+function hojas(ms) {
+  for (const m of ms) m.addedNodes.forEach(l => {
+    if (l.nodeName !== 'LINK' || l.rel !== 'stylesheet' || l.sheet || l.hasAttribute('data-en-reposo')) return;
+    let hecho = 0;
+    const fin = () => { if (hecho) return; hecho = 1; requestAnimationFrame(() => requestAnimationFrame(() => { if (--viajan <= 0) { viajan = 0; H.removeAttribute('data-en-css') } })) };
+    viajan++; H.setAttribute('data-en-css', ''); l.addEventListener('load', fin, { once: true }); l.addEventListener('error', fin, { once: true }); setTimeout(fin, 4000);
+  });
+}
+
 /* --- arranque (solo con el movimiento prendido) --- */
 let listo = 0, clase = !OFF;
 function sinc() {  // el interruptor de animaciones del usuario prende y apaga html.mc-mov
@@ -500,6 +515,7 @@ function instalar() {
   D.addEventListener('change', () => setTimeout(sinc, 0), true);
   D.addEventListener('pointerdown', avisos);
   new MutationObserver(capas).observe(D.body, { childList: true });
+  { const mo = new MutationObserver(hojas); mo.observe(D.body, { childList: true }); if (D.head) mo.observe(D.head, { childList: true }) }   // las hojas de área van en body (detrás de css/fifa.css); las heredadas, en head
   D.addEventListener('scroll', e => { const t = e.target; if (t.nodeType === 1 && t.matches(CAPA)) t.__st = t.scrollTop }, { capture: true, passive: true });
   const hd = D.querySelector('body>header'); if (hd) { new MutationObserver(saldos).observe(hd, { subtree: true, childList: true, characterData: true }); saldos() }
   sinc(); revisar();

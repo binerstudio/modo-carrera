@@ -276,6 +276,31 @@ const cerrarSorteo = async page => { for (let i = 0; i < 6; i++) { await page.ev
   ok(capa.revive.sigue, 'capa: reabierta mientras se iba, no quedó viva: ' + JSON.stringify(capa.revive));
   await paso(page, 'después de la capa', () => { });
 
+  /* hoja de un área que llega (pedida al entrar): mientras viaja nada hace transición —lo ya dibujado toma sus colores de una
+     vez— y después todo vuelve a moverse; la que se adelanta en reposo no apaga nada. Interruptor que su área repinta entero:
+     la perilla se desliza igual (el nodo nuevo arranca desde donde estaba el viejo) */
+  const hj = await page.evaluate(async () => {
+    const esp = ms => new Promise(r => setTimeout(r, ms)), H = document.documentElement, r = {};
+    const pedir = reposo => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/en/online.css?prueba=' + (reposo ? 'r' : 'e') + Date.now(); if (reposo) l.setAttribute('data-en-reposo', ''); document.body.appendChild(l); return l };
+    const b = document.createElement('button'); b.textContent = 'x'; b.style.cssText = 'position:fixed;left:-99px;top:0'; document.body.appendChild(b);
+    let l = pedir(true); await Promise.resolve(); r.reposo = H.hasAttribute('data-en-css'); await new Promise(k => { l.onload = l.onerror = k }); l.remove();
+    l = pedir(false); await Promise.resolve(); r.alPedir = H.hasAttribute('data-en-css'); r.durMientras = getComputedStyle(b).transitionDuration;
+    await new Promise(k => { l.onload = l.onerror = k }); r.alLlegar = H.hasAttribute('data-en-css'); await esp(200); r.despues = H.hasAttribute('data-en-css'); r.durDespues = getComputedStyle(b).transitionDuration; l.remove(); b.remove();
+    /* interruptor repintado */
+    const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:40px;top:120px;z-index:99999'; let on = false;
+    const pinta = () => { d.innerHTML = `<button class="en-tg${on ? ' en-on' : ''}" role="switch" aria-checked="${on}" aria-label="Prueba de interruptor"></button>`; d.firstChild.onclick = () => { on = !on; pinta() } }; pinta(); document.body.appendChild(d); await esp(60);
+    const x = () => new DOMMatrix(getComputedStyle(d.firstChild, '::after').transform).e;
+    r.x0 = x(); r.sw = { el: d }; window.__sw = d; return r;
+  });
+  await page.mouse.click(60, 132); await page.waitForTimeout(60);
+  const sw = await page.evaluate(async () => { const d = window.__sw, x = () => new DOMMatrix(getComputedStyle(d.firstChild, '::after').transform).e, r = { medio: x(), anim: d.firstChild.getAnimations({ subtree: true }).length, on: d.firstChild.getAttribute('aria-checked') }; await new Promise(k => setTimeout(k, 260)); r.fin = x(); d.remove(); delete window.__sw; return r });
+  res.hojaQueLlega = { reposo: hj.reposo, alPedir: hj.alPedir, alLlegar: hj.alLlegar, despues: hj.despues, durMientras: hj.durMientras, durDespues: hj.durDespues }; res.interruptor = { x0: hj.x0, ...sw };
+  ok(hj.reposo === false, 'hoja adelantada en reposo: apagó las transiciones');
+  ok(hj.alPedir === true && /^0s(, 0s)*$/.test(hj.durMientras), 'hoja pedida al entrar: mientras viaja hay transiciones: ' + JSON.stringify(res.hojaQueLlega));
+  ok(hj.despues === false && !/^0s(, 0s)*$/.test(hj.durDespues), 'hoja pedida al entrar: después de llegar las transiciones no volvieron: ' + JSON.stringify(res.hojaQueLlega));
+  ok(sw.on === 'true' && sw.anim >= 1 && sw.medio > hj.x0 + .5 && sw.medio < sw.fin - .5 && sw.fin >= 19, 'interruptor repintado: la perilla no se desliza: ' + JSON.stringify(res.interruptor));
+  await paso(page, 'después de la hoja y el interruptor', () => { });
+
   /* previa */
   const pre = await paso(page, 'previa (openMatch)', () => openMatch());
   ok(pre.fin.activas[0] === 'match', 'openMatch() no dejó la previa activa: ' + pre.fin.activas.join(','));
@@ -341,7 +366,7 @@ const cerrarSorteo = async page => { for (let i = 0; i < 6; i++) { await page.ev
 await browser.close();
 res.errores = errores; res.fallas = fallas; res.segundos = +((Date.now() - t0) / 1000).toFixed(1);
 ok(!errores.length, 'errores de JS: ' + errores.slice(0, 5).join(' · '));
-ok(res.segundos < 60, `la prueba tardó ${res.segundos} s (máximo 60)`);
+ok(res.segundos < 150, `la prueba tardó ${res.segundos} s (máximo 150: en una máquina sin carga tarda unos 45)`);
 mkdirSync('tests/out', { recursive: true }); writeFileSync('tests/out/movimiento.json', JSON.stringify(res, null, 1));
 console.log(JSON.stringify({ apagado: res.apagado, prendido: res.prendido, marcadorCentral: res.marcadorCentral, pestañas: res.pestañas, pestañasConVistaViejaEncima: res.pestañasConVistaViejaEncima, aMitad: res.aMitad, subPestaña: res.subPestaña, ventana: res.ventana, cambio: res.cambio, hoja: res.hoja, acostado: res.acostado, pasos: res.pasos.length, segundos: res.segundos }, null, 1));
 [...new Set(fallas)].forEach(f => console.log('✗ ' + f));

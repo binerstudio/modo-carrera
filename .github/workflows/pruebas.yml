@@ -88,7 +88,7 @@ jobs:
         run: node tests/ascensos.mjs http://localhost:8080/index.html
       - name: «Estadio de noche» · prueba de diseño (las 19 pantallas objetivo y el resto de la app en 1280x720, 390x844, 390x664, 375x550 y 844x390; reglas de la guía — fondo con foto, sin desenfoque en vivo, paneles de esquinas rectas y sin verde, pestañas arriba y barra de ayuda sin letras de joystick en horizontal, barra fija de 5 secciones en vertical, nada se achica, celular acostado; la lógica igual — pestañas, AVANZAR y ¡A JUGAR!; capturas y comparaciones con diseno/objetivo)
         run: node tests/noche.mjs http://localhost:8080/index.html
-      - name: «Estadio de noche» · movimiento (la única prueba con el movimiento prendido; reglas del CSS, apagado bajo pruebas, cambio de pestaña con marcador que se desliza, ventana y hoja que se arrastra, nada tapa ni queda a medias; menos de 1 minuto)
+      - name: «Estadio de noche» · movimiento (la única prueba con el movimiento prendido; reglas del CSS, apagado bajo pruebas, cambio de pestaña con marcador que se desliza, ventana y hoja que se arrastra, nada tapa ni queda a medias; alrededor de 1 minuto)
         run: node tests/movimiento.mjs http://localhost:8080/index.html
       - name: Logo nuevo (archivos de marca, íconos PWA/Android/iOS, favicon y pestaña, símbolo en inicio, encabezados, carga, Acerca de, torneos y ligas online; celular y compu × oscuro y claro, con capturas del ícono a 16, 32 y 1024 px)
         run: node tests/logo.mjs http://localhost:8080/index.html
