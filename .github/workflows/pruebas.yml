@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    timeout-minutes: 115
+    timeout-minutes: 140   # con la prueba de diseño y la de movimiento la corrida completa llegó a 113,8 min en una máquina lenta del CI
     env:
       A_MANO: ${{ github.event_name == 'workflow_dispatch' }}
     steps:

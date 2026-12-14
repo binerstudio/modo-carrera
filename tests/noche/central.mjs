@@ -22,6 +22,9 @@ export default {
         mail: ve(mail) && /LEER/.test(mail.textContent) && /Bandeja de entrada/i.test(mail.textContent), leer: cs(q('.en-leer'), 'color'),
         avanzar: ve(av) && /Avanzar/i.test(av.textContent), avFondo: cs(av, 'backgroundImage'), mes: (q('.en-av .en-h small') || {}).textContent || '',
         dias: dias.length, on: on.length, onPrimero: !!dias[0] && dias[0].classList.contains('en-on'), onFondo: cs(on[0], 'backgroundColor'),
+        /* AVANZAR por dentro: de dónde a dónde van el renglón del título, el mes y la fila de días (lo que se estira dentro del botón).
+           R(av).w / av.offsetWidth es la escala de la pantalla: 1, salvo con el celular acostado (FX.encajar) */
+        geo: av && q('.en-av .en-h') && q('.en-av .en-h small') && q('.en-days') && dias.length ? { x0: R(av).x + parseFloat(cs(av, 'paddingLeft')) * (R(av).w / av.offsetWidth), x1: R(av).r - parseFloat(cs(av, 'paddingRight')) * (R(av).w / av.offsetWidth), h0: R(q('.en-av .en-h')).x, h1: R(q('.en-av .en-h')).r, mes1: R(q('.en-av .en-h small')).r, d0: R(dias[0]).x, d1: R(dias[dias.length - 1]).r } : null,
         diasConIcono: dias.filter(d => d.querySelector('.en-ev svg')).length, nombres: dias.filter(d => ve(d.querySelector('.en-ev span'))).length,
         partido: dias.map(d => (d.querySelector('.en-ev span') || {}).textContent || '').filter(t => /^vs /.test(t)).length,
         seguir: ve(q('.en-c1 .en-seg')), seguirV: ve(q('.en-segv')), seguirFoto: cs(q('.en-c1 .en-seg .en-ph'), 'backgroundImage'),
@@ -40,6 +43,10 @@ export default {
     if (!C.avanzar || C.dias !== 5) f.push(`central: AVANZAR con el mes y 5 días (hay ${C.dias})`);
     if (!/gradient\(rgb\(246, 204, 69\)/.test(C.avFondo)) f.push(`central: AVANZAR no va en amarillo (${C.avFondo})`);
     if (!/^[A-ZÉ]{3} \d{4}$/.test(C.mes)) f.push(`central: AVANZAR sin el mes («${C.mes}»)`);
+    /* en un navegador con `align-items:flex-start` propio en los botones (Chromium 130, el del CI) el renglón y los días quedaban del
+       ancho de su texto: el mes pegado al título y los días sin llenar el bloque. Lo iguala `:where(button)` de css/fifa.css */
+    { const G = C.geo, cerca = (a, b) => Math.abs(a - b) <= 1.5;
+      if (!G || !cerca(G.h0, G.x0) || !cerca(G.h1, G.x1) || !cerca(G.mes1, G.x1) || !cerca(G.d0, G.x0) || !cerca(G.d1, G.x1)) f.push(`central: en AVANZAR el título y el mes van a los dos extremos y los 5 días llenan el ancho (bloque de ${G && Math.round(G.x0)} a ${G && Math.round(G.x1)}, renglón de ${G && Math.round(G.h0)} a ${G && Math.round(G.h1)}, el mes termina en ${G && Math.round(G.mes1)}, días de ${G && Math.round(G.d0)} a ${G && Math.round(G.d1)})`) }
     if (C.on !== 1 || !C.onPrimero || C.onFondo !== 'rgb(22, 19, 10)') f.push(`central: el día actual (el primero) no va en oscuro (${C.on} marcados, fondo ${C.onFondo})`);
     if (C.diasConIcono !== 5) f.push(`central: cada día lleva su ícono (${C.diasConIcono} de 5)`);
     if (ctx.vertical ? C.nombres !== 0 : C.nombres < 1) f.push(`central: nombre del evento de cada día (${C.nombres} a la vista; en vertical no van)`);

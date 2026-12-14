@@ -19,7 +19,7 @@
 | `review-animations` al final, con su tabla | Sección 8: tabla y veredicto (**Approve**) |
 | Solo imágenes de `assets/ui/` | Sí. No se descargó ninguna foto. Además de `assets/ui/` solo aparecen las imágenes que el juego ya tenía (escudos, banderas, logo y fotos del pack del usuario) |
 | Pruebas con el movimiento apagado; pruebas de diseño viejas actualizadas | Hecho (sección 10). Las de comportamiento no se tocaron |
-| Peso al abrir en el celular | 5302 KB (el límite de `tests/carga-movil.mjs` sigue en 5350; no se subió) |
+| Peso al abrir en el celular | 5303 KB (el límite de `tests/carga-movil.mjs` sigue en 5350; no se subió) |
 
 ## 2. Sistema de diseño (cómo quedó armado)
 
@@ -57,9 +57,9 @@ Cada una se comparó con su objetivo en 1280x720 (`-h`) y 390x844 (`-v`), con el
 | 12 | Copas | `comparar-copas-{h,v}.jpg` | Sin hora; sin tarjeta «Selecciones · Eliminatorias»; sin «Detalle completo» |
 | 13 | Jugar | `comparar-jugar-{h,v}.jpg` | Cada liga con su nombre real y en el orden del juego |
 | 14 | Nueva carrera | `comparar-nuevacarrera-{h,v}.jpg` | Sin «Objetivo» del club ni estrellas de dificultad por club; el buscador dice «Buscar equipo…» porque solo busca equipos (`js/mc12-diseno.js:1261`) |
-| 15 | Torneos | `comparar-torneos-{h,v}.jpg` | Los formatos rápidos son los 4 tipos reales (Copa, Liga, Torneo Mixto, Supercopa) |
+| 15 | Torneos | `comparar-torneos-{h,v}.jpg` | Los formatos rápidos son los 4 tipos reales (Copa, Liga, Torneo Mixto, Supercopa); en el celular, la flecha «Atrás» que ya tenía la pantalla va al lado de «Crear torneo» |
 | 16 | Cuenta | `comparar-cuenta-{h,v}.jpg` | Textos «JUEGA ONLINE» / «Iniciar Sesión · Crear Cuenta» como en la 13.0 (ver sección 12) |
-| 17 | Federación | `comparar-federacion-{h,v}.jpg` | «Promoción» es − / + (0 a 3), no un interruptor; sub-pestañas reales del editor |
+| 17 | Federación | `comparar-federacion-{h,v}.jpg` | «Promoción» es − / + (0 a 3), no un interruptor; sub-pestañas reales del editor. En el celular, debajo de la lista van el aviso de cambio de tamaño y «Deshacer» / «Guardar cambios»: la maqueta oculta esa columna en vertical, pero sin esos botones no se podría guardar desde el teléfono |
 | 18 | Menú del partido | `comparar-menu-{h,v}.jpg` | Los textos de las opciones y las 8 casillas de «Mejores jugadas» son los del juego (la maqueta dibuja 4): la ventana sale un poco más alta |
 | 19 | Final del partido | `comparar-final-{h,v}.jpg` | Sin panel «Lo que cambió»; fila CÓRNERS en lugar de PASES; la figura con goles / asistencias / atajadas |
 
@@ -264,7 +264,7 @@ La única acción nueva es **«Deshacer»** en el editor de Federación (`js/fed
 | Actualizada · `tests/etapa-b.mjs` | El inicio es la grilla de 2×3 con 6 mosaicos, cada uno con su foto de `assets/ui/`, sin dibujos SVG |
 | Actualizada · `tests/escritorio.mjs` | En la compu la composición ocupa toda la ventana (la 13.0 la topeaba en 1480 px) |
 | Actualizada · `tests/logo.mjs` | En oscuro el logo de la barra va a un color; en el celular solo el símbolo; torneos y ligas online muestran la barra del inicio; el fondo base es `#050807` |
-| `.github/workflows/pruebas.yml` | El paso de la 13.0 pasó a «Estadio de noche · prueba de diseño» y se sumó el de movimiento |
+| `.github/workflows/pruebas.yml` | El paso de la 13.0 pasó a «Estadio de noche · prueba de diseño» y se sumó el de movimiento. El tope de tiempo del trabajo pasó de 115 a 140 min (ver «Tiempo del CI» más abajo) |
 | De comportamiento | **No se tocó ninguna.** `tests/carga-movil.mjs` sigue con su límite de 5350 KB |
 
 **Pasada final**, una sola vez y en dos entornos:
@@ -272,7 +272,7 @@ La única acción nueva es **«Deshacer»** en el editor de Federación (`js/fed
 - **Con el navegador de esta máquina** (Chromium actual): las 26 pruebas de comportamiento y de diseño anteriores (v3juego, ficha, temporadas, rotación, mercado, eventos, v3marcador, integración, online-sin-cuenta, etapa6, rediseño, cuenta, zona-torneo, ligas, divisiones, escritorio, partido-igual, etapas A/B/C/D, ascensos, actualización-sw, online-núcleo, logo, federación), `noche` con las 19 + 85 pantallas en los 5 tamaños, `movimiento`, `carga-movil` y la actualización desde la 12.2.2. Después de los últimos retoques se repitieron todas las que abren pantallas.
 - **Con el mismo entorno del CI** (Node 20 y el Chromium 130 de Playwright 1.48.2, que son más viejos que los de esta máquina; se armó aparte, fuera del repositorio): `noche` completa (19 + 85 pantallas, 5 tamaños, 38 comparaciones), `movimiento` (3 veces seguidas), `logo`, `carga-movil`, la actualización desde la 12.2.2 **y desde la 12.6.0**, actualización-sw, v3marcador, partido-igual, etapas A/B/C/D, etapa 6, escritorio, zona-torneo, rediseño, ligas, cuenta, ascensos, temporadas, rotación, mercado, eventos, ficha, integración, online-sin-cuenta, online-núcleo, v3-revision, v3juego y divisiones. `noche`, `movimiento` y `logo` se repitieron además con las fuentes de sistema del CI (ahí la letra de reserva es DejaVu Sans). Quedaron sin correr ahí solo `motor-v3` y `tactica-resultados`, que son cálculo puro del motor, no abren la app y no leen ningún archivo tocado.
 
-Resultado: todo en verde, con las salvedades de abajo. Esa segunda pasada fue la que encontró el defecto del marcador (sección 8), que el navegador local no mostraba.
+Resultado: todo en verde, con las salvedades de abajo. Esa segunda pasada fue la que encontró el defecto del marcador (sección 8), que el navegador local no mostraba. Lo que no encontró —porque daba verde y ahí no se miraron las imágenes— está en «Revisión de las capturas del CI», al final de esta sección.
 
 **A saber · Federación:** `tests/federacion.mjs` tiene azar propio, que ya estaba en la 13.0. Cada federación nueva arma su id con la hora y un número al azar (`js/federacion/nucleo.js:156`) y de ese id salen las semillas de la simulación. En dificultad «leyenda» la junta a veces despide al director antes de la 5.ª temporada, y la prueba exige que Paraguay «leyenda» llegue a las 5. Con la misma gestión mínima de la prueba pasó en 3 de 16 simulaciones con esta rama y en 2 de 16 con la 13.0 sin tocar (en el historial del CI ese paso dio bien las 10 veces que corrió con el código terminado, así que ahí parece menos frecuente). En las pasadas locales le tocó dos veces, una en cada entorno: fue la única falla de esa prueba (las 40 pantallas × 5 anchos × 2 modos, los botones y el resto dieron bien). No es del rediseño: ni `nucleo.js` ni la prueba se tocaron. Si ese paso sale rojo en el CI por esto, hay que volver a correrlo.
 
@@ -282,9 +282,26 @@ Resultado: todo en verde, con las salvedades de abajo. Esa segunda pasada fue la
 
 **A saber · actualización desde la 12.6.0:** con el entorno del CI pasa completa. Con el navegador más nuevo de esta máquina falla por tiempos (la app se recarga sola al tomar el control el service worker nuevo, justo mientras la prueba mide), igual que la 13.0 sin tocar; pasa en cuanto la prueba espera a que termine esa recarga. No se modificó la prueba ni el registro del service worker (son comportamiento).
 
+### Revisión de las capturas del CI (después de la primera corrida en verde)
+
+La primera corrida completa del CI dio verde (corrida 49262532498, commit `38c005b`). Al mirar las comparaciones que esa corrida subió a `capturas-ci`, el bloque **AVANZAR** de Central no coincidía con la objetivo: el mes salía pegado al título («AVANZARAGO 2026») y los cinco días no llenaban el ancho. Ninguna regla de la prueba lo medía, y en la pasada local con el entorno del CI se había mirado el resultado, no las imágenes.
+
+| | |
+|---|---|
+| Causa | El Chromium 130 del CI trae en su hoja propia `align-items: flex-start` para los `<button>`. Los navegadores de hoy ya no (medido: Chromium 158 y WebKit 26.6). Con ese valor, lo que va dentro de un botón armado en columna queda del ancho de su texto en lugar de estirarse |
+| Alcance | Medido con una sonda sobre las 104 pantallas en los 5 tamaños: 17 botones en 21 pantallas (AVANZAR y los mosaicos de Central; los mosaicos, las ligas y «Próximo partido» del inicio y de Jugar; las tarjetas de Noticias; los mosaicos de Federación; botones de Cuenta). El que se veía mal era AVANZAR |
+| Arreglo | Una regla en `css/fifa.css`: `:where(button){align-items:normal}`. Deja a todos los navegadores con el valor actual y no le gana a ninguna regla de la app. Con ella la sonda da 0 botones afectados en Chromium 130 |
+| Para que no vuelva | `tests/noche/central.mjs` ahora mide AVANZAR por dentro: el título y el mes en los dos extremos y los 5 días llenando el ancho. Sin el arreglo falla en los 5 tamaños con Chromium 130; con el arreglo pasa |
+| Qué más difiere entre navegadores | Se volcaron los valores propios de 122 etiquetas en Chromium 130 y en 158: la única diferencia que alcanza a la app es esa. Y se compararon las medidas de todos los elementos de las 104 pantallas entre los dos (265 combinaciones de pantalla y tamaño, 45.466 elementos): quedan diferencias de 3 o 4 px en el ancho de algunos textos y las que vienen de los datos de cada partida. Además se comparó cómo lee cada motor (Chromium 130, Chromium 158 y WebKit 26.6) las hojas de estilo de la app: 8184 reglas en 37 hojas y las 187 declaraciones de estilo fijas escritas dentro del JS. Ninguno descarta una regla o una declaración que otro entienda; la única excepción es `text-size-adjust`, que ese WebKit de escritorio no lee (en el iPhone vale la variante con prefijo, que también está puesta) |
+| Motor de Safari | Se sumó una pasada con WebKit 26.6 (el que trae Playwright). Encontró una diferencia real: en el celular los días de AVANZAR salían 22 px más altos que en la objetivo, por un `height:84px` portado de la maqueta que Chromium ignora y WebKit aplica. Corregido en `css/en/central.css`. Con eso la prueba de diseño pasa completa en ese motor para las 19 pantallas objetivo en los 5 tamaños, y las medidas coinciden con las de Chromium salvo por los datos. Lo que ahí no se pudo mirar está en la sección 13 |
+
+Con los dos arreglos y la comprobación nueva se repitió, sobre una copia congelada del árbol y con el entorno del CI (Node 20, Chromium 130 y las fuentes del runner): `noche` completa (19 + 85 pantallas, 5 tamaños, 38 comparaciones), `movimiento` (27 pasos), `logo`, `carga-movil` (5303 KB; 4,5 s), `cuenta`, rediseño, escritorio, ligas, zona-torneo, partido-igual, v3marcador, online-sin-cuenta y las etapas A, B, C y D. Todas en verde. Esta vez se miraron también las imágenes: las 38 comparaciones que generó esa pasada coinciden con su objetivo, salvo por lo anotado en la sección 3. Las pruebas largas que no dependen del dibujo (motor, temporadas, divisiones, federación) no se repitieron acá: corren en el CI.
+
+**Tiempo del CI.** Esa primera corrida tardó 113,8 min con el tope en 115. La última de `main` había tardado 100,7 min en una máquina igual de lenta (el motor v3, que no abre la app y no cambió, tardó 635 s en esta y 632 s en aquella; en la corrida de la 13.0, 487 s). La diferencia son los dos pasos nuevos (7,7 min la prueba de diseño, 1 min la de movimiento) y unos 4 min repartidos entre los demás. Para que una máquina lenta no corte la corrida, el tope pasó de 115 a 140 min.
+
 ## 11. Peso y carga
 
-- Al abrir en el celular: **5302 KB** (límite 5350, sin cambios; la 13.0 mide 5343 KB en el CI) y, con la CPU 4 veces más lenta, 3,5 s hasta verse con el navegador de esta máquina y 4,2 a 4,5 s con el del CI (límite 9 s; en las máquinas del CI la 13.0 tardó 5 s).
+- Al abrir en el celular: **5303 KB** (límite 5350, sin cambios; la 13.0 mide 5343 KB en el CI) y, con la CPU 4 veces más lenta, 3,5 s hasta verse con el navegador de esta máquina y 4,2 a 4,5 s con el del CI armado acá (límite 9 s). En las máquinas del CI: 5,7 s en la primera corrida de esta rama (con 5302 KB, antes de la regla de los botones) y 5 s la 13.0.
 - Cómo entra con todas las fotos nuevas: el inicio abre con `css/fifa.css` y `css/movimiento.css`; las hojas y los dibujos de cada área se piden al entrar y se adelantan con el juego quieto. Lo que queda del dibujo de la 12.x de pantallas ya rediseñadas pasó, sin cambiar una regla, a `css/mc12-carrera.css`, que se pide al salir del inicio (comprobado: la suma de las dos hojas es igual a la original, 2170 reglas, 0 de menos, 0 de más).
 - En el celular todas las pantallas piden las fotos `-m`. Las hojas de las áreas se adelantan 5 s después de verse la app; las fotos del inicio que quedan debajo del pliegue se piden al primer gesto.
 - `sw.js`: la lista de archivos está al día. La versión (`mc-13.0.0`) no se cambió: queda a tu criterio al publicar.
@@ -306,7 +323,9 @@ Resultado: todo en verde, con las salvedades de abajo. Esa segunda pasada fue la
 
 ## 13. Límites
 
-- No se probó en un teléfono de verdad: todo lo de celular se verificó con el emulador de Chromium en los 5 tamaños. La lista de lo que hay que sentir en el aparato está en la sección 8.
+- No se probó en un teléfono de verdad. Lo de celular se verificó en los 5 tamaños con el emulador de Chromium (el actual y el 130 del CI) y, las 19 pantallas objetivo, también con WebKit 26.6 de Playwright. Ese es el motor de Safari, pero no es un iPhone: no tiene sus barras ni su teclado, y trae una barra de desplazamiento clásica de 9 px que los teléfonos no tienen (para esa pasada se ocultó). La lista de lo que hay que sentir en el aparato está en la sección 8.
+- En ese WebKit quedaron dos cosas sin poder mirarse. La perspectiva de la cancha de Plantel y de Tácticas: ese navegador de prueba dibuja plano cualquier `perspective` al sacar la captura (también en una página mínima de control), aunque las medidas que calcula son las mismas que en Chromium. Y las 13 pantallas que necesitan sesión (cuenta y online): el inicio de sesión simulado de la prueba no funciona ahí. Las otras 72 del resto de la app sí se abrieron y pasaron en horizontal y vertical.
+- No se probó en Firefox.
 - Las comparaciones juzgan estructura, colores, tamaños y fotos. Los textos y números difieren porque son los del juego.
 - Si la red tarda, la primera entrada a un área puede aparecer sin su movimiento de entrada (la pantalla espera a su hoja y entra quieta). No frena al usuario.
 - Los tres últimos agentes de área (partido, cuenta, online) se detuvieron antes de terminar su verificación; esas áreas se cerraron después con la prueba de diseño en 1280x720 y 390x664 y con la pasada final.

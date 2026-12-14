@@ -22,6 +22,13 @@
    - Amarillo fino (barras, bordes): con box-shadow inset, outline o pseudo-elemento (auditoría «etapa B», BRIEF §2.13).
    - Sin backdrop-filter ni filter:blur: el desenfoque viene en la foto. */
 
+/* ---------- 0. IGUAL EN TODOS LOS NAVEGADORES ----------
+   Lo que va dentro de un <button> se estira como en cualquier otra caja. Los navegadores de hoy ya lo hacen solos; los
+   anteriores (medido: Chromium 130, el del CI) traen `align-items:flex-start` en su hoja propia para los botones, y ahí
+   cada hijo de un botón en columna quedaba del ancho de su texto: en AVANZAR el mes se pegaba al título y los días no
+   llenaban el bloque. `:where()` no pesa nada: cualquier regla de la app que fije align-items le gana. */
+:where(button){align-items:normal}
+
 /* ---------- 1. VARIABLES ---------- */
 /* oscuro. El mismo bloque vale en modo claro para lo que queda siempre de noche */
 :root,html.mc-claro body.fx[data-en-fondo],html.mc-claro .en-noche,html.mc-claro .en-tile,html.mc-claro .en-sh,html.mc-claro .en-hero1,html.mc-claro .en-prox,html.mc-claro .en-sq,html.mc-claro .en-seg,html.mc-claro .en-fx,html.mc-claro .en-nc,html.mc-claro .en-pic,html.mc-claro .en-cuh,html.mc-claro .en-mvp,html.mc-claro .en-av,html.mc-claro .en-card,html.mc-claro .en-pitch,html.mc-claro .en-hero{
